@@ -32,6 +32,10 @@ $$P_{\text{collisione}} \leq \frac{q(q-1)}{2\,(2^n - 1)}.$$
 
 Affinché essa raggiunga 1/2 occorre che $q(q-1)$ sia almeno $2^n - 1$, e quindi che $q$ sia dell’ordine di $2^{n/2}$. Il limite è anche raggiungibile, perché un numero di ingressi casuali di quest’ordine contiene con buona probabilità una coppia cercata: è il fenomeno noto in statistica come problema del compleanno, dal quale dipende in crittografia la lunghezza delle funzioni hash. Con $n = 100$ sarebbero necessarie circa $10^{15}$ interrogazioni.
 
+```figura nome=collisioni
+La ricerca classica di una collisione per la funzione della tabella. Ogni valore ha un colore.
+```
+
 ## Il circuito quantistico {#circuito}
 
 Il circuito impiega un registro `a` per l’ingresso e un registro `b` per il valore. Dopo le prime porte di Hadamard e una sola applicazione dell’oracolo lo stato complessivo è
@@ -91,6 +95,10 @@ Le stringhe $y$ che soddisfano $s \cdot y = 0$ formano uno spazio vettoriale di 
 | 010 | $s_1 = 0$ | determina la cifra centrale |
 | 101 | $s_2 \oplus s_0 = 0$ | impone l’uguaglianza delle cifre esterne |
 | 111 | $s_2 \oplus s_1 \oplus s_0 = 0$ | somma delle due precedenti |
+
+```figura nome=candidati
+Le stringhe compatibili con le letture. Ogni equazione indipendente dimezza lo spazio delle soluzioni.
+```
 
 Due letture non nulle e distinte danno $s_1 = 0$ e $s_2 = s_0$, e quindi $s = 101$. Il numero di esecuzioni necessarie è variabile, perché una lettura può risultare dipendente dalle precedenti. Quando si possiedono $k$ equazioni indipendenti, le stringhe che non aggiungono informazione sono $2^k$ su $2^{n-1}$, e la probabilità che la lettura successiva sia utile vale
 

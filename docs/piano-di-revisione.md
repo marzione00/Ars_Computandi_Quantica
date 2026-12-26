@@ -30,9 +30,10 @@ Una lezione conclusiva riprende la tesi di Church–Turing alla luce dell’inte
 ## Stato
 
 - [x] Guida di stile, modalità di lettura, formule numerate
-- [ ] Modulo 4, campione in italiano, da approvare
-- [ ] Modulo preliminare
+- [x] Modulo 4, in italiano e in inglese
+- [x] Modulo preliminare, in italiano e in inglese
+- [x] Motore delle figure e prime sedici figure
 - [ ] Moduli 1, 2, 3
 - [ ] Moduli 5, 6, 7, 8 e lezione conclusiva
 - [ ] Commenti ai programmi, esempi, guida, esperimenti
-- [ ] Versione inglese
+- [ ] Versione inglese, insieme a ciascun modulo

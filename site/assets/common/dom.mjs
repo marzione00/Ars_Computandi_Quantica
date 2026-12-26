@@ -63,7 +63,10 @@ export function markup(source) {
       if (math)
         for (const name of KEPT)
           if (node.hasAttribute(name)) made.setAttribute(name, node.getAttribute(name));
-      if (node.localName === 'p' && node.getAttribute('class') === 'formula') made.className = 'formula';
+      if (node.localName === 'p' && node.getAttribute('class') === 'formula') {
+        made.className = 'formula';
+        made.tabIndex = 0; // a long formula scrolls
+      }
       if (node.localName === 'math' && to.className === 'formula') made.setAttribute('display', 'block');
       copy(node, made);
       to.append(made);

@@ -23,6 +23,10 @@ Il valore 1/3 è convenzionale, poiché la ripetizione del calcolo, seguita da u
 
 $$\mathrm{P} \subseteq \mathrm{BPP} \subseteq \mathrm{BQP} \subseteq \mathrm{PSPACE}.$$
 
+```figura nome=quantistiche
+Le classi di problemi risolubili con i tre modelli di calcolo, disposte secondo le inclusioni dimostrate. Le differenze di ampiezza rappresentano congetture.
+```
+
 La prima è immediata, perché un procedimento deterministico è un procedimento probabilistico che rinuncia a servirsi del caso. La seconda segue da due fatti già incontrati: ogni calcolo classico può essere reso reversibile con un aumento contenuto delle risorse, come si è visto nel modulo 3, e la misura dello stato $H\ket{0}$ fornisce un bit casuale. La terza si ottiene osservando che la probabilità di un esito si ricava da una somma estesa a tutti i cammini di calcolo, i cui addendi, benché in numero esponenziale, possono essere calcolati e accumulati uno alla volta riutilizzando la stessa memoria.
 
 Di nessuna delle inclusioni (1) si sa dimostrare che sia propria. Ne discende una conseguenza di rilievo per l’intero corso: poiché BPP e BQP sono comprese fra P e PSPACE, la dimostrazione che un calcolatore quantistico è più potente di uno classico implicherebbe che P è diversa da PSPACE, e risolverebbe quindi una questione che la teoria classica lascia aperta da oltre mezzo secolo.
@@ -72,6 +76,10 @@ c[0] = measure b;
 010 1/4
 100 1/4
 111 1/4
+```
+
+```figura nome=oracolo
+L’oracolo interrogato con un ingresso alla volta, poi con una sovrapposizione, infine letto.
 ```
 
 Dopo l’oracolo lo stato contiene i quattro valori di $f$, ma la misura ne restituisce uno soltanto, relativo a un ingresso estratto a sorte, e un procedimento classico otterrebbe la medesima informazione scegliendo $x$ a caso prima di interrogare la funzione. Il cosiddetto parallelismo quantistico è quindi, preso isolatamente, privo di utilità: il vantaggio dei procedimenti che seguono nasce dalle operazioni eseguite fra l’oracolo e la misura, le quali fanno interferire i termini della sovrapposizione in modo che l’esito dipenda da una proprietà globale della funzione.

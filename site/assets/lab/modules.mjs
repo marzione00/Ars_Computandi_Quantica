@@ -1,4 +1,5 @@
-// The eight modules. The first seven follow the slides of the course; the eighth introduces post-quantum cryptography.
+// The nine modules. Module 0 recalls the classical foundations; those from 1 to 7 follow the slides of the course; the
+// last one introduces post-quantum cryptography.
 // Their lessons are listed in content/it/lessons/<number>/indice.json.
 import { it } from '../common/i18n.mjs';
 
@@ -8,6 +9,15 @@ export const QUANTUM_LAB = 'https://marzione00.github.io/QuantumLab_Public/';
 const PDF = SITE + 'media/docs/quantum-2026-2027/UniMI_Quantum_PostQuantum_2026-2027_';
 
 export const MODULES = [
+  {
+    number: 0,
+    symbol: 'nastro',
+    name: it`Fondamenti`,
+    title: it`I fondamenti classici`,
+    use: it`Macchine, linguaggi, complessità, informazione.`,
+    about: it`La teoria classica del calcolo da cui muove quella quantistica: la macchina di Turing e i suoi limiti, i circuiti e il costo dell’irreversibilità, le classi di complessità, l’entropia e il segreto.`,
+    pdf: null,
+  },
   {
     number: 1,
     symbol: 'fenditure',

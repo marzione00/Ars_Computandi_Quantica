@@ -54,6 +54,8 @@ L’ultimo passaggio serve dopo **ogni** modifica a `site/`: senza, il browser r
 
 **Un esperimento.** Un file in `lab/experiments/` che esporta `title` e `mount(posto)`, e una riga in `index.mjs`. I calcoli stanno in funzioni esportate, così una prova li confronta con la teoria. Nella lezione lo richiama il blocco `esperimento`.
 
+**Una figura.** Un file in `figures/` con una funzione che restituisce `{ scene, steps, show }`: la scena disegnata, una frase per ogni momento, e `show(k, t)`, che dispone la scena nel momento `k` mentre `t` va da 0 a 1. `show()` dipende soltanto dai suoi argomenti, così ogni momento si raggiunge da qualunque altro. Ciò che la figura mostra viene calcolato da una funzione esportata, che `tests/unit/figures.test.mjs` confronta con la teoria. Una riga in `figures/index.mjs` le dà il nome; nella lezione la richiama il blocco `figura`.
+
 **Un modulo.** Una voce in `lab/modules.mjs`, una cartella di lezioni, un file di esempi, un blocco nella pagina di ingresso.
 
 ## Convenzioni
@@ -73,7 +75,8 @@ Alcuni valori interni sono in italiano perché stanno nei file delle lezioni o n
 | Dove | Valori |
 |---|---|
 | Intestazioni e `indice.json` | `titolo`, `obiettivo`, `simbolo`, `slide`, `fonti` |
-| Blocchi delle lezioni | `esempio`, `uscita`, `esperimento`, `inizio`, `soluzione`, `sbagliata`, `suggerimento`, `regola`: vedi [Scrivere le lezioni](scrivere-le-lezioni.md) |
+| Blocchi delle lezioni | `esempio`, `uscita`, `figura`, `esperimento`, `inizio`, `soluzione`, `sbagliata`, `suggerimento`, `regola`: vedi [Scrivere le lezioni](scrivere-le-lezioni.md) |
+| Figure | i nomi di `figures/index.mjs` |
 | Esperimenti | `fenditure`, `bb84`, `codici`, `reticolo`, `equazioni` |
 | Confronti di un esercizio | `stato`, `uscita`, `trasformazione` |
 
@@ -89,10 +92,12 @@ tests/support/    parti comuni
 |---|---|
 | `language`, `circuit` | errori con la riga, porte unitarie, identità note, risultati esatti, teletrasporto |
 | `experiments` | i numeri degli esperimenti confrontati con la teoria |
+| `figures` | i calcoli mostrati dalle figure confrontati con la teoria |
 | `lessons`, `notes` | tutti i programmi eseguiti, tutti gli esercizi verificati, un commento per ogni istruzione |
 | `i18n`, `pages`, `modules` | traduzioni, politica delle pagine, quantità dichiarate, dipendenze fra le parti |
 | `robustness` | testi casuali e testi costruiti per bloccare il compilatore |
 | `browser/laboratory` | il laboratorio usato come fa chi studia, anche sul telefono |
+| `browser/figures` | ogni figura percorsa per intero nelle due lingue, dentro la propria cornice |
 | `browser/english` | nessuna parola italiana nelle pagine inglesi |
 | `browser/accessibility` | regole di axe-core nei due temi e a due larghezze, uso con la tastiera |
 | `browser/attacks` | testi ostili, cornici, file modificati |

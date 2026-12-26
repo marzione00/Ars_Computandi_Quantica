@@ -35,6 +35,13 @@ Le formule isolate sono numerate automaticamente, nell’ordine in cui compaiono
 - Si dichiara sempre la natura del vantaggio: dimostrato in un modello a interrogazioni, fondato su un’ipotesi di complessità, oppure osservato in un caso particolare.
 - I concetti classici richiamati (macchina di Turing, circuito booleano, classe di complessità, riduzione, entropia di Shannon) rinviano alle lezioni che li definiscono.
 
+## Figure
+
+- Una figura mostra un meccanismo o una struttura che il testo ha già introdotto, e segue il punto in cui serve. La didascalia dice che cosa rappresenta e quali convenzioni usa.
+- Ogni momento ha una frase compiuta, che si comprende anche senza guardare il disegno.
+- I valori mostrati sono calcolati, e le proporzioni sono quelle vere; quando sono convenzionali la didascalia lo dichiara.
+- Un colore ha lo stesso significato in tutta la figura, e nessuna informazione è affidata al solo colore.
+
 ## Notazione
 
 | Oggetto | Scrittura |

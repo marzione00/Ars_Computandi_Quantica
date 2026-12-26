@@ -8,7 +8,7 @@ Marzio De Corato, 2026, <https://github.com/marzione00/Ars_Programmandi>, versio
 
 | File | Che cosa cambia |
 |---|---|
-| `site/assets/common/theme.css`, `fonts.css`, `signature.css` | colori per la fase, intestazione con otto moduli |
+| `site/assets/common/theme.css`, `fonts.css`, `signature.css` | colori per la fase, intestazione con nove moduli |
 | `site/assets/common/markdown.mjs`, `math.mjs` | formule con ket, bra, matrici |
 | `site/assets/common/i18n.mjs`, `dom.mjs`, `theme.js`, `theme-button.mjs`, `guard.js` | ridotti a ciò che serve qui |
 | `site/assets/lab/page/lab.css`, `site/assets/lab/lessons/lessons.css`, `notes.mjs` | adattati a un solo linguaggio |

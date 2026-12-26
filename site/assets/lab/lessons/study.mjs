@@ -4,6 +4,7 @@ import { LANG, both, it } from '../../common/i18n.mjs';
 import { percent } from '../../common/numbers.mjs';
 import { compile } from '../../circuit/compile.mjs';
 import { drawCircuit } from '../../circuit/drawing.mjs';
+import { figureNode } from '../../figures/index.mjs';
 import { COURSE, MODULES } from '../modules.mjs';
 import { check } from './check.mjs';
 import { colours } from './colours.mjs';
@@ -48,6 +49,16 @@ const expectedList = expected =>
       .map(([label, p]) => el('li', {}, bar(p), el('code', {}, label), el('span', {}, percent(p)))),
     expected.length > SHOWN ? el('li', {}, '…') : null,
   );
+
+/** A figure takes its place when its module has arrived; the caption is there at once. */
+function figure({ name, text }) {
+  const place = el('figure', { class: 'figure waiting' }, el('figcaption', {}, text));
+  figureNode(name, text).then(
+    node => place.replaceWith(node),
+    () => place.classList.remove('waiting'),
+  );
+  return place;
+}
 
 export class Study {
   /**
@@ -186,7 +197,7 @@ export class Study {
     const next = this.lessons[place + 1];
     if (next)
       return button(it`Lezione successiva: ${next.titolo}`, () => this.open(next.file), { class: 'onward' });
-    const later = MODULES[this.module.number];
+    const later = MODULES[MODULES.indexOf(this.module) + 1];
     if (!later) return '';
     return el(
       'a',
@@ -214,6 +225,7 @@ export class Study {
     if (block.kind === 'title') return el('h3', { id: block.id }, block.text);
     if (block.kind === 'example') return this.example(block);
     if (block.kind === 'exercise') return this.exercise(block);
+    if (block.kind === 'figure') return figure(block);
     const open = () => this.openExperiment(block.name, true);
     return el('p', { class: 'tools' }, button(it`Apri l’esperimento`, open, { class: 'primary' }));
   }

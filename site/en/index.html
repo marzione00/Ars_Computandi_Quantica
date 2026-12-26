@@ -35,6 +35,7 @@
       <span>Ars <strong>Computandi Quantica</strong></span>
     </a>
     <nav class="modules" aria-label="Modules">
+      <a href="lab.html?module=0">Foundations</a>
       <a href="lab.html?module=1">Phenomena</a>
       <a href="lab.html?module=2">Mathematics</a>
       <a href="lab.html?module=3">Circuits</a>
@@ -56,6 +57,16 @@
       <p class="lead">Each module holds lessons, examples and exercises, and a laboratory that shows in slow motion any circuit you write: the amplitudes, their interference, the Bloch spheres, the bonds between the qubits. No knowledge of physics is needed. The calculations take place on your device, with no account and nothing to install.</p>
     </div>
     <ol id="scelta" class="choices">
+      <li>
+        <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="../assets/images/symbols.svg#nastro"/></svg></span>
+        <div>
+          <p class="eyebrow">Module 0</p>
+          <h2><a href="lab.html?module=0">The classical foundations</a></h2>
+          <p class="use">Machines, languages, complexity, information.</p>
+          <p>The classical theory of computation, from which the quantum one moves: the Turing machine and its limits, circuits and the cost of irreversibility, complexity classes, entropy and secrecy.</p>
+        </div>
+        <figure data-program="qubit a;&#10;qubit b;&#10;qubit r;&#10;bit[2] c;&#10;x a;&#10;x b;&#10;ccx a, b, r;&#10;cx a, b;&#10;c[1] = measure r;&#10;c[0] = measure b;"></figure>
+      </li>
       <li>
         <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="../assets/images/symbols.svg#fenditure"/></svg></span>
         <div>
@@ -154,7 +165,7 @@
         </div>
       </section>
     </div>
-    <p class="note">25 lessons in eight modules. The first seven follow the slides of the course “Quantum and post-quantum computing” of the University of Milan, by Marzio De Corato and Danilo Bruschi.</p>
+    <p class="note">30 lessons in nine modules. Those from 1 to 7 follow the slides of the course “Quantum and post-quantum computing” of the University of Milan, by Marzio De Corato and Danilo Bruschi.</p>
   </main>
   <footer class="signature">
     <div>

@@ -27,12 +27,13 @@ site/sw.js              uso senza rete e impronte dei file conservati
 site/SHA256SUMS         impronte di tutti i file pubblicati
 ```
 
-Il codice è diviso in quattro parti. Ognuna conosce soltanto quelle elencate dopo di lei, e una prova lo controlla (`tests/unit/modules.test.mjs`).
+Il codice è diviso in cinque parti. Ognuna conosce soltanto quelle elencate dopo di lei, e una prova lo controlla (`tests/unit/modules.test.mjs`).
 
 | Cartella di `site/assets/` | Contenuto | Può usare |
 |---|---|---|
-| `lab/` | il laboratorio | `circuit/`, `common/` |
-| `home/` | pagina di ingresso | `circuit/`, `common/` |
+| `lab/` | il laboratorio | `figures/`, `circuit/`, `common/` |
+| `home/` | pagina di ingresso | `figures/`, `circuit/`, `common/` |
+| `figures/` | le figure animate delle lezioni | `common/` |
 | `circuit/` | linguaggio, simulatore, disegno del circuito | `common/` |
 | `common/` | ciò che serve a tutte le pagine | nient’altro |
 
@@ -52,6 +53,16 @@ Lingue (`i18n.mjs`, `texts-en.mjs`), elementi della pagina (`dom.mjs`), numeri s
 | `parts.mjs` | stato di una parte dei qubit, vettore di Bloch, entropia |
 | `drawing.mjs` | il disegno del circuito |
 
+### `figures/`
+
+| File | Contenuto |
+|---|---|
+| `space.mjs` | la proiezione isometrica, i cammini, i movimenti; nessun legame con la pagina |
+| `scene.mjs` | la scena: solidi, linee, testi, targhette, cubi che trasportano un valore |
+| `player.mjs` | la cornice: frase del momento, comandi, movimento |
+| `index.mjs` | i nomi con cui le lezioni richiamano le figure, ciascuna caricata quando serve |
+| gli altri | una figura per file |
+
 ### `lab/`
 
 ```
@@ -59,7 +70,7 @@ page/          la pagina: main.mjs collega editor, esecuzione, passi, schede, co
 lessons/       lettura delle lezioni, percorso, raccolta di esempi, commenti riga per riga, verifica degli esercizi
 views/         una vista per file: risultati, ampiezze, interferenza, sfere, matrice, legami
 experiments/   un esperimento per file, caricato quando si apre
-modules.mjs    gli otto moduli: nomi, simboli, slide
+modules.mjs    i nove moduli: nomi, simboli, slide
 ```
 
 ## Che cosa succede quando si esegue un programma

@@ -98,6 +98,7 @@ const GREEK = {
   rceil: '⌉',
   langle: '⟨',
   rangle: '⟩',
+  neg: '¬',
   wedge: '∧',
   vee: '∨',
   otimes: '⊗',

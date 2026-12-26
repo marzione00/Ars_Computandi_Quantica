@@ -56,6 +56,10 @@ Sia $s = 101$, per cui $f_s(x) = x_2 \oplus x_0$. La tabella riporta, per ciascu
 | 110 | 1 | −1 | +1 | +1 |
 | 111 | 0 | +1 | +1 | −1 |
 
+```figura nome=segni
+Le ampiezze del registro nel circuito di Bernstein e Vazirani per s = 101. Le colonne rivolte verso il basso rappresentano ampiezze negative.
+```
+
 Gli addendi della quarta colonna hanno somma 8 e danno $A_{101} = 1$; quelli dell’ultima si elidono e danno $A_{100} = 0$. Il programma seguente realizza il circuito, nel quale l’oracolo si compone di una porta `cx` per ogni 1 della stringa.
 
 ```esempio vista=amplitudes

@@ -11,6 +11,8 @@ PLACES = [
     ('crediti.html', None),
     ('en/', None),
     ('en/credits.html', None),
+    (LAB + '0&lezione=01-decisione', None),
+    (LAB + '0&lezione=05-informazione', None),
     (LAB + '1', None),
     (LAB + '3&lezione=01-leggere', None),
     (LAB + '5&lezione=02-periodo', '#run'),

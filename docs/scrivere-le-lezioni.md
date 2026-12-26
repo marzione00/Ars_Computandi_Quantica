@@ -2,7 +2,7 @@
 
 Questa pagina descrive il formato dei file. Registro, impianto e notazione sono nella [Guida di stile](stile.md).
 
-Ogni lezione è un file Markdown nella cartella del suo modulo, `site/content/it/lessons/1/` fino a `8/`. Il numero all’inizio del nome dà l’ordine. Per aggiungerne una si crea il file, si traduce la copia inglese, si esegue `npm run refresh`, che riscrive `indice.json`, e si controlla con `npm test`: la verifica esegue ogni esempio, confronta il risultato con quello scritto nel testo, prova la soluzione di ogni esercizio e controlla che le risposte sbagliate vengano respinte.
+Ogni lezione è un file Markdown nella cartella del suo modulo, `site/content/it/lessons/0/` fino a `8/`. Il numero all’inizio del nome dà l’ordine. Per aggiungerne una si crea il file, si traduce la copia inglese, si esegue `npm run refresh`, che riscrive `indice.json`, e si controlla con `npm test`: la verifica esegue ogni esempio, confronta il risultato con quello scritto nel testo, prova la soluzione di ogni esercizio e controlla che le risposte sbagliate vengano respinte.
 
 ## In due lingue
 
@@ -39,6 +39,7 @@ I blocchi delimitati da tre accenti gravi hanno un nome che ne indica il ruolo:
 | `esempio` | programma completo, con il circuito disegnato e i pulsanti che lo aprono nel laboratorio |
 | `esempio vista=nome` | al rallentatore si apre nella vista indicata: `results`, `amplitudes`, `interference`, `spheres`, `matrix`, `bonds` |
 | `uscita` | i risultati dell’esempio che precede, uno per riga: etichetta e probabilità, come `00 1/2` o `1 0.0625` |
+| `figura nome=macchina` | figura animata; il contenuto è la didascalia. I nomi sono in `site/assets/figures/index.mjs` |
 | `esperimento nome=bb84` | pulsante che apre l’esperimento |
 
 I risultati si scrivono sempre, tranne quando sono troppi per essere letti.

@@ -94,6 +94,223 @@ export default {
   // common/theme-button.mjs
   'Tema scuro': 'Dark theme',
   'Tema chiaro': 'Light theme',
+  // figures/adder.mjs
+  'Un semisommatore composto da una porta XOR e da una porta AND':
+    'A half adder made of an XOR gate and an AND gate',
+  Somma: 'Sum',
+  Riporto: 'Carry',
+  'Con a = {0} e b = {1} la porta XOR dà la cifra {2} e la porta AND dà il riporto {3}: la somma in base due è {4}{5}.':
+    'With a = {0} and b = {1} the XOR gate gives the digit {2} and the AND gate gives the carry {3}: the sum in base two is {4}{5}.',
+  // figures/automaton.mjs
+  'Un automa a tre stati che riconosce i multipli di 3 scritti in base due':
+    'An automaton with three states that recognizes the multiples of 3 written in base two',
+  'Resto 0: accettazione': 'Remainder 0: accepting',
+  'Parola letta': 'Word read',
+  'L’automa parte dallo stato 0 e legge la parola 10010, cioè 18, una cifra alla volta.':
+    'The automaton starts from the state 0 and reads the word 10010, that is 18, one digit at a time.',
+  'Letta la cifra {0}, il numero diventa {1} e lo stato è {2}, il resto della divisione per 3.':
+    'After the digit {0} the number becomes {1} and the state is {2}, the remainder of the division by 3.',
+  ' La parola è accettata: 18 è un multiplo di 3.': ' The word is accepted: 18 is a multiple of 3.',
+  // figures/candidates.mjs
+  'Le sette stringhe possibili e quelle escluse da ciascuna lettura':
+    'The seven possible strings and those that each reading excludes',
+  'Stringhe s ancora possibili': 'Strings s still possible',
+  'Prima delle letture sono possibili sette stringhe, tutte tranne quella nulla.':
+    'Before the readings seven strings are possible, all of them except the null one.',
+  'La lettura y = {0} impone s · y = 0: restano {1}.':
+    'The reading y = {0} requires s · y = 0: the strings left are {1}.',
+  'La lettura y = {0} impone s · y = 0: resta soltanto {1}, che è la stringa cercata.':
+    'The reading y = {0} requires s · y = 0: only {1} is left, and it is the string we are looking for.',
+  // figures/channel.mjs
+  Sorgente: 'Source',
+  Codificatore: 'Encoder',
+  Canale: 'Channel',
+  Decodificatore: 'Decoder',
+  Destinazione: 'Destination',
+  'Lo schema di una comunicazione, dalla sorgente alla destinazione attraverso un canale disturbato':
+    'The scheme of a communication, from the source to the destination through a noisy channel',
+  Rumore: 'Noise',
+  'La sorgente produce un bit, di valore 1.': 'The source produces a bit, whose value is 1.',
+  'Il codificatore aggiunge ridondanza: ripete il bit tre volte.':
+    'The encoder adds redundancy: it repeats the bit three times.',
+  'Il canale altera una delle copie. Il destinatario ignora se sia accaduto e quale copia sia stata colpita.':
+    'The channel alters one of the copies. The receiver does not know whether this has happened, nor which copy was hit.',
+  'Il decodificatore riceve 101 e decide a maggioranza: un solo errore su tre copie viene corretto.':
+    'The decoder receives 101 and decides by majority: a single error in three copies is corrected.',
+  'La destinazione riceve il valore originario. Il prezzo è la velocità, ridotta a un terzo; Shannon dimostrò che esistono codici molto più economici.':
+    'The destination receives the original value. The price is the rate, reduced to one third; Shannon proved that far more economical codes exist.',
+  // figures/collisions.mjs
+  'Gli otto ingressi della funzione e i valori scoperti con una interrogazione alla volta':
+    'The eight inputs of the function and the values found with one query at a time',
+  'Gli otto ingressi sono ripartiti in quattro coppie, ma chi interroga la funzione ignora quali siano.':
+    'The eight inputs are divided into four pairs, which are unknown to whoever queries the function.',
+  'Interrogazione {0}: f({1}) = {2}.': 'Query {0}: f({1}) = {2}.',
+  ' Nessun valore si è ancora ripetuto, e si può soltanto escludere che s sia la differenza fra due degli ingressi esaminati.':
+    ' No value has been repeated yet, and all that can be excluded is that s is the difference of two of the inputs examined.',
+  ' Il valore era già comparso per l’ingresso 000: la collisione rivela la stringa.':
+    ' The value had already appeared for the input 000: the collision reveals the string.',
+  // figures/diagonal.mjs
+  T: 'H',
+  C: 'R',
+  'Una tabella delle macchine e la riga ottenuta invertendo la diagonale':
+    'A table of the machines and the row obtained by inverting the diagonal',
+  'T: la macchina termina': 'H: the machine halts',
+  'C: continua per sempre': 'R: it runs for ever',
+  Diagonale: 'Diagonal',
+  'Macchina D': 'Machine D',
+  'Si supponga che un procedimento sappia riempire la tabella: la casella in riga i e colonna j dice se la macchina Mi termina quando riceve la descrizione di Mj.':
+    'Suppose that a procedure can fill the table: the cell in row i and column j says whether the machine Mi halts when it is given the description of Mj.',
+  'La diagonale raccoglie il comportamento di ciascuna macchina sulla propria descrizione.':
+    'The diagonal collects the behaviour of each machine on its own description.',
+  'Con quel procedimento si potrebbe costruire una macchina D che, ricevuta la descrizione di Mi, faccia l’opposto di ciò che fa Mi.':
+    'With that procedure one could build a machine D that, given the description of Mi, does the opposite of what Mi does.',
+  'La riga di D differisce dalla prima riga nella prima casella, dalla seconda nella seconda, e così di seguito: D non compare nella tabella.':
+    'The row of D differs from the first row in the first cell, from the second in the second, and so on: D does not appear in the table.',
+  'Poiché la tabella comprende per ipotesi tutte le macchine, D non può esistere, e con essa non può esistere il procedimento supposto.':
+    'Since by hypothesis the table contains all the machines, D cannot exist, and neither can the procedure that was supposed.',
+  // figures/entropy.mjs
+  'L’entropia di una moneta in funzione della probabilità di testa':
+    'The entropy of a coin as a function of the probability of heads',
+  'Probabilità di testa': 'Probability of heads',
+  'Entropia, in bit': 'Entropy, in bits',
+  'Con una moneta equa ogni lancio fornisce un bit di informazione, il massimo possibile per due risultati.':
+    'With a fair coin every toss gives one bit of information, the greatest amount that two results allow.',
+  'Quando il risultato è certo l’entropia è nulla: l’esito non comunica niente che non si sapesse già.':
+    'When the result is certain the entropy is zero: the outcome says nothing that was not already known.',
+  'Se testa ha probabilità {0} l’entropia scende a {1} bit: una lunga serie di lanci si può descrivere con altrettanti bit per lancio.':
+    'If heads has probability {0} the entropy falls to {1} bits: a long series of tosses can be described with that many bits per toss.',
+  // figures/erasure.mjs
+  'Una particella in una scatola, un setto e un pistone che la riporta a sinistra':
+    'A particle in a box, a partition and a piston that brings it back to the left',
+  Setto: 'Partition',
+  Pistone: 'Piston',
+  'Calore: almeno kT ln 2': 'Heat: at least kT ln 2',
+  'La particella si trova a sinistra o a destra del setto, e la sua posizione rappresenta un bit, di valore 0 oppure 1. Qui vale 1.':
+    'The particle lies on the left or on the right of the partition, and its position represents a bit, of value 0 or 1. Here it is 1.',
+  'Rimosso il setto, la particella può muoversi in tutta la scatola: il valore precedente è perduto.':
+    'Once the partition is removed, the particle can move in the whole box: the previous value is lost.',
+  'Il pistone comprime il volume fino alla metà sinistra. Il lavoro compiuto, che a temperatura costante è almeno kT ln 2, viene ceduto all’ambiente come calore.':
+    'The piston compresses the volume into the left half. The work done, which at constant temperature is at least kT ln 2, is given to the environment as heat.',
+  'Rimesso il setto e ritirato il pistone, il bit vale 0 qualunque fosse il valore iniziale: due stati diversi hanno avuto lo stesso esito, e l’operazione è irreversibile.':
+    'With the partition back in place and the piston withdrawn, the bit is 0 whatever its initial value was: two different states have had the same outcome, and the operation is irreversible.',
+  // figures/growth.mjs
+  'Il numero delle operazioni al crescere dell’ingresso, per tre leggi di crescita':
+    'The number of operations as the input grows, for three laws of growth',
+  'Dimensione dell’ingresso': 'Size of the input',
+  'Con un ingresso di dimensione {0} i tre costi valgono {1}, {2} e {3} operazioni.':
+    'With an input of size {0} the three costs are {1}, {2} and {3} operations.',
+  'A un miliardo di operazioni al secondo, un ingresso di dimensione 100 richiede 10 microsecondi con la legge n² e circa quaranta mila miliardi di anni con la legge 2ⁿ.':
+    'At a billion operations per second, an input of size 100 takes 10 microseconds with the law n² and about forty trillion years with the law 2ⁿ.',
+  // figures/oracle.mjs
+  'Un oracolo interrogato con un ingresso alla volta e con una sovrapposizione':
+    'An oracle queried with one input at a time and with a superposition',
+  Oracolo: 'Oracle',
+  'L’oracolo riceve un ingresso x e restituisce la coppia formata da x e da f(x), qui la congiunzione delle due cifre.':
+    'The oracle receives an input x and returns the pair formed by x and f(x), here the conjunction of the two digits.',
+  'Un procedimento classico lo interroga con un ingresso per volta: per x = 01 ottiene f(x) = 0.':
+    'A classical procedure queries it with one input at a time: for x = 01 it obtains f(x) = 0.',
+  'Un’altra interrogazione, con x = 11, dà f(x) = 1. Ogni valore richiede una consultazione.':
+    'Another query, with x = 11, gives f(x) = 1. Every value requires a query.',
+  'Un procedimento quantistico può interrogarlo con la sovrapposizione dei quattro ingressi: lo stato in uscita contiene le quattro coppie.':
+    'A quantum procedure can query it with the superposition of the four inputs: the state that comes out contains the four pairs.',
+  'La misura ne conserva una sola, estratta a caso. L’informazione su tutti i valori si perde, se prima non si fanno interferire i termini.':
+    'The measurement keeps only one of them, drawn at random. The information about all the values is lost, unless the terms are first made to interfere.',
+  // figures/pad.mjs
+  'Messaggio, chiave e cifrato come tre righe di bit': 'Message, key and ciphertext as three rows of bits',
+  Messaggio: 'Message',
+  Chiave: 'Key',
+  Cifrato: 'Ciphertext',
+  'Il messaggio è una stringa di otto bit.': 'The message is a string of eight bits.',
+  'La chiave è una stringa della stessa lunghezza, scelta a caso e usata una volta sola.':
+    'The key is a string of the same length, chosen at random and used only once.',
+  'Il cifrato è lo XOR delle due righe, bit per bit. Chi possiede la chiave lo somma di nuovo e ritrova il messaggio.':
+    'The ciphertext is the XOR of the two rows, bit by bit. Whoever has the key adds it again and recovers the message.',
+  'Chi intercetta il solo cifrato può immaginare una chiave diversa, altrettanto probabile, che lo trasforma in un altro messaggio: il cifrato è compatibile con tutti i messaggi di quella lunghezza.':
+    'Whoever intercepts the ciphertext alone can imagine a different key, equally likely, that turns it into another message: the ciphertext is compatible with every message of that length.',
+  // figures/player.mjs
+  Indietro: 'Back',
+  Passo: 'Step',
+  Pausa: 'Pause',
+  Ricomincia: 'Start again',
+  Avvia: 'Play',
+  // figures/signs.mjs
+  'Le otto ampiezze del registro durante l’algoritmo di Bernstein e Vazirani':
+    'The eight amplitudes of the register during the algorithm of Bernstein and Vazirani',
+  'Ampiezza positiva': 'Positive amplitude',
+  'Ampiezza negativa': 'Negative amplitude',
+  'Dopo le prime porte di Hadamard le otto ampiezze sono uguali, e una misura darebbe ogni stringa con la stessa probabilità.':
+    'After the first Hadamard gates the eight amplitudes are equal, and a measurement would give every string with the same probability.',
+  'L’oracolo cambia il segno delle ampiezze per le quali s · x = 1. I moduli restano uguali, e con essi le probabilità.':
+    'The oracle changes the sign of the amplitudes for which s · x = 1. The moduli stay the same, and so do the probabilities.',
+  'La porta di Hadamard sul primo qubit somma e sottrae le ampiezze delle etichette che differiscono per la prima cifra: metà di esse si annulla.':
+    'The Hadamard gate on the first qubit adds and subtracts the amplitudes of the labels that differ in the first digit: half of them vanish.',
+  'La porta sul secondo qubit compie la stessa operazione sulla cifra centrale e concentra lo stato su due etichette.':
+    'The gate on the second qubit does the same with the middle digit and concentrates the state on two labels.',
+  'La terza porta lascia una sola ampiezza diversa da zero, uguale a 1: la misura restituisce la stringa 101 con certezza.':
+    'The third gate leaves a single amplitude different from zero, equal to 1: the measurement returns the string 101 with certainty.',
+  // figures/terraces.mjs
+  'I quattro livelli della gerarchia di Chomsky': 'The four levels of the Chomsky hierarchy',
+  'Ogni livello contiene quelli superiori: una macchina più potente riconosce tutti i linguaggi delle macchine più semplici.':
+    'Every level contains those above it: a more powerful machine recognizes all the languages of the simpler ones.',
+  Regolari: 'Regular',
+  'Automa finito': 'Finite automaton',
+  'I linguaggi regolari sono riconosciuti da un automa finito, la cui memoria si riduce allo stato in cui si trova.':
+    'The regular languages are recognized by a finite automaton, whose only memory is the state in which it is.',
+  'Liberi dal contesto': 'Context-free',
+  'Automa a pila': 'Pushdown automaton',
+  'Aggiungendo una pila si riconoscono i linguaggi liberi dal contesto, come quello delle parentesi bilanciate.':
+    'By adding a stack one recognizes the context-free languages, such as that of balanced brackets.',
+  'Dipendenti dal contesto': 'Context-sensitive',
+  'Nastro limitato': 'Bounded tape',
+  'I linguaggi dipendenti dal contesto richiedono un nastro di lunghezza proporzionale a quella dell’ingresso.':
+    'The context-sensitive languages require a tape whose length is proportional to that of the input.',
+  'Ricorsivamente enumerabili': 'Recursively enumerable',
+  'Macchina di Turing': 'Turing machine',
+  'Una macchina di Turing, con un nastro illimitato, riconosce i linguaggi ricorsivamente enumerabili. Oltre questo livello non si conosce alcun procedimento effettivo.':
+    'A Turing machine, with an unlimited tape, recognizes the recursively enumerable languages. Beyond this level no effective procedure is known.',
+  'Le classi di complessità P, NP, PSPACE ed EXP': 'The complexity classes P, NP, PSPACE and EXP',
+  'Le quattro classi sono contenute l’una nell’altra. È dimostrato che P è diversa da EXP, sicché almeno una delle inclusioni è propria, ma non si sa quale.':
+    'The four classes are contained in one another. P is known to be different from EXP, so that at least one of the inclusions is proper; which one is unknown.',
+  'Tempo polinomiale': 'Polynomial time',
+  'P raccoglie i problemi risolubili in tempo polinomiale, come la ricerca di un cammino in un grafo o il test di primalità.':
+    'P collects the problems that can be solved in polynomial time, such as finding a path in a graph or testing whether a number is prime.',
+  'Soluzioni verificabili': 'Verifiable solutions',
+  'In NP una soluzione proposta si verifica in tempo polinomiale: vi appartengono la soddisfacibilità delle formule e la fattorizzazione.':
+    'In NP a proposed solution is verified in polynomial time: the satisfiability of formulas and factoring belong to it.',
+  'Memoria polinomiale': 'Polynomial memory',
+  'PSPACE limita la memoria e lascia libero il tempo: comprende la ricerca di una strategia vincente in molti giochi.':
+    'PSPACE bounds the memory and leaves the time free: it includes the search for a winning strategy in many games.',
+  'Tempo esponenziale': 'Exponential time',
+  'EXP ammette un tempo esponenziale, sufficiente a esaminare tutte le configurazioni di una memoria polinomiale.':
+    'EXP allows exponential time, enough to examine all the configurations of a polynomial memory.',
+  'Le classi P, BPP, BQP e PSPACE': 'The classes P, BPP, BQP and PSPACE',
+  'Le quattro classi della relazione (1), dalla più ristretta alla più ampia. Di nessuna inclusione si sa dimostrare che sia propria.':
+    'The four classes of relation (1), from the narrowest to the widest. None of the inclusions has been proved to be proper.',
+  Deterministico: 'Deterministic',
+  'P: tempo polinomiale, senza ricorso al caso.': 'P: polynomial time, without any use of chance.',
+  Probabilistico: 'Probabilistic',
+  'BPP: la macchina può estrarre bit a caso e sbagliare con probabilità limitata. Si congettura che coincida con P.':
+    'BPP: the machine can draw random bits and be wrong with bounded probability. It is conjectured to coincide with P.',
+  Quantistico: 'Quantum',
+  'BQP: un calcolatore quantistico simula ogni calcolo probabilistico e, secondo le congetture correnti, risolve problemi che un calcolatore classico non può affrontare.':
+    'BQP: a quantum computer simulates every probabilistic computation and, according to current conjectures, solves problems that are out of reach for a classical one.',
+  'PSPACE: le probabilità di un circuito quantistico si calcolano sommando un cammino alla volta, con poca memoria e molto tempo.':
+    'PSPACE: the probabilities of a quantum circuit are calculated by adding one path at a time, with little memory and much time.',
+  // figures/turing.mjs
+  'si sposta a sinistra': 'moves left',
+  'resta ferma': 'stays where it is',
+  'si sposta a destra': 'moves right',
+  'Il nastro contiene il numero 1011. La testina si trova sulla prima cifra e la macchina è nello stato A.':
+    'The tape contains the number 1011. The head is on the first digit and the machine is in the state A.',
+  'Nello stato {0} la macchina legge {1}, scrive {2}, {3} e passa allo stato {4}.':
+    'In the state {0} the machine reads {1}, writes {2}, {3} and goes to the state {4}.',
+  ' Il nastro contiene ora 1100, il successore di 1011, e il calcolo termina.':
+    ' The tape now contains 1100, the successor of 1011, and the computation ends.',
+  'Una macchina di Turing con il nastro, la testina e la tabella delle regole':
+    'A Turing machine with its tape, its head and the table of the rules',
+  'Testina e stato': 'Head and state',
+  Nastro: 'Tape',
+  Regole: 'Rules',
   // lab/experiments/bb84.mjs
   'Prime trasmissioni': 'First transmissions',
   'Le prime sedici trasmissioni': 'The first sixteen transmissions',
@@ -273,6 +490,11 @@ export default {
   Verifica: 'Check',
   Esempi: 'Examples',
   // lab/modules.mjs
+  Fondamenti: 'Foundations',
+  'I fondamenti classici': 'The classical foundations',
+  'Macchine, linguaggi, complessità, informazione.': 'Machines, languages, complexity, information.',
+  'La teoria classica del calcolo da cui muove quella quantistica: la macchina di Turing e i suoi limiti, i circuiti e il costo dell’irreversibilità, le classi di complessità, l’entropia e il segreto.':
+    'The classical theory of computation, from which the quantum one moves: the Turing machine and its limits, circuits and the cost of irreversibility, complexity classes, entropy and secrecy.',
   Fenomeni: 'Phenomena',
   'Dai fenomeni al qubit': 'From phenomena to the qubit',
   'Onde, cammini e ambiente.': 'Waves, paths and environment.',
@@ -343,7 +565,6 @@ export default {
   'Collegamento copiato: apre questo programma.': 'Link copied: it opens this program.',
   'Il collegamento è nella barra degli indirizzi.': 'The link is in the address bar.',
   // lab/page/steps.mjs
-  Pausa: 'Pause',
   'Passo {0} di {1}. ': 'Step {0} of {1}. ',
   'Segui l’esito {0}': 'Follow outcome {0}',
   // lab/page/story.mjs

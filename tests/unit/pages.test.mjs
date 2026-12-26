@@ -119,11 +119,11 @@ test('le quantità dichiarate sono quelle dei contenuti', () => {
       count.exercises += blocks.filter(block => block.kind === 'exercise').length;
     } else count.examples += blocks.filter(block => block.kind === 'example').length;
   }
-  assert.ok(read('index.html').includes(`${count.lessons} lezioni in otto moduli`), String(count.lessons));
-  assert.equal(MODULES.length, 8);
+  assert.ok(read('index.html').includes(`${count.lessons} lezioni in nove moduli`), String(count.lessons));
+  assert.equal(MODULES.length, 9);
   assert.ok(
     read('README.md').includes(
-      `${count.lessons} lezioni in otto moduli, con ${count.exercises} esercizi e ${count.examples} esempi`,
+      `${count.lessons} lezioni in nove moduli, con ${count.exercises} esercizi e ${count.examples} esempi`,
     ),
     JSON.stringify(count),
   );

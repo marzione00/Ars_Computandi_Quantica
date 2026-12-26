@@ -81,6 +81,35 @@ def frame(drawn):
 DASH = {'stroke_dasharray': '1.5 2'}
 
 
+def nastro():
+    s = Scene(centre=(32, 38))
+    # The tape, with some cells written, and the head above one of them.
+    for i, fill in enumerate((MID, LIT, MID, LIT, LIT, MID)):
+        s.box(-27 + 9 * i, -5, -4, 9, 10, 4, top=fill)
+    s.path([(-4, 0, 1), (0, -4, 11), (4, 0, 11)], fill=CYAN)
+    s.box(-6, -6, 11, 12, 12, 9, top=CYAN)
+    return s
+
+
+def automa():
+    s = Scene(centre=(32, 34))
+    places = [(-13, -13), (13, -13), (0, 13)]
+    for (x, y), (u, v) in zip(places, places[1:] + places[:1], strict=True):
+        s.arrow((x, y, 0), (x + (u - x) * 0.62, y + (v - y) * 0.62, 0), size=4, stroke='#618b8b')
+    for (x, y), fill in zip(places, (LIT, MID, MID), strict=True):
+        s.ring(x, y, 0, 8, fill=DARK)
+        s.ring(x, y, 5, 8, fill=fill)
+    return s
+
+
+def crescita():
+    s = Scene(centre=(32, 42))
+    s.box(-20, -8, -3, 40, 16, 3, top=LOW)
+    for i, (h, fill) in enumerate(((3, MID), (7, MID), (15, HIGH), (31, LIT))):
+        s.box(-18 + 9.5 * i, -5, 0, 7.5, 10, h, top=fill)
+    return s
+
+
 def fenditure():
     s = Scene(centre=(32, 40))
     # The screen with its bands, behind.
@@ -408,6 +437,9 @@ NAMES = [
     'teletrasporto',
     'scudo',
     'codici',
+    'nastro',
+    'automa',
+    'crescita',
     'reticolo',
     'orologio',
     'equazioni',
