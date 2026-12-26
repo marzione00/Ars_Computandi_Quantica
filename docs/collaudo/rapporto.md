@@ -14,6 +14,7 @@ Verifica del 26 dicembre 2026, con Node.js, Python e Chromium in Linux.
 | Accessibilità | `tests/browser/accessibility.py`: axe-core 4.14.1 in 19 situazioni, due temi e due larghezze, senza violazioni; schede, passi ed editor con la tastiera. |
 | Sicurezza | `tests/browser/attacks.py`: testo ostile, 11 valori in cinque parti dell’indirizzo, cornici, script modificati. |
 | Uso senza rete | `tests/browser/offline.py`, su HTTPS locale: apertura senza rete dopo la prima visita, copie alterate sostituite, passaggio a una versione nuova. |
+| Sito pubblicato | Controlli e pubblicazione su GitHub riusciti; la pagina di ingresso e una lezione si aprono dall’indirizzo pubblico. |
 | Integrità | SHA-256 di 163 file pubblicati e SRI di 56 risorse locali verificati. |
 
 ## Difetti trovati e corretti durante il collaudo
@@ -25,7 +26,7 @@ Verifica del 26 dicembre 2026, con Node.js, Python e Chromium in Linux.
 ## Limiti noti e parti non verificate
 
 - Firefox, Safari e dispositivi veri: i passi sono nel [protocollo](protocollo.md).
-- Il sito pubblicato: le prove sono state eseguite su un server locale. La pubblicazione richiede l’impostazione descritta in [Pubblicazione e controlli](../pubblicazione.md).
+- Le suite del browser sul sito pubblicato: sono state eseguite su un server locale con gli stessi file.
 - La lettura dei file scaricati con Qiskit.
 - I collegamenti alle slide e alle altre pagine esterne.
 - axe-core decide soltanto una parte dei criteri di accessibilità.
