@@ -2,7 +2,7 @@
 titolo: Autovalori e teorema spettrale
 obiettivo: Dimostrare che ogni matrice hermitiana possiede una base ortonormale di autovettori, e servirsene per scomporre un moto in oscillazioni indipendenti.
 simbolo: matrice
-fonti: A.-L. Cauchy, Sur l’équation à l’aide de laquelle on détermine les inégalités séculaires des mouvements des planètes, 1829 | C. G. J. Jacobi, Über ein leichtes Verfahren die in der Theorie der Säcularstörungen vorkommenden Gleichungen numerisch aufzulösen, 1846 | C. Hermite, Remarque sur un théorème de M. Cauchy, 1855 | D. Hilbert, Grundzüge einer allgemeinen Theorie der linearen Integralgleichungen, 1904 | J. von Neumann, Allgemeine Eigenwerttheorie Hermitescher Funktionaloperatoren, 1930 | J. G. F. Francis, The QR Transformation, 1961 | T. Hawkins, Cauchy and the Spectral Theory of Matrices, 1975 | G. H. Golub, H. A. van der Vorst, Eigenvalue Computation in the 20th Century, 2000 | G. Golub, F. Uhlig, The QR Algorithm: 50 Years Later, 2009
+fonti: A.-L. Cauchy, Sur l’équation à l’aide de laquelle on détermine les inégalités séculaires des mouvements des planètes, 1829 | C. G. J. Jacobi, Über ein leichtes Verfahren die in der Theorie der Säcularstörungen vorkommenden Gleichungen numerisch aufzulösen, 1846 | C. Hermite, Remarque sur un théorème de M. Cauchy, 1855 | D. Hilbert, Grundzüge einer allgemeinen Theorie der linearen Integralgleichungen, 1904 | J. von Neumann, Allgemeine Eigenwerttheorie Hermitescher Funktionaloperatoren, 1930 | J. G. F. Francis, The QR Transformation, 1961 | T. Hawkins, Cauchy and the Spectral Theory of Matrices, 1975 | G. H. Golub, H. A. van der Vorst, Eigenvalue Computation in the 20th Century, 2000 | G. Golub, F. Uhlig, The QR Algorithm: 50 Years Later, 2009 | Lay, §§5.1–5.3, 5.8, 7.1
 ---
 Un sistema composto di parti che si influenzano a vicenda è descritto da equazioni accoppiate, nelle quali la variazione di ciascuna grandezza dipende anche dalle altre. Nel Settecento la questione si presentò per i pianeti, le cui orbite si deformano lentamente per effetto dell’attrazione reciproca, e si trovò che un cambiamento di variabili riduce il sistema a equazioni indipendenti, purché si sappia risolvere una certa equazione algebrica, detta secolare dal nome di quelle variazioni lente. Nel 1829 Augustin-Louis Cauchy dimostrò che per una matrice reale e simmetrica le soluzioni sono tutte reali, in una memoria che porta nel titolo i moti dei pianeti e tratta la classificazione delle superfici di secondo grado; nel 1855 Charles Hermite estese il risultato alle matrici complesse che hanno preso il suo nome. Il termine *Eigenwert*, che l’italiano rende con autovalore, risale a David Hilbert, il quale lo adoperò nel 1904 per le equazioni integrali, e fra il 1927 e il 1930 John von Neumann portò il teorema alla generalità richiesta dalla meccanica quantistica.
 
@@ -44,7 +44,9 @@ Il determinante di $A - \lambda I$ è un polinomio di grado $n$, se $n$ è l’o
 
 $$S = \pmatrix{1 & 1 \\ 0 & 1}$$
 
-ha il solo autovalore 1, e il solo autovettore, a meno di un fattore, è il primo vettore della base: con gli autovettori di $S$ il piano non si può generare. Resta da stabilire quale proprietà di una matrice assicuri che gli autovettori siano in numero sufficiente.
+ha il solo autovalore 1, e il solo autovettore, a meno di un fattore, è il primo vettore della base: con gli autovettori di $S$ il piano non si può generare.
+
+Una prima condizione sufficiente riguarda gli autovalori. Autovettori relativi ad autovalori diversi sono sempre linearmente indipendenti: se una loro combinazione fosse nulla, si potrebbe scegliere quella con il minor numero di termini, applicarle la matrice e sottrarne la combinazione stessa moltiplicata per uno degli autovalori, ottenendo una combinazione nulla ancora più breve. Una matrice con $n$ autovalori distinti possiede quindi una base di autovettori, che può essere obliqua. Quando qualche autovalore si ripete la condizione non basta più, e resta da stabilire quale proprietà di una matrice assicuri che gli autovettori siano in numero sufficiente.
 
 ## Valori reali, vettori ortogonali {#hermitiane}
 
@@ -88,7 +90,7 @@ Per verificarle basta applicare i due membri a ciascun vettore della base, sul q
 
 $$A = V D V^\dagger,$$
 
-dove $D$ è la matrice diagonale degli autovalori e $V$ ha per colonne gli autovettori, ed è quindi unitaria. Letta da destra a sinistra la (10) descrive tre operazioni successive: $V^\dagger$ fornisce le componenti nella base degli autovettori, $D$ moltiplica ciascuna per il proprio autovalore, $V$ torna alla base di partenza.
+dove $D$ è la matrice diagonale degli autovalori e $V$ ha per colonne gli autovettori, ed è quindi unitaria. Letta da destra a sinistra la (10) descrive tre operazioni successive: $V^\dagger$ fornisce le componenti nella base degli autovettori, $D$ moltiplica ciascuna per il proprio autovalore, $V$ torna alla base di partenza. Se ne traggono due conseguenze. Una matrice con una base ortonormale di autovettori e autovalori reali coincide con la propria aggiunta, poiché $(VDV^\dagger)^\dagger = VDV^\dagger$, e il teorema si può dunque invertire. Il determinante di $A - \lambda I$ è inoltre uguale a quello di $D - \lambda I$, cioè al prodotto dei fattori $\lambda_k - \lambda$: ogni autovalore è radice dell’equazione caratteristica tante volte quanti sono gli autovettori indipendenti che gli corrispondono.
 
 Su un qubit la decomposizione diventa un circuito. La matrice
 
