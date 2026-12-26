@@ -1,7 +1,7 @@
 ---
 titolo: Il corpo nero e la costante di Planck
 obiettivo: Ricostruire l’origine della formula di Planck e discutere che cosa significhi attribuire una scoperta a una data e a una persona.
-simbolo: onda
+simbolo: spettro
 fonti: G. Kirchhoff, Über das Verhältniss zwischen dem Emissionsvermögen und dem Absorptionsvermögen der Körper für Wärme und Licht, 1860 | Lord Rayleigh, Remarks upon the Law of Complete Radiation, 1900 | M. Planck, Zur Theorie des Gesetzes der Energieverteilung im Normalspectrum, 1900 | H. Rubens, F. Kurlbaum, On the Heat-Radiation of Long Wave-Length Emitted by Black Bodies at Different Temperatures, 1901 | A. Einstein, Zur Theorie der Lichterzeugung und Lichtabsorption, 1906 | M. J. Klein, Max Planck and the Beginnings of the Quantum Theory, 1962 | T. S. Kuhn, The Historical Structure of Scientific Discovery, 1962 | T. S. Kuhn, Black-Body Theory and the Quantum Discontinuity, 1978 | J. D. Norton, The Logical Inconsistency of the Old Quantum Theory of Black Body Radiation, 1987 | J. D. Norton, The Determination of Theory by Evidence, 1993 | O. Darrigol, The Historians’ Disagreements over the Meaning of Planck’s Quantum, 2001 | D. Hoffmann, On the Experimental Context of Planck’s Foundation of Quantum Theory, 2001 | A. Duncan, M. Janssen, Quantization Conditions, 2020
 ---
 La teoria cinetica, esposta nella lezione precedente, aveva ricondotto il calore al moto disordinato delle molecole, e la probabilità vi interveniva come espressione di una conoscenza incompleta. Un corpo caldo scambia però energia anche con la luce, e intorno alla metà dell’Ottocento rimaneva da stabilire se la radiazione possedesse, al pari di un gas, uno stato di equilibrio descrivibile in termini generali. La questione apparteneva alla termodinamica e sembrava estranea alla costituzione della materia. La sua soluzione condusse, nell’arco di quarant’anni, alla prima costante della teoria quantistica, e il modo in cui vi condusse è ancora oggetto di discussione fra gli storici. Questa lezione segue entrambe le vicende, quella della formula e quella della sua interpretazione.
@@ -68,6 +68,11 @@ La densità di energia, in unità proporzionali al cubo della temperatura. Le tr
 
 La formula nacque pertanto come interpolazione fra due comportamenti noti. La tabella precedente mostra che un’espressione differente, quella di Lummer ed Eugen Jahnke, rappresentava i dati altrettanto bene, e Rubens e Kurlbaum motivarono la preferenza per Planck con la maggiore semplicità. Il caso illustra una condizione che i filosofi della scienza chiamano sottodeterminazione: un insieme finito di misure, ciascuna con il proprio errore, è compatibile con più leggi, e la scelta richiede criteri ulteriori. La semplicità è uno di questi, e da sola non assicura la verità della legge prescelta. Per Planck la formula conservava il carattere di una congettura fortunata finché non se ne fosse trovata la ragione.
 
+L’esperimento confronta le tre leggi a una temperatura qualsiasi.
+
+```esperimento nome=radiazione
+```
+
 ## Il calcolo di dicembre {#dicembre}
 
 La ragione fu cercata nel metodo che Planck aveva fino ad allora evitato. Boltzmann aveva identificato l’entropia di uno stato con il logaritmo del numero $W$ delle configurazioni microscopiche che lo realizzano, $S = k \ln W$, e per eseguire il conteggio aveva talvolta diviso l’energia in parti finite, da rendere infinitamente piccole alla fine del calcolo. Nella comunicazione del 14 dicembre 1900 Planck considera $N$ risonatori della stessa frequenza, che possiedono insieme un’energia composta di $P$ elementi uguali di grandezza $\varepsilon$. Ogni ripartizione degli elementi fra i risonatori è una **complessione**, e il loro numero è
@@ -110,6 +115,8 @@ I manuali indicano spesso nel 14 dicembre 1900 la nascita della teoria quantisti
 | Thomas Kuhn, 1978 | l’energia resta continua; la discontinuità è introdotta da Einstein e da Ehrenfest nel 1906 |
 | Allan Needell, 1980 | il comportamento del singolo risonatore è lasciato deliberatamente indeterminato |
 | Olivier Darrigol, 2001 | gli elementi di energia servono al conteggio, e non implicano una discontinuità fisica |
+
+La classificazione è quella proposta da Darrigol, e vi sfugge la posizione di Jochen Büttner, Jürgen Renn e Matthias Schemmel, secondo i quali è mal posta la domanda stessa se nel 1900 Planck avesse oltrepassato la fisica classica.
 
 La divergenza riguarda in parte i documenti e in parte il concetto stesso di scoperta. In un articolo del 1962 Kuhn aveva distinto le scoperte di un oggetto già previsto, che si lasciano datare, da quelle in cui l’osservazione precede i concetti necessari a descriverla: queste ultime comprendono sia il riconoscere *che* qualcosa esiste sia il comprendere *che cosa* sia, e si estendono perciò nel tempo e fra più persone. L’esempio che egli discute è l’ossigeno, isolato da Joseph Priestley e interpretato da Antoine Lavoisier. Applicata al quanto, la distinzione ordina i fatti in modo plausibile: nel 1899 compare la costante, nell’ottobre del 1900 la legge, in dicembre un calcolo che richiede elementi finiti, e soltanto in seguito il significato fisico di quella finitezza.
 

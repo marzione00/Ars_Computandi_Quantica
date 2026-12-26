@@ -1,0 +1,113 @@
+---
+titolo: The field and the wave
+obiettivo: Follow the theory of light from mechanical waves to the electromagnetic field and assess the role of decisive experiments.
+simbolo: campo
+fonti: C. Huygens, Traité de la lumière, 1690 | I. Newton, Opticks, 1704 | T. Young, On the Theory of Light and Colours, 1802 | A. Fresnel, Mémoire sur la diffraction de la lumière, 1819 | L. Foucault, Méthode générale pour mesurer la vitesse de la lumière dans l’air et les milieux transparents, 1850 | J. C. Maxwell, A Dynamical Theory of the Electromagnetic Field, 1865 | A. A. Michelson, E. W. Morley, On the Relative Motion of the Earth and the Luminiferous Ether, 1887 | A. Einstein, Zur Elektrodynamik bewegter Körper, 1905 | P. Duhem, La théorie physique, son objet et sa structure, 1906 | J. Worrall, Structural Realism: The Best of Both Worlds?, 1989
+---
+Mechanics describes localised bodies, each with a position and a momentum. In the course of the nineteenth century physics had to admit a second kind of entity, the field, which extends through the whole of space and whose state consists of a value for each point. The notions of interference and superposition, on which quantum computing rests, come from the study of fields. The lesson reconstructs their origin through the controversy on the nature of light, which also offers the most studied case of an experimental comparison between two theories.
+
+## Corpuscles and waves {#controversia}
+
+Christiaan Huygens presented to the Academy of Sciences of Paris in 1678, and published in 1690, a theory according to which light is a disturbance that propagates in a subtle medium, the ether, as sound does in air. Newton, in the *Opticks* of 1704, inclined towards a corpuscular composition, with arguments that still appear reasonable: waves go round obstacles, while an opaque body casts a sharp shadow. Throughout the eighteenth century Newton’s opinion prevailed, supported by his prestige and, to a greater extent, by the fact that the wave theory of the time provided no superior quantitative predictions.
+
+The principle that changed the situation was stated by Thomas Young between 1801 and 1803. When two waves reach the same point, their oscillations are added with their signs. If $\varphi$ is the difference of phase and each wave, alone, produces an intensity $I_0$, the total intensity is
+
+$$I = 2 I_0\,(1 + \cos\varphi).$$
+
+```figura nome=onde
+Two waves of equal amplitude and their sum. The intensity is proportional to the square of the amplitude.
+```
+
+Equation (1) takes values between $4I_0$ and zero. The second value distinguishes waves from corpuscles: by adding light to light one can obtain darkness. No sum of corpuscles, counted in positive numbers, produces the same effect, unless one attributes to them an interaction devised for the purpose. The term $\cos\varphi$ is called **interference**, and the reader will meet it again in module 1, where $\varphi$ will be the difference of phase between the two paths of a single particle.
+
+## The spot at the centre of the shadow {#macchia}
+
+In 1818 the Academy of Sciences announced a competition on diffraction, that is, on the deviation of light in the vicinity of edges. Augustin Fresnel presented a memoir in which the ideas of Huygens and of Young took mathematical form: every point of a wavefront behaves as a source, and the intensity at a point is computed by adding all the contributions with their phases. Among the judges sat Siméon-Denis Poisson, who favoured corpuscles, and who drew from the formulas a prediction that seemed absurd to him. The contributions coming from the edge of an opaque disc travel the same distance to every point of the axis, and arrive there in phase; at the centre of the shadow there should therefore appear a bright spot, as bright as if the disc were absent. François Arago carried out the test and found it. The prize was awarded to Fresnel in 1819.
+
+The episode is cited as an example of a condition that Popper would place at the centre of his philosophy: a theory gains credit when it makes a risky prediction, unexpected in the light of previous knowledge, and passes the test. The reconstruction is well founded, and requires a qualification. The report of the committee praised the measurements of the fringes and the formula that reproduced them, and left the question of the nature of light in suspense; the spot occupies a secondary place in it. The general conviction formed in the following decade, through the accumulation of results on polarisation that the rival theory explained only with additional hypotheses.
+
+## The crucial experiment {#cruciale}
+
+The two theories differed on a point accessible to measurement. Refraction, that is, the deviation of a ray that passes from air to water, requires that light accelerate in water if it is composed of corpuscles attracted by matter, and that it slow down if it is a wave. Arago proposed the comparison in 1838, and Léon Foucault carried it out in April 1850 with a rotating mirror: light is slower in water. Arago had announced the test as conclusive, and many contemporaries regarded it as such.
+
+In 1906 the physicist and historian Pierre Duhem used this case to deny that crucial experiments can exist in physics. His argument has two parts. The first concerns what is refuted. Foucault’s result contradicts the conjunction of many hypotheses: that light is composed of corpuscles, that they are attracted by matter according to a certain law, that the instrument works as supposed. Logic establishes that at least one is false, and does not indicate which. The second concerns what is confirmed. In geometry the refutation of a thesis proves its contrary, because the two exhaust the possibilities; a physicist can never be certain of having listed all the conceivable theories. Once Newton’s corpuscles are refuted, light could be a wave, or else something that no one has yet imagined.
+
+Later events proved Duhem right in a way that he could not foresee. The year before the publication of the book Einstein had proposed that light exchanges energy in discrete quantities, and some twenty years later physics would have a theory in which light is composed neither of waves nor of corpuscles in the nineteenth-century sense. Foucault’s experiment keeps its validity: it excludes Newton’s corpuscles, subject to attractive forces, and says nothing about light quanta. The thesis that hypotheses face experience as a group is today associated with the names of Duhem and of Willard Van Orman Quine, who in 1951 extended it to the whole of knowledge.
+
+## The electromagnetic field {#campo}
+
+Michael Faraday, who had no mathematical training, represented electric and magnetic actions by lines that fill the space between bodies, and attributed a physical reality to them. James Clerk Maxwell gave the idea the form of a system of equations, in three memoirs that appeared between 1856 and 1865. The second derived them from a mechanical model, composed of vortices and of spheres that roll between them; the third kept the equations and abandoned the model, treating the field as a quantity defined at every point, with its own energy.
+
+The equations imply that a variable electric field generates a magnetic field and vice versa, so that a disturbance moves away from its source with velocity
+
+$$c = \frac{1}{\sqrt{\varepsilon_0 \mu_0}},$$
+
+where $\varepsilon_0$ and $\mu_0$ are two constants determined by experiments on charges and currents. The value turned out to be close to the three hundred thousand kilometres per second measured for light. Maxwell concluded that light consists of undulations of the same medium that transmits electric and magnetic actions.
+
+```figura nome=campo
+An electromagnetic wave advancing to the right. The arrows show the value of the two fields at the points of the axis.
+```
+
+Heinrich Hertz produced and detected waves of this kind between 1886 and 1888. The convergence of two independent domains, optics and electromagnetism, was a more convincing proof than any single experiment, and follows the same pattern as the constants that Planck obtained from radiation. In the course of the same research Hertz noticed that ultraviolet light made it easier for a spark to pass between two conductors, a phenomenon that he recorded without explaining it. It was the photoelectric effect, from which the theory that he was confirming would receive its first refutation.
+
+## A wave without a medium {#etere}
+
+For Maxwell and his contemporaries a wave was necessarily the motion of something, and the ether remained indispensable. The Earth, travelling along its orbit, should have been crossing it, and the velocity of light should have appeared different in different directions. Albert Michelson, alone in 1881 and with Edward Morley in 1887, compared with an interferometer the travel times along two perpendicular arms, and found a difference much smaller than the one predicted. The instrument is the same that, with a single photon, realises an H gate followed by a phase and by a second H gate.
+
+In 1905 Einstein rebuilt kinematics on two postulates, the equivalence of reference systems in uniform motion and the constancy of the velocity of light, and observed that the ether became superfluous. The electromagnetic field ceased to be the state of a medium and became an autonomous entity. The story contains an indication of method that will concern quantum mechanics: Maxwell’s equations remained intact, while the answer to the question of what they described changed.
+
+In 1989 John Worrall examined this type of transition in connection with the debate on **scientific realism**, the thesis that the success of mature theories is explained by their truth, at least approximate. The best-known objection is historical, and was formulated by Larry Laudan in 1981: many successful theories rested on entities that are today held not to exist, and the ether is among the main ones. Worrall observed that Fresnel’s formulas for reflected and transmitted light, deduced from an elastic ether, are obtained unchanged from Maxwell’s equations, which make no use of that ether. What is preserved in the passage from one theory to the next would be the structure, that is, the relations between phenomena expressed by the mathematics, while the entities to which it is referred may be abandoned. The position, called structural realism, looks back to Poincaré, and quantum mechanics is its hardest test, since its structure is beyond discussion and its entities are controversial.
+
+## How many numbers describe a system {#gradi}
+
+The state of a particle is composed of six numbers, that of a field of infinitely many, one or more for every point. In a bounded volume the field can however be decomposed into elementary oscillations, the **modes**, each with a frequency of its own, and the state is reduced to the list of their amplitudes. The operation is the one that module 5 carries out with the Fourier transform.
+
+The superposition of classical waves and that of quantum states obey the same linear algebra, and this circumstance has led some to ask whether an optical computer, which adds classical waves, has the capabilities of a quantum one. The answer depends on the number of amplitudes.
+
+```figura nome=modi
+The amplitudes needed to describe a growing number of classical waves with two components, and of qubits.
+```
+
+A classical wave with two components, for example the two polarisations of light, is described by two amplitudes, just like a qubit. With $n$ waves the amplitudes are $2n$, because each wave keeps its own; with $n$ qubits they are $2^n$. A classical device can reproduce every interference of $n$ qubits by using $2^n$ modes, and the number of its components then grows exponentially. Interference is thus a phenomenon common to the two theories, and the difference lies in the way of composing systems, which module 2 expresses with the tensor product.
+
+## The classical counterpart {#classico}
+
+Duhem’s argument has a precise counterpart in the testing of programs. When a test fails, it proves that the conjunction of the hypotheses is false: the program, the compiler, the machine and the test itself are all possible culprits, and only further checks make it possible to locate the error. When the test succeeds, a single possibility of error among infinitely many is excluded. Edsger Dijkstra observed around 1970 that tests can show the presence of errors and never their absence, an asymmetry identical to the one that Popper had indicated between the refutation and the confirmation of a law.
+
+The resemblance extends to the notion of preservation of structure. Two programs that realise the same function with different data structures are equivalent for anyone who observes only inputs and outputs, and the relations between the operations survive the replacement of the entire internal realisation. Computer science calls interface what is preserved, and regards it as legitimate to ignore the rest. A structural realist takes a similar attitude towards theories; the critic replies that a program nevertheless has a definite realisation, and that physics intends to know that of nature.
+
+## Question: A refutation of Foucault? {#foucault}
+
+Light, according to present-day physics, exchanges energy in quanta. Say whether the experiment of 1850 was wrong, or whether its interpretation was.
+
+```risposta
+The result, a lower velocity in water, is correct and has been confirmed many times. The deduction that light is not composed of Newton’s corpuscles is equally valid, provided that the hypotheses on the force that they undergo at the boundary between the media are admitted.
+
+The error lies in the next step, from the falsity of one theory to the truth of the other. The step would be legitimate if the alternatives were only two. In 1850 the supposition was reasonable, since no one had conceived a third, and this is precisely Duhem’s observation: the list of available hypotheses reflects the state of research, and an experiment chooses within it.
+
+Note that light quanta have not restored Newton’s corpuscles. Quantum theory predicts for the velocity in water the same value as the wave theory.
+```
+
+## Question: The ether and the quantum state {#etere_stato}
+
+Some physicists maintain that asking what a state vector is made of is an error similar to that of those who asked what the medium of electromagnetic waves was made of. Set out the reasons for and against the analogy.
+
+```risposta
+In favour one may observe that in both cases the equations reached their final form before there was agreement on what they describe, and that the demand for a support derived from an image formed on ordinary experience. The abandonment of the ether shows that a question can be eliminated by the progress of a theory instead of receiving an answer.
+
+Against the analogy there is a difference of content. Once the ether was removed, there remained a field with a value at every point, measurable and endowed with energy, and the theory indicated clearly what existed. For the quantum state the situation is different: the state of $n$ particles is a function defined on a space of dimension $3n$, and the theory, in its ordinary formulation, assigns a special role to measurement without defining it. The ether was moreover eliminated by a new theory, which explained why it was superfluous, while those who today reject the question often propose to leave the theory as it is.
+
+The analogy thus shows that the question might prove ill posed, and does not prove that it is.
+```
+
+## Question: The disc and the prediction {#disco}
+
+The bright spot had been observed a century earlier by French astronomers, whose reports had been forgotten. Say whether this circumstance reduces the value of the evidence in favour of Fresnel.
+
+```risposta
+The answer depends on the theory of confirmation that one adopts. Those who regard temporal novelty as decisive, that is, that the fact be unknown when the prediction is formulated, should recognize that the earlier observation takes value away from the evidence.
+
+A second conception regards as relevant the novelty of use: a fact confirms a theory if it was not employed to construct it. Fresnel had fixed his formulas by studying straight edges, and the spot followed from them as a consequence that he had not foreseen. The fact that others had seen it earlier does not change the logical relation between the formulas and the phenomenon.
+
+The distinction also applies to Planck’s formula, whose agreement with the spectrum of the black body has little confirmatory value, since the formula had been constructed to obtain it, while the value of the elementary charge that followed from it was an independent proof.
+```
