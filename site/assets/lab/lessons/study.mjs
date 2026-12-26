@@ -250,6 +250,7 @@ export class Study {
     if (block.kind === 'title') return el('h3', { id: block.id }, block.text);
     if (block.kind === 'example') return this.example(block);
     if (block.kind === 'exercise') return this.exercise(block);
+    if (block.kind === 'question') return this.question(block);
     if (block.kind === 'figure') return this.figure(block);
     const open = () => this.openExperiment(block.name, true);
     return el('p', { class: 'tools' }, button(it`Apri l’esperimento`, open, { class: 'primary' }));
@@ -283,6 +284,24 @@ export class Study {
         button(it`Esegui`, () => this.openProgram(text, { how: 'run' }), { class: 'primary' }),
         button(it`Al rallentatore`, () => this.openProgram(text, { how: 'watch', view })),
       ),
+    );
+  }
+  /** A question to be answered in words: the reader compares the answer with the one that is given. */
+  question({ title, blocks, answer }) {
+    const place = el('div', { class: 'prose', role: 'status' });
+    const show = button(it`Mostra una risposta commentata`, () => {
+      const hidden = !place.childNodes.length;
+      place.replaceChildren(...(hidden ? [markup(answer)] : []));
+      show.textContent = hidden ? it`Nascondi la risposta` : it`Mostra una risposta commentata`;
+    });
+    return el(
+      'section',
+      { class: 'exercise' },
+      el('p', { class: 'eyebrow' }, it`Domanda`),
+      el('h3', {}, title),
+      blocks.map(one => this.block(one)),
+      el('div', { class: 'tools' }, show),
+      place,
     );
   }
   exercise(exercise) {

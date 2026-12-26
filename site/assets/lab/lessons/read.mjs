@@ -4,9 +4,11 @@
 //   { kind: 'example', text, expected }     expected: the lines «label probability» of the block «uscita»
 //   { kind: 'experiment', name }
 //   { kind: 'figure', name, text }            text: the caption
+//   { kind: 'question', id, title, blocks, answer }   answer: the text of the block «risposta»
 //   { kind: 'exercise', id, title, blocks, start, solution, compare, wrong, hints, rules }
 const FENCE = /^```(\w*)(.*)$/;
 const EXERCISE = /^## (?:Esercizio|Exercise): (.+?) \{#([a-z0-9_]+)\}$/;
+const QUESTION = /^## (?:Domanda|Question): (.+?) \{#([a-z0-9_]+)\}$/;
 const HEAD = /^## (.+?) \{#([a-z0-9_-]+)\}$/;
 
 const attributes = text =>
@@ -65,6 +67,14 @@ function readBlocks(source) {
       target = exercise.blocks;
       continue;
     }
+    const question = QUESTION.exec(rows[i]);
+    if (question) {
+      flush();
+      exercise = { kind: 'question', title: question[1], id: question[2], blocks: [], answer: '' };
+      blocks.push(exercise);
+      target = exercise.blocks;
+      continue;
+    }
     const title = HEAD.exec(rows[i]);
     if (title) {
       flush();
@@ -88,6 +98,7 @@ function readBlocks(source) {
     else if (name === 'uscita') target.findLast(one => one.kind === 'example').expected = expectation(body);
     else if (name === 'esperimento') target.push({ kind: 'experiment', name: given.nome });
     else if (name === 'figura') target.push({ kind: 'figure', name: given.nome, text: body });
+    else if (name === 'risposta') exercise.answer = body;
     else if (name === 'inizio') exercise.start = body;
     else if (name === 'soluzione')
       Object.assign(exercise, { solution: body, compare: given.confronta ?? 'stato' });

@@ -57,6 +57,12 @@ const FIGURES = {
   reticolo: () => import('./lattices/bases.mjs').then(module => module.figure()),
   quadrante: () => import('./lattices/clock.mjs').then(module => module.figure()),
   storia: () => import('./foundations/history.mjs').then(module => module.figure()),
+  // From classical to quantum mechanics
+  cavita: () => import('./transition/cavity.mjs').then(module => module.figure()),
+  isocromatica: () => import('./transition/isochromatic.mjs').then(module => module.figure()),
+  spettro: () => import('./transition/spectrum.mjs').then(module => module.figure()),
+  complessioni: () => import('./transition/counting.mjs').then(module => module.figure()),
+  risonatori: () => import('./transition/resonators.mjs').then(module => module.figure()),
   // The glossary
   percorsi: () => import('./concepts/computation.mjs').then(module => module.paths()),
   riduzione: () => import('./concepts/computation.mjs').then(module => module.reduction()),
