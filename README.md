@@ -10,13 +10,13 @@ Libro online sul calcolo quantistico e sulla crittografia post-quantum, con un l
 |---|---|
 | 0. I fondamenti classici | macchina di Turing, automi, circuiti booleani, complessità, informazione |
 | 1. Dai fenomeni al qubit | ampiezze, sfera di Bloch, realizzazione fisica dei qubit, decoerenza |
-| 2. La matematica prende forma | vettori, matrici unitarie, osservabili, misura, entanglement |
+| 2. Gli strumenti matematici | vettori, matrici unitarie, osservabili, misura, entanglement |
 | 3. Dal qubit al programma | circuiti, calcolo reversibile, Deutsch–Jozsa |
-| 4. Informazione nascosta | oracoli, Bernstein–Vazirani, Simon |
-| 5. Dalla periodicità a Shor | trasformata di Fourier, periodo, RSA |
-| 6. Amplificare una possibilità | Grover, amplificazione di ampiezza |
+| 4. L’informazione nascosta in una funzione | oracoli, Bernstein–Vazirani, Simon |
+| 5. Dalla periodicità a Shor | trasformata di Fourier, periodo, frazioni continue, RSA |
+| 6. La ricerca quantistica | Grover, amplificazione di ampiezza |
 | 7. Comunicare e proteggere | BB84, codifica superdensa, teletrasporto, codici di correzione |
-| 8. Resistere a un calcolatore quantistico | effetto di Shor e di Grover sui cifrari, reticoli, equazioni con errori |
+| 8. Resistere a un calcolatore quantistico | effetto di Shor e di Grover sui cifrari, reticoli, equazioni con errori, tesi di Church–Turing |
 
 - **Lezioni.** 36 lezioni in nove moduli, con 35 esercizi e 20 esempi. Ogni programma ha una spiegazione iniziale e un commento per ogni istruzione.
 - **Figure animate.** Scene isometriche che mostrano come funziona ciò di cui la lezione parla, dalla macchina di Turing all’interferenza delle ampiezze, un momento alla volta.
