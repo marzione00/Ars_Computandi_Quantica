@@ -352,7 +352,7 @@ textarea {
     white-space: nowrap;
   }
 }
-@media (min-width: 1291px) and (max-width: 1430px) {
+@media (min-width: 1291px) and (max-width: 1520px) {
   .top {
     gap: 4px 8px;
     padding: 6px 12px 0;

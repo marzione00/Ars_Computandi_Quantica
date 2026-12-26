@@ -3,7 +3,7 @@
 //
 // A new release arrives with a new number: the browser downloads it beside the old one, which goes on serving the open
 // pages, and uses it when they have all been closed.
-const VERSION = '1.6.0';
+const VERSION = '1.7.0';
 const PREFIX = `computandi-quantica ${new URL(self.registration.scope).pathname} `;
 const NAME = PREFIX + VERSION;
 const SCOPE = self.registration.scope;
@@ -82,7 +82,7 @@ const SUMS = {
   'assets/common/texts-en.mjs': 'EtBJLxIDbxXcEoMBfnvauMsBEr8YUqFtcq7A+CSeQk0=',
   'assets/common/theme-button.mjs': 'h/0+v+xLKrMiSu+puNlCN5MP8o4pWf4qrUieYpc4tB0=',
   'assets/common/theme-page.mjs': 'tDp/vFcWiFwBxtNg0E9ZQLo10rl2mYcZFk6RDPN1DAg=',
-  'assets/common/theme.css': 'sdKjjEM41Y1CIcZZjo419rOVdwtyYXY4P2vzVN9Og48=',
+  'assets/common/theme.css': 'sZd8/42MA6bXm8j6U8okeR0T4ZToEUaH0fpo9WBASbo=',
   'assets/common/theme.js': 'M9Pt259ab4amaIw/JtttGQp9ki4p/J2SklOvoUf9cik=',
   'assets/figures/circuits/cleaning.mjs': 'zwASIk+T8skWJsK7gwlnvVSuLL0u9q/YUudZiGClE2Q=',
   'assets/figures/circuits/deutsch.mjs': '4oBGCfCWEo4s/4KAJD06Hjdayb3ttqk6Pdu0z+Fx2UY=',
@@ -185,10 +185,10 @@ const SUMS = {
   'assets/lab/experiments/slits.mjs': 'CEP3BxlcSPx10d0+OeZjelZkHY3n4Q2zCdBMKd0pxbk=',
   'assets/lab/lessons/check.mjs': '3jSyMny6nwHR08trbHnxf0lpE6ubQT5umJWoDRnrRok=',
   'assets/lab/lessons/colours.mjs': 'iF4nUaKn14rwPRJ4QCt9799N5OyJMh26dya4Fhx3KqE=',
-  'assets/lab/lessons/lessons.css': 'mS/Afpur4ofF2b3M7DllAOIvehZmr9SyyOBd74U8H+4=',
+  'assets/lab/lessons/lessons.css': 'lxDbvx2nh+Ko5fqZzAumUtTw9+vdPii5S8Y/k+fTlnY=',
   'assets/lab/lessons/notes.mjs': '9X8p7FTDtuPXTYGQ+SIIol1+zjRuNnh4eYlJ/J9l+aA=',
   'assets/lab/lessons/read.mjs': 'a7NT9jL8EijXWNm4cwA1s8y05qVlYeRjAd7NY0e3fDM=',
-  'assets/lab/lessons/study.mjs': 'dv1MLLDVd88HMJb0QI3LUOxrsHhiYqOehwOEb3wFmnE=',
+  'assets/lab/lessons/study.mjs': 'wsQGZZt63wvQHucKUGfh2jSJm/SPj4HtHRguSYMTUlc=',
   'assets/lab/modules.mjs': 'u9rC5ieJuWckP1bD10301Kh5N4TyuNIJ0AhZ817kC6w=',
   'assets/lab/page/editor.mjs': 'nWKdmFg8jt+VLAy35p3UtGH6eSqOjQhpZWmQ59ZePRE=',
   'assets/lab/page/experiment.mjs': 'sJSK4kjB8yQMV9RkkDj3BptaI2zFCWuDTVCSM9v/CpA=',
@@ -347,14 +347,14 @@ const SUMS = {
   'content/it/lessons/fisica/09-interpretazioni.md': 'pMc5+0CT1Y2w8C7hPk+r7c1ZROsGCDKP9ZOZVLmtYeM=',
   'content/it/lessons/fisica/10-ritorno.md': 'QUuJZ5TaZFnjBljWiL5cmPwQDoVJLmvAomokI1AAGCs=',
   'content/it/lessons/fisica/indice.json': 'FJ/qzIopUEPeEVTjCGv65prGZBw9Dz5bv+loo0djh0Q=',
-  'crediti.html': 'TJIYYvap34VkQJr2jJllz3hTW/8tol2HSIBTYQE4UUY=',
-  'en/credits.html': '4fJP0lMb20cPCoX6FfA1KLktKRLevAfpse6IU4sTr90=',
-  'en/glossary.html': 'dcH2ldaRFeH8W4g47JBCCxza/d/u4R+/hjdhno+GXRc=',
-  'en/index.html': 'qpd7hXYCY4PauVY75Ftz8kl+wweLqmhBHar50IlQhl0=',
-  'en/lab.html': '9aXNconv9P59gIa9ycnmhqM6TGIH5YLfU74loXqPGY8=',
+  'crediti.html': 'ruQkn/QTMYGNUJYvSjcXFClgoCgxUPQpjMlK2/6MRNk=',
+  'en/credits.html': 'sG4tCunZsOpbOlDa4qF29YH1tjLNgazVtxsDIx0A2z4=',
+  'en/glossary.html': 'HgidUdZ35FGCb983zcU8k6IpbU4LvQUReNMEGOdeRYk=',
+  'en/index.html': 'tXYrQLQu5Z4D/XqpsCnkl0wIsowu89FRpTzVsbdodj8=',
+  'en/lab.html': '8Zy6XcRryvtq9AdFIstd6m7ErViqrBnnhgn6aC+rkeo=',
   'en/manifest.webmanifest': 'SzR6x5jvh0UmvrfwPlJmE9Fm3dTFXGtENOtq1eIOrtc=',
-  'glossario.html': 'Xpi/rTJX6CMOIzEL5EAWr3sUTrYIV35dQ3X5fPkn+Ck=',
-  'index.html': 'jIQQlLxhylk5c/1KL1h42earJuWkA9+Rp5K4pzdlx2A=',
-  'lab.html': 'qk/CByH0Tn3xaRi/1f7Dy/Uu7lcy4QGDSHhlPMQn2k4=',
+  'glossario.html': 'nGj+JclSztXJOoxylOsLRDEhZi+xEnzV7wdSnxppAGg=',
+  'index.html': 'nZMh5K2ZCDtAt82MZOKUsfjG3ADDE9v8Vlrb8WQeguo=',
+  'lab.html': '8ujqlzQ2Mw6lt2K+XvM9AEuXek7sNngPxuwvtsADhxo=',
   'manifest.webmanifest': 'uct4RDRTaiRoM8H1si8yBE2hcUZPpcoUmKKkcEvVM9U=',
 };

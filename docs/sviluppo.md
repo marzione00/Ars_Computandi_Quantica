@@ -59,7 +59,7 @@ L’ultimo passaggio serve dopo **ogni** modifica a `site/`: senza, il browser r
 
 **Una figura.** Un file nella cartella del suo modulo, in `figures/`, con una funzione che restituisce `{ scene, steps, show }`: la scena disegnata, una frase per ogni momento, e `show(k, t)`, che dispone la scena nel momento `k` mentre `t` va da 0 a 1. `show()` dipende soltanto dai suoi argomenti, così ogni momento si raggiunge da qualunque altro. Ciò che la figura mostra viene calcolato da una funzione esportata, che `tests/unit/figures.test.mjs` confronta con la teoria. Una riga in `figures/index.mjs` le dà il nome; nella lezione la richiama il blocco `figura`.
 
-**Un modulo.** Una voce in `lab/modules.mjs`, una cartella di lezioni, un file di esempi, un blocco nella pagina di ingresso.
+**Un modulo.** Una voce in `lab/modules.mjs`, con l’identificatore che compare negli indirizzi e un numero (`null` per una parte che ne è priva), una cartella di lezioni, un file di esempi, un blocco nella pagina di ingresso.
 
 ## Convenzioni
 

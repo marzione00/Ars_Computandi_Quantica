@@ -2,6 +2,10 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 1.7.0
+
+Una parte storica ed epistemologica, «Dalla meccanica classica alla meccanica quantistica», fra il modulo 0 e il modulo 1. Dieci lezioni nelle due lingue: lo stato e la legge, il campo, la probabilità, il corpo nero, i quanti e gli atomi, le matrici e le onde, l’indeterminazione, la realtà, le interpretazioni, il ritorno del classico. Ogni lezione comprende il confronto con l’informatica teorica e tre domande con una risposta commentata, un blocco nuovo per il formato delle lezioni. Ventisei figure animate, due esperimenti (due pendoli quasi uguali, lo spettro del corpo nero), tre esempi, quindici voci del glossario. Nella lezione 1.1 la frase sul lavoro di Planck del 1900 è stata corretta. Sul telefono le formule lunghe scorrono, e il loro numero non le copre più.
+
 ## 1.6.0
 
 Glossario, indice analitico e indice dei nomi, nelle due lingue. Le 94 voci definiscono i termini delle lezioni, ciascuna con una figura animata o un circuito che si apre nel laboratorio; le figure disegnate per l’occasione sono 28. Gli indici sono ricavati dal testo delle lezioni, e ogni rinvio apre il paragrafo indicato. In fondo a ogni lezione si trovano i termini che essa definisce. Le scritte incise sulle basi delle figure hanno ora la dimensione stabilita da ciascuna: prima erano tutte uguali.

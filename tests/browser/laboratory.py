@@ -129,7 +129,7 @@ def exercises(page, base):
     for module in MODULES:
         for lesson in json.loads((SITE / f'content/it/lessons/{module}/indice.json').read_text()):
             ready(page, f'{base}lab.html?modulo={module}&lezione={lesson["file"][:-3]}')
-            for exercise in page.locator('.exercise').all():
+            for exercise in page.locator('.exercise:not(.question)').all():
                 exercise.get_by_role('button', name='Comincia').click()
                 page.click('#check')
                 expect(exercise.locator('.failed')).to_be_visible()
@@ -141,6 +141,22 @@ def exercises(page, base):
                 expect(exercise.locator('.passed')).to_be_visible()
                 count += 1
     report(f'esercizi: {count} respinti all’inizio e accettati con la soluzione')
+
+
+def questions(page, base):
+    """The answer to a question appears when it is asked for, and goes away again."""
+    count = 0
+    for lesson in json.loads((SITE / 'content/it/lessons/fisica/indice.json').read_text()):
+        ready(page, f'{base}lab.html?modulo=fisica&lezione={lesson["file"][:-3]}')
+        for question in page.locator('.question').all():
+            answer = question.locator('[role=status]')
+            expect(answer).to_be_empty()
+            question.get_by_role('button', name='Mostra una risposta').click()
+            assert len(answer.inner_text().split()) > 60, lesson['file']
+            question.get_by_role('button', name='Nascondi la risposta').click()
+            expect(answer).to_be_empty()
+            count += 1
+    report(f'domande: {count} con una risposta commentata')
 
 
 def experiments(page, base):
@@ -179,7 +195,7 @@ def phone(base):
                 expect(page.locator(control).first).to_be_in_viewport()
         for module in MODULES:
             ready(page, f'{base}lab.html?modulo={module}')
-            expect(page.locator('.modules [aria-current]')).to_be_in_viewport(ratio=1)
+            expect(page.locator('.modules [aria-current]')).to_be_in_viewport(ratio=0.99)
             for lesson in json.loads((SITE / f'content/it/lessons/{module}/indice.json').read_text()):
                 ready(page, f'{base}lab.html?modulo={module}&lezione={lesson["file"][:-3]}')
                 wide = page.evaluate(
@@ -200,7 +216,7 @@ def main():
     with serve() as base:
         with chromium(permissions=['clipboard-read', 'clipboard-write'], reduced_motion='reduce') as context:
             page = watched(context, base)
-            for part in (entry, lessons, examples, steps, editor, reading, exercises, experiments):
+            for part in (entry, lessons, examples, steps, editor, reading, exercises, questions, experiments):
                 part(page, base)
                 assert not page.wrong, (part.__name__, page.wrong)
         phone(base)

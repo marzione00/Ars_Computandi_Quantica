@@ -1,4 +1,4 @@
-# Ars Computandi Quantica 1.6.0
+# Ars Computandi Quantica 1.7.0
 
 **Sito: <https://marzione00.github.io/Ars_Computandi_Quantica/>** · **In English: <https://marzione00.github.io/Ars_Computandi_Quantica/en/>**
 
@@ -24,7 +24,7 @@ Libro online sul calcolo quantistico e sulla crittografia post-quantum, con un l
 - **Al rallentatore.** Qualunque circuito, anche scritto da chi usa il sito, si segue un passo alla volta, con una frase che dice che cosa è cambiato. Dopo una misura si può seguire anche l’altro esito.
 - **Esperimenti.** Due fenditure con un rivelatore, BB84 con un intercettatore, quattro codici di correzione, un reticolo, la cifratura con errori.
 
-I moduli da 1 a 7 seguono le slide del corso «Quantum e post-quantum computing» dell’Università degli Studi di Milano, di Marzio De Corato e Danilo Bruschi. I fondamenti classici, il teletrasporto e il modulo 8 sono aggiunte di questo sito.
+I moduli da 1 a 7 seguono le slide del corso «Quantum e post-quantum computing» dell’Università degli Studi di Milano, di Marzio De Corato e Danilo Bruschi. I fondamenti classici, la parte storica, il teletrasporto e il modulo 8 sono aggiunte di questo sito.
 
 ## Struttura
 

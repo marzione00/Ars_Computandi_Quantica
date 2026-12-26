@@ -9,7 +9,7 @@ Le lezioni compongono un libro online di livello universitario, accompagnato da 
 - Un termine tecnico è definito prima di essere usato e conserva lo stesso nome in tutto il sito.
 - Sono escluse le figure retoriche prive di funzione argomentativa: personificazioni, chiuse sentenziose, domande retoriche, serie ternarie a effetto, analogie che non vengano sviluppate e delimitate.
 - Sono escluse le formule stereotipate, in particolare l’antitesi del tipo «non A, ma B» usata come ornamento, le frasi nominali, i periodi di poche parole posti in chiusura e i puntini di sospensione.
-- Una lezione comprende di norma da 1200 a 1500 parole. La media attesa è di circa trenta parole per periodo; la misura serve come segnale e la decisione spetta alla rilettura.
+- Una lezione comprende di norma da 1200 a 1500 parole, e nella parte storica circa 2000. La media attesa è di circa trenta parole per periodo; la misura serve come segnale e la decisione spetta alla rilettura.
 
 ## Impianto di una lezione
 
@@ -27,6 +27,7 @@ Le formule isolate sono numerate automaticamente, nell’ordine in cui compaiono
 
 - La storia espone la successione dei problemi e delle idee: quale questione fosse aperta, quale strumento la rese trattabile, quali conseguenze ne derivarono. Le notizie biografiche compaiono quando spiegano un passaggio.
 - Date, titoli e attribuzioni provengono dalla fonte primaria o da una testimonianza diretta, indicata fra le fonti della lezione. Le ricostruzioni posteriori sono presentate come tali.
+- Dove gli studiosi sono in disaccordo il testo espone le posizioni con i loro autori, e non ne adotta una senza dichiararlo.
 - Si distingue l’anno di presentazione da quello di pubblicazione, quando la differenza è rilevante per la priorità.
 
 ## Confronto con la teoria classica

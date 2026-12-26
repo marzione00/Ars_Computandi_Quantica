@@ -296,7 +296,7 @@ export class Study {
     });
     return el(
       'section',
-      { class: 'exercise' },
+      { class: 'exercise question' },
       el('p', { class: 'eyebrow' }, it`Domanda`),
       el('h3', {}, title),
       blocks.map(one => this.block(one)),

@@ -147,7 +147,7 @@
 /* Every formula on a line of its own has a number, which the text quotes as «la (3)». */
 .prose .formula {
   display: grid;
-  grid-template-columns: minmax(2.6em, 1fr) minmax(0, auto) minmax(2.6em, 1fr);
+  grid-template-columns: minmax(2.6em, 1fr) max-content minmax(2.6em, 1fr);
   align-items: center;
   padding: 4px 0;
   overflow-x: auto;
@@ -160,6 +160,15 @@
   content: '(' counter(formula) ')';
   justify-self: end;
   color: var(--soft);
+}
+/* On a phone the formula starts at the margin; one that is still too long scrolls, with its number after it. */
+@media (max-width: 640px) {
+  .prose .formula {
+    grid-template-columns: 0 max-content minmax(2.6em, 1fr);
+  }
+  .prose .formula math {
+    font-size: 1.08em;
+  }
 }
 /* A program with its comments: on a phone what a line does stands above it, on a wide panel beside it. */
 .explained {
