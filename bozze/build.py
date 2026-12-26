@@ -11,7 +11,7 @@ css+='''
 .sheet{max-width:820px;margin:0 auto;padding:22px 18px 70px}
 .sheet .prose{max-width:none}
 .draft{padding:9px 18px;text-align:center;font-size:.92rem;background:var(--second-bg);color:var(--ink);border-bottom:1px solid var(--second)}
-.top{padding-bottom:0}.top .quiet{margin-left:auto}
+.top{padding-bottom:0}#language{margin-left:auto}#theme{margin-left:8px}
 #choice{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:26px}
 #choice button{display:block;text-align:left;height:auto;padding:10px 16px}#choice strong{display:block;margin-top:2px}
 #choice [aria-pressed=true]{border-color:var(--accent);background:var(--accent-bg)}
@@ -31,14 +31,15 @@ theme=(A/'common/theme.js').read_text()
 html=f'''<!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Algebra e Meccanica, bozza</title>
-<meta name="description" content="Ventidue lezioni in bozza di Ars Computandi Quantica: algebra e meccanica, dai numeri complessi alla buca di potenziale. Figure animate, dodici esperimenti, sessantasei esercizi svolti.">
-<style>{css}.lesson-head h1{{font-size:clamp(1.45rem,6vw,2rem)}}</style><script>{theme}</script></head><body>
+<meta name="description" content="Ventidue lezioni in bozza di Ars Computandi Quantica: algebra e meccanica, dai numeri complessi alla buca di potenziale. Figure animate, dodici esperimenti, sessantasei esercizi svolti, in italiano e in inglese.">
+<style>{css}.lesson-head h1{{font-size:clamp(1.45rem,6vw,2rem)}}</style><script>{theme}</script><script>if(/^#en\\b/.test(location.hash))document.documentElement.lang='en'</script></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">{syms}</svg>
-<p class="draft">Lezioni in bozza, in attesa di approvazione. Non fanno ancora parte del sito.</p>
-<header class="top"><span class="brand"><span>Ars <strong>Computandi Quantica</strong></span></span><button type="button" id="theme" class="quiet">Tema chiaro</button></header>
+<p class="draft" id="draft">Lezioni in bozza, in attesa di approvazione. Non fanno ancora parte del sito.</p>
+<header class="top"><span class="brand"><span>Ars <strong>Computandi Quantica</strong></span></span><button type="button" id="language" class="quiet">English</button><button type="button" id="theme" class="quiet">Tema chiaro</button></header>
 <main class="sheet"><nav id="choice" aria-label="Lezioni in bozza"></nav>
 <header class="lesson-head"><span class="stand" id="stand"></span><div><p class="eyebrow" id="place"></p><h1 id="title" tabindex="-1"></h1><p id="aim"></p></div></header>
 <nav id="contents" aria-label="In questa lezione"></nav><div class="prose" id="lesson"></div>
-<section class="sources"><h3>Fonti</h3><ul id="sources"></ul></section></main>
-<script type="module">{js}</script></body></html>'''
+<section class="sources"><h3 id="from">Fonti</h3><ul id="sources"></ul></section></main>
+<script type="text/plain" id="code">{js}</script>
+<script>globalThis.start=lang=>{{document.documentElement.lang=lang;document.getElementById('running')?.remove();const s=document.createElement('script');s.type='module';s.id='running';s.textContent=document.getElementById('code').textContent;document.body.append(s)}};start(document.documentElement.lang)</script></body></html>'''
 out=pathlib.Path('/home/claude/anteprima/algebra-meccanica'); out.mkdir(exist_ok=True); (out/'index.html').write_text(html); print(len(html))

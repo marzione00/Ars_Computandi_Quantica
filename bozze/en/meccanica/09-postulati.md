@@ -1,0 +1,189 @@
+---
+titolo: The postulates
+obiettivo: Gather the hypotheses of the theory into six statements, distinguish the independent ones from those that can be deduced and assess what would happen if they were modified.
+simbolo: misura
+fonti: M. Born, Zur Quantenmechanik der Stoßvorgänge, 1926 | P. A. M. Dirac, The Principles of Quantum Mechanics, 1930 | J. von Neumann, Mathematische Grundlagen der Quantenmechanik, 1932 | M. A. Naimark, Spectral Functions of a Symmetric Operator, 1940 | G. Lüders, Über die Zustandsänderung durch den Meßprozeß, 1951 | A. M. Gleason, Measures on the Closed Subspaces of a Hilbert Space, 1957 | B. Misra, E. C. G. Sudarshan, The Zeno’s Paradox in Quantum Theory, 1977 | I. D. Ivanovic, How to Differentiate between Non-Orthogonal States, 1987 | W. M. Itano, D. J. Heinzen, J. J. Bollinger, D. J. Wineland, Quantum Zeno Effect, 1990 | D. S. Abrams, S. Lloyd, Nonlinear Quantum Mechanics Implies Polynomial-Time Solution for NP-Complete and #P Problems, 1998 | S. Aaronson, Is Quantum Mechanics an Island in Theoryspace?, 2004 | S. Aaronson, Quantum Computing, Postselection, and Probabilistic Polynomial-Time, 2005 | Haroche, Raimond, §2.1
+---
+The preceding lessons introduced the hypotheses of the theory one at a time, when a problem required them. Paul Dirac in 1930 and John von Neumann in 1932 collected them into a system, the first with the intention of providing physicists with a unified language, the second with that of giving them an unexceptionable mathematical form. The exposition that follows is the one customary today, which accepts a correction of 1951 and is limited to systems with a finite number of distinguishable states.
+
+The historical part discussed what these statements mean and whether they describe reality or our knowledge. Here their structure is examined: which are independent, which follow from the others, and why an apparently modest modification would have extreme consequences, among which some that directly concern the theory of computation.
+
+## The statements {#enunciati}
+
+**1. States.** To a system there corresponds a complex vector space with inner product. A state is represented by a vector $\ket{\psi}$ of length 1, and two vectors that differ by a factor of modulus 1 represent the same state.
+
+**2. Quantities.** To every measurable quantity there corresponds a Hermitian operator $A$, which by the spectral theorem is written
+
+$$A = \sum_k a_kP_k, \quad P_jP_k = 0 \text{ if } j \neq k, \quad \sum_k P_k = I.$$
+
+The numbers $a_k$ are the distinct eigenvalues, and $P_k$ is the projector onto the subspace of the eigenvectors relating to $a_k$.
+
+**3. Results.** The measurement of $A$ provides one of the eigenvalues. The probability of $a_k$ is the square of the length of the projection,
+
+$$p_k = \Vert P_k\psi\Vert^2 = \bra{\psi}P_k\ket{\psi}.$$
+
+**4. State after the measurement.** If the result is $a_k$, the system is in the state
+
+$$\ket{\psi_k} = \frac{P_k\ket{\psi}}{\sqrt{p_k}}.$$
+
+**5. Evolution.** Between one measurement and the next the state of an isolated system is transformed according to a unitary operator, the solution of the equation $i\hbar\,d\ket{\psi}/dt = H\ket{\psi}$.
+
+**6. Composite systems.** The space of the states of a system formed by two parts is the tensor product of their spaces, which lesson 9 of Algebra will construct.
+
+The comparison with classical mechanics shows where the novelty falls.
+
+| | Classical mechanics | Quantum mechanics |
+|---|---|---|
+| State | point of the phase space | vector of length 1 |
+| Quantity | function of the state | Hermitian operator |
+| Result of a measurement | value of the function, certain | eigenvalue, with a probability |
+| State after the measurement | in principle unchanged | projected |
+| Evolution | Hamilton’s equations, reversible | unitary, reversible |
+| Two systems | pairs of states, the dimensions are added | tensor product, the dimensions are multiplied |
+
+Statements 1, 2, 5 and 6 have an almost literal classical counterpart. The third and the fourth introduce chance and irreversibility, and both concern measurement.
+
+## Projecting without destroying {#luders}
+
+The fourth statement, in the form reported, is due to Gerhart Lüders. Von Neumann had proposed a different one, which coincides with (3) when every eigenvalue has a single eigenvector. If the eigenvectors are more than one, he held that the apparatus chose a basis of the subspace and reduced the state to one of its elements. Lüders observed that in this way the measurement of a constant quantity, which provides no information, would nevertheless alter the state, and that the correct prescription consists in projecting onto the entire subspace.
+
+```figura nome=sottospazio
+The measurement of a quantity with two values in a space of dimension 3. One value corresponds to a plane, the other to the vertical line.
+```
+
+The difference is decisive for computation. Consider two qubits, each in the state $\ket{+}$, and ask only whether their values are equal or different. The quantity has two values, to each of which there corresponds a subspace of dimension 2. If it turns out that they are equal the state becomes $(\ket{00} + \ket{11})/\sqrt{2}$, still a superposition, and the answer does not say what the common value is.
+
+The program carries out this measurement with the help of a third qubit, and then verifies with two H gates that the superposition has remained.
+
+```esempio vista=results
+// Measures whether two qubits are equal, without reading their values.
+
+// The two qubits to be compared.
+qubit[2] q;
+// The qubit that will receive the answer.
+qubit parita;
+// The three bits keep the answer and the two final readings.
+bit[3] c;
+// Takes the two qubits to the state +.
+h q;
+// Copies the parity of the first into the answer.
+cx q[1], parita;
+// Adds to it that of the second.
+cx q[0], parita;
+// Reads the answer: 0 if the two values are equal.
+c[2] = measure parita;
+// Passes to the basis of the states + and −, in which the superposition is seen.
+h q;
+// Reads the first qubit.
+c[1] = measure q[1];
+// Reads the second.
+c[0] = measure q[0];
+```
+```uscita
+000 1/4
+011 1/4
+100 1/4
+111 1/4
+```
+
+The two final readings always coincide. If the measurement had reduced the state to $\ket{00}$ or to $\ket{11}$, as in von Neumann’s version, they would be independent, and the possible results eight. Error correction, in module 7, measures quantities of this kind, and depends entirely on (3).
+
+## The origin of Born’s rule {#gleason}
+
+With a state and a projector many expressions can be constructed, and the choice of (2) seems at first sight a hypothesis independent of the others. Andrew Gleason proved in 1957 that the choice is almost forced, answering a question of the mathematician George Mackey.
+
+Suppose that one knows only that the results of a measurement correspond to projectors orthogonal to one another, and that one seeks a rule that assigns to every projector $P$ a probability $f(P)$. Let two conditions be required: the probabilities of the results of a measurement must have sum 1, and the number assigned to $P$ must be the same in all the measurements in which $P$ appears.
+
+**Gleason’s theorem.** If the dimension of the space is at least 3, every rule that satisfies the two conditions has the form $f(P) = \sum_j w_j\bra{\psi_j}P\ket{\psi_j}$, where the numbers $w_j$ are positive and have sum 1.
+
+The sum with the weights $w_j$ describes an uncertain preparation, in which it is not known which of the states has been produced, and will be studied in lesson 10 of Algebra. For a complete preparation (2) remains. The proof is long and is omitted; the real case of dimension 3 makes it possible to grasp its meaning. A projector onto a line corresponds to a direction, a complete measurement to a triple of perpendicular directions, and the condition on the sum is Pythagoras’ theorem: the squares of the projections of a vector of length 1 on three perpendicular axes always have sum 1. The theorem states that there is no other way of obtaining the same result for all the triples.
+
+```figura nome=terna
+A fixed vector and a rotating triple of perpendicular axes. The three bars are the squares of the projections.
+```
+
+In dimension 2 the statement is false. Every direction has a single perpendicular, every projector appears in a single complete measurement, and the second condition is without content: the probabilities can be fixed at will on a quarter of a circle and completed elsewhere. The theorem therefore shows how much weight is carried by the hypothesis that a probability is independent of the other questions asked together with it, the same that in the historical part was called independence of the context.
+
+## Looking often {#zenone}
+
+The fourth and the fifth statement describe two ways of evolving, and their alternation produces measurable effects. A system that starts from $\ket{0}$ and that in the absence of observations passes into $\ket{1}$ after the time $T$ is still in $\ket{0}$, at time $t$, with probability $\cos^2(\pi t/2T)$. If in the meantime $n$ measurements are carried out at equal intervals, the last at time $T$, each finds the system in $\ket{0}$ with probability $\cos^2(\pi/2n)$ and in that case brings it back to the initial state. The probability that all give 0 is
+
+$$P_n = \left(\cos^2\frac{\pi}{2n}\right)^n \approx 1 - \frac{\pi^2}{4n}.$$
+
+It tends to 1 as $n$ increases: observed continuously, the system does not move. The reason is the quadratic behaviour of the probabilities for short times, which when the time is divided into $n$ parts reduces each term by $n^2$ times. A transition at constant rate, like that of a classical bit disturbed by heat, would not be affected by the observations.
+
+```figura nome=zenone
+The probability that a system has remained in the initial state, with 1, 2, 4 and 16 measurements. In each case the result is supposed to have been 0.
+```
+
+Baidyanath Misra and George Sudarshan gave the phenomenon the name of Zeno in 1977. Wayne Itano and his collaborators observed it in 1990 with about five thousand beryllium ions, subjected to a signal that would have transferred them from one level to another and to a number of light pulses between 1 and 64. The measured frequencies followed (4), corrected for the imperfections of the apparatus.
+
+## More general measurements {#generali}
+
+Formula (1) obliges the number of the results not to exceed the dimension of the space. In the laboratory one meets measurements that have more of them, and the way of describing them requires no new postulates. One joins an auxiliary qubit to the system, applies a unitary transformation to both and measures the auxiliary one. For the system there result operators $M_k$, one for each result, with
+
+$$p_k = \bra{\psi}M_k^\dagger M_k\ket{\psi}, \quad \sum_k M_k^\dagger M_k = I,$$
+
+and final states proportional to $M_k\ket{\psi}$. Conversely, every family of operators that satisfies the second of (5) can be realised in this way, by a theorem that goes back to Mark Naimark, in 1940. The first exercise gives an application of it, in which three results on a single qubit allow a task that is impossible with two.
+
+## The classical counterpart {#classico}
+
+A probabilistic machine admits a parallel description. The state is a distribution, that is a vector with non-negative components of sum 1; the evolution is a stochastic matrix; the reading produces a value with the assigned probability, and the following state is the conditional distribution; two machines are described by the product of the distributions. Of the six statements it is in substance the first that changes, since what is preserved is the sum of the components and not that of their squares.
+
+Scott Aaronson asked in 2004 what would happen with other exponents. If one requires that the sum of the powers $p$ of the moduli be preserved, with $p$ different from 1 and from 2, the only linear transformations admitted permute the components and change their phase. The theory that results contains no interference, and the third exercise proves this in one case. The other modifications have a price too. Daniel Abrams and Seth Lloyd showed in 1998 that a non-linear evolution, however weak, would in almost all cases make it possible to solve NP-complete problems in polynomial time. Aaronson proved that the same would happen, for a still wider class, if (2) contained an exponent different from 2, or if the result of a measurement could be chosen instead of being entrusted to chance.
+
+These results do not prove that the postulates are true, a task that belongs to experiment. They show that the class BQP, introduced in module 4, is linked to their exact form, and that whoever proposes to correct them must accept machines much more powerful than those which are today held possible.
+
+## Problem: Distinguishing without errors {#senza_errori}
+
+An apparatus produces, with equal frequency, one of two real states $\ket{\phi_0}$ and $\ket{\phi_1}$ that form an angle $\theta$. Seek a measurement that is never wrong, and that may however declare that it does not know. Compute its probability of success and compare it with that of an ordinary measurement.
+
+```svolgimento
+A certain answer ‘it is the first’ must have zero probability when the state is the second. The corresponding operator must therefore annihilate $\ket{\phi_1}$, and is a multiple of the projector onto the perpendicular direction $\ket{\phi_1^\perp}$. The same holds for the other answer. Set
+
+$$E_0 = c\,\ket{\phi_1^\perp}\bra{\phi_1^\perp}, \quad E_1 = c\,\ket{\phi_0^\perp}\bra{\phi_0^\perp}, \quad E_? = I - E_0 - E_1,$$
+
+where $E_k$ denotes the product $M_k^\dagger M_k$. The coefficient $c$ must be the greatest possible, with the condition that $E_?$ never give negative probabilities.
+
+The two perpendicular vectors form with each other the same angle $\theta$. The sum of their projectors has eigenvalues $1 \pm \cos\theta$, relating to the two bisectors, as is verified by computing the length of the projections. The smallest eigenvalue of $E_?$ is $1 - c(1 + \cos\theta)$, and the greatest value of $c$ is $1/(1 + \cos\theta)$.
+
+The probability of recognising $\ket{\phi_0}$ is $c\,|\braket{\phi_1^\perp}{\phi_0}|^2 = c\sin^2\theta$, that is
+
+$$P = \frac{\sin^2\theta}{1 + \cos\theta} = 1 - \cos\theta = 1 - |\braket{\phi_0}{\phi_1}|.$$
+
+It is the best value, found between 1987 and 1988 by Igor Ivanovic, Dennis Dieks and Asher Peres. For the states $\ket{0}$ and $\ket{+}$ it is $1 - 1/\sqrt{2}$, about 0.293.
+
+With an ordinary measurement with two results, chosen in the basis of the eigenvectors of one of the two states at random, one obtains a certain answer with probability $\frac{1}{2}\sin^2\theta$, that is 0.25 in the same example. It is what happens in quantum cryptography, in module 7, when the receiver reads a digit in a basis chosen at random. The measurement that errs as little as possible, but that sometimes errs, guesses instead with probability $\frac{1}{2}(1 + \sin\theta)$, 0.854. The three numbers answer different questions, and which measurement is best depends on the cost of an error and on that of a silence.
+```
+
+## Problem: Watching over a passage {#sorvegliare}
+
+With the hypotheses of (4) compute how many measurements are needed for the system to remain in the initial state with probability greater than 0.99. Then compute the probability of finding it in $\ket{0}$ at time $T$ when the intermediate outcomes are not recorded.
+
+```svolgimento
+For large $n$ $P_n \approx 1 - \pi^2/4n$, and the condition $\pi^2/4n < 0.01$ gives $n > 247$. The exact value for $n = 247$ is 0.9901, and the estimate is adequate. With 64 measurements, the greatest number of the experiment cited, the theoretical value is 0.962.
+
+If the intermediate outcomes are not recorded one must add the probabilities of all the histories that end in $\ket{0}$, including those in which the system has passed into $\ket{1}$ and has come back. Between one measurement and the next the system changes state with probability $s = \sin^2(\pi/2n)$, whatever the starting one, and is like a probabilistic machine with two states. The difference between the probabilities of 0 and of 1 is multiplied at every step by $1 - 2s = \cos(\pi/n)$, and after $n$ steps
+
+$$p_0 = \frac{1}{2}\left(1 + \cos^n\frac{\pi}{n}\right).$$
+
+For $n = 1$ it is zero, for $n = 2$ it is 1/2, for $n = 16$ it is 0.866, and it tends to 1 as in the preceding case. The difference with respect to (4) is small when $n$ is large, because two passages are much less probable than none.
+
+The calculation makes clear what produces the effect. Nobody reads the intermediate outcomes, and yet the evolution is slowed down: it is sufficient that the result be imprinted in another system. Lesson 4 of module 1 will call this process decoherence.
+```
+
+## Problem: Preserving another sum {#altra_somma}
+
+Prove that a linear and real transformation of the plane, which preserves the sum of the fourth powers of the components of every vector, can only exchange the components and change their signs.
+
+```svolgimento
+Let $(x, y)$ be transformed into $(ax + by, cx + dy)$. The condition is that for every $x$ and $y$
+
+$$(ax + by)^4 + (cx + dy)^4 = x^4 + y^4.$$
+
+The two sides are polynomials, and must have the same coefficients. That of $x^2y^2$ is zero on the right, and on the left it is $6(a^2b^2 + c^2d^2)$. A sum of squares is zero only if each term is, and hence $ab = 0$ and $cd = 0$: in every row of the matrix at least one element is zero.
+
+The coefficients of $x^4$ and of $y^4$ give $a^4 + c^4 = 1$ and $b^4 + d^4 = 1$. If $a \neq 0$ one has $b = 0$, then $d = \pm 1$, hence $c = 0$ and $a = \pm 1$. If $a = 0$ one has $c = \pm 1$, hence $d = 0$ and $b = \pm 1$. In the first case the components change at most in sign, in the second they are exchanged.
+
+None of these transformations creates a superposition from a state of the basis. With the sum of the squares the coefficient of $xy$ is $2(ab + cd)$, which can vanish by compensation between the two rows, and it is this circumstance that makes rotations possible. With the sum of the absolute values the compensation is again missing; if one is limited to non-negative components, however, stochastic matrices preserve it, and one has the theory of probability. The two theories with a rich dynamics thus correspond to the two exponents 1 and 2.
+```

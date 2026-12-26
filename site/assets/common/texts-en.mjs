@@ -94,6 +94,386 @@ export default {
   // common/theme-button.mjs
   'Tema scuro': 'Dark theme',
   'Tema chiaro': 'Light theme',
+  // figures/algebra/bases.mjs
+  'Lo spazio generato da uno, due e tre vettori': 'The space spanned by one, two and three vectors',
+  'Vettori indipendenti': 'Independent vectors',
+  Combinazione: 'Combination',
+  'I multipli di un solo vettore formano una retta, di dimensione 1.':
+    'The multiples of a single vector form a line, of dimension 1.',
+  'Due vettori con direzioni diverse generano un piano. Ogni suo punto si raggiunge con una sola coppia di coefficienti, che qui sono 0,8 e 0,7.':
+    'Two vectors with different directions span a plane. Each of its points is reached with a single pair of coefficients, which here are 0.8 and 0.7.',
+  'Un terzo vettore, esterno al piano, permette di raggiungere ogni punto dello spazio. Un quarto sarebbe una combinazione dei primi tre.':
+    'A third vector, outside the plane, makes it possible to reach every point of space. A fourth would be a combination of the first three.',
+  'Un vettore in due sistemi di coordinate': 'One vector in two systems of coordinates',
+  Vettore: 'Vector',
+  'Vettori della base': 'Vectors of the basis',
+  'Nella base ordinaria il vettore ha coordinate 4 e 5: quattro passi lungo il primo asse e cinque lungo il secondo.':
+    'In the ordinary basis the vector has coordinates 4 and 5: four steps along the first axis and five along the second.',
+  'Nella base formata da (2, 1) e (1, 2) bastano un passo lungo il primo vettore e due lungo il secondo. La freccia in ambra è rimasta la stessa.':
+    'In the basis formed by (2, 1) and (1, 2) one step along the first vector and two along the second are enough. The amber arrow has remained the same.',
+  'Una parabola come somma di tre polinomi': 'A parabola as the sum of three polynomials',
+  'Variabile x': 'Variable x',
+  'Il polinomio che si annulla negli altri due punti, moltiplicato per {0}, assume questo valore per x = {1}.':
+    'The polynomial that vanishes at the other two points, multiplied by {0}, takes this value at x = {1}.',
+  'La somma dei tre passa per tutti i punti. I valori {0}, {1} e {2} sono le sue coordinate in questa base.':
+    'The sum of the three passes through all the points. The values {0}, {1} and {2} are its coordinates in this basis.',
+  // figures/algebra/beads.mjs
+  'Tre perline su un filo teso, in un moto qualsiasi e nei tre modi di oscillazione':
+    'Three beads on a stretched thread, in an arbitrary motion and in the three modes of oscillation',
+  'La sola prima perlina è stata spostata e lasciata andare. Il movimento si trasmette alle altre, e la forma del filo cambia di continuo senza una regola apparente.':
+    'Only the first bead has been displaced and released. The movement is transmitted to the others, and the form of the thread changes continually without an apparent rule.',
+  'Primo modo: le tre perline oscillano nello stesso verso, con la frequenza più bassa, {0} volte ω₀. La forma si conserva, e ne varia soltanto l’ampiezza.':
+    'First mode: the three beads oscillate in the same direction, with the lowest frequency, {0} times ω₀. The form is preserved, and only its amplitude varies.',
+  'Secondo modo: la perlina centrale resta ferma e le altre due si muovono in versi opposti. La frequenza è {0} volte ω₀.':
+    'Second mode: the central bead stays still and the other two move in opposite directions. The frequency is {0} times ω₀.',
+  'Terzo modo: ogni perlina si muove in verso opposto alle vicine. I tratti di filo sono i più inclinati, il richiamo è il più intenso, e la frequenza sale a {0} volte ω₀.':
+    'Third mode: every bead moves in the direction opposite to its neighbours. The stretches of thread are the most inclined, the restoring force is the strongest, and the frequency rises to {0} times ω₀.',
+  // figures/algebra/bits.mjs
+  'Un sistema di quattro equazioni sui bit durante l’eliminazione':
+    'A system of four equations on bits during elimination',
+  'Le colonne alte sono i coefficienti uguali a 1. La prima incognita compare in tre equazioni.':
+    'The tall columns are the coefficients equal to 1. The first unknown appears in three equations.',
+  'La prima equazione viene sommata alla seconda e alla quarta, e la prima incognita vi scompare. La terza e la quarta sono ora uguali.':
+    'The first equation is added to the second and to the fourth, and the first unknown disappears from them. The third and the fourth are now equal.',
+  'La seconda equazione viene sommata alle altre tre. Nella terza e nella quarta rimane una sola incognita.':
+    'The second equation is added to the other three. In the third and in the fourth a single unknown remains.',
+  'La terza equazione viene sommata alla prima e alla quarta, che si annulla. Restano x₁ + x₃ = 1, x₂ + x₃ = 1 e x₄ = 1.':
+    'The third equation is added to the first and to the fourth, which vanishes. There remain x₁ + x₃ = 1, x₂ + x₃ = 1 and x₄ = 1.',
+  'Le stringhe di tre bit ai vertici di un cubo, con un sottospazio e quello ortogonale':
+    'The strings of three bits at the vertices of a cube, with a subspace and the orthogonal one',
+  'Le stringhe 000 e 110 formano un sottospazio di dimensione 1.':
+    'The strings 000 and 110 form a subspace of dimension 1.',
+  'Le stringhe ortogonali a 110 hanno le prime due cifre uguali: sono 000, 001, 110 e 111. Anche 110 vi appartiene.':
+    'The strings orthogonal to 110 have their first two digits equal: they are 000, 001, 110 and 111. The string 110 belongs to them too.',
+  'Il sottospazio formato da 000 e 111 ha per ortogonale quello delle stringhe con un numero pari di 1. In comune resta la sola stringa 000.':
+    'The subspace formed by 000 and 111 has as its orthogonal that of the strings with an even number of 1s. Only the string 000 remains in common.',
+  'Il sottospazio nullo è ortogonale a tutte le stringhe. In ogni caso il prodotto dei due numeri di elementi è 8.':
+    'The null subspace is orthogonal to all the strings. In every case the product of the two numbers of elements is 8.',
+  'Il codice a ripetizione di tre bit sul cubo delle stringhe':
+    'The three-bit repetition code on the cube of the strings',
+  'Le parole del codice sono 000 e 111, e distano tre bit.':
+    'The codewords are 000 and 111, and they are three bits apart.',
+  'Alterando un bit di 000 si raggiungono 100, 010 e 001.':
+    'Altering one bit of 000 one reaches 100, 010 and 001.',
+  'Alterando un bit di 111 si raggiungono 011, 101 e 110. Gli otto vertici sono divisi in due gruppi di quattro, e un errore singolo si corregge tornando al centro del proprio gruppo.':
+    'Altering one bit of 111 one reaches 011, 101 and 110. The eight vertices are divided into two groups of four, and a single error is corrected by returning to the centre of its own group.',
+  // figures/algebra/chain.mjs
+  'Le probabilità dei due valori di un bit che cambia a caso, dopo un numero crescente di passi':
+    'The probabilities of the two values of a bit that changes at random, after an increasing number of steps',
+  'All’inizio il bit vale 0 con certezza.': 'At the beginning the bit is 0 with certainty.',
+  'Dopo un passo la probabilità di trovarlo ancora a 0 è {0}. La distanza dalla distribuzione stazionaria si è ridotta al 70%.':
+    'After one step the probability of finding it still at 0 is {0}. The distance from the stationary distribution is reduced to 70%.',
+  'Dopo tre passi la probabilità è {0}, e la distanza è stata moltiplicata per 0,7 tre volte.':
+    'After three steps the probability is {0}, and the distance has been multiplied by 0.7 three times.',
+  'Dopo dieci passi è {0}: la distanza è scesa a meno del 3% di quella iniziale.':
+    'After ten steps it is {0}: the distance has fallen to less than 3% of the initial one.',
+  'Dopo trenta passi è {0}, il valore dell’autovettore con autovalore 1. La stessa distribuzione si sarebbe raggiunta partendo dal valore 1.':
+    'After thirty steps it is {0}, the value of the eigenvector with eigenvalue 1. The same distribution would have been reached starting from the value 1.',
+  // figures/algebra/complex.mjs
+  'Due numeri complessi e il loro prodotto': 'Two complex numbers and their product',
+  'Primo fattore': 'First factor',
+  'Secondo fattore': 'Second factor',
+  Prodotto: 'Product',
+  'asse reale': 'real axis',
+  'I due fattori hanno moduli 0,9 e 1,2 e fasi 35° e 70°, misurate dall’asse reale in senso antiorario.':
+    'The two factors have moduli 0.9 and 1.2 and phases 35° and 70°, measured from the real axis anticlockwise.',
+  'La moltiplicazione ruota il secondo fattore di un angolo uguale alla fase del primo, e lo porta a {0}°.':
+    'Multiplication rotates the second factor by an angle equal to the phase of the first, and takes it to {0}°.',
+  'La lunghezza viene moltiplicata per 0,9 e diventa {0}, prodotto dei due moduli.':
+    'The length is multiplied by 0.9 and becomes {0}, the product of the two moduli.',
+  'Un numero complesso che ruota e la sua parte reale nel tempo':
+    'A rotating complex number and its real part in time',
+  tempo: 'time',
+  'Numero complesso': 'Complex number',
+  'Parte reale': 'Real part',
+  'All’istante iniziale la fase è nulla, e la parte reale è uguale al modulo.':
+    'At the initial instant the phase is zero, and the real part is equal to the modulus.',
+  'Dopo un quarto di periodo il numero è puramente immaginario, e la parte reale vale zero.':
+    'After a quarter of a period the number is purely imaginary, and the real part is zero.',
+  'In un periodo la fase compie un giro, e la parte reale descrive un’oscillazione completa.':
+    'In one period the phase completes a turn, and the real part describes a complete oscillation.',
+  'Il moto si ripete. Una rotazione uniforme e un’oscillazione sono la stessa legge, vista per intero o in proiezione.':
+    'The motion is repeated. A uniform rotation and an oscillation are the same law, seen whole or in projection.',
+  'Le radici ottave dell’unità e la somma delle loro potenze':
+    'The eighth roots of unity and the sum of their powers',
+  potenze: 'powers',
+  somma: 'sum',
+  'Le otto radici, disposte una di seguito all’altra, formano un ottagono regolare. La spezzata si chiude, e la somma è zero.':
+    'The eight roots, placed one after the other, form a regular octagon. The broken line closes, and the sum is zero.',
+  'I quadrati percorrono due volte le radici quarte: la spezzata è un quadrato descritto due volte, e la somma è ancora zero.':
+    'The squares run twice through the fourth roots: the broken line is a square described twice, and the sum is again zero.',
+  'Le terze potenze sono di nuovo le otto radici, in un altro ordine. La spezzata è una stella chiusa.':
+    'The third powers are once more the eight roots, in another order. The broken line is a closed star.',
+  'Con l’esponente 0, oppure 8, tutti gli addendi valgono 1. Le frecce sono allineate, e la somma è 8.':
+    'With the exponent 0, or 8, all the addends are 1. The arrows are aligned, and the sum is 8.',
+  // figures/algebra/ellipse.mjs
+  'Un vettore di lunghezza 1 e la sua immagine, per tre direzioni':
+    'A vector of length 1 and its image, for three directions',
+  'primo asse': 'first axis',
+  'secondo asse': 'second axis',
+  Immagine: 'Image',
+  'Tutte le immagini': 'All the images',
+  'Il vettore è diretto lungo il primo asse delle coordinate. L’immagine ha lunghezza {0} e forma con esso un angolo di {1}: la matrice cambia sia la lunghezza sia la direzione.':
+    'The vector is directed along the first coordinate axis. The image has length {0} and forms with it an angle of {1}: the matrix changes both the length and the direction.',
+  'A 45° l’immagine ha la stessa direzione del vettore e lunghezza {0}. È il primo autovettore, e coincide con l’asse maggiore dell’ellisse.':
+    'At 45° the image has the same direction as the vector and length {0}. It is the first eigenvector, and coincides with the major axis of the ellipse.',
+  'A 135°, in direzione perpendicolare alla precedente, le due frecce sono di nuovo allineate, e l’immagine è lunga {0}. È il secondo autovettore, sull’asse minore.':
+    'At 135°, in the direction perpendicular to the preceding one, the two arrows are again aligned, and the image has length {0}. It is the second eigenvector, on the minor axis.',
+  // figures/algebra/functions.mjs
+  'La densità di probabilità su 8, 16 e 64 intervalli': 'The probability density on 8, 16 and 64 intervals',
+  posizione: 'position',
+  'Con 8 intervalli lo stato è una lista di 8 ampiezze, e bastano 3 qubit.':
+    'With 8 intervals the state is a list of 8 amplitudes, and 3 qubits are enough.',
+  'Raddoppiando gli intervalli ogni probabilità si dimezza all’incirca, e le altezze, che sono probabilità per unità di lunghezza, restano confrontabili.':
+    'When the intervals are doubled every probability is roughly halved, and the heights, which are probabilities per unit of length, remain comparable.',
+  'Con 64 intervalli, cioè 6 qubit, il profilo si distingue appena da quello di una funzione continua.':
+    'With 64 intervals, that is 6 qubits, the profile is hardly distinguishable from that of a continuous function.',
+  'Tre curve a campana con area 1 e una funzione della quale danno la media':
+    'Three bell-shaped curves of area 1 and a function whose mean they give',
+  Posizione: 'Position',
+  'La curva più larga pesa i valori della funzione in un ampio intervallo. La media è {0}, lontana dal valore nel centro.':
+    'The widest curve weights the values of the function over a broad interval. The mean is {0}, far from the value at the centre.',
+  'Dimezzando la larghezza e raddoppiando l’altezza l’area resta 1, e la media scende a {0}.':
+    'When the width is halved and the height doubled the area remains 1, and the mean falls to {0}.',
+  'Con una curva ancora più stretta la media è {0}. Al limite si ottiene il valore nel punto, 0,5, e nessuna funzione raggiunge quel limite.':
+    'With a still narrower curve the mean is {0}. In the limit one obtains the value at the point, 0.5, and no function reaches that limit.',
+  'Una funzione d’onda prima e dopo una misura di posizione':
+    'A wave function before and after a measurement of position',
+  'La funzione d’onda di una particella fra due pareti. Le linee tratteggiate delimitano l’intervallo controllato dal rivelatore.':
+    'The wave function of a particle between two walls. The dashed lines delimit the interval watched by the detector.',
+  'In ambra il quadrato del modulo. L’area compresa nell’intervallo è la probabilità che il rivelatore segnali la particella, {0}.':
+    'In amber the squared modulus. The area comprised in the interval is the probability that the detector signals the particle, {0}.',
+  'Se la particella è stata rivelata, lo stato è la parte interna della funzione, moltiplicata per {0} affinché l’area complessiva del quadrato torni a 1.':
+    'If the particle has been detected, the state is the inner part of the function, multiplied by {0} so that the overall area of the square returns to 1.',
+  // figures/algebra/groups.mjs
+  'I resti modulo 21 su una circonferenza e i cicli della moltiplicazione per 2':
+    'The remainders modulo 21 on a circle and the cycles of multiplication by 2',
+  'I dodici punti più grandi sono i resti privi di divisori comuni con 21, che hanno un inverso.':
+    'The twelve larger points are the remainders without common divisors with 21, which have an inverse.',
+  'Partendo da 1 e moltiplicando per 2 si incontrano 2, 4 e 8.':
+    'Starting from 1 and multiplying by 2 one meets 2, 4 and 8.',
+  'Seguono 16 e 11, perché 32 diviso per 21 dà resto 11, e poi di nuovo 1. L’ordine di 2 è 6.':
+    'There follow 16 and 11, because 32 divided by 21 gives remainder 11, and then 1 again. The order of 2 is 6.',
+  'Partendo da 5, che non è fra le potenze di 2, si percorre un secondo ciclo di sei resti. I due insiemi esauriscono i dodici resti invertibili.':
+    'Starting from 5, which is not among the powers of 2, one runs through a second cycle of six remainders. The two sets exhaust the twelve invertible remainders.',
+  'I resti modulo 21 in una tabella di tre righe e sette colonne':
+    'The remainders modulo 21 in a table of three rows and seven columns',
+  'La riga indica il resto per 3, la colonna quello per 7. I numeri 0, 1 e 2 scendono in diagonale.':
+    'The row gives the remainder by 3, the column that by 7. The numbers 0, 1 and 2 go down the diagonal.',
+  'Il numero 3 torna alla prima riga e prosegue verso destra, fino a 6.':
+    'The number 3 returns to the first row and continues to the right, up to 6.',
+  'Il numero 7 torna alla prima colonna, e così di seguito. Al termine ogni casella contiene un solo numero.':
+    'The number 7 returns to the first column, and so on. At the end every cell contains a single number.',
+  'Le radici quadrate di 1 hanno resti 1 o −1 nelle due direzioni: sono 1, 8, 13 e 20.':
+    'The square roots of 1 have remainders 1 or −1 in the two directions: they are 1, 8, 13 and 20.',
+  'Gli elementi sovrapposti di un gruppo e le probabilità dei suoi caratteri':
+    'The superposed elements of a group and the probabilities of its characters',
+  'Nella fila posteriore sono sovrapposti gli elementi 0 e 4, che formano un sottogruppo. In quella anteriore compaiono i caratteri 0, 2, 4 e 6, ciascuno con probabilità {0}.':
+    'In the back row the elements 0 and 4, which form a subgroup, are superposed. In the front row there appear the characters 0, 2, 4 and 6, each with probability {0}.',
+  'Con la classe laterale formata da 1 e 5 le probabilità dei caratteri restano le stesse.':
+    'With the coset formed by 1 and 5 the probabilities of the characters remain the same.',
+  'Con i quattro numeri dispari, classe del sottogruppo dei pari, restano due caratteri, 0 e 4, con probabilità {0}.':
+    'With the four odd numbers, a coset of the subgroup of the even ones, two characters remain, 0 and 4, with probability {0}.',
+  'Con un solo elemento i caratteri sono tutti possibili, con probabilità {0}. Più grande è il sottogruppo, meno sono i caratteri: il prodotto dei due numeri è sempre {1}.':
+    'With a single element all the characters are possible, with probability {0}. The larger the subgroup, the fewer the characters: the product of the two numbers is always {1}.',
+  // figures/algebra/harmonics.mjs
+  'Le somme di 1, 2, 3 e 10 sinusoidi e la funzione costante':
+    'The sums of 1, 2, 3 and 10 sinusoids and the constant function',
+  'Posizione fra 0 e L': 'Position between 0 and L',
+  'Una sola sinusoide si avvicina alla funzione costante soltanto in media. Il quadrato medio dell’errore è il {0}.':
+    'A single sinusoid approaches the constant function only on average. The mean square of the error is {0}.',
+  'Con la terza armonica il centro si appiattisce, e l’errore scende al {0}. Le armoniche pari hanno coefficiente nullo.':
+    'With the third harmonic the centre flattens, and the error falls to {0}. The even harmonics have zero coefficient.',
+  'Con tre termini l’errore è il {0}. La somma oscilla intorno al valore corretto.':
+    'With three terms the error is {0}. The sum oscillates around the correct value.',
+  'Con dieci termini è il {0}. Vicino agli estremi la somma supera ancora 1 di circa il 18%, in una zona più stretta.':
+    'With ten terms it is {0}. Near the ends the sum still exceeds 1 by about 18%, in a narrower zone.',
+  'Una successione di otto valori che si sposta, e la sua trasformata':
+    'A sequence of eight values that is shifted, and its transform',
+  Successione: 'Sequence',
+  Moduli: 'Moduli',
+  Fasi: 'Phases',
+  'La successione è concentrata nei primi tre posti. Nella base delle onde le coordinate con frequenza bassa sono le maggiori.':
+    'The sequence is concentrated in the first three places. In the basis of waves the coordinates with low frequency are the greatest.',
+  'Spostandola di un posto i moduli restano identici, e ogni fase ruota di un angolo proporzionale alla frequenza.':
+    'When it is shifted by one place the moduli remain identical, and every phase rotates by an angle proportional to the frequency.',
+  'Un secondo spostamento ruota ancora le fasi della stessa quantità. La misura, che dipende dai moduli, non lo rivela.':
+    'A second shift rotates the phases again by the same amount. The measurement, which depends on the moduli, does not reveal it.',
+  'Una gaussiana e la sua trasformata, con tre larghezze': 'A Gaussian and its transform, with three widths',
+  'Numero d’onda': 'Wave number',
+  'Con Δx = {0} si ha Δk = {1}. Le due curve sono i quadrati dei moduli, e i segmenti hanno lunghezza doppia della deviazione standard.':
+    'With Δx = {0} one has Δk = {1}. The two curves are the squares of the moduli, and the segments are twice as long as the standard deviation.',
+  'Dimezzando la larghezza della forma d’onda, quella della trasformata raddoppia: Δx = {0} e Δk = {1}.':
+    'When the width of the waveform is halved, that of the transform is doubled: Δx = {0} and Δk = {1}.',
+  'Una forma d’onda larga, con Δx = {0}, richiede un intervallo ristretto di numeri d’onda, Δk = {1}. Il prodotto è sempre 1/2.':
+    'A wide waveform, with Δx = {0}, requires a narrow interval of wave numbers, Δk = {1}. The product is always 1/2.',
+  'Due onde che coincidono in dieci punti': 'Two waves that coincide at ten points',
+  'Un programma conosce soltanto i valori nei punti. Una sinusoide che compie un’oscillazione li attraversa tutti.':
+    'A program knows only the values at the points. A sinusoid that completes one oscillation passes through them all.',
+  'Anche una sinusoide con nove oscillazioni passa per gli stessi punti. Senza un’ulteriore ipotesi le due sono indistinguibili.':
+    'A sinusoid with nine oscillations passes through the same points too. Without a further hypothesis the two are indistinguishable.',
+  // figures/algebra/induction.mjs
+  'Un autovettore, il piano a esso perpendicolare e i due autovettori trovati nel piano':
+    'An eigenvector, the plane perpendicular to it and the two eigenvectors found in the plane',
+  'primo autovettore': 'first eigenvector',
+  Autovettori: 'Eigenvectors',
+  'Vettore qualsiasi': 'Arbitrary vector',
+  Immagini: 'Images',
+  'Il teorema fondamentale dell’algebra fornisce un primo autovettore, in blu. La matrice lo moltiplica per {0}, e l’immagine, in ambra, resta sulla stessa retta.':
+    'The fundamental theorem of algebra provides a first eigenvector, in blue. The matrix multiplies it by {0}, and the image, in amber, remains on the same line.',
+  'I vettori perpendicolari al primo formano un piano. Quello verde, preso nel piano, viene trasformato in un altro vettore del piano, e il problema si è ridotto di una dimensione.':
+    'The vectors perpendicular to the first form a plane. The green one, taken in the plane, is transformed into another vector of the plane, and the problem has been reduced by one dimension.',
+  'Lo stesso ragionamento, ripetuto nel piano, dà altri due autovettori perpendicolari fra loro, con autovalori {0} e {1}. Insieme al primo formano la base cercata.':
+    'The same reasoning, repeated in the plane, gives two more eigenvectors perpendicular to each other, with eigenvalues {0} and {1}. Together with the first they form the basis sought.',
+  // figures/algebra/mappings.mjs
+  'Un triangolo ruotato e allungato nei due ordini': 'A triangle rotated and stretched in the two orders',
+  'Prima ruota': 'Rotates first',
+  'Prima allunga': 'Stretches first',
+  'Le due copie dello stesso triangolo si trovano nella posizione di partenza.':
+    'The two copies of the same triangle are in the starting position.',
+  'La prima viene ruotata di 90°, la seconda viene allungata in orizzontale nel rapporto {0}.':
+    'The first is rotated by 90°, the second is stretched horizontally in the ratio {0}.',
+  'Si esegue l’altra operazione. La prima copia è alta 1 e larga {0}, la seconda è alta {1} e larga 0,7.':
+    'The other operation is carried out. The first copy is 1 high and {0} wide, the second is {1} high and 0.7 wide.',
+  'Un quadrato e le sue immagini per tre matrici': 'A square and its images under three matrices',
+  'Prima colonna': 'First column',
+  'Seconda colonna': 'Second column',
+  'Le colonne della prima matrice sono i lati di un parallelogramma di area {0}. Tutte le figure del piano vengono ingrandite in questa proporzione.':
+    'The columns of the first matrix are the sides of a parallelogram of area {0}. All the figures of the plane are enlarged in this proportion.',
+  'Con la seconda matrice i due lati si sono scambiati di posto. Il determinante è {0}: il segno indica che l’orientamento è rovesciato.':
+    'With the second matrix the two sides have changed places. The determinant is {0}: the sign indicates that the orientation is reversed.',
+  'Le colonne della terza matrice sono parallele. Il parallelogramma si riduce a un segmento, il determinante è zero e la trasformazione non si può invertire.':
+    'The columns of the third matrix are parallel. The parallelogram is reduced to a segment, the determinant is zero and the transformation cannot be inverted.',
+  'Un vettore riflesso rispetto a due rette, nei due ordini':
+    'A vector reflected in two lines, in the two orders',
+  'Prima l’asse a 0°': 'First the axis at 0°',
+  'Prima l’asse a 22,5°': 'First the axis at 22.5°',
+  'Il vettore di partenza forma un angolo di 50° con il primo asse. Le linee tratteggiate sono gli assi delle due riflessioni.':
+    'The starting vector forms an angle of 50° with the first axis. The dashed lines are the axes of the two reflections.',
+  'La prima riflessione lo porta a {0} in un caso e a {1} nell’altro.':
+    'The first reflection takes it to {0} in one case and to {1} in the other.',
+  'Dopo la seconda gli angoli sono {0} e {1}. Rispetto alla partenza il vettore ha ruotato di 45° in versi opposti.':
+    'After the second the angles are {0} and {1}. With respect to the start the vector has rotated by 45° in opposite directions.',
+  // figures/algebra/mixtures.mjs
+  'La matrice densità di un qubit e la probabilità dell’esito + quando le coerenze si riducono':
+    'The density matrix of a qubit and the probability of the outcome + as the coherences diminish',
+  'probabilità di +': 'probability of +',
+  'Lo stato è la sovrapposizione +. Le quattro colonne valgono 1/2, e una lettura nella base di + e − dà + con certezza.':
+    'The state is the superposition +. The four columns are 1/2, and a reading in the basis of + and − gives + with certainty.',
+  'Metà dei qubit ha perso la fase. Le coerenze scendono a 1/4, le probabilità sulla diagonale restano invariate, e l’esito + ha probabilità {0}.':
+    'Half of the qubits have lost their phase. The coherences fall to 1/4, the probabilities on the diagonal remain unchanged, and the outcome + has probability {0}.',
+  'Le coerenze sono nulle: è la miscela di 0 e 1 in parti uguali. L’esito + ha probabilità {0}, e nessuna base dà un risultato prevedibile.':
+    'The coherences are zero: it is the mixture of 0 and 1 in equal parts. The outcome + has probability {0}, and no basis gives a predictable result.',
+  'Un punto all’interno di una sfera e tre corde che lo attraversano':
+    'A point inside a sphere and three chords that pass through it',
+  'La freccia ha lunghezza 1/2 e termina all’interno della sfera: lo stato è misto.':
+    'The arrow has length 1/2 and ends inside the sphere: the state is mixed.',
+  'Il prolungamento della freccia incontra la superficie nei due autovettori della matrice densità, che compaiono nella miscela con pesi {0} e {1}.':
+    'The prolongation of the arrow meets the surface at the two eigenvectors of the density matrix, which appear in the mixture with weights {0} and {1}.',
+  'La corda perpendicolare alla freccia dà una seconda preparazione dello stesso stato, con due stati di uguale frequenza.':
+    'The chord perpendicular to the arrow gives a second preparation of the same state, with two states of equal frequency.',
+  'La corda verticale ne dà una terza, con pesi {0} e {1}. Nessuna misura distingue le tre.':
+    'The vertical chord gives a third, with weights {0} and {1}. No measurement distinguishes the three.',
+  'La matrice densità di due qubit divisa in blocchi e quella ridotta del primo':
+    'The density matrix of two qubits divided into blocks and the reduced one of the first',
+  'Lo stato contiene 00, 01 e 10 con ampiezze uguali. Nove elementi della matrice valgono 1/3, gli altri sono nulli.':
+    'The state contains 00, 01 and 10 with equal amplitudes. Nine elements of the matrix are 1/3, the others are zero.',
+  'La matrice si divide in quattro blocchi, uno per ogni coppia di valori del primo qubit. Di ciascuno contano i due elementi sulla diagonale, nei quali il secondo qubit ha lo stesso valore.':
+    'The matrix is divided into four blocks, one for every pair of values of the first qubit. Of each there count the two elements on the diagonal, in which the second qubit has the same value.',
+  'La somma dei due elementi di ogni blocco è un elemento della matrice ridotta: 2/3 per il primo, 1/3 per gli altri. Le coerenze sono minori di quelle di uno stato puro con le stesse probabilità, che sarebbero {0}.':
+    'The sum of the two elements of every block is an element of the reduced matrix: 2/3 for the first, 1/3 for the others. The coherences are smaller than those of a pure state with the same probabilities, which would be {0}.',
+  // figures/algebra/products.mjs
+  'Le matrici di due operatori e quella del loro prodotto tensoriale, a blocchi':
+    'The matrices of two operators and that of their tensor product, in blocks',
+  'I due operatori sono identici a I, e il prodotto è l’identità dei due qubit.':
+    'The two operators are identical to I, and the product is the identity of the two qubits.',
+  'Una porta H agisce sul primo qubit. Ogni suo elemento, 0,71 o −0,71, moltiplica un blocco uguale all’identità.':
+    'An H gate acts on the first qubit. Each of its elements, 0.71 or −0.71, multiplies a block equal to the identity.',
+  'Una rotazione agisce sul secondo. La sua matrice compare due volte, nei blocchi sulla diagonale, e gli altri due sono nulli.':
+    'A rotation acts on the second. Its matrix appears twice, in the blocks on the diagonal, and the other two are zero.',
+  'Agiscono entrambe. Ogni blocco contiene la rotazione moltiplicata per un elemento di H, e nell’ultimo tutti i segni sono invertiti.':
+    'Both act. Every block contains the rotation multiplied by an element of H, and in the last all the signs are reversed.',
+  'I quattro coefficienti di uno stato di due qubit in basi che ruotano':
+    'The four coefficients of a state of two qubits in rotating bases',
+  'Nella base di partenza tre coefficienti sono uguali a {0} e il quarto è nullo.':
+    'In the starting basis three coefficients are equal to {0} and the fourth is zero.',
+  'Le due basi sono ruotate di 15,9 gradi. I coefficienti fuori dalla diagonale scendono a {0}, e il primo sale a {1}.':
+    'The two bases have rotated by 15.9 degrees. The coefficients off the diagonal fall to {0}, and the first rises to {1}.',
+  'A 31,7 gradi i coefficienti fuori dalla diagonale si annullano. Rimangono due termini, {0} e {1}: in valore assoluto, i coefficienti di Schmidt.':
+    'At 31.7 degrees the coefficients off the diagonal vanish. Two terms remain, {0} and {1}: in absolute value, the Schmidt coefficients.',
+  'Otto qubit in fila e il rango di Schmidt di ciascun taglio':
+    'Eight qubits in a row and the Schmidt rank of every cut',
+  'Se i qubit sono indipendenti il rango di ogni taglio è 1, e {0} numeri descrivono lo stato.':
+    'If the qubits are independent the rank of every cut is 1, and {0} numbers describe the state.',
+  'La sovrapposizione di tutti 0 e tutti 1 ha rango 2 in ogni taglio, per quanto lunga sia la fila. Occorrono {0} numeri.':
+    'The superposition of all 0s and all 1s has rank 2 at every cut, however long the row may be. {0} numbers are needed.',
+  'Con ranghi non superiori a 4 ne occorrono {0}, e aggiungendo un qubit se ne aggiungono sempre 32.':
+    'With ranks not greater than 4 one needs {0} of them, and every qubit added always adds 32.',
+  'In uno stato generico il rango raddoppia a ogni posto fino al centro, dove vale 16. Occorrerebbero {0} numeri, più delle 256 ampiezze: la rappresentazione non conviene.':
+    'In a generic state the rank doubles at every place up to the centre, where it is 16. {0} numbers would be needed, more than the 256 amplitudes: the representation is not convenient.',
+  // figures/algebra/projections.mjs
+  'Un vettore e i punti di una retta a diverse distanze da esso':
+    'A vector and the points of a line at different distances from it',
+  Direzione: 'Direction',
+  'Un multiplo troppo corto della direzione dista dal vettore {0}. Il segmento tratteggiato è la differenza.':
+    'A multiple of the direction that is too short is {0} away from the vector. The dashed segment is the difference.',
+  'Un multiplo troppo lungo dista {0}.': 'A multiple that is too long is {0} away.',
+  'La distanza minima, {0}, si ha quando la differenza è perpendicolare alla direzione. La freccia in ambra è la proiezione.':
+    'The smallest distance, {0}, occurs when the difference is perpendicular to the direction. The amber arrow is the projection.',
+  'Due vettori resi perpendicolari e di lunghezza 1': 'Two vectors made perpendicular and of length 1',
+  'Primo vettore': 'First vector',
+  'Secondo vettore': 'Second vector',
+  Proiezione: 'Projection',
+  'I due vettori di partenza sono indipendenti, e formano un angolo minore di 90°.':
+    'The two starting vectors are independent, and form an angle smaller than 90°.',
+  'Il primo viene diviso per la propria lunghezza, e fissa la prima direzione.':
+    'The first is divided by its own length, and fixes the first direction.',
+  'Si proietta il secondo sulla prima direzione: la proiezione è lunga {0}.':
+    'The second is projected on the first direction: the projection has length {0}.',
+  'Sottraendo la proiezione, il secondo vettore diventa perpendicolare al primo.':
+    'When the projection is subtracted, the second vector becomes perpendicular to the first.',
+  'Diviso per la propria lunghezza, {0}, completa la base ortonormale.':
+    'Divided by its own length, {0}, it completes the orthonormal basis.',
+  'Quattro misure e tre rette': 'Four measurements and three lines',
+  'Istante della misura': 'Instant of the measurement',
+  'Una retta orizzontale all’altezza della media: la somma dei quadrati degli scarti, i segmenti in ambra, è {0}.':
+    'A horizontal line at the height of the mean: the sum of the squares of the deviations, the amber segments, is {0}.',
+  'La retta 1 + x passa per tre delle quattro misure, e la somma scende a {0}.':
+    'The line 1 + x passes through three of the four measurements, and the sum falls to {0}.',
+  'La retta 0,9 + 0,9x non passa per alcuna misura, e la somma è {0}, la minima possibile.':
+    'The line 0.9 + 0.9x passes through none of the measurements, and the sum is {0}, the smallest possible.',
+  // figures/algebra/rotations.mjs
+  'Tre energie su una retta e le fasi corrispondenti su un cerchio':
+    'Three energies on a line and the corresponding phases on a circle',
+  energia: 'energy',
+  'All’inizio le tre fasi sono uguali, e l’evoluzione è la matrice identica.':
+    'At the beginning the three phases are equal, and the evolution is the identity matrix.',
+  'Trascorso un tempo di 0,6 ogni freccia è ruotata in senso orario di un angolo proporzionale all’energia. Nessuna ha cambiato lunghezza.':
+    'After a time of 0.6 every arrow has rotated clockwise by an angle proportional to the energy. None has changed length.',
+  'Al tempo 2π le prime due hanno compiuto uno e due giri, e la terza tre e mezzo: ha la fase opposta alle altre.':
+    'At time 2π the first two have completed one and two turns, and the third three and a half: it has the phase opposite to the others.',
+  'Al tempo 4π anche la terza ha compiuto un numero intero di giri, e l’evoluzione è di nuovo la matrice identica.':
+    'At time 4π the third too has completed a whole number of turns, and the evolution is again the identity matrix.',
+  'Una freccia che ruota attorno a un asse obliquo su una sfera':
+    'An arrow that rotates about an oblique axis on a sphere',
+  'Lo stato 0 è rappresentato dalla freccia verticale. L’asse di rotazione si trova a 45 gradi, fra x e z.':
+    'The state 0 is represented by the vertical arrow. The axis of rotation is at 45 degrees, between x and z.',
+  'Dopo un quarto di giro la freccia ha percorso un arco attorno all’asse, conservando l’angolo che forma con esso.':
+    'After a quarter of a turn the arrow has travelled along an arc around the axis, keeping the angle that it forms with it.',
+  'Dopo mezzo giro si trova lungo x: è lo stato +, il risultato della porta H.':
+    'After half a turn it is along x: it is the state +, the result of the H gate.',
+  'Dopo un giro completo la freccia è tornata al principio. La matrice corrispondente è l’opposto dell’identità.':
+    'After a complete turn the arrow has returned to the beginning. The corresponding matrix is the opposite of the identity.',
+  'Il percorso di uno stato sulla sfera, ottenuto con un numero crescente di passi':
+    'The path of a state on the sphere, obtained with an increasing number of steps',
+  'Un solo passo: una rotazione attorno a z, che lascia fermo lo stato 0, e una attorno a x. Il punto d’arrivo è lontano da quello esatto, e la probabilità di leggere 0 è {0} in luogo del 50%.':
+    'A single step: a rotation about z, which leaves the state 0 still, and one about x. The point of arrival is far from the exact one, and the probability of reading 0 is {0} in place of 50%.',
+  'Due passi: il percorso è una spezzata di archi, e la probabilità diventa {0}.':
+    'Two steps: the path is a broken line of arcs, and the probability becomes {0}.',
+  'Quattro passi: la spezzata si avvicina all’arco esatto, e la probabilità è {0}.':
+    'Four steps: the broken line approaches the exact arc, and the probability is {0}.',
+  'Otto passi: {0}. Raddoppiando il numero dei passi la distanza fra le due rotazioni si dimezza all’incirca.':
+    'Eight steps: {0}. When the number of steps is doubled the distance between the two rotations is roughly halved.',
   // figures/circuits/cleaning.mjs
   Ingresso: 'Input',
   Ausiliari: 'Auxiliary',
@@ -739,6 +1119,354 @@ export default {
     'The qubits are independent, with amplitudes ({0}) and ({1}). Every cell is the product of the row and the column: {2}.',
   'Nella coppia di Bell le ampiezze sono {0}. Il prodotto delle caselle sulla diagonale è 1/2, quello delle altre due è nullo, e non esistono due fattori che diano la tabella.':
     'In the Bell pair the amplitudes are {0}. The product of the cells on the diagonal is 1/2, that of the other two is zero, and there are no two factors that give the table.',
+  // figures/mechanics/barrier.mjs
+  'La densità di probabilità di un elettrone davanti a un gradino di quattro altezze':
+    'The probability density of an electron in front of a step of four heights',
+  'Posizione, in nanometri': 'Position, in nanometres',
+  Densità: 'Density',
+  Potenziale: 'Potential',
+  'Senza gradino la densità è uniforme. La linea tratteggiata indica l’energia dell’elettrone.':
+    'Without a step the density is uniform. The dashed line indicates the energy of the electron.',
+  'Gradino di mezzo elettronvolt: l’onda riflessa, il {0}, interferisce con quella incidente. Oltre il gradino l’elettrone è più lento e la densità è maggiore.':
+    'Step of half an electronvolt: the reflected wave, {0}, interferes with the incident one. Beyond the step the electron is slower and the density is greater.',
+  'Gradino di 0,9 elettronvolt: la riflessione è il {0}, e l’ondulazione più profonda.':
+    'Step of 0.9 electronvolts: the reflection is {0}, and the undulation deeper.',
+  'Gradino di 1,25 elettronvolt: la riflessione è totale e la densità si annulla in punti equidistanti. Nella regione vietata resta una coda che si dimezza ogni {0} nanometri.':
+    'Step of 1.25 electronvolts: the reflection is total and the density vanishes at equidistant points. In the forbidden region there remains a tail that is halved every {0} nanometres.',
+  'Un pacchetto d’onda che incontra una barriera e si divide in due':
+    'A wave packet that meets a barrier and divides into two',
+  Barriera: 'Barrier',
+  'Il pacchetto è largo 1,5 nanometri e si muove verso destra. L’energia media è la metà dell’altezza della barriera.':
+    'The packet is 1.5 nanometres wide and moves to the right. The mean energy is half the height of the barrier.',
+  'Dopo {0} femtosecondi la parte anteriore raggiunge la barriera, e l’onda riflessa comincia a interferire con quella incidente.':
+    'After {0} femtoseconds the front part reaches the barrier, and the reflected wave begins to interfere with the incident one.',
+  'Dopo {0} femtosecondi il centro è sulla barriera. A sinistra le frange distano circa mezza lunghezza d’onda, a destra l’onda trasmessa ne è priva.':
+    'After {0} femtoseconds the centre is on the barrier. On the left the fringes are about half a wavelength apart, on the right the transmitted wave has none.',
+  'Dopo {0} femtosecondi vi sono due pacchetti, uno per ciascun verso. La probabilità di trovare l’elettrone oltre la barriera è {1}.':
+    'After {0} femtoseconds there are two packets, one for each direction. The probability of finding the electron beyond the barrier is {1}.',
+  'Una punta che si avvicina a una fila di atomi e poi la percorre':
+    'A tip that approaches a row of atoms and then travels along it',
+  Corrente: 'Current',
+  'La punta si trova a {0} nanometri dalla superficie. La corrente è debole, e serve da unità di misura.':
+    'The tip is {0} nanometres from the surface. The current is weak, and serves as the unit of measurement.',
+  'A {0} nanometri la corrente è {1} volte maggiore.': 'At {0} nanometres the current is {1} times greater.',
+  'A {0} nanometri è {1} volte quella iniziale. Il fattore è di poco inferiore a 8,8 per ogni decimo di nanometro, perché contribuiscono anche gli atomi vicini, più distanti dalla punta.':
+    'At {0} nanometres it is {1} times the initial one. The factor is slightly less than 8.8 for every tenth of a nanometre, because the neighbouring atoms, farther from the tip, contribute too.',
+  'La punta si sposta lungo la fila, e un regolatore ne cambia l’altezza in modo da tenere costante la corrente. L’atomo isolato la solleva di {0} nanometri, e la linea disegna il profilo della superficie.':
+    'The tip moves along the row, and a regulator changes its height so as to keep the current constant. The isolated atom raises it by {0} nanometres, and the line draws the profile of the surface.',
+  // figures/mechanics/box.mjs
+  'Le prime quattro frequenze di una corda e le prime quattro energie di una particella chiusa fra due pareti':
+    'The first four frequencies of a string and the first four energies of a particle enclosed between two walls',
+  Corda: 'String',
+  Particella: 'Particle',
+  'Le frequenze della corda sono in progressione aritmetica: ogni modo aggiunge la stessa quantità, e i suoni corrispondenti sono gli armonici di una nota.':
+    'The frequencies of the string are in arithmetic progression: every mode adds the same quantity, and the corresponding sounds are the harmonics of a note.',
+  'Le energie della particella crescono come i quadrati, e la distanza fra un livello e il successivo aumenta. Le forme delle onde sono le stesse nei due casi.':
+    'The energies of the particle grow as the squares, and the distance between one level and the next increases. The forms of the waves are the same in the two cases.',
+  'Il terzo livello di una buca calcolato su 3, 7 e 15 punti':
+    'The third level of a well computed on 3, 7 and 15 points',
+  'Con tre soli punti la spezzata segue a stento le tre semionde, e l’energia calcolata è il {0} di quella esatta.':
+    'With only three points the broken line hardly follows the three half-waves, and the computed energy is {0} of the exact one.',
+  'Con sette punti si arriva al {0}. Le perline della lezione di Algebra e i punti della griglia obbediscono alla stessa matrice.':
+    'With seven points one arrives at {0}. The beads of the lesson of Algebra and the points of the grid obey the same matrix.',
+  'Con quindici punti il risultato è il {0} del valore esatto, e la spezzata si distingue appena dalla sinusoide.':
+    'With fifteen points the result is {0} of the exact value, and the broken line is hardly distinguishable from the sinusoid.',
+  'La densità di probabilità di una particella che oscilla fra due pareti':
+    'The probability density of a particle that oscillates between two walls',
+  'Posizione nella buca': 'Position in the well',
+  'Densità di probabilità': 'Probability density',
+  'Posizione media': 'Mean position',
+  'All’inizio i due livelli si rinforzano a sinistra e si annullano in parte a destra. La posizione media è a {0} della larghezza.':
+    'At the beginning the two levels reinforce each other on the left and partly cancel on the right. The mean position is at {0} of the width.',
+  'Dopo un quarto di periodo il termine di interferenza è nullo: la densità è la media delle due, e la posizione media è al centro.':
+    'After a quarter of a period the interference term is zero: the density is the mean of the two, and the mean position is at the centre.',
+  'Dopo mezzo periodo l’interferenza ha cambiato segno, e la particella si trova più probabilmente a destra, in media a {0}.':
+    'After half a period the interference has changed sign, and the particle is more probably on the right, on average at {0}.',
+  'Dopo un periodo intero la densità è quella di partenza, e il ciclo ricomincia.':
+    'After a whole period the density is the starting one, and the cycle begins again.',
+  // figures/mechanics/oscillator.mjs
+  'La parabola dell’oscillatore con i primi quattro livelli e le loro onde':
+    'The parabola of the oscillator with the first four levels and their waves',
+  'Il livello inferiore ha energia ħω/2, e la sua onda è una gaussiana priva di nodi.':
+    'The lowest level has energy ħω/2, and its wave is a Gaussian without nodes.',
+  'L’operatore di creazione aggiunge un quanto: l’energia è 3ħω/2, e l’onda ha un nodo al centro.':
+    'The creation operator adds a quantum: the energy is 3ħω/2, and the wave has a node at the centre.',
+  'Un secondo quanto porta l’energia a 5ħω/2 e i nodi a due.':
+    'A second quantum takes the energy to 5ħω/2 and the nodes to two.',
+  'Al livello 3 i nodi sono tre. Le distanze fra i livelli sono uguali, e ogni onda oltrepassa di poco i punti in cui la particella classica si arresta.':
+    'At level 3 the nodes are three. The distances between the levels are equal, and every wave extends a little beyond the points at which the classical particle stops.',
+  'Due pacchetti che oscillano nella stessa parabola': 'Two packets that oscillate in the same parabola',
+  'Stato coerente': 'Coherent state',
+  'Pacchetto più stretto': 'Narrower packet',
+  'I due pacchetti sono fermi a sinistra, alla stessa distanza dal centro.':
+    'The two packets are at rest on the left, at the same distance from the centre.',
+  'Dopo un quarto di periodo passano per il centro. Lo stato coerente ha conservato la propria forma, l’altro è diventato {0} volte più largo.':
+    'After a quarter of a period they pass through the centre. The coherent state has kept its own form, the other has become {0} times wider.',
+  'Dopo mezzo periodo sono dalla parte opposta, e il secondo è tornato alla larghezza iniziale: si restringe e si allarga due volte in ogni oscillazione.':
+    'After half a period they are on the opposite side, and the second has returned to its initial width: it narrows and widens twice in every oscillation.',
+  'Dopo un periodo tutto è come all’inizio, qualunque sia la forma del pacchetto, perché i livelli sono equidistanti.':
+    'After a period everything is as at the beginning, whatever the form of the packet, because the levels are equidistant.',
+  'I livelli occupati durante un segnale, in due circuiti':
+    'The levels occupied during a signal, in two circuits',
+  'Livelli equidistanti': 'Equidistant levels',
+  'Livelli diversi': 'Different levels',
+  'All’inizio i due circuiti sono al livello 0.': 'At the beginning the two circuits are at level 0.',
+  'Il segnale trasferisce la probabilità verso l’alto. Nel primo circuito il livello 2 contiene già il {0}.':
+    'The signal transfers the probability upwards. In the first circuit level 2 already contains {0}.',
+  'A destra tutta la probabilità è al livello 1: il segnale ha invertito il qubit. A sinistra i livelli occupati sono molti, e il livello 1 contiene il {0}.':
+    'On the right all the probability is at level 1: the signal has inverted the qubit. On the left many levels are occupied, and level 1 contains {0}.',
+  'Prolungando il segnale, il circuito di destra torna al livello 0. In quello di sinistra l’energia continua ad aumentare, e il {0} della probabilità si trova oltre il livello 7.':
+    'When the signal is prolonged, the circuit on the right returns to level 0. In the one on the left the energy continues to increase, and {0} of the probability is beyond level 7.',
+  // figures/mechanics/packets.mjs
+  'Due pacchetti che si muovono con la stessa velocità e si allargano':
+    'Two packets that move with the same velocity and widen',
+  'Stretto all’inizio': 'Narrow at first',
+  'Largo all’inizio': 'Wide at first',
+  'I due pacchetti hanno larghezze {0} e {1}, in unità nelle quali ħ e la massa valgono 1, e la stessa velocità media.':
+    'The two packets have widths {0} and {1}, in units in which ħ and the mass are 1, and the same mean velocity.',
+  'Il più stretto contiene velocità più diverse fra loro, e si allarga rapidamente: la sua larghezza è {0}, quella dell’altro è ancora {1}.':
+    'The narrower one contains velocities that differ more from one another, and widens rapidly: its width is {0}, that of the other is still {1}.',
+  'Al tempo 6 le larghezze sono uguali, {0}.': 'At time 6 the widths are equal, {0}.',
+  'In seguito il pacchetto che era più stretto è il più largo: {0} contro {1}. I centri hanno percorso la stessa distanza.':
+    'Afterwards the packet that was narrower is the wider: {0} against {1}. The centres have travelled the same distance.',
+  'La regione del piano delle fasi occupata da un pacchetto libero':
+    'The region of the phase plane occupied by a free packet',
+  'Quantità di moto': 'Momentum',
+  'All’inizio posizione e quantità di moto sono indipendenti. La regione è un’ellisse con area {0}, in unità di ħ.':
+    'At the beginning position and momentum are independent. The region is an ellipse with area {0}, in units of ħ.',
+  'Gli stati con quantità di moto maggiore avanzano di più, e la regione si inclina. L’altezza è costante, la larghezza cresce.':
+    'The states with greater momentum advance farther, and the region leans over. The height is constant, the width grows.',
+  'L’ellisse è lunga e sottile, con area {0}. Chi trova la particella più avanti sa che la sua quantità di moto è maggiore: le due grandezze sono diventate correlate.':
+    'The ellipse is long and thin, with area {0}. Whoever finds the particle farther ahead knows that its momentum is greater: the two quantities have become correlated.',
+  'L’onda diffratta da una fenditura di tre larghezze': 'The wave diffracted by a slit of three widths',
+  Fenditura: 'Slit',
+  'Con una fenditura larga 8 lunghezze d’onda il primo zero si trova a {0}°, e quasi tutta l’intensità è concentrata in avanti.':
+    'With a slit 8 wavelengths wide the first zero is at {0}°, and almost all the intensity is concentrated forwards.',
+  'Dimezzando la larghezza il massimo centrale si allarga, fino a {0}°.':
+    'When the width is halved the central maximum widens, up to {0}°.',
+  'Con 2 lunghezze d’onda il primo zero è a {0}°. Localizzare meglio la particella ha reso più incerta la sua quantità di moto trasversale.':
+    'With 2 wavelengths the first zero is at {0}°. To localise the particle better has made its transverse momentum more uncertain.',
+  // figures/mechanics/phase.mjs
+  'Un potenziale con due minimi e tre traiettorie nel piano delle fasi':
+    'A potential with two minima and three trajectories in the phase plane',
+  'Energia potenziale': 'Potential energy',
+  'Con un’energia negativa la particella oscilla intorno al minimo di destra. La sfera ne mostra la posizione, il cubo anche la quantità di moto.':
+    'With a negative energy the particle oscillates around the right-hand minimum. The sphere shows its position, the cube its momentum too.',
+  'Con la stessa energia esiste un secondo moto, intorno al minimo di sinistra. Nessuna traiettoria collega i due.':
+    'With the same energy there exists a second motion, around the left-hand minimum. No trajectory connects the two.',
+  'Con un’energia superiore al rilievo la particella attraversa entrambe le regioni, e rallenta passando sopra l’origine.':
+    'With an energy higher than the hill the particle crosses both regions, and slows down when passing over the origin.',
+  'Due oscillatori nel piano della variabile complessa':
+    'Two oscillators in the plane of the complex variable',
+  'I due oscillatori partono da fermi, con spostamenti diversi. L’energia è proporzionale al quadrato del raggio.':
+    'The two oscillators start from rest, with different displacements. The energy is proportional to the square of the radius.',
+  'Dopo un ottavo di periodo entrambi hanno ruotato di 45° in verso orario. La perpendicolare sull’asse orizzontale dà la posizione.':
+    'After an eighth of a period both have rotated by 45° clockwise. The perpendicular to the horizontal axis gives the position.',
+  'Dopo un quarto di periodo passano insieme per l’origine, e la quantità di moto è massima in valore assoluto.':
+    'After a quarter of a period they pass through the origin together, and the momentum is greatest in absolute value.',
+  'Il periodo è lo stesso per le due ampiezze. Tutti i punti del piano ruotano come un disco rigido.':
+    'The period is the same for the two amplitudes. All the points of the plane rotate like a rigid disc.',
+  'Un insieme di stati di un pendolo che si deforma conservando l’area':
+    'A set of states of a pendulum that is deformed while preserving its area',
+  Angolo: 'Angle',
+  'L’insieme degli stati possibili ha la forma di un’ellisse, e un’area di {0}.':
+    'The set of the possible states has the form of an ellipse, and an area of {0}.',
+  'Le oscillazioni più ampie sono più lente, e la regione comincia ad allungarsi. L’area è {0}.':
+    'The wider oscillations are slower, and the region begins to lengthen. The area is {0}.',
+  'Gli stati interni precedono quelli esterni. L’area è ancora {0}.':
+    'The inner states precede the outer ones. The area is still {0}.',
+  'Dopo un tempo maggiore la regione è una striscia ricurva, e la sua area è {0}.':
+    'After a longer time the region is a curved strip, and its area is {0}.',
+  // figures/mechanics/postulates.mjs
+  'Un vettore proiettato su un piano e su una retta perpendicolare':
+    'A vector projected onto a plane and onto a perpendicular line',
+  'Secondo valore': 'Second value',
+  'Primo valore': 'First value',
+  'Lo stato ha componenti 0,64, −0,48 e 0,60. La grandezza vale lo stesso su tutto il piano, e ha un altro valore sulla retta verticale.':
+    'The state has components 0.64, −0.48 and 0.60. The quantity has the same value on the whole plane, and another value on the vertical line.',
+  'Se la misura dà il primo valore, con probabilità {0}, lo stato si proietta sul piano e poi riprende lunghezza 1. Le due componenti nel piano conservano il loro rapporto, e la sovrapposizione rimane.':
+    'If the measurement gives the first value, with probability {0}, the state is projected onto the plane and then regains length 1. The two components in the plane keep their ratio, and the superposition remains.',
+  'Se dà il secondo, con probabilità {0}, lo stato diventa verticale.':
+    'If it gives the second, with probability {0}, the state becomes vertical.',
+  'Nella versione di von Neumann il primo valore ridurrebbe lo stato a un solo asse del piano, per esempio questo. Il rapporto fra le due componenti andrebbe perduto senza che il risultato lo richieda.':
+    'In von Neumann’s version the first value would reduce the state to a single axis of the plane, for example this one. The ratio between the two components would be lost without the result requiring it.',
+  'Un vettore fisso, tre assi perpendicolari che ruotano e i quadrati delle proiezioni':
+    'A fixed vector, three rotating perpendicular axes and the squares of the projections',
+  'I quadrati delle tre proiezioni sono {0}, {1} e {2}, e la loro somma è 1.':
+    'The squares of the three projections are {0}, {1} and {2}, and their sum is 1.',
+  'La terna è ruotata, e le probabilità sono diventate {0}, {1} e {2}. La somma è ancora 1.':
+    'The triple has rotated, and the probabilities have become {0}, {1} and {2}. The sum is still 1.',
+  'Per una terza terna si trova {0}, {1} e {2}. Ogni asse appartiene a infinite terne, e in tutte riceve la stessa probabilità.':
+    'For a third triple one finds {0}, {1} and {2}. Every axis belongs to infinitely many triples, and in all of them it receives the same probability.',
+  'Con {0}, {1} e {2} la somma è di nuovo 1. Il teorema esclude che un’altra regola abbia questa proprietà per tutte le terne.':
+    'With {0}, {1} and {2} the sum is again 1. The theorem excludes that another rule may have this property for all the triples.',
+  'La probabilità di restare nello stato iniziale con un numero crescente di misure':
+    'The probability of remaining in the initial state with an increasing number of measurements',
+  'Tempo, rispetto alla durata del passaggio': 'Time, relative to the duration of the passage',
+  'Con la sola misura finale la probabilità scende a zero: il passaggio si compie.':
+    'With the final measurement alone the probability falls to zero: the passage is completed.',
+  'Una misura a metà del tempo riporta il sistema all’inizio, e la probabilità finale è {0}.':
+    'A measurement at half the time brings the system back to the beginning, and the final probability is {0}.',
+  'Con quattro misure è {0}. Dopo ciascuna la discesa ricomincia lentamente, perché per tempi brevi dipende dal quadrato del tempo.':
+    'With four measurements it is {0}. After each the descent begins again slowly, because for short times it depends on the square of the time.',
+  'Con sedici misure la probabilità finale è {0}.': 'With sixteen measurements the final probability is {0}.',
+  // figures/mechanics/rays.mjs
+  'Tre percorsi della luce dall’aria all’acqua': 'Three paths of light from air to water',
+  'Sorgente, nell’aria': 'Source, in the air',
+  'Osservatore, nell’acqua': 'Observer, in the water',
+  'Un percorso che entra subito nell’acqua richiede {0} nanosecondi.':
+    'A path that enters the water at once requires {0} nanoseconds.',
+  'Il segmento rettilineo, che è il percorso più breve, ne richiede {0}.':
+    'The straight segment, which is the shortest path, requires {0}.',
+  'Il tempo minimo, {0} nanosecondi, si ha attraversando la superficie a {1} metri dalla verticale della sorgente.':
+    'The least time, {0} nanoseconds, is obtained by crossing the surface {1} metres from the vertical of the source.',
+  'I fronti di un’onda che si rifrange': 'The fronts of a wave that is refracted',
+  'Fronti nell’aria': 'Fronts in the air',
+  'Fronti nell’acqua': 'Fronts in the water',
+  'Nell’aria i fronti avanzano inclinati di 45° rispetto alla superficie.':
+    'In the air the fronts advance inclined by 45° with respect to the surface.',
+  'Nell’acqua l’onda è più lenta e i fronti sono più vicini. Sulla superficie le due serie devono coincidere, e l’inclinazione scende a {0}°.':
+    'In the water the wave is slower and the fronts are closer together. On the surface the two series must coincide, and the inclination falls to {0}°.',
+  'I raggi, perpendicolari ai fronti, cambiano direzione secondo la legge della rifrazione.':
+    'The rays, perpendicular to the fronts, change direction according to the law of refraction.',
+  'Le ampiezze di molti percorsi, disposte una di seguito all’altra':
+    'The amplitudes of many paths, placed one after the other',
+  'Percorsi lontani': 'Distant paths',
+  'Percorsi vicini al minimo': 'Paths close to the minimum',
+  'I percorsi lontani da quello di tempo minimo hanno fasi che variano rapidamente. Le loro frecce si avvolgono in una spirale e avanzano di poco.':
+    'The paths far from that of least time have phases that vary rapidly. Their arrows wind into a spiral and advance little.',
+  'I {0} percorsi che differiscono dal minimo per meno di mezza oscillazione hanno direzioni simili, e la loro somma è lunga {1}.':
+    'The {0} paths that differ from the minimum by less than half an oscillation have similar directions, and their sum has length {1}.',
+  'Gli altri percorsi formano una seconda spirale. La somma di tutte le {0} frecce è lunga {1}.':
+    'The other paths form a second spiral. The sum of all the {0} arrows has length {1}.',
+  'I tempi di arrivo a partire da una casella di una griglia':
+    'The times of arrival starting from one cell of a grid',
+  Partenza: 'Start',
+  Arrivo: 'Arrival',
+  'Il fronte avanza a partire dalla casella iniziale. L’altezza di ogni colonna è il tempo di arrivo, e finora è inferiore a {0}.':
+    'The front advances starting from the initial cell. The height of every column is the time of arrival, and so far it is less than {0}.',
+  'Nella zona lenta, a destra, le altezze crescono più rapidamente. Il fronte vi avanza di una casella mentre altrove ne percorre tre.':
+    'In the slow zone, on the right, the heights grow more rapidly. The front advances there by one cell while elsewhere it travels three.',
+  'Tutte le caselle sono state raggiunte. La più lontana richiede un tempo di {0}.':
+    'All the cells have been reached. The farthest requires a time of {0}.',
+  'Risalendo dalla casella di arrivo si trova il percorso minimo: più lungo nella zona veloce, quasi diritto in quella lenta.':
+    'Going back from the cell of arrival one finds the least path: longer in the fast zone, almost straight in the slow one.',
+  // figures/mechanics/schroedinger.mjs
+  'Una funzione d’onda disegnata come una curva nello spazio': 'A wave function drawn as a curve in space',
+  'Funzione d’onda': 'Wave function',
+  'Un’onda con quantità di moto definita è un’elica. La distanza dall’asse, e quindi la densità, è la stessa in ogni punto, e l’elica ruota su sé stessa.':
+    'A wave with definite momentum is a helix. The distance from the axis, and hence the density, is the same at every point, and the helix rotates about itself.',
+  'Con la quantità di moto opposta l’elica è avvolta nell’altro verso. La sola parte reale non permetterebbe di distinguere i due casi.':
+    'With the opposite momentum the helix is wound in the other sense. The real part alone would not make it possible to distinguish the two cases.',
+  'Un pacchetto è un’elica limitata a una regione. La densità è diversa da zero soltanto dove la curva si allontana dall’asse.':
+    'A packet is a helix limited to a region. The density is different from zero only where the curve moves away from the axis.',
+  'La densità di probabilità e la corrente di una particella fra due pareti':
+    'The probability density and the current of a particle between two walls',
+  'Posizione fra le pareti': 'Position between the walls',
+  'All’inizio la probabilità è concentrata a sinistra, e la corrente è nulla in ogni punto.':
+    'At the beginning the probability is concentrated on the left, and the current is zero at every point.',
+  'Dopo un quarto di periodo la corrente verso destra è massima al centro. Alle pareti è sempre nulla, perché nessuna probabilità le attraversa.':
+    'After a quarter of a period the current to the right is greatest at the centre. At the walls it is always zero, because no probability crosses them.',
+  'Dopo mezzo periodo la probabilità è a destra, e la corrente è di nuovo nulla.':
+    'After half a period the probability is on the right, and the current is again zero.',
+  'Nella seconda metà del periodo la corrente è diretta verso sinistra, e la distribuzione ritorna alla forma iniziale.':
+    'In the second half of the period the current is directed to the left, and the distribution returns to its initial form.',
+  'Un pacchetto d’onda in presenza di una forza uniforme': 'A wave packet in the presence of a uniform force',
+  'Particella classica': 'Classical particle',
+  Forza: 'Force',
+  'Il pacchetto parte con una velocità diretta verso sinistra, mentre la forza agisce verso destra. La larghezza è {0}, in unità nelle quali ħ e la massa valgono 1.':
+    'The packet starts with a velocity directed to the left, while the force acts to the right. The width is {0}, in units in which ħ and the mass are 1.',
+  'Il centro si arresta e torna indietro nello stesso istante della particella classica.':
+    'The centre stops and turns back at the same instant as the classical particle.',
+  'Il moto è uniformemente accelerato. La larghezza è cresciuta a {0}.':
+    'The motion is uniformly accelerated. The width has grown to {0}.',
+  'Il centro coincide ancora con la posizione classica. La larghezza, {0}, è quella che il pacchetto avrebbe senza alcuna forza.':
+    'The centre still coincides with the classical position. The width, {0}, is the one that the packet would have without any force.',
+  // figures/mechanics/spin.mjs
+  'Uno spin che descrive un cono attorno a un campo verticale':
+    'A spin that describes a cone around a vertical field',
+  Campo: 'Field',
+  'Lo spin forma con il campo un angolo di 60 gradi. Una misura lungo il campo lo trova verso l’alto con probabilità 75%, una lungo x con probabilità {0}.':
+    'The spin forms an angle of 60 degrees with the field. A measurement along the field finds it upwards with probability 75%, one along x with probability {0}.',
+  'Dopo un quarto di giro la probabilità lungo il campo è la stessa, quella lungo x è scesa a {0}.':
+    'After a quarter of a turn the probability along the field is the same, that along x has fallen to {0}.',
+  'Dopo mezzo giro lo spin è inclinato dalla parte opposta, e la probabilità lungo x è {0}.':
+    'After half a turn the spin is inclined to the opposite side, and the probability along x is {0}.',
+  'Dopo un giro i valori medi sono tornati quelli iniziali. L’ampiezza ha cambiato segno, e la figura non può mostrarlo.':
+    'After a turn the mean values have returned to the initial ones. The amplitude has changed sign, and the figure cannot show it.',
+  'L’intensità di un interferometro per neutroni durante due giri dello spin':
+    'The intensity of a neutron interferometer during two turns of the spin',
+  'Angolo di precessione': 'Angle of precession',
+  'Senza campo le due metà del fascio sono in fase, e l’intensità è massima.':
+    'Without the field the two halves of the beam are in phase, and the intensity is greatest.',
+  'Dopo mezzo giro lo spin ha la direzione opposta. L’intensità è la metà.':
+    'After half a turn the spin has the opposite direction. The intensity is one half.',
+  'Dopo un giro lo spin punta di nuovo nella direzione iniziale, e tuttavia le due metà si cancellano: l’ampiezza ha cambiato segno.':
+    'After a turn the spin points again in the initial direction, and nevertheless the two halves cancel: the amplitude has changed sign.',
+  'Dopo un secondo giro anche l’ampiezza è quella iniziale, e l’intensità torna al massimo.':
+    'After a second turn the amplitude too is the initial one, and the intensity returns to its maximum.',
+  'Il percorso di uno spin fra i due poli della sfera durante un segnale':
+    'The path of a spin between the two poles of the sphere during a signal',
+  'Lo spin è nel livello inferiore, al polo superiore della sfera. Il campo principale, da solo, lo lascerebbe fermo.':
+    'The spin is in the lower level, at the upper pole of the sphere. The principal field alone would leave it still.',
+  'Un campo debole che ruota alla frequenza giusta lo allontana dal polo un poco a ogni giro. Dopo il tempo π/2Ω è sull’orizzonte.':
+    'A weak field that rotates at the right frequency moves it away from the pole a little at every turn. After the time π/2Ω it is on the horizon.',
+  'Continuando il segnale, dopo il tempo π/Ω lo spin è rovesciato.':
+    'If the signal continues, after the time π/Ω the spin is reversed.',
+  'Se le due frequenze differiscono di una quantità pari a Ω, lo spin arriva a metà strada e poi torna indietro.':
+    'If the two frequencies differ by an amount equal to Ω, the spin arrives halfway and then turns back.',
+  'Con una differenza di 3Ω si scosta appena, e la probabilità di trovarlo rovesciato non supera {0}.':
+    'With a difference of 3Ω it hardly moves away, and the probability of finding it reversed does not exceed {0}.',
+  // figures/mechanics/waves.mjs
+  'Un impulso che si riflette all’estremo fisso di una corda':
+    'A pulse that is reflected at the fixed end of a string',
+  'L’impulso si trova al centro della corda e si muove verso l’estremo fisso, a sinistra.':
+    'The pulse is at the centre of the string and moves towards the fixed end, on the left.',
+  'Avanza senza deformarsi, perché tutte le onde che lo compongono hanno la stessa velocità.':
+    'It advances without being deformed, because all the waves that compose it have the same velocity.',
+  'Nell’istante in cui raggiunge l’estremo, l’onda incidente e quella riflessa si annullano quasi dovunque.':
+    'At the instant in which it reaches the end, the incident wave and the reflected one cancel almost everywhere.',
+  'L’impulso torna indietro rovesciato, con la stessa altezza e la stessa larghezza.':
+    'The pulse comes back inverted, with the same height and the same width.',
+  'Una corda pizzicata in cinque istanti': 'A plucked string at five instants',
+  'La corda viene tirata a un terzo della lunghezza e lasciata andare da ferma.':
+    'The string is pulled at a third of its length and released from rest.',
+  'La punta si divide in due spigoli che si allontanano con velocità v. Fra di essi la corda è un segmento rettilineo che trasla.':
+    'The tip divides into two corners that move apart with velocity v. Between them the string is a straight segment that shifts parallel to itself.',
+  'Dopo un quarto di periodo uno spigolo si è già riflesso a un estremo, e la forma è diversa da quella di partenza.':
+    'After a quarter of a period one corner has already been reflected at one end, and the form is different from the starting one.',
+  'Dopo mezzo periodo la corda ha la forma iniziale, rovesciata nei due sensi. Nell’altra metà del periodo ripercorre il moto all’indietro.':
+    'After half a period the string has its initial form, inverted in both directions. In the other half of the period it runs through the motion backwards.',
+  'Un gruppo di onde sull’acqua e una delle sue creste': 'A group of waves on water and one of its crests',
+  'Il gruppo è centrato nell’origine, e la cresta segnata si trova due lunghezze d’onda dietro il centro.':
+    'The group is centred at the origin, and the marked crest is two wavelengths behind the centre.',
+  'La cresta avanza con velocità doppia, e ha quasi raggiunto il centro del gruppo.':
+    'The crest advances with twice the velocity, and has almost reached the centre of the group.',
+  'La cresta ha superato il centro e si abbassa. Quando uscirà dal gruppo sarà scomparsa.':
+    'The crest has passed the centre and is sinking. When it leaves the group it will have disappeared.',
+  // figures/mechanics/wells.mjs
+  'L’onda di un elettrone in una buca di profondità decrescente, e il suo livello':
+    'The wave of an electron in a well of decreasing depth, and its level',
+  Onda: 'Wave',
+  'Pareti di 2 elettronvolt: l’onda oltrepassa di poco i bordi della buca, e il livello, tratteggiato, è a {0} elettronvolt.':
+    'Walls of 2 electronvolts: the wave extends a little beyond the edges of the well, and the level, dashed, is at {0} electronvolts.',
+  'Pareti di 1 elettronvolt: le code si allungano, l’onda è meno curva e l’energia scende a {0} elettronvolt.':
+    'Walls of 1 electronvolt: the tails lengthen, the wave is less curved and the energy falls to {0} electronvolts.',
+  'Pareti di un quarto di elettronvolt: la probabilità di trovare l’elettrone fuori della buca supera un quinto, e il livello, a {0} elettronvolt, esiste ancora.':
+    'Walls of a quarter of an electronvolt: the probability of finding the electron outside the well exceeds one fifth, and the level, at {0} electronvolts, still exists.',
+  'I due stati inferiori di una doppia buca e il passaggio dall’una all’altra':
+    'The two lowest states of a double well and the passage from one well to the other',
+  'Stato pari': 'Even state',
+  'Stato dispari': 'Odd state',
+  'Densità della somma': 'Density of the sum',
+  'Lo stato pari occupa le due buche con lo stesso segno, e non si annulla nella barriera. La sua energia è {0} elettronvolt.':
+    'The even state occupies the two wells with the same sign, and does not vanish in the barrier. Its energy is {0} electronvolts.',
+  'Lo stato dispari cambia segno al centro. L’energia è {0} elettronvolt, di poco superiore: la distanza è {1} millielettronvolt.':
+    'The odd state changes sign at the centre. The energy is {0} electronvolts, slightly higher: the distance is {1} millielectronvolts.',
+  'Sommando i due stati le onde si annullano a destra e si rinforzano a sinistra: la particella è nella prima buca.':
+    'When the two states are added the waves cancel on the right and reinforce each other on the left: the particle is in the first well.',
+  'Le due fasi avanzano a velocità diverse. Quando differiscono di mezzo giro la somma è diventata una differenza, e la particella è nella seconda buca, senza che la sua energia abbia mai raggiunto l’altezza della barriera.':
+    'The two phases advance at different speeds. When they differ by half a turn the sum has become a difference, and the particle is in the second well, without its energy ever having reached the height of the barrier.',
   // figures/periods/comb.mjs
   'Le ampiezze del registro degli esponenti durante la ricerca del periodo di 2ˣ modulo 15':
     'The amplitudes of the register of the exponents during the search for the period of 2ˣ modulo 15',
@@ -1083,7 +1811,6 @@ export default {
   // figures/transition/limits.mjs
   'Le distribuzioni della posizione e della quantità di moto di una particella':
     'The distributions of the position and of the momentum of a particle',
-  posizione: 'position',
   'quantità di moto': 'momentum',
   'Uno stato di minima indeterminazione: le due curve sono le distribuzioni degli esiti di molte misure. Le larghezze sono {0} e {1}, in unità scelte in modo che il loro prodotto non possa scendere sotto 0,5.':
     'A state of minimum uncertainty: the two curves are the distributions of the outcomes of many measurements. The widths are {0} and {1}, in units chosen so that their product cannot fall below 0.5.',
@@ -1113,8 +1840,6 @@ export default {
     'With eight levels the same happens. The rule, which requires the value 1 everywhere, is satisfied only by infinite tables: no system with a finite number of states has a position and a momentum of this kind.',
   'Le prime tre onde stazionarie di una particella chiusa in una scatola':
     'The first three standing waves of a particle enclosed in a box',
-  energia: 'energy',
-  Onda: 'Wave',
   Probabilità: 'Probability',
   'Un’onda chiusa fra due pareti deve annullarsi agli estremi, come quella di una corda. La più semplice compie mezza oscillazione.':
     'A wave enclosed between two walls must vanish at the ends, like that of a string. The simplest one completes half an oscillation.',
@@ -1209,8 +1934,6 @@ export default {
   // figures/transition/states.mjs
   'Lo spazio delle fasi di un pendolo, con quattro traiettorie':
     'The phase space of a pendulum, with four trajectories',
-  Angolo: 'Angle',
-  'Quantità di moto': 'Momentum',
   Oscillazioni: 'Oscillations',
   Rotazioni: 'Rotations',
   'Un punto del piano è uno stato: indica insieme l’angolo e la quantità di moto. Qui il pendolo è fermo nel punto di massima inclinazione.':
@@ -1242,6 +1965,24 @@ export default {
   '1 voce': '1 entry',
   '{0} voci': '{0} entries',
   'Lettera {0}': 'Letter {0}',
+  // lab/experiments/barrier.mjs
+  'Un elettrone contro una barriera': 'An electron against a barrier',
+  Trasmissione: 'Transmission',
+  Riflessione: 'Reflection',
+  'Densità massima': 'Greatest density',
+  'Distanza 1/κ': 'Distance 1/κ',
+  'Onda sulla barriera': 'Wave on the barrier',
+  'Il primo diagramma mostra la densità dello stato stazionario, con l’elettrone che proviene da sinistra, e il potenziale in ambra; la barriera è alta un elettronvolt. Il secondo mostra la trasmissione per tutte le energie fino a due elettronvolt, in scala logaritmica: ogni linea orizzontale vale un centesimo della precedente.':
+    'The first diagram shows the density of the stationary state, with the electron coming from the left, and the potential in amber; the barrier is one electronvolt high. The second shows the transmission for all the energies up to two electronvolts, on a logarithmic scale: every horizontal line is a hundredth of the preceding one.',
+  'La densità di probabilità e il potenziale': 'The probability density and the potential',
+  'La trasmissione al variare dell’energia': 'The transmission as the energy varies',
+  'Numero delle barriere': 'Number of barriers',
+  'Una barriera': 'One barrier',
+  'Due barriere': 'Two barriers',
+  'Energia dell’elettrone': 'Energy of the electron',
+  'Spessore di ogni barriera': 'Thickness of each barrier',
+  'Con due barriere, separate da un nanometro, la trasmissione ha massimi molto stretti per energie vicine ai livelli della buca compresa fra esse. Le onde che vi rimbalzano si sommano in fase, la densità all’interno diventa molto grande, e un elettrone che verrebbe quasi sempre respinto da ciascuna barriera le attraversa entrambe.':
+    'With two barriers, one nanometre apart, the transmission has very narrow maxima for energies close to the levels of the well comprised between them. The waves that bounce there add up in phase, the density inside becomes very large, and an electron that would almost always be turned back by each barrier passes through both.',
   // lab/experiments/bb84.mjs
   'Prime trasmissioni': 'First transmissions',
   'Le prime sedici trasmissioni': 'The first sixteen transmissions',
@@ -1311,6 +2052,59 @@ export default {
   'Togli gli errori': 'Remove the errors',
   'Sono indicate in rosso le lettere che anticommutano con l’errore: un controllo dà 1 quando il loro numero è dispari. Le posizioni seguono l’indice crescente da sinistra a destra, come nelle slide.':
     'The letters that anticommute with the error are shown in red: a control gives 1 when their number is odd. The positions follow the increasing index from left to right, as in the slides.',
+  // lab/experiments/congruences.mjs
+  'I cicli di una moltiplicazione': 'The cycles of a multiplication',
+  'Resti invertibili': 'Invertible remainders',
+  Ordine: 'Order',
+  'Classi laterali': 'Cosets',
+  'Le potenze di {0} modulo {1} sono {2}.': 'The powers of {0} modulo {1} are {2}.',
+  'I numeri {0} e {1} hanno il divisore comune {2}: {3} è privo di inverso, e le sue potenze non formano un gruppo con 1.':
+    'The numbers {0} and {1} have the common divisor {2}: {3} is without an inverse, and its powers do not form a group with 1.',
+  'I resti modulo N sono disposti su una circonferenza, e ciascuno di quelli invertibili è unito da una corda al proprio prodotto per a. In blu il ciclo che contiene 1, cioè le potenze di a; in ambra gli altri.':
+    'The remainders modulo N are arranged on a circle, and each of the invertible ones is joined by a chord to its own product by a. In blue the cycle that contains 1, that is the powers of a; in amber the others.',
+  'I cicli della moltiplicazione per a fra i resti modulo N':
+    'The cycles of multiplication by a among the remainders modulo N',
+  'Modulo N': 'Modulus N',
+  'Fattore a': 'Factor a',
+  'Il prodotto dell’ordine per il numero delle classi è sempre uguale al numero dei resti invertibili: è il teorema di Lagrange. Se N è primo, qualche valore di a ha per ordine N − 1, e i cicli si riducono a uno.':
+    'The product of the order by the number of the cosets is always equal to the number of the invertible remainders: it is Lagrange’s theorem. If N is prime, some value of a has order N − 1, and the cycles are reduced to one.',
+  // lab/experiments/eigenvectors.mjs
+  'Gli autovettori di una matrice': 'The eigenvectors of a matrix',
+  Autovalori: 'Eigenvalues',
+  'Lunghezza dell’immagine': 'Length of the image',
+  'Angolo fra vettore e immagine': 'Angle between vector and image',
+  'Il vettore e la sua immagine stanno sulla stessa retta: è un autovettore, con autovalore {0}.':
+    'The vector and its image lie on the same line: it is an eigenvector, with eigenvalue {0}.',
+  'Il vettore e la sua immagine hanno direzioni diverse. Le due rette sottili sono quelle degli autovettori.':
+    'The vector and its image have different directions. The two thin lines are those of the eigenvectors.',
+  'Direzione del vettore': 'Direction of the vector',
+  'La freccia blu è un vettore di lunghezza 1, quella in ambra la sua immagine. La curva riunisce le immagini di tutti i vettori della circonferenza. Si ruoti il vettore finché le due frecce non si trovino sulla stessa retta.':
+    'The blue arrow is a vector of length 1, the amber one its image. The curve gathers the images of all the vectors of the circle. Rotate the vector until the two arrows lie on the same line.',
+  'Un vettore e la sua immagine': 'A vector and its image',
+  'Primo autovettore': 'First eigenvector',
+  'Secondo autovettore': 'Second eigenvector',
+  'Primo elemento diagonale': 'First diagonal element',
+  'Secondo elemento diagonale': 'Second diagonal element',
+  'Elemento fuori dalla diagonale': 'Element off the diagonal',
+  'Con l’elemento fuori dalla diagonale uguale a zero gli autovettori sono gli assi. Se inoltre i due elementi diagonali sono uguali, ogni vettore è un autovettore, e la direzione delle due rette è arbitraria.':
+    'With the element off the diagonal equal to zero the eigenvectors are the axes. If moreover the two diagonal elements are equal, every vector is an eigenvector, and the direction of the two lines is arbitrary.',
+  // lab/experiments/harmonics.mjs
+  'Corda pizzicata': 'Plucked string',
+  Costante: 'Constant',
+  Rampa: 'Ramp',
+  Impulso: 'Pulse',
+  'Comporre una forma con le sinusoidi': 'Composing a form with sinusoids',
+  'Quadrato medio dell’errore': 'Mean square of the error',
+  'Ultimo coefficiente': 'Last coefficient',
+  'Massimo della somma': 'Maximum of the sum',
+  'Il primo diagramma mostra la forma da riprodurre, la somma delle prime sinusoidi e, in ambra, l’ultima aggiunta. Il secondo mostra i valori assoluti dei primi quaranta coefficienti; quelli già impiegati sono in ambra.':
+    'The first diagram shows the form to be reproduced, the sum of the first sinusoids and, in amber, the last one added. The second shows the absolute values of the first forty coefficients; those already employed are in amber.',
+  Forma: 'Form',
+  'La forma e la somma delle sinusoidi': 'The form and the sum of the sinusoids',
+  'I coefficienti': 'The coefficients',
+  'Numero di sinusoidi': 'Number of sinusoids',
+  'I coefficienti della corda pizzicata, che è continua, diminuiscono come l’inverso del quadrato del numero d’ordine; quelli delle forme con un salto come l’inverso. L’impulso stretto è il caso estremo: i suoi coefficienti restano rilevanti fino in prossimità della ventesima armonica, in accordo con la disuguaglianza fra le larghezze.':
+    'The coefficients of the plucked string, which is continuous, decrease as the inverse of the square of the ordinal number; those of the forms with a jump as the inverse. The narrow pulse is the extreme case: its coefficients remain considerable until near the twentieth harmonic, in agreement with the inequality between the widths.',
   // lab/experiments/lattice.mjs
   'Il punto più vicino di un reticolo': 'The nearest point of a lattice',
   'Reticolo nel piano; premendo un punto vi si sposta il bersaglio':
@@ -1357,6 +2151,61 @@ export default {
   'Con quattro incognite e modulo 97 il segreto si trova anche esaminando tutte le possibilità, e l’esperimento ha soltanto valore illustrativo. ML-KEM applica lo stesso principio a polinomi, con dimensioni da 512 a 1024 e modulo 3329.':
     'With four unknowns and modulus 97 the secret is found also by examining all the possibilities, and the experiment has an illustrative value only. ML-KEM applies the same principle to polynomials, with dimensions from 512 to 1024 and modulus 3329.',
   'Risultato {0}: bit {1}': 'Result {0}: bit {1}',
+  // lab/experiments/mixture.mjs
+  'Una scelta a distanza': 'A choice at a distance',
+  'Probabilità dei due esiti': 'Probabilities of the two outcomes',
+  'Lunghezza della freccia': 'Length of the arrow',
+  'Entropia del primo qubit': 'Entropy of the first qubit',
+  'Entropia della coppia': 'Entropy of the pair',
+  'Due qubit si trovano nello stato che contiene 00 con probabilità p e 11 con probabilità 1 − p. Il secondo viene misurato lungo una direzione a scelta. I due punti in ambra sono gli stati in cui il primo si trova dopo i due esiti, con un’area proporzionale alla probabilità; la freccia blu è la sua matrice densità.':
+    'Two qubits are in the state that contains 00 with probability p and 11 with probability 1 − p. The second is measured along a direction that can be chosen. The two amber points are the states in which the first is after the two outcomes, with an area proportional to the probability; the blue arrow is its density matrix.',
+  'Una sezione della sfera, con la freccia della matrice densità e la corda dei due esiti':
+    'A section of the sphere, with the arrow of the density matrix and the chord of the two outcomes',
+  'Direzione della misura sul secondo': 'Direction of the measurement on the second',
+  'Probabilità di 00': 'Probability of 00',
+  'Cambiando la direzione della misura la corda ruota attorno alla punta della freccia, che resta immobile. Con p = 1 lo stato è un prodotto, e la misura sul secondo qubit è senza effetto sul primo.':
+    'When the direction of the measurement is changed the chord rotates around the tip of the arrow, which remains motionless. With p = 1 the state is a product, and the measurement on the second qubit has no effect on the first.',
+  // lab/experiments/noise.mjs
+  'Un sistema con equazioni errate': 'A system with wrong equations',
+  esatta: 'exact',
+  '{0} incognite errate': '{0} wrong unknowns',
+  'Equazioni errate': 'Wrong equations',
+  'Probabilità di dieci equazioni esatte': 'Probability of ten exact equations',
+  Eliminazione: 'Elimination',
+  'Ricerca fra {0} possibilità': 'Search among {0} possibilities',
+  'Ogni colonna è un’equazione in {0} incognite: le caselle blu sono i coefficienti uguali a 1, quella separata in basso è il termine noto, in ambra se vale 1 e in rosso se è errato. L’eliminazione usa le prime {1} equazioni indipendenti, la ricerca confronta con tutte le {2} ogni soluzione possibile.':
+    'Every column is an equation in {0} unknowns: the blue cells are the coefficients equal to 1, the one separated at the bottom is the constant term, in amber if it is 1 and in red if it is wrong. Elimination uses the first {1} independent equations, the search compares every possible solution with all {2}.',
+  'Le equazioni del sistema, una per colonna': 'The equations of the system, one for each column',
+  'Nuove equazioni': 'New equations',
+  'Probabilità di un errore': 'Probability of an error',
+  'Con il 5% di errori l’eliminazione fallisce già in più di un terzo dei casi, mentre la ricerca riesce quasi sempre. Con duecento incognite l’eliminazione sarebbe ancora rapida e la ricerca impossibile.':
+    'With 5% of errors elimination already fails in more than a third of the cases, while the search almost always succeeds. With two hundred unknowns elimination would still be rapid and the search impossible.',
+  // lab/experiments/packets.mjs
+  'Un elettrone libero': 'A free electron',
+  Tempo: 'Time',
+  'Larghezza Δx': 'Width Δx',
+  'Larghezza Δp': 'Width Δp',
+  Ferma: 'Stop',
+  'Il primo diagramma mostra settanta nanometri della retta, con la densità di probabilità in blu e la parte reale della funzione d’onda tratteggiata; la linea verticale segue la particella classica. Il secondo mostra la distribuzione dei numeri d’onda fra −8 e 8 per nanometro.':
+    'The first diagram shows seventy nanometres of the line, with the probability density in blue and the real part of the wave function dashed; the vertical line follows the classical particle. The second shows the distribution of the wave numbers between −8 and 8 per nanometre.',
+  'La densità di probabilità dell’elettrone': 'The probability density of the electron',
+  'La distribuzione dei numeri d’onda': 'The distribution of the wave numbers',
+  'Larghezza iniziale': 'Initial width',
+  'Numero d’onda medio': 'Mean wave number',
+  'Durante il moto la parte reale presenta oscillazioni più fitte davanti e più rade dietro: le componenti veloci hanno preceduto le altre. La distribuzione dei numeri d’onda resta identica, perché nessuna forza agisce sull’elettrone.':
+    'During the motion the real part has closer oscillations in front and more widely spaced ones behind: the fast components have preceded the others. The distribution of the wave numbers remains identical, because no force acts on the electron.',
+  // lab/experiments/parabola.mjs
+  'Un pacchetto nella parabola': 'A packet in the parabola',
+  periodi: 'periods',
+  'Quanti in media': 'Mean number of quanta',
+  'Il primo diagramma mostra la densità di probabilità e la parabola; il punto segue la particella classica. Il secondo mostra la probabilità di trovare 0, 1, 2 e più quanti, fino a {0}. Le lunghezze sono misurate in unità di √(ħ/mω), le quantità di moto in unità di √(ħmω).':
+    'The first diagram shows the probability density and the parabola; the point follows the classical particle. The second shows the probability of finding 0, 1, 2 and more quanta, up to {0}. Lengths are measured in units of √(ħ/mω), momenta in units of √(ħmω).',
+  'La densità di probabilità del pacchetto': 'The probability density of the packet',
+  'La distribuzione del numero dei quanti': 'The distribution of the number of quanta',
+  'Spostamento iniziale': 'Initial displacement',
+  'Larghezza, rispetto a quella naturale': 'Width, relative to the natural one',
+  'Durante il moto la distribuzione dei quanti resta identica, perché l’energia si conserva. Con la larghezza naturale lo stato è coerente, e la distribuzione è quella di Poisson. Con una larghezza diversa e spostamento nullo compaiono soltanto i numeri pari, poiché la funzione d’onda è simmetrica.':
+    'During the motion the distribution of the quanta remains identical, because the energy is conserved. With the natural width the state is coherent, and the distribution is Poisson’s. With a different width and zero displacement only the even numbers appear, since the wave function is symmetric.',
   // lab/experiments/pendulums.mjs
   'Due pendoli quasi uguali': 'Two almost equal pendulums',
   'Tempo trascorso': 'Time elapsed',
@@ -1364,7 +2213,6 @@ export default {
   'Distanza maggiore di 1': 'Distance greater than 1',
   mai: 'never',
   'dal tempo {0}': 'from time {0}',
-  Ferma: 'Stop',
   'Due pendoli identici, smorzati e sospinti da una stessa forza periodica, partono da angoli che differiscono pochissimo. Il primo diagramma mostra i due stati, con l’angolo in orizzontale e la velocità in verticale; il secondo la distanza fra di essi al passare del tempo, su una scala in cui ogni tacca vale cento volte la precedente.':
     'Two identical pendulums, damped and driven by the same periodic force, start from angles that differ very slightly. The first diagram shows the two states, with the angle horizontally and the velocity vertically; the second the distance between them as time passes, on a scale in which every notch is a hundred times the previous one.',
   'Le traiettorie dei due pendoli': 'The trajectories of the two pendulums',
@@ -1386,6 +2234,37 @@ export default {
   'Lunghezza d’onda del confronto': 'Wavelength of the comparison',
   'La banda chiara indica la luce visibile. La curva dell’equipartizione cresce senza limite verso le lunghezze d’onda minori ed esce dal diagramma; alle maggiori si avvicina a quella di Planck, dalla quale invece la legge di Wien si allontana.':
     'The light band indicates visible light. The curve of equipartition grows without limit towards the shorter wavelengths and leaves the diagram; at the longer ones it approaches Planck’s, from which Wien’s law instead moves away.',
+  // lab/experiments/ranks.mjs
+  'Un’immagine con pochi termini': 'An image with few terms',
+  'Probabilità conservata': 'Probability preserved',
+  'Rango dell’immagine': 'Rank of the image',
+  'Numeri da conservare': 'Numbers to be kept',
+  'Punti dell’immagine': 'Points of the image',
+  'A sinistra un’immagine di {0} righe e {1} colonne, a destra quella ricostruita con i termini più grandi della sua decomposizione. Le colonne in basso sono i coefficienti in ordine decrescente, e quelle piene i termini usati.':
+    'On the left an image of {0} rows and {1} columns, on the right the one reconstructed with the greatest terms of its decomposition. The columns at the bottom are the coefficients in decreasing order, and the solid ones the terms used.',
+  Bande: 'Bands',
+  Disco: 'Disc',
+  'Punti a caso': 'Random points',
+  'L’immagine di partenza e quella ricostruita': 'The starting image and the reconstructed one',
+  'I coefficienti della decomposizione': 'The coefficients of the decomposition',
+  'Numero dei termini': 'Number of terms',
+  'Ogni termine richiede i {0} valori di una colonna e i {1} di una riga. La rappresentazione conviene quando i termini necessari sono meno di {2}.':
+    'Every term requires the {0} values of a column and the {1} of a row. The representation is convenient when the necessary terms are fewer than {2}.',
+  // lab/experiments/resonance.mjs
+  'Uno spin in risonanza': 'A spin in resonance',
+  'Probabilità di 1': 'Probability of 1',
+  'Massimo raggiungibile': 'Greatest attainable',
+  'Velocità della rotazione': 'Speed of the rotation',
+  'Angolo percorso': 'Angle travelled',
+  'Uno spin parte dal livello 0 e riceve un segnale di intensità Ω. Il primo diagramma mostra la probabilità di trovarlo nel livello 1 al trascorrere del tempo, fino a 4π/Ω; il secondo la mostra alla fine del segnale scelto, per tutte le differenze di frequenza fra −6Ω e 6Ω.':
+    'A spin starts from level 0 and receives a signal of intensity Ω. The first diagram shows the probability of finding it in level 1 as time passes, up to 4π/Ω; the second shows it at the end of the chosen signal, for all the differences of frequency between −6Ω and 6Ω.',
+  'La probabilità del livello 1 nel tempo': 'The probability of level 1 in time',
+  'La probabilità del livello 1 al variare della frequenza':
+    'The probability of level 1 as the frequency varies',
+  'Differenza di frequenza': 'Difference of frequency',
+  'Durata del segnale': 'Duration of the signal',
+  'Alla risonanza una durata di π/Ω rovescia lo spin, una di 2π/Ω lo riporta al livello iniziale. Allungando il segnale il massimo centrale del secondo diagramma si restringe, e la frequenza dello spin viene determinata con maggiore precisione.':
+    'At resonance a duration of π/Ω reverses the spin, one of 2π/Ω brings it back to the initial level. When the signal is lengthened the central maximum of the second diagram narrows, and the frequency of the spin is determined with greater precision.',
   // lab/experiments/slits.mjs
   'Schermo con i singoli arrivi': 'Screen with the single arrivals',
   Arrivi: 'Arrivals',
@@ -1402,6 +2281,34 @@ export default {
   'Lunghezza d’onda': 'Wavelength',
   'Il modello descrive un’onda piana osservata a grande distanza, su uno schermo a 1 metro. A 0° il rivelatore non distingue i cammini; a 90° i suoi due stati sono ortogonali, e il cammino è registrato per intero anche se nessuno legge il risultato.':
     'The model describes a plane wave observed at a great distance, on a screen at 1 metre. At 0° the detector does not distinguish the paths; at 90° its two states are orthogonal, and the path is recorded in full even if nobody reads the result.',
+  // lab/experiments/steps.mjs
+  'Una rotazione a passi': 'A rotation by steps',
+  Distanza: 'Distance',
+  'Limite teorico': 'Theoretical limit',
+  'Probabilità di 0': 'Probability of 0',
+  'Valore esatto': 'Exact value',
+  'Una rotazione di mezzo giro attorno alla bisettrice di due assi viene sostituita da piccole rotazioni alternate attorno all’uno e all’altro. Il primo diagramma mostra il percorso dello stato 0 sulla sfera, in ambra, e quello esatto tratteggiato. Il secondo mostra la distanza fra le due rotazioni per un numero di passi da 1 a {0}, e il limite teorico tratteggiato.':
+    'A rotation of half a turn about the bisector of two axes is replaced by small alternate rotations about the one and the other. The first diagram shows the path of the state 0 on the sphere, in amber, and the exact one dashed. The second shows the distance between the two rotations for a number of steps from 1 to {0}, and the theoretical limit dashed.',
+  'Il percorso dello stato sulla sfera': 'The path of the state on the sphere',
+  'La distanza dalla rotazione esatta al crescere dei passi':
+    'The distance from the exact rotation as the steps increase',
+  'Numero dei passi': 'Number of steps',
+  'Angolo fra i due assi': 'Angle between the two axes',
+  'Quando i due assi sono quasi paralleli le rotazioni quasi commutano, e un solo passo è già accurato. La distanza decresce in ogni caso come l’inverso del numero dei passi.':
+    'When the two axes are almost parallel the rotations almost commute, and a single step is already accurate. The distance decreases in every case as the inverse of the number of steps.',
+  // lab/experiments/wells.mjs
+  'Una particella in due buche': 'A particle in two wells',
+  'Distanza fra i due livelli': 'Distance between the two levels',
+  'Tempo di passaggio': 'Time of passage',
+  'Probabilità a destra': 'Probability on the right',
+  'Un elettrone in due buche larghe un nanometro e profonde un elettronvolt. Il primo diagramma mostra il potenziale, i due livelli inferiori e la densità di probabilità; il secondo la probabilità di trovare l’elettrone a destra nel corso di due oscillazioni complete.':
+    'An electron in two wells one nanometre wide and one electronvolt deep. The first diagram shows the potential, the two lowest levels and the probability density; the second the probability of finding the electron on the right in the course of two complete oscillations.',
+  'Il potenziale e la densità di probabilità': 'The potential and the probability density',
+  'La probabilità a destra nel tempo': 'The probability on the right in time',
+  'Spessore della barriera': 'Thickness of the barrier',
+  'Rialzo della buca di sinistra': 'Raising of the left-hand well',
+  'Lo stato iniziale è la combinazione dei due livelli inferiori che si trova il più possibile a sinistra. L’animazione ha sempre la stessa durata, e il tempo reale è quello indicato. Basta una differenza fra le buche pari a poche volte la distanza dei livelli perché il passaggio resti incompleto.':
+    'The initial state is the combination of the two lowest levels that is as far as possible on the left. The animation always has the same duration, and the real time is the one indicated. A difference between the wells equal to a few times the distance of the levels is enough for the passage to remain incomplete.',
   // lab/lessons/check.mjs
   'Corretto.': 'Correct.',
   'Riga {0}. ': 'Line {0}. ',
@@ -1444,13 +2351,15 @@ export default {
   'Circuito {0}': 'Circuit {0}',
   Esegui: 'Run',
   'Al rallentatore': 'Slow motion',
+  'Mostra lo svolgimento': 'Show the solution',
+  'Nascondi lo svolgimento': 'Hide the solution',
   'Mostra una risposta commentata': 'Show an answer with comments',
   'Nascondi la risposta': 'Hide the answer',
+  Esercizio: 'Exercise',
   Domanda: 'Question',
   Suggerimento: 'Hint',
   'Mostra la soluzione': 'Show the solution',
   'Nascondi la soluzione': 'Hide the solution',
-  Esercizio: 'Exercise',
   Comincia: 'Begin',
   Verifica: 'Check',
   Esempi: 'Examples',
