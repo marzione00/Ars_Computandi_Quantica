@@ -1,34 +1,82 @@
 ---
 titolo: Equations with errors
-obiettivo: Encrypt a bit with a slightly wrong linear system.
+obiettivo: Encrypt a bit by means of an approximate linear system and recognise its structure in the standards.
 simbolo: equazioni
-fonti: O. Regev, On Lattices, Learning with Errors, 2005 | NIST, FIPS 203, 2024
+fonti: O. Regev, On Lattices, Learning with Errors, Random Linear Codes, and Cryptography, 2005 | V. Lyubashevsky, C. Peikert, O. Regev, On Ideal Lattices and Learning with Errors over Rings, 2010 | A. W. Cross, G. Smith, J. A. Smolin, Quantum Learning Robust Against Noise, 2015 | NIST, FIPS 203, 2024
 ---
-A system of linear equations is solved by elimination, even with thousands of unknowns. If however each equation contains a small error, the elimination adds the errors together and the result no longer means anything. Finding the solution is the problem of **learning with errors**, proposed by Oded Regev in 2005.
+Elimination, the procedure with which systems of linear equations are solved, was described in ancient Chinese mathematics and today bears the name of Gauss. With $n$ unknowns it requires a number of operations proportional to $n^3$, and it is effective also when the coefficients are integers modulo $q$. In 2005 Oded Regev raised an apparently secondary question: what happens if each equation contains a small unknown error. The problem, which has been given the name of **learning with errors** (LWE), turned out to be as difficult as the problems on lattices, and its elementary formulation has made it the foundation of the cryptography of the new standards.
 
-The secret is a vector $\mathbf{s}$ of numbers modulo $q$. The public key is a list of rows
+## The problem {#problema}
+
+The secret is a vector $\mathbf{s}$ of $n$ integers modulo $q$. One knows as many pairs $(\mathbf{a}_i, b_i)$ as one wishes, in which $\mathbf{a}_i$ is a random vector and
 
 $$b_i = \mathbf{a}_i \cdot \mathbf{s} + e_i \pmod{q},$$
 
-with $\mathbf{a}_i$ chosen at random and small errors $e_i$.
+with errors $e_i$ that are small with respect to $q$ and drawn at random. One asks for $\mathbf{s}$.
 
-## Encrypting a bit {#cifrare}
+Without errors $n$ independent equations are enough. With the errors elimination fails, since in combining the equations with arbitrary coefficients modulo $q$ it multiplies them and sums them, until they cover all the possible values. Geometrically the vectors $(\mathbf{a}_1 \cdot \mathbf{s}, \mathbf{a}_2 \cdot \mathbf{s}, \ldots)$ form a lattice, and the vector of the $b_i$ is a point close to one of them: recovering $\mathbf{s}$ amounts to finding the nearest point of the lattice. Regev proved that an efficient algorithm for random instances would provide an efficient **quantum** algorithm for the worst case of an approximate problem on lattices, and for this result he received in 2018 the Gödel Prize.
 
-1. The sender chooses some rows at random and adds them, obtaining $\mathbf{u}$ and $v$.
-2. If the bit is 1 they add $q/2$ to $v$.
-3. Whoever knows $\mathbf{s}$ computes $v - \mathbf{u} \cdot \mathbf{s}$. The large parts cancel out and the sum of the errors is left, plus $q/2$ if it was added.
-4. A result near 0 means 0, one near $q/2$ means 1.
+## The encryption of a bit {#cifrare}
+
+The secret key is $\mathbf{s}$, the public one a list of $m$ pairs of the form (1). To encrypt a bit $\mu$ one chooses at random a subset $R$ of the rows, and calculates
+
+$$\mathbf{u} = \sum_{i \in R} \mathbf{a}_i, \quad v = \sum_{i \in R} b_i + \mu \left\lfloor \frac{q}{2} \right\rfloor \pmod{q}.$$
+
+Whoever possesses $\mathbf{s}$ subtracts $\mathbf{u} \cdot \mathbf{s}$ from $v$ and finds
+
+$$v - \mathbf{u} \cdot \mathbf{s} = \sum_{i \in R} e_i + \mu \left\lfloor \frac{q}{2} \right\rfloor \pmod{q},$$
+
+a number close to 0 if the bit is 0, close to $q/2$ if it is 1. The reading is correct as long as the sum of the errors does not exceed $q/4$ in absolute value.
+
+```figura nome=quadrante
+Decryption with q = 97. The result is read on the circle of the numbers modulo q, divided into the zones of the two values of the bit.
+```
+
+The parameters of a cipher are the result of a compromise: errors that are too small make it possible to go back to the secret, errors that are too large make the reading unreliable. In the experiment, with minimal numbers, both extremes can be observed: setting the error to zero the first four equations reveal the secret, increasing it decryption begins to fail.
 
 ```esperimento nome=equazioni
 ```
 
-Take the error to 0: the first four equations are enough to obtain the secret. Take it back to 2: the same elimination gives a vector unrelated to $\mathbf{s}$. As it is increased further, decryption begins to go wrong. The parameters of a real system lie in between: errors large enough to hide the secret and small enough to allow the reading.
+## A version with numbers of one bit {#parita}
 
-## As far as ML-KEM {#mlkem}
+For $q = 2$ the inner product $\mathbf{a} \cdot \mathbf{s}$ is that of the Bernstein–Vazirani problem, and (1) describes the observation of a linear function with answers that are sometimes wrong. The comparison is instructive. When the function can be queried on a superposition, the secret is found with a single query; a result of 2015 shows that this remains possible, with a few repetitions, even if the answers are affected by error. The following program employs a single **quantum sample**, that is, the state $\sum_x \ket{x}\ket{s \cdot x}$, and derives $s = 101$ with probability 1/2, recognising from the value of the last qubit when the result is valid.
 
-ML-KEM, the FIPS 203 standard, uses the same principle with two changes. In place of the single numbers there are polynomials with 256 coefficients modulo 3329, which greatly reduce the size of the keys. The scheme is then strengthened so that it also withstands those who send specially built ciphertexts and watch the answer.
+```esempio vista=interference
+// Derives the secret 101 from a quantum sample of the function s · x.
 
-Its task is the **encapsulation** of a key. Bob publishes a key; Alice obtains from it a ciphertext and a secret of 32 bytes; Bob, from the ciphertext, obtains the same secret. From then on the two use a symmetric cipher such as AES.
+// The register contains the superposition of the vectors a.
+qubit[3] a;
+// The qubit contains the value of the inner product.
+qubit b;
+// The first three bits keep the secret, the last indicates whether the result is valid.
+bit[4] c;
+// Prepares the superposition of the eight vectors.
+h a;
+// Adds the contribution of the first digit of the secret.
+cx a[2], b;
+// Adds the contribution of the last digit, and completes the sample.
+cx a[0], b;
+// Applies the transform to the register.
+h a;
+// Applies the same transform to the qubit of the value.
+h b;
+// Reads the register.
+c[{3, 2, 1}] = measure a;
+// Reads the check qubit: if it is 1 the register contains the secret.
+c[0] = measure b;
+```
+```uscita
+0000 1/2
+1011 1/2
+```
+
+The attack is inapplicable to ciphers, because whoever wants to break them has numerical pairs already measured, which no operation can recompose into a superposition. The security hypothesis must therefore be referred to classical samples, and the observation confirms what was said in module 4: the same function can be easy or difficult according to the way in which it may be consulted.
+
+## From LWE to ML-KEM {#mlkem}
+
+The previous scheme transmits one bit at a time with very extensive keys. In 2010 Vadim Lyubashevsky, Chris Peikert and Regev replaced the numbers with polynomials, considered modulo $X^{n} + 1$; a single multiplication between polynomials, carried out quickly with a discrete Fourier transform, is equivalent to $n$ equations. The standard **ML-KEM** adopts polynomials with 256 coefficients modulo 3329, organised in small matrices, and varies their dimensions according to the level of security. This structure is the cause both of the efficiency and of the attention paid to the attacks described in the previous lesson.
+
+The task of ML-KEM is the **encapsulation** of a key. Bob publishes a key; Alice derives from it a ciphertext and a secret of 32 bytes; from the ciphertext Bob reconstructs the same secret, which the two then employ in a symmetric cipher. A further transformation protects against anyone who sent ciphertexts built on purpose to observe the reactions of the receiver.
 
 | Version | Dimension of the lattice | Public key | Ciphertext |
 |---|---|---|---|
@@ -36,6 +84,53 @@ Its task is the **encapsulation** of a key. Bob publishes a key; Alice obtains f
 | ML-KEM-768 | 768 | 1184 bytes | 1088 bytes |
 | ML-KEM-1024 | 1024 | 1568 bytes | 1568 bytes |
 
-A public key on an elliptic curve takes 32 bytes: the resistance is paid for in size, much less in computing time.
+A public key on an elliptic curve in common use occupies 32 bytes. The cost of the replacement therefore lies in the sizes, while the computing times are comparable or lower. ML-KEM establishes a key without ascertaining the identity of the other party, for which a signature such as ML-DSA is needed: secrecy and authenticity remain two separate requirements, as was seen with regard to BB84.
 
-ML-KEM establishes a key and does not say with whom. Identity requires signatures, such as ML-DSA. It is the same distinction met with BB84: secrecy and authenticity are two separate problems.
+## The classical counterpart {#classico}
+
+The reconstruction of a linear function from wrong observations is one of the fundamental problems of learning theory, in which it constitutes an example of a simple rule that no known method manages to learn efficiently, and of coding theory, in which it corresponds to the decoding of a random linear code. On this last formulation Robert McEliece founded in 1978 a cipher that has resisted for almost half a century, and HQC comes from the same family. Statistics, codes and the geometry of numbers describe in this way, in different languages, a single difficulty.
+
+## Exercise: Another secret {#segreto_110}
+
+Modify the preparation of the sample so that the secret is 110.
+
+```inizio
+qubit[3] a;
+qubit b;
+bit[4] c;
+h a;
+// The sample of the function s · x.
+
+h a;
+h b;
+c[{3, 2, 1}] = measure a;
+c[0] = measure b;
+```
+```soluzione confronta=uscita
+qubit[3] a;
+qubit b;
+bit[4] c;
+h a;
+// The digits equal to 1 are the first and the second.
+cx a[2], b;
+cx a[1], b;
+h a;
+h b;
+c[{3, 2, 1}] = measure a;
+c[0] = measure b;
+```
+```sbagliata
+qubit[3] a;
+qubit b;
+bit[4] c;
+h a;
+cx a[1], b;
+cx a[0], b;
+h a;
+h b;
+c[{3, 2, 1}] = measure a;
+c[0] = measure b;
+```
+```suggerimento
+Every digit of the secret equal to 1 corresponds to a gate `cx` from the qubit of that position to the qubit `b`.
+```

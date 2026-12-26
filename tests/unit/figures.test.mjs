@@ -28,6 +28,19 @@ import { xor } from '../../site/assets/figures/foundations/pad.mjs';
 import { hadamard, moments } from '../../site/assets/figures/hidden/signs.mjs';
 import { along, circle } from '../../site/assets/figures/engine/space.mjs';
 import { run } from '../../site/assets/figures/foundations/turing.mjs';
+import { comb, remainder, transformed } from '../../site/assets/figures/periods/comb.mjs';
+import { powers } from '../../site/assets/figures/periods/cycle.mjs';
+import { expansion, squares } from '../../site/assets/figures/periods/fractions.mjs';
+import { phases } from '../../site/assets/figures/periods/phasors.mjs';
+import { classical, quantum } from '../../site/assets/figures/search/attempts.mjs';
+import { marked, reflected } from '../../site/assets/figures/search/mean.mjs';
+import { success, theta } from '../../site/assets/figures/search/rotation.mjs';
+import { kept, received } from '../../site/assets/figures/protocols/photons.mjs';
+import { CHECKS, syndrome as steane } from '../../site/assets/figures/protocols/steane.mjs';
+import { recovered, syndrome } from '../../site/assets/figures/protocols/syndrome.mjs';
+import { LONG, SHORT, TARGET, rounded } from '../../site/assets/figures/lattices/bases.mjs';
+import { decrypted } from '../../site/assets/figures/lattices/clock.mjs';
+import { exposed } from '../../site/assets/figures/lattices/waiting.mjs';
 import { readLesson } from '../../site/assets/lab/lessons/read.mjs';
 
 const BITS = [0, 1];
@@ -106,6 +119,59 @@ test('le figure: matematica e circuiti', () => {
   assert.deepEqual(CONTENTS.at(-1), ['x', '0', 'f(x)']);
   for (const a of BITS)
     for (const b of BITS) near(amplitudes([a, b]).ends.map(Math.abs), a === b ? [1, 0] : [0, 1]);
+});
+test('le figure: periodi e ricerca', () => {
+  near(phases(1), [0, 0.125, 0.25]);
+  // The remainder that is read moves the comb, and leaves the peaks of its transform where they are.
+  assert.deepEqual([0, 1, 2, 3, 4].map(remainder), [1, 2, 4, 8, 1]);
+  near(transformed(comb(4)), transformed(comb(8)));
+  transformed(comb(4)).forEach((height, y) => assert.ok(Math.abs(height - (y % 4 ? 0 : 0.5)) < 1e-9));
+  assert.deepEqual(powers(13, 15), [13, 4, 7, 1]);
+  const { terms, convergents } = expansion(11, 16);
+  assert.equal(terms.filter(Boolean).join(), '1,2,5');
+  assert.deepEqual(convergents.slice(-3), [
+    [1, 1],
+    [2, 3],
+    [11, 16],
+  ]);
+  // The squares fill the rectangle.
+  assert.equal(
+    squares(16, 11).reduce((area, { side }) => area + side ** 2, 0),
+    16 * 11,
+  );
+  // The iterations on the amplitudes give the probabilities of the rotation.
+  let amplitudes = Array(8).fill(Math.sqrt(1 / 8));
+  for (let k = 1; k < 4; k++) {
+    amplitudes = reflected(marked(amplitudes));
+    near([amplitudes[0b101] ** 2], [success(k, theta(1, 8))]);
+  }
+  near([success(2, theta(1, 8)), quantum(0), classical(0)], [121 / 128, 1 / 64, 1 / 64]);
+  assert.ok(quantum(6) > 0.99 && quantum(12) < 0.01 && classical(63) === 1);
+});
+test('le figure: protocolli e reticoli', () => {
+  // Where the bases agree the bits agree too, unless somebody has measured in between.
+  const [quiet, listened] = [received(false), received(true)];
+  assert.deepEqual(
+    kept.map(i => quiet[i]),
+    kept.map(i => [1, 0, 1, 1, 0, 0, 1, 0][i]),
+  );
+  assert.ok(kept.some(i => quiet[i] !== listened[i]));
+  for (const qubit of [0, 1, 2]) assert.equal(recovered(syndrome([qubit])), qubit);
+  assert.equal(recovered(syndrome([])), null);
+  assert.equal(recovered(syndrome([0, 1])), 2);
+  // Seven errors, seven syndromes; two checks share two qubits, and therefore commute.
+  assert.equal(new Set([0, 1, 2, 3, 4, 5, 6].map(qubit => steane(qubit).join(''))).size, 7);
+  for (const [i, a] of CHECKS.entries())
+    for (const b of CHECKS.slice(i + 1)) assert.equal(a.filter(qubit => b.includes(qubit)).length, 2);
+  // The two bases describe the same lattice, and only the short one finds the nearest point.
+  const area = ([[a, b], [c, d]]) => Math.abs(a * d - b * c);
+  assert.equal(area(SHORT), area(LONG));
+  LONG.forEach(vector => near(rounded(SHORT, vector), vector));
+  const distance = basis => Math.hypot(...rounded(basis, TARGET).map((x, i) => x - TARGET[i]));
+  assert.ok(distance(SHORT) < 1 && distance(LONG) > 2 * distance(SHORT));
+  assert.equal(decrypted({ bit: 1, errors: [3, -2] }).bit, 1);
+  assert.equal(decrypted({ bit: 0, errors: [30] }).bit, 1);
+  assert.deepEqual([exposed({ x: 5, y: 6, z: 15 }), exposed({ x: 10, y: 6, z: 15 })], [0, 1]);
 });
 test('le figure: lo spazio', () => {
   assert.deepEqual(

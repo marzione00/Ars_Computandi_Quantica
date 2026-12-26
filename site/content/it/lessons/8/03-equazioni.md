@@ -1,34 +1,82 @@
 ---
 titolo: Equazioni con errori
-obiettivo: Cifrare un bit con un sistema lineare leggermente sbagliato.
+obiettivo: Cifrare un bit mediante un sistema lineare approssimato e riconoscerne la struttura negli standard.
 simbolo: equazioni
-fonti: O. Regev, On Lattices, Learning with Errors, 2005 | NIST, FIPS 203, 2024
+fonti: O. Regev, On Lattices, Learning with Errors, Random Linear Codes, and Cryptography, 2005 | V. Lyubashevsky, C. Peikert, O. Regev, On Ideal Lattices and Learning with Errors over Rings, 2010 | A. W. Cross, G. Smith, J. A. Smolin, Quantum Learning Robust Against Noise, 2015 | NIST, FIPS 203, 2024
 ---
-Un sistema di equazioni lineari si risolve per eliminazione, anche con migliaia di incognite. Se però ogni equazione contiene un piccolo errore, l’eliminazione somma gli errori fra loro e il risultato non significa più nulla. Ritrovare la soluzione è il problema delle **equazioni con errori**, in inglese *learning with errors*, proposto da Oded Regev nel 2005.
+L’eliminazione, il procedimento con cui si risolvono i sistemi di equazioni lineari, era descritta nella matematica cinese antica e porta oggi il nome di Gauss. Con $n$ incognite richiede un numero di operazioni proporzionale a $n^3$, ed è efficace anche quando i coefficienti sono interi modulo $q$. Nel 2005 Oded Regev pose una questione in apparenza secondaria: che cosa accada se ciascuna equazione contiene un piccolo errore ignoto. Il problema, che ne ha ricevuto il nome di **apprendimento con errori** (*learning with errors*, LWE), risultò difficile quanto i problemi sui reticoli, e la sua formulazione elementare lo ha reso il fondamento della crittografia dei nuovi standard.
 
-Il segreto è un vettore $\mathbf{s}$ di numeri modulo $q$. La chiave pubblica è un elenco di righe
+## Il problema {#problema}
+
+Il segreto è un vettore $\mathbf{s}$ di $n$ interi modulo $q$. Si conoscono quante si vogliono coppie $(\mathbf{a}_i, b_i)$, nelle quali $\mathbf{a}_i$ è un vettore casuale e
 
 $$b_i = \mathbf{a}_i \cdot \mathbf{s} + e_i \pmod{q},$$
 
-con $\mathbf{a}_i$ scelti a caso ed errori $e_i$ piccoli.
+con errori $e_i$ piccoli rispetto a $q$ ed estratti a caso. Si chiede $\mathbf{s}$.
 
-## Cifrare un bit {#cifrare}
+Senza errori bastano $n$ equazioni indipendenti. Con gli errori l’eliminazione fallisce, poiché combinando le equazioni con coefficienti arbitrari modulo $q$ li moltiplica e li somma, finché ricoprono tutti i valori possibili. Geometricamente i vettori $(\mathbf{a}_1 \cdot \mathbf{s}, \mathbf{a}_2 \cdot \mathbf{s}, \ldots)$ formano un reticolo, e il vettore dei $b_i$ è un punto vicino a uno di essi: ritrovare $\mathbf{s}$ equivale a trovare il punto del reticolo più vicino. Regev dimostrò che un algoritmo efficiente per esempi casuali fornirebbe un algoritmo **quantistico** efficiente per il caso peggiore di un problema approssimato sui reticoli, e per questo risultato ricevette nel 2018 il premio Gödel.
 
-1. Chi scrive sceglie a caso alcune righe e le somma, ottenendo $\mathbf{u}$ e $v$.
-2. Se il bit è 1 aggiunge $q/2$ a $v$.
-3. Chi conosce $\mathbf{s}$ calcola $v - \mathbf{u} \cdot \mathbf{s}$. Le parti grandi si cancellano e resta la somma degli errori, più eventualmente $q/2$.
-4. Un risultato vicino a 0 vuol dire 0, uno vicino a $q/2$ vuol dire 1.
+## La cifratura di un bit {#cifrare}
+
+La chiave segreta è $\mathbf{s}$, quella pubblica un elenco di $m$ coppie della forma (1). Per cifrare un bit $\mu$ si sceglie a caso un sottoinsieme $R$ delle righe, e si calcolano
+
+$$\mathbf{u} = \sum_{i \in R} \mathbf{a}_i, \quad v = \sum_{i \in R} b_i + \mu \left\lfloor \frac{q}{2} \right\rfloor \pmod{q}.$$
+
+Chi possiede $\mathbf{s}$ sottrae $\mathbf{u} \cdot \mathbf{s}$ da $v$ e trova
+
+$$v - \mathbf{u} \cdot \mathbf{s} = \sum_{i \in R} e_i + \mu \left\lfloor \frac{q}{2} \right\rfloor \pmod{q},$$
+
+un numero vicino a 0 se il bit è 0, vicino a $q/2$ se è 1. La lettura è corretta finché la somma degli errori non supera $q/4$ in valore assoluto.
+
+```figura nome=quadrante
+La decifrazione con q = 97. Il risultato si legge sulla circonferenza dei numeri modulo q, divisa nelle zone dei due valori del bit.
+```
+
+I parametri di un cifrario sono il risultato di un compromesso: errori troppo piccoli rendono possibile risalire al segreto, errori troppo grandi rendono inaffidabile la lettura. Nell’esperimento, con numeri minimi, si osservano entrambi gli estremi: ponendo a zero l’errore le prime quattro equazioni rivelano il segreto, aumentandolo la decifrazione comincia a fallire.
 
 ```esperimento nome=equazioni
 ```
 
-Porta l’errore a 0: le prime quattro equazioni bastano per ricavare il segreto. Riportalo a 2: la stessa eliminazione dà un vettore senza rapporto con $\mathbf{s}$. Aumentandolo ancora, la decifrazione comincia a sbagliare. I parametri di un sistema reale stanno in mezzo: errori abbastanza grandi da nascondere il segreto e abbastanza piccoli da permettere la lettura.
+## Una versione con numeri di un bit {#parita}
 
-## Fino a ML-KEM {#mlkem}
+Per $q = 2$ il prodotto scalare $\mathbf{a} \cdot \mathbf{s}$ è quello del problema di Bernstein e Vazirani, e la (1) descrive l’osservazione di una funzione lineare con risposte talvolta errate. Il confronto è istruttivo. Quando si può interrogare la funzione su una sovrapposizione, il segreto si trova con una sola interrogazione; un risultato del 2015 mostra che ciò rimane possibile, con poche ripetizioni, anche se le risposte sono affette da errore. Il programma seguente impiega un solo **campione quantistico**, cioè lo stato $\sum_x \ket{x}\ket{s \cdot x}$, e ricava $s = 101$ con probabilità 1/2, riconoscendo dal valore dell’ultimo qubit quando il risultato è valido.
 
-ML-KEM, lo standard FIPS 203, usa lo stesso principio con due modifiche. Al posto dei singoli numeri ci sono polinomi di 256 coefficienti modulo 3329, che riducono molto la dimensione delle chiavi. Lo schema viene poi rinforzato perché resista anche a chi invia cifrati costruiti apposta e osserva la risposta.
+```esempio vista=interference
+// Ricava il segreto 101 da un campione quantistico della funzione s · x.
 
-Il suo compito è l’**incapsulamento** di una chiave. Bob pubblica una chiave; Alice ne ricava un cifrato e un segreto di 32 byte; Bob, dal cifrato, ottiene lo stesso segreto. Da lì in poi i due usano un cifrario simmetrico come AES.
+// Il registro contiene la sovrapposizione dei vettori a.
+qubit[3] a;
+// Il qubit contiene il valore del prodotto scalare.
+qubit b;
+// I primi tre bit conservano il segreto, l’ultimo indica se il risultato è valido.
+bit[4] c;
+// Prepara la sovrapposizione degli otto vettori.
+h a;
+// Somma il contributo della prima cifra del segreto.
+cx a[2], b;
+// Somma il contributo dell’ultima cifra, e completa il campione.
+cx a[0], b;
+// Applica la trasformata al registro.
+h a;
+// Applica la stessa trasformata al qubit del valore.
+h b;
+// Legge il registro.
+c[{3, 2, 1}] = measure a;
+// Legge il qubit di controllo: se vale 1 il registro contiene il segreto.
+c[0] = measure b;
+```
+```uscita
+0000 1/2
+1011 1/2
+```
+
+L’attacco è inapplicabile ai cifrari, perché chi li vuole violare dispone di coppie numeriche già misurate, che nessuna operazione può ricomporre in una sovrapposizione. L’ipotesi di sicurezza va dunque riferita ai campioni classici, e l’osservazione conferma quanto si è detto nel modulo 4: la stessa funzione può essere facile o difficile secondo il modo in cui è consentito consultarla.
+
+## Da LWE a ML-KEM {#mlkem}
+
+Lo schema precedente trasmette un bit alla volta con chiavi molto estese. Nel 2010 Vadim Lyubashevsky, Chris Peikert e Regev sostituirono ai numeri i polinomi, considerati modulo $X^{n} + 1$; una sola moltiplicazione fra polinomi, eseguita rapidamente con una trasformata di Fourier discreta, equivale a $n$ equazioni. Lo standard **ML-KEM** adotta polinomi con 256 coefficienti modulo 3329, organizzati in piccole matrici, e ne varia le dimensioni secondo il livello di sicurezza. Questa struttura è la causa sia dell’efficienza sia dell’attenzione rivolta agli attacchi descritti nella lezione precedente.
+
+Il compito di ML-KEM è l’**incapsulamento** di una chiave. Bob pubblica una chiave; Alice ne ricava un cifrato e un segreto di 32 byte; dal cifrato Bob ricostruisce il medesimo segreto, che i due impiegano poi in un cifrario simmetrico. Un’ulteriore trasformazione protegge da chi inviasse cifrati costruiti ad arte per osservare le reazioni del destinatario.
 
 | Versione | Dimensione del reticolo | Chiave pubblica | Cifrato |
 |---|---|---|---|
@@ -36,6 +84,53 @@ Il suo compito è l’**incapsulamento** di una chiave. Bob pubblica una chiave;
 | ML-KEM-768 | 768 | 1184 byte | 1088 byte |
 | ML-KEM-1024 | 1024 | 1568 byte | 1568 byte |
 
-Una chiave pubblica su curva ellittica occupa 32 byte: la resistenza si paga in dimensioni, molto meno in tempo di calcolo.
+Una chiave pubblica su una curva ellittica di uso comune occupa 32 byte. Il costo della sostituzione risiede quindi nelle dimensioni, mentre i tempi di calcolo sono paragonabili o inferiori. ML-KEM stabilisce una chiave senza accertare l’identità dell’interlocutore, per la quale occorre una firma come ML-DSA: segretezza e autenticità restano due esigenze separate, come si era visto a proposito di BB84.
 
-ML-KEM stabilisce una chiave e non dice con chi. Per l’identità servono le firme, come ML-DSA. È la stessa distinzione incontrata con BB84: segretezza e autenticità sono due problemi separati.
+## Il corrispettivo classico {#classico}
+
+La ricostruzione di una funzione lineare da osservazioni errate è uno dei problemi fondamentali della teoria dell’apprendimento, nella quale costituisce un esempio di regola semplice che nessun metodo noto riesce a imparare in modo efficiente, e della teoria dei codici, nella quale corrisponde alla decodifica di un codice lineare casuale. Su quest’ultima formulazione Robert McEliece fondò nel 1978 un cifrario che resiste da quasi mezzo secolo, e dalla stessa famiglia proviene HQC. Statistica, codici e geometria dei numeri descrivono in questo modo, con linguaggi differenti, una sola difficoltà.
+
+## Esercizio: Un altro segreto {#segreto_110}
+
+Si modifichi la preparazione del campione affinché il segreto sia 110.
+
+```inizio
+qubit[3] a;
+qubit b;
+bit[4] c;
+h a;
+// Il campione della funzione s · x.
+
+h a;
+h b;
+c[{3, 2, 1}] = measure a;
+c[0] = measure b;
+```
+```soluzione confronta=uscita
+qubit[3] a;
+qubit b;
+bit[4] c;
+h a;
+// Le cifre uguali a 1 sono la prima e la seconda.
+cx a[2], b;
+cx a[1], b;
+h a;
+h b;
+c[{3, 2, 1}] = measure a;
+c[0] = measure b;
+```
+```sbagliata
+qubit[3] a;
+qubit b;
+bit[4] c;
+h a;
+cx a[1], b;
+cx a[0], b;
+h a;
+h b;
+c[{3, 2, 1}] = measure a;
+c[0] = measure b;
+```
+```suggerimento
+Ogni cifra uguale a 1 del segreto corrisponde a una porta `cx` dal qubit di quella posizione al qubit `b`.
+```

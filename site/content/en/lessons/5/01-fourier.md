@@ -1,30 +1,52 @@
 ---
-titolo: The Fourier transform
-obiettivo: Build the circuit and read a frequency.
+titolo: The quantum Fourier transform
+obiettivo: Build the circuit of the transform and use it to measure a phase.
 simbolo: onda
 slide: 192
-fonti: Mermin, §3.5
+fonti: J. W. Cooley, J. W. Tukey, An Algorithm for the Machine Calculation of Complex Fourier Series, 1965 | M. T. Heideman, D. H. Johnson, C. S. Burrus, Gauss and the History of the Fast Fourier Transform, 1985 | D. Coppersmith, An Approximate Fourier Transform Useful in Quantum Factoring, 1994 | A. Yu. Kitaev, Quantum Measurements and the Abelian Stabilizer Problem, 1995 | Mermin, §3.5
 ---
-The Fourier transform recognises repetitions: it turns a periodic sequence into a few peaks, whose distance reveals the period. The quantum version, the **QFT**, acts on the amplitudes. With $Q = 2^n$,
+In the treatise on the propagation of heat published in 1822 Joseph Fourier maintained that an arbitrary function can be represented as a sum of oscillations of different frequencies. The determination of the amplitudes of these oscillations, that is, the **Fourier transform**, became a universal instrument of physics and engineering, because it brings out the periodic regularities hidden in a sequence of data. Simon’s algorithm has already shown an example of it, relative to the XOR; to deal with periods with respect to ordinary addition, on which factoring depends, the transform is needed in its original form.
 
-$$\ket{x} \mapsto \frac{1}{\sqrt{Q}} \sum_{y=0}^{Q-1} e^{2\pi i\, x y / Q} \ket{y}.$$
+## The discrete transform and its calculation {#discreta}
 
-The output always has amplitudes of equal modulus. The input $x$ decides how much the phase turns in going from one label to the next: $x$ full turns along the whole register.
+A sequence of $Q$ complex numbers $a_0, \ldots, a_{Q-1}$ has as its transform the sequence
+
+$$\hat{a}_y = \frac{1}{\sqrt{Q}} \sum_{x=0}^{Q-1} a_x\, e^{2\pi i\, x y / Q}.$$
+
+The direct calculation requires $Q$ products for each of the $Q$ values of $y$, and therefore $Q^2$ operations. In 1965 James Cooley and John Tukey published a procedure which, by repeatedly dividing the sum into the terms of even and of odd position, performs a number of them proportional to $Q \log_2 Q$. The **fast transform** made the numerical processing of signals possible; the idea had been found by Carl Friedrich Gauss, in a study on the orbits of the asteroids that historians date to 1805 and that remained unpublished until the collection of his works.
+
+## The quantum version {#quantistica}
+
+The **quantum Fourier transform**, abbreviated as QFT, applies (1) to the amplitudes of a register of $n$ qubits, with $Q = 2^n$. On the basis states it acts according to the rule
+
+$$\ket{x} \mapsto \frac{1}{\sqrt{Q}} \sum_{y=0}^{Q-1} e^{2\pi i\, x y / Q} \ket{y},$$
+
+where $x$ and $y$ are integers written in base two. The output has amplitudes of equal modulus, and the input determines how rapidly the phase varies from one label to the next: along the whole register it makes $x$ turns.
+
+```figura nome=fasori
+The amplitudes produced by the transform of a basis state on three qubits. The direction of the arrow represents the phase.
+```
+
+The circuit is derived by observing that the sum (2) is a product. Writing $y = \sum_k y_k 2^k$, the exponential factorises into terms each of which contains a single digit of $y$, and the final state is the tensor product of $n$ independent qubits:
+
+$$\frac{1}{\sqrt{Q}} \bigotimes_{k} \left( \ket{0} + e^{2\pi i\, x 2^k / 2^n} \ket{1} \right).$$
+
+The phase of the qubit relative to $k$ depends only on the last $n - k$ digits of $x$, since the others contribute whole turns. For the qubit with $k = n - 1$ the single digit $x_0$ counts, and the phase is 0 or $\pi$: it is produced by a gate H applied to the qubit that contains $x_0$. For each of the others a gate H supplies the contribution of the most significant digit, and some **controlled phases** add those of the following digits, with angles $\pi/2$, $\pi/4$ and so on. The digits come out in reverse order, and the final swaps rearrange them.
 
 ```esempio vista=amplitudes
-// QFT on two qubits, with input 01.
+// Applies the Fourier transform on two qubits to the input 01.
 
-// Two qubits, which count from 0 to 3.
+// The register represents a number from 0 to 3.
 qubit[2] q;
-// The input: the number 1, that is 01.
+// Prepares the input 1, written 01 in base two.
 x q[0];
-// The most significant qubit.
+// The gate H processes the most significant digit.
 h q[1];
-// A phase of 90 degrees when both are 1.
+// The controlled phase adds a quarter of a turn when both digits are 1.
 cp(pi/2) q[0], q[1];
-// The least significant qubit.
+// The gate H processes the least significant digit.
 h q[0];
-// Puts the bits back in the right order.
+// The swap brings the digits back to the correct order.
 swap q[1], q[0];
 ```
 ```uscita
@@ -34,67 +56,74 @@ swap q[1], q[0];
 11 1/4
 ```
 
-The four final arrows point to 0°, 90°, 180° and 270°: one full turn, as $x = 1$ requires. With the input 10 they would make two turns, alternating 0° and 180°.
+The arrows of the four amplitudes, visible in the panel **Amplitudes**, form angles of 0°, 90°, 180° and 270°, in agreement with (2) for $x = 1$.
 
-The circuit for $n$ qubits uses $n$ H gates and $n(n-1)/2$ controlled phases, while the classical fast transform takes about $n 2^n$ operations. The comparison calls for caution: a measurement after the QFT draws a label at random, with probability equal to the square of the modulus of its coefficient, and the complete list remains inaccessible.
+The circuit contains $n$ gates H and $n(n-1)/2$ controlled phases. In 1994 Don Coppersmith showed that the smallest phases can be omitted with a negligible error, reducing the number of gates to a value proportional to $n \log n$ and, above all, avoiding rotations of unattainable precision.
 
-## Reading a frequency {#frequenza}
+## The measurement of a phase {#frequenza}
 
-The inverse transform goes the other way. If the phases turn by a regular step, it gathers them all in a single label. This is the way to measure a phase.
+The inverse transform goes the opposite way, and recognises a state whose phases grow regularly. If the amplitudes of a register have phase $2\pi\phi y$, with $\phi = m/2^n$ and $m$ an integer, the state coincides with the right-hand side of (2) for $x = m$, and the inverse QFT takes it back to $\ket{m}$. A single reading then gives the exact value of $\phi$.
+
+On this observation rests the algorithm of **phase estimation**, which Alexei Kitaev formulated in 1995 and which brings most of the algorithms of this module under a single scheme. The eigenvalues of a unitary operator are numbers of the form $e^{2\pi i \phi}$; if an eigenvector is available and the powers of the operator are applied under the control of a register, the phase kickback deposits in the register precisely the phases required, and the inverse transform extracts $\phi$ from them. The following program is limited to the last part: the phases are prepared directly, with an advance of 3/8 of a turn.
 
 ```esempio vista=interference
-// A phase that advances by 3/8 of a turn at each step, recognised by the inverse QFT.
+// Recognises a phase that advances by 3/8 of a turn at every label.
 
-// Three qubits: eight values, from 0 to 7.
+// The register contains three qubits, and distinguishes eight values of the phase.
 qubit[3] q;
-// Three bits to read the frequency.
+// Three bits keep the result.
 bit[3] c;
-// The QFT on three qubits; a is the most significant.
+// Defines the transform on three qubits, with a as the most significant digit.
 gate qft3 a, b, d {
-  // The most significant digit.
+  // Processes the first digit.
   h a;
-  // The second digit adds a quarter turn to it…
+  // Adds the contribution of the second digit.
   cp(pi/2) b, a;
-  // …the third an eighth.
+  // Adds the contribution of the third digit.
   cp(pi/4) d, a;
-  // The second digit.
+  // Processes the second digit.
   h b;
-  // The third adds a quarter turn to it.
+  // Adds the contribution of the third digit.
   cp(pi/2) d, b;
-  // The last digit.
+  // Processes the third digit.
   h d;
-  // Puts the digits back in the right order.
+  // Brings the digits back to the correct order.
   swap a, d;
 }
-// Eight equal amplitudes.
+// Prepares eight equal amplitudes.
 h q;
-// k goes through the three qubits.
+// Repeats the following instruction for each qubit of the register.
 for int k in [0:2] {
-  // Qubit k turns by 3/8 of a turn times 2^k: the phases become regular.
+  // The qubit k has weight 2^k, and receives a phase multiplied by the same factor.
   p(2*pi * 3/8 * 2**k) q[k];
 }
-// inv @ goes through the gate backwards: the phases become a number.
+// Applies the inverse transform, which converts the advance of the phase into a number.
 inv @ qft3 q[2], q[1], q[0];
-// Reads 011, that is 3.
+// Reads 011, that is 3, the numerator of the fraction 3/8.
 c = measure q;
 ```
 ```uscita
 011 1
 ```
 
-With a frequency that is not an exact multiple of 1/8 the reading concentrates on the nearest values. Try replacing 3/8 with 0.3 and look at the **Results** tab.
+If $\phi$ is not an exact multiple of $2^{-n}$ the reading gives with high probability one of the two nearest multiples. The probability of obtaining the better one is never lower than $4/\pi^2 \approx 0.405$, and by adding a few qubits to the register the error can be made as improbable as one wishes. The phenomenon can be observed by replacing 3/8 with 0.3 in the program.
+
+## The classical counterpart {#classico}
+
+The comparison between $n^2$ quantum gates and $n 2^n$ classical operations suggests an exponential advantage, which must however be interpreted with caution. The fast transform returns the list of the $2^n$ coefficients; the quantum one keeps them in the amplitudes, and a measurement reveals a single index, drawn with a probability equal to the square of the modulus. The input is an obstacle as well, because loading $2^n$ arbitrary data into the amplitudes of a register requires in general a number of gates of the same order. The QFT therefore does not replace the fast transform in the processing of signals. It is useful when the input is produced by a short circuit and the problem is solved by knowing the position of the maxima, and the search for a period satisfies both conditions.
 
 ## Exercise: The transform of zero {#qft_zero}
 
-The QFT of $\ket{00}$ has all the phases equal. Build it on the two qubits with the smallest number of gates.
+Prepare the transform of $\ket{00}$, whose amplitudes all have the same phase, with the smallest possible number of gates.
 
 ```inizio
 qubit[2] q;
-// Write the gates here.
+// The gates necessary.
+
 ```
 ```soluzione confronta=stato
 qubit[2] q;
-// Without any 1 the controlled phases do not act: the two H gates are left.
+// When the input is zero the controlled phases have no effect, and the gates H are left.
 h q;
 ```
 ```sbagliata
@@ -102,5 +131,5 @@ qubit[2] q;
 h q[1];
 ```
 ```suggerimento
-Which gates of the circuit have an effect when all the controls are 0?
+A controlled phase acts only if both qubits are 1.
 ```

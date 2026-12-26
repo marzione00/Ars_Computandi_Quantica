@@ -1,63 +1,75 @@
 ---
-titolo: Codes with five, seven and nine qubits
-obiettivo: Protect a qubit from any single error.
+titolo: Codes for arbitrary errors
+obiettivo: Describe the codes with five, seven and nine qubits and their use in computation.
 simbolo: codici
 slide: 76
-fonti: Mermin, §§5.5–5.7, app. N
+fonti: P. W. Shor, Scheme for Reducing Decoherence in Quantum Computer Memory, 1995 | A. M. Steane, Error Correcting Codes in Quantum Theory, 1996 | R. Laflamme, C. Miquel, J. P. Paz, W. H. Zurek, Perfect Quantum Error Correcting Code, 1996 | D. Gottesman, Stabilizer Codes and Quantum Error Correction, 1997 | Google Quantum AI, Quantum Error Correction below the Surface Code Threshold, 2024 | Mermin, §§5.5–5.7, app. N
 ---
-A useful code must recognise phase flips too. Any alteration of a single qubit is a combination of four operations, I, X, Z and $Y = ZX$: a code that corrects the last three corrects all their combinations, because the measurement of the syndrome selects one of them.
+The three-qubit code corrects a single kind of error. Between 1995 and 1997 a rapid succession of papers led to codes capable of protecting a qubit from any alteration of a single component, and to a general theory that includes them. Shor opened the series with nine qubits, Andrew Steane employed seven, the group of Raymond Laflamme and that of Bennett independently found the minimal code, which requires five; Daniel Gottesman finally gave the unified description, the stabiliser formalism, which this lesson uses.
 
-## Controls that commute {#controlli}
+## A basis for the errors {#errori}
 
-The parities of the three-qubit code are products of Z. Better codes also use products of X, which detect the phases. A control reads 1 when it **anticommutes** with the error: exchanging their order changes the sign.
+Every operator on a qubit is a combination of the identity matrix and of the three Pauli matrices. An arbitrary alteration of a qubit, including the interaction with an environment, is therefore a superposition of four cases: no error, a flip X, a change of sign Z, or both, $Y = iXZ$. If a code assigns different syndromes to the cases that require different corrections, the measurement of the syndrome selects one of them, as was seen for the rotations. A code that corrects X, Y and Z on each qubit consequently corrects **any** error that concerns a single qubit.
 
-To tell apart the correct state and the $3n$ single errors on $n$ qubits, each in its own subspace of dimension 2, one needs
+## The checks {#controlli}
 
-$$2(1 + 3n) \leq 2^n.$$
+The parity checks of the previous code can be rewritten as measurements of observables: the value $(-1)^{x_2 \oplus x_1}$ is the eigenvalue of the product $Z_2 Z_1$. In general codes the checks are products of Pauli matrices that commute with one another, and the encoded state is the common eigenvector with eigenvalue $+1$. Two Pauli products either commute or **anticommute**, that is, change sign when they are exchanged. If an error $E$ anticommutes with a check $M$, for every encoded state one has
 
-The first possible value is $n = 5$, where equality holds. The five-qubit code uses four controls and sixteen syndromes, all of them taken.
+$$M E \ket{\psi} = -E M \ket{\psi} = -E \ket{\psi},$$
+
+and the measurement of $M$ reveals the error. The products of Z detect the flips, the products of X the changes of sign.
+
+The number of qubits necessary is subject to a limit. With $n$ qubits the single errors are $3n$; if each of them, and the absence of errors, leads the datum into a subspace of its own of dimension 2, it must be that
+
+$$2\,(1 + 3n) \leq 2^n.$$
+
+The smallest integer that satisfies the inequality is $n = 5$, for which it becomes an equality, $32 = 32$. The corresponding code has four checks and sixteen syndromes, all employed. In the experiment it can be compared with the others, and one can observe what happens when there are two errors.
 
 ```esperimento nome=codici
 ```
 
-Try the five-qubit code with a Y error on qubit 2: the syndrome is 1101, as in the table of the slides. Then alter two qubits and look at what is left on the logical qubit.
-
 ## The Steane code {#steane}
 
-With seven qubits the controls are divided into two groups, three made only of X and three made only of Z. Each qubit belongs to a different combination of controls, so the three digits of the syndrome give its position. The following circuit encodes a qubit, placed on wire 3.
+The seven-qubit code is built from the classical one of Hamming, which protects four bits with three checks. The same three combinations of four positions are used twice, once with the matrices Z for the flips and once with the matrices X for the changes of sign. The checks relative to different sets commute, because any two of them have two positions in common, and the two negative signs compensate each other.
+
+```figura nome=steane
+The seven qubits and the three sets of four positions. Every qubit belongs to a different combination of sets, which constitutes its syndrome.
+```
+
+The following circuit prepares the encoded state of $\ket{0}$, summing with equal amplitude the eight words generated by the three checks of type X. The datum enters from wire 3.
 
 ```esempio vista=amplitudes
-// The Steane encoding, with input |0⟩ on wire 3.
+// Encodes the value 0 with the Steane code.
 
-// The seven wires of the code.
+// The seven qubits of the code; the datum enters from q[3].
 qubit[7] q;
-// Three free combinations, one for each check of type X: the first…
+// Prepares the first of the three free combinations, relative to the check M0.
 h q[0];
-// …the second…
+// Prepares the second, relative to the check M1.
 h q[1];
-// …and the third.
+// Prepares the third, relative to the check M2.
 h q[2];
-// The input extends to wire 4.
+// Extends the datum to the qubit 4.
 cx q[3], q[4];
-// It extends to wire 5.
+// Extends the datum to the qubit 5.
 cx q[3], q[5];
-// The check M2 concerns wires 2, 3, 4, 6. From wire 2 to 3…
+// The check M2 concerns the qubits 2, 3, 4 and 6: applies its action to the qubit 3.
 cx q[2], q[3];
-// …to 4…
+// Applies the action of M2 to the qubit 4.
 cx q[2], q[4];
-// …and to 6.
+// Applies the action of M2 to the qubit 6.
 cx q[2], q[6];
-// M1 concerns wires 1, 3, 5, 6. From wire 1 to 3…
+// The check M1 concerns the qubits 1, 3, 5 and 6: applies its action to the qubit 3.
 cx q[1], q[3];
-// …to 5…
+// Applies the action of M1 to the qubit 5.
 cx q[1], q[5];
-// …and to 6.
+// Applies the action of M1 to the qubit 6.
 cx q[1], q[6];
-// M0 concerns wires 0, 4, 5, 6. From wire 0 to 4…
+// The check M0 concerns the qubits 0, 4, 5 and 6: applies its action to the qubit 4.
 cx q[0], q[4];
-// …to 5…
+// Applies the action of M0 to the qubit 5.
 cx q[0], q[5];
-// …and to 6.
+// Applies the action of M0 to the qubit 6.
 cx q[0], q[6];
 ```
 ```uscita
@@ -71,24 +83,34 @@ cx q[0], q[6];
 1110001 1/8
 ```
 
-The eight words all have an even number of 1s. With the input $\ket{1}$ the eight complementary words are obtained.
+The eight words contain an even number of 1s; the encoded state of $\ket{1}$ comprises the eight complementary words.
 
-In this code the logical X, Z, H and CNOT are carried out by applying the same gate to each physical qubit, position by position. A fault in one gate thus touches a single qubit per block and remains correctable. This is the property that makes it possible to compute on encoded data.
+The symmetry of the code has an important consequence for computation. The gates X, Z, H and CNOT on the encoded datum are realised by applying the same gate to each physical qubit, position by position. A fault during the operation then damages a single qubit per block and remains correctable. A theorem proved by Bryan Eastin and Emanuel Knill in 2009 excludes however that a code can obtain in this way a universal set of gates, and the remaining ones require more expensive procedures, such as the one founded on teleportation.
 
-## The Shor code {#shor}
+## Shor’s code and degeneracy {#shor}
 
-Nine qubits in three blocks: inside each block the parities find the bit flips, between the blocks the phases are compared. In the experiment, a Z error on qubit 0 or on qubit 1 gives the same syndrome. The recovery is right in both cases, because the two errors have the same effect on the state: the code is **degenerate**.
+The nine-qubit code combines the two repetition codes: three blocks of three qubits, within which the parities locate the flips, while the comparison of the signs of the blocks locates the changes of sign. An error Z on one qubit of a block has on the state the same effect as an error Z on another qubit of the same block. The two syndromes coincide, and so does the correction: codes of this kind are called **degenerate**, and have no equivalent among the classical ones.
 
-| Physical qubits | Controls | Corrects |
+| Physical qubits | Checks | Errors corrected |
 |---|---|---|
-| 3 | 2 | one bit flip |
-| 5 | 4 | any one error |
-| 7 | 6 | any one error |
-| 9 | 8 | any one error |
+| 3 | 2 | one flip |
+| 5 | 4 | one arbitrary error |
+| 7 | 6 | one arbitrary error |
+| 9 | 8 | one arbitrary error |
 
-## Exercise: Logical one {#uno_logico}
+## From the codes to the devices {#superficie}
 
-Starting from the Steane code, write in `q` the logical word $\ket{1_L}$ by adding only gates at the end.
+The codes in the table require checks between distant qubits. In the **surface code**, derived from the research of Alexei Kitaev, the qubits are arranged on a grid and every check involves at most four neighbours; the threshold is close to 1% of error per operation, much higher than in the previous codes. Its cost is considerable: for a distance $d$, which makes it possible to correct $(d-1)/2$ errors, a logical qubit occupies $2d^2 - 1$ physical qubits.
+
+In 2024 the research group of Google showed on a superconducting processor that, going from distance 5 to distance 7, the logical error is reduced by a factor greater than 2, down to about 0.14% per cycle of correction. The experiment, carried out with a single logical qubit kept in memory, demonstrates operation below the threshold; computation on a large number of logical qubits, with errors of a millionth or less, is the goal still to be reached.
+
+## The classical counterpart {#classico}
+
+The memory of an ordinary computer is protected by a code that adds eight bits to every group of sixty-four, and its processors generally do without one, since a transistor fails with extremely small probability. A quantum device makes today about one error in every thousand operations, and correction must accompany every instant of the computation, occupying almost all the qubits and a considerable classical computing power to interpret the syndromes. The difference explains why the estimates of the resources needed by Shor’s algorithm, presented in module 5, are expressed in hundreds of thousands or millions of physical qubits, against a few thousand logical qubits.
+
+## Exercise: The value 1 encoded {#uno_logico}
+
+Transform the encoded state of $\ket{0}$ into that of $\ket{1}$, adding gates only at the end of the circuit.
 
 ```inizio
 qubit[7] q;
@@ -106,7 +128,8 @@ cx q[1], q[6];
 cx q[0], q[4];
 cx q[0], q[5];
 cx q[0], q[6];
-// The logical X gate.
+// The gate X on the encoded datum.
+
 ```
 ```soluzione confronta=stato
 qubit[7] q;
@@ -124,7 +147,7 @@ cx q[1], q[6];
 cx q[0], q[4];
 cx q[0], q[5];
 cx q[0], q[6];
-// The same gate on all seven qubits.
+// The same gate, applied to every physical qubit, transforms each word into its complement.
 x q;
 ```
 ```sbagliata
@@ -146,5 +169,5 @@ cx q[0], q[6];
 x q[3];
 ```
 ```suggerimento
-The words of $\ket{1_L}$ are the complements of those of $\ket{0_L}$.
+The words that represent 1 are the complements of those that represent 0.
 ```

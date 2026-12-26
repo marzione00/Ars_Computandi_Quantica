@@ -222,6 +222,23 @@ export default {
     'With an input of size {0} the three costs are {1}, {2} and {3} operations.',
   'A un miliardo di operazioni al secondo, un ingresso di dimensione 100 richiede 10 microsecondi con la legge n² e circa quaranta mila miliardi di anni con la legge 2ⁿ.':
     'At a billion operations per second, an input of size 100 takes 10 microseconds with the law n² and about forty trillion years with the law 2ⁿ.',
+  // figures/foundations/history.mjs
+  'Church e Turing definiscono la calcolabilità e dimostrano che esistono problemi privi di soluzione algoritmica.':
+    'Church and Turing define computability and prove that there are problems without an algorithmic solution.',
+  'Shannon misura l’informazione e ne stabilisce i limiti di compressione e di trasmissione.':
+    'Shannon measures information and establishes the limits of its compression and transmission.',
+  'Bennett dimostra che ogni calcolo si può rendere reversibile; pochi anni prima Cook aveva individuato i problemi NP-completi.':
+    'Bennett proves that every computation can be made reversible; a few years earlier Cook had identified the NP-complete problems.',
+  'Deutsch definisce il calcolatore quantistico universale, tre anni dopo l’osservazione di Feynman sulla simulazione dei sistemi fisici.':
+    'Deutsch defines the universal quantum computer, three years after Feynman’s observation on the simulation of physical systems.',
+  'Shor fattorizza gli interi in tempo polinomiale; nel biennio seguente si aggiungono i codici di correzione e l’algoritmo di Grover.':
+    'Shor factors integers in polynomial time; the correcting codes and Grover’s algorithm follow in the next two years.',
+  'Regev fonda un cifrario sulle equazioni con errori, per le quali non si conosce un attacco quantistico efficiente.':
+    'Regev founds a cipher on equations with errors, for which no efficient quantum attack is known.',
+  'Il NIST pubblica i primi standard post-quantum, e un codice di superficie mostra errori logici che diminuiscono al crescere delle dimensioni.':
+    'NIST publishes the first post-quantum standards, and a surface code shows logical errors that decrease as its size grows.',
+  'Sette tappe della storia del calcolo, dal 1936 al 2024':
+    'Seven stages in the history of computation, from 1936 to 2024',
   // figures/foundations/pad.mjs
   'Messaggio, chiave e cifrato come tre righe di bit': 'Message, key and ciphertext as three rows of bits',
   Messaggio: 'Message',
@@ -346,6 +363,49 @@ export default {
     'The gate on the second qubit does the same with the middle digit and concentrates the state on two labels.',
   'La terza porta lascia una sola ampiezza diversa da zero, uguale a 1: la misura restituisce la stringa 101 con certezza.':
     'The third gate leaves a single amplitude different from zero, equal to 1: the measurement returns the string 101 with certainty.',
+  // figures/lattices/bases.mjs
+  'Un reticolo di punti descritto da una base corta e da una base lunga':
+    'A lattice of points described by a short basis and by a long basis',
+  'Base corta': 'Short basis',
+  'Base lunga': 'Long basis',
+  'Punto disturbato': 'Disturbed point',
+  'I vettori della base corta sono quasi perpendicolari. Le loro combinazioni a coefficienti interi danno tutti i punti del reticolo.':
+    'The vectors of the short basis are almost perpendicular. Their combinations with integer coefficients give all the points of the lattice.',
+  'Una base lunga genera gli stessi punti, con vettori quasi paralleli.':
+    'A long basis generates the same points, with almost parallel vectors.',
+  'Un punto del reticolo viene spostato di poco. Si chiede di ritrovare quello più vicino.':
+    'A point of the lattice is moved a little. The task is to find the nearest one again.',
+  'Scrivendo la posizione nelle coordinate della base corta e arrotondandole agli interi si ottiene il punto corretto.':
+    'By writing the position in the coordinates of the short basis and rounding them to integers one obtains the correct point.',
+  'Lo stesso procedimento con la base lunga conduce a un punto lontano: un piccolo spostamento modifica di molto le coordinate.':
+    'The same procedure with the long basis leads to a distant point: a small displacement changes the coordinates a great deal.',
+  // figures/lattices/clock.mjs
+  'I numeri modulo 97 disposti lungo una circonferenza, con le zone dei due valori del bit':
+    'The numbers modulo 97 arranged along a circle, with the zones of the two values of the bit',
+  'modulo 97': 'modulo 97',
+  'Zona del bit 0': 'Zone of the bit 0',
+  'Zona del bit 1': 'Zone of the bit 1',
+  'Per il bit 1 chi cifra aggiunge 48, la metà di 97, e il risultato cade nel punto opposto.':
+    'For the bit 1 the sender adds 48, half of 97, and the result falls on the opposite point.',
+  'Senza errori la sottrazione del segreto lascia 0 per il bit 0.':
+    'Without errors the subtraction of the secret leaves 0 for the bit 0.',
+  'Con errori piccoli, la cui somma è {0}, il risultato è {1}: si sposta di poco e resta nella zona del bit {2}.':
+    'With small errors, whose sum is {0}, the result is {1}: it moves a little and stays in the zone of the bit {2}.',
+  'Se gli errori sono troppo grandi la loro somma, qui {0}, supera un quarto di 97, e il bit {1} viene letto come {2}.':
+    'If the errors are too large their sum, here {0}, exceeds a quarter of 97, and the bit {1} is read as {2}.',
+  // figures/lattices/waiting.mjs
+  'La durata del segreto e della migrazione a confronto con il tempo disponibile':
+    'The duration of the secret and of the migration compared with the time available',
+  'Migrazione, y': 'Migration, y',
+  'Durata del segreto, x': 'Life of the secret, x',
+  'Attesa della macchina, z': 'Wait for the machine, z',
+  Anni: 'Years',
+  'Se la migrazione è già avvenuta, con x = {0} e z = {1} il segreto dura quanto serve. Ridurre y è l’unico intervento che dipenda da chi custodisce i dati.':
+    'If the migration has already taken place, with x = {0} and z = {1} the secret lasts as long as needed. Reducing y is the only action that depends on whoever keeps the data.',
+  'Con x = {0}, y = {1} e z = {2} la somma supera l’attesa: gli ultimi messaggi cifrati con il vecchio sistema restano esposti per {3} anni.':
+    'With x = {0}, y = {1} and z = {2} the sum exceeds the wait: the last messages encrypted with the old system remain exposed for {3} years.',
+  'Con x = {0}, y = {1} e z = {2} anni anche l’ultimo messaggio cifrato con il vecchio sistema perde valore prima che la macchina esista.':
+    'With x = {0}, y = {1} and z = {2} years even the last message encrypted with the old system loses its value before the machine exists.',
   // figures/mathematics/averages.mjs
   'La media dei risultati al crescere del numero delle misure':
     'The mean of the results as the number of measurements grows',
@@ -398,6 +458,52 @@ export default {
     'The qubits are independent, with amplitudes ({0}) and ({1}). Every cell is the product of the row and the column: {2}.',
   'Nella coppia di Bell le ampiezze sono {0}. Il prodotto delle caselle sulla diagonale è 1/2, quello delle altre due è nullo, e non esistono due fattori che diano la tabella.':
     'In the Bell pair the amplitudes are {0}. The product of the cells on the diagonal is 1/2, that of the other two is zero, and there are no two factors that give the table.',
+  // figures/periods/comb.mjs
+  'Le ampiezze del registro degli esponenti durante la ricerca del periodo di 2ˣ modulo 15':
+    'The amplitudes of the register of the exponents during the search for the period of 2ˣ modulo 15',
+  'I sedici esponenti hanno la stessa ampiezza, e ciascuno è legato al resto di 2ˣ modulo 15. I quattro colori corrispondono ai resti 1, 2, 4 e 8.':
+    'The sixteen exponents have the same amplitude, and each is bound to the remainder of 2ˣ modulo 15. The four colours correspond to the remainders 1, 2, 4 and 8.',
+  'Se la lettura del secondo registro dà il resto 4, rimangono gli esponenti 2, 6, 10 e 14: distano fra loro quanto il periodo, ma il punto di partenza dipende dal resto letto.':
+    'If the reading of the second register gives the remainder 4, the exponents 2, 6, 10 and 14 are left: they are as far apart as the period, while the starting point depends on the remainder read.',
+  'La trasformata di Fourier concentra le ampiezze sui multipli di 16/4 = 4.':
+    'The Fourier transform concentrates the amplitudes on the multiples of 16/4 = 4.',
+  'Con il resto 8 gli esponenti rimasti sono 3, 7, 11 e 15.':
+    'With the remainder 8 the exponents left are 3, 7, 11 and 15.',
+  'La trasformata ha i medesimi massimi: lo spostamento della serie modifica le fasi e lascia invariati i moduli.':
+    'The transform has the same maxima: the shift of the series changes the phases and leaves the moduli unchanged.',
+  // figures/periods/cycle.mjs
+  'Le potenze di 13 modulo 15 disposte lungo un ciclo': 'The powers of 13 modulo 15 arranged along a cycle',
+  '× 13 modulo 15': '× 13 modulo 15',
+  Unità: 'Unit',
+  '13 elevato a {0} dà resto {1}: è il messaggio, perché 3 è l’inverso dell’esponente pubblico 3 modulo 4.':
+    '13 to the power {0} gives remainder {1}: it is the message, because 3 is the inverse of the public exponent 3 modulo 4.',
+  '13 elevato a {0} dà resto 1, e la successione ricomincia. Il periodo è {1}, ed è questo il numero che il circuito quantistico determina.':
+    '13 to the power {0} gives remainder 1, and the sequence starts again. The period is {1}, and it is the number that the quantum circuit determines.',
+  '13 elevato a {0} dà resto {1}.': '13 to the power {0} gives remainder {1}.',
+  'Il cifrato intercettato è 13. Moltiplicandolo ripetutamente per sé stesso modulo 15 si percorre un ciclo.':
+    'The intercepted ciphertext is 13. Multiplying it repeatedly by itself modulo 15 one goes round a cycle.',
+  // figures/periods/fractions.mjs
+  'Un rettangolo di lati 16 e 11 riempito con quadrati': 'A rectangle of sides 16 and 11 filled with squares',
+  'Lato 11': 'Side 11',
+  'La lettura 11 su 16 dà la frazione 11/16, rappresentata da un rettangolo di lati 16 e 11.':
+    'The reading 11 out of 16 gives the fraction 11/16, represented by a rectangle of sides 16 and 11.',
+  'Nel rettangolo entra un quadrato di lato 11: il primo termine è 1, e l’approssimazione corrispondente è 1/1.':
+    'One square of side 11 fits in the rectangle: the first term is 1, and the corresponding approximation is 1/1.',
+  'Nella parte rimasta, di lati 5 e 11, entrano due quadrati di lato 5. Il secondo termine è 2, e l’approssimazione 1/(1 + 1/2) = 2/3 ha denominatore 3, che è il periodo.':
+    'In the part that is left, of sides 5 and 11, two squares of side 5 fit. The second term is 2, and the approximation 1/(1 + 1/2) = 2/3 has denominator 3, which is the period.',
+  'Rimane una striscia di lati 5 e 1, che contiene cinque quadrati: il terzo termine è 5 e si ritrova la frazione 11/16, il cui denominatore è troppo grande per essere un periodo modulo 7.':
+    'A strip of sides 5 and 1 is left, which contains five squares: the third term is 5 and the fraction 11/16 is found again, whose denominator is too large to be a period modulo 7.',
+  // figures/periods/phasors.mjs
+  'Le otto ampiezze della trasformata di Fourier di uno stato di base':
+    'The eight amplitudes of the Fourier transform of a basis state',
+  'Fase dell’ampiezza': 'Phase of the amplitude',
+  'Etichetta y': 'Label y',
+  'Con l’ingresso x = 0 le otto ampiezze hanno la stessa fase.':
+    'With the input x = 0 the eight amplitudes have the same phase.',
+  'Con l’ingresso x = 1 la fase avanza di {0}° da un’etichetta alla successiva, e compie un giro lungo il registro. I moduli sono tutti uguali.':
+    'With the input x = 1 the phase advances by {0}° from one label to the next, and makes one turn along the register. The moduli are all equal.',
+  'Con l’ingresso x = {0} l’avanzamento è di {1}°, e i giri sono {2}.':
+    'With the input x = {0} the advance is {1}°, and the turns are {2}.',
   // figures/phenomena/bloch.mjs
   'La sfera di Bloch con lo stato di un qubit rappresentato da una freccia':
     'The Bloch sphere with the state of a qubit represented by an arrow',
@@ -469,6 +575,113 @@ export default {
     'With a delay of 180° the roles are exchanged and the particle always leaves by exit 1, although the delay has not changed the probability of any path.',
   'Se un cammino viene chiuso, metà delle particelle è assorbita e le altre si dividono in parti uguali. L’uscita 1, prima irraggiungibile a cammini uguali, riceve ora un quarto delle particelle.':
     'If a path is closed, half of the particles are absorbed and the others divide into equal parts. Exit 1, which could not be reached with equal paths, now receives a quarter of the particles.',
+  // figures/protocols/exchange.mjs
+  'La codifica superdensa: due bit trasmessi inviando un solo qubit':
+    'Dense coding: two bits transmitted by sending a single qubit',
+  'Messaggio letto: 11': 'Message read: 11',
+  'Una sorgente produce una coppia di Bell e ne invia una metà ad Alice, l’altra a Bob. La coppia non contiene ancora alcun messaggio.':
+    'A source produces a Bell pair and sends one half to Alice, the other to Bob. The pair does not yet contain any message.',
+  'Alice codifica due bit applicando al solo qubit a una di quattro operazioni: per il messaggio 11 le porte X e Z.':
+    'Alice encodes two bits by applying one of four operations to the qubit a alone: for the message 11 the gates X and Z.',
+  'Alice invia a Bob il proprio qubit. È l’unico oggetto che viene trasmesso dopo la scelta del messaggio.':
+    'Alice sends her own qubit to Bob. It is the only object that is transmitted after the choice of the message.',
+  'Bob misura i due qubit insieme, e distingue con certezza i quattro stati possibili della coppia: ottiene entrambi i bit.':
+    'Bob measures the two qubits together, and distinguishes with certainty the four possible states of the pair: he obtains both bits.',
+  'Il teletrasporto: uno stato trasferito con una coppia di Bell e due bit':
+    'Teleportation: a state transferred with a Bell pair and two bits',
+  'Alice possiede il qubit m in uno stato ψ che ignora. Alice e Bob condividono una coppia di Bell, formata dai qubit a e b.':
+    'Alice has the qubit m in a state ψ that she does not know. Alice and Bob share a Bell pair, formed by the qubits a and b.',
+  'Alice misura insieme m e a. La misura ha quattro esiti equiprobabili, distrugge lo stato di m e consuma la coppia.':
+    'Alice measures m and a together. The measurement has four equally probable outcomes, destroys the state of m and consumes the pair.',
+  'Il qubit di Bob si trova ora nello stato ψ, alterato da un’operazione che dipende dall’esito. Prima di conoscerlo Bob non può ricavarne alcuna informazione.':
+    'Bob’s qubit is now in the state ψ, altered by an operation that depends on the outcome. Before knowing it Bob can obtain no information.',
+  'Alice comunica i due bit dell’esito, qui 10, su un canale ordinario.':
+    'Alice communicates the two bits of the outcome, here 10, over an ordinary channel.',
+  'Bob applica la correzione indicata dai due bit, qui la porta Z, e il suo qubit assume lo stato ψ. L’originale non esiste più.':
+    'Bob applies the correction indicated by the two bits, here the Z gate, and his qubit takes the state ψ. The original no longer exists.',
+  // figures/protocols/photons.mjs
+  'Otto trasmissioni del protocollo BB84, dai bit di Alice alla chiave comune':
+    'Eight transmissions of the BB84 protocol, from the bits of Alice to the common key',
+  'Bit di Alice': 'Bits of Alice',
+  'Base di Alice': 'Bases of Alice',
+  'Base di Bob': 'Bases of Bob',
+  'Bit di Bob': 'Bits of Bob',
+  'Alice estrae a caso otto bit e otto basi, e prepara un qubit per ciascuna coppia.':
+    'Alice draws eight bits and eight bases at random, and prepares a qubit for each pair.',
+  'I qubit raggiungono Bob, che li misura in basi scelte anch’esse a caso. Dove le basi sono diverse l’esito è casuale.':
+    'The qubits reach Bob, who measures them in bases that are also chosen at random. Where the bases differ the outcome is random.',
+  'Alice e Bob annunciano le basi e scartano le trasmissioni in cui sono diverse. I {0} bit rimasti coincidono e formano la chiave.':
+    'Alice and Bob announce the bases and discard the transmissions in which they differ. The {0} bits left coincide and form the key.',
+  'Nella seconda esecuzione Eve misura i qubit durante il tragitto e ne invia di nuovi, senza conoscere le basi.':
+    'In the second run Eve measures the qubits on the way and sends new ones, without knowing the bases.',
+  'Le basi annunciate sono le stesse, ma {0} dei {1} bit conservati sono ora errati, qui indicati in rosso. In media lo è un bit su quattro, e il confronto di un campione rivela l’intercettazione.':
+    'The bases announced are the same, and yet {0} of the {1} bits kept are now wrong, shown here in red. On average one bit in four is, and the comparison of a sample reveals the interception.',
+  // figures/protocols/steane.mjs
+  'I sette qubit del codice di Steane e i tre controlli che li ricoprono':
+    'The seven qubits of the Steane code and the three checks that cover them',
+  'Controllo M2': 'Check M2',
+  'Controllo M1': 'Check M1',
+  'Controllo M0': 'Check M0',
+  'Ogni controllo misura la parità dei quattro qubit di una regione. Senza errori le tre parità valgono 0.':
+    'Each check measures the parity of the four qubits of a region. Without errors the three parities are 0.',
+  'Un errore sul qubit {0}, comune alle tre regioni, viola tutti i controlli: la sindrome è {1}.':
+    'An error on the qubit {0}, common to the three regions, violates all the checks: the syndrome is {1}.',
+  'Un errore sul qubit {0} viola i due controlli delle regioni che lo contengono: la sindrome è {1}.':
+    'An error on the qubit {0} violates the two checks of the regions that contain it: the syndrome is {1}.',
+  'Un errore sul qubit {0} viola un solo controllo: la sindrome è {1}. I sette errori singoli danno sette sindromi diverse.':
+    'An error on the qubit {0} violates a single check: the syndrome is {1}. The seven single errors give seven different syndromes.',
+  // figures/protocols/syndrome.mjs
+  'I tre qubit del codice a ripetizione e i due controlli di parità':
+    'The three qubits of the repetition code and the two parity checks',
+  'Parità di q2 e q1': 'Parity of q2 and q1',
+  'Parità di q1 e q0': 'Parity of q1 and q0',
+  'Senza errori le due parità valgono 0, sia nel termine 000 sia nel termine 111. La loro misura non distingue i due termini.':
+    'Without errors the two parities are 0, both in the term 000 and in the term 111. Their measurement does not distinguish the two terms.',
+  'Un’inversione di q{0} dà la sindrome {1}{2}, che nessun altro errore singolo produce: il recupero inverte q{3}.':
+    'A flip of q{0} gives the syndrome {1}{2}, which no other single error produces: the recovery flips q{3}.',
+  'Se vengono invertiti sia q0 sia q1 la sindrome è {0}{1}, uguale a quella di un errore su q{2}. Il recupero completa l’inversione dei tre qubit, e il dato risulta alterato.':
+    'If both q0 and q1 are flipped the syndrome is {0}{1}, equal to that of an error on q{2}. The recovery completes the flip of the three qubits, and the datum is altered.',
+  // figures/search/attempts.mjs
+  'La probabilità di successo in funzione del numero delle interrogazioni':
+    'The probability of success as a function of the number of queries',
+  'Algoritmo di Grover': 'Grover’s algorithm',
+  'Ricerca classica': 'Classical search',
+  'Prima di ogni interrogazione la probabilità di indovinare la casella è 1/64.':
+    'Before any query the probability of guessing the box is 1/64.',
+  'Dopo tre interrogazioni l’algoritmo di Grover ha probabilità di successo {0}; una ricerca classica che apra tre caselle e scelga poi a caso fra le altre, {1}.':
+    'After three queries Grover’s algorithm has a probability of success of {0}; a classical search that opens three boxes and then chooses at random among the others, {1}.',
+  'Il massimo si raggiunge dopo sei iterazioni, con {0}. Il numero è vicino a (π/4)·√64 ≈ 6,3.':
+    'The maximum is reached after six iterations, with {0}. The number is close to (π/4)·√64 ≈ 6.3.',
+  'Proseguendo la probabilità diminuisce, e dopo dodici iterazioni è quasi nulla. La ricerca classica migliora invece a ogni tentativo, e raggiunge la certezza dopo 63.':
+    'If one goes on the probability decreases, and after twelve iterations it is almost zero. The classical search improves instead at every attempt, and reaches certainty after 63.',
+  // figures/search/mean.mjs
+  'Le ampiezze di otto caselle durante due iterazioni dell’algoritmo di Grover':
+    'The amplitudes of eight boxes during two iterations of Grover’s algorithm',
+  media: 'mean',
+  'Le otto ampiezze sono uguali a {0}. La linea rossa è la loro media.':
+    'The eight amplitudes are equal to {0}. The red line is their mean.',
+  'L’oracolo cambia il segno dell’ampiezza della soluzione, 101, e la media si abbassa a {0}.':
+    'The oracle changes the sign of the amplitude of the solution, 101, and the mean falls to {0}.',
+  'Il diffusore riflette ogni ampiezza rispetto alla media: la soluzione sale a {0}, le altre diminuiscono. La probabilità di successo è {1}.':
+    'The diffuser reflects every amplitude about the mean: the solution rises to {0}, the others decrease. The probability of success is {1}.',
+  'La seconda applicazione dell’oracolo inverte di nuovo il segno, e la media si avvicina a zero.':
+    'The second application of the oracle inverts the sign again, and the mean approaches zero.',
+  'Dopo la seconda riflessione la probabilità di successo è {0}. La media delle ampiezze è ora inferiore a quella iniziale, e una terza iterazione sarebbe dannosa.':
+    'After the second reflection the probability of success is {0}. The mean of the amplitudes is now smaller than the initial one, and a third iteration would be harmful.',
+  // figures/search/rotation.mjs
+  'Lo stato dell’algoritmo di Grover nel piano dei vettori A e B':
+    'The state of Grover’s algorithm in the plane of the vectors A and B',
+  'Stato iniziale': 'Initial state',
+  'Lo stato iniziale forma con |A⟩ un angolo θ di {0}°, il cui seno è la radice di 1/8.':
+    'The initial state forms with |A⟩ an angle θ of {0}°, whose sine is the root of 1/8.',
+  'L’oracolo cambia segno alla componente lungo |B⟩: è una riflessione rispetto all’asse |A⟩.':
+    'The oracle changes the sign of the component along |B⟩: it is a reflection about the axis |A⟩.',
+  'Il diffusore è una riflessione rispetto allo stato iniziale, e porta l’angolo a 3θ = {0}°. Le due riflessioni equivalgono a una rotazione di 2θ.':
+    'The diffuser is a reflection about the initial state, and takes the angle to 3θ = {0}°. The two reflections amount to a rotation by 2θ.',
+  'La seconda iterazione comincia con un’altra riflessione rispetto ad |A⟩.':
+    'The second iteration begins with another reflection about |A⟩.',
+  'L’angolo è ora 5θ = {0}°, vicino alla direzione delle soluzioni, e la probabilità di successo {1}. Una terza iterazione porterebbe a {2}°.':
+    'The angle is now 5θ = {0}°, close to the direction of the solutions, and the probability of success {1}. A third iteration would lead to {2}°.',
   // lab/experiments/bb84.mjs
   'Prime trasmissioni': 'First transmissions',
   'Le prime sedici trasmissioni': 'The first sixteen transmissions',
@@ -655,41 +868,42 @@ export default {
   Fenomeni: 'Phenomena',
   'Dai fenomeni al qubit': 'From phenomena to the qubit',
   'Onde, cammini e ambiente.': 'Waves, paths and environment.',
-  'Perché due possibilità possono cancellarsi, che cosa sia un qubit, e in che modo un ambiente che prende nota spegne l’interferenza.':
-    'Why two possibilities can cancel out, what a qubit is, and how an environment that takes note puts out the interference.',
+  'L’interferenza fra due cammini, la definizione di qubit, l’effetto dell’ambiente sulle sovrapposizioni e i dispositivi con cui un qubit viene realizzato.':
+    'The interference between two paths, the definition of qubit, the effect of the environment on superpositions and the devices with which a qubit is realised.',
   Matematica: 'Mathematics',
-  'La matematica prende forma': 'Mathematics takes shape',
+  'Gli strumenti matematici': 'The mathematical tools',
   'Vettori, matrici, prodotto tensoriale.': 'Vectors, matrices, tensor product.',
-  'Gli strumenti di algebra lineare che servono al resto del percorso, ciascuno verificato con un programma: vettori, porte come matrici, stati di più qubit.':
-    'The tools of linear algebra needed by the rest of the course, each one checked with a program: vectors, gates as matrices, states of several qubits.',
+  'Gli strumenti di algebra lineare necessari al resto del percorso, ciascuno verificato con un programma: vettori, matrici unitarie, autovalori, osservabili e prodotto tensoriale.':
+    'The tools of linear algebra necessary for the rest of the course, each verified with a program: vectors, unitary matrices, eigenvalues, observables and the tensor product.',
   Circuiti: 'Circuits',
   'Dal qubit al programma': 'From the qubit to the program',
   'Circuiti, reversibilità, Deutsch–Jozsa.': 'Circuits, reversibility, Deutsch–Jozsa.',
-  'Come si legge e si scrive un circuito, perché un calcolo quantistico deve essere reversibile, e il primo problema risolto con una sola interrogazione.':
-    'How a circuit is read and written, why a quantum computation must be reversible, and the first problem solved with a single query.',
+  'La lettura e la scrittura di un circuito, la reversibilità richiesta a ogni calcolo quantistico e il primo problema risolto con una sola interrogazione.':
+    'The reading and writing of a circuit, the reversibility required of every quantum computation and the first problem solved with a single query.',
   'Stringhe nascoste': 'Hidden strings',
-  'Informazione nascosta': 'Hidden information',
+  'L’informazione nascosta in una funzione': 'Information hidden in a function',
   'Bernstein–Vazirani e Simon.': 'Bernstein–Vazirani and Simon.',
-  'Due problemi in cui una funzione nasconde una stringa: nel primo una lettura basta, nel secondo ogni lettura dà un’equazione.':
-    'Two problems in which a function hides a string: in the first one reading is enough, in the second each reading gives an equation.',
+  'La nozione di oracolo e due problemi nei quali una funzione dipende da una stringa ignota: il primo richiede una sola interrogazione, il secondo un sistema di equazioni.':
+    'The notion of oracle and two problems in which a function depends on an unknown string: the first requires a single query, the second a system of equations.',
   'Fourier e Shor': 'Fourier and Shor',
   'Dalla periodicità a Shor': 'From periodicity to Shor',
-  'Trasformata di Fourier, periodo, RSA.': 'Fourier transform, period, RSA.',
-  'Il circuito della trasformata di Fourier, la ricerca di un periodo e un messaggio RSA ritrovato dal suo cifrato, con numeri abbastanza piccoli da seguire ogni passo.':
-    'The circuit of the Fourier transform, the search for a period and an RSA message recovered from its ciphertext, with numbers small enough to follow every step.',
-  'Amplificare una possibilità': 'Amplifying a possibility',
+  'Trasformata di Fourier, periodo, frazioni continue, RSA.':
+    'Fourier transform, period, continued fractions, RSA.',
+  'Il circuito della trasformata di Fourier, la ricerca di un periodo, le frazioni continue che lo ricavano dalla lettura e la decifrazione di un messaggio RSA, con numeri abbastanza piccoli da seguire ogni passo.':
+    'The circuit of the Fourier transform, the search for a period, the continued fractions that derive it from the reading and the decryption of an RSA message, with numbers small enough to follow every step.',
+  'La ricerca quantistica': 'Quantum search',
   'Ricerca e amplificazione di ampiezza.': 'Search and amplitude amplification.',
-  'Due riflessioni che spostano ampiezza verso le soluzioni, il numero giusto di ripetizioni e ciò che accade quando si va oltre.':
-    'Two reflections that move amplitude towards the solutions, the right number of repetitions and what happens when one goes too far.',
+  'Una ricerca che impiega un numero di interrogazioni proporzionale alla radice quadrata delle possibilità, la sua interpretazione geometrica, la dimostrazione che il vantaggio è il massimo e l’estensione a un algoritmo qualsiasi.':
+    'A search that employs a number of queries proportional to the square root of the possibilities, its geometric interpretation, the proof that the advantage is the greatest possible and the extension to any algorithm.',
   Protocolli: 'Protocols',
   'Comunicare e proteggere': 'Communicating and protecting',
   'BB84, codifica superdensa, teletrasporto, codici.': 'BB84, superdense coding, teleportation, codes.',
-  'Una chiave costruita con basi scelte a caso, due bit in un qubit, uno stato che cambia luogo, un errore riparato senza guardare il dato.':
-    'A key built with bases chosen at random, two bits in one qubit, a state that changes place, an error repaired without looking at the data.',
+  'La distribuzione delle chiavi e l’impossibilità di copiare, la codifica superdensa e il teletrasporto, i codici che proteggono un’informazione quantistica dagli errori.':
+    'The distribution of keys and the impossibility of copying, dense coding and teleportation, the codes that protect quantum information from errors.',
   'Resistere a un calcolatore quantistico': 'Resisting a quantum computer',
-  'Che cosa cade, che cosa resta, i reticoli.': 'What falls, what remains, lattices.',
-  'Quali cifrari perdono la loro protezione, perché la migrazione comincia prima che la macchina esista, e i problemi sui reticoli su cui poggiano i nuovi standard.':
-    'Which ciphers lose their protection, why the migration begins before the machine exists, and the lattice problems on which the new standards rest.',
+  'Cifrari esposti, reticoli, equazioni con errori.': 'Exposed ciphers, lattices, equations with errors.',
+  'Gli effetti degli algoritmi quantistici sui cifrari in uso, i problemi sui reticoli su cui poggiano i nuovi standard e un bilancio conclusivo sulla tesi di Church–Turing.':
+    'The effects of quantum algorithms on the ciphers in use, the problems on lattices on which the new standards rest and a concluding assessment of the Church–Turing thesis.',
   // lab/page/editor.mjs
   Programma: 'Program',
   // lab/page/experiment.mjs

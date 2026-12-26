@@ -1,41 +1,66 @@
 ---
-titolo: One out of four
-obiettivo: Find a solution with certainty with a single iteration.
+titolo: Search without structure
+obiettivo: Describe Grover’s algorithm and follow it on four possibilities.
 simbolo: ago
 slide: 61
-fonti: Mermin, §§4.2, 4.5
+fonti: L. K. Grover, A Fast Quantum Mechanical Algorithm for Database Search, 1996 | L. K. Grover, Quantum Mechanics Helps in Searching for a Needle in a Haystack, 1997 | Mermin, §§4.2, 4.5
 ---
-Four boxes, only one holds the solution. A verifier recognises the right box when it is shown and gives no other clue. Trying at random takes more than two attempts on average; Grover's algorithm finds it with certainty by consulting the verifier **once**.
+The algorithms of Simon and of Shor owe their effectiveness to a regularity of the function examined. In 1996 Lov Grover, another researcher at Bell Laboratories, raised the opposite question: what advantage can be obtained when nothing is known of the function, except that it takes the value 1 at one or a few points. The answer was an algorithm that finds one of these points with a number of queries proportional to the square root of the number of possibilities. The advantage is more modest than the exponential one, and the field of application much wider, since almost every search problem can be brought to this form.
 
-The boxes are the four states of two qubits. The algorithm alternates two operations.
+## The problem and its classical cost {#problema}
 
-1. The **oracle** flips the sign of the amplitude of the solution. The probabilities stay the same.
-2. The **diffuser** reflects each amplitude about the mean: $a \mapsto 2\bar{a} - a$.
+Let $f$ be a function that associates a bit with each of $N$ elements, and let the **solutions** be the elements on which it is 1. Suppose that there is a single solution and that the function is accessible only through an oracle. A classical procedure examines the elements one after another, and since every negative answer excludes only the element queried, after $k$ queries the probability of having met the solution is $k/N$. On average $(N+1)/2$ of them are needed, and no strategy can do better.
 
-With four amplitudes equal to 1/2 and one of them reversed, the mean is 1/4. The three ordinary ones become $2 \cdot 1/4 - 1/2 = 0$, that of the solution $1/2 + 1/2 = 1$.
+The image of a search in an archive, to which the title of the original article refers, can be misleading. The oracle is a circuit capable of recognising a solution when it is presented with one, for example of verifying whether a key decrypts a message correctly or whether an assignment satisfies a formula. For a list of data without rules the circuit would have to contain the list itself, and its construction would have a cost proportional to $N$, sufficient to cancel the benefit.
+
+## The two operations {#operazioni}
+
+The algorithm starts from the uniform superposition, in which all the amplitudes are $1/\sqrt{N}$, and repeats two operations.
+
+The first is the application of the oracle with the target in the state $\ket{-}$, which through the phase kickback changes the sign of the amplitudes of the solutions:
+
+$$\ket{x} \mapsto (-1)^{f(x)} \ket{x}.$$
+
+The second, the **diffuser**, does not depend on $f$ and transforms every amplitude into its mirror image with respect to the mean $\bar{a}$ of all of them:
+
+$$a_x \mapsto 2\bar{a} - a_x.$$
+
+The oracle makes the amplitude of the solution negative and leaves the mean slightly lower than the remaining amplitudes. The reflection that follows brings the latter back almost to their previous value and transfers to the solution about twice the mean, increasing its modulus.
+
+```figura nome=media
+Two iterations of the algorithm on eight elements, with solution 101. The columns pointing downwards represent negative amplitudes, the red line the mean.
+```
+
+## Four elements {#quattro}
+
+With $N = 4$ the calculation is completed in a single iteration. The initial amplitudes are 1/2; after the oracle that of the solution is $-1/2$, and the mean
+
+$$\bar{a} = \frac{1}{4}\left(3 \cdot \frac{1}{2} - \frac{1}{2}\right) = \frac{1}{4}.$$
+
+By (2) the three ordinary amplitudes become $2 \cdot 1/4 - 1/2 = 0$, and that of the solution $2 \cdot 1/4 + 1/2 = 1$. The measurement gives the solution with certainty after a single query, while a classical procedure requires up to three.
 
 ```esempio vista=amplitudes
-// Grover on four boxes: the solution is 11.
+// Finds the solution 11 among four elements with a single query.
 
-// Two qubits: four boxes.
+// The register distinguishes four elements.
 qubit[2] q;
-// Two bits for the box that is found.
+// Two bits keep the element found.
 bit[2] c;
-// All the boxes with amplitude 1/2.
+// Prepares four amplitudes equal to 1/2.
 h q;
-// The oracle: flips the sign of 11.
+// The oracle changes the sign of the amplitude of 11.
 cz q[1], q[0];
-// The diffuser: it takes the mean of the amplitudes to the state 00.
+// The diffuser begins by taking the uniform state back to 00.
 h q;
-// Takes 00 to 11.
+// Transforms 00 into 11.
 x q;
-// Flips the sign of 11.
+// Changes the sign of the amplitude of 11.
 cz q[1], q[0];
 // Takes 11 back to 00.
 x q;
-// Returns to the boxes: the solution has been reflected about the mean.
+// Concludes the diffuser, and concentrates the amplitude on the solution.
 h q;
-// Reads the box: 11 with certainty.
+// Reads the solution, which appears with certainty.
 c = measure q;
 ```
 ```uscita
@@ -44,45 +69,53 @@ c = measure q;
 
 ## The circuit of the diffuser {#diffusore}
 
-The two H gates take the uniform state to $\ket{00}$ and back. Between the H gates it is therefore enough to have an operation that singles out $\ket{00}$ from the other states: the X gates and the `cz` flip its sign. The result is the opposite of the reflection described above, and the difference is a common phase that no measurement can reveal.
+The mean of the amplitudes is related to the inner product with the uniform state $\ket{u}$, since $\braket{u}{\psi} = \sqrt{N}\,\bar{a}$. Formula (2) is therefore equivalent to the operator
 
-The diffuser is the same whatever the solution. The information about the problem enters only through the oracle.
+$$D = 2\ket{u}\bra{u} - I,$$
+
+a reflection that leaves $\ket{u}$ unchanged and changes the sign of every state orthogonal to it. The gates H transform $\ket{u}$ into $\ket{0 \ldots 0}$ and vice versa, so that between two series of gates H it is sufficient to have an operation that distinguishes $\ket{0 \ldots 0}$ from the other basis states. The program carries it out with the gates X and a controlled phase, which change the sign of $\ket{00}$ alone; the result is the operator $-D$, and the difference consists in a common phase, without observable effects.
+
+In the following program the solution is 01, and only the oracle changes.
 
 ```esempio vista=interference
-// The same search with solution 01.
+// Finds the solution 01 among four elements with the same diffuser.
 
-// Two qubits: four boxes.
+// The register distinguishes four elements.
 qubit[2] q;
-// Two bits for the box that is found.
+// Two bits keep the element found.
 bit[2] c;
-// All the boxes with amplitude 1/2.
+// Prepares four amplitudes equal to 1/2.
 h q;
-// The oracle recognises 01: it flips q[1], so that 01 becomes 11.
+// The oracle inverts the first digit, and thus transforms 01 into 11.
 x q[1];
-// Flips the sign of 11.
+// Changes the sign of the amplitude of 11.
 cz q[1], q[0];
-// Puts q[1] back as it was: the sign stays on 01.
+// Restores the first digit: the sign remains associated with 01.
 x q[1];
-// The diffuser: it takes the mean of the amplitudes to the state 00.
+// The diffuser begins by taking the uniform state back to 00.
 h q;
-// Takes 00 to 11.
+// Transforms 00 into 11.
 x q;
-// Flips the sign of 11.
+// Changes the sign of the amplitude of 11.
 cz q[1], q[0];
 // Takes 11 back to 00.
 x q;
-// Returns to the boxes: the solution has been reflected about the mean.
+// Concludes the diffuser, and concentrates the amplitude on the solution.
 h q;
-// Reads the box: 01 with certainty.
+// Reads the solution, which appears with certainty.
 c = measure q;
 ```
 ```uscita
 01 1
 ```
 
-## Exercise: Box 10 {#casella_10}
+## The classical counterpart {#classico}
 
-Write the oracle that marks 10.
+Exhaustive search is the most general procedure in computer science, and the term of comparison for all the others. A probabilistic algorithm that draws elements at random has at every step a probability of success $1/N$, and after $k$ steps a probability close to $k/N$: progress is linear in the number of attempts. Grover’s algorithm increases at every step, by an almost constant quantity, the **amplitude** of the solution, which after $k$ steps is of the order of $2k/\sqrt{N}$; the probability, which is its square, grows as $4k^2/N$. The quadratic advantage thus derives directly from the Born rule, and from the fact that quantum theory accumulates amplitudes where the classical one accumulates probabilities.
+
+## Exercise: The oracle for 10 {#casella_10}
+
+Write the oracle that changes the sign of the amplitude of 10.
 
 ```inizio
 qubit[2] q;
@@ -102,7 +135,7 @@ c = measure q;
 qubit[2] q;
 bit[2] c;
 h q;
-// The 0 of q[0] becomes 1 for the duration of the cz.
+// The second digit is inverted before the controlled phase and restored after it.
 x q[0];
 cz q[1], q[0];
 x q[0];
@@ -126,5 +159,5 @@ h q;
 c = measure q;
 ```
 ```suggerimento
-The `cz` flips the sign only when both qubits are 1: take 10 to 11, apply it, go back.
+The gate `cz` acts on the state 11 alone: 10 must be transformed into 11, the gate applied, and the transformation undone.
 ```

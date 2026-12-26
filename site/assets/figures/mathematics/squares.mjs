@@ -43,8 +43,8 @@ export function figure() {
     sides[0].draw([at(a, 0), at(a, b)]);
     sides[1].draw([at(0, b), at(a, b)]);
     // The square on each projection lies outside the triangle.
-    zero.flat([ox, oy + 6], UNIT * a).fade(a > 0.01 ? 1 : 0);
-    one.flat([ox - 6 - UNIT * b, oy - UNIT * b], UNIT * b).fade(b > 0.01 ? 1 : 0);
+    zero.lay([ox, oy + 6], [UNIT * a, UNIT * a]).fade(a > 0.01 ? 1 : 0);
+    one.lay([ox - 6 - UNIT * b, oy - UNIT * b], [UNIT * b, UNIT * b]).fade(b > 0.01 ? 1 : 0);
     texts[0].write(percent(a * a, 0)).shift([ox + (UNIT * a) / 2, oy + 12 + (UNIT * a) / 2, 6]);
     texts[1].write(percent(b * b, 0)).shift([ox - 6 - (UNIT * b) / 2, oy - (UNIT * b) / 2 + 6, 6]);
     texts[0].fade(a > 0.3 ? 1 : 0);

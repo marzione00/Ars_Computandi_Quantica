@@ -140,6 +140,17 @@ def misura():
     return s
 
 
+def quoziente():
+    s = Scene(centre=(30, 30))
+    # The rectangle 16 x 11 filled with squares, as in the figure of the lesson.
+    s.box(-19, -13, 0, 25, 25, 3, top=HIGH)
+    s.box(7, -13, 0, 11.5, 11.5, 3, top=CYAN)
+    s.box(7, -1, 0, 11.5, 11.5, 3, top=CYAN)
+    for k in range(4):
+        s.box(7 + 2.9 * k, 11, 0, 2.4, 2.4, 3, top=LIT)
+    return s
+
+
 def fenditure():
     s = Scene(centre=(32, 40))
     # The screen with its bands, behind.
@@ -459,6 +470,7 @@ NAMES = [
     'coppie',
     'onda',
     'periodo',
+    'quoziente',
     'chiave',
     'ago',
     'rotazione',

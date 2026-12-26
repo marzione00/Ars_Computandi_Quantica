@@ -59,10 +59,10 @@ def main():
         report('esperimenti: testo in inglese')
         ready(page, f'{base}en/lab.html?module=5&lesson=02-periodo')
         page.click('#tongue')
-        expect(page.locator('.lesson-head h2')).to_have_text('Trovare un periodo')
+        expect(page.locator('.lesson-head h2')).to_have_text('La ricerca del periodo')
         page.wait_for_selector('html[data-ready=true]')
         page.click('#tongue')
-        expect(page.locator('.lesson-head h2')).to_have_text('Finding a period')
+        expect(page.locator('.lesson-head h2')).to_have_text('Finding the period')
         report('lingua: il collegamento porta alla stessa lezione')
         assert not page.wrong, page.wrong
     print('SUPERATA: english')

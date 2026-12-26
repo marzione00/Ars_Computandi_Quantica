@@ -1,0 +1,47 @@
+// The same algorithm in the plane of two vectors: |A⟩, the boxes without solution, and |B⟩, the solutions. The oracle
+// and the diffuser are reflections, and the two together turn the state by 2θ.
+import { it } from '../../common/i18n.mjs';
+import { number, percent } from '../../common/numbers.mjs';
+import { Scene } from '../engine/scene.mjs';
+import { mix } from '../engine/space.mjs';
+
+const N = 8;
+const UNIT = 190;
+const [OX, OY] = [90, 270];
+/** The angle of the initial state with |A⟩, in radians. */
+export const theta = (solutions, boxes) => Math.asin(Math.sqrt(solutions / boxes));
+export const success = (k, angle) => Math.sin((2 * k + 1) * angle) ** 2;
+
+export function figure() {
+  const angle = theta(1, N);
+  // The angle of the state at each moment, in units of θ.
+  const turns = [1, -1, 3, -3, 5];
+  const scene = new Scene(it`Lo stato dell’algoritmo di Grover nel piano dei vettori A e B`);
+  scene.board([360, 420]);
+  const at = (a, r = 1) => [OX + UNIT * r * Math.cos(a), OY - UNIT * r * Math.sin(a), 0];
+  scene.wire([at(Math.PI, 0.3), at(0, 1.15)], 'axis');
+  scene.wire([at(-Math.PI / 2, 0.7), at(Math.PI / 2, 1.2)], 'axis');
+  scene.engrave(at(0, 1.27), '|A⟩', { size: 24 });
+  scene.engrave(at(Math.PI / 2, 1.32), '|B⟩', { size: 24, name: 'green' });
+  const arc = (from, to, r) => Array.from({ length: 33 }, (_, i) => at(mix(from, to, i / 32), r));
+  scene.wire(arc(-Math.PI / 2.6, Math.PI / 1.6, 1), 'track dashed');
+  scene.wire([at(angle, 0), at(angle, 1)], 'track gold');
+  scene.plate(at(angle, 0.7), [90, 30], it`Stato iniziale`, 'gold');
+  const trail = scene.wire([at(0), at(0)], 'curve cyan');
+  const arrow = scene.arrow(at(0, 0), at(angle), 'arrow bright bold');
+  const degrees = units => number((units * angle * 180) / Math.PI, 1);
+  const steps = [
+    it`Lo stato iniziale forma con |A⟩ un angolo θ di ${degrees(1)}°, il cui seno è la radice di 1/8.`,
+    it`L’oracolo cambia segno alla componente lungo |B⟩: è una riflessione rispetto all’asse |A⟩.`,
+    it`Il diffusore è una riflessione rispetto allo stato iniziale, e porta l’angolo a 3θ = ${degrees(3)}°. Le due riflessioni equivalgono a una rotazione di 2θ.`,
+    it`La seconda iterazione comincia con un’altra riflessione rispetto ad |A⟩.`,
+    it`L’angolo è ora 5θ = ${degrees(5)}°, vicino alla direzione delle soluzioni, e la probabilità di successo ${percent(success(2, angle), 1)}. Una terza iterazione porterebbe a ${degrees(7)}°.`,
+  ];
+  function show(k, t) {
+    const [from, to] = [turns[Math.max(0, k - 1)] * angle, turns[k] * angle];
+    const now = mix(from, to, t);
+    arrow.aim(at(0, 0), at(now));
+    trail.draw(arc(from, now, 1)).fade(k ? 1 : 0);
+  }
+  return { scene, steps, show };
+}

@@ -1,30 +1,52 @@
 ---
-titolo: La trasformata di Fourier
-obiettivo: Costruire il circuito e leggere una frequenza.
+titolo: La trasformata di Fourier quantistica
+obiettivo: Costruire il circuito della trasformata e impiegarlo per misurare una fase.
 simbolo: onda
 slide: 192
-fonti: Mermin, §3.5
+fonti: J. W. Cooley, J. W. Tukey, An Algorithm for the Machine Calculation of Complex Fourier Series, 1965 | M. T. Heideman, D. H. Johnson, C. S. Burrus, Gauss and the History of the Fast Fourier Transform, 1985 | D. Coppersmith, An Approximate Fourier Transform Useful in Quantum Factoring, 1994 | A. Yu. Kitaev, Quantum Measurements and the Abelian Stabilizer Problem, 1995 | Mermin, §3.5
 ---
-La trasformata di Fourier riconosce le ripetizioni: trasforma una successione periodica in pochi picchi, la cui distanza rivela il periodo. La versione quantistica, **QFT**, agisce sulle ampiezze. Con $Q = 2^n$,
+Nel trattato sulla propagazione del calore pubblicato nel 1822 Joseph Fourier sostenne che una funzione arbitraria si può rappresentare come somma di oscillazioni di frequenze diverse. La determinazione delle ampiezze di queste oscillazioni, cioè la **trasformata di Fourier**, divenne uno strumento universale della fisica e della tecnica, perché mette in evidenza le regolarità periodiche nascoste in una successione di dati. L’algoritmo di Simon ne ha già mostrato un esempio, relativo allo XOR; per affrontare i periodi rispetto all’addizione ordinaria, dai quali dipende la fattorizzazione, occorre la trasformata nella sua forma originaria.
 
-$$\ket{x} \mapsto \frac{1}{\sqrt{Q}} \sum_{y=0}^{Q-1} e^{2\pi i\, x y / Q} \ket{y}.$$
+## La trasformata discreta e il suo calcolo {#discreta}
 
-L’uscita ha sempre ampiezze di uguale modulo. L’ingresso $x$ decide di quanto ruota la fase passando da un’etichetta alla successiva: $x$ giri completi lungo tutto il registro.
+Una successione di $Q$ numeri complessi $a_0, \ldots, a_{Q-1}$ ha come trasformata la successione
+
+$$\hat{a}_y = \frac{1}{\sqrt{Q}} \sum_{x=0}^{Q-1} a_x\, e^{2\pi i\, x y / Q}.$$
+
+Il calcolo diretto richiede $Q$ prodotti per ciascuno dei $Q$ valori di $y$, e quindi $Q^2$ operazioni. Nel 1965 James Cooley e John Tukey pubblicarono un procedimento che, dividendo ripetutamente la somma nei termini di posto pari e di posto dispari, ne esegue un numero proporzionale a $Q \log_2 Q$. La **trasformata rapida** rese possibile l’elaborazione numerica dei segnali; l’idea era stata trovata da Carl Friedrich Gauss, in uno studio sulle orbite degli asteroidi che gli storici fanno risalire al 1805 e che rimase inedito fino alla raccolta delle sue opere.
+
+## La versione quantistica {#quantistica}
+
+La **trasformata di Fourier quantistica**, abbreviata in QFT, applica la (1) alle ampiezze di un registro di $n$ qubit, con $Q = 2^n$. Sugli stati di base essa agisce secondo la regola
+
+$$\ket{x} \mapsto \frac{1}{\sqrt{Q}} \sum_{y=0}^{Q-1} e^{2\pi i\, x y / Q} \ket{y},$$
+
+dove $x$ e $y$ sono interi scritti in base due. L’uscita ha ampiezze di uguale modulo, e l’ingresso determina la rapidità con cui la fase varia da un’etichetta alla successiva: lungo l’intero registro essa compie $x$ giri.
+
+```figura nome=fasori
+Le ampiezze prodotte dalla trasformata di uno stato di base su tre qubit. La direzione della freccia rappresenta la fase.
+```
+
+Il circuito si ricava osservando che la somma (2) è un prodotto. Scrivendo $y = \sum_k y_k 2^k$, l’esponenziale si fattorizza in termini ciascuno dei quali contiene una sola cifra di $y$, e lo stato finale è il prodotto tensoriale di $n$ qubit indipendenti:
+
+$$\frac{1}{\sqrt{Q}} \bigotimes_{k} \left( \ket{0} + e^{2\pi i\, x 2^k / 2^n} \ket{1} \right).$$
+
+La fase del qubit relativo a $k$ dipende soltanto dalle ultime $n - k$ cifre di $x$, poiché le altre contribuiscono con giri interi. Per il qubit con $k = n - 1$ conta la sola cifra $x_0$, e la fase è 0 oppure $\pi$: la produce una porta H applicata al qubit che contiene $x_0$. Per ciascuno degli altri una porta H fornisce il contributo della cifra più significativa, e alcune **fasi controllate** aggiungono quelli delle cifre seguenti, con angoli $\pi/2$, $\pi/4$ e così via. Le cifre risultano nell’ordine inverso, e gli scambi finali le riordinano.
 
 ```esempio vista=amplitudes
-// QFT su due qubit, con ingresso 01.
+// Applica la trasformata di Fourier su due qubit all’ingresso 01.
 
-// Due qubit, che contano da 0 a 3.
+// Il registro rappresenta un numero da 0 a 3.
 qubit[2] q;
-// L’ingresso: il numero 1, cioè 01.
+// Prepara l’ingresso 1, scritto 01 in base due.
 x q[0];
-// Il qubit più significativo.
+// La porta H elabora la cifra più significativa.
 h q[1];
-// Una fase di 90 gradi quando entrambi valgono 1.
+// La fase controllata aggiunge un quarto di giro quando entrambe le cifre valgono 1.
 cp(pi/2) q[0], q[1];
-// Il qubit meno significativo.
+// La porta H elabora la cifra meno significativa.
 h q[0];
-// Rimette i bit nell’ordine giusto.
+// Lo scambio riporta le cifre nell’ordine corretto.
 swap q[1], q[0];
 ```
 ```uscita
@@ -34,67 +56,74 @@ swap q[1], q[0];
 11 1/4
 ```
 
-Le quattro frecce finali puntano a 0°, 90°, 180° e 270°: un giro completo, come richiede $x = 1$. Con l’ingresso 10 farebbero due giri, alternando 0° e 180°.
+Le frecce delle quattro ampiezze, visibili nella scheda **Ampiezze**, formano angoli di 0°, 90°, 180° e 270°, in accordo con la (2) per $x = 1$.
 
-Il circuito per $n$ qubit usa $n$ porte H e $n(n-1)/2$ fasi controllate, mentre la trasformata veloce classica compie circa $n 2^n$ operazioni. Il confronto richiede prudenza: una misura dopo la QFT estrae un’etichetta a caso, con probabilità pari al quadrato del modulo del suo coefficiente, e la lista completa resta inaccessibile.
+Il circuito contiene $n$ porte H e $n(n-1)/2$ fasi controllate. Nel 1994 Don Coppersmith mostrò che le fasi più piccole si possono omettere con un errore trascurabile, riducendo il numero delle porte a un valore proporzionale a $n \log n$ e, soprattutto, evitando rotazioni di precisione irrealizzabile.
 
-## Leggere una frequenza {#frequenza}
+## La misura di una fase {#frequenza}
 
-La trasformata inversa fa il percorso opposto. Se le fasi ruotano con passo regolare, le raccoglie tutte in una sola etichetta. È il modo di misurare una fase.
+La trasformata inversa compie il percorso opposto, e riconosce uno stato le cui fasi crescono con regolarità. Se le ampiezze di un registro hanno fase $2\pi\phi y$, con $\phi = m/2^n$ e $m$ intero, lo stato coincide con il secondo membro della (2) per $x = m$, e la QFT inversa lo riporta in $\ket{m}$. Una sola lettura fornisce allora il valore esatto di $\phi$.
+
+Su questa osservazione si fonda l’algoritmo di **stima della fase**, che Alexei Kitaev formulò nel 1995 e che riconduce a uno schema unico gran parte degli algoritmi di questo modulo. Gli autovalori di un operatore unitario sono numeri della forma $e^{2\pi i \phi}$; se si dispone di un autovettore e si applicano le potenze dell’operatore controllate da un registro, il ritorno di fase deposita nel registro proprio le fasi richieste, e la trasformata inversa ne estrae $\phi$. Il programma seguente si limita all’ultima parte: le fasi vengono preparate direttamente, con un avanzamento di 3/8 di giro.
 
 ```esempio vista=interference
-// Una fase che avanza di 3/8 di giro a ogni passo, riconosciuta dalla QFT inversa.
+// Riconosce una fase che avanza di 3/8 di giro a ogni etichetta.
 
-// Tre qubit: otto valori, da 0 a 7.
+// Il registro contiene tre qubit, e distingue otto valori della fase.
 qubit[3] q;
-// Tre bit per leggere la frequenza.
+// Tre bit conservano il risultato.
 bit[3] c;
-// La QFT su tre qubit; a è il più significativo.
+// Definisce la trasformata su tre qubit, con a come cifra più significativa.
 gate qft3 a, b, d {
-  // La cifra più significativa.
+  // Elabora la prima cifra.
   h a;
-  // La seconda cifra le aggiunge un quarto di giro…
+  // Aggiunge il contributo della seconda cifra.
   cp(pi/2) b, a;
-  // …la terza un ottavo.
+  // Aggiunge il contributo della terza cifra.
   cp(pi/4) d, a;
-  // La seconda cifra.
+  // Elabora la seconda cifra.
   h b;
-  // La terza le aggiunge un quarto di giro.
+  // Aggiunge il contributo della terza cifra.
   cp(pi/2) d, b;
-  // L’ultima cifra.
+  // Elabora la terza cifra.
   h d;
-  // Rimette le cifre nell’ordine giusto.
+  // Riporta le cifre nell’ordine corretto.
   swap a, d;
 }
-// Otto ampiezze uguali.
+// Prepara otto ampiezze uguali.
 h q;
-// k percorre i tre qubit.
+// Ripete l’istruzione seguente per ciascun qubit del registro.
 for int k in [0:2] {
-  // Il qubit k ruota di 3/8 di giro per 2^k: le fasi diventano regolari.
+  // Il qubit k ha peso 2^k, e riceve una fase moltiplicata per lo stesso fattore.
   p(2*pi * 3/8 * 2**k) q[k];
 }
-// inv @ percorre la porta a ritroso: le fasi diventano un numero.
+// Applica la trasformata inversa, che converte l’avanzamento della fase in un numero.
 inv @ qft3 q[2], q[1], q[0];
-// Legge 011, cioè 3.
+// Legge 011, cioè 3, il numeratore della frazione 3/8.
 c = measure q;
 ```
 ```uscita
 011 1
 ```
 
-Con una frequenza che non è un multiplo esatto di 1/8 la lettura si concentra sui valori più vicini. Prova a sostituire 3/8 con 0.3 e guarda la scheda **Risultati**.
+Se $\phi$ non è un multiplo esatto di $2^{-n}$ la lettura fornisce con probabilità elevata uno dei due multipli più vicini. La probabilità di ottenere il migliore non è mai inferiore a $4/\pi^2 \approx 0{,}405$, e aggiungendo qualche qubit al registro si rende l’errore tanto improbabile quanto si vuole. Si può osservare il fenomeno sostituendo 3/8 con 0.3 nel programma.
 
-## Esercizio: La trasformata di zero {#qft_zero}
+## Il corrispettivo classico {#classico}
 
-La QFT di $\ket{00}$ ha tutte le fasi uguali. Costruiscila sui due qubit con il minor numero di porte.
+Il confronto fra $n^2$ porte quantistiche e $n 2^n$ operazioni classiche suggerisce un vantaggio esponenziale, che va però interpretato con cautela. La trasformata rapida restituisce l’elenco dei $2^n$ coefficienti; quella quantistica li conserva nelle ampiezze, e una misura ne rivela soltanto un indice, estratto con probabilità uguale al quadrato del modulo. Anche l’ingresso costituisce un ostacolo, perché il caricamento di $2^n$ dati arbitrari nelle ampiezze di un registro richiede in generale un numero di porte dello stesso ordine. La QFT non sostituisce quindi la trasformata rapida nell’elaborazione dei segnali. Essa è utile quando l’ingresso è prodotto da un circuito breve e il problema si risolve conoscendo la posizione dei massimi, e la ricerca di un periodo soddisfa entrambe le condizioni.
+
+## Esercizio: La trasformata dello zero {#qft_zero}
+
+Si prepari la trasformata di $\ket{00}$, le cui ampiezze hanno tutte la stessa fase, con il minor numero possibile di porte.
 
 ```inizio
 qubit[2] q;
-// Scrivi qui le porte.
+// Le porte necessarie.
+
 ```
 ```soluzione confronta=stato
 qubit[2] q;
-// Senza alcun 1 le fasi controllate non agiscono: restano le due H.
+// Quando l’ingresso è nullo le fasi controllate non hanno effetto, e rimangono le porte H.
 h q;
 ```
 ```sbagliata
@@ -102,5 +131,5 @@ qubit[2] q;
 h q[1];
 ```
 ```suggerimento
-Quali porte del circuito hanno effetto quando tutti i controlli valgono 0?
+Una fase controllata agisce soltanto se entrambi i qubit valgono 1.
 ```

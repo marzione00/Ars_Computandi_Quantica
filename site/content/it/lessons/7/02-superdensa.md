@@ -1,77 +1,95 @@
 ---
-titolo: Codifica superdensa
-obiettivo: Trasmettere due bit con un qubit e leggere il bilancio entropico.
+titolo: La codifica superdensa
+obiettivo: Trasmettere due bit con un qubit e interpretare il risultato mediante l’entropia.
 simbolo: busta
 slide: 46
-fonti: Mermin, §6.4 | Wilde, §§6.2, 11.4
+fonti: C. H. Bennett, S. J. Wiesner, Communication via One- and Two-Particle Operators on Einstein–Podolsky–Rosen States, 1992 | K. Mattle e altri, Dense Coding in Experimental Quantum Communication, 1996 | Mermin, §6.4 | Wilde, §§6.2, 11.4
 ---
-Un qubit inviato da solo trasporta al più un bit. Se però Alice e Bob possiedono già i due qubit di una coppia di Bell, un solo qubit inviato basta per trasmettere **due** bit.
+Il teorema di Holevo, ricordato nel modulo 1, stabilisce che un qubit trasmesso da un mittente a un destinatario comunica al più un bit. Nel 1992 Charles Bennett e Stephen Wiesner mostrarono che il limite raddoppia quando i due possiedono in anticipo una coppia di qubit entangled. Il risultato, denominato **codifica superdensa** e realizzato con fotoni nel 1996, attribuì per la prima volta all’entanglement il ruolo di una risorsa che si può accumulare, misurare e consumare.
 
-Alice agisce soltanto sul proprio qubit, `a`. Con quattro operazioni diverse porta la coppia in quattro stati ortogonali.
+## Quattro stati ortogonali {#quattro}
 
-| Messaggio | Operazione | Stato della coppia, senza $1/\sqrt{2}$ |
+Alice e Bob condividono la coppia di Bell $(\ket{00} + \ket{11})/\sqrt{2}$, il cui primo qubit, `a`, è in possesso di Alice e il secondo, `b`, di Bob. Agendo sul solo qubit `a`, Alice può trasformare la coppia in ciascuno dei quattro stati seguenti.
+
+| Messaggio | Operazione | Stato della coppia |
 |---|---|---|
-| 00 | nessuna | $\ket{00} + \ket{11}$ |
-| 01 | X | $\ket{01} + \ket{10}$ |
-| 10 | Z | $\ket{00} - \ket{11}$ |
-| 11 | X, poi Z | $\ket{01} - \ket{10}$ |
+| 00 | nessuna | $(\ket{00} + \ket{11})/\sqrt{2}$ |
+| 01 | X | $(\ket{10} + \ket{01})/\sqrt{2}$ |
+| 10 | Z | $(\ket{00} - \ket{11})/\sqrt{2}$ |
+| 11 | X, poi Z | $(\ket{01} - \ket{10})/\sqrt{2}$ |
 
-Il secondo bit decide la parità, il primo il segno. Bob, ricevuto `a`, disfa la preparazione della coppia e legge entrambi.
+I quattro stati, detti **stati di Bell**, sono ortogonali e formano una base dello spazio dei due qubit. Il secondo bit del messaggio determina la parità, uguale o diversa, dei valori dei due qubit; il primo determina il segno relativo.
+
+Alice invia poi a Bob il qubit `a`. Bob, che possiede ora l’intera coppia, applica le inverse delle porte che l’avevano preparata, trasformando gli stati di Bell in quelli della base computazionale, e legge i due bit.
+
+```figura nome=superdensa
+Il protocollo per il messaggio 11. Dopo la scelta del messaggio un solo qubit attraversa il canale.
+```
 
 ```esempio vista=amplitudes
-// Codifica superdensa del messaggio 11.
+// Trasmette il messaggio 11 mediante la codifica superdensa.
 
-// Il qubit di Alice.
+// Il qubit posseduto da Alice.
 qubit a;
-// Il qubit di Bob.
+// Il qubit posseduto da Bob.
 qubit b;
 // I due bit letti da Bob.
 bit[2] c;
-// La coppia condivisa, preparata in anticipo: prima la sovrapposizione…
+// Comincia la preparazione della coppia condivisa.
 h a;
-// …poi il legame.
+// Completa la coppia di Bell.
 cx a, b;
-// I due qubit si separano.
+// I due qubit vengono separati.
 barrier a, b;
-// Alice codifica il secondo bit con X.
+// Alice codifica il secondo bit, che modifica la parità.
 x a;
-// Codifica il primo bit con Z.
+// Alice codifica il primo bit, che modifica il segno.
 z a;
-// Alice invia a.
+// Alice invia il proprio qubit a Bob.
 barrier a, b;
-// Bob disfa la preparazione: prima il legame…
+// Bob inverte la seconda operazione della preparazione.
 cx a, b;
-// …poi la sovrapposizione.
+// Bob inverte la prima.
 h a;
-// Il primo bit del messaggio.
+// Bob legge il primo bit del messaggio.
 c[1] = measure a;
-// Il secondo bit.
+// Bob legge il secondo bit.
 c[0] = measure b;
 ```
 ```uscita
 11 1
 ```
 
-Prima di ricevere `a`, Bob ha in mano un qubit che, qualunque sia il messaggio, dà 0 e 1 con la stessa probabilità. L’operazione di Alice da sola non gli comunica niente.
+Prima dell’arrivo di `a` il qubit di Bob, considerato separatamente, dà i due esiti con uguale probabilità qualunque operazione Alice abbia eseguito. Il messaggio si trova nella correlazione fra i due qubit, e risulta inaccessibile anche a chi intercettasse `a` senza possedere `b`.
 
-## Il conto delle entropie {#entropia}
+## Il bilancio dell’entropia {#entropia}
 
-L’**entropia di von Neumann** misura quanto uno stato è indeterminato: 0 per uno stato puro, 1 bit per un qubit del tutto casuale. Per la coppia di Bell $S(AB) = 0$ e $S(B) = 1$. L’entropia condizionata
+La grandezza che descrive questa situazione è l’**entropia di von Neumann** $S$, l’analogo quantistico dell’entropia di Shannon incontrata nel modulo 0. Se un qubit ha sulla sfera di Bloch una freccia di lunghezza $\ell$, la sua entropia è
+
+$$S = -\frac{1 + \ell}{2}\log_2\frac{1 + \ell}{2} - \frac{1 - \ell}{2}\log_2\frac{1 - \ell}{2},$$
+
+nulla per uno stato della superficie e uguale a 1 bit al centro. Per la coppia di Bell $S(AB) = 0$, poiché lo stato complessivo è determinato, e $S(A) = S(B) = 1$. L’entropia condizionata
 
 $$S(A|B) = S(AB) - S(B)$$
 
-vale quindi $-1$. Con variabili classiche non può essere negativa: conoscere $B$ non rende $A$ più certo del certo. La capacità della codifica superdensa è $1 - S(A|B)$, che per la coppia di Bell dà 2 bit per qubit inviato. Il bit in più viene dall’entanglement, che il protocollo consuma.
+vale quindi $-1$. Nella teoria classica essa misura l’incertezza su $A$ che rimane quando si conosce $B$, e non può essere negativa; un valore negativo è il segno che la correlazione supera ogni correlazione classica.
+
+Con una coppia generica la capacità del protocollo, cioè il massimo numero di bit trasmissibili in media per ogni qubit inviato, è
+
+$$C = \log_2 2 - S(A|B) = 1 - S(A|B).$$
+
+Essa vale 1 bit per una coppia priva di entanglement, in accordo con il teorema di Holevo, e 2 bit per una coppia di Bell. Il programma seguente prepara una coppia intermedia.
 
 ```esempio vista=bonds
-// Una coppia poco entangled: la risorsa è minore.
+// Prepara una coppia di qubit debolmente entangled.
 
-// Il primo qubit.
+// Il primo qubit della coppia.
 qubit a;
-// Il secondo qubit.
+// Il secondo qubit della coppia.
 qubit b;
-// Un angolo piccolo sbilancia le due alternative.
+// Assegna al primo qubit ampiezze molto diverse fra loro.
 ry(pi/5) a;
-// Il legame riguarda quasi soltanto il termine 00.
+// Rende i due qubit entangled, in misura limitata dalla piccolezza della seconda ampiezza.
 cx a, b;
 ```
 ```uscita
@@ -79,11 +97,17 @@ cx a, b;
 11 0.095492
 ```
 
-La scheda **Legami** mostra qui $S(A|B) \approx -0{,}45$: con questa coppia la capacità scende a circa 1,45 bit.
+La scheda **Legami** indica $S(A|B) \approx -0{,}45$, e la (3) una capacità di circa 1,45 bit.
+
+## Il corrispettivo classico {#classico}
+
+Una coppia di bit casuali identici, distribuita in anticipo ad Alice e a Bob, è la risorsa classica più simile a una coppia di Bell. Essa è molto utile per la segretezza, poiché costituisce una chiave per il cifrario di Vernam, e del tutto inutile per la capacità: un canale che trasporti un bit per volta continua a trasportarne uno, qualunque informazione i due abbiano condiviso prima di conoscere il messaggio. L’entanglement accresce la capacità del canale quantistico, e svolge al tempo stesso la funzione di chiave.
+
+Il raddoppio non contraddice i principi della teoria dell’informazione, giacché i qubit che raggiungono Bob sono complessivamente due. Uno di essi può tuttavia essere inviato prima che il messaggio esista, in un momento in cui il canale è libero, e in questo consiste il vantaggio.
 
 ## Esercizio: Il messaggio 10 {#messaggio_10}
 
-Completa la codifica di Alice perché Bob legga 10.
+Si completi la codifica di Alice affinché Bob legga 10.
 
 ```inizio
 qubit a;
@@ -91,7 +115,7 @@ qubit b;
 bit[2] c;
 h a;
 cx a, b;
-// Alice codifica, agendo soltanto su a.
+// La codifica, che agisce sul solo qubit a.
 
 cx a, b;
 h a;
@@ -104,7 +128,7 @@ qubit b;
 bit[2] c;
 h a;
 cx a, b;
-// Cambia soltanto il segno relativo.
+// Il messaggio 10 richiede il solo cambio del segno relativo.
 z a;
 cx a, b;
 h a;
@@ -124,5 +148,5 @@ c[1] = measure a;
 c[0] = measure b;
 ```
 ```suggerimento
-Il primo bit è scritto nel segno fra i due termini.
+Il primo bit del messaggio corrisponde al segno fra i due termini della coppia.
 ```

@@ -45,7 +45,14 @@ const files = folder =>
     .sort();
 const TEXTS = files('content/it/');
 // The instructions, without comments: only the names of the gates that a program defines change with the language.
-const PAIRS = { per13: 'times13', per2: 'times2', per4: 'times4', oracolo: 'oracle', diffusore: 'diffuser' };
+const PAIRS = {
+  per13: 'times13',
+  per2: 'times2',
+  per4: 'times4',
+  oracolo: 'oracle',
+  diffusore: 'diffuser',
+  disgiunzione: 'disjunction',
+};
 const statements = text =>
   text
     .split('\n')

@@ -134,9 +134,9 @@ export class Scene {
       );
       return part;
     };
-    // A square tile, for an area that changes.
-    part.flat = ([x0, y0], side) => {
-      part.node.replaceChildren(...this.sides([x0, y0, 0], [side, side, 6]));
+    // The same box with another place and other measures, for an area or a length that changes.
+    part.lay = ([x0, y0], [across, deep], h = 6) => {
+      part.node.replaceChildren(...this.sides([x0, y0, 0], [across, deep, h]));
       return part;
     };
     return part.grow(1);
@@ -175,6 +175,11 @@ export class Scene {
         grid.map(ends => svg('path', { d: line(this.points(ends)) })),
       ),
     );
+  }
+
+  /** A flat shape on the ground, by its corners. */
+  tile(points, colour) {
+    return this.add(new Part(this, 'solid tile', this.face('top', points))).colour(colour);
   }
 
   // ---- Lines

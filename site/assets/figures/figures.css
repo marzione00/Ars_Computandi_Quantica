@@ -106,6 +106,9 @@
 .solid.glass :is(.top, .left, .right) {
   fill: color-mix(in srgb, var(--cyan) 12%, transparent);
 }
+.solid.tile .top {
+  fill-opacity: 0.8;
+}
 .solid.lit {
   filter: drop-shadow(0 0 7px var(--glow));
 }
@@ -241,6 +244,10 @@
 }
 
 /* Packets */
+/* Without a colour: the rule weighs less than those of the colours, which come before it. */
+:where(.packet) {
+  --hue: var(--f-line);
+}
 .packet path {
   stroke: var(--hue);
   stroke-width: 1.2;

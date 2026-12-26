@@ -25,6 +25,7 @@ const GREEK = {
   Sigma: 'Σ',
   sum: '∑',
   prod: '∏',
+  bigotimes: '⨂',
   int: '∫',
   infty: '∞',
   times: '×',
@@ -112,6 +113,8 @@ const LETTER = /^[\p{L}∞∅…⋯]$/u;
 const BAR = '<mo stretchy="false" lspace="0" rspace="0">|</mo>';
 const FENCES = new Set('langle rangle lfloor rfloor lceil rceil'.split(' '));
 const RIGHT = /^\\right(?![A-Za-z])/;
+/** The bold letter of the mathematical alphabet, for a vector. */
+const bold = letter => String.fromCodePoint(0x1d41a + letter.charCodeAt(0) - 97);
 const NAMED = new Set('log ln exp sin cos tan max min lim det Pr arg sup inf'.split(' '));
 export function mathMarkup(tex) {
   if (typeof tex !== 'string' || tex.length > 1000) return '<code>' + escapeHTML(tex) + '</code>';
@@ -174,6 +177,8 @@ export function mathMarkup(tex) {
       if (cmd === 'bmod') return '<mo lspace="0.35em" rspace="0.35em">mod</mo>';
       if (cmd === 'pmod')
         return '<mrow><mtext>\u2003(mod </mtext>' + group(depth + 1) + '<mo stretchy="false">)</mo></mrow>';
+      if (cmd === 'mathbf')
+        return group(depth + 1).replace(/<mi>([a-z])<\/mi>/g, (_, letter) => `<mi>${bold(letter)}</mi>`);
       if (cmd === 'pmatrix') return matrix(depth + 1);
       if (cmd === 'frac') return '<mfrac>' + group(depth + 1) + group(depth + 1) + '</mfrac>';
       if (cmd === 'sqrt') return '<msqrt>' + group(depth + 1) + '</msqrt>';
@@ -186,18 +191,7 @@ export function mathMarkup(tex) {
           '</mo></mover>'
         );
       if (NAMED.has(cmd)) return '<mo lspace="0" rspace="0.16em">' + cmd + '</mo>';
-      if (
-        [
-          'mathcal',
-          'mathbf',
-          'mathbb',
-          'mathit',
-          'boldsymbol',
-          'mathsf',
-          'displaystyle',
-          'textstyle',
-        ].includes(cmd)
-      )
+      if (['mathcal', 'mathbb', 'mathit', 'boldsymbol', 'mathsf', 'displaystyle', 'textstyle'].includes(cmd))
         return cmd.endsWith('style') ? '<mspace width="0"/>' : group(depth + 1);
       if (Object.hasOwn(GREEK, cmd)) {
         const tag = LETTER.test(GREEK[cmd]) ? 'mi' : 'mo';
@@ -205,14 +199,12 @@ export function mathMarkup(tex) {
       }
       // Between \left and \right the brackets are as tall as what they enclose.
       if (cmd === 'left') {
-        const open = atom(depth + 1);
+        const tall = () => atom(depth + 1).replace(' stretchy="false"', '');
+        const open = tall();
         const inside = sequence(RIGHT, depth + 1);
         if (!RIGHT.test(tex.slice(i))) throw Error('open bracket');
         i += '\\right'.length;
-        return ('<mrow>' + open + inside + atom(depth + 1) + '</mrow>').replace(
-          /^<mrow><mo stretchy="false">|<mo stretchy="false">([^<]*)<\/mo><\/mrow>$/g,
-          (_, close) => (close === undefined ? '<mrow><mo>' : `<mo>${close}</mo></mrow>`),
-        );
+        return '<mrow>' + open + inside + tall() + '</mrow>';
       }
       return '<mtext>' + escapeHTML('\\' + cmd) + '</mtext>';
     }
@@ -278,7 +270,7 @@ export function mathMarkup(tex) {
         if (t === '_') sub = v;
         else sup = v;
       }
-      const limits = /^<mo[^>]*>(?:[∑∏]|lim|max|min)</.test(a);
+      const limits = /^<mo[^>]*>(?:[∑∏⨂]|lim|max|min)</.test(a);
       if (limits && sub)
         a = sup ? `<munderover>${a}${sub}${sup}</munderover>` : `<munder>${a}${sub}</munder>`;
       else if (sub && sup) a = '<msubsup>' + a + sub + sup + '</msubsup>';

@@ -1,77 +1,95 @@
 ---
-titolo: Superdense coding
-obiettivo: Send two bits with one qubit and read the balance of the entropies.
+titolo: Dense coding
+obiettivo: Transmit two bits with one qubit and interpret the result by means of entropy.
 simbolo: busta
 slide: 46
-fonti: Mermin, §6.4 | Wilde, §§6.2, 11.4
+fonti: C. H. Bennett, S. J. Wiesner, Communication via One- and Two-Particle Operators on Einstein–Podolsky–Rosen States, 1992 | K. Mattle and others, Dense Coding in Experimental Quantum Communication, 1996 | Mermin, §6.4 | Wilde, §§6.2, 11.4
 ---
-A qubit sent by itself carries at most one bit. If however Alice and Bob already own the two qubits of a Bell pair, a single qubit sent is enough to transmit **two** bits.
+Holevo’s theorem, recalled in module 1, establishes that a qubit transmitted from a sender to a receiver communicates at most one bit. In 1992 Charles Bennett and Stephen Wiesner showed that the limit doubles when the two possess in advance a pair of entangled qubits. The result, called **dense coding** and realised with photons in 1996, gave entanglement for the first time the role of a resource that can be accumulated, measured and consumed.
 
-Alice acts only on her own qubit, `a`. With four different operations she takes the pair to four orthogonal states.
+## Four orthogonal states {#quattro}
 
-| Message | Operation | State of the pair, without $1/\sqrt{2}$ |
+Alice and Bob share the Bell pair $(\ket{00} + \ket{11})/\sqrt{2}$, whose first qubit, `a`, is held by Alice and the second, `b`, by Bob. Acting on the qubit `a` alone, Alice can transform the pair into each of the following four states.
+
+| Message | Operation | State of the pair |
 |---|---|---|
-| 00 | none | $\ket{00} + \ket{11}$ |
-| 01 | X | $\ket{01} + \ket{10}$ |
-| 10 | Z | $\ket{00} - \ket{11}$ |
-| 11 | X, then Z | $\ket{01} - \ket{10}$ |
+| 00 | none | $(\ket{00} + \ket{11})/\sqrt{2}$ |
+| 01 | X | $(\ket{10} + \ket{01})/\sqrt{2}$ |
+| 10 | Z | $(\ket{00} - \ket{11})/\sqrt{2}$ |
+| 11 | X, then Z | $(\ket{01} - \ket{10})/\sqrt{2}$ |
 
-The second bit decides the parity, the first one the sign. Bob, having received `a`, undoes the preparation of the pair and reads both.
+The four states, called **Bell states**, are orthogonal and form a basis of the space of the two qubits. The second bit of the message determines the parity, equal or different, of the values of the two qubits; the first determines the relative sign.
+
+Alice then sends Bob the qubit `a`. Bob, who now possesses the whole pair, applies the inverses of the gates that had prepared it, transforming the Bell states into those of the computational basis, and reads the two bits.
+
+```figura nome=superdensa
+The protocol for the message 11. After the choice of the message a single qubit crosses the channel.
+```
 
 ```esempio vista=amplitudes
-// Superdense coding of the message 11.
+// Transmits the message 11 by means of dense coding.
 
-// Alice’s qubit.
+// The qubit held by Alice.
 qubit a;
-// Bob’s qubit.
+// The qubit held by Bob.
 qubit b;
 // The two bits read by Bob.
 bit[2] c;
-// The shared pair, prepared in advance: first the superposition…
+// Begins the preparation of the shared pair.
 h a;
-// …then the bond.
+// Completes the Bell pair.
 cx a, b;
-// The two qubits part.
+// The two qubits are separated.
 barrier a, b;
-// Alice encodes the second bit with X.
+// Alice encodes the second bit, which modifies the parity.
 x a;
-// She encodes the first bit with Z.
+// Alice encodes the first bit, which modifies the sign.
 z a;
-// Alice sends a.
+// Alice sends her own qubit to Bob.
 barrier a, b;
-// Bob undoes the preparation: first the bond…
+// Bob inverts the second operation of the preparation.
 cx a, b;
-// …then the superposition.
+// Bob inverts the first.
 h a;
-// The first bit of the message.
+// Bob reads the first bit of the message.
 c[1] = measure a;
-// The second bit.
+// Bob reads the second bit.
 c[0] = measure b;
 ```
 ```uscita
 11 1
 ```
 
-Before receiving `a`, Bob holds a qubit that gives 0 and 1 with the same probability, whatever the message. Alice's operation by itself tells him nothing.
+Before the arrival of `a` the qubit of Bob, considered separately, gives the two outcomes with equal probability whatever operation Alice has performed. The message lies in the correlation between the two qubits, and is inaccessible even to someone who intercepted `a` without possessing `b`.
 
-## The balance of the entropies {#entropia}
+## The balance of entropy {#entropia}
 
-The **von Neumann entropy** measures how undetermined a state is: 0 for a pure state, 1 bit for a completely random qubit. For the Bell pair $S(AB) = 0$ and $S(B) = 1$. The conditional entropy
+The quantity that describes this situation is the **von Neumann entropy** $S$, the quantum analogue of the Shannon entropy met in module 0. If a qubit has on the Bloch sphere an arrow of length $\ell$, its entropy is
+
+$$S = -\frac{1 + \ell}{2}\log_2\frac{1 + \ell}{2} - \frac{1 - \ell}{2}\log_2\frac{1 - \ell}{2},$$
+
+zero for a state of the surface and equal to 1 bit at the centre. For the Bell pair $S(AB) = 0$, since the overall state is determined, and $S(A) = S(B) = 1$. The conditional entropy
 
 $$S(A|B) = S(AB) - S(B)$$
 
-is therefore $-1$. With classical variables it cannot be negative: knowing $B$ does not make $A$ more certain than certain. The capacity of superdense coding is $1 - S(A|B)$, which for the Bell pair gives 2 bits per qubit sent. The additional bit comes from the entanglement, which the protocol consumes.
+is therefore $-1$. In the classical theory it measures the uncertainty on $A$ that is left when $B$ is known, and cannot be negative; a negative value is the sign that the correlation exceeds every classical correlation.
+
+With a generic pair the capacity of the protocol, that is, the maximum number of bits transmissible on average for every qubit sent, is
+
+$$C = \log_2 2 - S(A|B) = 1 - S(A|B).$$
+
+It is 1 bit for a pair without entanglement, in agreement with Holevo’s theorem, and 2 bits for a Bell pair. The following program prepares an intermediate pair.
 
 ```esempio vista=bonds
-// A weakly entangled pair: the resource is smaller.
+// Prepares a pair of weakly entangled qubits.
 
-// The first qubit.
+// The first qubit of the pair.
 qubit a;
-// The second qubit.
+// The second qubit of the pair.
 qubit b;
-// A small angle unbalances the two alternatives.
+// Assigns to the first qubit amplitudes that are very different from each other.
 ry(pi/5) a;
-// The bond concerns almost only the term 00.
+// Makes the two qubits entangled, to an extent limited by the smallness of the second amplitude.
 cx a, b;
 ```
 ```uscita
@@ -79,11 +97,17 @@ cx a, b;
 11 0.095492
 ```
 
-The **Bonds** tab shows here $S(A|B) \approx -0.45$: with this pair the capacity falls to about 1.45 bits.
+The panel **Bonds** indicates $S(A|B) \approx -0.45$, and (3) a capacity of about 1.45 bits.
+
+## The classical counterpart {#classico}
+
+A pair of identical random bits, distributed in advance to Alice and to Bob, is the classical resource most similar to a Bell pair. It is very useful for secrecy, since it constitutes a key for the Vernam cipher, and wholly useless for capacity: a channel that carries one bit at a time goes on carrying one, whatever information the two have shared before knowing the message. Entanglement increases the capacity of the quantum channel, and performs at the same time the function of a key.
+
+The doubling does not contradict the principles of information theory, since the qubits that reach Bob are two altogether. One of them can however be sent before the message exists, at a time when the channel is free, and the advantage consists in this.
 
 ## Exercise: The message 10 {#messaggio_10}
 
-Complete Alice's encoding so that Bob reads 10.
+Complete Alice’s encoding so that Bob reads 10.
 
 ```inizio
 qubit a;
@@ -91,7 +115,7 @@ qubit b;
 bit[2] c;
 h a;
 cx a, b;
-// Alice encodes, acting only on a.
+// The encoding, which acts on the qubit a alone.
 
 cx a, b;
 h a;
@@ -104,7 +128,7 @@ qubit b;
 bit[2] c;
 h a;
 cx a, b;
-// Only the relative sign changes.
+// The message 10 requires only the change of the relative sign.
 z a;
 cx a, b;
 h a;
@@ -124,5 +148,5 @@ c[1] = measure a;
 c[0] = measure b;
 ```
 ```suggerimento
-The first bit is written in the sign between the two terms.
+The first bit of the message corresponds to the sign between the two terms of the pair.
 ```

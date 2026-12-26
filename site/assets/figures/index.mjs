@@ -37,6 +37,26 @@ const FIGURES = {
   segni: () => import('./hidden/signs.mjs').then(module => module.figure()),
   collisioni: () => import('./hidden/collisions.mjs').then(module => module.figure()),
   candidati: () => import('./hidden/candidates.mjs').then(module => module.figure()),
+  // Fourier and Shor
+  fasori: () => import('./periods/phasors.mjs').then(module => module.figure()),
+  pettine: () => import('./periods/comb.mjs').then(module => module.figure()),
+  quoziente: () => import('./periods/fractions.mjs').then(module => module.figure()),
+  ciclo: () => import('./periods/cycle.mjs').then(module => module.figure()),
+  // Search
+  media: () => import('./search/mean.mjs').then(module => module.figure()),
+  rotazione: () => import('./search/rotation.mjs').then(module => module.figure()),
+  tentativi: () => import('./search/attempts.mjs').then(module => module.figure()),
+  // Protocols and codes
+  fotoni: () => import('./protocols/photons.mjs').then(module => module.figure()),
+  superdensa: () => import('./protocols/exchange.mjs').then(module => module.dense()),
+  teletrasporto: () => import('./protocols/exchange.mjs').then(module => module.teleport()),
+  sindrome: () => import('./protocols/syndrome.mjs').then(module => module.figure()),
+  steane: () => import('./protocols/steane.mjs').then(module => module.figure()),
+  // Post-quantum cryptography
+  attesa: () => import('./lattices/waiting.mjs').then(module => module.figure()),
+  reticolo: () => import('./lattices/bases.mjs').then(module => module.figure()),
+  quadrante: () => import('./lattices/clock.mjs').then(module => module.figure()),
+  storia: () => import('./foundations/history.mjs').then(module => module.figure()),
 };
 export const NAMES = Object.keys(FIGURES);
 

@@ -1,71 +1,99 @@
 ---
-titolo: Finding a period
-obiettivo: Obtain from a measurement the period of a modular multiplication.
+titolo: Finding the period
+obiettivo: Determine with a measurement the period of a modular multiplication.
 simbolo: periodo
 slide: 152
-fonti: Mermin, §§3.4, 3.7
+fonti: P. W. Shor, Algorithms for Quantum Computation: Discrete Logarithms and Factoring, 1994 | P. W. Shor, Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer, 1997 | P. W. Shor, The Early Days of Quantum Computation, 2022 | Mermin, §§3.4, 3.7
 ---
-The powers of a number, reduced modulo $N$, repeat themselves. For base 2 and modulus 15 the remainders are 1, 2, 4, 8, 1, 2, 4, 8…: the period is $r = 4$. With large numbers finding $r$ is hard for every known classical method, and the security of RSA depends on $r$.
+In the spring of 1994 Peter Shor, a researcher at Bell Laboratories, found a quantum algorithm for discrete logarithms and, a few days later, one for factoring. The starting point was the work of Daniel Simon: by replacing the XOR with the addition of integers, and the Walsh–Hadamard transform with that of Fourier, the same scheme makes it possible to find the period of a function defined on the natural numbers. The news spread even before the article was written, and turned quantum computing from a subject for a few specialists into a field of research.
 
-The circuit has two registers. In the first, `a`, all the exponents $x$ are prepared; in the second, `b`, $2^x \bmod 15$ is computed. Each remainder is bound to the exponents that produce it, which are 4 apart. The inverse QFT turns that distance into a frequency.
+## The order of a number {#ordine}
 
-## Multiplying modulo 15 {#moltiplicare}
+Let $a$ and $N$ be two integers without common divisors. The powers of $a$, reduced modulo $N$, take a finite number of values and sooner or later repeat; since multiplication by $a$ is invertible, the first repetition is the value 1. The smallest positive integer $r$ for which
 
-Base 2 allows a tiny circuit. Doubling a four-bit number modulo 15 is the same as shifting the bits by one place, bringing the one that falls out back to the end: three swaps are enough. For $2^x$, “times 2” is applied when bit 0 of the exponent is 1, “times 4” when bit 1 is 1; “times 16” is the identity, because 16 leaves remainder 1.
+$$a^r \equiv 1 \pmod{N}$$
+
+is called the **order** of $a$ modulo $N$, and it is the period of the function $f(x) = a^x \bmod N$. For $a = 2$ and $N = 15$ the remainders are 1, 2, 4, 8, 1, 2, 4, 8, and the order is 4.
+
+When $N$ has hundreds of digits the order is comparable in size with $N$, and calculating the powers one after another up to the repetition is impracticable. The value of the function at a single point is instead obtained quickly, even for an enormous $x$, by means of successive squares: one calculates $a$, $a^2$, $a^4$, $a^8$, and multiplies together those that correspond to the digits 1 of $x$. The number of multiplications is at most twice the number of binary digits of $x$.
+
+## The scheme of the algorithm {#schema}
+
+The circuit employs a register `a` for the exponent, with $Q = 2^t$ possible values, and a register `b` for the remainder. After the gates H and the reversible calculation of $f$ the state is
+
+$$\frac{1}{\sqrt{Q}} \sum_{x=0}^{Q-1} \ket{x}\ket{a^x \bmod N}.$$
+
+Suppose that the register `b` is read. The exponents compatible with the remainder observed form the progression $x_0, x_0 + r, x_0 + 2r, \ldots$, and the register `a` is reduced to their superposition. A direct reading would give one of them at random, and since $x_0$ varies at every run $r$ could not be derived from it. The Fourier transform eliminates the dependence on $x_0$: a translation of the sequence multiplies the coefficients by a phase and leaves their moduli unchanged.
+
+If $r$ divides $Q$, the terms of the progression are $Q/r$ and the amplitude of the outcome $y$ is proportional to
+
+$$\sum_{j=0}^{Q/r - 1} e^{2\pi i\, j r y / Q},$$
+
+which equals $Q/r$ when $y$ is a multiple of $Q/r$ and vanishes in every other case, because the addends are spread uniformly along the circle. The possible outcomes are therefore the $r$ numbers
+
+$$y = k\,\frac{Q}{r}, \quad k = 0, 1, \ldots, r - 1,$$
+
+each with probability $1/r$. As in Simon’s algorithm, the measurement of the second register can be omitted without changing the probabilities.
+
+```figura nome=pettine
+The register of the exponents for a = 2 and N = 15, with Q = 16. The colours indicate the remainder; the red columns are the moduli after the transform.
+```
+
+## A circuit for multiplication modulo 15 {#moltiplicare}
+
+The base 2 and the modulus 15 allow a circuit of minimal size. Doubling a number of four bits modulo 15 amounts to shifting its digits by one place to the left, bringing the one that goes out back to the end, since $16 \equiv 1$; three swaps are sufficient. The calculation of $2^x$ applies the multiplication by 2 when the digit $x_0$ is 1, that by $2^2 = 4$ when the digit $x_1$ is 1, and no operation for the digit $x_2$, since $2^4 = 16 \equiv 1$.
 
 ```esempio vista=results
-// The period of 2^x modulo 15.
+// Looks for the period of 2^x modulo 15.
 
-// The exponent x, from 0 to 7.
+// The register contains the exponent, from 0 to 7.
 qubit[3] a;
-// The remainder of the power, from 0 to 14.
+// The register contains the remainder of the power.
 qubit[4] b;
-// Three bits to read the frequency.
+// Three bits keep the reading of the first register.
 bit[3] c;
-
-// Multiplies by 2 modulo 15: the four bits shift by one place.
+// Defines the multiplication by 2 modulo 15, a cyclic shift by one place.
 gate times2 a, b, d, e {
-  // The second digit moves to the first place.
+  // Takes the second digit to the first place.
   swap a, b;
-  // The third moves to the second.
+  // Takes the third digit to the second place.
   swap b, d;
-  // The fourth moves to the third, and the first arrives at the end.
+  // Takes the fourth digit to the third place and the first to the last.
   swap d, e;
 }
-// Multiplies by 4 modulo 15: a shift by two places.
+// Defines the multiplication by 4 modulo 15, a shift by two places.
 gate times4 a, b, d, e {
-  // The first digit and the third are exchanged.
+  // Swaps the first and the third digit.
   swap a, d;
-  // The second and the fourth are exchanged.
+  // Swaps the second and the fourth digit.
   swap b, e;
 }
-// The QFT on three qubits; a is the most significant.
+// Defines the transform on three qubits, with a as the most significant digit.
 gate qft3 a, b, d {
-  // The most significant digit.
+  // Processes the first digit.
   h a;
-  // The second digit adds a quarter turn to it…
+  // Adds the contribution of the second digit.
   cp(pi/2) b, a;
-  // …the third an eighth.
+  // Adds the contribution of the third digit.
   cp(pi/4) d, a;
-  // The second digit.
+  // Processes the second digit.
   h b;
-  // The third adds a quarter turn to it.
+  // Adds the contribution of the third digit.
   cp(pi/2) d, b;
-  // The last digit.
+  // Processes the third digit.
   h d;
-  // Puts the digits back in the right order.
+  // Brings the digits back to the correct order.
   swap a, d;
 }
-
-// The eight exponents together.
+// Prepares the superposition of the eight exponents.
 h a;
-// The second register starts from 1.
+// Assigns to the second register the initial value 1.
 x b[0];
-// If the units digit of the exponent is 1, it multiplies by 2.
+// Multiplies by 2 if the digit x0 of the exponent is 1.
 ctrl @ times2 a[0], b[3], b[2], b[1], b[0];
-// If the second digit is 1, it multiplies by 4. For the third the factor would be 16, which leaves remainder 1.
+// Multiplies by 4 if the digit x1 is 1.
 ctrl @ times4 a[1], b[3], b[2], b[1], b[0];
-// From the distance between the exponents to the frequency.
+// Applies the inverse transform to the register of the exponents.
 inv @ qft3 a[2], a[1], a[0];
 // Reads a multiple of 8 divided by the period.
 c = measure a;
@@ -77,24 +105,30 @@ c = measure a;
 110 1/4
 ```
 
-## Reading the period {#leggere}
+With $Q = 8$ and $r = 4$ formula (4) predicts the outcomes 0, 2, 4 and 6, as is observed. The use of the inverse transform in place of the direct one changes the sign of the phases and leaves the probabilities equal.
 
-The outcomes are 0, 2, 4, 6: multiples of $Q/r = 8/4 = 2$. Each reading $m$ provides the fraction $m/Q = k/r$.
+## From the reading to the period {#leggere}
+
+Every reading $y$ gives the fraction $y/Q = k/r$, which reduced to its lowest terms has as denominator $r$ or one of its divisors.
 
 | Reading | Fraction | Denominator |
 |---|---|---|
 | 010 | 2/8 = 1/4 | 4 |
 | 110 | 6/8 = 3/4 | 4 |
 | 100 | 4/8 = 1/2 | 2, a divisor of 4 |
-| 000 | 0 | no indication |
+| 000 | 0 | no information |
 
-Half of the readings give the period at once; the others require a repetition. The candidate is checked with an immediate classical calculation: $2^4 = 16$ leaves remainder 1.
+The value found is checked at once, by verifying (1). If the check fails the run is repeated, and the denominators obtained in different trials are combined by means of the least common multiple. The probability that $k$ and $r$ have no common divisors decreases very slowly with $r$, so that a few repetitions are sufficient even for very large numbers.
 
-In this example the period divides 8 exactly and the peaks fall on whole numbers. In general they fall nearby, and the fraction is reconstructed with **continued fractions**. For this reason the register of the exponents usually has twice as many bits as $N$. The multiplication, here, comes down to a few swaps; for a generic modulus a complete arithmetic circuit is needed, and it is the most expensive part of Shor's algorithm.
+The example is favourable in two respects, since the period divides $Q$ and the multiplication is a simple shift. The first will be abandoned in the next lesson. As for the second, for a generic modulus a complete arithmetic circuit is needed, which with the elementary methods employs a number of gates of the order of $n^3$ for numbers of $n$ bits, and which accounts for almost the whole cost of the algorithm.
 
-## Exercise: Another period {#base_4}
+## The classical counterpart {#classico}
 
-Change the circuit so that it computes $4^x \bmod 15$. The period becomes 2 and there are two outcomes.
+The best general procedure for finding a period by consulting the function as a closed box looks for a collision, and requires a number of evaluations of the order of $\sqrt{r}$: with numbers of 600 digits it is out of the question. Shor’s problem differs from Simon’s, however, in one essential respect, because the function $a^x \bmod N$ is given by a formula, and a classical algorithm can exploit its structure. The quantum advantage is therefore not proved: it rests on the absence of an efficient classical procedure, sought without success ever since the question acquired practical importance, and on the equivalence, which the fourth lesson will present, between the determination of the order and factoring.
+
+## Exercise: The period of base 4 {#base_4}
+
+Complete the circuit so that it calculates $4^x \bmod 15$, whose period is 2.
 
 ```inizio
 qubit[3] a;
@@ -115,7 +149,7 @@ gate qft3 a, b, d {
 }
 h a;
 x b[0];
-// A single controlled multiplication: for which bit of the exponent?
+// The controlled multiplication.
 
 inv @ qft3 a[2], a[1], a[0];
 c = measure a;
@@ -139,7 +173,7 @@ gate qft3 a, b, d {
 }
 h a;
 x b[0];
-// 4 to the power 1 is 4; its square, 16, already leaves remainder 1.
+// The digit x0 carries a factor 4; for the others the factors are 16 and 256, both with remainder 1.
 ctrl @ times4 a[0], b[3], b[2], b[1], b[0];
 inv @ qft3 a[2], a[1], a[0];
 c = measure a;
@@ -168,5 +202,5 @@ inv @ qft3 a[2], a[1], a[0];
 c = measure a;
 ```
 ```suggerimento
-$4^x = 4^{x_0} \cdot 16^{x_1} \cdot 256^{x_2}$. Which of these factors leave a remainder other than 1?
+Write $4^x = 4^{x_0} \cdot 16^{x_1} \cdot 256^{x_2}$ and calculate the remainders of the three factors.
 ```

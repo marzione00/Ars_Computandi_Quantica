@@ -1,59 +1,75 @@
 ---
-titolo: Stopping at the right moment
-obiettivo: See the iteration as a rotation and count the repetitions.
+titolo: Geometry and limits of quantum search
+obiettivo: Interpret the iteration as a rotation, count the repetitions and prove that the advantage is the greatest possible.
 simbolo: rotazione
 slide: 123
-fonti: Mermin, §§4.2, 4.4
+fonti: M. Boyer, G. Brassard, P. Høyer, A. Tapp, Tight Bounds on Quantum Searching, 1998 | C. H. Bennett, E. Bernstein, G. Brassard, U. Vazirani, Strengths and Weaknesses of Quantum Computing, 1997 | C. Zalka, Grover’s Quantum Searching Algorithm Is Optimal, 1999 | Mermin, §§4.2, 4.4
 ---
-With more boxes a single iteration is not enough, and too many spoil the result. The reason can be seen in a two-dimensional drawing.
+A classical algorithm that repeats the same step improves, or at least preserves, the probability of succeeding. In Grover’s algorithm the probability grows up to a maximum and then decreases, and whoever does not know the correct number of repetitions may obtain a worse result than that of a random choice. In the same year in which the algorithm appeared, Michel Boyer, Gilles Brassard, Peter Høyer and Alain Tapp explained its behaviour with a geometric interpretation, which makes it possible to predict it exactly.
 
-Let $\ket{B}$ be the normalised sum of the solutions and $\ket{A}$ that of the other boxes. Throughout the algorithm the state stays in the plane of these two vectors. At the beginning it forms with $\ket{A}$ an angle $\theta$ such that
+## The plane of the search {#piano}
 
-$$\sin\theta = \sqrt{\frac{M}{N}},$$
+Let $M$ be the number of solutions among $N$ elements. Let $\ket{B}$ denote the uniform superposition of the solutions and $\ket{A}$ that of the remaining elements. The two states are orthogonal, and the initial state is a combination of them,
 
-where $M$ is the number of solutions and $N$ that of the boxes. The oracle and the diffuser are two reflections, and two reflections in a row make a rotation: each iteration advances by $2\theta$. After $k$ iterations the probability of success is
+$$\ket{u} = \cos\theta \ket{A} + \sin\theta \ket{B}, \quad \sin\theta = \sqrt{\frac{M}{N}}.$$
 
-$$P_k = \sin^2((2k+1)\theta).$$
+The oracle changes the sign of the component along $\ket{B}$, and is therefore, in the plane of the two vectors, the reflection about $\ket{A}$. The diffuser is the reflection about $\ket{u}$. The composition of two reflections of the plane is a rotation by twice the angle between the two axes: every iteration thus rotates the state by $2\theta$ towards $\ket{B}$, without ever taking it out of the plane. After $k$ iterations the angle with $\ket{A}$ is $(2k+1)\theta$, and the probability of reading a solution
+
+$$P_k = \sin^2\left((2k+1)\,\theta\right).$$
+
+```figura nome=rotazione
+The first two iterations with one solution among eight elements. Every reflection about A is the work of the oracle, every reflection about the initial state that of the diffuser.
+```
+
+## The number of iterations {#iterazioni}
+
+The probability is greatest when $(2k+1)\theta$ is close to 90°. If the solutions are few $\theta \approx \sqrt{M/N}$, and the optimal number of iterations is the integer nearest to
+
+$$\frac{\pi}{4\theta} - \frac{1}{2} \approx \frac{\pi}{4}\sqrt{\frac{N}{M}}.$$
+
+The final angle differs from 90° by at most $\theta$, and the probability of error is therefore lower than $\sin^2\theta = M/N$.
+
+The following program looks for the solution 101 among eight elements. With $\sin\theta = 1/\sqrt{8}$ one has $\theta \approx 20.7°$, and (3) indicates two iterations.
 
 ```esempio vista=results
-// One solution, 101, among eight boxes: two iterations.
+// Finds the solution 101 among eight elements with two iterations.
 
-// Three qubits: eight boxes.
+// The register distinguishes eight elements.
 qubit[3] q;
-// Three bits for the box that is found.
+// Three bits keep the element found.
 bit[3] c;
-// The oracle: flips the sign of 101.
+// Defines the oracle, which changes the sign of the amplitude of 101.
 gate oracle a, b, d {
-  // In 101 the middle digit is 0: it is flipped.
+  // Inverts the central digit, and transforms 101 into 111.
   x b;
-  // Flips the sign of 111, which now corresponds to 101.
+  // Changes the sign when the three digits are 1.
   ctrl(2) @ z a, b, d;
-  // Puts the middle digit back as it was.
+  // Restores the central digit.
   x b;
 }
-// The diffuser: reflection about the mean.
+// Defines the diffuser, the reflection about the uniform state.
 gate diffuser a, b, d {
-  // Takes the mean of the amplitudes to the state 000.
+  // Takes the uniform state back to 000.
   h a; h b; h d;
-  // Takes 000 to 111.
+  // Transforms 000 into 111.
   x a; x b; x d;
-  // Flips the sign of 111.
+  // Changes the sign when the three digits are 1.
   ctrl(2) @ z a, b, d;
   // Takes 111 back to 000.
   x a; x b; x d;
-  // Returns to the boxes.
+  // Concludes the reflection.
   h a; h b; h d;
 }
-// Eight equal amplitudes.
+// Prepares eight equal amplitudes.
 h q;
-// Two iterations. Try changing 2 to 1 or to 3.
+// Repeats the following instructions twice; 2 can be replaced with 1 or with 3 to compare the outcomes.
 for int k in [1:2] {
-  // Marks the solution.
+  // Applies the oracle.
   oracle q[2], q[1], q[0];
-  // Increases its amplitude.
+  // Applies the diffuser.
   diffuser q[2], q[1], q[0];
 }
-// Reads the box: 101 with a probability close to 0.95.
+// Reads the solution with probability 121/128, about 0.945.
 c = measure q;
 ```
 ```uscita
@@ -67,30 +83,48 @@ c = measure q;
 111 1/128
 ```
 
-| Iterations | Success |
-|---|---|
-| 0 | 12.5% |
-| 1 | 78.1% |
-| 2 | 94.5% |
-| 3 | 33.0% |
+| Iterations | Angle | Probability of success |
+|---|---|---|
+| 0 | 20.7° | 12.5% |
+| 1 | 62.1° | 78.1% |
+| 2 | 103.5° | 94.5% |
+| 3 | 144.9° | 33.0% |
 
-At the third iteration the state has gone past the direction $\ket{B}$ and moves away. The right number is close to $\frac{\pi}{4}\sqrt{N/M}$: it grows like the square root of the number of boxes, against the proportional growth of a classical search.
+When the number $M$ of the solutions is unknown (3) cannot be applied. Boyer and his collaborators showed that it is sufficient to choose at random the number of iterations in an interval that widens at every failure, checking the candidate obtained each time: the total number of queries remains of the order of $\sqrt{N/M}$.
 
-## What can be promised {#limiti}
+```figura nome=tentativi
+The probability of success with one solution among 64 elements, for Grover’s algorithm and for a classical search that chooses at the end an element not yet examined.
+```
 
-The gain is quadratic and no other quantum procedure can do better, if the problem really has no structure. The oracle must be a circuit that verifies a solution: an arbitrary list of data would first have to be loaded, and that cost can cancel the advantage.
+## The impossibility of doing better {#limite}
 
-When $M$ is not known, one does not know where to stop. The procedure then goes by trials, with a number of iterations chosen at random in a growing interval, checking the candidate each time.
+The quadratic advantage is the greatest attainable. The proof, due to Charles Bennett, Ethan Bernstein, Gilles Brassard and Umesh Vazirani, precedes the algorithm itself, and can be summarised as follows.
 
-## Exercise: Two solutions out of eight {#due_su_otto}
+Consider any algorithm that makes $T$ queries, and apply it first to an oracle without solutions. At the $t$-th query the input register contains the element $y$ with an amplitude of modulus $\alpha_{y,t}$. If the oracle is now modified so that $y$ is a solution, the final state changes at most by
 
-With two solutions among eight boxes $\sin\theta = 1/2$, hence $\theta = 30°$, and a single iteration leads to 90°. The oracle marks 001 and 101. Add the diffuser.
+$$2 \sum_{t=1}^{T} \alpha_{y,t},$$
+
+since each query alters only the term relative to $y$ and the unitary operations in between preserve distances. To recognise the presence of the solution this variation must exceed a constant, for every $y$. The Cauchy–Schwarz inequality, applied to the sum, and the normalisation of the states, by which $\sum_y \alpha_{y,t}^2 = 1$, give
+
+$$N \cdot \text{constant} \leq \sum_y 4\, T \sum_{t=1}^{T} \alpha_{y,t}^2 = 4\, T^2,$$
+
+and therefore $T$ must be at least of the order of $\sqrt{N}$. In 1999 Christof Zalka proved that Grover’s algorithm is optimal also as regards the constant, and that the search cannot be divided advantageously: $K$ computers working in parallel reduce the time by a factor $\sqrt{K}$, while in classical search the reduction is by a factor $K$.
+
+## The classical counterpart {#classico}
+
+The theorem has a consequence for the relation between quantum computing and NP-completeness. Every problem in NP can be tackled as a search among the certificates, and if the structure of the verification is neglected Grover’s algorithm reduces its cost from $2^n$ to $2^{n/2}$, which remains exponential. The limitation holds for the procedures that treat the verification as a closed box, and in terms of oracles it establishes that there is an oracle relative to which NP is not contained in BQP. An efficient quantum algorithm for satisfiability, if there were one, would therefore have to exploit the form of the formulas, and nobody knows whether this is possible.
+
+The comparison with classical algorithms also calls for a warning. For many NP-complete problems procedures are known which, although exponential, are much faster than the examination of all the certificates; Grover’s advantage must be measured against these, and it is preserved only when it is combined with them, according to the method presented in the next lesson.
+
+## Exercise: Two solutions among eight {#due_su_otto}
+
+With two solutions among eight elements $\sin\theta = 1/2$, the angle is 30° and a single iteration leads exactly to 90°. The oracle recognises 001 and 101. Add the diffuser.
 
 ```inizio
 qubit[3] q;
 bit[3] c;
 h q;
-// The oracle: q[1] is 0 and q[0] is 1, q[2] is free.
+// The oracle changes the sign when q[1] is 0 and q[0] is 1.
 x q[1];
 cz q[1], q[0];
 x q[1];
@@ -105,7 +139,7 @@ h q;
 x q[1];
 cz q[1], q[0];
 x q[1];
-// H, X, a Z with two controls, X, H.
+// The reflection about the uniform state.
 h q;
 x q;
 ctrl(2) @ z q[2], q[1], q[0];
@@ -126,5 +160,5 @@ h q;
 c = measure q;
 ```
 ```suggerimento
-It is the same scheme as with two qubits, with one more control on the Z.
+The scheme is the one used for two qubits, with a phase controlled by two qubits.
 ```

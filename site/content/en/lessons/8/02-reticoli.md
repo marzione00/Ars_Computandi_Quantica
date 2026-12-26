@@ -1,28 +1,56 @@
 ---
-titolo: Lattices and bases
-obiettivo: See why a short basis is a secret.
+titolo: Lattices
+obiettivo: Describe the geometric problems on which the cryptography of the new standards is founded and the state of knowledge about their difficulty.
 simbolo: reticolo
-fonti: D. Micciancio, O. Regev, Lattice-based Cryptography, 2009
+fonti: H. Minkowski, Geometrie der Zahlen, 1896 | A. K. Lenstra, H. W. Lenstra, L. Lovász, Factoring Polynomials with Rational Coefficients, 1982 | M. Ajtai, Generating Hard Instances of Lattice Problems, 1996 | D. Micciancio, O. Regev, Lattice-Based Cryptography, 2009 | Anthropic, Galactic Quasi-Polynomial Quantum Algorithms for Integral and Module Lattices, 2026 | Cryptography Incident Review Group, assessment of 30 November 2026
 ---
-A **lattice** is the set of the points reached by adding whole multiples of some vectors, the basis. In the plane two are enough: $\mathbf{b}_1$ and $\mathbf{b}_2$ generate all the points $p\,\mathbf{b}_1 + q\,\mathbf{b}_2$ with $p$ and $q$ whole numbers.
+Lattices entered mathematics as a tool of number theory. Lagrange and Gauss employed them in the study of quadratic forms, and at the end of the nineteenth century Hermann Minkowski made them the subject of an autonomous discipline, the geometry of numbers. Their cryptographic history begins with a paradox: in 1982 Arjen Lenstra, Hendrik Lenstra and László Lovász published an efficient algorithm for finding fairly short bases, and for over a decade lattices served to break ciphers. In 1996 Miklós Ajtai reversed the perspective, proving that the part of the problem left unsolved by the algorithm can constitute the foundation of secure constructions.
 
-The same lattice has infinitely many bases. Some are short and almost perpendicular, others long and almost parallel. Going from a short basis to a long one is easy: it is enough to combine the vectors with whole coefficients. The way back, when the dimensions are hundreds, is the hard problem on which this part of cryptography rests.
+## Definitions {#definizioni}
 
-## The nearest point {#vicino}
+Given $n$ linearly independent vectors $\mathbf{b}_1, \ldots, \mathbf{b}_n$ of a real space, the **lattice** they generate is the set of the combinations with integer coefficients
 
-Take a point of the lattice and move it a little. Whoever receives the moved point must find the original one. The simplest method writes the position in the coordinates of the basis and rounds to whole numbers.
+$$L = \left\{ \sum_{i=1}^{n} z_i\, \mathbf{b}_i \;:\; z_i \; \text{integers} \right\}.$$
+
+The vectors constitute a **basis** of it, and their number is the dimension. The same lattice has infinitely many bases: two of them are related by a matrix with integer elements and determinant $\pm 1$, whose inverse has integer elements as well. The volume of the cell bounded by the vectors of a basis is the same for all, so that a basis of long vectors is necessarily formed by vectors that are almost parallel.
+
+Two problems have particular importance. The first asks for the **shortest non-zero vector** of the lattice; the second, given a point of the space, asks for the **nearest point of the lattice**. In both cases one may be content with an approximate solution, longer or more distant than the optimal one by a given factor, and the difficulty depends on the value of the factor.
+
+## A basis as a secret {#vicino}
+
+A simple method for the second problem, due to László Babai, consists in writing the point in the coordinates of the basis and in rounding them to integers. Its effectiveness depends on the shape of the cell. If the vectors are short and almost perpendicular the rounding leads to the correct point, provided that the disturbance is small; if they are long and almost parallel the cell is a thin strip, a minimal displacement crosses its edge, and the result is far away.
+
+```figura nome=reticolo
+The same lattice described by two bases, and the rounding carried out with each of them.
+```
+
+A short basis can thus perform the function of a secret key and a long one that of a public key. Anyone is able to choose a point and add a disturbance to it; only whoever has the short basis knows how to eliminate it. The passage from the first to the second is elementary, because it is sufficient to combine the vectors with an integer matrix chosen at random, and the inverse one is the difficult problem. The experiment makes it possible to modify the disturbance and to compare the two bases.
 
 ```esperimento nome=reticolo
 ```
 
-With the short basis the cells of the rounding are compact and the point found is almost always the right one. With the long basis they are thin strips: a tiny shift crosses the border and leads far away. The points drawn are the same; only the way of describing them changes.
+## Difficulty as the dimension grows {#dimensioni}
 
-A short basis therefore behaves like a **secret key** and a long basis like a **public key**. Anyone can choose a point and add some noise; only those who know the short basis can remove it.
+In two dimensions the secret is illusory, because a procedure known to Lagrange and to Gauss, analogous to Euclid’s algorithm, quickly reduces any basis to the shortest. The algorithm of 1982 extends it to every dimension $n$ in polynomial time, but guarantees only an approximation whose factor is exponential:
 
-## From the picture to practice {#dimensioni}
+$$\Vert \mathbf{b} \Vert \leq 2^{(n-1)/2}\, \lambda_1,$$
 
-In two dimensions the secret does not hold: a procedure already known to Lagrange and Gauss reduces any basis to the shortest one at once. As the dimension grows the known methods, such as LLL and BKZ, find bases that are less and less good, or require a time that grows exponentially.
+where $\lambda_1$ is the minimum length. Its generalisations to blocks improve the quality at the price of a time exponential in the dimension of the blocks, and provide the estimate of the security of the ciphers. For very small approximation factors the problem is NP-hard; for the polynomial ones, which concern cryptography, there are indications that it is not, and its difficulty is a conjecture supported by the absence of better algorithms.
 
-Quantum computing does not change the picture. Shor's algorithm exploits a period linked to the structure of a commutative group, and nobody has found a way of bringing these problems back to it. The known quantum improvements in the search for short vectors reduce the exponent without removing it.
+Ajtai’s contribution concerns the choice of the instances. A problem that is difficult in the worst case can be easy for almost all the instances generated at random, and a cipher requires the opposite. He proved that, for a family of random lattices, finding short vectors in an average instance is at least as difficult as solving an approximate problem in **every** lattice of a related dimension. A guarantee of this kind is not known for factoring.
 
-The systems in use do not publish a basis directly: they hide the secret in a system of slightly wrong equations, which is the subject of the next lesson. Finding it is equivalent to looking for a nearby point in a lattice of high dimension.
+## Quantum algorithms {#quantistici}
+
+Shor’s algorithm exploits a hidden subgroup in a commutative group, and for general lattices no reduction to this scheme is known. The group that appears naturally there, as was mentioned in module 4, is the dihedral one, for which the Fourier method provides insufficient information. The quantum improvements known for lattices without structure reduce the coefficient of the exponent, which remains proportional to the dimension.
+
+The ciphers in use employ however lattices endowed with an additional **algebraic structure**, described in the next lesson, which makes their keys more compact. The structure offers footholds that general lattices do not have. Between 2016 and 2017 it was proved that in the lattices associated with a single ideal of a cyclotomic ring a quantum algorithm finds in polynomial time vectors with a better approximation than the one known in the general case. On 30 November 2026 the company Anthropic made public four papers, obtained with an artificial intelligence model of its own and accompanied by a formal verification of the proofs; the main one presents quantum algorithms that solve some problems on structured lattices, among which a version of the equations with errors, in a quasi-polynomial time, of the order of
+
+$$n^{O(\log n)}$$
+
+in the degree $n$ of the ring. The authors themselves specify that the result is asymptotic in character and has no practical consequences: in the standards the degree is fixed at 256 and security is increased by other means, and with those parameters the cost by far exceeds any feasible computation. An independent group of cryptographers, consulted before publication, reached the same conclusion, and NIST declared that it maintains its confidence in the standards. The papers do not concern lattices without structure and, at the date of this lesson, have not yet passed a peer review.
+
+The episode shows in what sense the security of a cipher is provisional knowledge, and justifies two recommendations common among specialists: choosing parameters with an ample margin and having alternatives founded on different problems.
+
+## The classical counterpart {#classico}
+
+Lattices offer an instructive example of the relation between optimisation and complexity. The same geometric object, according to the dimension and the precision required, gives rise to problems solvable in polynomial time, to NP-hard problems and to problems of intermediate difficulty. With a fixed dimension one obtains integer linear programming in a constant number of variables, which Hendrik Lenstra proved tractable in 1983 precisely by means of lattices; with a variable dimension, general integer programming, which is NP-complete. Cryptography uses the intermediate zone, in which the difficulty appears sufficient to protect a secret and the structure is rich enough to allow its use to whoever possesses it.

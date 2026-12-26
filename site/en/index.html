@@ -73,7 +73,7 @@
           <p class="eyebrow">Module 1</p>
           <h2><a href="lab.html?module=1">From phenomena to the qubit</a></h2>
           <p class="use">Waves, paths and environment.</p>
-          <p>Why two possibilities can cancel out, what a qubit is, and how an environment that takes note puts out the interference.</p>
+          <p>The interference between two paths, the definition of qubit, the effect of the environment on superpositions and the devices with which a qubit is realised.</p>
         </div>
         <figure data-program="qubit q;&#10;bit c;&#10;h q;&#10;p(pi) q;&#10;h q;&#10;c = measure q;"></figure>
       </li>
@@ -81,9 +81,9 @@
         <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="../assets/images/symbols.svg#matrice"/></svg></span>
         <div>
           <p class="eyebrow">Module 2</p>
-          <h2><a href="lab.html?module=2">Mathematics takes shape</a></h2>
+          <h2><a href="lab.html?module=2">The mathematical tools</a></h2>
           <p class="use">Vectors, matrices, tensor product.</p>
-          <p>The tools of linear algebra needed by the rest of the course, each one checked with a program: vectors, gates as matrices, states of several qubits.</p>
+          <p>The tools of linear algebra necessary for the rest of the course, each verified with a program: vectors, unitary matrices, eigenvalues, observables and the tensor product.</p>
         </div>
         <figure data-program="qubit q;&#10;h q;&#10;z q;&#10;h q;"></figure>
       </li>
@@ -93,7 +93,7 @@
           <p class="eyebrow">Module 3</p>
           <h2><a href="lab.html?module=3">From the qubit to the program</a></h2>
           <p class="use">Circuits, reversibility, Deutsch–Jozsa.</p>
-          <p>How a circuit is read and written, why a quantum computation must be reversible, and the first problem solved with a single query.</p>
+          <p>The reading and writing of a circuit, the reversibility required of every quantum computation and the first problem solved with a single query.</p>
         </div>
         <figure data-program="qubit a;&#10;qubit b;&#10;bit[2] c;&#10;h a;&#10;cx a, b;&#10;c[1] = measure a;&#10;c[0] = measure b;"></figure>
       </li>
@@ -101,9 +101,9 @@
         <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="../assets/images/symbols.svg#nascosta"/></svg></span>
         <div>
           <p class="eyebrow">Module 4</p>
-          <h2><a href="lab.html?module=4">Hidden information</a></h2>
+          <h2><a href="lab.html?module=4">Information hidden in a function</a></h2>
           <p class="use">Bernstein–Vazirani and Simon.</p>
-          <p>Two problems in which a function hides a string: in the first one reading is enough, in the second each reading gives an equation.</p>
+          <p>The notion of oracle and two problems in which a function depends on an unknown string: the first requires a single query, the second a system of equations.</p>
         </div>
         <figure data-program="qubit[3] a;&#10;qubit b;&#10;bit[3] c;&#10;x b;&#10;h a;&#10;h b;&#10;cx a[2], b;&#10;cx a[0], b;&#10;h a;&#10;c = measure a;"></figure>
       </li>
@@ -112,8 +112,8 @@
         <div>
           <p class="eyebrow">Module 5</p>
           <h2><a href="lab.html?module=5">From periodicity to Shor</a></h2>
-          <p class="use">Fourier transform, period, RSA.</p>
-          <p>The circuit of the Fourier transform, the search for a period and an RSA message recovered from its ciphertext, with numbers small enough to follow every step.</p>
+          <p class="use">Fourier transform, period, continued fractions, RSA.</p>
+          <p>The circuit of the Fourier transform, the search for a period, the continued fractions that derive it from the reading and the decryption of an RSA message, with numbers small enough to follow every step.</p>
         </div>
         <figure data-program="qubit[3] q;&#10;h q[2];&#10;cp(pi/2) q[1], q[2];&#10;cp(pi/4) q[0], q[2];&#10;h q[1];&#10;cp(pi/2) q[0], q[1];&#10;h q[0];&#10;swap q[0], q[2];"></figure>
       </li>
@@ -121,9 +121,9 @@
         <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="../assets/images/symbols.svg#ago"/></svg></span>
         <div>
           <p class="eyebrow">Module 6</p>
-          <h2><a href="lab.html?module=6">Amplifying a possibility</a></h2>
+          <h2><a href="lab.html?module=6">Quantum search</a></h2>
           <p class="use">Search and amplitude amplification.</p>
-          <p>Two reflections that move amplitude towards the solutions, the right number of repetitions and what happens when one goes too far.</p>
+          <p>A search that employs a number of queries proportional to the square root of the possibilities, its geometric interpretation, the proof that the advantage is the greatest possible and the extension to any algorithm.</p>
         </div>
         <figure data-program="qubit[2] q;&#10;bit[2] c;&#10;h q;&#10;cz q[1], q[0];&#10;h q;&#10;x q;&#10;cz q[1], q[0];&#10;x q;&#10;h q;&#10;c = measure q;"></figure>
       </li>
@@ -133,7 +133,7 @@
           <p class="eyebrow">Module 7</p>
           <h2><a href="lab.html?module=7">Communicating and protecting</a></h2>
           <p class="use">BB84, superdense coding, teleportation, codes.</p>
-          <p>A key built with bases chosen at random, two bits in one qubit, a state that changes place, an error repaired without looking at the data.</p>
+          <p>The distribution of keys and the impossibility of copying, dense coding and teleportation, the codes that protect quantum information from errors.</p>
         </div>
         <figure data-program="qubit[3] q;&#10;bit[2] c;&#10;x q[1];&#10;qubit[2] a;&#10;cx q[2], a[1];&#10;cx q[1], a[1];&#10;cx q[1], a[0];&#10;cx q[0], a[0];&#10;c = measure a;"></figure>
       </li>
@@ -142,8 +142,8 @@
         <div>
           <p class="eyebrow">Module 8</p>
           <h2><a href="lab.html?module=8">Resisting a quantum computer</a></h2>
-          <p class="use">What falls, what remains, lattices.</p>
-          <p>Which ciphers lose their protection, why the migration begins before the machine exists, and the lattice problems on which the new standards rest.</p>
+          <p class="use">Exposed ciphers, lattices, equations with errors.</p>
+          <p>The effects of quantum algorithms on the ciphers in use, the problems on lattices on which the new standards rest and a concluding assessment of the Church–Turing thesis.</p>
         </div>
         <figure id="lattice"></figure>
       </li>
@@ -165,7 +165,7 @@
         </div>
       </section>
     </div>
-    <p class="note">33 lessons in nine modules. Those from 1 to 7 follow the slides of the course “Quantum and post-quantum computing” of the University of Milan, by Marzio De Corato and Danilo Bruschi.</p>
+    <p class="note">36 lessons in nine modules. Those from 1 to 7 follow the slides of the course “Quantum and post-quantum computing” of the University of Milan, by Marzio De Corato and Danilo Bruschi.</p>
   </main>
   <footer class="signature">
     <div>

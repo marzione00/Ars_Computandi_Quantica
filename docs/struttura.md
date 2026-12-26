@@ -62,6 +62,7 @@ Lingue (`i18n.mjs`, `texts-en.mjs`), elementi della pagina (`dom.mjs`), numeri s
 | `engine/player.mjs` | la cornice: frase del momento, comandi, movimento |
 | `index.mjs` | i nomi con cui le lezioni richiamano le figure, ciascuna caricata quando serve |
 | `foundations/`, `phenomena/`, `mathematics/`, `circuits/`, `hidden/` | le figure dei moduli da 0 a 4, una per file |
+| `periods/`, `search/`, `protocols/`, `lattices/` | le figure dei moduli da 5 a 8 |
 
 ### `lab/`
 

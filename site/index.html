@@ -74,7 +74,7 @@
           <p class="eyebrow">Modulo 1</p>
           <h2><a href="lab.html?modulo=1">Dai fenomeni al qubit</a></h2>
           <p class="use">Onde, cammini e ambiente.</p>
-          <p>Perché due possibilità possono cancellarsi, che cosa sia un qubit, e in che modo un ambiente che prende nota spegne l’interferenza.</p>
+          <p>L’interferenza fra due cammini, la definizione di qubit, l’effetto dell’ambiente sulle sovrapposizioni e i dispositivi con cui un qubit viene realizzato.</p>
         </div>
         <figure data-program="qubit q;&#10;bit c;&#10;h q;&#10;p(pi) q;&#10;h q;&#10;c = measure q;"></figure>
       </li>
@@ -82,9 +82,9 @@
         <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="assets/images/symbols.svg#matrice"/></svg></span>
         <div>
           <p class="eyebrow">Modulo 2</p>
-          <h2><a href="lab.html?modulo=2">La matematica prende forma</a></h2>
+          <h2><a href="lab.html?modulo=2">Gli strumenti matematici</a></h2>
           <p class="use">Vettori, matrici, prodotto tensoriale.</p>
-          <p>Gli strumenti di algebra lineare che servono al resto del percorso, ciascuno verificato con un programma: vettori, porte come matrici, stati di più qubit.</p>
+          <p>Gli strumenti di algebra lineare necessari al resto del percorso, ciascuno verificato con un programma: vettori, matrici unitarie, autovalori, osservabili e prodotto tensoriale.</p>
         </div>
         <figure data-program="qubit q;&#10;h q;&#10;z q;&#10;h q;"></figure>
       </li>
@@ -94,7 +94,7 @@
           <p class="eyebrow">Modulo 3</p>
           <h2><a href="lab.html?modulo=3">Dal qubit al programma</a></h2>
           <p class="use">Circuiti, reversibilità, Deutsch–Jozsa.</p>
-          <p>Come si legge e si scrive un circuito, perché un calcolo quantistico deve essere reversibile, e il primo problema risolto con una sola interrogazione.</p>
+          <p>La lettura e la scrittura di un circuito, la reversibilità richiesta a ogni calcolo quantistico e il primo problema risolto con una sola interrogazione.</p>
         </div>
         <figure data-program="qubit a;&#10;qubit b;&#10;bit[2] c;&#10;h a;&#10;cx a, b;&#10;c[1] = measure a;&#10;c[0] = measure b;"></figure>
       </li>
@@ -102,9 +102,9 @@
         <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="assets/images/symbols.svg#nascosta"/></svg></span>
         <div>
           <p class="eyebrow">Modulo 4</p>
-          <h2><a href="lab.html?modulo=4">Informazione nascosta</a></h2>
+          <h2><a href="lab.html?modulo=4">L’informazione nascosta in una funzione</a></h2>
           <p class="use">Bernstein–Vazirani e Simon.</p>
-          <p>Due problemi in cui una funzione nasconde una stringa: nel primo una lettura basta, nel secondo ogni lettura dà un’equazione.</p>
+          <p>La nozione di oracolo e due problemi nei quali una funzione dipende da una stringa ignota: il primo richiede una sola interrogazione, il secondo un sistema di equazioni.</p>
         </div>
         <figure data-program="qubit[3] a;&#10;qubit b;&#10;bit[3] c;&#10;x b;&#10;h a;&#10;h b;&#10;cx a[2], b;&#10;cx a[0], b;&#10;h a;&#10;c = measure a;"></figure>
       </li>
@@ -113,8 +113,8 @@
         <div>
           <p class="eyebrow">Modulo 5</p>
           <h2><a href="lab.html?modulo=5">Dalla periodicità a Shor</a></h2>
-          <p class="use">Trasformata di Fourier, periodo, RSA.</p>
-          <p>Il circuito della trasformata di Fourier, la ricerca di un periodo e un messaggio RSA ritrovato dal suo cifrato, con numeri abbastanza piccoli da seguire ogni passo.</p>
+          <p class="use">Trasformata di Fourier, periodo, frazioni continue, RSA.</p>
+          <p>Il circuito della trasformata di Fourier, la ricerca di un periodo, le frazioni continue che lo ricavano dalla lettura e la decifrazione di un messaggio RSA, con numeri abbastanza piccoli da seguire ogni passo.</p>
         </div>
         <figure data-program="qubit[3] q;&#10;h q[2];&#10;cp(pi/2) q[1], q[2];&#10;cp(pi/4) q[0], q[2];&#10;h q[1];&#10;cp(pi/2) q[0], q[1];&#10;h q[0];&#10;swap q[0], q[2];"></figure>
       </li>
@@ -122,9 +122,9 @@
         <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="assets/images/symbols.svg#ago"/></svg></span>
         <div>
           <p class="eyebrow">Modulo 6</p>
-          <h2><a href="lab.html?modulo=6">Amplificare una possibilità</a></h2>
+          <h2><a href="lab.html?modulo=6">La ricerca quantistica</a></h2>
           <p class="use">Ricerca e amplificazione di ampiezza.</p>
-          <p>Due riflessioni che spostano ampiezza verso le soluzioni, il numero giusto di ripetizioni e ciò che accade quando si va oltre.</p>
+          <p>Una ricerca che impiega un numero di interrogazioni proporzionale alla radice quadrata delle possibilità, la sua interpretazione geometrica, la dimostrazione che il vantaggio è il massimo e l’estensione a un algoritmo qualsiasi.</p>
         </div>
         <figure data-program="qubit[2] q;&#10;bit[2] c;&#10;h q;&#10;cz q[1], q[0];&#10;h q;&#10;x q;&#10;cz q[1], q[0];&#10;x q;&#10;h q;&#10;c = measure q;"></figure>
       </li>
@@ -134,7 +134,7 @@
           <p class="eyebrow">Modulo 7</p>
           <h2><a href="lab.html?modulo=7">Comunicare e proteggere</a></h2>
           <p class="use">BB84, codifica superdensa, teletrasporto, codici.</p>
-          <p>Una chiave costruita con basi scelte a caso, due bit in un qubit, uno stato che cambia luogo, un errore riparato senza guardare il dato.</p>
+          <p>La distribuzione delle chiavi e l’impossibilità di copiare, la codifica superdensa e il teletrasporto, i codici che proteggono un’informazione quantistica dagli errori.</p>
         </div>
         <figure data-program="qubit[3] q;&#10;bit[2] c;&#10;x q[1];&#10;qubit[2] a;&#10;cx q[2], a[1];&#10;cx q[1], a[1];&#10;cx q[1], a[0];&#10;cx q[0], a[0];&#10;c = measure a;"></figure>
       </li>
@@ -143,8 +143,8 @@
         <div>
           <p class="eyebrow">Modulo 8</p>
           <h2><a href="lab.html?modulo=8">Resistere a un calcolatore quantistico</a></h2>
-          <p class="use">Che cosa cade, che cosa resta, i reticoli.</p>
-          <p>Quali cifrari perdono la loro protezione, perché la migrazione comincia prima che la macchina esista, e i problemi sui reticoli su cui poggiano i nuovi standard.</p>
+          <p class="use">Cifrari esposti, reticoli, equazioni con errori.</p>
+          <p>Gli effetti degli algoritmi quantistici sui cifrari in uso, i problemi sui reticoli su cui poggiano i nuovi standard e un bilancio conclusivo sulla tesi di Church–Turing.</p>
         </div>
         <figure id="lattice"></figure>
       </li>
@@ -166,7 +166,7 @@
         </div>
       </section>
     </div>
-    <p class="note">33 lezioni in nove moduli. Quelli da 1 a 7 seguono le slide del corso «Quantum e post-quantum computing» dell’Università degli Studi di Milano, di Marzio De Corato e Danilo Bruschi.</p>
+    <p class="note">36 lezioni in nove moduli. Quelli da 1 a 7 seguono le slide del corso «Quantum e post-quantum computing» dell’Università degli Studi di Milano, di Marzio De Corato e Danilo Bruschi.</p>
   </main>
   <footer class="signature">
     <div>
