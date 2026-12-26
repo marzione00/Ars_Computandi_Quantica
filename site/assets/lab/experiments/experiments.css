@@ -124,6 +124,13 @@
   fill: var(--second);
   fill-opacity: 0.55;
 }
+.plot .bars.rest {
+  fill: var(--muted);
+  fill-opacity: 0.35;
+}
+.plot .point {
+  fill: var(--accent);
+}
 .plot .axis,
 .plot .grid {
   stroke: var(--line-3);

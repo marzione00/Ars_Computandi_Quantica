@@ -15,6 +15,21 @@ import {
   turn,
 } from '../../site/assets/figures/algebra/mappings.mjs';
 import { about, compared, compose, distance, stepped } from '../../site/assets/figures/algebra/rotations.mjs';
+import { chord, INSIDE, reduced, WHOLE } from '../../site/assets/figures/algebra/mixtures.mjs';
+import {
+  BEST,
+  cost,
+  decomposed,
+  rebuilt,
+  ROWS,
+  seen,
+  tensor,
+  THREE,
+  times,
+} from '../../site/assets/figures/algebra/products.mjs';
+import { entropy } from '../../site/assets/figures/foundations/entropy.mjs';
+import { steered } from '../../site/assets/lab/experiments/mixture.mjs';
+import { held, image as picture } from '../../site/assets/lab/experiments/ranks.mjs';
 import { perpendicular, squares } from '../../site/assets/figures/algebra/projections.mjs';
 import { before, current, followed } from '../../site/assets/figures/mechanics/barrier.mjs';
 import { breathing, filled, functions } from '../../site/assets/figures/mechanics/oscillator.mjs';
@@ -468,4 +483,76 @@ test('postulati e spin: terne, misure ripetute, risonanza', () => {
   near(joined(2 * Math.PI), 0);
   near(joined(4 * Math.PI), 1);
   assert.match(mathMarkup('\\mathbf{B}\\boldsymbol{\\sigma}'), /\u{1d401}.*\u{1d6d4}/u);
+});
+test('sistemi composti: prodotti, Schmidt, ranghi e immagini', () => {
+  const [a, b] = [
+    [
+      [0.6, 0.8],
+      [0.8, -0.6],
+    ],
+    [
+      [1, 2],
+      [3, 4],
+    ],
+  ];
+  times(tensor(a, b), tensor(b, a)).forEach((row, i) =>
+    row.forEach((value, j) => near(value, tensor(times(a, b), times(b, a))[i][j])),
+  );
+  const rotated = seen(THREE, BEST);
+  near(rotated[0][1], 0);
+  near(rotated[0][0] ** 2, (3 + Math.sqrt(5)) / 6);
+  near(rotated[1][1] ** 2, (3 - Math.sqrt(5)) / 6);
+  near((BEST * 180) / Math.PI, 31.7, 0.05);
+  assert.deepEqual(ROWS.map(cost), [16, 56, 168, 680]);
+  for (const [name, rank] of [
+    ['bande', 2],
+    ['disco', 7],
+    ['diagonale', 32],
+    ['disordine', 32],
+  ]) {
+    const matrix = picture(name);
+    const terms = decomposed(matrix);
+    assert.equal(terms.filter(({ value }) => value > 1e-9).length, rank);
+    rebuilt(terms, 32).forEach((row, i) => row.forEach((value, j) => near(value, matrix[i][j])));
+    near(held(terms, 32), 1);
+    // The error of three terms is the sum of the squares of the values left out.
+    const error = rebuilt(terms, 3)
+      .flat()
+      .reduce((sum, value, i) => sum + (value - matrix[i >> 5][i % 32]) ** 2, 0);
+    near(
+      error,
+      terms.slice(3).reduce((sum, { value }) => sum + value ** 2, 0),
+      1e-8,
+    );
+  }
+});
+test('matrici densità: corde, traccia parziale, misure a distanza', () => {
+  const part = reduced(WHOLE);
+  near(part[0][0], 2 / 3);
+  for (const [i, j] of [
+    [0, 1],
+    [1, 0],
+    [1, 1],
+  ])
+    near(part[i][j], 1 / 3);
+  near(entropy((3 + Math.sqrt(5)) / 6), 0.55, 1e-4);
+  for (const direction of [
+    [0.8, 0, 0.6],
+    [-0.6, 0, 0.8],
+    [0, 0, 1],
+  ]) {
+    const { ends, weights } = chord(INSIDE, direction);
+    ends.forEach(end => near(Math.hypot(...end), 1));
+    INSIDE.forEach((value, i) => near(weights[0] * ends[0][i] + weights[1] * ends[1][i], value));
+  }
+  near(chord(INSIDE, [0.8, 0, 0.6]).weights[0], 0.75);
+  // Whatever the direction of the measurement on the second qubit, the mean of the first is the same.
+  for (const p of [0.5, 0.75, 1])
+    for (const angle of [0, 35, 90, 180])
+      [0, 2 * p - 1].forEach((value, i) =>
+        near(
+          steered(p, angle).reduce((sum, { weight, point }) => sum + weight * point[i], 0),
+          value,
+        ),
+      );
 });

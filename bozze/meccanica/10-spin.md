@@ -119,9 +119,9 @@ La precisione dipende soltanto dall’attesa. Gli orologi che dal 1967 definisco
 
 ## Il corrispettivo classico {#classico}
 
-La (1) è un’equazione classica, e uno spin isolato si simula con tre numeri. Per $N$ spin che non interagiscano ne bastano $3N$; se interagiscono, lo stato può diventare intrecciato, e il postulato dei sistemi composti ne richiede $2^N$. La differenza fra i due casi ebbe una parte nella storia dei primi calcolatori quantistici.
+La (1) è un’equazione classica, e uno spin isolato si simula con tre numeri. Per $N$ spin che non interagiscano ne bastano $3N$; se interagiscono, lo stato può diventare entangled, e il postulato dei sistemi composti ne richiede $2^N$. La differenza fra i due casi ebbe una parte nella storia dei primi calcolatori quantistici.
 
-Fra il 1998 e il 2001 gli algoritmi con pochi qubit, fino alla fattorizzazione di 15, furono eseguiti con la risonanza magnetica su molecole in soluzione. A temperatura ambiente i due livelli di un nucleo sono occupati quasi in ugual misura: per un protone in 3 tesla la differenza fra le probabilità è di due centomillesimi. Nel 1999 Samuel Braunstein e altri cinque autori dimostrarono che stati così vicini al disordine completo si possono sempre descrivere come miscele di spin indipendenti, sicché in quegli esperimenti l’intreccio era assente a ogni istante. La dinamica era quella prevista dalle porte, e per simularla con un gran numero di nuclei non si conosceva un metodo classico efficiente; restava dubbio se si potesse parlare di calcolo quantistico in senso pieno. La questione di quale risorsa sia responsabile del vantaggio, aperta in quell’occasione, attraversa tutti i moduli seguenti.
+Fra il 1998 e il 2001 gli algoritmi con pochi qubit, fino alla fattorizzazione di 15, furono eseguiti con la risonanza magnetica su molecole in soluzione. A temperatura ambiente i due livelli di un nucleo sono occupati quasi in ugual misura: per un protone in 3 tesla la differenza fra le probabilità è di due centomillesimi. Nel 1999 Samuel Braunstein e altri cinque autori dimostrarono che stati così vicini al disordine completo si possono sempre descrivere come miscele di spin indipendenti, sicché in quegli esperimenti l’entanglement era assente a ogni istante. La dinamica era quella prevista dalle porte, e per simularla con un gran numero di nuclei non si conosceva un metodo classico efficiente; restava dubbio se si potesse parlare di calcolo quantistico in senso pieno. La questione di quale risorsa sia responsabile del vantaggio, aperta in quell’occasione, attraversa tutti i moduli seguenti.
 
 ## Problema: I valori possibili di un momento angolare {#momento}
 
@@ -152,7 +152,7 @@ Con il metodo di Ramsey $P_1 = \cos^2(\delta T/2)$, che si annulla per $\delta =
 
 In frequenza, $\delta = 2\pi\,\Delta\nu$, e la distanza fra il massimo e il primo zero è $\Delta\nu = 1/2T$. Con $T = 0{,}5$ secondi è un hertz, su un segnale di 9,19 gigahertz: la larghezza relativa è circa $10^{-10}$. Il centro della frangia si determina con una precisione molto maggiore della sua larghezza ripetendo la misura, con un errore che diminuisce come l’inverso della radice del numero delle ripetizioni.
 
-Il guadagno si può spingere oltre con spin intrecciati. Se $N$ spin sono preparati in modo che le loro fasi si sommino, l’angolo cresce come $N\delta T$, e la frangia si restringe di $N$ volte invece che di $\sqrt{N}$. La stima della fase, nel modulo 5, sfrutta lo stesso principio, aumentando il tempo di attesa di un qubit in luogo del loro numero.
+Il guadagno si può spingere oltre con spin entangled. Se $N$ spin sono preparati in modo che le loro fasi si sommino, l’angolo cresce come $N\delta T$, e la frangia si restringe di $N$ volte invece che di $\sqrt{N}$. La stima della fase, nel modulo 5, sfrutta lo stesso principio, aumentando il tempo di attesa di un qubit in luogo del loro numero.
 ```
 
 ## Problema: Un giro per i neutroni {#neutroni}
