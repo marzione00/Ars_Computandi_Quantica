@@ -2,7 +2,7 @@
 titolo: Gruppi e aritmetica modulare
 obiettivo: Definire i gruppi a partire dall’aritmetica dei resti, dimostrare i teoremi di Lagrange e di Eulero e riconoscere la struttura comune agli algoritmi di Simon e di Shor.
 simbolo: periodo
-fonti: P. de Fermat, lettera a B. Frénicle de Bessy, 1640 | L. Euler, Theorematum quorundam ad numeros primos spectantium demonstratio, 1741 | L. Euler, Theoremata arithmetica nova methodo demonstrata, 1763 | J.-L. Lagrange, Réflexions sur la résolution algébrique des équations, 1770 | C. F. Gauss, Disquisitiones arithmeticae, 1801 | G. Lamé, Note sur la limite du nombre des divisions, 1844 | A. Cayley, On the Theory of Groups, 1854 | A. Yu. Kitaev, Quantum Measurements and the Abelian Stabilizer Problem, 1995 | M. Ettinger, P. Høyer, On Quantum Algorithms for Noncommutative Hidden Subgroups, 2000 | O. Regev, Quantum Computation and Lattice Problems, 2004 | J. J. O’Connor, E. F. Robertson, The Development of Group Theory, MacTutor | Zee, pp. 37–54, 64–66, 150–153 | Mermin, §§3.2–3.3, app. I, J
+fonti: P. de Fermat, lettera a B. Frénicle de Bessy, 1640 | L. Euler, Theorematum quorundam ad numeros primos spectantium demonstratio, 1741 | L. Euler, Theoremata arithmetica nova methodo demonstrata, 1763 | J.-L. Lagrange, Réflexions sur la résolution algébrique des équations, 1770 | C. F. Gauss, Disquisitiones arithmeticae, 1801 | G. Lamé, Note sur la limite du nombre des divisions, 1844 | A. Cayley, On the Theory of Groups, 1854 | J. Håstad, On Using RSA with Low Exponent in a Public Key Network, 1985 | A. Yu. Kitaev, Quantum Measurements and the Abelian Stabilizer Problem, 1995 | M. Ettinger, P. Høyer, On Quantum Algorithms for Noncommutative Hidden Subgroups, 2000 | O. Regev, Quantum Computation and Lattice Problems, 2004 | J. J. O’Connor, E. F. Robertson, The Development of Group Theory, MacTutor | Zee, pp. 37–54, 64–66, 150–153 | Mermin, §§3.2–3.3, app. I, J
 ---
 Nel 1640 Pierre de Fermat comunicò in una lettera, dichiarando di possederne la dimostrazione e omettendola, una proprietà delle potenze divise per un numero primo. Leonhard Euler ne presentò una prova nel 1736 e nel 1763 estese il risultato ai divisori composti. Carl Friedrich Gauss diede a questi studi una forma sistematica nelle *Disquisitiones arithmeticae* del 1801, dove introdusse il segno di congruenza che si usa ancora. Per oltre un secolo e mezzo l’argomento fu considerato privo di applicazioni; dal 1977 su di esso si fonda il cifrario RSA, e dal 1994 l’algoritmo quantistico che lo rende insicuro.
 
@@ -157,7 +157,7 @@ Per trovarlo si combinano due congruenze alla volta. I numeri con resto 23 modul
 
 $$m^3 = 1728, \quad m = 12.$$
 
-L’attacco fu descritto da Johan Håstad negli anni Ottanta. Esso lascia intatta la difficoltà di scomporre i moduli e colpisce l’impiego del cifrario, e per questo motivo ai messaggi si aggiungono sempre cifre casuali prima di elevarli a potenza.
+L’attacco era già noto quando Johan Håstad, nel 1985, ne dimostrò una forma generale, valida anche se a ogni messaggio si aggiunge un dato noto, come l’ora dell’invio. Esso lascia intatta la difficoltà di scomporre i moduli e colpisce l’impiego del cifrario, e per questo motivo ai messaggi si aggiungono sempre cifre casuali prima di elevarli a potenza.
 ```
 
 ## Problema: Una scelta favorevole su due {#favorevole}
