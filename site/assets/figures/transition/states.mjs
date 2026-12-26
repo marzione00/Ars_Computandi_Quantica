@@ -1,0 +1,97 @@
+// The state and the law of motion: a pendulum in its phase space, and a forecast that loses its digits.
+import { it } from '../../common/i18n.mjs';
+import { number } from '../../common/numbers.mjs';
+import { Scene } from '../engine/scene.mjs';
+import { along } from '../engine/space.mjs';
+import { gauge } from '../concepts/parts.mjs';
+import { between } from './plot.mjs';
+
+// ---- A pendulum of unit length and gravity: the energy is p²/2 − cos θ.
+export const energy = (angle, momentum) => momentum ** 2 / 2 - Math.cos(angle);
+const slope = (angle, energyOf) => Math.sqrt(Math.max(0, 2 * (energyOf + Math.cos(angle))));
+/** The line of the phase space where the energy has a value: closed below 1, open above. */
+function orbit(value) {
+  const reach = value < 1 ? Math.acos(-value) : Math.PI;
+  // Equal steps of an angle crowd the points where the pendulum turns back.
+  const angles = Array.from({ length: 61 }, (_, i) => -reach * Math.cos((Math.PI * i) / 60));
+  const upper = angles.map(angle => [angle, slope(angle, value)]);
+  return value < 1 ? [...upper, ...upper.toReversed().map(([a, p]) => [a, -p])] : upper;
+}
+export function pendulum() {
+  const scene = new Scene(it`Lo spazio delle fasi di un pendolo, con quattro traiettorie`);
+  scene.board([460, 300]);
+  const at = ([angle, momentum]) => [230 + angle * 66, 150 - momentum * 52, 0];
+  scene.wire([at([-Math.PI, 0]), at([Math.PI, 0])], 'axis');
+  scene.wire([at([0, -2.6]), at([0, 2.6])], 'axis');
+  const [slow, wide, limit, turning] = [-0.6, 0.5, 1, 1.9].map(orbit);
+  const colours = ['curve blue', 'curve blue', 'curve dashed', 'curve amber'];
+  [slow, wide, limit, turning].forEach((line, i) => scene.wire(line.map(at), colours[i]));
+  scene.wire(
+    limit.map(([a, p]) => at([a, -p])),
+    'curve dashed',
+  );
+  scene.plate(at([Math.PI, 0]), [36, 40], it`Angolo`);
+  scene.plate(at([0, -2.6]), [-50, 34], it`Quantità di moto`);
+  scene.plate(at(wide[30]), [70, -74], it`Oscillazioni`, 'blue');
+  scene.plate(at(turning[50]), [40, -40], it`Rotazioni`, 'amber');
+  const packet = scene.packet('teal');
+  const routes = [slow.slice(0, 1), slow, wide, turning];
+  const steps = [
+    it`Un punto del piano è uno stato: indica insieme l’angolo e la quantità di moto. Qui il pendolo è fermo nel punto di massima inclinazione.`,
+    it`La legge del moto assegna a ogni punto il successivo. Il pendolo che oscilla percorre una linea chiusa, sulla quale l’energia resta costante.`,
+    it`Con un’energia maggiore la linea chiusa è più ampia. Per ogni punto passa una sola traiettoria, e due traiettorie non si incontrano mai.`,
+    it`Oltre la linea tratteggiata il pendolo compie giri completi, e la traiettoria attraversa tutto il diagramma.`,
+  ];
+  function show(k, t) {
+    const [angle, momentum] = routes[k].length > 1 ? along(routes[k], t) : routes[k][0];
+    packet.place(at([angle, momentum]));
+  }
+  return { scene, steps, show };
+}
+
+// ---- The map that doubles a number between 0 and 1 and drops the whole part: written in base two, it drops a digit.
+const FIRST = '011010011010110100101';
+const SECOND = '011010011001101011010';
+const SEEN = 10;
+/** The window of digits after some steps, and how far apart the two numbers are there. */
+export function window(steps) {
+  const [a, b] = [FIRST, SECOND].map(digits => digits.slice(steps, steps + SEEN));
+  const value = digits => parseInt(digits, 2) / 2 ** SEEN;
+  return { a, b, apart: Math.abs(value(a) - value(b)) };
+}
+export function forecast() {
+  const scene = new Scene(
+    it`Due stati iniziali quasi uguali, scritti in base due, e la loro distanza dopo alcuni passi`,
+  );
+  scene.board([570, 210]);
+  const rows = [30, 94].map(y =>
+    Array.from({ length: SEEN }, (_, i) => ({
+      box: scene.box([20 + 40 * i, y, 0], [36, 46, 10]),
+      digit: scene.engrave([38 + 40 * i, y + 23, 10], '0', { size: 24, name: 'bright' }),
+    })),
+  );
+  const distance = gauge(scene, [490, 62], it`distanza`, { tall: 120 });
+  const stops = [0, 4, 8, 10];
+  const steps = [
+    it`Ogni passo raddoppia un numero compreso fra 0 e 1 e ne toglie la parte intera. I due stati iniziali hanno le prime dieci cifre uguali: con dieci cifre di precisione sono lo stesso stato.`,
+    it`In base due un passo elimina la prima cifra e ne porta alla luce una nuova. Dopo quattro passi le cifre che distinguono i due stati, in ambra, sono entrate nella finestra.`,
+    it`Dopo otto passi le cifre comuni sono due, e la distanza è ${number(window(8).apart, 2)}.`,
+    it`Dopo dieci passi delle cifre note all’inizio non ne rimane alcuna. La legge ha determinato ogni passaggio, e la previsione è diventata impossibile.`,
+  ];
+  function show(k, t) {
+    const seen = window(stops[t < 0.5 && k ? k - 1 : k]);
+    [seen.a, seen.b].forEach((digits, r) =>
+      [...digits].forEach((digit, i) => {
+        rows[r][i].digit.write(digit);
+        rows[r][i].box.colour(seen.a[i] === seen.b[i] ? 'blue' : 'amber');
+      }),
+    );
+    const apart = between(
+      stops.map(stop => window(stop).apart),
+      k,
+      t,
+    );
+    distance(apart, number(apart, 2), 'amber');
+  }
+  return { scene, steps, show };
+}

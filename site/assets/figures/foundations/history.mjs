@@ -42,8 +42,9 @@ const STAGES = [
 ];
 const [RUN, RISE, DEPTH] = [74, 20, 110];
 
-export function figure() {
-  const scene = new Scene(it`Sette tappe della storia del calcolo, dal 1936 al 2024`);
+/** A flight of steps, one for each stage: { year, colour, text }. */
+function flight(label, STAGES) {
+  const scene = new Scene(label);
   const width = RUN * STAGES.length;
   scene.board([DEPTH + 40, width + 40]);
   // The highest step is the farthest: the flight goes up towards the right of the drawing.
@@ -66,3 +67,49 @@ export function figure() {
   }
   return { scene, steps, show };
 }
+export const figure = () => flight(it`Sette tappe della storia del calcolo, dal 1936 al 2024`, STAGES);
+
+const PASSAGE = [
+  {
+    year: 1687,
+    colour: 'teal',
+    text: it`Newton formula le leggi del moto: lo stato presente di un sistema ne determina il futuro.`,
+  },
+  {
+    year: 1865,
+    colour: 'teal',
+    text: it`Maxwell descrive la luce come un campo, un ente esteso nello spazio e retto da equazioni proprie.`,
+  },
+  {
+    year: 1900,
+    colour: 'amber',
+    text: it`Planck deduce lo spettro del corpo nero contando elementi finiti di energia, e lascia aperto il loro significato.`,
+  },
+  {
+    year: 1913,
+    colour: 'amber',
+    text: it`Bohr attribuisce all’atomo stati stazionari, e fra l’uno e l’altro passaggi privi di descrizione.`,
+  },
+  {
+    year: 1925,
+    colour: 'blue',
+    text: it`Heisenberg, Born e Jordan costruiscono la meccanica delle matrici; pochi mesi dopo Schrödinger scrive l’equazione delle onde.`,
+  },
+  {
+    year: 1927,
+    colour: 'blue',
+    text: it`Heisenberg formula le relazioni di indeterminazione, Bohr la complementarità; a Bruxelles l’interpretazione resta controversa.`,
+  },
+  {
+    year: 1964,
+    colour: 'blue',
+    text: it`Bell trasforma una discussione sulla realtà e sulla località in una disuguaglianza che si può sottoporre a esperimento.`,
+  },
+  {
+    year: 1985,
+    colour: 'green',
+    text: it`Deutsch definisce il calcolatore quantistico universale: ciò che era apparso un limite diventa una risorsa.`,
+  },
+];
+export const passage = () =>
+  flight(it`Otto tappe del passaggio dalla fisica classica al calcolo quantistico`, PASSAGE);
