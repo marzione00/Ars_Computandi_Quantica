@@ -27,7 +27,7 @@ def read(page, where):
 def main():
     with serve() as base, chromium(locale='en-GB', reduced_motion='reduce') as context:
         page = watched(context, base)
-        for name in ('en/', 'en/credits.html'):
+        for name in ('en/', 'en/credits.html', 'en/bibliography.html'):
             page.goto(base + name)
             read(page, name)
         for place in ('', '#index', '#names'):

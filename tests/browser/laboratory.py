@@ -198,6 +198,7 @@ def phone(base):
         for address in (
             '',
             'crediti.html',
+            'bibliografia.html',
             'glossario.html',
             'lab.html?modulo=5&lezione=02-periodo',
             'lab.html?modulo=7&esperimento=bb84',

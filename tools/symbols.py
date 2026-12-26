@@ -362,6 +362,19 @@ def fotone():
     return s
 
 
+def biblioteca():
+    s = Scene(centre=(32, 44))
+    # A shelf seen from the front corner, with books of different heights and one that comes out.
+    s.box(-20, -10, -3, 40, 20, 3, top=LOW)
+    books = ((-19, 7, 24, MID, DARK), (-11, 6, 30, HIGH, LOW), (-4, 7, 21, AMBER, LOW), (4, 6, 28, MID, DARK))
+    for x, w, h, top, right in books:
+        s.box(x, -8, 0, w, 15, h, top=top, left=HIGH if top != AMBER else AMBER, right=right)
+        s.line((x + 1.4, 7, h - 5), (x + w - 1.4, 7, h - 5))
+    s.box(11, -4, 0, 7, 15, 25, top=LIT, left=MID, right=LOW)
+    s.line((12.4, 11, 20), (16.6, 11, 20))
+    return s
+
+
 def glossario():
     s = Scene(centre=(32, 40))
     # A thick book, with three markers that come out of its pages.
@@ -571,6 +584,7 @@ NAMES = [
     'orologio',
     'equazioni',
     'glossario',
+    'biblioteca',
 ]
 
 

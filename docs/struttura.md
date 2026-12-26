@@ -19,7 +19,7 @@ Come si modifica il progetto è spiegato in [Sviluppo](sviluppo.md).
 ## Il sito
 
 ```
-site/*.html             le pagine: scelta del modulo (index), laboratorio (lab), licenza e crediti
+site/*.html             le pagine: scelta del modulo (index), laboratorio (lab), glossario, bibliografia, licenza e crediti
 site/en/                le stesse pagine in inglese, scritte da uno strumento
 site/content/it/, en/   lessons/, una cartella per modulo; examples/, un file per modulo; la guida
 site/assets/            il codice delle pagine
@@ -33,14 +33,14 @@ Il codice è diviso in sei parti. Ognuna conosce soltanto quelle elencate dopo d
 |---|---|---|
 | `lab/` | il laboratorio | `figures/`, `circuit/`, `common/` |
 | `glossary/` | glossario e indici | `figures/`, `circuit/`, `common/` |
-| `home/` | pagina di ingresso | `figures/`, `circuit/`, `common/` |
+| `home/` | pagina di ingresso, stile delle pagine di solo testo | `figures/`, `circuit/`, `common/` |
 | `figures/` | le figure animate delle lezioni e del glossario | `common/` |
 | `circuit/` | linguaggio, simulatore, disegno del circuito | `common/` |
 | `common/` | ciò che serve a tutte le pagine | nient’altro |
 
 ### `common/`
 
-Lingue (`i18n.mjs`, `texts-en.mjs`), elementi della pagina (`dom.mjs`), numeri scritti nella lingua della pagina (`numbers.mjs`), testi delle lezioni (`markdown.mjs`, `math.mjs`), uso senza rete (`offline.mjs`), regola sui testi pericolosi (`guard.js`), colori e caratteri (`theme.css`, `fonts.css`).
+Lingue (`i18n.mjs`, `texts-en.mjs`), elementi della pagina (`dom.mjs`), numeri scritti nella lingua della pagina (`numbers.mjs`), testi delle lezioni (`markdown.mjs`, `math.mjs`), uso senza rete (`offline.mjs`), regola sui testi pericolosi (`guard.js`), regola sulle pagine che possono mostrare il laboratorio (`portal.mjs`), colori e caratteri (`theme.css`, `fonts.css`).
 
 ### `circuit/`
 

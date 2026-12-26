@@ -2,9 +2,15 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
-## 1.8.1
+## 1.9.0
 
 Controllo delle fonti storiche nei moduli da 0 a 8 e nella parte «Origini». Corretti sette passi: Rutherford nel 1911 lasciò indeterminato il segno della carica centrale dell’atomo; il nome di meccanica statistica risale a una comunicazione di Gibbs del 1884, e il trattato è del 1902; Feynman espose la propria osservazione nel 1981 e la pubblicò l’anno seguente; Shor trovò l’algoritmo per la fattorizzazione nella settimana in cui espose in un seminario quello per i logaritmi discreti; lo scritto di Peirce del 1880 fu pubblicato nel 1933; il termine qubit nacque in una conversazione fra Schumacher e Wootters, e l’articolo che lo contiene fu consegnato nel 1993; il cifrario a blocco monouso era già stato descritto da Frank Miller nel 1882. Aggiornato il primato di fattorizzazione, che dal settembre 2026 riguarda un numero di 896 bit.
+
+Una pagina nuova, «Bibliografia ragionata», nelle due lingue: 77 opere divise secondo le parti del sito, nell’ordine di lettura consigliato, ciascuna con il contenuto, il motivo della scelta e i rinvii alle lezioni. In testa alla pagina gli anni di pubblicazione distinguono fonti primarie, studi storici e manuali. Vi conducono la pagina di ingresso, il piè di pagina e le fonti di ogni lezione.
+
+## 1.8.1
+
+Il laboratorio si apre anche nella finestra del sito dell’autore, Topological Manifolds, dalla quale si torna al sito senza perdere il punto di partenza. Dentro ogni altra pagina continua a non avviarsi: `site/assets/common/portal.mjs` interroga i due soli indirizzi di quel sito e controlla l’origine della risposta.
 
 ## 1.8.0
 

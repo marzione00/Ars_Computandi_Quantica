@@ -11,6 +11,7 @@ export const PAGES = {
   'lab.html': 'en/lab.html',
   'crediti.html': 'en/credits.html',
   'glossario.html': 'en/glossary.html',
+  'bibliografia.html': 'en/bibliography.html',
 };
 const INLINE = /^<\/?(?:a|strong|em|code|kbd|span|b|i|abbr|br|time|var|small)\b/;
 const READ = /\b(aria-label|title|alt|placeholder|content|label)="([^"]*)"/g;
@@ -119,7 +120,9 @@ export function translate(html, page, words, missing = new Set()) {
     .replace(/\b(href|src)="(assets\/[^"]*)"/g, '$1="../$2"')
     .replaceAll('href="crediti.html"', 'href="credits.html"')
     .replaceAll('href="glossario.html"', 'href="glossary.html"')
+    .replaceAll('href="bibliografia.html"', 'href="bibliography.html"')
     .replaceAll('lab.html?modulo=', 'lab.html?module=')
+    .replaceAll('&amp;lezione=', '&amp;lesson=')
     .replaceAll('&amp;sezione=', '&amp;section=')
     .replaceAll('&amp;esperimento=', '&amp;experiment=')
     .replaceAll('/deed.it"', '/deed.en"')

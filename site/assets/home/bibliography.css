@@ -1,0 +1,200 @@
+/* The page of the annotated bibliography: the years of the works, then the works of each part. */
+.bibliography {
+  max-width: 1000px;
+}
+.bibliography h1 {
+  font-size: clamp(2rem, 5vw, 2.9rem);
+}
+.bibliography .lead {
+  max-width: 78ch;
+  margin-top: 12px;
+}
+
+/* The years: a row for each part, which leads to its works. */
+.years {
+  margin-top: 26px;
+  padding: 14px 18px 12px;
+  background: var(--surface);
+  border: 1px solid var(--line-2);
+}
+.years nav a {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  min-height: 32px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.years nav a:hover {
+  color: var(--accent);
+  background: var(--raised);
+}
+.years svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.years .line {
+  stroke: var(--line);
+}
+.years circle,
+.years .studio,
+.years .manuale {
+  stroke: var(--surface);
+  stroke-width: 1;
+}
+.years circle {
+  fill: var(--accent);
+}
+.years path.studio {
+  fill: var(--second);
+}
+.years path.manuale {
+  fill: var(--good);
+}
+.years .axis {
+  box-sizing: border-box;
+  padding-left: 164px;
+  overflow: visible;
+}
+.axis path {
+  stroke: var(--line-3);
+}
+.axis text {
+  font: 10px var(--mono);
+  fill: var(--muted);
+  text-anchor: middle;
+}
+.years figcaption {
+  max-width: 84ch;
+  margin-top: 10px;
+  font-size: 0.92rem;
+  color: var(--soft);
+}
+
+/* The three kinds, with the mark that they have among the years. */
+figcaption span,
+.works .kind {
+  white-space: nowrap;
+}
+figcaption span::before,
+.works .kind::before {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+figcaption .studio::before,
+.works [data-kind='studio'] .kind::before {
+  background: var(--second);
+  border-radius: 0;
+  transform: rotate(45deg) scale(0.86);
+}
+figcaption .manuale::before,
+.works [data-kind='manuale'] .kind::before {
+  background: var(--good);
+  border-radius: 0;
+}
+
+figcaption span::before {
+  margin-left: 3px;
+}
+
+/* The works of a part. */
+.works {
+  margin-top: 46px;
+  scroll-margin-top: 16px;
+}
+.works h2 {
+  font-size: 1.7rem;
+}
+.works h2 a {
+  color: var(--bright);
+  text-decoration: none;
+}
+.works h2 a:hover {
+  color: var(--accent);
+}
+.works .about {
+  max-width: 78ch;
+  margin-top: 8px;
+  color: var(--soft);
+}
+.works ol {
+  list-style: none;
+  margin-top: 16px;
+  padding: 0;
+  border-top: 1px solid var(--line-2);
+}
+.works li {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 14px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 16px;
+}
+.works .year {
+  font: 600 1.5rem/1.1 var(--title);
+  color: var(--bright);
+}
+.works .kind {
+  margin-top: 6px;
+  font-size: 0.86rem;
+  line-height: 1.4;
+  color: var(--soft);
+  white-space: normal;
+}
+.works .work {
+  max-width: 78ch;
+  overflow-wrap: anywhere;
+  color: var(--bright);
+}
+.works .work + p {
+  max-width: 78ch;
+  margin-top: 6px;
+  line-height: 1.62;
+}
+.works .where {
+  margin-top: 6px;
+  font-size: 0.92rem;
+  color: var(--soft);
+}
+.works .where a {
+  display: inline-block;
+  padding: 2px 0;
+}
+@media (max-width: 700px) {
+  .years {
+    padding: 12px;
+  }
+  .years nav a {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding: 4px 0;
+  }
+  .years .axis {
+    padding-left: 0;
+  }
+  .axis text {
+    font-size: 15px;
+  }
+  .works li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .works li > div:first-child {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+}
+@media print {
+  .works li {
+    break-inside: avoid;
+  }
+}

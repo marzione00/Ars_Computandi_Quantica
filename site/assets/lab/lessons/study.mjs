@@ -13,6 +13,7 @@ import { readLesson } from './read.mjs';
 
 const CONTENT = new URL(`../../../content/${LANG}/`, import.meta.url);
 const GLOSSARY = both('glossario.html', 'glossary.html');
+const BIBLIOGRAPHY = both('bibliografia.html', 'bibliography.html');
 const SHOWN = 8; // results listed under an example
 async function load(path) {
   const answer = await fetch(new URL(path, CONTENT));
@@ -242,6 +243,11 @@ export class Study {
         {},
         slide ? el('li', {}, external(`${module.pdf}#page=${slide}`, pages)) : null,
         fonti.map(one => el('li', {}, one)),
+      ),
+      el(
+        'p',
+        {},
+        el('a', { href: `${BIBLIOGRAPHY}#parte-${module.id}` }, it`Le opere da leggere per questa parte`),
       ),
     );
   }

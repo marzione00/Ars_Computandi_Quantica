@@ -2347,6 +2347,7 @@ export default {
   'Prosegui con {0}: {1}': 'Continue with {0}: {1}',
   'Slide del modulo {0}, da pagina {1}': 'Slides of module {0}, from page {1} (in Italian)',
   Fonti: 'Sources',
+  'Le opere da leggere per questa parte': 'The works to read for this part',
   'Apri l’esperimento': 'Open the experiment',
   'Circuito {0}': 'Circuit {0}',
   Esegui: 'Run',

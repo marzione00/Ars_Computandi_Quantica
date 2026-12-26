@@ -1,4 +1,4 @@
-# Ars Computandi Quantica 1.8.1
+# Ars Computandi Quantica 1.9.0
 
 **Sito: <https://marzione00.github.io/Ars_Computandi_Quantica/>** · **In English: <https://marzione00.github.io/Ars_Computandi_Quantica/en/>**
 

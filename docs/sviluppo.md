@@ -29,13 +29,14 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory site
 | `python3 tools/check.py --browser` | anche le prove in Chromium, pochi minuti |
 | `python3 tools/check.py --browser laboratory offline` | soltanto le prove indicate |
 
-`npm run refresh` chiama cinque strumenti, che si possono usare anche da soli.
+`npm run refresh` chiama sei strumenti, che si possono usare anche da soli.
 
 | Strumento | Effetto |
 |---|---|
 | `node tools/translations.mjs` | mette in ordine `texts-en.mjs`, toglie le traduzioni inutili, elenca quelle che mancano |
 | `node tools/lesson_index.mjs` | ricava dalle intestazioni gli indici delle lezioni, nelle due lingue |
 | `node tools/glossary_index.mjs` | ricava dalle lezioni l’indice analitico e l’indice dei nomi |
+| `node tools/bibliography.mjs` | ridisegna gli anni delle opere in testa a `bibliografia.html`, letti dall’elenco |
 | `node tools/english_pages.mjs` | riscrive le pagine in inglese; si ferma se una frase non ha traduzione |
 | `python3 tools/verify_release.py --refresh` | riscrive `site/SHA256SUMS`, gli attributi `integrity` e la tabella in fondo a `site/sw.js` |
 
@@ -48,6 +49,8 @@ L’ultimo passaggio serve dopo **ogni** modifica a `site/`: senza, il browser r
 **Una pagina.** Si corregge quella italiana, poi la traduzione in `tools/english_pages.json`, poi `npm run refresh`. Le pagine non contengono né script né stili nel testo: la politica di sicurezza li rifiuta.
 
 **Una lezione o un esempio.** Si corregge in `site/content/it/` e nella copia inglese: [Scrivere le lezioni](scrivere-le-lezioni.md).
+
+**Un’opera della bibliografia.** Si aggiunge a `site/bibliografia.html`, con anno e genere (`fonte`, `studio`, `manuale`) negli attributi `data-year` e `data-kind`, e si traduce in `tools/english_pages.json`. Una prova controlla che l’opera sia fra le fonti delle lezioni a cui rinvia, e che il numero scritto nella pagina di ingresso sia giusto.
 
 **Una voce del glossario.** Si scrive in `glossario.md`, nelle due lingue, e si aggiungono le forme da cercare in `tools/glossary_terms.json`: [Scrivere le lezioni](scrivere-le-lezioni.md#glossario-e-indici).
 

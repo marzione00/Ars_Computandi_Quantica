@@ -1,0 +1,802 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types default">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="author" content="Marzio De Corato">
+  <meta name="theme-color" content="#090b0d">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="Le opere da leggere accanto a ogni parte di Ars Computandi Quantica, con il motivo per cui leggerle.">
+  <title>Bibliografia ragionata · Ars Computandi Quantica</title>
+  <link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+  <link rel="alternate" hreflang="it" href="bibliografia.html">
+  <link rel="alternate" hreflang="en" href="en/bibliography.html">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/images/mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/images/icon-192.png">
+  <script src="assets/common/guard.js" integrity="sha384-6QuerTVsMJKXvNb6e+3UdRvF0+sxmsR5MUZ0dir5NWIRSVXd/u8xlvcEl/WrARDh"></script>
+  <script src="assets/common/theme.js" integrity="sha384-1nfH/WyuoRvaSjlDT1fGQgypmnRkNr7MwjqCb/nhmkMZWTzXLtPQAvfLN6Jr3dBW"></script>
+  <link rel="stylesheet" href="assets/common/fonts.css" integrity="sha384-lpte+PTY+Nt5Yv5vy5i+mTWIO5snPvXskX5ytbNUFxwbEVGTUvB8DbX6SncJs/L4">
+  <link rel="stylesheet" href="assets/common/theme.css" integrity="sha384-qdgHLXiRRJqx1plcEyjEas8jSLr+7ckRy36FjPOFGizCc47g+THdOjpi80tqquHE">
+  <link rel="stylesheet" href="assets/home/home.css" integrity="sha384-VS9PNuP24ACZyUEng0Z6FPyEeaf2v4Rn7hQsq4qYsEFYNGV4DVnEpzzqkHkyAa32">
+  <link rel="stylesheet" href="assets/home/bibliography.css" integrity="sha384-vhrh1plH7QIZuK+/Pu3HKCUZY7oVvdxSxjfORNzrxI//X+dsBIc3IGRelmrImB2E">
+  <link rel="stylesheet" href="assets/common/signature.css" integrity="sha384-guZVAOyggjtl2LFOGXcDCh9Mp18et0HDa8tk9fG6ED1epLk64dI9HRleKAD5qxK8">
+  <script type="module" src="assets/common/theme-page.mjs" integrity="sha384-2GyiOfPtm/f9jEKTBOFEGmySBpX6JfdD2lk06wdigs6fmBRIu1YmTIHDmoAAuEq0"></script>
+  <script defer src="assets/common/background.js" integrity="sha384-zL2G4HrGCJTETnnxLufbVHgtmgnlurR+OLeJl7WksUqdw3XbfYzbOU2SMWj3xjCV"></script>
+</head>
+<body>
+  <a class="skip" href="#testo">Vai al testo</a>
+  <header class="top">
+    <a class="brand" href="./">
+      <img src="assets/images/mark.svg" width="32" height="32" alt="">
+      <span>Ars <strong>Computandi Quantica</strong></span>
+    </a>
+    <nav class="modules" aria-label="Moduli">
+      <div class="group" role="group" aria-label="Premesse">
+        <span aria-hidden="true">Premesse</span>
+        <a href="lab.html?modulo=0">Fondamenti</a>
+        <a href="lab.html?modulo=fisica">Origini</a>
+      </div>
+      <div class="group" role="group" aria-label="Teoria">
+        <span aria-hidden="true">Teoria</span>
+        <a href="lab.html?modulo=algebra">Algebra</a>
+        <a href="lab.html?modulo=meccanica">Meccanica</a>
+      </div>
+      <div class="group" role="group" aria-label="Calcolo quantistico">
+        <span aria-hidden="true">Calcolo quantistico</span>
+        <a href="lab.html?modulo=1">Fenomeni</a>
+        <a href="lab.html?modulo=2">Matematica</a>
+        <a href="lab.html?modulo=3">Circuiti</a>
+        <a href="lab.html?modulo=4">Stringhe nascoste</a>
+        <a href="lab.html?modulo=5">Fourier e Shor</a>
+        <a href="lab.html?modulo=6">Grover</a>
+        <a href="lab.html?modulo=7">Protocolli</a>
+        <a href="lab.html?modulo=8">Post-quantum</a>
+      </div>
+    </nav>
+    <a class="tongue" id="tongue" href="en/bibliography.html" hreflang="en" lang="en" title="English">EN</a>
+    <button type="button" id="theme" class="quiet">Tema chiaro</button>
+  </header>
+  <main class="page bibliography" id="testo">
+    <h1>Bibliografia ragionata</h1>
+    <p class="lead">Questa bibliografia sceglie le opere che conviene leggere per esteso, quasi tutte citate nelle lezioni, e di ciascuna indica il contenuto e il motivo della scelta. Entro ogni parte le opere sono disposte nell’ordine di lettura consigliato; le fonti complete si trovano al termine di ogni lezione.</p>
+    <figure class="years">
+      <nav aria-label="Parti della bibliografia">
+        <a href="#generali"><span>Generali</span><svg class="strip" viewBox="0 0 540 26" aria-hidden="true"><path class="line" d="M0 13H540"/><path class="manuale" d="M406 9h8v8h-8z"/><path class="manuale" d="M430 3h8v8h-8z"/><path class="manuale" d="M434 15h8v8h-8z"/><path class="manuale" d="M474 9h8v8h-8z"/></svg></a>
+        <a href="#parte-0"><span>Fondamenti</span><svg class="strip" viewBox="0 0 540 26" aria-hidden="true"><path class="line" d="M0 13H540"/><circle class="fonte" cx="154" cy="13" r="4"/><circle class="fonte" cx="202" cy="13" r="4"/><circle class="fonte" cx="254" cy="13" r="4"/><circle class="fonte" cx="294" cy="13" r="4"/><path class="manuale" d="M442 9h8v8h-8z"/></svg></a>
+        <a href="#parte-fisica"><span>Origini</span><svg class="strip" viewBox="0 0 540 26" aria-hidden="true"><path class="line" d="M0 13H540"/><circle class="fonte" cx="30" cy="13" r="4"/><circle class="fonte" cx="110" cy="7" r="4"/><circle class="fonte" cx="114" cy="19" r="4"/><circle class="fonte" cx="266" cy="13" r="4"/><path class="studio" d="M322 8l5 5l-5 5l-5-5z"/><path class="studio" d="M390 8l5 5l-5 5l-5-5z"/><path class="studio" d="M414 8l5 5l-5 5l-5-5z"/><path class="studio" d="M426 8l5 5l-5 5l-5-5z"/><path class="studio" d="M446 8l5 5l-5 5l-5-5z"/></svg></a>
+        <a href="#parte-algebra"><span>Algebra</span><svg class="strip" viewBox="0 0 540 26" aria-hidden="true"><path class="line" d="M0 13H540"/><circle class="fonte" cx="166" cy="13" r="4"/><path class="studio" d="M310 8l5 5l-5 5l-5-5z"/><path class="studio" d="M382 8l5 5l-5 5l-5-5z"/><path class="studio" d="M390 8l5 5l-5 5l-5-5z"/><path class="manuale" d="M418 9h8v8h-8z"/><path class="studio" d="M442 8l5 5l-5 5l-5-5z"/><path class="manuale" d="M470 3h8v8h-8z"/><path class="manuale" d="M470 15h8v8h-8z"/></svg></a>
+        <a href="#parte-meccanica"><span>Meccanica</span><svg class="strip" viewBox="0 0 540 26" aria-hidden="true"><path class="line" d="M0 13H540"/><circle class="fonte" cx="130" cy="13" r="4"/><circle class="fonte" cx="202" cy="13" r="4"/><circle class="fonte" cx="238" cy="7" r="4"/><circle class="fonte" cx="238" cy="19" r="4"/><circle class="fonte" cx="278" cy="13" r="4"/><path class="studio" d="M418 8l5 5l-5 5l-5-5z"/><path class="studio" d="M446 8l5 5l-5 5l-5-5z"/><path class="manuale" d="M494 9h8v8h-8z"/></svg></a>
+        <a href="#parte-1"><span>Fenomeni</span><svg class="strip" viewBox="0 0 540 26" aria-hidden="true"><path class="line" d="M0 13H540"/><circle class="fonte" cx="314" cy="13" r="4"/><path class="manuale" d="M370 9h8v8h-8z"/><circle class="fonte" cx="390" cy="7" r="4"/><circle class="fonte" cx="394" cy="19" r="4"/><path class="manuale" d="M406 9h8v8h-8z"/></svg></a>
+        <a href="#parte-2"><span>Matematica</span><svg class="strip" viewBox="0 0 540 26" aria-hidden="true"><path class="line" d="M0 13H540"/><circle class="fonte" cx="98" cy="13" r="4"/><circle class="fonte" cx="126" cy="13" r="4"/><circle class="fonte" cx="138" cy="13" r="4"/><circle class="fonte" cx="150" cy="13" r="4"/><circle class="fonte" cx="338" cy="13" r="4"/></svg></a>
+        <a href="#parte-3"><span>Circuiti</span><svg class="strip" viewBox="0 0 540 26" aria-hidden="true"><path class="line" d="M0 13H540"/><circle class="fonte" cx="302" cy="13" r="4"/><circle class="fonte" cx="350" cy="13" r="4"/><circle class="fonte" cx="378" cy="13" r="4"/><circle class="fonte" cx="390" cy="13" r="4"/><path class="manuale" d="M398 9h8v8h-8z"/></svg></a>
+        <a href="#parte-4"><span>Stringhe nascoste</span><svg class="strip" viewBox="0 0 540 26" aria-hidden="true"><path class="line" d="M0 13H540"/><circle class="fonte" cx="310" cy="13" r="4"/><circle class="fonte" cx="366" cy="13" r="4"/><circle class="fonte" cx="398" cy="7" r="4"/><circle class="fonte" cx="398" cy="19" r="4"/><circle class="fonte" cx="474" cy="13" r="4"/></svg></a>
+        <a href="#parte-5"><span>Fourier e Shor</span><svg class="strip" viewBox="0 0 540 26" aria-hidden="true"><path class="line" d="M0 13H540"/><path class="manuale" d="M158 9h8v8h-8z"/><circle class="fonte" cx="322" cy="13" r="4"/><path class="studio" d="M350 8l5 5l-5 5l-5-5z"/><circle class="fonte" cx="398" cy="13" r="4"/><path class="studio" d="M498 8l5 5l-5 5l-5-5z"/><circle class="fonte" cx="510" cy="13" r="4"/></svg></a>
+        <a href="#parte-6"><span>Grover</span><svg class="strip" viewBox="0 0 540 26" aria-hidden="true"><path class="line" d="M0 13H540"/><circle class="fonte" cx="398" cy="5" r="4"/><circle class="fonte" cx="398" cy="13" r="4"/><circle class="fonte" cx="402" cy="21" r="4"/><circle class="fonte" cx="406" cy="5" r="4"/><circle class="fonte" cx="418" cy="13" r="4"/></svg></a>
+        <a href="#parte-7"><span>Protocolli</span><svg class="strip" viewBox="0 0 540 26" aria-hidden="true"><path class="line" d="M0 13H540"/><circle class="fonte" cx="342" cy="7" r="4"/><circle class="fonte" cx="346" cy="19" r="4"/><circle class="fonte" cx="382" cy="13" r="4"/><circle class="fonte" cx="390" cy="13" r="4"/><path class="manuale" d="M394 9h8v8h-8z"/><path class="studio" d="M430 8l5 5l-5 5l-5-5z"/></svg></a>
+        <a href="#parte-8"><span>Post-quantum</span><svg class="strip" viewBox="0 0 540 26" aria-hidden="true"><path class="line" d="M0 13H540"/><circle class="fonte" cx="394" cy="13" r="4"/><circle class="fonte" cx="430" cy="13" r="4"/><path class="manuale" d="M442 9h8v8h-8z"/><circle class="fonte" cx="486" cy="13" r="4"/><circle class="fonte" cx="506" cy="13" r="4"/><circle class="fonte" cx="514" cy="13" r="4"/></svg></a>
+      </nav>
+      <svg class="axis" viewBox="0 0 540 24" aria-hidden="true"><path d="M10 0v5"/><text x="10" y="19">1900</text><path d="M90 0v5"/><text x="90" y="19">1920</text><path d="M170 0v5"/><text x="170" y="19">1940</text><path d="M250 0v5"/><text x="250" y="19">1960</text><path d="M330 0v5"/><text x="330" y="19">1980</text><path d="M410 0v5"/><text x="410" y="19">2000</text><path d="M490 0v5"/><text x="490" y="19">2020</text></svg>
+      <figcaption>Le opere di ogni parte secondo l’anno di pubblicazione, dal 1900 al 2030. Il disco indica una <span class="fonte">fonte primaria</span>, il rombo uno <span class="studio">studio storico o filosofico</span>, il quadrato un <span class="manuale">manuale o una rassegna</span>.</figcaption>
+    </figure>
+    <p class="note">Il titolo conduce alla pagina dell’editore o dell’archivio, dove il testo può essere riservato agli abbonati; il collegamento al testo libero compare quando gli autori hanno depositato una versione accessibile a tutti.</p>
+    <section class="works" id="generali">
+      <h2>Opere generali</h2>
+      <p class="about">Quattro trattati accompagnano l’intero percorso e si distinguono per il punto di vista: il primo è rivolto agli informatici, il secondo copre l’intera disciplina, gli altri due approfondiscono la teoria dell’informazione e gli esperimenti.</p>
+      <ol>
+        <li id="mermin-2007" data-year="2007" data-kind="manuale">
+          <div><p class="year">2007</p><p class="kind">Manuale o rassegna</p></div>
+          <div>
+            <p class="work">N. D. Mermin, <a href="https://doi.org/10.1017/CBO9780511813870"><em>Quantum Computer Science: An Introduction</em></a>, Cambridge University Press, 2007.</p>
+            <p>Introduce il calcolo quantistico a partire dai bit classici, per lettori che conoscono l’algebra lineare e nessuna nozione di fisica. Gli algoritmi di Deutsch, Simon, Shor e Grover vi sono derivati per esteso, e l’esposizione è la più vicina a quella dei moduli da 3 a 7, che vi rinviano in quasi tutte le lezioni.</p>
+            <p class="where">Lezioni <a href="lab.html?modulo=3&amp;lezione=03-deutsch" title="Gli algoritmi di Deutsch e di Deutsch–Jozsa">3.3</a>, <a href="lab.html?modulo=4&amp;lezione=03-simon" title="L’algoritmo di Simon">4.3</a>, <a href="lab.html?modulo=5&amp;lezione=02-periodo" title="La ricerca del periodo">5.2</a>, <a href="lab.html?modulo=6&amp;lezione=02-rotazione" title="Geometria e limiti della ricerca quantistica">6.2</a></p>
+          </div>
+        </li>
+        <li id="nielsen-2000" data-year="2000" data-kind="manuale">
+          <div><p class="year">2000</p><p class="kind">Manuale o rassegna</p></div>
+          <div>
+            <p class="work">M. A. Nielsen, I. L. Chuang, <a href="https://doi.org/10.1017/CBO9780511976667"><em>Quantum Computation and Quantum Information</em></a>, Cambridge University Press, 2000; edizione del decennale 2010.</p>
+            <p>È il manuale di riferimento della disciplina e riunisce calcolo, realizzazioni fisiche, correzione degli errori e teoria dell’informazione. La trattazione precede gli sviluppi sperimentali degli ultimi vent’anni, mentre le parti teoriche restano valide. Le lezioni non lo citano, e se ne consiglia la lettura dopo il modulo 3 a chi voglia una seconda esposizione completa.</p>
+          </div>
+        </li>
+        <li id="wilde-2017" data-year="2017" data-kind="manuale">
+          <div><p class="year">2017</p><p class="kind">Manuale o rassegna</p></div>
+          <div>
+            <p class="work">M. M. Wilde, <a href="https://doi.org/10.1017/9781316809976"><em>Quantum Information Theory</em></a>, 2ª ed., Cambridge University Press, 2017.</p>
+            <p>Svolge per il caso quantistico il programma che Shannon aveva svolto per quello classico: entropie, compressione, capacità dei canali. I primi capitoli riprendono stati, misure e matrici densità con una notazione prossima a quella delle lezioni; i successivi richiedono familiarità con la probabilità.</p>
+            <p class="where">Lezioni <a href="lab.html?modulo=0&amp;lezione=05-informazione" title="Informazione e segretezza">0.5</a>, <a href="lab.html?modulo=algebra&amp;lezione=09-tensori" title="Prodotto tensoriale">A.9</a>, <a href="lab.html?modulo=algebra&amp;lezione=10-densita" title="Matrici densità">A.10</a>, <a href="lab.html?modulo=7&amp;lezione=02-superdensa" title="La codifica superdensa">7.2</a></p>
+          </div>
+        </li>
+        <li id="haroche-2006" data-year="2006" data-kind="manuale">
+          <div><p class="year">2006</p><p class="kind">Manuale o rassegna</p></div>
+          <div>
+            <p class="work">S. Haroche, J.-M. Raimond, <a href="https://doi.org/10.1093/acprof:oso/9780198509141.001.0001"><em>Exploring the Quantum: Atoms, Cavities, and Photons</em></a>, Oxford University Press, 2006.</p>
+            <p>Espone la meccanica dei sistemi a due stati attraverso gli esperimenti su singoli atomi e fotoni in cavità, compiuti in gran parte dagli stessi autori. È la fonte principale del modulo 1 per la misura, l’entanglement con l’ambiente e la decoerenza, e presuppone un corso di meccanica quantistica.</p>
+            <p class="where">Lezioni <a href="lab.html?modulo=1&amp;lezione=02-qubit" title="Il qubit e la sfera di Bloch">1.2</a>, <a href="lab.html?modulo=1&amp;lezione=03-realizzazione" title="La realizzazione fisica dei qubit">1.3</a>, <a href="lab.html?modulo=1&amp;lezione=04-ambiente" title="L’ambiente e la decoerenza">1.4</a>, <a href="lab.html?modulo=meccanica&amp;lezione=09-postulati" title="I postulati">M.9</a></p>
+          </div>
+        </li>
+      </ol>
+    </section>
+    <section class="works" id="parte-0">
+      <p class="eyebrow">Modulo 0</p>
+      <h2><a href="lab.html?modulo=0">I fondamenti classici</a></h2>
+      <p class="about">Le quattro fonti definiscono, nell’ordine, il calcolo, l’informazione, il costo fisico di un’operazione logica e la difficoltà di un problema. Il manuale che chiude l’elenco ne dà la sistemazione odierna.</p>
+      <ol>
+        <li id="turing-1936" data-year="1936" data-kind="fonte">
+          <div><p class="year">1936</p><p class="kind">Fonte primaria</p></div>
+          <div>
+            <p class="work">A. M. Turing, <a href="https://doi.org/10.1112/plms/s2-42.1.230"><em>On Computable Numbers, with an Application to the Entscheidungsproblem</em></a>, Proceedings of the London Mathematical Society, s. 2, 42, 1936–1937, 230–265.</p>
+            <p>Definisce la macchina che porta il nome dell’autore, costruisce quella universale e ne ricava l’indecidibilità del problema posto da Hilbert. I primi paragrafi si leggono senza preparazione specifica; il nono contiene l’argomento con cui Turing giustifica la definizione, analizzando i gesti di una persona che calcola.</p>
+            <p class="where">Lezioni <a href="lab.html?modulo=0&amp;lezione=01-decisione" title="Il calcolo come problema matematico">0.1</a>, <a href="lab.html?modulo=4&amp;lezione=01-oracoli" title="Oracoli, interrogazioni e complessità">4.1</a>, <a href="lab.html?modulo=8&amp;lezione=04-conclusione" title="La tesi di Church–Turing alla luce del percorso">8.4</a></p>
+          </div>
+        </li>
+        <li id="shannon-1948" data-year="1948" data-kind="fonte">
+          <div><p class="year">1948</p><p class="kind">Fonte primaria</p></div>
+          <div>
+            <p class="work">C. E. Shannon, <a href="https://doi.org/10.1002/j.1538-7305.1948.tb01338.x"><em>A Mathematical Theory of Communication</em></a>, Bell System Technical Journal 27, 1948, 379–423, 623–656.</p>
+            <p>Introduce l’entropia come misura dell’informazione e dimostra i due teoremi sulla compressione e sulla trasmissione in presenza di rumore. La prima parte, dedicata alle sorgenti discrete, basta a seguire la lezione 0.5 e il confronto con l’entropia di von Neumann.</p>
+            <p class="where">Lezione <a href="lab.html?modulo=0&amp;lezione=05-informazione" title="Informazione e segretezza">0.5</a></p>
+          </div>
+        </li>
+        <li id="landauer-1961" data-year="1961" data-kind="fonte">
+          <div><p class="year">1961</p><p class="kind">Fonte primaria</p></div>
+          <div>
+            <p class="work">R. Landauer, <a href="https://doi.org/10.1147/rd.53.0183"><em>Irreversibility and Heat Generation in the Computing Process</em></a>, IBM Journal of Research and Development 5, 1961, 183–191.</p>
+            <p>Associa alla cancellazione di un bit una quantità minima di calore e collega così l’irreversibilità logica a quella termodinamica. È il punto di partenza degli studi sul calcolo reversibile, dai quali discende la forma dei circuiti quantistici.</p>
+            <p class="where">Lezioni <a href="lab.html?modulo=0&amp;lezione=03-circuiti" title="Circuiti booleani, energia e reversibilità">0.3</a>, <a href="lab.html?modulo=fisica&amp;lezione=03-probabilita" title="La probabilità come ignoranza">O.3</a>, <a href="lab.html?modulo=meccanica&amp;lezione=07-buca" title="La buca e i livelli di energia">M.7</a></p>
+          </div>
+        </li>
+        <li id="cook-1971" data-year="1971" data-kind="fonte">
+          <div><p class="year">1971</p><p class="kind">Fonte primaria</p></div>
+          <div>
+            <p class="work">S. A. Cook, <a href="https://doi.org/10.1145/800157.805047"><em>The Complexity of Theorem-Proving Procedures</em></a>, Proceedings of the Third Annual ACM Symposium on Theory of Computing, 1971, 151–158.</p>
+            <p>Dimostra che ogni problema verificabile in tempo polinomiale si riduce alla soddisfacibilità di una formula. Le otto pagine sono dense e conviene leggerle dopo la lezione 0.4, che ne espone il risultato con la terminologia divenuta poi abituale.</p>
+            <p class="where">Lezioni <a href="lab.html?modulo=0&amp;lezione=04-complessita" title="La complessità del calcolo">0.4</a>, <a href="lab.html?modulo=6&amp;lezione=03-amplificazione" title="L’amplificazione di ampiezza">6.3</a></p>
+          </div>
+        </li>
+        <li id="arora-2009" data-year="2009" data-kind="manuale">
+          <div><p class="year">2009</p><p class="kind">Manuale o rassegna</p></div>
+          <div>
+            <p class="work">S. Arora, B. Barak, <a href="https://doi.org/10.1017/CBO9780511804090"><em>Computational Complexity: A Modern Approach</em></a>, Cambridge University Press, 2009.</p>
+            <p>Tratta con completezza le classi richiamate nelle lezioni, dalle macchine probabilistiche agli oracoli, e dedica un capitolo al calcolo quantistico. Le lezioni non lo citano; serve a chi voglia le dimostrazioni che il modulo 0 si limita a indicare.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+    <section class="works" id="parte-fisica">
+      <p class="eyebrow">Origini</p>
+      <h2><a href="lab.html?modulo=fisica">Dalla meccanica classica alla meccanica quantistica</a></h2>
+      <p class="about">Le fonti primarie sono alternate agli studi che ne discutono l’interpretazione, perché su diversi passaggi, a cominciare dal significato dei quanti di Planck, gli storici non concordano.</p>
+      <ol>
+        <li id="einstein-1905" data-year="1905" data-kind="fonte">
+          <div><p class="year">1905</p><p class="kind">Fonte primaria</p></div>
+          <div>
+            <p class="work">A. Einstein, <a href="https://doi.org/10.1002/andp.19053220607"><em>Über einen die Erzeugung und Verwandlung des Lichtes betreffenden heuristischen Gesichtspunkt</em></a>, Annalen der Physik 17 (322), 1905, 132–148, in tedesco.</p>
+            <p>Ricava i quanti di luce dall’entropia della radiazione nel limite di Wien, e soltanto alla fine applica l’ipotesi all’effetto fotoelettrico. La lettura corregge l’opinione diffusa secondo cui l’articolo sarebbe nato per spiegare quel fenomeno.</p>
+            <p class="where">Lezione <a href="lab.html?modulo=fisica&amp;lezione=05-quanti" title="Quanti di luce e modelli atomici">O.5</a></p>
+          </div>
+        </li>
+        <li id="kuhn-1978" data-year="1978" data-kind="studio">
+          <div><p class="year">1978</p><p class="kind">Studio storico o filosofico</p></div>
+          <div>
+            <p class="work">T. S. Kuhn, <em>Black-Body Theory and the Quantum Discontinuity, 1894–1912</em>, Oxford University Press, 1978.</p>
+            <p>Sostiene che nel 1900 Planck non attribuisse un significato fisico alla suddivisione dell’energia, e colloca nel 1906, con Einstein ed Ehrenfest, l’origine della discontinuità. La tesi ha aperto una discussione tuttora viva, e il libro va letto insieme allo studio che segue.</p>
+            <p class="where">Lezione <a href="lab.html?modulo=fisica&amp;lezione=04-corpo-nero" title="Il corpo nero e la costante di Planck">O.4</a></p>
+          </div>
+        </li>
+        <li id="darrigol-2001" data-year="2001" data-kind="studio">
+          <div><p class="year">2001</p><p class="kind">Studio storico o filosofico</p></div>
+          <div>
+            <p class="work">O. Darrigol, <a href="https://doi.org/10.1111/j.1600-0498.2000.cnt430304.x"><em>The Historians’ Disagreements over the Meaning of Planck’s Quantum</em></a>, Centaurus 43, 2001, 219–239.</p>
+            <p>Confronta le letture che gli storici hanno dato degli articoli di Planck dopo il libro di Kuhn, e distingue i punti sui quali esiste un consenso da quelli controversi. È la via più breve per orientarsi nella questione.</p>
+            <p class="where">Lezione <a href="lab.html?modulo=fisica&amp;lezione=04-corpo-nero" title="Il corpo nero e la costante di Planck">O.4</a></p>
+          </div>
+        </li>
+        <li id="heisenberg-1925" data-year="1925" data-kind="fonte">
+          <div><p class="year">1925</p><p class="kind">Fonte primaria</p></div>
+          <div>
+            <p class="work">W. Heisenberg, <a href="https://doi.org/10.1007/BF01328377"><em>Über quantentheoretische Umdeutung kinematischer und mechanischer Beziehungen</em></a>, Zeitschrift für Physik 33, 1925, 879–893, in tedesco.</p>
+            <p>Sostituisce alle orbite degli elettroni tabelle di grandezze osservabili, il cui prodotto dipende dall’ordine dei fattori. I passaggi di calcolo sono in parte sottintesi, e la lezione O.6 fornisce il contesto necessario a seguirli.</p>
+            <p class="where">Lezioni <a href="lab.html?modulo=fisica&amp;lezione=06-matrici-onde" title="Matrici e onde">O.6</a>, <a href="lab.html?modulo=meccanica&amp;lezione=08-oscillatore" title="L’oscillatore armonico">M.8</a>, <a href="lab.html?modulo=2&amp;lezione=01-vettori" title="Stati e vettori">2.1</a></p>
+          </div>
+        </li>
+        <li id="schrodinger-1926" data-year="1926" data-kind="fonte">
+          <div><p class="year">1926</p><p class="kind">Fonte primaria</p></div>
+          <div>
+            <p class="work">E. Schrödinger, <a href="https://doi.org/10.1002/andp.19263840404"><em>Quantisierung als Eigenwertproblem</em></a>, Annalen der Physik 79 (384), 1926, 361–376, in tedesco.</p>
+            <p>È la prima delle quattro comunicazioni sulla meccanica ondulatoria e riduce i livelli dell’idrogeno a un problema di autovalori. La seconda comunicazione espone l’analogia con l’ottica, ripresa nella lezione M.3.</p>
+            <p class="where">Lezioni <a href="lab.html?modulo=fisica&amp;lezione=06-matrici-onde" title="Matrici e onde">O.6</a>, <a href="lab.html?modulo=meccanica&amp;lezione=07-buca" title="La buca e i livelli di energia">M.7</a>, <a href="lab.html?modulo=2&amp;lezione=01-vettori" title="Stati e vettori">2.1</a></p>
+          </div>
+        </li>
+        <li id="bacciagaluppi-2009" data-year="2009" data-kind="studio">
+          <div><p class="year">2009</p><p class="kind">Studio storico o filosofico</p></div>
+          <div>
+            <p class="work">G. Bacciagaluppi, A. Valentini, <a href="https://doi.org/10.1017/CBO9781139194983"><em>Quantum Theory at the Crossroads: Reconsidering the 1927 Solvay Conference</em></a>, Cambridge University Press, 2009.</p>
+            <p>Contiene la traduzione inglese completa degli atti del convegno Solvay del 1927 e tre saggi sulle interpretazioni che vi furono presentate, di de Broglie, di Born e Heisenberg e di Schrödinger. Gli autori mostrano che il convegno si chiuse senza un accordo.</p>
+            <p class="where">Lezione <a href="lab.html?modulo=fisica&amp;lezione=07-indeterminazione" title="Indeterminazione e complementarità">O.7</a> · <a href="https://arxiv.org/abs/quant-ph/0609184">Testo libero</a></p>
+          </div>
+        </li>
+        <li id="howard-2004" data-year="2004" data-kind="studio">
+          <div><p class="year">2004</p><p class="kind">Studio storico o filosofico</p></div>
+          <div>
+            <p class="work">D. Howard, <a href="https://doi.org/10.1086/425941"><em>Who Invented the “Copenhagen Interpretation”? A Study in Mythology</em></a>, Philosophy of Science 71, 2004, 669–682.</p>
+            <p>Distingue la complementarità di Bohr dalla dottrina detta di Copenaghen, che secondo l’autore prese forma alla metà degli anni Cinquanta, soprattutto per opera di Heisenberg. È utile a chi trovi nei manuali le due posizioni confuse in una.</p>
+            <p class="where">Lezione <a href="lab.html?modulo=fisica&amp;lezione=07-indeterminazione" title="Indeterminazione e complementarità">O.7</a></p>
+          </div>
+        </li>
+        <li id="bell-1964" data-year="1964" data-kind="fonte">
+          <div><p class="year">1964</p><p class="kind">Fonte primaria</p></div>
+          <div>
+            <p class="work">J. S. Bell, <a href="https://doi.org/10.1103/PhysicsPhysiqueFizika.1.195"><em>On the Einstein Podolsky Rosen Paradox</em></a>, Physics Physique Fizika 1, 1964, 195–200.</p>
+            <p>Dimostra in sei pagine che nessuna teoria locale a variabili nascoste riproduce tutte le previsioni della meccanica quantistica. La matematica richiesta è il solo calcolo integrale, e l’articolo si può leggere subito dopo la lezione O.8.</p>
+            <p class="where">Lezioni <a href="lab.html?modulo=fisica&amp;lezione=08-realta" title="Completezza e realtà">O.8</a>, <a href="lab.html?modulo=2&amp;lezione=05-tensore" title="Prodotto tensoriale ed entanglement">2.5</a></p>
+          </div>
+        </li>
+        <li id="maudlin-1995" data-year="1995" data-kind="studio">
+          <div><p class="year">1995</p><p class="kind">Studio storico o filosofico</p></div>
+          <div>
+            <p class="work">T. Maudlin, <a href="https://doi.org/10.1007/BF00763473"><em>Three Measurement Problems</em></a>, Topoi 14, 1995, 7–15.</p>
+            <p>Riduce il problema della misura all’incompatibilità di tre affermazioni, sulla completezza della funzione d’onda, sulla linearità della sua evoluzione e sulla determinatezza degli esiti. Le interpretazioni si ordinano secondo l’affermazione che ciascuna abbandona, criterio ripreso nella lezione O.9.</p>
+            <p class="where">Lezione <a href="lab.html?modulo=fisica&amp;lezione=09-interpretazioni" title="Le interpretazioni a confronto">O.9</a></p>
+          </div>
+        </li>
+      </ol>
+    </section>
+    <section class="works" id="parte-algebra">
+      <p class="eyebrow">Algebra</p>
+      <h2><a href="lab.html?modulo=algebra">L’algebra della teoria quantistica</a></h2>
+      <p class="about">I due manuali coprono la teoria, il primo per l’algebra lineare reale e il secondo per i gruppi. Gli studi storici che seguono mostrano come concetti oggi esposti insieme siano nati da problemi diversi.</p>
+      <ol>
+        <li id="lay-2016" data-year="2016" data-kind="manuale">
+          <div><p class="year">2016</p><p class="kind">Manuale o rassegna</p></div>
+          <div>
+            <p class="work">D. C. Lay, S. R. Lay, J. J. McDonald, <em>Linear Algebra and Its Applications</em>, 5ª ed., Pearson, 2016.</p>
+            <p>Manuale introduttivo di algebra lineare con scalari reali, ricco di applicazioni ed esercizi. Accompagna bene le lezioni da A.2 ad A.7; il caso complesso, il prodotto tensoriale e gli operatori unitari vi mancano o sono appena accennati.</p>
+            <p class="where">Lezioni <a href="lab.html?modulo=algebra&amp;lezione=02-spazi-basi" title="Spazi vettoriali e basi">A.2</a>, <a href="lab.html?modulo=algebra&amp;lezione=03-proiezioni" title="Prodotto scalare e proiezioni">A.3</a>, <a href="lab.html?modulo=algebra&amp;lezione=07-autovalori" title="Autovalori e teorema spettrale">A.7</a></p>
+          </div>
+        </li>
+        <li id="zee-2016" data-year="2016" data-kind="manuale">
+          <div><p class="year">2016</p><p class="kind">Manuale o rassegna</p></div>
+          <div>
+            <p class="work">A. Zee, <em>Group Theory in a Nutshell for Physicists</em>, Princeton University Press, 2016.</p>
+            <p>Espone gruppi, rappresentazioni e generatori con lo stile discorsivo dell’autore e con un rigore che la prefazione dichiara commisurato alle esigenze dei fisici. Le pagine sulle rotazioni e sugli spinori completano le lezioni A.8 e M.10.</p>
+            <p class="where">Lezioni <a href="lab.html?modulo=algebra&amp;lezione=08-esponenziale" title="Operatori unitari ed esponenziale">A.8</a>, <a href="lab.html?modulo=algebra&amp;lezione=11-gruppi" title="Gruppi e aritmetica modulare">A.11</a>, <a href="lab.html?modulo=meccanica&amp;lezione=10-spin" title="Lo spin">M.10</a></p>
+          </div>
+        </li>
+        <li id="dirac-1939" data-year="1939" data-kind="fonte">
+          <div><p class="year">1939</p><p class="kind">Fonte primaria</p></div>
+          <div>
+            <p class="work">P. A. M. Dirac, <a href="https://doi.org/10.1017/S0305004100021162"><em>A New Notation for Quantum Mechanics</em></a>, Mathematical Proceedings of the Cambridge Philosophical Society 35, 1939, 416–418.</p>
+            <p>In tre pagine introduce i bra e i ket, che le lezioni adoperano ovunque, e ne mostra la convenienza nel calcolo.</p>
+            <p class="where">Lezioni <a href="lab.html?modulo=algebra&amp;lezione=02-spazi-basi" title="Spazi vettoriali e basi">A.2</a>, <a href="lab.html?modulo=2&amp;lezione=01-vettori" title="Stati e vettori">2.1</a></p>
+          </div>
+        </li>
+        <li id="dorier-1995" data-year="1995" data-kind="studio">
+          <div><p class="year">1995</p><p class="kind">Studio storico o filosofico</p></div>
+          <div>
+            <p class="work">J.-L. Dorier, <a href="https://doi.org/10.1006/hmat.1995.1024"><em>A General Outline of the Genesis of Vector Space Theory</em></a>, Historia Mathematica 22, 1995, 227–261.</p>
+            <p>Ricostruisce la formazione dei concetti elementari della teoria degli spazi vettoriali, analizza le opere che vi contribuirono e ne segue le influenze reciproche. È la lettura indicata per la parte storica della lezione A.2.</p>
+            <p class="where">Lezione <a href="lab.html?modulo=algebra&amp;lezione=02-spazi-basi" title="Spazi vettoriali e basi">A.2</a></p>
+          </div>
+        </li>
+        <li id="higham-2008" data-year="2008" data-kind="studio">
+          <div><p class="year">2008</p><p class="kind">Studio storico o filosofico</p></div>
+          <div>
+            <p class="work">N. J. Higham, <a href="https://eprints.maths.manchester.ac.uk/923/"><em>Cayley, Sylvester, and Early Matrix Theory</em></a>, Linear Algebra and its Applications 428, 2008, 39–43.</p>
+            <p>Scritto come recensione di due biografie, riassume in cinque pagine l’origine del termine matrice, dovuto a Sylvester, e dell’algebra delle matrici, esposta da Cayley nel 1858.</p>
+            <p class="where">Lezione <a href="lab.html?modulo=algebra&amp;lezione=05-applicazioni" title="Applicazioni lineari e commutatori">A.5</a></p>
+          </div>
+        </li>
+        <li id="hawkins-1975" data-year="1975" data-kind="studio">
+          <div><p class="year">1975</p><p class="kind">Studio storico o filosofico</p></div>
+          <div>
+            <p class="work">T. Hawkins, <a href="https://doi.org/10.1016/0315-0860(75)90032-4"><em>Cauchy and the Spectral Theory of Matrices</em></a>, Historia Mathematica 2, 1975, 1–29.</p>
+            <p>Riconduce la teoria degli autovalori ai problemi di meccanica celeste studiati da Lagrange e Laplace, e mostra che i risultati di Cauchy precedono di due decenni la nozione stessa di matrice.</p>
+            <p class="where">Lezione <a href="lab.html?modulo=algebra&amp;lezione=07-autovalori" title="Autovalori e teorema spettrale">A.7</a></p>
+          </div>
+        </li>
+        <li id="stewart-1993" data-year="1993" data-kind="studio">
+          <div><p class="year">1993</p><p class="kind">Studio storico o filosofico</p></div>
+          <div>
+            <p class="work">G. W. Stewart, <a href="https://doi.org/10.1137/1035134"><em>On the Early History of the Singular Value Decomposition</em></a>, SIAM Review 35, 1993, 551–566.</p>
+            <p>Segue la decomposizione in valori singolari nei lavori di Beltrami, Jordan, Sylvester, Schmidt e Weyl. Spiega così perché la forma canonica degli stati di due sistemi, nella lezione A.9, porti il nome di Schmidt.</p>
+            <p class="where">Lezione <a href="lab.html?modulo=algebra&amp;lezione=09-tensori" title="Prodotto tensoriale">A.9</a></p>
+          </div>
+        </li>
+        <li id="moler-2003" data-year="2003" data-kind="manuale">
+          <div><p class="year">2003</p><p class="kind">Manuale o rassegna</p></div>
+          <div>
+            <p class="work">C. Moler, C. Van Loan, <a href="https://doi.org/10.1137/S00361445024180"><em>Nineteen Dubious Ways to Compute the Exponential of a Matrix, Twenty-Five Years Later</em></a>, SIAM Review 45, 2003, 3–49.</p>
+            <p>Passa in rassegna i metodi numerici per l’esponenziale di una matrice e ne discute la stabilità. È rivolto a chi intenda programmare l’evoluzione temporale trattata nella lezione A.8.</p>
+            <p class="where">Lezione <a href="lab.html?modulo=algebra&amp;lezione=08-esponenziale" title="Operatori unitari ed esponenziale">A.8</a></p>
+          </div>
+        </li>
+      </ol>
+    </section>
+    <section class="works" id="parte-meccanica">
+      <p class="eyebrow">Meccanica</p>
+      <h2><a href="lab.html?modulo=meccanica">Dalle onde ai livelli di energia</a></h2>
+      <p class="about">Il manuale di fisica generale fornisce i prerequisiti; le altre opere riguardano un singolo passaggio della parte e si leggono accanto alla lezione corrispondente.</p>
+      <ol>
+        <li id="halliday-2022" data-year="2022" data-kind="manuale">
+          <div><p class="year">2022</p><p class="kind">Manuale o rassegna</p></div>
+          <div>
+            <p class="work">D. Halliday, R. Resnick, J. Walker, <em>Fundamentals of Physics</em>, 12ª ed. estesa, Wiley, 2022.</p>
+            <p>Manuale universitario di fisica generale. I capitoli sulle oscillazioni e sulle onde preparano le lezioni M.1 e M.2, quelli finali introducono la buca e la barriera di potenziale enunciandone i risultati, che le lezioni M.6 e M.7 derivano.</p>
+            <p class="where">Lezioni <a href="lab.html?modulo=meccanica&amp;lezione=01-stato" title="Stato e hamiltoniana">M.1</a>, <a href="lab.html?modulo=meccanica&amp;lezione=02-onde" title="Onde e modi">M.2</a>, <a href="lab.html?modulo=meccanica&amp;lezione=06-barriera" title="Gradino e barriera">M.6</a>, <a href="lab.html?modulo=meccanica&amp;lezione=07-buca" title="La buca e i livelli di energia">M.7</a></p>
+          </div>
+        </li>
+        <li id="dirac-1930" data-year="1930" data-kind="fonte">
+          <div><p class="year">1930</p><p class="kind">Fonte primaria</p></div>
+          <div>
+            <p class="work">P. A. M. Dirac, <em>The Principles of Quantum Mechanics</em>, Oxford University Press, 1930.</p>
+            <p>Fonda la teoria su stati e osservabili, senza partire dalle onde o dalle matrici, e contiene la soluzione algebrica dell’oscillatore, seguita nella lezione M.8. La quarta edizione, del 1958, è quella che si trova comunemente in commercio.</p>
+            <p class="where">Lezioni <a href="lab.html?modulo=meccanica&amp;lezione=08-oscillatore" title="L’oscillatore armonico">M.8</a>, <a href="lab.html?modulo=meccanica&amp;lezione=09-postulati" title="I postulati">M.9</a>, <a href="lab.html?modulo=2&amp;lezione=01-vettori" title="Stati e vettori">2.1</a></p>
+          </div>
+        </li>
+        <li id="joas-2009" data-year="2009" data-kind="studio">
+          <div><p class="year">2009</p><p class="kind">Studio storico o filosofico</p></div>
+          <div>
+            <p class="work">C. Joas, C. Lehner, <a href="https://doi.org/10.1016/j.shpsb.2009.06.007"><em>The Classical Roots of Wave Mechanics: Schrödinger’s Transformations of the Optical-Mechanical Analogy</em></a>, Studies in History and Philosophy of Modern Physics 40, 2009, 338–351.</p>
+            <p>Ricostruisce dai quaderni di Schrödinger il ruolo dell’analogia di Hamilton fra ottica e meccanica, e sostiene che egli ne comprese la portata durante la stesura della seconda comunicazione.</p>
+            <p class="where">Lezione <a href="lab.html?modulo=meccanica&amp;lezione=03-ottica" title="Ottica e meccanica">M.3</a></p>
+          </div>
+        </li>
+        <li id="feynman-1948" data-year="1948" data-kind="fonte">
+          <div><p class="year">1948</p><p class="kind">Fonte primaria</p></div>
+          <div>
+            <p class="work">R. P. Feynman, <a href="https://doi.org/10.1103/RevModPhys.20.367"><em>Space-Time Approach to Non-Relativistic Quantum Mechanics</em></a>, Reviews of Modern Physics 20, 1948, 367–387.</p>
+            <p>Formula la meccanica quantistica come somma delle ampiezze di tutti i cammini, dalla quale il cammino classico emerge per interferenza. È la stessa regola con cui il modulo 1 tratta i cammini di un circuito.</p>
+            <p class="where">Lezione <a href="lab.html?modulo=meccanica&amp;lezione=03-ottica" title="Ottica e meccanica">M.3</a></p>
+          </div>
+        </li>
+        <li id="merzbacher-2002" data-year="2002" data-kind="studio">
+          <div><p class="year">2002</p><p class="kind">Studio storico o filosofico</p></div>
+          <div>
+            <p class="work">E. Merzbacher, <a href="https://doi.org/10.1063/1.1510281"><em>The Early History of Quantum Tunneling</em></a>, Physics Today 55 (8), 2002, 44–49.</p>
+            <p>Racconta come l’attraversamento di una barriera sia stato riconosciuto, negli anni Venti, negli spettri molecolari, nell’emissione di elettroni dai metalli e nel decadimento alfa. È una lettura breve, con pochi calcoli.</p>
+            <p class="where">Lezioni <a href="lab.html?modulo=meccanica&amp;lezione=06-barriera" title="Gradino e barriera">M.6</a>, <a href="lab.html?modulo=meccanica&amp;lezione=07-buca" title="La buca e i livelli di energia">M.7</a></p>
+          </div>
+        </li>
+        <li id="goldberg-1967" data-year="1967" data-kind="fonte">
+          <div><p class="year">1967</p><p class="kind">Fonte primaria</p></div>
+          <div>
+            <p class="work">A. Goldberg, H. M. Schey, J. L. Schwartz, <a href="https://doi.org/10.1119/1.1973991"><em>Computer-Generated Motion Pictures of One-Dimensional Quantum-Mechanical Transmission and Reflection Phenomena</em></a>, American Journal of Physics 35, 1967, 177–186.</p>
+            <p>Descrive il metodo numerico e i fotogrammi con cui furono realizzati filmati didattici di un pacchetto d’onda contro una barriera o una buca. La lezione M.4 ne riprende il metodo e lo collega alla conservazione della probabilità.</p>
+            <p class="where">Lezione <a href="lab.html?modulo=meccanica&amp;lezione=04-schroedinger" title="L’equazione di Schrödinger">M.4</a></p>
+          </div>
+        </li>
+        <li id="gleason-1957" data-year="1957" data-kind="fonte">
+          <div><p class="year">1957</p><p class="kind">Fonte primaria</p></div>
+          <div>
+            <p class="work">A. M. Gleason, <a href="https://doi.org/10.1512/iumj.1957.6.56050"><em>Measures on the Closed Subspaces of a Hilbert Space</em></a>, Journal of Mathematics and Mechanics 6, 1957, 885–893.</p>
+            <p>Dimostra che in uno spazio di dimensione almeno tre la regola di Born è l’unico modo coerente di assegnare probabilità ai sottospazi. L’enunciato basta alla lezione M.9; la dimostrazione è impegnativa.</p>
+            <p class="where">Lezione <a href="lab.html?modulo=meccanica&amp;lezione=09-postulati" title="I postulati">M.9</a></p>
+          </div>
+        </li>
+        <li id="feynman-1957" data-year="1957" data-kind="fonte">
+          <div><p class="year">1957</p><p class="kind">Fonte primaria</p></div>
+          <div>
+            <p class="work">R. P. Feynman, F. L. Vernon, R. W. Hellwarth, <a href="https://doi.org/10.1063/1.1722572"><em>Geometrical Representation of the Schrödinger Equation for Solving Maser Problems</em></a>, Journal of Applied Physics 28, 1957, 49–52.</p>
+            <p>Mostra che ogni sistema a due stati si comporta come uno spin in un campo magnetico, e ne descrive l’evoluzione con la rotazione di un vettore. Vi si fonda l’uso della sfera di Bloch per qualunque qubit.</p>
+            <p class="where">Lezioni <a href="lab.html?modulo=meccanica&amp;lezione=10-spin" title="Lo spin">M.10</a>, <a href="lab.html?modulo=1&amp;lezione=02-qubit" title="Il qubit e la sfera di Bloch">1.2</a></p>
+          </div>
+        </li>
+      </ol>
+    </section>
+    <section class="works" id="parte-1">
+      <p class="eyebrow">Modulo 1</p>
+      <h2><a href="lab.html?modulo=1">Dai fenomeni al qubit</a></h2>
+      <p class="about">Le prime due opere riguardano il comportamento di un singolo elettrone e la definizione di qubit; le successive, le condizioni alle quali un sistema fisico può svolgerne la funzione e il modo in cui l’ambiente lo disturba.</p>
+      <ol>
+        <li id="merli-1976" data-year="1976" data-kind="fonte">
+          <div><p class="year">1976</p><p class="kind">Fonte primaria</p></div>
+          <div>
+            <p class="work">P. G. Merli, G. F. Missiroli, G. Pozzi, <a href="https://doi.org/10.1119/1.10184"><em>On the Statistical Aspect of Electron Interference Phenomena</em></a>, American Journal of Physics 44, 1976, 306–307.</p>
+            <p>In due pagine, corredate delle fotografie, documenta la formazione di una figura d’interferenza da elettroni che arrivano uno alla volta. L’esperimento, compiuto a Bologna, è quello riprodotto nella prima lezione del modulo.</p>
+            <p class="where">Lezione <a href="lab.html?modulo=1&amp;lezione=01-cammini" title="Dai quanti all’ampiezza di probabilità">1.1</a></p>
+          </div>
+        </li>
+        <li id="schumacher-1995" data-year="1995" data-kind="fonte">
+          <div><p class="year">1995</p><p class="kind">Fonte primaria</p></div>
+          <div>
+            <p class="work">B. Schumacher, <a href="https://doi.org/10.1103/PhysRevA.51.2738"><em>Quantum Coding</em></a>, Physical Review A 51, 1995, 2738–2747.</p>
+            <p>Introduce il termine qubit e dimostra che l’entropia di von Neumann misura il numero di qubit necessari a registrare i segnali di una sorgente quantistica. Richiede le nozioni della lezione A.10.</p>
+            <p class="where">Lezioni <a href="lab.html?modulo=1&amp;lezione=02-qubit" title="Il qubit e la sfera di Bloch">1.2</a>, <a href="lab.html?modulo=algebra&amp;lezione=10-densita" title="Matrici densità">A.10</a></p>
+          </div>
+        </li>
+        <li id="divincenzo-2000" data-year="2000" data-kind="manuale">
+          <div><p class="year">2000</p><p class="kind">Manuale o rassegna</p></div>
+          <div>
+            <p class="work">D. P. DiVincenzo, <a href="https://doi.org/10.1002/1521-3978(200009)48:9/11%3C771::AID-PROP771%3E3.0.CO;2-E"><em>The Physical Implementation of Quantum Computation</em></a>, Fortschritte der Physik 48, 2000, 771–783.</p>
+            <p>Enuncia i cinque requisiti che un dispositivo deve soddisfare per eseguire un calcolo quantistico, ai quali ne aggiunge due per la comunicazione, e li confronta con le tecnologie proposte. L’elenco è ancora il criterio con cui si valutano i dispositivi.</p>
+            <p class="where">Lezione <a href="lab.html?modulo=1&amp;lezione=03-realizzazione" title="La realizzazione fisica dei qubit">1.3</a> · <a href="https://arxiv.org/abs/quant-ph/0002077">Testo libero</a></p>
+          </div>
+        </li>
+        <li id="brune-1996" data-year="1996" data-kind="fonte">
+          <div><p class="year">1996</p><p class="kind">Fonte primaria</p></div>
+          <div>
+            <p class="work">M. Brune e altri, <a href="https://doi.org/10.1103/PhysRevLett.77.4887"><em>Observing the Progressive Decoherence of the “Meter” in a Quantum Measurement</em></a>, Physical Review Letters 77, 1996, 4887–4890.</p>
+            <p>Riferisce l’osservazione della decoerenza nel suo svolgersi, su un campo di pochi fotoni che fa da apparecchio di misura per un atomo.</p>
+            <p class="where">Lezione <a href="lab.html?modulo=1&amp;lezione=04-ambiente" title="L’ambiente e la decoerenza">1.4</a></p>
+          </div>
+        </li>
+        <li id="zurek-1991" data-year="1991" data-kind="manuale">
+          <div><p class="year">1991</p><p class="kind">Manuale o rassegna</p></div>
+          <div>
+            <p class="work">W. H. Zurek, <a href="https://doi.org/10.1063/1.881293"><em>Decoherence and the Transition from Quantum to Classical</em></a>, Physics Today 44 (10), 1991, 36–44.</p>
+            <p>Spiega con pochi calcoli perché l’interazione con l’ambiente seleziona gli stati che appaiono classici. È una rassegna accessibile, scritta da uno degli autori della teoria.</p>
+            <p class="where">Lezione <a href="lab.html?modulo=fisica&amp;lezione=10-ritorno" title="Dal limite classico alla risorsa quantistica">O.10</a></p>
+          </div>
+        </li>
+      </ol>
+    </section>
+    <section class="works" id="parte-2">
+      <p class="eyebrow">Modulo 2</p>
+      <h2><a href="lab.html?modulo=2">Gli strumenti matematici</a></h2>
+      <p class="about">La prima opera fissa la struttura matematica della teoria; le altre riguardano ciascuna un concetto del modulo, dalla misura di uno spin alle correlazioni fra sistemi lontani.</p>
+      <ol>
+        <li id="neumann-1932" data-year="1932" data-kind="fonte">
+          <div><p class="year">1932</p><p class="kind">Fonte primaria</p></div>
+          <div>
+            <p class="work">J. von Neumann, <a href="https://doi.org/10.1007/978-3-642-61409-5"><em>Mathematische Grundlagen der Quantenmechanik</em></a>, Springer, 1932, in tedesco; traduzione inglese Mathematical Foundations of Quantum Mechanics, Princeton University Press, 1955.</p>
+            <p>Identifica gli stati con i vettori di uno spazio di Hilbert e gli osservabili con gli operatori autoaggiunti, e tratta la misura come un processo distinto dall’evoluzione. I capitoli sulla misura si possono leggere dopo le lezioni A.7 e M.9.</p>
+            <p class="where">Lezioni <a href="lab.html?modulo=2&amp;lezione=01-vettori" title="Stati e vettori">2.1</a>, <a href="lab.html?modulo=2&amp;lezione=03-osservabili" title="Autovalori e osservabili">2.3</a>, <a href="lab.html?modulo=algebra&amp;lezione=06-funzioni" title="Spazi di funzioni">A.6</a>, <a href="lab.html?modulo=meccanica&amp;lezione=09-postulati" title="I postulati">M.9</a></p>
+          </div>
+        </li>
+        <li id="gerlach-1922" data-year="1922" data-kind="fonte">
+          <div><p class="year">1922</p><p class="kind">Fonte primaria</p></div>
+          <div>
+            <p class="work">W. Gerlach, O. Stern, <a href="https://doi.org/10.1007/BF01326983"><em>Der experimentelle Nachweis der Richtungsquantelung im Magnetfeld</em></a>, Zeitschrift für Physik 9, 1922, 349–352, in tedesco.</p>
+            <p>Presenta la separazione in due di un fascio di atomi d’argento, che precede di tre anni la nozione di spin. Gli autori la interpretarono con la teoria allora disponibile, quella delle orbite quantizzate.</p>
+            <p class="where">Lezione <a href="lab.html?modulo=2&amp;lezione=03-osservabili" title="Autovalori e osservabili">2.3</a></p>
+          </div>
+        </li>
+        <li id="robertson-1929" data-year="1929" data-kind="fonte">
+          <div><p class="year">1929</p><p class="kind">Fonte primaria</p></div>
+          <div>
+            <p class="work">H. P. Robertson, <a href="https://doi.org/10.1103/PhysRev.34.163"><em>The Uncertainty Principle</em></a>, Physical Review 34, 1929, 163–164.</p>
+            <p>Dimostra in meno di due pagine la disuguaglianza valida per due osservabili qualsiasi, nella forma impiegata dalle lezioni. Il calcolo è alla portata di chi abbia letto la lezione A.3.</p>
+            <p class="where">Lezioni <a href="lab.html?modulo=2&amp;lezione=04-misura" title="Misure e valori medi">2.4</a>, <a href="lab.html?modulo=meccanica&amp;lezione=05-indeterminazione" title="Particella libera e indeterminazione">M.5</a>, <a href="lab.html?modulo=fisica&amp;lezione=07-indeterminazione" title="Indeterminazione e complementarità">O.7</a></p>
+          </div>
+        </li>
+        <li id="einstein-1935" data-year="1935" data-kind="fonte">
+          <div><p class="year">1935</p><p class="kind">Fonte primaria</p></div>
+          <div>
+            <p class="work">A. Einstein, B. Podolsky, N. Rosen, <a href="https://doi.org/10.1103/PhysRev.47.777"><em>Can Quantum-Mechanical Description of Physical Reality Be Considered Complete?</em></a>, Physical Review 47, 1935, 777–780.</p>
+            <p>Deduce dalle correlazioni fra due sistemi separati che la teoria sarebbe incompleta. Va letto insieme all’articolo di Bell, che ne trasformò le premesse in una disuguaglianza verificabile.</p>
+            <p class="where">Lezioni <a href="lab.html?modulo=2&amp;lezione=05-tensore" title="Prodotto tensoriale ed entanglement">2.5</a>, <a href="lab.html?modulo=fisica&amp;lezione=08-realta" title="Completezza e realtà">O.8</a></p>
+          </div>
+        </li>
+        <li id="aspect-1982" data-year="1982" data-kind="fonte">
+          <div><p class="year">1982</p><p class="kind">Fonte primaria</p></div>
+          <div>
+            <p class="work">A. Aspect, J. Dalibard, G. Roger, <a href="https://doi.org/10.1103/PhysRevLett.49.1804"><em>Experimental Test of Bell’s Inequalities Using Time-Varying Analyzers</em></a>, Physical Review Letters 49, 1982, 1804–1807.</p>
+            <p>Misura le correlazioni di coppie di fotoni cambiando l’orientamento degli analizzatori durante il volo, e trova una violazione della disuguaglianza in accordo con la meccanica quantistica.</p>
+            <p class="where">Lezione <a href="lab.html?modulo=2&amp;lezione=05-tensore" title="Prodotto tensoriale ed entanglement">2.5</a></p>
+          </div>
+        </li>
+      </ol>
+    </section>
+    <section class="works" id="parte-3">
+      <p class="eyebrow">Modulo 3</p>
+      <h2><a href="lab.html?modulo=3">Dal qubit al programma</a></h2>
+      <p class="about">L’ordine è quello con cui si è formato il modello a circuiti: la reversibilità, la macchina universale, la scelta delle porte, i primi algoritmi e la loro forma attuale.</p>
+      <ol>
+        <li id="bennett-1973" data-year="1973" data-kind="fonte">
+          <div><p class="year">1973</p><p class="kind">Fonte primaria</p></div>
+          <div>
+            <p class="work">C. H. Bennett, <a href="https://doi.org/10.1147/rd.176.0525"><em>Logical Reversibility of Computation</em></a>, IBM Journal of Research and Development 17, 1973, 525–532.</p>
+            <p>Dimostra che ogni calcolo si può eseguire in modo reversibile calcolando, copiando il risultato e ripercorrendo i passi all’indietro. Lo stesso procedimento libera i registri ausiliari nei circuiti quantistici.</p>
+            <p class="where">Lezioni <a href="lab.html?modulo=3&amp;lezione=02-reversibile" title="Il calcolo reversibile nei circuiti quantistici">3.2</a>, <a href="lab.html?modulo=0&amp;lezione=03-circuiti" title="Circuiti booleani, energia e reversibilità">0.3</a></p>
+          </div>
+        </li>
+        <li id="deutsch-1985" data-year="1985" data-kind="fonte">
+          <div><p class="year">1985</p><p class="kind">Fonte primaria</p></div>
+          <div>
+            <p class="work">D. Deutsch, <a href="https://doi.org/10.1098/rspa.1985.0070"><em>Quantum Theory, the Church–Turing Principle and the Universal Quantum Computer</em></a>, Proceedings of the Royal Society A 400, 1985, 97–117.</p>
+            <p>Riformula la tesi di Church–Turing come principio fisico e definisce una macchina quantistica universale. Vi compare il primo problema nel quale l’interferenza riduce il numero delle interrogazioni.</p>
+            <p class="where">Lezioni <a href="lab.html?modulo=3&amp;lezione=03-deutsch" title="Gli algoritmi di Deutsch e di Deutsch–Jozsa">3.3</a>, <a href="lab.html?modulo=4&amp;lezione=01-oracoli" title="Oracoli, interrogazioni e complessità">4.1</a>, <a href="lab.html?modulo=8&amp;lezione=04-conclusione" title="La tesi di Church–Turing alla luce del percorso">8.4</a>, <a href="lab.html?modulo=fisica&amp;lezione=10-ritorno" title="Dal limite classico alla risorsa quantistica">O.10</a></p>
+          </div>
+        </li>
+        <li id="barenco-1995" data-year="1995" data-kind="fonte">
+          <div><p class="year">1995</p><p class="kind">Fonte primaria</p></div>
+          <div>
+            <p class="work">A. Barenco e altri, <a href="https://doi.org/10.1103/PhysRevA.52.3457"><em>Elementary Gates for Quantum Computation</em></a>, Physical Review A 52, 1995, 3457–3467.</p>
+            <p>Dimostra che le porte su un qubit e la porta CNOT bastano a comporre ogni trasformazione unitaria, e conta quante ne occorrono. È il riferimento per le scomposizioni usate nel laboratorio.</p>
+            <p class="where">Lezione <a href="lab.html?modulo=3&amp;lezione=01-leggere" title="Il modello a circuiti">3.1</a> · <a href="https://arxiv.org/abs/quant-ph/9503016">Testo libero</a></p>
+          </div>
+        </li>
+        <li id="deutsch-1992" data-year="1992" data-kind="fonte">
+          <div><p class="year">1992</p><p class="kind">Fonte primaria</p></div>
+          <div>
+            <p class="work">D. Deutsch, R. Jozsa, <a href="https://doi.org/10.1098/rspa.1992.0167"><em>Rapid Solution of Problems by Quantum Computation</em></a>, Proceedings of the Royal Society A 439, 1992, 553–558.</p>
+            <p>Presenta il primo problema con una separazione esponenziale rispetto agli algoritmi classici privi di errore. La lezione 3.3 ne precisa il limite: ammettendo un errore piccolo, il vantaggio si riduce a un fattore costante.</p>
+            <p class="where">Lezione <a href="lab.html?modulo=3&amp;lezione=03-deutsch" title="Gli algoritmi di Deutsch e di Deutsch–Jozsa">3.3</a></p>
+          </div>
+        </li>
+        <li id="cleve-1998" data-year="1998" data-kind="manuale">
+          <div><p class="year">1998</p><p class="kind">Manuale o rassegna</p></div>
+          <div>
+            <p class="work">R. Cleve, A. Ekert, C. Macchiavello, M. Mosca, <a href="https://doi.org/10.1098/rspa.1998.0164"><em>Quantum Algorithms Revisited</em></a>, Proceedings of the Royal Society A 454, 1998, 339–354.</p>
+            <p>Riconduce gli algoritmi noti a un solo schema, l’interferenza fra cammini e la stima di una fase, e dà all’algoritmo di Deutsch la forma con una sola interrogazione oggi abituale.</p>
+            <p class="where">Lezione <a href="lab.html?modulo=3&amp;lezione=03-deutsch" title="Gli algoritmi di Deutsch e di Deutsch–Jozsa">3.3</a> · <a href="https://arxiv.org/abs/quant-ph/9708016">Testo libero</a></p>
+          </div>
+        </li>
+      </ol>
+    </section>
+    <section class="works" id="parte-4">
+      <p class="eyebrow">Modulo 4</p>
+      <h2><a href="lab.html?modulo=4">L’informazione nascosta in una funzione</a></h2>
+      <p class="about">Le due fonti sugli algoritmi del modulo comparvero nello stesso fascicolo di rivista. Le altre opere chiariscono che cosa dimostri un confronto fondato su un oracolo e dove i procedimenti abbiano trovato impiego.</p>
+      <ol>
+        <li id="baker-1975" data-year="1975" data-kind="fonte">
+          <div><p class="year">1975</p><p class="kind">Fonte primaria</p></div>
+          <div>
+            <p class="work">T. Baker, J. Gill, R. Solovay, <a href="https://doi.org/10.1137/0204037"><em>Relativizations of the P =? NP Question</em></a>, SIAM Journal on Computing 4, 1975, 431–442.</p>
+            <p>Costruisce un oracolo rispetto al quale le due classi coincidono e uno rispetto al quale differiscono. Ne segue la cautela con cui la lezione 4.1 valuta ogni vantaggio dimostrato nel modello a interrogazioni.</p>
+            <p class="where">Lezione <a href="lab.html?modulo=4&amp;lezione=01-oracoli" title="Oracoli, interrogazioni e complessità">4.1</a></p>
+          </div>
+        </li>
+        <li id="bernstein-1997" data-year="1997" data-kind="fonte">
+          <div><p class="year">1997</p><p class="kind">Fonte primaria</p></div>
+          <div>
+            <p class="work">E. Bernstein, U. Vazirani, <a href="https://doi.org/10.1137/S0097539796300921"><em>Quantum Complexity Theory</em></a>, SIAM Journal on Computing 26, 1997, 1411–1473.</p>
+            <p>Definisce la classe BQP, dimostra l’esistenza di una macchina universale efficiente e presenta il problema della stringa nascosta. L’introduzione e la parte sul problema bastano a una prima lettura.</p>
+            <p class="where">Lezioni <a href="lab.html?modulo=4&amp;lezione=01-oracoli" title="Oracoli, interrogazioni e complessità">4.1</a>, <a href="lab.html?modulo=4&amp;lezione=02-bernstein" title="L’algoritmo di Bernstein–Vazirani">4.2</a>, <a href="lab.html?modulo=algebra&amp;lezione=01-complessi" title="I numeri complessi">A.1</a></p>
+          </div>
+        </li>
+        <li id="goldreich-1989" data-year="1989" data-kind="fonte">
+          <div><p class="year">1989</p><p class="kind">Fonte primaria</p></div>
+          <div>
+            <p class="work">O. Goldreich, L. A. Levin, <a href="https://doi.org/10.1145/73007.73010"><em>A Hard-Core Predicate for All One-Way Functions</em></a>, Proceedings of the Twenty-First Annual ACM Symposium on Theory of Computing, 1989, 25–32.</p>
+            <p>Affronta in ambito crittografico la ricostruzione di una stringa a partire dai suoi prodotti scalari, conosciuti con errori. È il corrispettivo classico del problema di Bernstein e Vazirani.</p>
+            <p class="where">Lezione <a href="lab.html?modulo=4&amp;lezione=02-bernstein" title="L’algoritmo di Bernstein–Vazirani">4.2</a></p>
+          </div>
+        </li>
+        <li id="simon-1997" data-year="1997" data-kind="fonte">
+          <div><p class="year">1997</p><p class="kind">Fonte primaria</p></div>
+          <div>
+            <p class="work">D. R. Simon, <a href="https://doi.org/10.1137/S0097539796298637"><em>On the Power of Quantum Computation</em></a>, SIAM Journal on Computing 26, 1997, 1474–1483.</p>
+            <p>Dimostra la prima separazione esponenziale valida anche contro algoritmi classici che ammettono errori. Le dieci pagine sono scritte con chiarezza e contengono lo schema che Shor adattò alla fattorizzazione.</p>
+            <p class="where">Lezione <a href="lab.html?modulo=4&amp;lezione=03-simon" title="L’algoritmo di Simon">4.3</a></p>
+          </div>
+        </li>
+        <li id="kaplan-2016" data-year="2016" data-kind="fonte">
+          <div><p class="year">2016</p><p class="kind">Fonte primaria</p></div>
+          <div>
+            <p class="work">M. Kaplan, G. Leurent, A. Leverrier, M. Naya-Plasencia, <a href="https://doi.org/10.1007/978-3-662-53008-5_8"><em>Breaking Symmetric Cryptosystems Using Quantum Period Finding</em></a>, Advances in Cryptology, CRYPTO 2016, Springer, 207–237.</p>
+            <p>Applica l’algoritmo di Simon a sistemi di autenticazione in uso, nell’ipotesi che l’avversario possa interrogarli in sovrapposizione. Mostra che il problema, nato come costruzione teorica, ha conseguenze in crittografia.</p>
+            <p class="where">Lezione <a href="lab.html?modulo=4&amp;lezione=03-simon" title="L’algoritmo di Simon">4.3</a> · <a href="https://arxiv.org/abs/1602.05973">Testo libero</a></p>
+          </div>
+        </li>
+      </ol>
+    </section>
+    <section class="works" id="parte-5">
+      <p class="eyebrow">Modulo 5</p>
+      <h2><a href="lab.html?modulo=5">Dalla periodicità a Shor</a></h2>
+      <p class="about">La testimonianza di Shor è un buon inizio, perché espone le idee prima dei dettagli. L’articolo del 1997 richiede l’aritmetica modulare della lezione A.11 e le frazioni continue della lezione 5.3.</p>
+      <ol>
+        <li id="shor-2022" data-year="2022" data-kind="studio">
+          <div><p class="year">2022</p><p class="kind">Studio storico o filosofico</p></div>
+          <div>
+            <p class="work">P. W. Shor, <a href="https://arxiv.org/abs/2208.09964"><em>The Early Days of Quantum Computation</em></a>, arXiv:2208.09964, 2022.</p>
+            <p>Ripercorre in dieci pagine la nascita dell’algoritmo, il debito verso Simon e l’origine dei codici correttori. È una testimonianza diretta, da leggere come tale.</p>
+            <p class="where">Lezioni <a href="lab.html?modulo=5&amp;lezione=02-periodo" title="La ricerca del periodo">5.2</a>, <a href="lab.html?modulo=4&amp;lezione=03-simon" title="L’algoritmo di Simon">4.3</a></p>
+          </div>
+        </li>
+        <li id="shor-1997" data-year="1997" data-kind="fonte">
+          <div><p class="year">1997</p><p class="kind">Fonte primaria</p></div>
+          <div>
+            <p class="work">P. W. Shor, <a href="https://doi.org/10.1137/S0097539795293172"><em>Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer</em></a>, SIAM Journal on Computing 26, 1997, 1484–1509.</p>
+            <p>È la versione estesa della comunicazione del 1994 e contiene i due algoritmi con l’analisi degli errori. L’esposizione è completa e non presuppone conoscenze di fisica.</p>
+            <p class="where">Lezioni <a href="lab.html?modulo=5&amp;lezione=02-periodo" title="La ricerca del periodo">5.2</a>, <a href="lab.html?modulo=5&amp;lezione=03-frazioni" title="Frazioni continue">5.3</a> · <a href="https://arxiv.org/abs/quant-ph/9508027">Testo libero</a></p>
+          </div>
+        </li>
+        <li id="heideman-1985" data-year="1985" data-kind="studio">
+          <div><p class="year">1985</p><p class="kind">Studio storico o filosofico</p></div>
+          <div>
+            <p class="work">M. T. Heideman, D. H. Johnson, C. S. Burrus, <a href="https://doi.org/10.1007/BF00348431"><em>Gauss and the History of the Fast Fourier Transform</em></a>, Archive for History of Exact Sciences 34, 1985, 265–277.</p>
+            <p>Riconosce in uno scritto postumo di Gauss, composto probabilmente nel 1805, il procedimento che Cooley e Tukey pubblicarono nel 1965, e ne segue le riscoperte intermedie.</p>
+            <p class="where">Lezione <a href="lab.html?modulo=5&amp;lezione=01-fourier" title="La trasformata di Fourier quantistica">5.1</a></p>
+          </div>
+        </li>
+        <li id="hardy-1938" data-year="1938" data-kind="manuale">
+          <div><p class="year">1938</p><p class="kind">Manuale o rassegna</p></div>
+          <div>
+            <p class="work">G. H. Hardy, E. M. Wright, <em>An Introduction to the Theory of Numbers</em>, Oxford University Press, 1938; 6ª ed. 2008.</p>
+            <p>Trattato classico di teoria dei numeri. I capitoli sulle congruenze e sulle frazioni continue contengono le dimostrazioni dei risultati che il modulo impiega.</p>
+            <p class="where">Lezione <a href="lab.html?modulo=5&amp;lezione=03-frazioni" title="Frazioni continue">5.3</a></p>
+          </div>
+        </li>
+        <li id="rivest-1978" data-year="1978" data-kind="fonte">
+          <div><p class="year">1978</p><p class="kind">Fonte primaria</p></div>
+          <div>
+            <p class="work">R. L. Rivest, A. Shamir, L. Adleman, <a href="https://doi.org/10.1145/359340.359342"><em>A Method for Obtaining Digital Signatures and Public-Key Cryptosystems</em></a>, Communications of the ACM 21, 1978, 120–126.</p>
+            <p>Presenta il cifrario RSA e la firma digitale, e ne discute la sicurezza in rapporto alla fattorizzazione. Si legge con le sole nozioni della lezione A.11.</p>
+            <p class="where">Lezione <a href="lab.html?modulo=5&amp;lezione=04-rsa" title="Fattorizzazione e RSA">5.4</a></p>
+          </div>
+        </li>
+        <li id="gidney-2025" data-year="2025" data-kind="fonte">
+          <div><p class="year">2025</p><p class="kind">Fonte primaria</p></div>
+          <div>
+            <p class="work">C. Gidney, <a href="https://arxiv.org/abs/2505.15917"><em>How to Factor 2048 Bit RSA Integers with Less Than a Million Noisy Qubits</em></a>, arXiv:2505.15917, 2025.</p>
+            <p>Stima le risorse necessarie a violare una chiave di 2048 bit con qubit soggetti a errori e riduce di oltre venti volte il numero di qubit valutato nel 2019. Le ipotesi sul dispositivo sono dichiarate e vanno lette insieme alla cifra finale.</p>
+            <p class="where">Lezione <a href="lab.html?modulo=5&amp;lezione=04-rsa" title="Fattorizzazione e RSA">5.4</a></p>
+          </div>
+        </li>
+      </ol>
+    </section>
+    <section class="works" id="parte-6">
+      <p class="eyebrow">Modulo 6</p>
+      <h2><a href="lab.html?modulo=6">La ricerca quantistica</a></h2>
+      <p class="about">L’algoritmo e la dimostrazione che non si può migliorare vanno letti insieme: la seconda stabilisce il significato del primo.</p>
+      <ol>
+        <li id="grover-1997" data-year="1997" data-kind="fonte">
+          <div><p class="year">1997</p><p class="kind">Fonte primaria</p></div>
+          <div>
+            <p class="work">L. K. Grover, <a href="https://doi.org/10.1103/PhysRevLett.79.325"><em>Quantum Mechanics Helps in Searching for a Needle in a Haystack</em></a>, Physical Review Letters 79, 1997, 325–328.</p>
+            <p>Espone l’algoritmo in forma più concisa della comunicazione del 1996. Le quattro pagine corrispondono alla lezione 6.1.</p>
+            <p class="where">Lezione <a href="lab.html?modulo=6&amp;lezione=01-quattro" title="La ricerca senza struttura">6.1</a></p>
+          </div>
+        </li>
+        <li id="boyer-1998" data-year="1998" data-kind="fonte">
+          <div><p class="year">1998</p><p class="kind">Fonte primaria</p></div>
+          <div>
+            <p class="work">M. Boyer, G. Brassard, P. Høyer, A. Tapp, <a href="https://doi.org/10.1002/(SICI)1521-3978(199806)46:4/5%3C493::AID-PROP493%3E3.0.CO;2-P"><em>Tight Bounds on Quantum Searching</em></a>, Fortschritte der Physik 46, 1998, 493–505.</p>
+            <p>Ricava la probabilità di successo dopo un numero qualsiasi di iterazioni, tratta il caso di più soluzioni e quello in cui il loro numero è ignoto. È la fonte dell’interpretazione geometrica della lezione 6.2.</p>
+            <p class="where">Lezione <a href="lab.html?modulo=6&amp;lezione=02-rotazione" title="Geometria e limiti della ricerca quantistica">6.2</a> · <a href="https://arxiv.org/abs/quant-ph/9605034">Testo libero</a></p>
+          </div>
+        </li>
+        <li id="bennett-1997" data-year="1997" data-kind="fonte">
+          <div><p class="year">1997</p><p class="kind">Fonte primaria</p></div>
+          <div>
+            <p class="work">C. H. Bennett, E. Bernstein, G. Brassard, U. Vazirani, <a href="https://doi.org/10.1137/S0097539796300933"><em>Strengths and Weaknesses of Quantum Computing</em></a>, SIAM Journal on Computing 26, 1997, 1510–1523.</p>
+            <p>Dimostra che una ricerca priva di struttura richiede un numero di interrogazioni proporzionale almeno alla radice quadrata delle possibilità. Ne segue che questa via non risolve in tempo polinomiale i problemi NP-completi.</p>
+            <p class="where">Lezione <a href="lab.html?modulo=6&amp;lezione=02-rotazione" title="Geometria e limiti della ricerca quantistica">6.2</a></p>
+          </div>
+        </li>
+        <li id="zalka-1999" data-year="1999" data-kind="fonte">
+          <div><p class="year">1999</p><p class="kind">Fonte primaria</p></div>
+          <div>
+            <p class="work">C. Zalka, <a href="https://doi.org/10.1103/PhysRevA.60.2746"><em>Grover’s Quantum Searching Algorithm Is Optimal</em></a>, Physical Review A 60, 1999, 2746–2751.</p>
+            <p>Perfeziona il limite precedente fino a farlo coincidere con il numero di interrogazioni dell’algoritmo, e mostra che la ricerca trae poco vantaggio dal lavoro in parallelo.</p>
+            <p class="where">Lezione <a href="lab.html?modulo=6&amp;lezione=02-rotazione" title="Geometria e limiti della ricerca quantistica">6.2</a> · <a href="https://arxiv.org/abs/quant-ph/9711070">Testo libero</a></p>
+          </div>
+        </li>
+        <li id="brassard-2002" data-year="2002" data-kind="fonte">
+          <div><p class="year">2002</p><p class="kind">Fonte primaria</p></div>
+          <div>
+            <p class="work">G. Brassard, P. Høyer, M. Mosca, A. Tapp, <a href="https://doi.org/10.1090/conm/305/05215"><em>Quantum Amplitude Amplification and Estimation</em></a>, Contemporary Mathematics 305, American Mathematical Society, 2002, 53–74.</p>
+            <p>Estende il procedimento a qualunque algoritmo che abbia una probabilità di successo, e lo unisce alla stima di fase per contare le soluzioni. È il riferimento della lezione 6.3.</p>
+            <p class="where">Lezione <a href="lab.html?modulo=6&amp;lezione=03-amplificazione" title="L’amplificazione di ampiezza">6.3</a> · <a href="https://arxiv.org/abs/quant-ph/0005055">Testo libero</a></p>
+          </div>
+        </li>
+      </ol>
+    </section>
+    <section class="works" id="parte-7">
+      <p class="eyebrow">Modulo 7</p>
+      <h2><a href="lab.html?modulo=7">Comunicare e proteggere</a></h2>
+      <p class="about">Le prime tre opere riguardano la crittografia quantistica, la quarta il teletrasporto, le ultime due la correzione degli errori.</p>
+      <ol>
+        <li id="brassard-2005" data-year="2005" data-kind="studio">
+          <div><p class="year">2005</p><p class="kind">Studio storico o filosofico</p></div>
+          <div>
+            <p class="work">G. Brassard, <a href="https://doi.org/10.1109/ITWTPI.2005.1543949"><em>Brief History of Quantum Cryptography: A Personal Perspective</em></a>, IEEE Information Theory Workshop on Theory and Practice in Information-Theoretic Security, 2005, 19–23.</p>
+            <p>Racconta gli anni fra le idee di Wiesner e i primi esperimenti, dal punto di vista di uno dei protagonisti. È la lettura da cui cominciare.</p>
+            <p class="where">Lezione <a href="lab.html?modulo=7&amp;lezione=01-bb84" title="La distribuzione quantistica delle chiavi">7.1</a> · <a href="https://arxiv.org/abs/quant-ph/0604072">Testo libero</a></p>
+          </div>
+        </li>
+        <li id="wiesner-1983" data-year="1983" data-kind="fonte">
+          <div><p class="year">1983</p><p class="kind">Fonte primaria</p></div>
+          <div>
+            <p class="work">S. Wiesner, <a href="https://doi.org/10.1145/1008908.1008920"><em>Conjugate Coding</em></a>, ACM SIGACT News 15 (1), 1983, 78–88.</p>
+            <p>Scritto alla fine degli anni Sessanta e pubblicato con molto ritardo, propone di registrare informazione in basi incompatibili, e ne ricava un denaro impossibile da falsificare e la trasmissione di due messaggi dei quali se ne può leggere uno solo.</p>
+            <p class="where">Lezioni <a href="lab.html?modulo=7&amp;lezione=01-bb84" title="La distribuzione quantistica delle chiavi">7.1</a>, <a href="lab.html?modulo=fisica&amp;lezione=10-ritorno" title="Dal limite classico alla risorsa quantistica">O.10</a></p>
+          </div>
+        </li>
+        <li id="bennett-1984" data-year="1984" data-kind="fonte">
+          <div><p class="year">1984</p><p class="kind">Fonte primaria</p></div>
+          <div>
+            <p class="work">C. H. Bennett, G. Brassard, <a href="https://doi.org/10.1016/j.tcs.2014.05.025"><em>Quantum Cryptography: Public Key Distribution and Coin Tossing</em></a>, International Conference on Computers, Systems and Signal Processing, Bangalore, 1984; ristampa in Theoretical Computer Science 560, 2014, 7–11.</p>
+            <p>Contiene il protocollo BB84 nella forma originale, illustrato con una tabella. Lo stesso articolo propone il lancio di una moneta a distanza e ne indica il punto debole, dovuto all’entanglement.</p>
+            <p class="where">Lezione <a href="lab.html?modulo=7&amp;lezione=01-bb84" title="La distribuzione quantistica delle chiavi">7.1</a></p>
+          </div>
+        </li>
+        <li id="bennett-1993" data-year="1993" data-kind="fonte">
+          <div><p class="year">1993</p><p class="kind">Fonte primaria</p></div>
+          <div>
+            <p class="work">C. H. Bennett e altri, <a href="https://doi.org/10.1103/PhysRevLett.70.1895"><em>Teleporting an Unknown Quantum State via Dual Classical and Einstein-Podolsky-Rosen Channels</em></a>, Physical Review Letters 70, 1993, 1895–1899.</p>
+            <p>Descrive il protocollo del teletrasporto e ne discute la compatibilità con l’impossibilità di copiare e di comunicare più velocemente della luce. La lezione 7.3 ne ripete il calcolo con le porte di un circuito.</p>
+            <p class="where">Lezione <a href="lab.html?modulo=7&amp;lezione=03-teletrasporto" title="Il teletrasporto quantistico">7.3</a></p>
+          </div>
+        </li>
+        <li id="shor-1995" data-year="1995" data-kind="fonte">
+          <div><p class="year">1995</p><p class="kind">Fonte primaria</p></div>
+          <div>
+            <p class="work">P. W. Shor, <a href="https://doi.org/10.1103/PhysRevA.52.R2493"><em>Scheme for Reducing Decoherence in Quantum Computer Memory</em></a>, Physical Review A 52, 1995, R2493–R2496.</p>
+            <p>Costruisce il codice a nove qubit e mostra che un errore qualsiasi si può correggere senza conoscere lo stato protetto. Sono quattro pagine, che riprendono il codice a ripetizione della lezione 7.4 e portano a quello della lezione 7.5.</p>
+            <p class="where">Lezioni <a href="lab.html?modulo=7&amp;lezione=04-sindrome" title="La correzione degli errori">7.4</a>, <a href="lab.html?modulo=7&amp;lezione=05-codici" title="Codici per errori arbitrari">7.5</a></p>
+          </div>
+        </li>
+        <li id="gottesman-1997" data-year="1997" data-kind="manuale">
+          <div><p class="year">1997</p><p class="kind">Manuale o rassegna</p></div>
+          <div>
+            <p class="work">D. Gottesman, <a href="https://arxiv.org/abs/quant-ph/9705052"><em>Stabilizer Codes and Quantum Error Correction</em></a>, tesi di dottorato, California Institute of Technology, 1997.</p>
+            <p>Riunisce i codici conosciuti nel formalismo degli stabilizzatori, che descrive uno stato per mezzo degli operatori che lo lasciano invariato. I primi capitoli servono da introduzione alla materia.</p>
+            <p class="where">Lezione <a href="lab.html?modulo=7&amp;lezione=05-codici" title="Codici per errori arbitrari">7.5</a></p>
+          </div>
+        </li>
+      </ol>
+    </section>
+    <section class="works" id="parte-8">
+      <p class="eyebrow">Modulo 8</p>
+      <h2><a href="lab.html?modulo=8">Resistere a un calcolatore quantistico</a></h2>
+      <p class="about">La materia è in movimento: la rassegna del 2009 e gli articoli sui reticoli precedono i lavori del novembre 2026 discussi nella lezione 8.2, dei quali conviene tenere conto nella lettura.</p>
+      <ol>
+        <li id="micciancio-2009" data-year="2009" data-kind="manuale">
+          <div><p class="year">2009</p><p class="kind">Manuale o rassegna</p></div>
+          <div>
+            <p class="work">D. Micciancio, O. Regev, <a href="https://doi.org/10.1007/978-3-540-88702-7_5"><em>Lattice-Based Cryptography</em></a>, in Post-Quantum Cryptography, Springer, 2009, 147–191.</p>
+            <p>Introduce i reticoli, i problemi considerati difficili e i cifrari che ne derivano, con attenzione ai costi effettivi degli attacchi. È la rassegna indicata a chi affronti l’argomento per la prima volta.</p>
+            <p class="where">Lezione <a href="lab.html?modulo=8&amp;lezione=02-reticoli" title="I reticoli">8.2</a></p>
+          </div>
+        </li>
+        <li id="ajtai-1996" data-year="1996" data-kind="fonte">
+          <div><p class="year">1996</p><p class="kind">Fonte primaria</p></div>
+          <div>
+            <p class="work">M. Ajtai, <a href="https://doi.org/10.1145/237814.237838"><em>Generating Hard Instances of Lattice Problems</em></a>, Proceedings of the Twenty-Eighth Annual ACM Symposium on Theory of Computing, 1996, 99–108.</p>
+            <p>Dimostra che saper risolvere istanze casuali di un problema sui reticoli permette di risolvere un problema affine nel caso peggiore. Su questo legame si fonda la fiducia nei cifrari su reticoli.</p>
+            <p class="where">Lezione <a href="lab.html?modulo=8&amp;lezione=02-reticoli" title="I reticoli">8.2</a></p>
+          </div>
+        </li>
+        <li id="regev-2005" data-year="2005" data-kind="fonte">
+          <div><p class="year">2005</p><p class="kind">Fonte primaria</p></div>
+          <div>
+            <p class="work">O. Regev, <a href="https://doi.org/10.1145/1060590.1060603"><em>On Lattices, Learning with Errors, Random Linear Codes, and Cryptography</em></a>, Proceedings of the Thirty-Seventh Annual ACM Symposium on Theory of Computing, 2005, 84–93.</p>
+            <p>Introduce le equazioni con errori, ne riconduce la difficoltà a problemi sui reticoli per mezzo di una riduzione quantistica e ne ricava un cifrario a chiave pubblica.</p>
+            <p class="where">Lezione <a href="lab.html?modulo=8&amp;lezione=03-equazioni" title="Equazioni con errori">8.3</a></p>
+          </div>
+        </li>
+        <li id="nist-2024" data-year="2024" data-kind="fonte">
+          <div><p class="year">2024</p><p class="kind">Fonte primaria</p></div>
+          <div>
+            <p class="work">NIST, <a href="https://doi.org/10.6028/NIST.FIPS.203"><em>FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard</em></a>, National Institute of Standards and Technology, 2024.</p>
+            <p>È la norma che definisce ML-KEM, con algoritmi, parametri e dimensioni delle chiavi. L’introduzione e la descrizione generale si leggono senza difficoltà dopo la lezione 8.3.</p>
+            <p class="where">Lezioni <a href="lab.html?modulo=8&amp;lezione=01-minaccia" title="Gli effetti del calcolo quantistico sulla crittografia">8.1</a>, <a href="lab.html?modulo=8&amp;lezione=03-equazioni" title="Equazioni con errori">8.3</a></p>
+          </div>
+        </li>
+        <li id="nist-2026" data-year="2026" data-kind="fonte">
+          <div><p class="year">2026</p><p class="kind">Fonte primaria</p></div>
+          <div>
+            <p class="work">NIST, <a href="https://doi.org/10.6028/NIST.IR.8547"><em>IR 8547: Transition to Post-Quantum Cryptography Standards</em></a>, National Institute of Standards and Technology, 2026.</p>
+            <p>Indica quali algoritmi vanno abbandonati e con quale calendario. Nel dicembre 2026 l’istituto ha annunciato date più ravvicinate, non ancora pubblicate: prima di farvi riferimento occorre controllarne la versione in vigore.</p>
+            <p class="where">Lezione <a href="lab.html?modulo=8&amp;lezione=01-minaccia" title="Gli effetti del calcolo quantistico sulla crittografia">8.1</a></p>
+          </div>
+        </li>
+        <li id="arute-2019" data-year="2019" data-kind="fonte">
+          <div><p class="year">2019</p><p class="kind">Fonte primaria</p></div>
+          <div>
+            <p class="work">F. Arute e altri, <a href="https://doi.org/10.1038/s41586-019-1666-5"><em>Quantum Supremacy Using a Programmable Superconducting Processor</em></a>, Nature 574, 2019, 505–510.</p>
+            <p>Riferisce un campionamento eseguito con 53 qubit in un tempo che gli autori giudicavano irraggiungibile per un calcolatore classico. La lezione 8.4 ricorda che algoritmi classici migliori hanno poi ridotto il divario, ristabilito da esperimenti successivi.</p>
+            <p class="where">Lezione <a href="lab.html?modulo=8&amp;lezione=04-conclusione" title="La tesi di Church–Turing alla luce del percorso">8.4</a></p>
+          </div>
+        </li>
+      </ol>
+    </section>
+  </main>
+  <footer class="signature">
+    <div>
+      <p><strong>Marzio De Corato</strong> · Licenza <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it">CC BY-NC-SA 4.0</a></p>
+      <nav aria-label="Informazioni sul sito">
+        <a href="glossario.html">Glossario e indici</a>
+        <a href="bibliografia.html">Bibliografia ragionata</a>
+        <a href="crediti.html">Licenza e crediti</a>
+        <a href="https://github.com/marzione00/Ars_Computandi_Quantica">Codice del sito</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

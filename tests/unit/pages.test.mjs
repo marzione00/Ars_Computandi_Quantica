@@ -10,7 +10,9 @@ import { readLesson } from '../../site/assets/lab/lessons/read.mjs';
 import { MODULES } from '../../site/assets/lab/modules.mjs';
 
 const PAGES = [
+  'bibliografia.html',
   'crediti.html',
+  'en/bibliography.html',
   'en/credits.html',
   'en/glossary.html',
   'en/index.html',
@@ -31,7 +33,7 @@ const project = files(ROOT);
 const POLICY =
   "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types default";
 
-test('nessun documento oltre alle quattro pagine italiane e alle quattro inglesi', () => {
+test('nessun documento oltre alle cinque pagine italiane e alle cinque inglesi', () => {
   assert.deepEqual(
     all.filter(name => /\.(?:x?html?|xht|xml|mht|svgz|pdf|swf)$/i.test(name)),
     PAGES,
@@ -81,7 +83,8 @@ test('nessun dato riservato e nessun indirizzo inatteso nel codice', () => {
     for (const [address] of read(name).matchAll(/https?:\/\/[\w.-]+[^\s'"`)]*/g))
       assert.match(
         address,
-        /^https?:\/\/(?:www\.w3\.org|marzione00\.github\.io|github\.com\/marzione00)\//,
+        // The two origins at the end are the author's site: assets/common/portal.mjs.
+        /^https?:\/\/(?:www\.w3\.org|marzione00\.github\.io|github\.com\/marzione00)\/|^https:\/\/(?:marzione00\.github\.io|www\.mdctopologicalmanifolds\.it)$/,
         name,
       );
 });

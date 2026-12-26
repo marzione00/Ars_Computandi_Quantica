@@ -45,6 +45,7 @@ def main():
                 ('lab.html?modulo=8&esperimento=reticolo', '.experiment'),
                 ('en/lab.html?module=4', '.lesson-list'),
                 ('crediti.html', '.licence'),
+                ('bibliografia.html', '.years .strip'),
                 ('glossario.html#bloch', '#bloch .scene'),
             ):
                 page.goto(base + address)
