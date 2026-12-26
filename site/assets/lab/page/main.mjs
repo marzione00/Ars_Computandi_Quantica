@@ -14,7 +14,7 @@ import { connect as connectSharing, sharedProgram } from './sharing.mjs';
 import { asked, lab, module, state } from './state.mjs';
 import { connect as connectSteps } from './steps.mjs';
 
-const BLANK = it`// Prepara due qubit legati e li legge. Cambia il programma e premi Esegui.\n\n// Due qubit, che partono da 0.\nqubit[2] q;\n// Due bit per i risultati.\nbit[2] c;\n\n// Mette q[1] in una sovrapposizione.\nh q[1];\n// Lega q[0] a q[1].\ncx q[1], q[0];\n// Legge entrambi.\nc = measure q;\n`;
+const BLANK = it`// Prepara una coppia di qubit entangled e la misura; il programma si può modificare ed eseguire di nuovo.\n\n// Il registro contiene due qubit, inizialmente in 0.\nqubit[2] q;\n// Due bit conservano gli esiti.\nbit[2] c;\n\n// Porta il primo qubit in una sovrapposizione.\nh q[1];\n// Estende il valore del primo qubit al secondo, e crea l’entanglement.\ncx q[1], q[0];\n// Legge i due qubit, che danno sempre esiti uguali.\nc = measure q;\n`;
 
 function header() {
   $('title').textContent = module.title;

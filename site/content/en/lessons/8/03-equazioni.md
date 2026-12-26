@@ -61,7 +61,7 @@ h a;
 // Applies the same transform to the qubit of the value.
 h b;
 // Reads the register.
-c[{3, 2, 1}] = measure a;
+c[1:3] = measure a;
 // Reads the check qubit: if it is 1 the register contains the secret.
 c[0] = measure b;
 ```
@@ -103,7 +103,7 @@ h a;
 
 h a;
 h b;
-c[{3, 2, 1}] = measure a;
+c[1:3] = measure a;
 c[0] = measure b;
 ```
 ```soluzione confronta=uscita
@@ -116,7 +116,7 @@ cx a[2], b;
 cx a[1], b;
 h a;
 h b;
-c[{3, 2, 1}] = measure a;
+c[1:3] = measure a;
 c[0] = measure b;
 ```
 ```sbagliata
@@ -128,7 +128,7 @@ cx a[1], b;
 cx a[0], b;
 h a;
 h b;
-c[{3, 2, 1}] = measure a;
+c[1:3] = measure a;
 c[0] = measure b;
 ```
 ```suggerimento

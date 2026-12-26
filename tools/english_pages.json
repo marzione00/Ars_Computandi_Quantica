@@ -17,7 +17,7 @@
   "Tema chiaro": "Light theme",
   "Ars <em>Computandi Quantica</em>": "Ars <em>Computandi Quantica</em>",
   "Da dove vuoi cominciare?": "Where do you want to start?",
-  "Ogni modulo contiene lezioni, esempi ed esercizi, e un laboratorio che mostra al rallentatore qualunque circuito tu scriva: le ampiezze, la loro interferenza, le sfere di Bloch, i legami fra i qubit. Non servono conoscenze di fisica. I calcoli avvengono sul tuo dispositivo, senza account e senza installare nulla.": "Each module holds lessons, examples and exercises, and a laboratory that shows in slow motion any circuit you write: the amplitudes, their interference, the Bloch spheres, the bonds between the qubits. No knowledge of physics is needed. The calculations take place on your device, with no account and nothing to install.",
+  "Un libro di testo sul calcolo quantistico, che ne espone i fondamenti, la storia e il rapporto con la teoria classica della computazione, unito a un laboratorio che esegue ogni circuito una porta alla volta e ne mostra le ampiezze, l’interferenza e l’entanglement. Non sono richieste conoscenze di fisica. I calcoli si svolgono nel browser, senza registrazione né installazioni.": "A textbook on quantum computing, which presents its foundations, its history and its relation to the classical theory of computation, joined to a laboratory that runs every circuit one gate at a time and shows its amplitudes, interference and entanglement. No knowledge of physics is required. The calculations take place in the browser, without registration or installation.",
   "Modulo 1": "Module 1",
   "Dai fenomeni al qubit": "From phenomena to the qubit",
   "Onde, cammini e ambiente.": "Waves, paths and environment.",

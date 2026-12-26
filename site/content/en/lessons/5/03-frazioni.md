@@ -154,8 +154,8 @@ h a;
 x b[0];
 // The four controlled multiplications.
 
-c[{6, 5, 4, 3}] = measure a;
-c[{2, 1, 0}] = measure b;
+c[3:6] = measure a;
+c[0:2] = measure b;
 ```
 ```soluzione confronta=uscita
 qubit[4] a;
@@ -176,8 +176,8 @@ ctrl @ times4 a[0], b[2], b[1], b[0];
 ctrl @ times2 a[1], b[2], b[1], b[0];
 ctrl @ times4 a[2], b[2], b[1], b[0];
 ctrl @ times2 a[3], b[2], b[1], b[0];
-c[{6, 5, 4, 3}] = measure a;
-c[{2, 1, 0}] = measure b;
+c[3:6] = measure a;
+c[0:2] = measure b;
 ```
 ```sbagliata
 qubit[4] a;
@@ -197,8 +197,8 @@ ctrl @ times2 a[0], b[2], b[1], b[0];
 ctrl @ times4 a[1], b[2], b[1], b[0];
 ctrl @ times2 a[2], b[2], b[1], b[0];
 ctrl @ times4 a[3], b[2], b[1], b[0];
-c[{6, 5, 4, 3}] = measure a;
-c[{2, 1, 0}] = measure b;
+c[3:6] = measure a;
+c[0:2] = measure b;
 ```
 ```suggerimento
 The digit $x_k$ carries a factor $4^{2^k}$, whose remainder is obtained by squaring the previous one.

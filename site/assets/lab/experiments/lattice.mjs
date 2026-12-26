@@ -65,7 +65,7 @@ export function mount(host) {
       class: 'plot lattice',
       viewBox: `0 0 ${W} ${H}`,
       role: 'img',
-      'aria-label': it`Reticolo nel piano: premi per spostare il bersaglio`,
+      'aria-label': it`Reticolo nel piano; premendo un punto vi si sposta il bersaglio`,
     },
     points,
     place,
@@ -110,8 +110,8 @@ export function mount(host) {
       ]),
     );
     verdict.textContent = right
-      ? it`L’arrotondamento ha trovato il punto più vicino.`
-      : it`L’arrotondamento ha scelto un punto lontano: le coordinate in questa base sono vicine a numeri interi, il punto non lo è.`;
+      ? it`L’arrotondamento ha condotto al punto del reticolo più vicino.`
+      : it`L’arrotondamento ha condotto a un punto diverso dal più vicino: in questa base uno spostamento piccolo del bersaglio modifica le coordinate più di mezza unità.`;
   };
   const move = event => {
     const area = board.getBoundingClientRect();
@@ -131,7 +131,7 @@ export function mount(host) {
     el(
       'p',
       {},
-      it`I punti sono gli stessi per le due basi. Il bersaglio azzurro è un punto del reticolo spostato da un disturbo: bisogna ritrovare il punto di partenza arrotondando le coordinate.`,
+      it`Le due basi generano gli stessi punti. Il bersaglio azzurro è un punto del reticolo al quale è stato aggiunto un disturbo, e il problema consiste nel ritrovare il punto di partenza arrotondando le coordinate agli interi.`,
     ),
     el(
       'div',
@@ -160,7 +160,7 @@ export function mount(host) {
     el(
       'p',
       { class: 'aside' },
-      it`Trascina il bersaglio nel disegno. In due dimensioni una base corta si ricava in un istante da quella lunga; nei sistemi reali le dimensioni sono centinaia e nessun procedimento efficiente è noto, neppure quantistico.`,
+      it`Il bersaglio si può trascinare nel disegno. In due dimensioni una base corta si ricava rapidamente da quella lunga con il procedimento di Lagrange e Gauss; nei cifrari la dimensione è di diverse centinaia, e con i parametri degli standard non si conosce un attacco realizzabile, neppure quantistico.`,
     ),
   );
   draw();

@@ -122,7 +122,7 @@ export function mount(host) {
     el(
       'p',
       {},
-      it`Ogni particella arriva in un punto solo. Soltanto dopo molti arrivi si riconosce la distribuzione prevista. Il rivelatore accanto alle fenditure registra il cammino: più i suoi due stati sono distinguibili, più le frange si attenuano.`,
+      it`Ogni particella lascia un segno in un solo punto, e la distribuzione prevista diventa riconoscibile dopo molti arrivi. Un rivelatore accanto alle fenditure registra il cammino percorso: quanto più i suoi due stati sono distinguibili, tanto più le frange si attenuano.`,
     ),
     canvas,
     svg(
@@ -180,7 +180,7 @@ export function mount(host) {
     el(
       'p',
       { class: 'aside' },
-      it`Modello: campo lontano, onda piana, schermo a 1 metro. A 0° il rivelatore non distingue nulla; a 90° i suoi due stati sono ortogonali e il cammino è registrato per intero, anche se nessuno legge il risultato.`,
+      it`Il modello descrive un’onda piana osservata a grande distanza, su uno schermo a 1 metro. A 0° il rivelatore non distingue i cammini; a 90° i suoi due stati sono ortogonali, e il cammino è registrato per intero anche se nessuno legge il risultato.`,
     ),
   );
   clear();

@@ -61,7 +61,7 @@ h a;
 // Applica la stessa trasformata al qubit del valore.
 h b;
 // Legge il registro.
-c[{3, 2, 1}] = measure a;
+c[1:3] = measure a;
 // Legge il qubit di controllo: se vale 1 il registro contiene il segreto.
 c[0] = measure b;
 ```
@@ -103,7 +103,7 @@ h a;
 
 h a;
 h b;
-c[{3, 2, 1}] = measure a;
+c[1:3] = measure a;
 c[0] = measure b;
 ```
 ```soluzione confronta=uscita
@@ -116,7 +116,7 @@ cx a[2], b;
 cx a[1], b;
 h a;
 h b;
-c[{3, 2, 1}] = measure a;
+c[1:3] = measure a;
 c[0] = measure b;
 ```
 ```sbagliata
@@ -128,7 +128,7 @@ cx a[1], b;
 cx a[0], b;
 h a;
 h b;
-c[{3, 2, 1}] = measure a;
+c[1:3] = measure a;
 c[0] = measure b;
 ```
 ```suggerimento

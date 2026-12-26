@@ -81,11 +81,7 @@ export function mount(host) {
       el(
         'table',
         { class: 'signals equations' },
-        el(
-          'caption',
-          {},
-          it`Chiave pubblica: dieci equazioni modulo 97. Le righe accese sono quelle sommate per cifrare`,
-        ),
+        el('caption', {}, it`Chiave pubblica modulo 97, con le righe sommate in evidenza`),
         el(
           'thead',
           {},
@@ -127,16 +123,16 @@ export function mount(host) {
       ]),
     );
     verdict.textContent = !set.noise
-      ? it`Senza errori le equazioni si risolvono per eliminazione e il segreto è pubblico.`
+      ? it`In assenza di errori il sistema si risolve per eliminazione, e la chiave pubblica rivela il segreto.`
       : ROWS * set.noise > Q / 4
-        ? it`La somma di dieci errori così può superare un quarto di 97: quando accade, il bit viene letto al contrario.`
-        : it`Errori piccoli: chi conosce s legge il bit senza sbagliare; chi non lo conosce, risolvendo il sistema, ottiene un vettore che non è il segreto.`;
+        ? it`Con errori di questa grandezza la loro somma può superare un quarto di 97, e in tal caso il bit viene decifrato in modo errato.`
+        : it`Con errori di questa grandezza chi possiede s decifra sempre correttamente, mentre la soluzione del sistema approssimato fornisce un vettore diverso dal segreto.`;
   };
   host.replaceChildren(
     el(
       'p',
       {},
-      it`Il segreto è un vettore di quattro numeri. La chiave pubblica contiene equazioni nel segreto, ciascuna corretta a meno di un piccolo errore. Per cifrare un bit si sommano alcune equazioni scelte a caso e, se il bit vale 1, si aggiunge 48.`,
+      it`Il segreto è un vettore di quattro numeri. La chiave pubblica contiene dieci equazioni lineari in quelle incognite, a ciascuna delle quali è stato aggiunto un piccolo errore. Per cifrare un bit si sommano alcune equazioni scelte a caso e, se il bit vale 1, si aggiunge 48, la metà di 97.`,
     ),
     el(
       'div',
@@ -180,7 +176,7 @@ export function mount(host) {
     el(
       'p',
       { class: 'aside' },
-      it`Con quattro incognite e modulo 97 il segreto si trova anche per tentativi: è un modello per capire, non una protezione. ML-KEM usa lo stesso principio con polinomi, in dimensione da 512 a 1024 e modulo 3329.`,
+      it`Con quattro incognite e modulo 97 il segreto si trova anche esaminando tutte le possibilità, e l’esperimento ha soltanto valore illustrativo. ML-KEM applica lo stesso principio a polinomi, con dimensioni da 512 a 1024 e modulo 3329.`,
     ),
   );
   draw();

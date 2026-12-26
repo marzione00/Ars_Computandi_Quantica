@@ -701,22 +701,23 @@ export default {
   'Errore atteso': 'Expected error',
   'Bit rimasti': 'Bits left',
   'inferiore a 0,01%': 'below 0.01%',
-  'Con questi valori un campione di {0} bit risulta privo di errori con probabilità {1}. Gli errori da soli non dicono se la causa è un intercettatore o un difetto degli apparati.':
-    'With these values a sample of {0} bits shows no errors with probability {1}. The errors alone do not tell whether the cause is an eavesdropper or a flaw in the devices.',
-  'Collegamento ideale: dove le basi coincidono i bit sono uguali.':
-    'Ideal link: where the bases are equal the bits are the same.',
-  'Alice sceglie a caso un bit e una base; Bob sceglie a caso una base di lettura. Dopo la trasmissione confrontano le basi, conservano i casi concordi e rendono pubblico un quarto di quei bit per contare gli errori.':
-    'Alice chooses a bit and a basis at random; Bob chooses a reading basis at random. After the transmission they compare the bases, keep the cases that agree and make a quarter of those bits public to count the errors.',
+  'Con questi valori la probabilità che un campione di {0} bit risulti privo di errori è {1}. La sola presenza degli errori non permette di stabilire se essi dipendano da un’intercettazione o dai difetti degli apparati, e per prudenza vengono attribuiti all’intercettazione.':
+    'With these values the probability that a sample of {0} bits is free of errors is {1}. The mere presence of the errors does not make it possible to establish whether they depend on an interception or on the flaws of the devices, and out of prudence they are attributed to the interception.',
+  'In assenza di errori e di intercettazioni i bit coincidono in tutte le posizioni in cui le basi sono uguali.':
+    'In the absence of errors and interceptions the bits coincide in all the positions in which the bases are equal.',
+  'L’esperimento simula il protocollo BB84. Per ciascun qubit Alice sceglie a caso un bit e una base, e Bob una base di lettura. Terminata la trasmissione i due confrontano le basi, conservano le posizioni in cui esse concordano e rendono pubblico un quarto dei bit corrispondenti, per stimare la frequenza degli errori.':
+    'The experiment simulates the BB84 protocol. For each qubit Alice chooses at random a bit and a basis, and Bob a reading basis. Once the transmission is over the two compare the bases, keep the positions in which they agree and make a quarter of the corresponding bits public, to estimate the frequency of the errors.',
   'Qubit intercettati da Eve': 'Qubits intercepted by Eve',
   'Errori degli apparati': 'Errors of the devices',
   'Qubit trasmessi': 'Qubits sent',
   'Nuova trasmissione': 'New transmission',
-  'Modello: sorgenti di singoli qubit, nessuna perdita, canale classico autenticato. Le sequenze rimaste non sono ancora una chiave sicura: mancano la correzione degli errori classica, l’amplificazione della riservatezza e un’analisi di sicurezza.':
-    'Model: single-qubit sources, no losses, authenticated classical channel. The sequences left are not yet a secure key: classical error correction, privacy amplification and a security analysis are missing.',
-  'Probabilità di non vedere errori': 'Probability of seeing no errors',
-  'Probabilità di non vedere alcun errore, al crescere dei bit confrontati. Linea tenue: intercettazione totale, (3/4)ᵐ.':
-    'Probability of seeing no error, as the compared bits increase. Faint line: total interception, (3/4)ᵐ.',
-  'Linea piena: valori scelti, tasso {0}.': 'Full line: chosen values, rate {0}.',
+  'Il modello presuppone sorgenti di singoli qubit, assenza di perdite e un canale classico autenticato. I bit rimasti non costituiscono ancora una chiave sicura: occorrono la correzione classica delle discordanze e la compressione che elimina l’informazione residua di Eve.':
+    'The model presupposes sources of single qubits, absence of losses and an authenticated classical channel. The bits left do not yet constitute a secure key: the classical correction of the discrepancies and the compression that eliminates Eve’s residual information are needed.',
+  'Probabilità di non osservare errori': 'Probability of observing no errors',
+  'Probabilità di non osservare alcun errore in funzione del numero dei bit confrontati. La linea tenue corrisponde all’intercettazione di tutti i qubit, per la quale vale (3/4)ᵐ.':
+    'Probability of observing no error as a function of the number of bits compared. The faint line corresponds to the interception of all the qubits, for which it is (3/4)ᵐ.',
+  'La linea piena corrisponde ai valori scelti, con una frequenza di errore uguale a {0}.':
+    'The full line corresponds to the values chosen, with an error frequency equal to {0}.',
   // lab/experiments/codes.mjs
   'Codici di correzione': 'Error-correcting codes',
   '3 qubit': '3 qubits',
@@ -733,67 +734,69 @@ export default {
   Recupero: 'Recovery',
   'Effetto sul qubit logico': 'Effect on the logical qubit',
   nessuno: 'none',
-  'Nessun errore: tutti i controlli leggono 0. Premi un qubit per alterarlo: ogni pressione passa da I a X, Y, Z.':
-    'No error: all the controls read 0. Press a qubit to alter it: each press goes from I to X, Y, Z.',
-  'Questa sindrome non corrisponde a nessun errore previsto: il codice segnala il guasto, ma non sa ripararlo.':
-    'This syndrome does not correspond to any expected error: the code reports the fault, but cannot repair it.',
-  'Gli errori sono più di uno, eppure il recupero riporta lo stato logico: ciò che resta è un prodotto di controlli, che non altera il codice.':
-    'There is more than one error, and yet the recovery restores the logical state: what is left is a product of controls, which does not alter the code.',
-  'Il recupero riporta lo stato logico, qualunque siano le sue ampiezze.':
-    'The recovery restores the logical state, whatever its amplitudes.',
-  'Il codice a tre qubit controlla soltanto le parità dei bit: un cambio di fase non lascia traccia nella sindrome e altera il qubit logico.':
-    'The three-qubit code only checks the parities of the bits: a phase flip leaves no trace in the syndrome and alters the logical qubit.',
-  'La sindrome è quella di un errore singolo diverso. Il recupero la obbedisce e sul qubit logico resta un’operazione {0}.':
-    'The syndrome is that of a different single error. The recovery obeys it and an operation {0} is left on the logical qubit.',
-  'Scegli un codice e altera uno o più qubit. I controlli misurano parità, mai il valore del qubit logico; la sindrome che ne risulta decide il recupero.':
-    'Choose a code and alter one or more qubits. The controls measure parities, never the value of the logical qubit; the resulting syndrome decides the recovery.',
+  'In assenza di errori tutti i controlli danno 0. Premendo un qubit vi si introduce un errore, che a ogni pressione passa da I a X, Y e Z.':
+    'In the absence of errors all the controls give 0. Pressing a qubit introduces an error on it, which at every press goes from I to X, Y and Z.',
+  'La sindrome non corrisponde ad alcun errore singolo: il codice rileva il guasto, e non dispone di una correzione da applicare.':
+    'The syndrome does not correspond to any single error: the code detects the fault, and has no correction to apply.',
+  'Benché gli errori siano più di uno, il recupero ricostruisce lo stato logico: l’operazione complessiva è un prodotto di controlli, che lascia invariati gli stati del codice.':
+    'Although there is more than one error, the recovery reconstructs the logical state: the overall operation is a product of controls, which leaves the states of the code unchanged.',
+  'Il recupero ricostruisce lo stato logico, qualunque ne siano le ampiezze.':
+    'The recovery reconstructs the logical state, whatever its amplitudes.',
+  'Il codice a tre qubit controlla soltanto le parità dei bit. Un cambio di segno non modifica la sindrome, e altera il qubit logico senza essere rilevato.':
+    'The three-qubit code controls only the parities of the bits. A change of sign does not modify the syndrome, and alters the logical qubit without being detected.',
+  'La sindrome coincide con quella di un errore singolo diverso da quello avvenuto. Il recupero applica la correzione corrispondente, e sul qubit logico rimane un’operazione {0}.':
+    'The syndrome coincides with that of a single error different from the one that occurred. The recovery applies the corresponding correction, and an operation {0} remains on the logical qubit.',
+  'L’esperimento permette di scegliere un codice e di alterarne uno o più qubit. I controlli misurano parità, senza rivelare il valore del qubit logico, e la sindrome che ne risulta determina il recupero.':
+    'The experiment makes it possible to choose a code and to alter one or more of its qubits. The controls measure parities, without revealing the value of the logical qubit, and the resulting syndrome determines the recovery.',
   Codice: 'Code',
   'Togli gli errori': 'Remove the errors',
-  'In rosso le lettere che anticommutano con l’errore. Un controllo legge 1 quando sono in numero dispari. Le posizioni seguono l’indice crescente da sinistra a destra, come nelle griglie delle slide.':
-    'In red the letters that anticommute with the error. A control reads 1 when their number is odd. The positions follow the increasing index from left to right, as in the grids of the slides.',
+  'Sono indicate in rosso le lettere che anticommutano con l’errore: un controllo dà 1 quando il loro numero è dispari. Le posizioni seguono l’indice crescente da sinistra a destra, come nelle slide.':
+    'The letters that anticommute with the error are shown in red: a control gives 1 when their number is odd. The positions follow the increasing index from left to right, as in the slides.',
   // lab/experiments/lattice.mjs
   'Il punto più vicino di un reticolo': 'The nearest point of a lattice',
-  'Reticolo nel piano: premi per spostare il bersaglio': 'Lattice in the plane: press to move the target',
+  'Reticolo nel piano; premendo un punto vi si sposta il bersaglio':
+    'Lattice in the plane; pressing a point moves the target there',
   'Distanza del punto più vicino': 'Distance of the nearest point',
   'Distanza del punto trovato': 'Distance of the point found',
   'Successi con disturbo fino a 2,5': 'Successes with noise up to 2.5',
-  'L’arrotondamento ha trovato il punto più vicino.': 'The rounding has found the nearest point.',
-  'L’arrotondamento ha scelto un punto lontano: le coordinate in questa base sono vicine a numeri interi, il punto non lo è.':
-    'The rounding has chosen a distant point: the coordinates in this basis are close to whole numbers, the point is not close.',
-  'I punti sono gli stessi per le due basi. Il bersaglio azzurro è un punto del reticolo spostato da un disturbo: bisogna ritrovare il punto di partenza arrotondando le coordinate.':
-    'The points are the same for the two bases. The cyan target is a point of the lattice moved by some noise: the starting point must be found by rounding the coordinates.',
+  'L’arrotondamento ha condotto al punto del reticolo più vicino.':
+    'The rounding has led to the nearest point of the lattice.',
+  'L’arrotondamento ha condotto a un punto diverso dal più vicino: in questa base uno spostamento piccolo del bersaglio modifica le coordinate più di mezza unità.':
+    'The rounding has led to a point other than the nearest: in this basis a small displacement of the target changes the coordinates by more than half a unit.',
+  'Le due basi generano gli stessi punti. Il bersaglio azzurro è un punto del reticolo al quale è stato aggiunto un disturbo, e il problema consiste nel ritrovare il punto di partenza arrotondando le coordinate agli interi.':
+    'The two bases generate the same points. The cyan target is a point of the lattice to which a disturbance has been added, and the problem consists in finding the starting point again by rounding the coordinates to integers.',
   Base: 'Basis',
   'Base corta (segreta)': 'Short basis (secret)',
   'Base lunga (pubblica)': 'Long basis (public)',
   'Nuovo bersaglio': 'New target',
-  'Trascina il bersaglio nel disegno. In due dimensioni una base corta si ricava in un istante da quella lunga; nei sistemi reali le dimensioni sono centinaia e nessun procedimento efficiente è noto, neppure quantistico.':
-    'Drag the target in the drawing. In two dimensions a short basis is obtained at once from the long one; in real systems the dimensions are hundreds and no efficient procedure is known, not even a quantum one.',
+  'Il bersaglio si può trascinare nel disegno. In due dimensioni una base corta si ricava rapidamente da quella lunga con il procedimento di Lagrange e Gauss; nei cifrari la dimensione è di diverse centinaia, e con i parametri degli standard non si conosce un attacco realizzabile, neppure quantistico.':
+    'The target can be dragged in the drawing. In two dimensions a short basis is quickly derived from the long one with the procedure of Lagrange and Gauss; in ciphers the dimension is of several hundreds, and with the parameters of the standards no feasible attack is known, not even a quantum one.',
   // lab/experiments/lwe.mjs
   'Equazioni con errori': 'Equations with errors',
   'Chiave pubblica': 'Public key',
-  'Chiave pubblica: dieci equazioni modulo 97. Le righe accese sono quelle sommate per cifrare':
-    'Public key: ten equations modulo 97. The lit rows are those added to encrypt',
+  'Chiave pubblica modulo 97, con le righe sommate in evidenza':
+    'Public key modulo 97, with the added rows highlighted',
   'errore (segreto)': 'error (secret)',
   'Segreto s': 'Secret s',
   'Cifrato (u, v)': 'Ciphertext (u, v)',
   'Bit decifrato': 'Bit decrypted',
   'Decifrazioni sbagliate': 'Wrong decryptions',
   'Soluzione delle prime 4 equazioni': 'Solution of the first 4 equations',
-  'Senza errori le equazioni si risolvono per eliminazione e il segreto è pubblico.':
-    'Without errors the equations are solved by elimination and the secret is public.',
-  'La somma di dieci errori così può superare un quarto di 97: quando accade, il bit viene letto al contrario.':
-    'The sum of ten such errors can exceed a quarter of 97: when it happens, the bit is read the wrong way round.',
-  'Errori piccoli: chi conosce s legge il bit senza sbagliare; chi non lo conosce, risolvendo il sistema, ottiene un vettore che non è il segreto.':
-    'Small errors: those who know s read the bit without mistakes; those who do not, by solving the system, get a vector that is not the secret.',
-  'Il segreto è un vettore di quattro numeri. La chiave pubblica contiene equazioni nel segreto, ciascuna corretta a meno di un piccolo errore. Per cifrare un bit si sommano alcune equazioni scelte a caso e, se il bit vale 1, si aggiunge 48.':
-    'The secret is a vector of four numbers. The public key holds equations in the secret, each one right except for a small error. To encrypt a bit some equations chosen at random are added and, if the bit is 1, 48 is added.',
+  'In assenza di errori il sistema si risolve per eliminazione, e la chiave pubblica rivela il segreto.':
+    'In the absence of errors the system is solved by elimination, and the public key reveals the secret.',
+  'Con errori di questa grandezza la loro somma può superare un quarto di 97, e in tal caso il bit viene decifrato in modo errato.':
+    'With errors of this size their sum can exceed a quarter of 97, and in that case the bit is decrypted wrongly.',
+  'Con errori di questa grandezza chi possiede s decifra sempre correttamente, mentre la soluzione del sistema approssimato fornisce un vettore diverso dal segreto.':
+    'With errors of this size whoever possesses s always decrypts correctly, while the solution of the approximate system provides a vector different from the secret.',
+  'Il segreto è un vettore di quattro numeri. La chiave pubblica contiene dieci equazioni lineari in quelle incognite, a ciascuna delle quali è stato aggiunto un piccolo errore. Per cifrare un bit si sommano alcune equazioni scelte a caso e, se il bit vale 1, si aggiunge 48, la metà di 97.':
+    'The secret is a vector of four numbers. The public key contains ten linear equations in those unknowns, to each of which a small error has been added. To encrypt a bit some equations chosen at random are added together and, if the bit is 1, 48 is added, half of 97.',
   'Bit da cifrare': 'Bit to encrypt',
   'Bit 0': 'Bit 0',
   'Bit 1': 'Bit 1',
   'Nuove chiavi': 'New keys',
   'Errore massimo di ogni equazione': 'Largest error of each equation',
-  'Con quattro incognite e modulo 97 il segreto si trova anche per tentativi: è un modello per capire, non una protezione. ML-KEM usa lo stesso principio con polinomi, in dimensione da 512 a 1024 e modulo 3329.':
-    'With four unknowns and modulo 97 the secret can also be found by trying: it is a model for understanding, not a protection. ML-KEM uses the same principle with polynomials, in dimension 512 to 1024 and modulo 3329.',
+  'Con quattro incognite e modulo 97 il segreto si trova anche esaminando tutte le possibilità, e l’esperimento ha soltanto valore illustrativo. ML-KEM applica lo stesso principio a polinomi, con dimensioni da 512 a 1024 e modulo 3329.':
+    'With four unknowns and modulus 97 the secret is found also by examining all the possibilities, and the experiment has an illustrative value only. ML-KEM applies the same principle to polynomials, with dimensions from 512 to 1024 and modulus 3329.',
   'Risultato {0}: bit {1}': 'Result {0}: bit {1}',
   // lab/experiments/slits.mjs
   'Schermo con i singoli arrivi': 'Screen with the single arrivals',
@@ -802,39 +805,42 @@ export default {
   'Contrasto delle frange': 'Contrast of the fringes',
   'Un arrivo alla volta': 'One arrival at a time',
   Ferma: 'Stop',
-  'Ogni particella arriva in un punto solo. Soltanto dopo molti arrivi si riconosce la distribuzione prevista. Il rivelatore accanto alle fenditure registra il cammino: più i suoi due stati sono distinguibili, più le frange si attenuano.':
-    'Each particle arrives at a single point. Only after many arrivals can the expected distribution be recognised. The detector next to the slits records the path: the more its two states can be told apart, the weaker the fringes become.',
+  'Ogni particella lascia un segno in un solo punto, e la distribuzione prevista diventa riconoscibile dopo molti arrivi. Un rivelatore accanto alle fenditure registra il cammino percorso: quanto più i suoi due stati sono distinguibili, tanto più le frange si attenuano.':
+    'Every particle leaves a mark at a single point, and the expected distribution becomes recognisable after many arrivals. A detector next to the slits records the path followed: the more distinguishable its two states are, the more the fringes fade.',
   'Conteggi e distribuzione prevista': 'Counts and expected distribution',
   Azzera: 'Clear',
   'Il rivelatore distingue i cammini': 'The detector tells the paths apart',
   'Distanza fra le fenditure': 'Distance between the slits',
   'Larghezza di ciascuna': 'Width of each one',
   'Lunghezza d’onda': 'Wavelength',
-  'Modello: campo lontano, onda piana, schermo a 1 metro. A 0° il rivelatore non distingue nulla; a 90° i suoi due stati sono ortogonali e il cammino è registrato per intero, anche se nessuno legge il risultato.':
-    'Model: far field, plane wave, screen at 1 metre. At 0° the detector tells nothing apart; at 90° its two states are orthogonal and the path is fully recorded, even if nobody reads the result.',
+  'Il modello descrive un’onda piana osservata a grande distanza, su uno schermo a 1 metro. A 0° il rivelatore non distingue i cammini; a 90° i suoi due stati sono ortogonali, e il cammino è registrato per intero anche se nessuno legge il risultato.':
+    'The model describes a plane wave observed at a great distance, on a screen at 1 metre. At 0° the detector does not distinguish the paths; at 90° its two states are orthogonal, and the path is recorded in full even if nobody reads the result.',
   // lab/lessons/check.mjs
   'Corretto.': 'Correct.',
   'Riga {0}. ': 'Line {0}. ',
-  'Lascia come sono le dichiarazioni dei qubit e dei bit.':
-    'Leave the declarations of the qubits and of the bits as they are.',
-  'L’esito {0} ha probabilità {1}; dovrebbe averla {2}.':
-    'Outcome {0} has probability {1}; it should be {2}.',
-  'Compaiono esiti che non dovrebbero esserci.': 'Some outcomes appear that should not be there.',
-  'Qui non servono misure intermedie.': 'No measurements along the way are needed here.',
-  'Le probabilità sono giuste, ma le fasi no.': 'The probabilities are right, but the phases are not.',
+  'Le dichiarazioni dei qubit e dei bit devono rimanere quelle del testo di partenza.':
+    'The declarations of the qubits and of the bits must remain those of the starting text.',
+  'L’esito {0} ha probabilità {1}, mentre quella richiesta è {2}.':
+    'The outcome {0} has probability {1}, while the one required is {2}.',
+  'Il programma produce esiti che non sono previsti.': 'The program produces outcomes that are not expected.',
+  'L’esercizio non prevede misure intermedie.':
+    'The exercise does not provide for intermediate measurements.',
+  'Le probabilità sono corrette, mentre le fasi sono diverse da quelle richieste.':
+    'The probabilities are correct, while the phases are different from those required.',
   'Lo stato finale è diverso da quello richiesto.': 'The final state is different from the one required.',
-  'Qui servono soltanto porte, senza misure.': 'Only gates are needed here, without measurements.',
+  'L’esercizio richiede soltanto porte, senza misure.':
+    'The exercise requires only gates, without measurements.',
   'Con l’ingresso |{0}⟩ il risultato è diverso da quello richiesto.':
     'With the input |{0}⟩ the result is different from the one required.',
-  'Sui singoli stati di base va bene, ma le fasi relative sono sbagliate.':
-    'It works on the single basis states, but the relative phases are wrong.',
+  'La trasformazione è corretta sui singoli stati di base, mentre le fasi relative sono diverse da quelle richieste.':
+    'The transformation is correct on the single basis states, while the relative phases are different from those required.',
   // lab/lessons/study.mjs
   'Il testo non è disponibile.': 'The text is not available.',
   'Probabilità dei risultati': 'Probabilities of the results',
   'LEZIONE {0}': 'LESSON {0}',
   'Modulo {0}': 'Module {0}',
-  'Puoi cominciare da qualunque lezione. Gli esempi si aprono nell’editor e si seguono una porta alla volta.':
-    'You can start from any lesson. The examples open in the editor and are followed one gate at a time.',
+  'Le lezioni seguono un ordine progressivo, e ciascuna si può leggere anche separatamente. Gli esempi si aprono nell’editor, dove è possibile eseguirli una porta alla volta.':
+    'The lessons follow a progressive order, and each can also be read separately. The examples open in the editor, where they can be run one gate at a time.',
   'Slide del modulo (PDF)': 'Slides of the module (PDF, in Italian)',
   'Pagina del corso': 'Page of the course',
   '← Percorso': '← Path',
@@ -913,16 +919,16 @@ export default {
   'Inserisci {0}': 'Insert {0}',
   Guida: 'Guide',
   'Le porte': 'The gates',
-  'Nel disegno le porte azzurre cambiano soltanto le fasi, quelle color ambra mescolano o scambiano le ampiezze.':
-    'In the drawing the cyan gates only change the phases, the amber ones mix or exchange the amplitudes.',
+  'Nel disegno sono in azzurro le porte che modificano soltanto le fasi, e in ambra quelle che combinano o scambiano le ampiezze.':
+    'In the drawing the gates that modify only the phases are in cyan, and those that combine or swap the amplitudes in amber.',
   'Altri 87 esperimenti dello stesso corso sono in ': 'Another 87 experiments of the same course are in ',
   '.': ' (in Italian).',
   // lab/page/layout.mjs
   'Mostra le lezioni': 'Show the lessons',
   'Allarga il disegno': 'Widen the drawing',
   // lab/page/main.mjs
-  '// Prepara due qubit legati e li legge. Cambia il programma e premi Esegui.\n\n// Due qubit, che partono da 0.\nqubit[2] q;\n// Due bit per i risultati.\nbit[2] c;\n\n// Mette q[1] in una sovrapposizione.\nh q[1];\n// Lega q[0] a q[1].\ncx q[1], q[0];\n// Legge entrambi.\nc = measure q;\n':
-    '// Prepares two linked qubits and reads them. Change the program and press Run.\n\n// Two qubits, which start from 0.\nqubit[2] q;\n// Two bits for the results.\nbit[2] c;\n\n// Puts q[1] in a superposition.\nh q[1];\n// Links q[0] to q[1].\ncx q[1], q[0];\n// Reads both.\nc = measure q;\n',
+  '// Prepara una coppia di qubit entangled e la misura; il programma si può modificare ed eseguire di nuovo.\n\n// Il registro contiene due qubit, inizialmente in 0.\nqubit[2] q;\n// Due bit conservano gli esiti.\nbit[2] c;\n\n// Porta il primo qubit in una sovrapposizione.\nh q[1];\n// Estende il valore del primo qubit al secondo, e crea l’entanglement.\ncx q[1], q[0];\n// Legge i due qubit, che danno sempre esiti uguali.\nc = measure q;\n':
+    '// Prepares a pair of entangled qubits and measures it; the program can be modified and run again.\n\n// The register contains two qubits, initially in 0.\nqubit[2] q;\n// Two bits keep the outcomes.\nbit[2] c;\n\n// Takes the first qubit to a superposition.\nh q[1];\n// Extends the value of the first qubit to the second, and creates the entanglement.\ncx q[1], q[0];\n// Reads the two qubits, which always give equal outcomes.\nc = measure q;\n',
   'Apri il laboratorio in una scheda propria.': 'Open the laboratory in a tab of its own.',
   'Il laboratorio non si apre dentro un’altra pagina.': 'The laboratory does not open inside another page.',
   // lab/page/run.mjs
@@ -940,39 +946,39 @@ export default {
   'Segui l’esito {0}': 'Follow outcome {0}',
   // lab/page/story.mjs
   ' e ': ' and ',
-  'Su questo stato la porta non ha effetto.': 'On this state the gate has no effect.',
-  'Cambia soltanto una fase comune a tutto lo stato, che nessuna misura può rivelare.':
-    'Only a phase common to the whole state changes, and no measurement can reveal it.',
-  'Le probabilità restano le stesse: è cambiata la fase di {0} e di altri stati.':
-    'The probabilities stay the same: the phase of {0} and of other states has changed.',
-  'Le probabilità restano le stesse: è cambiata la fase di {0}.':
-    'The probabilities stay the same: the phase of {0} has changed.',
+  'Su questo stato la porta non produce alcun effetto.': 'On this state the gate produces no effect.',
+  'Cambia soltanto una fase comune a tutte le componenti, che nessuna misura può rivelare.':
+    'Only a phase common to all the components changes, which no measurement can reveal.',
+  'Le probabilità rimangono invariate, ed è cambiata la fase di {0} e di altri stati.':
+    'The probabilities remain unchanged, and the phase of {0} and of other states has changed.',
+  'Le probabilità rimangono invariate, ed è cambiata la fase di {0}.':
+    'The probabilities remain unchanged, and the phase of {0} has changed.',
   'Le ampiezze diverse da zero restano {0}.': 'The amplitudes other than zero are still {0}.',
   'Le ampiezze diverse da zero passano da {0} a {1}.': 'The amplitudes other than zero go from {0} to {1}.',
   ' Ora {0} sono entangled.': ' Now {0} are entangled.',
   ' Ora anche {0} è entangled con gli altri.': ' Now {0} is entangled with the others too.',
-  ' {0}: di nuovo uno stato proprio, separato dal resto.':
-    ' {0}: again a state of its own, separate from the rest.',
-  'Tutti i qubit valgono 0. È lo stato da cui parte ogni programma.':
-    'All the qubits are 0. This is the state every program starts from.',
-  'La condizione sui bit classici non è soddisfatta: l’operazione viene saltata.':
-    'The condition on the classical bits is not met: the operation is skipped.',
-  'La misura di {0} legge {1} con certezza: lo stato resta com’è.':
-    'The measurement of {0} reads {1} with certainty: the state stays as it is.',
-  'La misura di {0} legge {1}, un esito di probabilità {2}. Spariscono le componenti incompatibili e le altre vengono normalizzate.':
-    'The measurement of {0} reads {1}, an outcome of probability {2}. The incompatible components vanish and the others are normalised.',
+  ' L’entanglement di {0} con gli altri qubit è cessato.':
+    ' The entanglement of {0} with the other qubits has ceased.',
+  'Tutti i qubit valgono 0, lo stato da cui ha inizio ogni programma.':
+    'All the qubits are 0, the state from which every program begins.',
+  'La condizione sui bit classici non è soddisfatta, e l’operazione viene omessa.':
+    'The condition on the classical bits is not satisfied, and the operation is omitted.',
+  'La misura di {0} dà {1} con certezza, e lascia lo stato invariato.':
+    'The measurement of {0} gives {1} with certainty, and leaves the state unchanged.',
+  'La misura di {0} dà {1}, un esito che aveva probabilità {2}. Le componenti incompatibili si annullano, e le altre vengono normalizzate.':
+    'The measurement of {0} gives {1}, an outcome that had probability {2}. The incompatible components vanish, and the others are normalised.',
   '{0} viene riportato a 0.': '{0} is brought back to 0.',
   // lab/views/amplitudes.mjs
   'Ampiezze diverse da zero: {0} su {1}.': 'Amplitudes other than zero: {0} of {1}.',
   ' Sono disegnate le prime 128.': ' The first 128 are drawn.',
-  'Raggio: modulo dell’ampiezza. Freccia e colore: fase, da 0° verso destra in senso antiorario. La percentuale è il quadrato del modulo.':
-    'Radius: modulus of the amplitude. Arrow and colour: phase, from 0° on the right, anticlockwise. The percentage is the square of the modulus.',
+  'Il raggio rappresenta il modulo dell’ampiezza, la freccia e il colore la fase, misurata in senso antiorario a partire da destra. La percentuale è il quadrato del modulo.':
+    'The radius represents the modulus of the amplitude, the arrow and the colour the phase, measured anticlockwise starting from the right. The percentage is the square of the modulus.',
   // lab/views/bonds.mjs
   'Questa vista funziona fino a {0} qubit.': 'This view works up to {0} qubits.',
   'Informazione condivisa fra le coppie di qubit': 'Information shared by the pairs of qubits',
   'Entropia di ogni qubit preso da solo': 'Entropy of each qubit taken by itself',
-  'Lo stato dell’intero registro è puro: un qubit con entropia maggiore di zero è entangled con il resto. Il numero su una linea è l’informazione condivisa dai due qubit, in bit. Due variabili classiche di un bit ne condividono al massimo 1; una coppia di Bell ne condivide 2.':
-    'The state of the whole register is pure: a qubit whose entropy is above zero is entangled with the rest. The number on a line is the information shared by the two qubits, in bits. Two classical one-bit variables share at most 1; a Bell pair shares 2.',
+  'Lo stato dell’intero registro è puro, e un qubit con entropia maggiore di zero è quindi entangled con i rimanenti. Il numero accanto a ciascuna linea è l’informazione condivisa dai due qubit, espressa in bit: per due variabili classiche di un bit essa vale al massimo 1, per una coppia di Bell vale 2.':
+    'The state of the whole register is pure, and a qubit with entropy greater than zero is therefore entangled with the remaining ones. The number beside each line is the information shared by the two qubits, expressed in bits: for two classical variables of one bit it is at most 1, for a Bell pair it is 2.',
   // lab/views/interference.mjs
   'nessun contributo': 'no contribution',
   'un solo contributo': 'a single contribution',
@@ -982,24 +988,25 @@ export default {
   'sono perpendicolari': 'they are perpendicular',
   'si cancellano in parte': 'they partly cancel out',
   'da ': 'from ',
-  'Fai un passo: qui compaiono i contributi che formano ogni nuova ampiezza.':
-    'Take a step: the contributions that form each new amplitude appear here.',
-  'Ogni freccia colorata è il contributo di un’ampiezza precedente, già moltiplicato per l’elemento della matrice. La freccia tratteggiata è la somma.':
-    'Each coloured arrow is the contribution of an earlier amplitude, already multiplied by the element of the matrix. The dashed arrow is the sum.',
+  'Procedendo di un passo compaiono qui i contributi che formano ciascuna nuova ampiezza.':
+    'On moving forward by one step the contributions that form each new amplitude appear here.',
+  'Ogni freccia colorata rappresenta il contributo di un’ampiezza precedente, già moltiplicato per l’elemento della matrice; la freccia tratteggiata ne è la somma.':
+    'Every coloured arrow represents the contribution of a previous amplitude, already multiplied by the element of the matrix; the dashed arrow is their sum.',
   ' Stati interessati: {0}; ne sono disegnati {1}.': ' States involved: {0}; {1} of them are drawn.',
   // lab/views/matrix.mjs
-  'Colonna: stato in ingresso. Riga: stato in uscita. Ordine: ':
-    'Column: input state. Row: output state. Order: ',
-  'Fai un passo: qui compare la matrice della porta.': 'Take a step: the matrix of the gate appears here.',
-  'Una misura non è una matrice unitaria. A ogni esito corrisponde un proiettore, che conserva le componenti compatibili con quell’esito.':
-    'A measurement is not a unitary matrix. Each outcome has a projector, which keeps the components compatible with that outcome.',
-  'reset misura il qubit e, se legge 1, lo inverte: alla fine il qubit vale 0.':
-    'reset measures the qubit and, if it reads 1, flips it: at the end the qubit is 0.',
+  'Le colonne corrispondono agli stati in ingresso, le righe agli stati in uscita, nell’ordine ':
+    'The columns correspond to the input states, the rows to the output states, in the order ',
+  'Procedendo di un passo compare qui la matrice della porta.':
+    'On moving forward by one step the matrix of the gate appears here.',
+  'Una misura non è rappresentata da una matrice unitaria. A ogni esito corrisponde un proiettore, che conserva le componenti compatibili con esso e annulla le altre.':
+    'A measurement is not represented by a unitary matrix. To every outcome corresponds a projector, which keeps the components compatible with it and cancels the others.',
+  'L’istruzione reset misura il qubit e lo inverte se l’esito è 1, sicché al termine il qubit vale 0.':
+    'The instruction reset measures the qubit and flips it if the outcome is 1, so that at the end the qubit is 0.',
   'probabilità ': 'probability ',
   ' Con i controlli la matrice resta l’identità dove la condizione non è soddisfatta.':
     ' With the controls the matrix stays the identity where the condition is not met.',
-  'La porta coinvolge più di tre qubit: la matrice completa sarebbe troppo grande per essere letta. Agisce soltanto dove tutti i controlli sono soddisfatti.':
-    'The gate involves more than three qubits: the whole matrix would be too large to be read. It acts only where all the controls are met.',
+  'La porta coinvolge più di tre qubit, e la sua matrice completa sarebbe troppo estesa per essere mostrata. Essa agisce sui soli stati per i quali tutti i controlli sono soddisfatti.':
+    'The gate involves more than three qubits, and its complete matrix would be too large to be shown. It acts only on the states for which all the controls are satisfied.',
   // lab/views/outcomes.mjs
   'Ordine delle cifre: ': 'Order of the digits: ',
   'Bit letto: ': 'Bit read: ',
@@ -1008,12 +1015,12 @@ export default {
   'Probabilità esatta': 'Exact probability',
   'Su ': 'Out of ',
   Ripetizioni: 'Repetitions',
-  'Il programma non contiene misure: queste sono le probabilità che si avrebbero leggendo tutti i qubit alla fine.':
-    'The program contains no measurements: these are the probabilities of reading all the qubits at the end.',
+  'Il programma non contiene misure, e vengono mostrate le probabilità che si otterrebbero leggendo alla fine tutti i qubit.':
+    'The program contains no measurements, and the probabilities shown are those that would be obtained by reading all the qubits at the end.',
   'Ripetizioni ': 'Repetitions ',
   'Ripeti il campione': 'Draw again',
-  'La barra è la probabilità calcolata, il segno verticale la frequenza ottenuta estraendo a caso gli esiti. Un dispositivo reale mostrerebbe soltanto frequenze.':
-    'The bar is the calculated probability, the vertical mark the frequency obtained by drawing the outcomes at random. A real device would only show frequencies.',
+  'La barra rappresenta la probabilità calcolata, il segno verticale la frequenza ottenuta estraendo a caso gli esiti. Un dispositivo reale fornirebbe soltanto le frequenze.':
+    'The bar represents the probability calculated, the vertical mark the frequency obtained by drawing the outcomes at random. A real device would provide only the frequencies.',
   '{0} esiti possibili': '{0} possible outcomes',
   'In orizzontale il numero scritto dai bit letti. Più probabili: ':
     'Horizontally, the number written by the bits read. Most likely: ',
@@ -1021,6 +1028,6 @@ export default {
   'stato puro': 'pure state',
   'nessuna informazione propria': 'no information of its own',
   'stato misto, lunghezza {0}': 'mixed state, length {0}',
-  'Il polo 0 è in alto. La direzione + è la somma delle due alternative, +i la somma con una fase di 90°. Una freccia corta dice che il qubit è legato agli altri.':
-    'The pole 0 is at the top. The direction + is the sum of the two alternatives, +i the sum with a phase of 90°. A short arrow says that the qubit is bound to the others.',
+  'Il polo superiore corrisponde allo stato 0. La direzione + indica la sovrapposizione delle due alternative con la stessa fase, la direzione +i quella con una differenza di fase di 90°. Una freccia più corta del raggio indica che il qubit è entangled con gli altri.':
+    'The upper pole corresponds to the state 0. The direction + indicates the superposition of the two alternatives with the same phase, the direction +i the one with a phase difference of 90°. An arrow shorter than the radius indicates that the qubit is entangled with the others.',
 };

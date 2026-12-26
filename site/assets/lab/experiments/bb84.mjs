@@ -96,15 +96,15 @@ export function mount(host) {
     const unseen = (1 - q) ** tested.length;
     const rare = unseen < 1e-4 ? it`inferiore a 0,01%` : percent(unseen, 2);
     verdict.textContent = q
-      ? it`Con questi valori un campione di ${tested.length} bit risulta privo di errori con probabilità ${rare}. Gli errori da soli non dicono se la causa è un intercettatore o un difetto degli apparati.`
-      : it`Collegamento ideale: dove le basi coincidono i bit sono uguali.`;
+      ? it`Con questi valori la probabilità che un campione di ${tested.length} bit risulti privo di errori è ${rare}. La sola presenza degli errori non permette di stabilire se essi dipendano da un’intercettazione o dai difetti degli apparati, e per prudenza vengono attribuiti all’intercettazione.`
+      : it`In assenza di errori e di intercettazioni i bit coincidono in tutte le posizioni in cui le basi sono uguali.`;
     plot.replaceChildren(chart(q));
   };
   host.replaceChildren(
     el(
       'p',
       {},
-      it`Alice sceglie a caso un bit e una base; Bob sceglie a caso una base di lettura. Dopo la trasmissione confrontano le basi, conservano i casi concordi e rendono pubblico un quarto di quei bit per contare gli errori.`,
+      it`L’esperimento simula il protocollo BB84. Per ciascun qubit Alice sceglie a caso un bit e una base, e Bob una base di lettura. Terminata la trasmissione i due confrontano le basi, conservano le posizioni in cui esse concordano e rendono pubblico un quarto dei bit corrispondenti, per stimare la frequenza degli errori.`,
     ),
     el(
       'div',
@@ -163,7 +163,7 @@ export function mount(host) {
     el(
       'p',
       { class: 'aside' },
-      it`Modello: sorgenti di singoli qubit, nessuna perdita, canale classico autenticato. Le sequenze rimaste non sono ancora una chiave sicura: mancano la correzione degli errori classica, l’amplificazione della riservatezza e un’analisi di sicurezza.`,
+      it`Il modello presuppone sorgenti di singoli qubit, assenza di perdite e un canale classico autenticato. I bit rimasti non costituiscono ancora una chiave sicura: occorrono la correzione classica delle discordanze e la compressione che elimina l’informazione residua di Eve.`,
     ),
   );
   draw();
@@ -187,7 +187,7 @@ function chart(q) {
         class: 'plot',
         viewBox: `-54 -8 ${W + 62} ${H + 34}`,
         role: 'img',
-        'aria-label': it`Probabilità di non vedere errori`,
+        'aria-label': it`Probabilità di non osservare errori`,
       },
       [0, 2, 4, 6].map(k => [
         svg('path', { class: 'grid', d: `M0 ${(k / 6) * H}H${W}` }),
@@ -206,8 +206,11 @@ function chart(q) {
     el(
       'figcaption',
       {},
-      it`Probabilità di non vedere alcun errore, al crescere dei bit confrontati. Linea tenue: intercettazione totale, (3/4)ᵐ.`,
-      q ? ' ' + it`Linea piena: valori scelti, tasso ${number(q, 3)}.` : '',
+      it`Probabilità di non osservare alcun errore in funzione del numero dei bit confrontati. La linea tenue corrisponde all’intercettazione di tutti i qubit, per la quale vale (3/4)ᵐ.`,
+      q
+        ? ' ' +
+            it`La linea piena corrisponde ai valori scelti, con una frequenza di errore uguale a ${number(q, 3)}.`
+        : '',
     ),
   );
 }

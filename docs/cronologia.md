@@ -2,6 +2,10 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 1.4.0
+
+Raccolta degli esempi riscritta, in italiano e in inglese: ogni programma è preceduto dall’esposizione del metodo, della sua origine e del calcolo che lo giustifica. Due esempi nuovi, il logaritmo discreto e l’attacco di Kuwakado e Morii a un cifrario di Even e Mansour. Guida, esperimenti, viste e verifica degli esercizi nello stile delle lezioni. Corretto l’ordine in cui due esercizi, sulle frazioni continue e sulle equazioni con errori, riportavano le cifre lette.
+
 ## 1.3.0
 
 Moduli da 5 a 8 riscritti come libro di testo, in italiano e in inglese, con tre lezioni nuove: le frazioni continue, l’amplificazione di ampiezza e una lezione conclusiva sulla tesi di Church–Turing. Sedici nuove figure animate, fra cui il registro degli esponenti nell’algoritmo di Shor, le riflessioni di Grover, il teletrasporto, il codice di Steane, le basi di un reticolo. Il modulo 8 descrive lo stato delle norme e delle ricerche al dicembre 2026. Quattro esercizi nuovi. Formule: vettori in grassetto, barre alte quanto il contenuto. Nella pagina di ingresso, descrizioni dei moduli riscritte.

@@ -1,4 +1,4 @@
-# Ars Computandi Quantica 1.3.0
+# Ars Computandi Quantica 1.4.0
 
 **Sito: <https://marzione00.github.io/Ars_Computandi_Quantica/>** · **In English: <https://marzione00.github.io/Ars_Computandi_Quantica/en/>**
 
@@ -18,7 +18,7 @@ Laboratorio di calcolo quantistico e crittografia post-quantum nel browser, su c
 | 7. Comunicare e proteggere | BB84, codifica superdensa, teletrasporto, codici di correzione |
 | 8. Resistere a un calcolatore quantistico | effetto di Shor e di Grover sui cifrari, reticoli, equazioni con errori |
 
-- **Lezioni.** 36 lezioni in nove moduli, con 35 esercizi e 18 esempi. Ogni programma ha una spiegazione iniziale e un commento per ogni istruzione.
+- **Lezioni.** 36 lezioni in nove moduli, con 35 esercizi e 20 esempi. Ogni programma ha una spiegazione iniziale e un commento per ogni istruzione.
 - **Figure animate.** Scene isometriche che mostrano come funziona ciò di cui la lezione parla, dalla macchina di Turing all’interferenza delle ampiezze, un momento alla volta.
 - **Al rallentatore.** Qualunque circuito, anche scritto da chi usa il sito, si segue un passo alla volta, con una frase che dice che cosa è cambiato. Dopo una misura si può seguire anche l’altro esito.
 - **Esperimenti.** Due fenditure con un rivelatore, BB84 con un intercettatore, quattro codici di correzione, un reticolo, la cifratura con errori.

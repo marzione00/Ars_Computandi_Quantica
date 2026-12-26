@@ -69,7 +69,7 @@ def steps(page, base):
     follow = page.locator('#status button')
     wanted = follow.inner_text()[-1]
     follow.click()
-    expect(page.locator('#status')).to_contain_text(f'legge {wanted}')
+    expect(page.locator('#status')).to_contain_text(f'dà {wanted}')
     report('misure: si può seguire l’esito che non è uscito')
     page.click('#watch')
     expect(page.locator('#watch')).to_have_text('Pausa')

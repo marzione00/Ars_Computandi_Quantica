@@ -39,6 +39,20 @@ export function unexplained(code) {
     )
     .map(({ text }) => text.trim());
 }
+// OpenQASM pairs the qubits with the bits in the order in which the two are written: a list that goes down would turn
+// the digits of a register round.
+test('le misure conservano l’ordine delle cifre', () => {
+  for (const name of readdirSync(new URL('content/', SITE), { recursive: true }))
+    if (name.endsWith('.md'))
+      for (const [text, list] of read('content/' + name).matchAll(/\[\{([\d, ]+)\}\] = measure/g)) {
+        const places = list.split(',').map(Number);
+        assert.deepEqual(
+          places,
+          places.toSorted((a, b) => a - b),
+          `${name}: ${text}`,
+        );
+      }
+});
 for (const language of ['it', 'en'])
   test(`${language}: ogni programma è spiegato, nell’insieme e riga per riga`, () => {
     let programs = 0;

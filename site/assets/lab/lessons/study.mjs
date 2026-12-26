@@ -109,7 +109,7 @@ export class Study {
       el(
         'p',
         { class: 'aside' },
-        it`Puoi cominciare da qualunque lezione. Gli esempi si aprono nell’editor e si seguono una porta alla volta.`,
+        it`Le lezioni seguono un ordine progressivo, e ciascuna si può leggere anche separatamente. Gli esempi si aprono nell’editor, dove è possibile eseguirli una porta alla volta.`,
       ),
       module.pdf
         ? el(

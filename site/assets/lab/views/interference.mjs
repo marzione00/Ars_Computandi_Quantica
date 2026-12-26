@@ -129,13 +129,13 @@ export function interference(step) {
       : el(
           'p',
           { class: 'empty' },
-          it`Fai un passo: qui compaiono i contributi che formano ogni nuova ampiezza.`,
+          it`Procedendo di un passo compaiono qui i contributi che formano ciascuna nuova ampiezza.`,
         ),
     cards.length
       ? el(
           'p',
           { class: 'aside' },
-          it`Ogni freccia colorata è il contributo di un’ampiezza precedente, già moltiplicato per l’elemento della matrice. La freccia tratteggiata è la somma.` +
+          it`Ogni freccia colorata rappresenta il contributo di un’ampiezza precedente, già moltiplicato per l’elemento della matrice; la freccia tratteggiata ne è la somma.` +
             (every.length > MOST ? it` Stati interessati: ${every.length}; ne sono disegnati ${MOST}.` : ''),
         )
       : null,

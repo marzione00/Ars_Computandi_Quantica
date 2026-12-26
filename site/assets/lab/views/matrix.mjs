@@ -44,7 +44,7 @@ function grid(op, program) {
     el(
       'caption',
       {},
-      it`Colonna: stato in ingresso. Riga: stato in uscita. Ordine: ` +
+      it`Le colonne corrispondono agli stati in ingresso, le righe agli stati in uscita, nell’ordine ` +
         wires.map(wire => program.qubits[wire]).join(' '),
     ),
     el(
@@ -80,7 +80,7 @@ export function matrix({ op, before, chances, outcome, skipped }, program) {
   const still = () => {};
   if (!op)
     return {
-      node: el('p', { class: 'empty' }, it`Fai un passo: qui compare la matrice della porta.`),
+      node: el('p', { class: 'empty' }, it`Procedendo di un passo compare qui la matrice della porta.`),
       update: still,
     };
   const title = el('h3', { class: 'mono' }, describe(op, program));
@@ -95,8 +95,8 @@ export function matrix({ op, before, chances, outcome, skipped }, program) {
           'p',
           {},
           op.kind === 'measure'
-            ? it`Una misura non è una matrice unitaria. A ogni esito corrisponde un proiettore, che conserva le componenti compatibili con quell’esito.`
-            : it`reset misura il qubit e, se legge 1, lo inverte: alla fine il qubit vale 0.`,
+            ? it`Una misura non è rappresentata da una matrice unitaria. A ogni esito corrisponde un proiettore, che conserva le componenti compatibili con esso e annulla le altre.`
+            : it`L’istruzione reset misura il qubit e lo inverte se l’esito è 1, sicché al termine il qubit vale 0.`,
         ),
         el(
           'ul',
@@ -132,7 +132,7 @@ export function matrix({ op, before, chances, outcome, skipped }, program) {
         el(
           'p',
           { class: 'aside' },
-          it`La porta coinvolge più di tre qubit: la matrice completa sarebbe troppo grande per essere letta. Agisce soltanto dove tutti i controlli sono soddisfatti.`,
+          it`La porta coinvolge più di tre qubit, e la sua matrice completa sarebbe troppo estesa per essere mostrata. Essa agisce sui soli stati per i quali tutti i controlli sono soddisfatti.`,
         ),
     ),
     update: still,

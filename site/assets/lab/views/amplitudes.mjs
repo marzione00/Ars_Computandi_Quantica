@@ -42,7 +42,7 @@ export function amplitudes({ before, after }) {
     el(
       'p',
       { class: 'aside' },
-      it`Raggio: modulo dell’ampiezza. Freccia e colore: fase, da 0° verso destra in senso antiorario. La percentuale è il quadrato del modulo.`,
+      it`Il raggio rappresenta il modulo dell’ampiezza, la freccia e il colore la fase, misurata in senso antiorario a partire da destra. La percentuale è il quadrato del modulo.`,
     ),
   );
   const update = share => {

@@ -14,14 +14,14 @@ function change({ before, after }, program) {
   const moved = [];
   for (let i = 0; i < before.size; i++)
     if (Math.hypot(before.re[i] - after.re[i], before.im[i] - after.im[i]) > 1e-9) moved.push(i);
-  if (!moved.length) return it`Su questo stato la porta non ha effetto.`;
+  if (!moved.length) return it`Su questo stato la porta non produce alcun effetto.`;
   if (before.overlap(after) > 1 - 1e-10)
-    return it`Cambia soltanto una fase comune a tutto lo stato, che nessuna misura può rivelare.`;
+    return it`Cambia soltanto una fase comune a tutte le componenti, che nessuna misura può rivelare.`;
   if (p.every((value, i) => Math.abs(value - q[i]) < 1e-9)) {
     const names = moved.slice(0, 4).map(i => `|${before.label(i)}⟩`);
     return moved.length > 4
-      ? it`Le probabilità restano le stesse: è cambiata la fase di ${list(names)} e di altri stati.`
-      : it`Le probabilità restano le stesse: è cambiata la fase di ${list(names)}.`;
+      ? it`Le probabilità rimangono invariate, ed è cambiata la fase di ${list(names)} e di altri stati.`
+      : it`Le probabilità rimangono invariate, ed è cambiata la fase di ${list(names)}.`;
   }
   const [a, b] = [count(before), count(after)];
   let text =
@@ -35,21 +35,21 @@ function change({ before, after }, program) {
     const free = program.qubits.filter((_, wire) => !is[wire] && was[wire]);
     if (bound.length > 1) text += it` Ora ${list(bound)} sono entangled.`;
     else if (bound.length) text += it` Ora anche ${bound[0]} è entangled con gli altri.`;
-    if (free.length) text += it` ${list(free)}: di nuovo uno stato proprio, separato dal resto.`;
+    if (free.length) text += it` L’entanglement di ${list(free)} con gli altri qubit è cessato.`;
   }
   return text;
 }
 export function story(step, program) {
   const { op } = step;
-  if (!op) return it`Tutti i qubit valgono 0. È lo stato da cui parte ogni programma.`;
+  if (!op) return it`Tutti i qubit valgono 0, lo stato da cui ha inizio ogni programma.`;
   const name = op.kind === 'gate' ? describe(op, program) : '';
-  if (step.skipped) return it`La condizione sui bit classici non è soddisfatta: l’operazione viene saltata.`;
+  if (step.skipped) return it`La condizione sui bit classici non è soddisfatta, e l’operazione viene omessa.`;
   if (op.kind === 'measure') {
     const p = step.chances[step.outcome];
     const qubit = program.qubits[op.wire];
     return p > 1 - 1e-9
-      ? it`La misura di ${qubit} legge ${step.outcome} con certezza: lo stato resta com’è.`
-      : it`La misura di ${qubit} legge ${step.outcome}, un esito di probabilità ${percent(p)}. Spariscono le componenti incompatibili e le altre vengono normalizzate.`;
+      ? it`La misura di ${qubit} dà ${step.outcome} con certezza, e lascia lo stato invariato.`
+      : it`La misura di ${qubit} dà ${step.outcome}, un esito che aveva probabilità ${percent(p)}. Le componenti incompatibili si annullano, e le altre vengono normalizzate.`;
   }
   if (op.kind === 'reset') return it`${program.qubits[op.wire]} viene riportato a 0.`;
   return `${name}: ${GATES[op.name].does}. ${change(step, program)}`;

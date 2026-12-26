@@ -54,7 +54,7 @@ export function spheres({ op, before, after, skipped }, program) {
     el(
       'p',
       { class: 'aside' },
-      it`Il polo 0 è in alto. La direzione + è la somma delle due alternative, +i la somma con una fase di 90°. Una freccia corta dice che il qubit è legato agli altri.`,
+      it`Il polo superiore corrisponde allo stato 0. La direzione + indica la sovrapposizione delle due alternative con la stessa fase, la direzione +i quella con una differenza di fase di 90°. Una freccia più corta del raggio indica che il qubit è entangled con gli altri.`,
     ),
   );
   return { node, update: share => balls.forEach(one => one.update(share)) };

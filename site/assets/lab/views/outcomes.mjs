@@ -80,7 +80,7 @@ export function outcomeView({ measured, names, table }, { shots, seed, change })
       : el(
           'p',
           { class: 'aside' },
-          it`Il programma non contiene misure: queste sono le probabilità che si avrebbero leggendo tutti i qubit alla fine.`,
+          it`Il programma non contiene misure, e vengono mostrate le probabilità che si otterrebbero leggendo alla fine tutti i qubit.`,
         ),
     body,
     el(
@@ -92,7 +92,7 @@ export function outcomeView({ measured, names, table }, { shots, seed, change })
     el(
       'p',
       { class: 'aside' },
-      it`La barra è la probabilità calcolata, il segno verticale la frequenza ottenuta estraendo a caso gli esiti. Un dispositivo reale mostrerebbe soltanto frequenze.`,
+      it`La barra rappresenta la probabilità calcolata, il segno verticale la frequenza ottenuta estraendo a caso gli esiti. Un dispositivo reale fornirebbe soltanto le frequenze.`,
     ),
   );
 }

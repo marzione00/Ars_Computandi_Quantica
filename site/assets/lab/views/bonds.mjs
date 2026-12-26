@@ -104,7 +104,7 @@ export function bonds({ after }, program) {
       el(
         'p',
         { class: 'aside' },
-        it`Lo stato dell’intero registro è puro: un qubit con entropia maggiore di zero è entangled con il resto. Il numero su una linea è l’informazione condivisa dai due qubit, in bit. Due variabili classiche di un bit ne condividono al massimo 1; una coppia di Bell ne condivide 2.`,
+        it`Lo stato dell’intero registro è puro, e un qubit con entropia maggiore di zero è quindi entangled con i rimanenti. Il numero accanto a ciascuna linea è l’informazione condivisa dai due qubit, espressa in bit: per due variabili classiche di un bit essa vale al massimo 1, per una coppia di Bell vale 2.`,
       ),
     ),
     update: still,

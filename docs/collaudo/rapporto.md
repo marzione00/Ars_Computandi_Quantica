@@ -1,4 +1,4 @@
-# 1.3.0 · Stato delle verifiche
+# 1.4.0 · Stato delle verifiche
 
 Verifica del 26 dicembre 2026, con Node.js, Python e Chromium in Linux.
 
@@ -7,8 +7,8 @@ Verifica del 26 dicembre 2026, con Node.js, Python e Chromium in Linux.
 | Verifica | Esito e perimetro |
 |---|---|
 | Forma del codice | Prettier, ESLint e Ruff senza segnalazioni. |
-| Prove unitarie | 59 superate: linguaggio, porte, risultati esatti, esperimenti, figure, contenuti, traduzioni, pagine, dipendenze fra moduli, robustezza. |
-| Lezioni ed esempi | 69 programmi e 35 esercizi per ciascuna lingua. I risultati scritti nel testo coincidono con quelli calcolati; ogni soluzione è accettata, ogni testo di partenza e ogni risposta sbagliata sono respinti. In tre esempi i risultati sono troppi per essere scritti: viene controllata la sola esecuzione. |
+| Prove unitarie | 60 superate: linguaggio, porte, risultati esatti, esperimenti, figure, contenuti, traduzioni, pagine, dipendenze fra moduli, robustezza. |
+| Lezioni ed esempi | 71 programmi e 35 esercizi per ciascuna lingua. I risultati scritti nel testo coincidono con quelli calcolati; ogni soluzione è accettata, ogni testo di partenza e ogni risposta sbagliata sono respinti. In tre esempi i risultati sono troppi per essere scritti: viene controllata la sola esecuzione. |
 | Laboratorio | `tests/browser/laboratory.py`: tutte le lezioni aperte, tutti i programmi eseguiti dalla pagina, passi in cinque viste, editor, file, collegamenti, esercizi, esperimenti, larghezza di telefono. |
 | Figure | `tests/browser/figures.py`: 45 figure e 215 momenti per ciascuna lingua, disegnati per intero dentro la cornice; avvio, pausa e ripresa. |
 | Inglese | `tests/browser/english.py`: nessuna parola italiana in pagine, lezioni, viste, esercizi, guida ed esperimenti. |

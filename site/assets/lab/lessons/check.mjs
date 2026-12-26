@@ -25,7 +25,8 @@ export function check(text, exercise) {
     return no(it`Riga ${error.line}. ` + error.message);
   }
   const right = compile(exercise.solution);
-  if (!same(mine, right)) return no(it`Lascia come sono le dichiarazioni dei qubit e dei bit.`);
+  if (!same(mine, right))
+    return no(it`Le dichiarazioni dei qubit e dei bit devono rimanere quelle del testo di partenza.`);
   if (exercise.compare === 'trasformazione') return transformation(mine, right);
   const [a, b] = [outcomes(mine), outcomes(right)];
   if (exercise.compare === 'uscita') {
@@ -33,25 +34,25 @@ export function check(text, exercise) {
     for (const [label, p] of b.table)
       if (Math.abs((found.get(label) ?? 0) - p) > 1e-6)
         return no(
-          it`L’esito ${label} ha probabilità ${number(found.get(label) ?? 0, 3)}; dovrebbe averla ${number(p, 3)}.`,
+          it`L’esito ${label} ha probabilità ${number(found.get(label) ?? 0, 3)}, mentre quella richiesta è ${number(p, 3)}.`,
         );
-    if (a.table.length !== b.table.length) return no(it`Compaiono esiti che non dovrebbero esserci.`);
+    if (a.table.length !== b.table.length) return no(it`Il programma produce esiti che non sono previsti.`);
     return ok;
   }
-  if (!a.state) return no(it`Qui non servono misure intermedie.`);
+  if (!a.state) return no(it`L’esercizio non prevede misure intermedie.`);
   if (a.state.overlap(b.state) > 1 - 1e-9) return ok;
   const alike =
     a.table.length === b.table.length &&
     b.table.every(([label, p], i) => a.table[i][0] === label && Math.abs(a.table[i][1] - p) < 1e-6);
   return no(
     alike
-      ? it`Le probabilità sono giuste, ma le fasi no.`
+      ? it`Le probabilità sono corrette, mentre le fasi sono diverse da quelle richieste.`
       : it`Lo stato finale è diverso da quello richiesto.`,
   );
 }
 function transformation(mine, right) {
   if ([mine, right].some(one => one.ops.some(op => op.kind !== 'gate' && op.kind !== 'barrier')))
-    return no(it`Qui servono soltanto porte, senza misure.`);
+    return no(it`L’esercizio richiede soltanto porte, senza misure.`);
   const n = right.qubits.length;
   const act = (program, state) => {
     for (const op of program.ops) if (op.kind === 'gate') state.apply(op);
@@ -68,6 +69,8 @@ function transformation(mine, right) {
   const sum = new State(n);
   sum.re.fill(2 ** (-n / 2));
   if (act(mine, sum.copy()).overlap(act(right, sum.copy())) < 1 - 1e-9)
-    return no(it`Sui singoli stati di base va bene, ma le fasi relative sono sbagliate.`);
+    return no(
+      it`La trasformazione è corretta sui singoli stati di base, mentre le fasi relative sono diverse da quelle richieste.`,
+    );
   return ok;
 }

@@ -170,22 +170,22 @@ export function mount(host) {
   };
   const message = (weight, recovery, logical) => {
     if (!weight)
-      return it`Nessun errore: tutti i controlli leggono 0. Premi un qubit per alterarlo: ogni pressione passa da I a X, Y, Z.`;
+      return it`In assenza di errori tutti i controlli danno 0. Premendo un qubit vi si introduce un errore, che a ogni pressione passa da I a X, Y e Z.`;
     if (!recovery)
-      return it`Questa sindrome non corrisponde a nessun errore previsto: il codice segnala il guasto, ma non sa ripararlo.`;
+      return it`La sindrome non corrisponde ad alcun errore singolo: il codice rileva il guasto, e non dispone di una correzione da applicare.`;
     if (logical === 'I')
       return weight > 1
-        ? it`Gli errori sono più di uno, eppure il recupero riporta lo stato logico: ciò che resta è un prodotto di controlli, che non altera il codice.`
-        : it`Il recupero riporta lo stato logico, qualunque siano le sue ampiezze.`;
+        ? it`Benché gli errori siano più di uno, il recupero ricostruisce lo stato logico: l’operazione complessiva è un prodotto di controlli, che lascia invariati gli stati del codice.`
+        : it`Il recupero ricostruisce lo stato logico, qualunque ne siano le ampiezze.`;
     return code.n === 3 && weight === 1
-      ? it`Il codice a tre qubit controlla soltanto le parità dei bit: un cambio di fase non lascia traccia nella sindrome e altera il qubit logico.`
-      : it`La sindrome è quella di un errore singolo diverso. Il recupero la obbedisce e sul qubit logico resta un’operazione ${logical}.`;
+      ? it`Il codice a tre qubit controlla soltanto le parità dei bit. Un cambio di segno non modifica la sindrome, e altera il qubit logico senza essere rilevato.`
+      : it`La sindrome coincide con quella di un errore singolo diverso da quello avvenuto. Il recupero applica la correzione corrispondente, e sul qubit logico rimane un’operazione ${logical}.`;
   };
   host.replaceChildren(
     el(
       'p',
       {},
-      it`Scegli un codice e altera uno o più qubit. I controlli misurano parità, mai il valore del qubit logico; la sindrome che ne risulta decide il recupero.`,
+      it`L’esperimento permette di scegliere un codice e di alterarne uno o più qubit. I controlli misurano parità, senza rivelare il valore del qubit logico, e la sindrome che ne risulta determina il recupero.`,
     ),
     el(
       'div',
@@ -207,7 +207,7 @@ export function mount(host) {
     el(
       'p',
       { class: 'aside' },
-      it`In rosso le lettere che anticommutano con l’errore. Un controllo legge 1 quando sono in numero dispari. Le posizioni seguono l’indice crescente da sinistra a destra, come nelle griglie delle slide.`,
+      it`Sono indicate in rosso le lettere che anticommutano con l’errore: un controllo dà 1 quando il loro numero è dispari. Le posizioni seguono l’indice crescente da sinistra a destra, come nelle slide.`,
     ),
   );
   draw();
