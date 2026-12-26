@@ -105,6 +105,17 @@
 .plot .dot.other {
   fill: var(--second);
 }
+.plot.square {
+  max-width: 460px;
+}
+.plot .vector {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3.4;
+}
+.plot .vector.other {
+  stroke: var(--second);
+}
 .plot .visible {
   fill: var(--bright);
   fill-opacity: 0.1;

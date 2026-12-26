@@ -286,18 +286,21 @@ export class Study {
       ),
     );
   }
-  /** A question to be answered in words: the reader compares the answer with the one that is given. */
-  question({ title, blocks, answer }) {
+  /** A question to be answered in words, or a problem to be solved on paper, with the answer that is given. */
+  question({ title, blocks, answer, worked }) {
     const place = el('div', { class: 'prose', role: 'status' });
-    const show = button(it`Mostra una risposta commentata`, () => {
+    const [open, close] = worked
+      ? [it`Mostra lo svolgimento`, it`Nascondi lo svolgimento`]
+      : [it`Mostra una risposta commentata`, it`Nascondi la risposta`];
+    const show = button(open, () => {
       const hidden = !place.childNodes.length;
       place.replaceChildren(...(hidden ? [markup(answer)] : []));
-      show.textContent = hidden ? it`Nascondi la risposta` : it`Mostra una risposta commentata`;
+      show.textContent = hidden ? close : open;
     });
     return el(
       'section',
       { class: 'exercise question' },
-      el('p', { class: 'eyebrow' }, it`Domanda`),
+      el('p', { class: 'eyebrow' }, worked ? it`Esercizio` : it`Domanda`),
       el('h3', {}, title),
       blocks.map(one => this.block(one)),
       el('div', { class: 'tools' }, show),

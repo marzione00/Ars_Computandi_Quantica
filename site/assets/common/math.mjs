@@ -209,9 +209,10 @@ export function mathMarkup(tex) {
       return '<mtext>' + escapeHTML('\\' + cmd) + '</mtext>';
     }
     if (/\d/.test(c)) {
-      const [rest] = /^\d*(?:\.\d+)?/.exec(tex.slice(i));
+      // The comma of an Italian decimal is written {,} and belongs to the number.
+      const [rest] = /^\d*(?:(?:\.|\{,\})\d+)?/.exec(tex.slice(i));
       i += rest.length;
-      c += rest;
+      c += rest.replace('{,}', ',');
       return '<mn>' + escapeHTML(c) + '</mn>';
     }
     if (/[A-Za-z]/.test(c)) return '<mi>' + c + '</mi>';

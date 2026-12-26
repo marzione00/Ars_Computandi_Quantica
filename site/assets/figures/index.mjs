@@ -84,6 +84,17 @@ const FIGURES = {
   guida: () => import('./transition/readings.mjs').then(module => module.guided()),
   limite: () => import('./transition/returning.mjs').then(module => module.limit()),
   passaggio: () => import('./foundations/history.mjs').then(module => module.passage()),
+  // Algebra
+  perle: () => import('./algebra/beads.mjs').then(module => module.figure()),
+  ellisse: () => import('./algebra/ellipse.mjs').then(module => module.figure()),
+  invariante: () => import('./algebra/induction.mjs').then(module => module.figure()),
+  equilibrio: () => import('./algebra/chain.mjs').then(module => module.figure()),
+  // Mechanics
+  scale: () => import('./mechanics/box.mjs').then(module => module.scales()),
+  griglia: () => import('./mechanics/box.mjs').then(module => module.grid()),
+  oscillazione: () => import('./mechanics/box.mjs').then(module => module.motion()),
+  pareti: () => import('./mechanics/wells.mjs').then(module => module.walls()),
+  doppia: () => import('./mechanics/wells.mjs').then(module => module.pair()),
   // The glossary
   percorsi: () => import('./concepts/computation.mjs').then(module => module.paths()),
   riduzione: () => import('./concepts/computation.mjs').then(module => module.reduction()),
