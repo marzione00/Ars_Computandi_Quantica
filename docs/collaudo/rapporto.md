@@ -16,7 +16,7 @@ Verifica del 26 dicembre 2026, con Node.js, Python e Chromium in Linux.
 | Accessibilità | `tests/browser/accessibility.py`: axe-core 4.14.1 in 42 situazioni, due temi e due larghezze, senza violazioni; schede, passi ed editor con la tastiera. |
 | Sicurezza | `tests/browser/attacks.py`: testo ostile, 11 valori in cinque parti dell’indirizzo, cornici, script modificati. |
 | Uso senza rete | `tests/browser/offline.py`, su HTTPS locale: apertura senza rete dopo la prima visita, copie alterate sostituite, passaggio a una versione nuova. |
-| Sito pubblicato | La versione 1.8.0 non è ancora stata pubblicata; il controllo sull’indirizzo pubblico segue la pubblicazione. |
+| Sito pubblicato | Dopo la pubblicazione si aprono dall’indirizzo pubblico la pagina di ingresso e una lezione per lingua, e si confronta il numero di versione. |
 | Integrità | SHA-256 di 390 file pubblicati e SRI di 80 risorse locali verificati. |
 
 ## Difetti trovati e corretti durante il collaudo
