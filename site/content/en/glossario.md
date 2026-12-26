@@ -181,6 +181,156 @@ Function that is easy to compute and hard to invert. An example is exponentiatio
 The remainders of 3ˣ modulo 17: computing one is quick, going back to the exponent requires a search.
 ```
 
+## Phase space {#spazio-fasi}
+rinvii: fisica/01-stato#fasi
+vedi: caos | meccanica-statistica
+
+The set of all the states of a classical system, each identified by the positions $q$ and the momenta $p$. For $N$ particles free to move in three dimensions it has $6N$ dimensions. Hamilton’s equations assign to every point the next one: a single trajectory passes through each, and the volume of a region carried by the motion remains constant. Every quantity of the system is a function of the point, and therefore has a definite value before being measured.
+
+```figura nome=pendolo momento=2
+The closed trajectory of a pendulum that oscillates.
+```
+
+## Determinism and chaos {#caos}
+rinvii: fisica/01-stato#previsione | fisica/01-stato#determinismo
+vedi: spazio-fasi | meccanica-statistica
+
+A theory is deterministic when its laws assign a single future to every state. The property concerns the equations, and must be distinguished from predictability, which depends on the precision with which the state is known. In a chaotic system the distance between two neighbouring states grows exponentially, and the duration of a forecast increases only with the logarithm of the initial precision. A system can therefore be deterministic and unpredictable.
+
+```figura nome=previsione momento=3
+Two states with the first ten digits equal, after eight steps of a deterministic law.
+```
+
+## Field {#campo}
+rinvii: fisica/02-campo#campo | fisica/02-campo#gradi
+vedi: interferenza | spazio-fasi
+
+A physical entity extended in space, whose state consists of one or more values for every point. The electromagnetic field, described by Maxwell’s equations, has energy and momentum of its own, and propagates without need of a medium. In a bounded volume it is decomposed into elementary oscillations, the modes, each with a frequency. Classical waves and quantum states obey the same linear superposition; the difference lies in the number of amplitudes, $2n$ for $n$ waves with two components and $2^n$ for $n$ qubits.
+
+```figura nome=campo momento=2
+An electromagnetic wave, with the electric and the magnetic field.
+```
+
+## Statistical mechanics {#meccanica-statistica}
+rinvii: fisica/03-probabilita#distribuzione | fisica/03-probabilita#obiezioni | fisica/03-probabilita#ignoranza
+vedi: entropia | landauer | corpo-nero
+
+The theory that deduces the properties of macroscopic bodies from the motion of a large number of particles. A macrostate, described by a few observable quantities, is realised by $W$ microstates, and its entropy is $S = k \ln W$. The approach to equilibrium is the passage towards macrostates with an immensely larger number of microstates. Probability expresses in it an incomplete knowledge, since behind every distribution there is a definite microstate.
+
+```figura nome=meta momento=2
+The partition of a hundred molecules between the two halves of a container.
+```
+
+## Black body {#corpo-nero}
+rinvii: fisica/04-corpo-nero#universale | fisica/04-corpo-nero#ottobre
+vedi: quanto | meccanica-statistica
+
+A body that absorbs all the radiation it receives. The spectrum that it emits depends only on the temperature, and is realised in the laboratory with a cavity provided with a small hole. The classical equipartition of energy predicts an emission that grows without limit with the frequency; Wien’s law is correct only at high frequencies. The formula proposed by Planck in October 1900 comprises the two cases, and its derivation introduced the constant $h$ into the counting of the states.
+
+```figura nome=spettro momento=3
+The energy density according to Planck, to Wien and to equipartition.
+```
+
+## Quantum of energy {#quanto}
+rinvii: fisica/04-corpo-nero#dicembre | fisica/05-quanti#luce | fisica/05-quanti#fotoelettrico
+vedi: corpo-nero | modello-bohr
+
+The quantity $h\nu$ in which an oscillator or a radiation of frequency $\nu$ exchanges energy, where $h$ is Planck’s constant. The finite element appears in 1900 as a means of counting; in 1905 Einstein attributed it to light itself, and deduced that the energy of the electrons freed from a metal is $h\nu - W$. The Compton effect also assigns to it a momentum, $h\nu/c$. The light quantum later took the name of photon.
+
+```figura nome=fotoelettrico momento=3
+The energy of the electrons freed from two metals: the slope of the lines is Planck’s constant.
+```
+
+## Bohr’s atomic model {#modello-bohr}
+rinvii: fisica/05-quanti#bohr
+vedi: quanto | corrispondenza
+
+A model of 1913, in which the atom can be only in certain stationary states, without radiation, and light is emitted or absorbed in the passage between two of them, with frequency given by $h\nu = E_m - E_n$. For hydrogen the energies are proportional to $-1/n^2$, and reproduce Balmer’s formula. The orbits are computed with classical mechanics and the absence of radiation contradicts it: the model guided research until 1925 in spite of the inconsistency.
+
+```figura nome=atomo momento=2
+The passage from the third to the second level of hydrogen, and the light that comes from it.
+```
+
+## Correspondence principle {#corrispondenza}
+rinvii: fisica/05-quanti#programma | fisica/10-ritorno#limite | fisica/10-ritorno#rivoluzione
+vedi: modello-bohr | decoerenza
+
+A requirement, formulated by Bohr and so named in 1920, according to which quantum predictions must agree with the classical ones for large quantum numbers. It served as a guide to the construction of the new mechanics. In a general form it asks every theory to explain the success of the previous one in the domain in which the latter was confirmed. The classical limit requires further hypotheses: the mean over small intervals, the interaction with the environment and packets narrow compared with the scale of the forces.
+
+```figura nome=limite momento=3
+The position of an oscillator at the fortieth level, compared with the classical one.
+```
+
+## Complementarity {#complementarita}
+rinvii: fisica/07-indeterminazione#complementarita | fisica/07-indeterminazione#fenditure
+vedi: indeterminazione | fenditure | bb84
+
+A relation between two descriptions that are both necessary to exhaust the information obtainable from a system, and that require incompatible experimental arrangements. The concept was introduced by Bohr in 1927. In its quantitative form it links the contrast $V$ of the interference fringes to the distinguishability $D$ of the paths by the inequality $D^2 + V^2 \leq 1$: every piece of information on the path, recorded in another system even if no one reads it, reduces the fringes to a corresponding degree.
+
+```figura nome=dualita momento=2
+A partial trace of the path, and the fringes that still remain.
+```
+
+## Contextuality {#contestualita}
+rinvii: fisica/08-realta#contestualita
+vedi: variabili-nascoste | osservabile | pauli
+
+The impossibility of assigning to every observable a value independent of the other quantities measured with it. It was proved by Kochen and Specker in 1967, for every system with at least three distinguishable states. In the square of Mermin and Peres nine observables of two qubits are arranged in a table: the product of the values should be $+1$ computed by rows and $-1$ computed by columns. The conclusion does not depend on the state of the system, and has uses in quantum computing at constant depth.
+
+```figura nome=quadrato momento=4
+An assignment of values that violates the condition of the third column.
+```
+
+## Hidden variables {#variabili-nascoste}
+rinvii: fisica/08-realta#epr | fisica/08-realta#von_neumann | fisica/08-realta#bell
+vedi: disuguaglianza | contestualita | onda-pilota
+
+Quantities that, added to the quantum state, would determine the outcomes of measurements or their probabilities. The argument of Einstein, Podolsky and Rosen requires them, if locality holds. Bell’s theorem shows that, when every outcome depends only on local circumstances and the choices of the measurements are independent of them, the sum $S$ does not exceed 2; entangled pairs reach 2.83. Non-local hidden variables remain admissible, such as the positions in the theory of de Broglie and Bohm.
+
+```figura nome=piani momento=3
+The sixteen ways of fixing the outcomes in advance, and the value of a Bell pair.
+```
+
+## Measurement problem {#problema-misura}
+rinvii: fisica/09-interpretazioni#misura | fisica/09-interpretazioni#schema
+vedi: misura | decoerenza | molti-mondi | onda-pilota | collasso
+
+The incompatibility of three statements: the quantum state describes the system completely; it always evolves according to a linear equation; every measurement has a single outcome. By applying the equation to the apparatus one obtains in fact a superposition of different readings. The interpretations are distinguished by the statement that they abandon. Decoherence explains why the interference between the readings is unobservable, and does not suffice to select one of them.
+
+```figura nome=trilemma momento=1
+The three statements that cannot be true together.
+```
+
+## De Broglie–Bohm theory {#onda-pilota}
+rinvii: fisica/09-interpretazioni#bohm
+vedi: variabili-nascoste | problema-misura | fenditure
+
+A theory proposed by de Broglie in 1927 and developed by Bohm in 1952, also called pilot-wave theory. The particles have a position at every instant, and the wave function determines their velocity by a deterministic law. Probability expresses ignorance of the initial position, and the predictions coincide with the ordinary ones. The velocity of an entangled particle depends on the instantaneous position of the other, at any distance: the non-locality is explicit, and does not allow signals to be transmitted.
+
+```figura nome=guida momento=2
+The trajectories of the particles after two slits.
+```
+
+## Everett’s interpretation {#molti-mondi}
+rinvii: fisica/09-interpretazioni#everett
+vedi: problema-misura | decoerenza
+
+An interpretation of 1957, also known as the many-worlds interpretation, which applies Schrödinger’s equation to every system, the observer included. After a measurement the state contains a term for every outcome, and in each of them the observer has recorded only one. Decoherence prevents the terms from interfering. The most discussed point is the meaning of probability when every outcome occurs. Deutsch found in it the motivation for defining the universal quantum computer.
+
+```figura nome=rami momento=3
+The four terms that are formed after two measurements, with their weights.
+```
+
+## State reduction {#collasso}
+rinvii: fisica/09-interpretazioni#collasso | fisica/09-interpretazioni#wigner
+vedi: problema-misura | misura | born
+
+The passage of the state, as a consequence of a measurement, to the one corresponding to the outcome obtained. In the textbook formulation it is a rule distinct from Schrödinger’s equation, and the moment at which it applies is not defined. The collapse theories, such as that of Ghirardi, Rimini and Weber of 1986, turn it into a spontaneous physical process, extremely rare for an isolated particle and rapid for a macroscopic body, with predictions that experiments can refute.
+
+```figura nome=trilemma momento=3
+The collapse theories give up linear evolution.
+```
+
 ## Probability amplitude {#ampiezza}
 rinvii: 1/01-cammini#regola | 1/02-qubit#ampiezze | 2/01-vettori#born
 vedi: born | interferenza | fase
@@ -445,7 +595,7 @@ Magnets in succession, each of which measures one component of the spin.
 ```
 
 ## Compatible observables and uncertainty {#indeterminazione}
-rinvii: 2/03-osservabili#compatibili | 2/04-misura#indeterminazione
+rinvii: 2/03-osservabili#compatibili | 2/04-misura#indeterminazione | fisica/07-indeterminazione#significati
 vedi: osservabile | stabilizzatore
 
 Two observables are compatible when their operators commute, and they then have a common basis of eigenvectors. If they do not commute, their dispersions in the same state satisfy the inequality $\Delta A\,\Delta B \geq |\langle AB - BA \rangle|/2$, of which Heisenberg’s principle for position and velocity is a particular case. The components X and Z of a qubit are incompatible; the products $X \otimes X$ and $Z \otimes Z$ on two qubits commute, and can therefore be measured together.

@@ -22,9 +22,9 @@
   <link rel="stylesheet" href="../assets/common/theme.css" integrity="sha384-oFX3Xaa8kC4u+tcflMNKOmyquIBkdCMCxlXsVIRjg0L/ClaF7vmpHNhIea0zeI9v">
   <link rel="stylesheet" href="../assets/home/home.css" integrity="sha384-WCZ9Pyj24qMU7JnZ0hc6tTGVCmFzi5oknsRJMuzxSf27+KB+MdVVTrRucsxN0nmP">
   <link rel="stylesheet" href="../assets/lab/views/views.css" integrity="sha384-zLyfPqL2sGfervjBUgw3CFFm3Yw2ts2FXt4dYM2fQ1RD7xflLk8i+dAcVvO/N7rv">
-  <link rel="stylesheet" href="../assets/lab/experiments/experiments.css" integrity="sha384-sBdhrRaSqkfLy/IahQi9RELXfavceh0v4Xf372bBkwyRm4y8Rc90hf4/QgmSfQoN">
+  <link rel="stylesheet" href="../assets/lab/experiments/experiments.css" integrity="sha384-Qc3TFDpdzdUnsqKZ0xWesUWyoIUT8ah98e40CJVpEWjd10x9Sk2lzFrT+iUrZfe+">
   <link rel="stylesheet" href="../assets/common/signature.css" integrity="sha384-guZVAOyggjtl2LFOGXcDCh9Mp18et0HDa8tk9fG6ED1epLk64dI9HRleKAD5qxK8">
-  <script type="module" src="../assets/home/home.mjs" integrity="sha384-D0ORTV5R3wjbJ0nve53wZoXtUw9DjkoWyiTQV4xjFzK4j6DGT0Y1at1pYvdatvXw"></script>
+  <script type="module" src="../assets/home/home.mjs" integrity="sha384-nxmInFg9msEynAFr2lb2RwOp66u3zt7xOBNmbDxXnTHehhFmQSH/1ModBzw8acu8"></script>
   <script defer src="../assets/common/background.js" integrity="sha384-zL2G4HrGCJTETnnxLufbVHgtmgnlurR+OLeJl7WksUqdw3XbfYzbOU2SMWj3xjCV"></script>
 </head>
 <body>
@@ -36,6 +36,7 @@
     </a>
     <nav class="modules" aria-label="Modules">
       <a href="lab.html?module=0">Foundations</a>
+      <a href="lab.html?module=fisica">Origins</a>
       <a href="lab.html?module=1">Phenomena</a>
       <a href="lab.html?module=2">Mathematics</a>
       <a href="lab.html?module=3">Circuits</a>
@@ -66,6 +67,16 @@
           <p>The classical theory of computation, from which the quantum one moves: the Turing machine and its limits, circuits and the cost of irreversibility, complexity classes, entropy and secrecy.</p>
         </div>
         <figure data-program="qubit a;&#10;qubit b;&#10;qubit r;&#10;bit[2] c;&#10;x a;&#10;x b;&#10;ccx a, b, r;&#10;cx a, b;&#10;c[1] = measure r;&#10;c[0] = measure b;"></figure>
+      </li>
+      <li>
+        <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="../assets/images/symbols.svg#moto"/></svg></span>
+        <div>
+          <p class="eyebrow">Origins</p>
+          <h2><a href="lab.html?module=fisica">From classical mechanics to quantum mechanics</a></h2>
+          <p class="use">State, field, probability, quanta, interpretations.</p>
+          <p>How classical physics arrived at quantum physics, from 1687 to 1985: the problems, the experiments and the hypotheses of every passage, and the epistemological questions that it raised, some of which remain open.</p>
+        </div>
+        <figure id="spectrum"></figure>
       </li>
       <li>
         <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="../assets/images/symbols.svg#fenditure"/></svg></span>
@@ -168,11 +179,11 @@
         <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="../assets/images/symbols.svg#glossario"/></svg></span>
         <div>
           <h2><a href="glossary.html">Glossary and indexes</a></h2>
-          <p>94 entries, each with a figure or a circuit, the analytical index and the index of names, with references to the lessons.</p>
+          <p>109 entries, each with a figure or a circuit, the analytical index and the index of names, with references to the lessons.</p>
         </div>
       </section>
     </div>
-    <p class="note">36 lessons in nine modules. Those from 1 to 7 follow the slides of the course “Quantum and post-quantum computing” of the University of Milan, by Marzio De Corato and Danilo Bruschi.</p>
+    <p class="note">46 lessons in nine modules and a historical part. Modules 1 to 7 follow the slides of the course “Quantum and post-quantum computing” of the University of Milan, by Marzio De Corato and Danilo Bruschi.</p>
   </main>
   <footer class="signature">
     <div>

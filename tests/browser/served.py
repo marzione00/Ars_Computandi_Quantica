@@ -16,7 +16,15 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[2]
 SITE = ROOT / 'site'
 MODULES = [0, 'fisica', *range(1, 9)]
-EXPERIMENTS = {'fenditure': 1, 'pendoli': 'fisica', 'radiazione': 'fisica', 'bb84': 7, 'codici': 7, 'reticolo': 8, 'equazioni': 8}
+EXPERIMENTS = {
+    'fenditure': 1,
+    'pendoli': 'fisica',
+    'radiazione': 'fisica',
+    'bb84': 7,
+    'codici': 7,
+    'reticolo': 8,
+    'equazioni': 8,
+}
 
 
 class Quiet(SimpleHTTPRequestHandler):

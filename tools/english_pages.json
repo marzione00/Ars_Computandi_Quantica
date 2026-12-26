@@ -55,7 +55,7 @@
   "Il linguaggio è OpenQASM 3. La guida elenca le porte e le inserisce nel programma; il disegno segue il testo mentre lo scrivi.": "The language is OpenQASM 3. The guide lists the gates and inserts them in the program; the drawing follows the text as you write.",
   "Esperimenti": "Experiments",
   "Due fenditure con un rivelatore, BB84 con un intercettatore, quattro codici di correzione, un reticolo e la cifratura con errori.": "Two slits with a detector, BB84 with an eavesdropper, four error-correcting codes, a lattice and encryption with errors.",
-  "36 lezioni in nove moduli. Quelli da 1 a 7 seguono le slide del corso «Quantum e post-quantum computing» dell’Università degli Studi di Milano, di Marzio De Corato e Danilo Bruschi.": "36 lessons in nine modules. Those from 1 to 7 follow the slides of the course “Quantum and post-quantum computing” of the University of Milan, by Marzio De Corato and Danilo Bruschi.",
+  "46 lezioni in nove moduli e una parte storica. I moduli da 1 a 7 seguono le slide del corso «Quantum e post-quantum computing» dell’Università degli Studi di Milano, di Marzio De Corato e Danilo Bruschi.": "46 lessons in nine modules and a historical part. Modules 1 to 7 follow the slides of the course “Quantum and post-quantum computing” of the University of Milan, by Marzio De Corato and Danilo Bruschi.",
   "<strong>Marzio De Corato</strong> · Licenza <a rel=\"license\" href=\"https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it\">CC BY-NC-SA 4.0</a>": "<strong>Marzio De Corato</strong> · Licence <a rel=\"license\" href=\"https://creativecommons.org/licenses/by-nc-sa/4.0/\">CC BY-NC-SA 4.0</a>",
   "Informazioni sul sito": "About the site",
   "Licenza e crediti": "Licence and credits",
@@ -127,7 +127,7 @@
   "Il materiale si può copiare, distribuire e modificare, anche in un corso, alle condizioni della licenza: indicare l’autore e le modifiche, escludere gli usi commerciali, distribuire le opere derivate con la stessa licenza.": "The material may be copied, distributed and modified, in a course too, under the conditions of the licence: state the author and the changes, exclude commercial uses, distribute derived works under the same licence.",
   "I programmi scritti nell’editor appartengono a chi li scrive.": "The programs written in the editor belong to whoever writes them.",
   "Marzio De Corato, Ars Computandi Quantica, 2026.\nhttps://marzione00.github.io/Ars_Computandi_Quantica/\nCC BY-NC-SA 4.0": "Marzio De Corato, Ars Computandi Quantica, 2026.\nhttps://marzione00.github.io/Ars_Computandi_Quantica/\nCC BY-NC-SA 4.0",
-  "I moduli da 1 a 7 seguono l’ordine, le convenzioni e molti esempi delle slide del corso «Quantum e post-quantum computing», di Marzio De Corato e Danilo Bruschi, Università degli Studi di Milano. I moduli 0 e 8 e il teletrasporto sono aggiunte di questo sito.": "Modules 1 to 7 follow the order, the conventions and many examples of the slides of the course “Quantum e post-quantum computing”, by Marzio De Corato and Danilo Bruschi, Università degli Studi di Milano. Modules 0 and 8 and teleportation are additions of this site.",
+  "I moduli da 1 a 7 seguono l’ordine, le convenzioni e molti esempi delle slide del corso «Quantum e post-quantum computing», di Marzio De Corato e Danilo Bruschi, Università degli Studi di Milano. I moduli 0 e 8, la parte sulle origini e il teletrasporto sono aggiunte di questo sito.": "Modules 1 to 7 follow the order, the conventions and many examples of the slides of the course “Quantum e post-quantum computing”, by Marzio De Corato and Danilo Bruschi, Università degli Studi di Milano. Modules 0 and 8, the part on the origins and teleportation are additions of this site.",
   "N. D. Mermin,": "N. D. Mermin,",
   "Quantum Computer Science: An Introduction": "Quantum Computer Science: An Introduction",
   ", Cambridge University Press, 2007.": ", Cambridge University Press, 2007.",
@@ -163,5 +163,9 @@
   "Tutti i moduli": "All modules",
   "Lettere": "Letters",
   "Il glossario richiede JavaScript.": "The glossary requires JavaScript.",
-  "94 voci, ciascuna con una figura o un circuito, l’indice analitico e l’indice dei nomi, con i rinvii alle lezioni.": "94 entries, each with a figure or a circuit, the analytical index and the index of names, with references to the lessons."
+  "109 voci, ciascuna con una figura o un circuito, l’indice analitico e l’indice dei nomi, con i rinvii alle lezioni.": "109 entries, each with a figure or a circuit, the analytical index and the index of names, with references to the lessons.",
+  "Origini": "Origins",
+  "Dalla meccanica classica alla meccanica quantistica": "From classical mechanics to quantum mechanics",
+  "Stato, campo, probabilità, quanti, interpretazioni.": "State, field, probability, quanta, interpretations.",
+  "Come la fisica classica è giunta a quella quantistica, dal 1687 al 1985: i problemi, gli esperimenti e le ipotesi di ogni passaggio, e le questioni epistemologiche che esso ha posto, alcune delle quali restano aperte.": "How classical physics arrived at quantum physics, from 1687 to 1985: the problems, the experiments and the hypotheses of every passage, and the epistemological questions that it raised, some of which remain open."
 }

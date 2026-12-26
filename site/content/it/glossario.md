@@ -181,6 +181,156 @@ Funzione facile da calcolare e difficile da invertire. Ne è un esempio l’elev
 I resti di 3ˣ modulo 17: calcolarne uno è rapido, risalire all’esponente richiede una ricerca.
 ```
 
+## Spazio delle fasi {#spazio-fasi}
+rinvii: fisica/01-stato#fasi
+vedi: caos | meccanica-statistica
+
+Insieme di tutti gli stati di un sistema classico, ciascuno individuato dalle posizioni $q$ e dalle quantità di moto $p$. Per $N$ particelle libere di muoversi in tre dimensioni ha $6N$ dimensioni. Le equazioni di Hamilton assegnano a ogni punto il successivo: per ciascuno passa una sola traiettoria, e il volume di una regione trasportata dal moto rimane costante. Ogni grandezza del sistema è una funzione del punto, e possiede perciò un valore determinato prima di essere misurata.
+
+```figura nome=pendolo momento=2
+La traiettoria chiusa di un pendolo che oscilla.
+```
+
+## Determinismo e caos {#caos}
+rinvii: fisica/01-stato#previsione | fisica/01-stato#determinismo
+vedi: spazio-fasi | meccanica-statistica
+
+Una teoria è deterministica quando le sue leggi assegnano a ogni stato un solo futuro. La proprietà riguarda le equazioni, e va distinta dalla prevedibilità, che dipende dalla precisione con cui lo stato è noto. In un sistema caotico la distanza fra due stati vicini cresce in modo esponenziale, e la durata di una previsione aumenta soltanto con il logaritmo della precisione iniziale. Un sistema può quindi essere deterministico e imprevedibile.
+
+```figura nome=previsione momento=3
+Due stati con le prime dieci cifre uguali, dopo otto passi di una legge deterministica.
+```
+
+## Campo {#campo}
+rinvii: fisica/02-campo#campo | fisica/02-campo#gradi
+vedi: interferenza | spazio-fasi
+
+Ente fisico esteso nello spazio, il cui stato è costituito da uno o più valori per ogni punto. Il campo elettromagnetico, descritto dalle equazioni di Maxwell, possiede energia e quantità di moto proprie, e si propaga senza bisogno di un mezzo. In un volume limitato si scompone in oscillazioni elementari, i modi, ciascuna con una frequenza. Onde classiche e stati quantistici obbediscono alla stessa sovrapposizione lineare; la differenza sta nel numero delle ampiezze, $2n$ per $n$ onde con due componenti e $2^n$ per $n$ qubit.
+
+```figura nome=campo momento=2
+Un’onda elettromagnetica, con il campo elettrico e quello magnetico.
+```
+
+## Meccanica statistica {#meccanica-statistica}
+rinvii: fisica/03-probabilita#distribuzione | fisica/03-probabilita#obiezioni | fisica/03-probabilita#ignoranza
+vedi: entropia | landauer | corpo-nero
+
+Teoria che deduce le proprietà dei corpi macroscopici dal moto di un gran numero di particelle. Un macrostato, descritto da poche grandezze osservabili, è realizzato da $W$ microstati, e la sua entropia è $S = k \ln W$. L’avvicinamento all’equilibrio è il passaggio verso macrostati con un numero di microstati immensamente maggiore. La probabilità vi esprime una conoscenza incompleta, poiché dietro a ogni distribuzione esiste un microstato determinato.
+
+```figura nome=meta momento=2
+La ripartizione di cento molecole fra le due metà di un recipiente.
+```
+
+## Corpo nero {#corpo-nero}
+rinvii: fisica/04-corpo-nero#universale | fisica/04-corpo-nero#ottobre
+vedi: quanto | meccanica-statistica
+
+Corpo che assorbe tutta la radiazione ricevuta. Lo spettro che esso emette dipende soltanto dalla temperatura, e si realizza in laboratorio con una cavità dotata di un piccolo foro. L’equipartizione classica dell’energia prevede un’emissione che cresce senza limite con la frequenza; la legge di Wien è corretta soltanto alle frequenze alte. La formula proposta da Planck nell’ottobre del 1900 comprende i due casi, e la sua derivazione introdusse la costante $h$ nel conteggio degli stati.
+
+```figura nome=spettro momento=3
+La densità di energia secondo Planck, secondo Wien e secondo l’equipartizione.
+```
+
+## Quanto di energia {#quanto}
+rinvii: fisica/04-corpo-nero#dicembre | fisica/05-quanti#luce | fisica/05-quanti#fotoelettrico
+vedi: corpo-nero | modello-bohr
+
+Quantità $h\nu$ nella quale un oscillatore o una radiazione di frequenza $\nu$ scambia energia, dove $h$ è la costante di Planck. L’elemento finito compare nel 1900 come mezzo di conteggio; nel 1905 Einstein lo attribuì alla luce stessa, e ne dedusse che l’energia degli elettroni liberati da un metallo è $h\nu - W$. L’effetto Compton gli assegna anche una quantità di moto, $h\nu/c$. Il quanto di luce prese più tardi il nome di fotone.
+
+```figura nome=fotoelettrico momento=3
+L’energia degli elettroni liberati da due metalli: la pendenza delle rette è la costante di Planck.
+```
+
+## Modello atomico di Bohr {#modello-bohr}
+rinvii: fisica/05-quanti#bohr
+vedi: quanto | corrispondenza
+
+Modello del 1913, nel quale l’atomo può trovarsi soltanto in certi stati stazionari, privi di irraggiamento, e la luce viene emessa o assorbita nel passaggio fra due di essi, con frequenza data da $h\nu = E_m - E_n$. Per l’idrogeno le energie sono proporzionali a $-1/n^2$, e riproducono la formula di Balmer. Le orbite sono calcolate con la meccanica classica e l’assenza di irraggiamento la contraddice: il modello guidò la ricerca fino al 1925 malgrado l’incoerenza.
+
+```figura nome=atomo momento=2
+Il passaggio dal terzo al secondo livello dell’idrogeno, e la luce che ne deriva.
+```
+
+## Principio di corrispondenza {#corrispondenza}
+rinvii: fisica/05-quanti#programma | fisica/10-ritorno#limite | fisica/10-ritorno#rivoluzione
+vedi: modello-bohr | decoerenza
+
+Requisito, formulato da Bohr e così chiamato nel 1920, secondo il quale le previsioni quantistiche devono accordarsi con quelle classiche per numeri quantici elevati. Servì come guida alla costruzione della nuova meccanica. In una forma generale chiede a ogni teoria di spiegare il successo della precedente nel dominio in cui questa era confermata. Il limite classico richiede ipotesi ulteriori: la media su intervalli piccoli, l’interazione con l’ambiente e pacchetti stretti rispetto alla scala delle forze.
+
+```figura nome=limite momento=3
+La posizione di un oscillatore al quarantesimo livello, confrontata con quella classica.
+```
+
+## Complementarità {#complementarita}
+rinvii: fisica/07-indeterminazione#complementarita | fisica/07-indeterminazione#fenditure
+vedi: indeterminazione | fenditure | bb84
+
+Relazione fra due descrizioni che sono entrambe necessarie a esaurire le informazioni ottenibili da un sistema, e che richiedono disposizioni sperimentali incompatibili. Il concetto fu introdotto da Bohr nel 1927. Nella forma quantitativa lega il contrasto $V$ delle frange di interferenza alla distinguibilità $D$ dei cammini mediante la disuguaglianza $D^2 + V^2 \leq 1$: ogni informazione sul cammino, registrata in un altro sistema anche se nessuno la legge, riduce le frange in misura corrispondente.
+
+```figura nome=dualita momento=2
+Una traccia parziale del cammino, e le frange che ancora rimangono.
+```
+
+## Contestualità {#contestualita}
+rinvii: fisica/08-realta#contestualita
+vedi: variabili-nascoste | osservabile | pauli
+
+Impossibilità di assegnare a ogni osservabile un valore indipendente dalle altre grandezze misurate con essa. Fu dimostrata da Kochen e Specker nel 1967, per ogni sistema con almeno tre stati distinguibili. Nel quadrato di Mermin e Peres nove osservabili di due qubit sono disposte in una tabella: il prodotto dei valori dovrebbe risultare $+1$ calcolato per righe e $-1$ calcolato per colonne. La conclusione non dipende dallo stato del sistema, e ha impieghi nel calcolo quantistico a profondità costante.
+
+```figura nome=quadrato momento=4
+Un’assegnazione di valori che viola la condizione della terza colonna.
+```
+
+## Variabili nascoste {#variabili-nascoste}
+rinvii: fisica/08-realta#epr | fisica/08-realta#von_neumann | fisica/08-realta#bell
+vedi: disuguaglianza | contestualita | onda-pilota
+
+Grandezze che, aggiunte allo stato quantistico, determinerebbero gli esiti delle misure o le loro probabilità. L’argomento di Einstein, Podolsky e Rosen le richiede, se vale la località. Il teorema di Bell mostra che, quando ogni esito dipende soltanto da circostanze locali e le scelte delle misure ne sono indipendenti, la somma $S$ non supera 2; le coppie entangled raggiungono 2,83. Restano ammissibili variabili nascoste non locali, come le posizioni nella teoria di de Broglie e Bohm.
+
+```figura nome=piani momento=3
+I sedici modi di fissare gli esiti in anticipo, e il valore di una coppia di Bell.
+```
+
+## Problema della misura {#problema-misura}
+rinvii: fisica/09-interpretazioni#misura | fisica/09-interpretazioni#schema
+vedi: misura | decoerenza | molti-mondi | onda-pilota | collasso
+
+Incompatibilità di tre affermazioni: lo stato quantistico descrive il sistema in modo completo; evolve sempre secondo un’equazione lineare; ogni misura ha un solo esito. Applicando l’equazione all’apparecchio si ottiene infatti una sovrapposizione di indicazioni diverse. Le interpretazioni si distinguono per l’affermazione che abbandonano. La decoerenza spiega perché l’interferenza fra le indicazioni sia inosservabile, e non basta a selezionarne una.
+
+```figura nome=trilemma momento=1
+Le tre affermazioni che non possono essere vere insieme.
+```
+
+## Teoria di de Broglie e Bohm {#onda-pilota}
+rinvii: fisica/09-interpretazioni#bohm
+vedi: variabili-nascoste | problema-misura | fenditure
+
+Teoria proposta da de Broglie nel 1927 e sviluppata da Bohm nel 1952, detta anche dell’onda pilota. Le particelle possiedono in ogni istante una posizione, e la funzione d’onda ne determina la velocità con una legge deterministica. La probabilità esprime l’ignoranza della posizione iniziale, e le previsioni coincidono con quelle ordinarie. La velocità di una particella entangled dipende dalla posizione istantanea dell’altra, a qualunque distanza: la non località è esplicita, e non permette di trasmettere segnali.
+
+```figura nome=guida momento=2
+Le traiettorie delle particelle dopo due fenditure.
+```
+
+## Interpretazione di Everett {#molti-mondi}
+rinvii: fisica/09-interpretazioni#everett
+vedi: problema-misura | decoerenza
+
+Interpretazione del 1957, nota anche come interpretazione a molti mondi, che applica l’equazione di Schrödinger a ogni sistema, osservatore compreso. Dopo una misura lo stato contiene un termine per ogni esito, e in ciascuno l’osservatore ne ha registrato uno solo. La decoerenza impedisce ai termini di interferire. Il punto più discusso è il significato della probabilità quando ogni esito si realizza. Deutsch vi trovò la motivazione per definire il calcolatore quantistico universale.
+
+```figura nome=rami momento=3
+I quattro termini che si formano dopo due misure, con i loro pesi.
+```
+
+## Riduzione dello stato {#collasso}
+rinvii: fisica/09-interpretazioni#collasso | fisica/09-interpretazioni#wigner
+vedi: problema-misura | misura | born
+
+Passaggio dello stato, a seguito di una misura, a quello corrispondente all’esito ottenuto. Nella formulazione dei manuali è una regola distinta dall’equazione di Schrödinger, e il momento in cui si applica non è definito. Le teorie del collasso, come quella di Ghirardi, Rimini e Weber del 1986, la trasformano in un processo fisico spontaneo, rarissimo per una particella isolata e rapido per un corpo macroscopico, con previsioni che gli esperimenti possono smentire.
+
+```figura nome=trilemma momento=3
+Le teorie del collasso rinunciano all’evoluzione lineare.
+```
+
 ## Ampiezza di probabilità {#ampiezza}
 rinvii: 1/01-cammini#regola | 1/02-qubit#ampiezze | 2/01-vettori#born
 vedi: born | interferenza | fase
@@ -445,7 +595,7 @@ Magneti in successione, ciascuno dei quali misura una componente dello spin.
 ```
 
 ## Osservabili compatibili e indeterminazione {#indeterminazione}
-rinvii: 2/03-osservabili#compatibili | 2/04-misura#indeterminazione
+rinvii: 2/03-osservabili#compatibili | 2/04-misura#indeterminazione | fisica/07-indeterminazione#significati
 vedi: osservabile | stabilizzatore
 
 Due osservabili sono compatibili quando i loro operatori commutano, e possiedono allora una base comune di autovettori. Se non commutano, le loro dispersioni in uno stesso stato soddisfano la disuguaglianza $\Delta A\,\Delta B \geq |\langle AB - BA \rangle|/2$, della quale il principio di Heisenberg per posizione e velocità è un caso particolare. Le componenti X e Z di un qubit sono incompatibili; i prodotti $X \otimes X$ e $Z \otimes Z$ su due qubit commutano, e si possono quindi misurare insieme.

@@ -81,15 +81,15 @@ Eugene Wigner proposed in 1961 a case in which the interpretations diverge. A fr
 // The observed qubit.
 qubit q;
 // The memory of the friend, initially empty.
-qubit friend;
+qubit a;
 // The bit keeps the outcome of the final check.
 bit c;
 // Prepares the qubit in the state plus.
 h q;
 // The friend records the value of the qubit in the memory.
-cx q, friend;
+cx q, a;
 // From outside the record is undone with the inverse operation.
-cx q, friend;
+cx q, a;
 // Turns the state plus into 0.
 h q;
 // The check always gives 0, as if the friend had obtained no outcome.

@@ -21,6 +21,27 @@
     "canale": ["canal[ei]"],
     "cifrario": ["blocco monouso", "segretezza perfetta", "Vernam"],
     "unidirezionale": ["funzion[ei] unidirezional[ei]", "logaritm[oi] discret[oi]"],
+    "spazio-fasi": ["spazio delle fasi"],
+    "caos": ["determinism[oi]", "deterministic[aoh]e?", "caotic[oi]", "caos"],
+    "campo": [
+      "camp[oi] elettromagnetic[oi]",
+      "camp[oi] elettric[oi]",
+      "camp[oi] magnetic[oi]",
+      "onda elettromagnetica",
+      "onde classiche"
+    ],
+    "meccanica-statistica": ["meccanica statistica", "macrostat[oi]", "microstat[oi]", "teoria cinetica"],
+    "corpo-nero": ["corpo nero"],
+    "quanto": ["quant[oi] di luce", "quanto", "quanti"],
+    "modello-bohr": ["atomo di Bohr", "modello di Bohr", "stati stazionari"],
+    "corrispondenza": ["principio di corrispondenza", "limite classico"],
+    "complementarita": ["complementarità", "complementari"],
+    "contestualita": ["contestuale", "dal contesto", "contesto"],
+    "variabili-nascoste": ["variabili nascoste", "valori prestabiliti", "elemento della realtà"],
+    "problema-misura": ["problema della misura"],
+    "onda-pilota": ["de Broglie e Bohm", "teoria di Bohm"],
+    "molti-mondi": ["Everett", "molti mondi"],
+    "collasso": ["riduzione dello stato", "collasso", "la riduzione"],
     "ampiezza": ["ampiezz[ae]"],
     "interferenza": ["interferenza", "interferi\\w+"],
     "fenditure": ["fenditur[ae]"],
@@ -128,6 +149,11 @@
       "forms": ["algoritmo di Euclide"]
     },
     {
+      "it": "Amico di Wigner",
+      "en": "Wigner’s friend",
+      "forms": ["[Aa]mico di Wigner", "amico cosciente", "dell’amico"]
+    },
+    {
       "it": "Anticommutazione",
       "en": "Anticommutation",
       "forms": ["anticommut\\w+"]
@@ -228,6 +254,11 @@
       "forms": ["curve ellittiche"]
     },
     {
+      "it": "Diavoletto di Maxwell",
+      "en": "Maxwell’s demon",
+      "forms": ["diavoletto"]
+    },
+    {
       "it": "Discretizzazione degli errori",
       "en": "Discretization of errors",
       "forms": ["discretizzazione", "errore continuo", "errori continui"]
@@ -236,6 +267,11 @@
       "it": "Distribuzione quantistica delle chiavi",
       "en": "Quantum key distribution",
       "forms": ["distribuzione quantistica", "distribuzione delle chiavi"]
+    },
+    {
+      "it": "Effetto Compton",
+      "en": "Compton effect",
+      "forms": ["effetto Compton", "prova di Compton", "Compton trovò"]
     },
     {
       "it": "Effetto fotoelettrico",
@@ -258,6 +294,16 @@
       "forms": ["equazione di Schrödinger"]
     },
     {
+      "it": "Equipartizione dell’energia",
+      "en": "Equipartition of energy",
+      "forms": ["equipartizione"]
+    },
+    {
+      "it": "Esperimento cruciale",
+      "en": "Crucial experiment",
+      "forms": ["esperiment[oi] crucial[ei]"]
+    },
+    {
       "it": "Esperimento di Google",
       "en": "Google experiments",
       "forms": ["di ricerca di Google", "ricercatori di Google"]
@@ -266,6 +312,11 @@
       "it": "Esperimento di Stern e Gerlach",
       "en": "Stern–Gerlach experiment",
       "forms": ["Gerlach"]
+    },
+    {
+      "it": "Etere",
+      "en": "Ether",
+      "forms": ["etere"]
     },
     {
       "it": "Fattorizzazione",
@@ -308,6 +359,11 @@
       "forms": ["interferometr[oi]"]
     },
     {
+      "it": "Interpretazione di Copenaghen",
+      "en": "Copenhagen interpretation",
+      "forms": ["interpretazione di Copenaghen"]
+    },
+    {
       "it": "Legge di Planck",
       "en": "Planck’s law",
       "forms": ["legge di Planck"]
@@ -316,6 +372,11 @@
       "it": "Linearità",
       "en": "Linearity",
       "forms": ["linearità"]
+    },
+    {
+      "it": "Località",
+      "en": "Locality",
+      "forms": ["località"]
     },
     {
       "it": "Massimo comune divisore",
@@ -331,6 +392,11 @@
       "it": "Matrice stocastica",
       "en": "Stochastic matrix",
       "forms": ["matric[ei] stocastic\\w+"]
+    },
+    {
+      "it": "Meccanica delle matrici",
+      "en": "Matrix mechanics",
+      "forms": ["meccanica delle matrici", "teoria delle matrici"]
     },
     {
       "it": "Metodo Monte Carlo",
@@ -373,6 +439,11 @@
       "forms": ["OpenQASM"]
     },
     {
+      "it": "Paradigma",
+      "en": "Paradigm",
+      "forms": ["paradigma"]
+    },
+    {
       "it": "Paradosso di Einstein, Podolsky e Rosen",
       "en": "Einstein–Podolsky–Rosen paradox",
       "forms": ["Podolsky"]
@@ -408,6 +479,11 @@
       "forms": ["procedimento diagonale"]
     },
     {
+      "it": "Programma di ricerca",
+      "en": "Research programme",
+      "forms": ["programma di ricerca"]
+    },
+    {
       "it": "Proiezione",
       "en": "Projection",
       "forms": ["proiezion[ei]"]
@@ -416,6 +492,11 @@
       "it": "PSPACE",
       "en": "PSPACE",
       "forms": ["PSPACE"]
+    },
+    {
+      "it": "Realismo strutturale",
+      "en": "Structural realism",
+      "forms": ["realismo strutturale", "realista strutturale"]
     },
     {
       "it": "Refrigeratore a diluizione",
@@ -466,6 +547,11 @@
       "it": "Statistica della stima",
       "en": "Statistics of the estimate",
       "forms": ["deviazione standard", "radice quadrata del numero"]
+    },
+    {
+      "it": "Superdeterminismo",
+      "en": "Superdeterminism",
+      "forms": ["superdeterminismo"]
     },
     {
       "it": "Teorema di Holevo",
@@ -527,6 +613,10 @@
       "forms": ["Ajtai"]
     },
     {
+      "name": "Arago, François",
+      "forms": ["Arago"]
+    },
+    {
       "name": "Aspect, Alain",
       "forms": ["Aspect"]
     },
@@ -535,12 +625,28 @@
       "forms": ["Babai"]
     },
     {
+      "name": "Bacciagaluppi, Guido",
+      "forms": ["Bacciagaluppi"]
+    },
+    {
+      "name": "Bachelard, Gaston",
+      "forms": ["Bachelard"]
+    },
+    {
       "name": "Baker, Theodore",
       "forms": ["Baker"]
     },
     {
+      "name": "Balmer, Johann",
+      "forms": ["Balmer"]
+    },
+    {
       "name": "Barenco, Adriano",
       "forms": ["Barenco"]
+    },
+    {
+      "name": "Barrett, Jonathan",
+      "forms": ["Barrett"]
     },
     {
       "name": "Bell, John",
@@ -559,6 +665,14 @@
       "forms": ["Felix Bloch"]
     },
     {
+      "name": "Bohm, David",
+      "forms": ["Bohm"]
+    },
+    {
+      "name": "Bohr, Niels",
+      "forms": ["Bohr"]
+    },
+    {
       "name": "Boltzmann, Ludwig",
       "forms": ["Boltzmann"]
     },
@@ -571,6 +685,10 @@
       "forms": ["Max Born", "Born nel"]
     },
     {
+      "name": "Bothe, Walther",
+      "forms": ["Bothe"]
+    },
+    {
       "name": "Boyer, Michel",
       "forms": ["Boyer"]
     },
@@ -579,12 +697,32 @@
       "forms": ["Brassard"]
     },
     {
+      "name": "Bravyi, Sergey",
+      "forms": ["Bravyi"]
+    },
+    {
+      "name": "Brillouin, Léon",
+      "forms": ["Brillouin"]
+    },
+    {
       "name": "Broglie, Louis de",
       "forms": ["de Broglie"]
     },
     {
+      "name": "Busch, Paul",
+      "forms": ["Busch"]
+    },
+    {
+      "name": "Büttner, Jochen",
+      "forms": ["Büttner"]
+    },
+    {
       "name": "Cantor, Georg",
       "forms": ["Cantor"]
+    },
+    {
+      "name": "Caves, Carlton",
+      "forms": ["Caves"]
     },
     {
       "name": "Cayley, Arthur",
@@ -611,12 +749,20 @@
       "forms": ["Clauser"]
     },
     {
+      "name": "Clausius, Rudolf",
+      "forms": ["Clausius"]
+    },
+    {
       "name": "Cleve, Richard",
       "forms": ["Cleve"]
     },
     {
       "name": "Cobham, Alan",
       "forms": ["Cobham"]
+    },
+    {
+      "name": "Compton, Arthur",
+      "forms": ["Compton"]
     },
     {
       "name": "Cook, Stephen",
@@ -635,6 +781,10 @@
       "forms": ["Crépeau"]
     },
     {
+      "name": "Darrigol, Olivier",
+      "forms": ["Darrigol"]
+    },
+    {
       "name": "Davisson, Clinton",
       "forms": ["Davisson"]
     },
@@ -651,12 +801,20 @@
       "forms": ["Devoret"]
     },
     {
+      "name": "DeWitt, Bryce",
+      "forms": ["DeWitt"]
+    },
+    {
       "name": "Dieks, Dennis",
       "forms": ["Dieks"]
     },
     {
       "name": "Diffie, Whitfield",
       "forms": ["Diffie"]
+    },
+    {
+      "name": "Dijkstra, Edsger",
+      "forms": ["Dijkstra"]
     },
     {
       "name": "Dirac, Paul",
@@ -667,12 +825,24 @@
       "forms": ["DiVincenzo"]
     },
     {
+      "name": "Duhem, Pierre",
+      "forms": ["Duhem"]
+    },
+    {
       "name": "Eastin, Bryan",
       "forms": ["Eastin"]
     },
     {
+      "name": "Eckart, Carl",
+      "forms": ["Eckart"]
+    },
+    {
       "name": "Edmonds, Jack",
       "forms": ["Edmonds"]
+    },
+    {
+      "name": "Ehrenfest, Paul",
+      "forms": ["Ehrenfest"]
     },
     {
       "name": "Einstein, Albert",
@@ -687,6 +857,10 @@
       "forms": ["Ekert"]
     },
     {
+      "name": "Englert, Berthold-Georg",
+      "forms": ["Englert"]
+    },
+    {
       "name": "Euclide",
       "en": "Euclid",
       "forms": ["Euclide"]
@@ -697,16 +871,52 @@
       "forms": ["Eulero"]
     },
     {
+      "name": "Everett, Hugh",
+      "forms": ["Everett"]
+    },
+    {
+      "name": "Faraday, Michael",
+      "forms": ["Faraday"]
+    },
+    {
       "name": "Feynman, Richard",
       "forms": ["Feynman"]
+    },
+    {
+      "name": "Foucault, Léon",
+      "forms": ["Foucault"]
     },
     {
       "name": "Fourier, Joseph",
       "forms": ["Joseph Fourier"]
     },
     {
+      "name": "Fowler, Alfred",
+      "forms": ["Fowler"]
+    },
+    {
+      "name": "Frauchiger, Daniela",
+      "forms": ["Frauchiger"]
+    },
+    {
+      "name": "Freedman, Stuart",
+      "forms": ["Freedman"]
+    },
+    {
+      "name": "Fresnel, Augustin",
+      "forms": ["Fresnel"]
+    },
+    {
+      "name": "Fuchs, Christopher",
+      "forms": ["Fuchs"]
+    },
+    {
       "name": "Gauss, Carl Friedrich",
       "forms": ["Gauss"]
+    },
+    {
+      "name": "Geiger, Hans",
+      "forms": ["Geiger"]
     },
     {
       "name": "Gerlach, Walther",
@@ -715,6 +925,14 @@
     {
       "name": "Germer, Lester",
       "forms": ["Germer"]
+    },
+    {
+      "name": "Ghirardi, GianCarlo",
+      "forms": ["Ghirardi"]
+    },
+    {
+      "name": "Gibbs, Josiah Willard",
+      "forms": ["Gibbs"]
     },
     {
       "name": "Gidney, Craig",
@@ -733,6 +951,10 @@
       "forms": ["Goldreich"]
     },
     {
+      "name": "Gosset, David",
+      "forms": ["Gosset"]
+    },
+    {
       "name": "Gottesman, Daniel",
       "forms": ["Gottesman"]
     },
@@ -743,6 +965,10 @@
     {
       "name": "Hadamard, Jacques",
       "forms": ["Jacques Hadamard"]
+    },
+    {
+      "name": "Hamilton, William Rowan",
+      "forms": ["Hamilton"]
     },
     {
       "name": "Hamming, Richard",
@@ -773,6 +999,18 @@
       "forms": ["Helstrom"]
     },
     {
+      "name": "Herbert, Nick",
+      "forms": ["Herbert"]
+    },
+    {
+      "name": "Hermann, Grete",
+      "forms": ["Hermann"]
+    },
+    {
+      "name": "Hertz, Heinrich",
+      "forms": ["Hertz"]
+    },
+    {
       "name": "Hilbert, David",
       "forms": ["Hilbert"]
     },
@@ -781,8 +1019,36 @@
       "forms": ["Holevo"]
     },
     {
+      "name": "Holt, Richard",
+      "forms": ["Holt"]
+    },
+    {
+      "name": "Horne, Michael",
+      "forms": ["Horne"]
+    },
+    {
+      "name": "Howard, Don",
+      "forms": ["Howard"]
+    },
+    {
+      "name": "Huygens, Christiaan",
+      "forms": ["Huygens"]
+    },
+    {
       "name": "Høyer, Peter",
       "forms": ["Høyer"]
+    },
+    {
+      "name": "Jaeger, Gregg",
+      "forms": ["Jaeger"]
+    },
+    {
+      "name": "Jahnke, Eugen",
+      "forms": ["Jahnke"]
+    },
+    {
+      "name": "Jeans, James",
+      "forms": ["Jeans"]
     },
     {
       "name": "Jordan, Pascual",
@@ -801,6 +1067,14 @@
       "forms": ["Karp"]
     },
     {
+      "name": "Kennard, Earle",
+      "forms": ["Kennard"]
+    },
+    {
+      "name": "Kirchhoff, Gustav",
+      "forms": ["Kirchhoff"]
+    },
+    {
       "name": "Kitaev, Alexei",
       "forms": ["(?<!–)Kitaev"]
     },
@@ -809,8 +1083,32 @@
       "forms": ["Kleene"]
     },
     {
+      "name": "Klein, Martin",
+      "forms": ["Klein"]
+    },
+    {
       "name": "Knill, Emanuel",
       "forms": ["Knill"]
+    },
+    {
+      "name": "Kochen, Simon",
+      "forms": ["Kochen"]
+    },
+    {
+      "name": "König, Robert",
+      "forms": ["König"]
+    },
+    {
+      "name": "Kramers, Hendrik",
+      "forms": ["Kramers"]
+    },
+    {
+      "name": "Kuhn, Thomas",
+      "forms": ["Kuhn"]
+    },
+    {
+      "name": "Kurlbaum, Ferdinand",
+      "forms": ["Kurlbaum"]
     },
     {
       "name": "Laflamme, Raymond",
@@ -821,8 +1119,28 @@
       "forms": ["Lagrange"]
     },
     {
+      "name": "Lahti, Pekka",
+      "forms": ["Lahti"]
+    },
+    {
+      "name": "Lakatos, Imre",
+      "forms": ["Lakatos"]
+    },
+    {
       "name": "Landauer, Rolf",
       "forms": ["Landauer"]
+    },
+    {
+      "name": "Langevin, Paul",
+      "forms": ["Langevin"]
+    },
+    {
+      "name": "Laplace, Pierre-Simon",
+      "forms": ["Laplace"]
+    },
+    {
+      "name": "Laudan, Larry",
+      "forms": ["Laudan"]
     },
     {
       "name": "Leibniz, Gottfried Wilhelm",
@@ -841,8 +1159,20 @@
       "forms": ["Levin"]
     },
     {
+      "name": "Liouville, Joseph",
+      "forms": ["Liouville"]
+    },
+    {
+      "name": "Loschmidt, Josef",
+      "forms": ["Loschmidt"]
+    },
+    {
       "name": "Lovász, László",
       "forms": ["Lovász"]
+    },
+    {
+      "name": "Lummer, Otto",
+      "forms": ["Lummer"]
     },
     {
       "name": "Lyubashevsky, Vadim",
@@ -853,8 +1183,20 @@
       "forms": ["Macchiavello"]
     },
     {
+      "name": "Marsden, Ernest",
+      "forms": ["Marsden"]
+    },
+    {
       "name": "Martinis, John",
       "forms": ["Martinis"]
+    },
+    {
+      "name": "Maudlin, Tim",
+      "forms": ["Maudlin"]
+    },
+    {
+      "name": "Maxwell, James Clerk",
+      "forms": ["Maxwell"]
     },
     {
       "name": "McCulloch, Warren",
@@ -869,12 +1211,24 @@
       "forms": ["Merli"]
     },
     {
+      "name": "Mermin, David",
+      "forms": ["Mermin"]
+    },
+    {
       "name": "Metropolis, Nicholas",
       "forms": ["Metropolis"]
     },
     {
+      "name": "Michelson, Albert",
+      "forms": ["Michelson"]
+    },
+    {
       "name": "Miller, Gary",
       "forms": ["Miller"]
+    },
+    {
+      "name": "Millikan, Robert",
+      "forms": ["Millikan"]
     },
     {
       "name": "Minkowski, Hermann",
@@ -885,16 +1239,40 @@
       "forms": ["Missiroli"]
     },
     {
+      "name": "Morley, Edward",
+      "forms": ["Morley"]
+    },
+    {
       "name": "Mosca, Michele",
       "forms": ["Mosca"]
+    },
+    {
+      "name": "Muller, Fred",
+      "forms": ["Muller"]
     },
     {
       "name": "Nakamura, Yasunobu",
       "forms": ["Nakamura"]
     },
     {
+      "name": "Needell, Allan",
+      "forms": ["Needell"]
+    },
+    {
       "name": "Neumann, John von",
       "forms": ["von Neumann"]
+    },
+    {
+      "name": "Newton, Isaac",
+      "forms": ["Newton"]
+    },
+    {
+      "name": "Norton, John",
+      "forms": ["Norton"]
+    },
+    {
+      "name": "Ozawa, Masanao",
+      "forms": ["Ozawa"]
     },
     {
       "name": "Park, James",
@@ -917,6 +1295,10 @@
       "forms": ["Peres"]
     },
     {
+      "name": "Perovic, Slobodan",
+      "forms": ["Perovic"]
+    },
+    {
       "name": "Pitagora",
       "en": "Pythagoras",
       "forms": ["Pitagora"]
@@ -934,8 +1316,40 @@
       "forms": ["Podolsky"]
     },
     {
+      "name": "Poincaré, Henri",
+      "forms": ["Poincaré"]
+    },
+    {
+      "name": "Poisson, Siméon-Denis",
+      "forms": ["Poisson"]
+    },
+    {
+      "name": "Popper, Karl",
+      "forms": ["Popper"]
+    },
+    {
+      "name": "Post, Emil",
+      "forms": ["Emil Post"]
+    },
+    {
+      "name": "Post, Heinz",
+      "forms": ["Heinz Post"]
+    },
+    {
       "name": "Pozzi, Giulio",
       "forms": ["Pozzi"]
+    },
+    {
+      "name": "Pringsheim, Ernst",
+      "forms": ["Pringsheim"]
+    },
+    {
+      "name": "Pusey, Matthew",
+      "forms": ["Pusey"]
+    },
+    {
+      "name": "Quine, Willard Van Orman",
+      "forms": ["Quine"]
     },
     {
       "name": "Rabi, Isidor",
@@ -946,12 +1360,32 @@
       "forms": ["Rabin"]
     },
     {
+      "name": "Rayleigh, Lord",
+      "forms": ["Rayleigh"]
+    },
+    {
       "name": "Raz, Ran",
       "forms": ["Raz"]
     },
     {
       "name": "Regev, Oded",
       "forms": ["Regev"]
+    },
+    {
+      "name": "Renn, Jürgen",
+      "forms": ["Renn"]
+    },
+    {
+      "name": "Renner, Renato",
+      "forms": ["Renner"]
+    },
+    {
+      "name": "Rimini, Alberto",
+      "forms": ["Rimini"]
+    },
+    {
+      "name": "Ritz, Walther",
+      "forms": ["Ritz"]
     },
     {
       "name": "Rivest, Ronald",
@@ -968,6 +1402,30 @@
     {
       "name": "Rosser, Barkley",
       "forms": ["Rosser"]
+    },
+    {
+      "name": "Rovelli, Carlo",
+      "forms": ["Rovelli"]
+    },
+    {
+      "name": "Rubens, Heinrich",
+      "forms": ["Rubens"]
+    },
+    {
+      "name": "Rudolph, Terry",
+      "forms": ["Rudolph"]
+    },
+    {
+      "name": "Rutherford, Ernest",
+      "forms": ["Rutherford"]
+    },
+    {
+      "name": "Schack, Rüdiger",
+      "forms": ["Schack"]
+    },
+    {
+      "name": "Schemmel, Matthias",
+      "forms": ["Schemmel"]
     },
     {
       "name": "Schrödinger, Erwin",
@@ -994,6 +1452,10 @@
       "forms": ["Sheffer"]
     },
     {
+      "name": "Shimony, Abner",
+      "forms": ["Shimony"]
+    },
+    {
       "name": "Shor, Peter",
       "forms": ["Peter Shor", "Shor nel", "Shor pubblic\\w+", "Shor dimostr\\w+"]
     },
@@ -1002,8 +1464,16 @@
       "forms": ["Daniel Simon"]
     },
     {
+      "name": "Slater, John",
+      "forms": ["Slater"]
+    },
+    {
       "name": "Solovay, Robert",
       "forms": ["(?<!–)Solovay(?!–)"]
+    },
+    {
+      "name": "Specker, Ernst",
+      "forms": ["Specker"]
     },
     {
       "name": "Steane, Andrew",
@@ -1012,6 +1482,10 @@
     {
       "name": "Stearns, Richard",
       "forms": ["Stearns"]
+    },
+    {
+      "name": "Stefan, Josef",
+      "forms": ["Stefan"]
     },
     {
       "name": "Stern, Otto",
@@ -1030,12 +1504,20 @@
       "forms": ["Sylvester"]
     },
     {
+      "name": "Szilard, Leo",
+      "forms": ["Szilard"]
+    },
+    {
       "name": "Tal, Avishay",
       "forms": ["Tal"]
     },
     {
       "name": "Tapp, Alain",
       "forms": ["Tapp"]
+    },
+    {
+      "name": "Thomson, Joseph John",
+      "forms": ["Thomson"]
     },
     {
       "name": "Toffoli, Tommaso",
@@ -1054,6 +1536,14 @@
       "forms": ["Ulam"]
     },
     {
+      "name": "Vaidman, Lev",
+      "forms": ["Vaidman"]
+    },
+    {
+      "name": "Valentini, Antony",
+      "forms": ["Valentini"]
+    },
+    {
       "name": "Vazirani, Umesh",
       "forms": ["(?<!–)Vazirani"]
     },
@@ -1066,8 +1556,24 @@
       "forms": ["Vernon"]
     },
     {
+      "name": "Wallace, David",
+      "forms": ["Wallace"]
+    },
+    {
       "name": "Walsh, Joseph",
       "forms": ["Walsh"]
+    },
+    {
+      "name": "Weber, Tullio",
+      "forms": ["Weber"]
+    },
+    {
+      "name": "Werner, Reinhard",
+      "forms": ["Werner"]
+    },
+    {
+      "name": "Wien, Wilhelm",
+      "forms": ["Wien"]
     },
     {
       "name": "Wiener, Michael",
@@ -1078,6 +1584,10 @@
       "forms": ["Wiesner"]
     },
     {
+      "name": "Wigner, Eugene",
+      "forms": ["Wigner"]
+    },
+    {
       "name": "Wineland, David",
       "forms": ["Wineland"]
     },
@@ -1086,8 +1596,16 @@
       "forms": ["Wootters"]
     },
     {
+      "name": "Worrall, John",
+      "forms": ["Worrall"]
+    },
+    {
       "name": "Yao, Andrew",
       "forms": ["Yao"]
+    },
+    {
+      "name": "Young, Thomas",
+      "forms": ["Young"]
     },
     {
       "name": "Zalka, Christof",
@@ -1100,6 +1618,10 @@
     {
       "name": "Zeilinger, Anton",
       "forms": ["Zeilinger"]
+    },
+    {
+      "name": "Zermelo, Ernst",
+      "forms": ["Zermelo"]
     },
     {
       "name": "Zoller, Peter",

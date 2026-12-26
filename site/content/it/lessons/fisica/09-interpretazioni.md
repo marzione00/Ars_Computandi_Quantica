@@ -81,15 +81,15 @@ Eugene Wigner propose nel 1961 un caso in cui le interpretazioni divergono. Un a
 // Il qubit osservato.
 qubit q;
 // La memoria dell’amico, inizialmente vuota.
-qubit amico;
+qubit a;
 // Il bit conserva l’esito della verifica finale.
 bit c;
 // Prepara il qubit nello stato più.
 h q;
 // L’amico registra il valore del qubit nella propria memoria.
-cx q, amico;
+cx q, a;
 // Dall’esterno la registrazione viene annullata con l’operazione inversa.
-cx q, amico;
+cx q, a;
 // Trasforma lo stato più in 0.
 h q;
 // La verifica dà sempre 0, come se l’amico non avesse ottenuto un esito.

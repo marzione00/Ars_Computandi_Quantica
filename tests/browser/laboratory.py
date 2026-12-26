@@ -11,11 +11,13 @@ VIEWS = ['amplitudes', 'interference', 'spheres', 'matrix', 'bonds']
 
 def entry(page, base):
     page.goto(base)
-    expect(page.locator('#scelta > li')).to_have_count(9)
-    expect(page.locator('#scelta figure > svg')).to_have_count(9)
-    page.click('#scelta li:nth-child(4) h2 a')
+    expect(page.locator('#scelta > li')).to_have_count(10)
+    expect(page.locator('#scelta figure > svg')).to_have_count(10)
+    page.click('#scelta li:nth-child(5) h2 a')
     expect(page.locator('#title')).to_have_text('Dal qubit al programma')
-    report('pagina di ingresso: nove moduli, un disegno per ciascuno, il collegamento apre il laboratorio')
+    report(
+        'pagina di ingresso: nove moduli e la parte storica, un disegno per ciascuno, il collegamento apre il laboratorio'
+    )
 
 
 def lessons(page, base):

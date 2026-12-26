@@ -9,21 +9,24 @@ A covered coin and a qubit in the state $\ket{+}$ give the same outcomes in a di
 ```esempio vista=results
 // Compares a covered coin with a superposition.
 
-// The coin and the qubit in superposition.
-qubit coin;
+// The first qubit represents the coin.
+qubit m;
+// The second will remain in superposition.
 qubit q;
 // The first bit keeps the face of the coin, the other two the final outcomes.
 bit[3] c;
-// Prepares the two qubits in the same way.
-h coin;
+// Puts the coin in a state with equiprobable faces.
+h m;
+// Prepares the second qubit in the same way.
 h q;
 // Tosses the coin: from here on its value is definite.
-c[2] = measure coin;
-// Applies the same gate to both.
-h coin;
+c[2] = measure m;
+// Applies an H gate to the coin.
+h m;
+// Applies the same gate to the superposition.
 h q;
 // The outcome of the coin is random.
-c[1] = measure coin;
+c[1] = measure m;
 // The outcome of the superposition is always 0.
 c[0] = measure q;
 ```

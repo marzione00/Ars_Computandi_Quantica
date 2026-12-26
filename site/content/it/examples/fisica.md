@@ -9,21 +9,24 @@ Una moneta coperta e un qubit nello stato $\ket{+}$ danno gli stessi esiti in un
 ```esempio vista=results
 // Confronta una moneta coperta con una sovrapposizione.
 
-// La moneta e il qubit in sovrapposizione.
-qubit moneta;
+// Il primo qubit rappresenta la moneta.
+qubit m;
+// Il secondo resterà in sovrapposizione.
 qubit q;
 // Il primo bit conserva la faccia della moneta, gli altri due gli esiti finali.
 bit[3] c;
-// Prepara i due qubit allo stesso modo.
-h moneta;
+// Mette la moneta in uno stato con facce equiprobabili.
+h m;
+// Prepara il secondo qubit allo stesso modo.
 h q;
 // Lancia la moneta: da qui in avanti il suo valore è determinato.
-c[2] = measure moneta;
-// Applica a entrambi la stessa porta.
-h moneta;
+c[2] = measure m;
+// Applica una porta H alla moneta.
+h m;
+// Applica la stessa porta alla sovrapposizione.
 h q;
 // L’esito della moneta è casuale.
-c[1] = measure moneta;
+c[1] = measure m;
 // L’esito della sovrapposizione è sempre 0.
 c[0] = measure q;
 ```

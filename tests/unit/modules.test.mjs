@@ -66,7 +66,8 @@ test('every export is used by another module of the site or by a test', () => {
       if (from.startsWith('.')) for (const name of names) used.add(target(url, from) + '#' + name);
   // experiments/index.mjs opens an experiment by its name; every one has a title and mount().
   const left = site.flatMap(url =>
-    used.has(url + '#*') || /\/lab\/experiments\/(?:slits|bb84|codes|lattice|lwe)\.mjs$/.test(url)
+    used.has(url + '#*') ||
+    /\/lab\/experiments\/(?:slits|pendulums|radiation|bb84|codes|lattice|lwe)\.mjs$/.test(url)
       ? []
       : [...about(url).exported]
           .filter(name => !used.has(url + '#' + name))

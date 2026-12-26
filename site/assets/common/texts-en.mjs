@@ -503,6 +503,24 @@ export default {
     'NIST publishes the first post-quantum standards, and a surface code shows logical errors that decrease as its size grows.',
   'Sette tappe della storia del calcolo, dal 1936 al 2024':
     'Seven stages in the history of computation, from 1936 to 2024',
+  'Newton formula le leggi del moto: lo stato presente di un sistema ne determina il futuro.':
+    'Newton formulates the laws of motion: the present state of a system determines its future.',
+  'Maxwell descrive la luce come un campo, un ente esteso nello spazio e retto da equazioni proprie.':
+    'Maxwell describes light as a field, an entity extended in space and governed by equations of its own.',
+  'Planck deduce lo spettro del corpo nero contando elementi finiti di energia, e lascia aperto il loro significato.':
+    'Planck deduces the spectrum of the black body by counting finite elements of energy, and leaves their meaning open.',
+  'Bohr attribuisce all’atomo stati stazionari, e fra l’uno e l’altro passaggi privi di descrizione.':
+    'Bohr attributes stationary states to the atom, and between one and another passages without a description.',
+  'Heisenberg, Born e Jordan costruiscono la meccanica delle matrici; pochi mesi dopo Schrödinger scrive l’equazione delle onde.':
+    'Heisenberg, Born and Jordan construct matrix mechanics; a few months later Schrödinger writes the equation of waves.',
+  'Heisenberg formula le relazioni di indeterminazione, Bohr la complementarità; a Bruxelles l’interpretazione resta controversa.':
+    'Heisenberg formulates the uncertainty relations, Bohr complementarity; in Brussels the interpretation remains controversial.',
+  'Bell trasforma una discussione sulla realtà e sulla località in una disuguaglianza che si può sottoporre a esperimento.':
+    'Bell turns a discussion on reality and locality into an inequality that can be submitted to experiment.',
+  'Deutsch definisce il calcolatore quantistico universale: ciò che era apparso un limite diventa una risorsa.':
+    'Deutsch defines the universal quantum computer: what had appeared as a limit becomes a resource.',
+  'Otto tappe del passaggio dalla fisica classica al calcolo quantistico':
+    'Eight stages of the passage from classical physics to quantum computing',
   // figures/foundations/pad.mjs
   'Messaggio, chiave e cifrato come tre righe di bit': 'Message, key and ciphertext as three rows of bits',
   Messaggio: 'Message',
@@ -945,6 +963,275 @@ export default {
     'The second iteration begins with another reflection about |A⟩.',
   'L’angolo è ora 5θ = {0}°, vicino alla direzione delle soluzioni, e la probabilità di successo {1}. Una terza iterazione porterebbe a {2}°.':
     'The angle is now 5θ = {0}°, close to the direction of the solutions, and the probability of success {1}. A third iteration would lead to {2}°.',
+  // figures/transition/atoms.mjs
+  'L’energia massima degli elettroni liberati dalla luce, in funzione della frequenza':
+    'The greatest energy of the electrons freed by light, as a function of the frequency',
+  'Frequenza della luce, in 10¹⁵ hertz': 'Frequency of the light, in 10¹⁵ hertz',
+  Sodio: 'Sodium',
+  Zinco: 'Zinc',
+  'Sotto una frequenza di soglia, per il sodio circa {0}, nessun elettrone viene liberato, per quanto intensa sia la luce.':
+    'Below a threshold frequency, about {0} for sodium, no electron is freed, however intense the light.',
+  'Oltre la soglia l’energia massima degli elettroni cresce in proporzione alla frequenza. Una luce più intensa ne libera un numero maggiore, con la stessa energia massima.':
+    'Above the threshold the greatest energy of the electrons grows in proportion to the frequency. A more intense light frees a larger number of them, with the same greatest energy.',
+  'Con un altro metallo cambia la soglia, e la retta resta parallela alla prima: la pendenza è la costante di Planck, la stessa per tutti.':
+    'With another metal the threshold changes, and the line remains parallel to the first: the slope is Planck’s constant, the same for all.',
+  'I livelli di energia dell’idrogeno a partire dal secondo, e tre passaggi che emettono luce visibile':
+    'The energy levels of hydrogen from the second one up, and three passages that emit visible light',
+  'Passando dal livello {0} al livello 2 l’atomo emette luce di {1} nanometri.':
+    'Passing from level {0} to level 2 the atom emits light of {1} nanometres.',
+  'L’elettrone può possedere soltanto le energie indicate dai piani, che si infittiscono verso l’alto. Il livello più basso, il primo, si trova molto al di sotto ed è omesso.':
+    'The electron can have only the energies shown by the planes, which become denser upwards. The lowest level, the first, lies far below and is omitted.',
+  'È la riga rossa dello spettro.': 'It is the red line of the spectrum.',
+  'È una riga azzurra.': 'It is a blue line.',
+  'Le tre lunghezze d’onda sono quelle misurate da Ångström e riassunte da Balmer in una formula.':
+    'The three wavelengths are those measured by Ångström and summarised by Balmer in a formula.',
+  'Un raggio X deviato da un elettrone, e l’aumento della sua lunghezza d’onda':
+    'An X-ray deflected by an electron, and the increase of its wavelength',
+  aumento: 'increase',
+  'Raggio incidente': 'Incident ray',
+  'Il raggio colpisce un elettrone e viene deviato, qui di 30°. La sua lunghezza d’onda aumenta di {0} picometri, millesimi di miliardesimo di metro.':
+    'The ray strikes an electron and is deflected, here by 30°. Its wavelength increases by {0} picometres, thousandths of a billionth of a metre.',
+  'Con una deviazione di 90° l’aumento è di {0} picometri, qualunque sia la lunghezza d’onda iniziale.':
+    'With a deflection of 90° the increase is {0} picometres, whatever the initial wavelength.',
+  'Quando il raggio torna indietro l’aumento è massimo, {0} picometri. È il valore che si ottiene trattando l’urto come quello fra due particelle, con energia e quantità di moto conservate.':
+    'When the ray comes back the increase is greatest, {0} picometres. It is the value obtained by treating the impact as one between two particles, with energy and momentum conserved.',
+  // figures/transition/cavity.mjs
+  'Una cavità con un piccolo foro, vista senza il coperchio, e un raggio che vi entra':
+    'A cavity with a small hole, seen without its lid, and a ray that enters it',
+  Foro: 'Hole',
+  'Parete a temperatura uniforme': 'Wall at uniform temperature',
+  'Le pareti di una cavità hanno la stessa temperatura in ogni punto. Un piccolo foro la mette in comunicazione con l’esterno; nel disegno il coperchio è omesso.':
+    'The walls of a cavity have the same temperature at every point. A small hole connects it with the outside; in the drawing the lid is omitted.',
+  'Un raggio entra dal foro e incontra una parete, che ne assorbe l’80% e diffonde il resto: ne rimane il {0}.':
+    'A ray enters through the hole and meets a wall, which absorbs 80% of it and scatters the rest: {0} of it remains.',
+  'Dopo la seconda parete ne rimane il {0}.': 'After the second wall {0} of it remains.',
+  'Dopo la terza ne rimane lo {0}. Quasi nulla ritrova l’uscita: visto dall’esterno il foro assorbe ogni radiazione, e si comporta come un corpo nero.':
+    'After the third {0} of it remains. Almost nothing finds the way out: seen from outside the hole absorbs all radiation, and behaves as a black body.',
+  'Anche le pareti emettono. La radiazione che esce dal foro è un campione di quella in equilibrio nella cavità, e dipende dalla sola temperatura.':
+    'The walls emit too. The radiation that leaves the hole is a sample of the one in equilibrium in the cavity, and depends on the temperature alone.',
+  // figures/transition/chances.mjs
+  'La probabilità di ogni ripartizione delle molecole fra le due metà di un recipiente':
+    'The probability of every partition of the molecules between the two halves of a container',
+  'Sulla base è indicata la parte di molecole che si trova a sinistra. Con dieci molecole la ripartizione in parti uguali si realizza in {0} modi su {1}, quella con tutte a sinistra in uno solo.':
+    'The base shows the share of molecules on the left. With ten molecules the partition into equal parts is realised in {0} ways out of {1}, the one with all of them on the left in only one.',
+  'Con cento molecole la probabilità si concentra: la parte a sinistra è compresa fra il 35% e il 65% nel {0} dei casi. Per un grammo di gas ogni scarto osservabile dalla metà è praticamente impossibile.':
+    'With a hundred molecules the probability is concentrated: the share on the left is between 35% and 65% in {0} of the cases. For a gram of gas every observable deviation from one half is practically impossible.',
+  'Il numero di palline a sinistra in un modello di mescolamento, e lo stesso percorso a ritroso':
+    'The number of balls on the left in a model of mixing, and the same path backwards',
+  Estrazioni: 'Draws',
+  Metà: 'Half',
+  'Quaranta palline numerate si trovano a sinistra. A ogni passo se ne estrae una a caso, che cambia lato.':
+    'Forty numbered balls are on the left. At every step one is drawn at random, and changes side.',
+  'Il numero di quelle a sinistra scende verso la metà, raggiunta dopo {0} estrazioni.':
+    'The number of those on the left falls towards one half, reached after {0} draws.',
+  'In seguito oscilla intorno alla metà. Nessuna regola vieta il ritorno alla condizione iniziale: è soltanto improbabile, una volta ogni 2⁴⁰ passi circa.':
+    'It then oscillates around one half. No rule forbids the return to the initial condition: it is only improbable, about once every 2⁴⁰ steps.',
+  'Ripetendo le stesse mosse nell’ordine opposto si torna all’inizio. Il percorso a ritroso è altrettanto lecito, e richiede una sequenza di estrazioni particolarissima.':
+    'Repeating the same moves in the opposite order one returns to the beginning. The backward path is equally admissible, and requires a very special sequence of draws.',
+  // figures/transition/counting.mjs
+  'Tre risonatori che si dividono la stessa energia, composta di elementi uguali':
+    'Three resonators that share the same energy, composed of equal elements',
+  'Tre risonatori possiedono insieme l’energia E, divisa in tre elementi uguali: qui due al primo, uno al secondo, nessuno al terzo. Una distribuzione di questo genere si chiama complessione.':
+    'Three resonators together have the energy E, divided into three equal elements: here two to the first, one to the second, none to the third. A distribution of this kind is called a complexion.',
+  'Assegnando tutti gli elementi al secondo si ha un’altra complessione. Scambiare fra loro due elementi non ne produce una nuova: conta quanti ne riceve ciascuno.':
+    'By assigning all the elements to the second one obtains another complexion. Exchanging two elements does not produce a new one: what counts is how many each receives.',
+  'Sulla base la complessione è scritta con una stringa: 1 per ogni elemento, 0 per ogni passaggio al risonatore seguente. Tre cifre 1 si collocano in cinque posti in {0} modi.':
+    'On the base the complexion is written as a string: 1 for every element, 0 for every passage to the next resonator. Three digits 1 are placed in five positions in {0} ways.',
+  'Dimezzando gli elementi, a parità di energia, le complessioni diventano {0}. Il loro numero cresce senza limite quando gli elementi si riducono.':
+    'By halving the elements, at equal energy, the complexions become {0}. Their number grows without limit as the elements shrink.',
+  // figures/transition/fields.mjs
+  'Due onde di uguale ampiezza e la loro somma, per tre differenze di fase':
+    'Two waves of equal amplitude and their sum, for three differences of phase',
+  Prima: 'First',
+  Seconda: 'Second',
+  'Due onde con la stessa fase si sommano cresta con cresta: l’ampiezza raddoppia, e l’intensità, che ne è il quadrato, è quattro volte quella di una sola.':
+    'Two waves with the same phase are added crest to crest: the amplitude doubles, and the intensity, which is its square, is four times that of a single one.',
+  'Con uno sfasamento di un quarto di lunghezza d’onda l’intensità è {0} volte quella di una sola onda, la semplice somma delle due.':
+    'With a phase difference of a quarter of a wavelength the intensity is {0} times that of a single wave, the simple sum of the two.',
+  'Con uno sfasamento di mezza lunghezza d’onda le creste coincidono con i ventri, e le due onde si annullano. Luce aggiunta a luce produce oscurità.':
+    'With a phase difference of half a wavelength the crests coincide with the troughs, and the two waves cancel out. Light added to light produces darkness.',
+  'Un’onda elettromagnetica, con il campo elettrico e quello magnetico perpendicolari':
+    'An electromagnetic wave, with the electric and the magnetic field perpendicular',
+  'Campo elettrico': 'Electric field',
+  'Campo magnetico': 'Magnetic field',
+  'Il campo elettrico e quello magnetico sono perpendicolari fra loro e alla direzione di propagazione. In ogni punto dello spazio una coppia di frecce ne dà il valore.':
+    'The electric field and the magnetic one are perpendicular to each other and to the direction of propagation. At every point of space a pair of arrows gives their value.',
+  'Un campo elettrico che varia genera un campo magnetico, e questo, variando, genera un campo elettrico: la configurazione avanza senza che alcun corpo si sposti.':
+    'A varying electric field generates a magnetic field, and this, by varying, generates an electric field: the configuration advances without any body moving.',
+  'La velocità dell’avanzamento dipende da due costanti che si misurano con cariche e correnti, e coincide con quella della luce.':
+    'The velocity of the advance depends on two constants measured with charges and currents, and coincides with that of light.',
+  'Quante ampiezze descrivono un numero crescente di onde, e altrettanti qubit':
+    'How many amplitudes describe a growing number of waves, and as many qubits',
+  'Sulla base è indicato il numero dei sistemi. Per descrivere n onde classiche, ciascuna con due componenti, bastano 2n ampiezze: ogni onda ha le proprie.':
+    'The base shows the number of systems. To describe n classical waves, each with two components, 2n amplitudes suffice: every wave has its own.',
+  'Per n qubit ne occorrono 2ⁿ, una per ogni combinazione dei valori: con sei qubit sono già {0}. L’interferenza è comune ai due casi, il numero delle ampiezze li distingue.':
+    'For n qubits 2ⁿ of them are needed, one for every combination of the values: with six qubits they are already {0}. Interference is common to the two cases, the number of amplitudes distinguishes them.',
+  // figures/transition/isochromatic.mjs
+  'Le misure di Rubens e Kurlbaum a 51,2 micrometri e le previsioni di tre leggi':
+    'The measurements of Rubens and Kurlbaum at 51.2 micrometres and the predictions of three laws',
+  'Temperatura, °C': 'Temperature, °C',
+  'Deviazione, mm': 'Deflection, mm',
+  Misure: 'Measurements',
+  'Le deviazioni dello strumento, in millimetri, sono quelle pubblicate nel 1900. Fra 20 °C e 1500 °C l’intensità cresce quasi in proporzione alla temperatura.':
+    'The deflections of the instrument, in millimetres, are those published in 1900. Between 20 °C and 1500 °C the intensity grows almost in proportion to the temperature.',
+  'La legge di Wien, adattata alla misura di 1000 °C, prevede una saturazione: a 1500 °C dà {0}, contro {1} osservato.':
+    'Wien’s law, fitted to the measurement at 1000 °C, predicts a saturation: at 1500 °C it gives {0}, against {1} observed.',
+  'La legge di Rayleigh segue l’andamento, con uno scarto sistematico: {0} a 1500 °C, e un valore troppo basso alle temperature inferiori.':
+    'Rayleigh’s law follows the trend, with a systematic deviation: {0} at 1500 °C, and too low a value at the lower temperatures.',
+  'La formula di Planck resta entro pochi millimetri da ogni misura; a 1500 °C dà {0}.':
+    'Planck’s formula remains within a few millimetres of every measurement; at 1500 °C it gives {0}.',
+  // figures/transition/limits.mjs
+  'Le distribuzioni della posizione e della quantità di moto di una particella':
+    'The distributions of the position and of the momentum of a particle',
+  posizione: 'position',
+  'quantità di moto': 'momentum',
+  'Uno stato di minima indeterminazione: le due curve sono le distribuzioni degli esiti di molte misure. Le larghezze sono {0} e {1}, in unità scelte in modo che il loro prodotto non possa scendere sotto 0,5.':
+    'A state of minimum uncertainty: the two curves are the distributions of the outcomes of many measurements. The widths are {0} and {1}, in units chosen so that their product cannot fall below 0.5.',
+  'Uno stato nel quale la posizione è meglio definita, {0}, ha una quantità di moto più dispersa, {1}.':
+    'A state in which the position is better defined, {0}, has a more dispersed momentum, {1}.',
+  'Nel caso opposto, con una posizione larga {0}, la quantità di moto è concentrata: {1}. Il prodotto è lo stesso nei tre casi.':
+    'In the opposite case, with a position of width {0}, the momentum is concentrated: {1}. The product is the same in the three cases.',
+  'Il contrasto delle frange e la conoscenza del cammino, legati da una circonferenza':
+    'The contrast of the fringes and the knowledge of the path, linked by a circle',
+  frange: 'fringes',
+  Cammino: 'Path',
+  cammino: 'path',
+  'Se nulla distingue i due cammini le frange hanno contrasto massimo, e sul cammino percorso si può soltanto tirare a indovinare.':
+    'If nothing distinguishes the two paths the fringes have the greatest contrast, and the path travelled can only be guessed.',
+  'Una traccia parziale offre una conoscenza parziale: qui il {0} di quella possibile, con frange ancora visibili al {1}. I quadrati delle due quantità sommano a 1.':
+    'A partial trace offers partial knowledge: here {0} of what is possible, with fringes still visible at {1}. The squares of the two quantities add up to 1.',
+  'Quando la traccia identifica il cammino con certezza le frange scompaiono. Fra i due estremi il passaggio è continuo.':
+    'When the trace identifies the path with certainty the fringes disappear. Between the two extremes the passage is continuous.',
+  // figures/transition/mechanics.mjs
+  'La differenza fra i due prodotti di posizione e quantità di moto, livello per livello':
+    'The difference between the two products of position and momentum, level by level',
+  'Troncando le tabelle ai primi quattro livelli, la differenza fra i prodotti nei due ordini vale 1 sui primi tre e {0} sull’ultimo: la somma degli elementi è sempre zero.':
+    'By cutting the tables at the first four levels, the difference between the products in the two orders is 1 on the first three and {0} on the last: the sum of the elements is always zero.',
+  'Con sei livelli il valore anomalo si sposta all’ultimo posto, e vale {0}.':
+    'With six levels the anomalous value moves to the last place, and is {0}.',
+  'Con otto livelli accade lo stesso. La regola, che richiede il valore 1 ovunque, è soddisfatta soltanto da tabelle infinite: nessun sistema con un numero finito di stati possiede una posizione e una quantità di moto di questo genere.':
+    'With eight levels the same happens. The rule, which requires the value 1 everywhere, is satisfied only by infinite tables: no system with a finite number of states has a position and a momentum of this kind.',
+  'Le prime tre onde stazionarie di una particella chiusa in una scatola':
+    'The first three standing waves of a particle enclosed in a box',
+  energia: 'energy',
+  Onda: 'Wave',
+  Probabilità: 'Probability',
+  'Un’onda chiusa fra due pareti deve annullarsi agli estremi, come quella di una corda. La più semplice compie mezza oscillazione.':
+    'A wave enclosed between two walls must vanish at the ends, like that of a string. The simplest one completes half an oscillation.',
+  'La seconda ne compie due mezze, e la sua energia è quattro volte quella della prima. I valori intermedi sono esclusi dalla condizione agli estremi.':
+    'The second completes two halves, and its energy is four times that of the first. The intermediate values are excluded by the condition at the ends.',
+  'La terza ha energia nove volte maggiore. Il quadrato dell’onda, in ambra, è la probabilità di trovare la particella in ciascun punto.':
+    'The third has an energy nine times as large. The square of the wave, in amber, is the probability of finding the particle at each point.',
+  // figures/transition/readings.mjs
+  'Tre affermazioni sulla teoria quantistica, che non possono essere vere insieme':
+    'Three statements on quantum theory, which cannot be true together',
+  'Stato completo': 'Complete state',
+  'Evoluzione lineare': 'Linear evolution',
+  'Esiti unici': 'Unique outcomes',
+  'La prima affermazione dice che il vettore di stato descrive il sistema per intero, la seconda che evolve sempre secondo un’equazione lineare, la terza che ogni misura ha un solo esito. Insieme si contraddicono.':
+    'The first statement says that the state vector describes the system entirely, the second that it always evolves according to a linear equation, the third that every measurement has a single outcome. Together they contradict one another.',
+  'La teoria di de Broglie e Bohm rinuncia alla completezza: oltre allo stato esistono le posizioni delle particelle.':
+    'The theory of de Broglie and Bohm gives up completeness: besides the state there exist the positions of the particles.',
+  'Le teorie del collasso modificano l’equazione: lo stato di un corpo macroscopico si riduce spontaneamente a una sola alternativa.':
+    'The collapse theories modify the equation: the state of a macroscopic body is spontaneously reduced to a single alternative.',
+  'L’interpretazione di Everett rinuncia all’unicità degli esiti: tutti si realizzano, ciascuno rispetto a un diverso stato dell’osservatore.':
+    'Everett’s interpretation gives up the uniqueness of outcomes: all of them occur, each relative to a different state of the observer.',
+  'Le alternative che si formano con due misure successive, e il loro peso':
+    'The alternatives formed by two successive measurements, and their weight',
+  'Un qubit ha ampiezze 3/5 e 4/5. Prima della misura l’osservatore si trova in un solo stato, qui rappresentato dalla colonna di peso 1.':
+    'A qubit has amplitudes 3/5 and 4/5. Before the measurement the observer is in a single state, represented here by the column of weight 1.',
+  'Trattando la misura come un’interazione ordinaria si ottengono due termini, in ciascuno dei quali l’osservatore ha registrato un esito. I pesi sono i quadrati delle ampiezze.':
+    'By treating the measurement as an ordinary interaction one obtains two terms, in each of which the observer has recorded an outcome. The weights are the squares of the amplitudes.',
+  'La misura di un secondo qubit preparato allo stesso modo divide di nuovo ogni termine. I termini non interferiscono più fra loro, e i pesi continuano a sommare a 1.':
+    'The measurement of a second qubit prepared in the same way divides every term again. The terms no longer interfere with one another, and the weights still add up to 1.',
+  'Le traiettorie delle particelle dopo due fenditure, nella teoria di de Broglie e Bohm':
+    'The trajectories of the particles after two slits, in the theory of de Broglie and Bohm',
+  'prima fenditura': 'first slit',
+  'seconda fenditura': 'second slit',
+  'Ogni particella parte da un punto preciso di una delle due fenditure. La posizione iniziale è ignota, e le possibili posizioni sono distribuite secondo la regola di Born.':
+    'Every particle starts from a precise point of one of the two slits. The initial position is unknown, and the possible positions are distributed according to Born’s rule.',
+  'La velocità in ogni punto è determinata dall’onda, che ha attraversato entrambe le fenditure. Le traiettorie si addensano nelle direzioni delle frange chiare.':
+    'The velocity at every point is determined by the wave, which has passed through both slits. The trajectories gather in the directions of the bright fringes.',
+  'Le traiettorie delle due fenditure non attraversano mai l’asse centrale: dalla posizione dell’arrivo si risale alla fenditura. Le previsioni sull’insieme degli arrivi sono quelle della teoria ordinaria.':
+    'The trajectories of the two slits never cross the central axis: from the position of the arrival one goes back to the slit. The predictions on the set of the arrivals are those of the ordinary theory.',
+  // figures/transition/reality.mjs
+  'Nove osservabili di due qubit in una tabella, con il prodotto di ogni riga e di ogni colonna':
+    'Nine observables of two qubits in a table, with the product of every row and of every column',
+  'Ogni casella è un’osservabile di due qubit, con i soli valori +1 e −1: XI misura X sul primo, ZZ il prodotto delle due Z. Le tre caselle di una riga, o di una colonna, si possono misurare insieme.':
+    'Every cell is an observable of two qubits, with only the values +1 and −1: XI measures X on the first, ZZ the product of the two Z. The three cells of a row, or of a column, can be measured together.',
+  'Il prodotto dei tre esiti di una riga vale sempre +1.':
+    'The product of the three outcomes of a row is always +1.',
+  'Il prodotto dei tre esiti vale +1 anche nelle prime due colonne, e −1 nella terza.':
+    'The product of the three outcomes is +1 also in the first two columns, and −1 in the third.',
+  'Si supponga che ogni casella possieda un valore prima della misura. Il prodotto dei nove valori sarebbe +1 calcolato per righe e −1 calcolato per colonne: qualunque assegnazione, come questa, viola almeno una condizione.':
+    'Suppose that every cell has a value before the measurement. The product of the nine values would be +1 computed by rows and −1 computed by columns: any assignment, like this one, violates at least one condition.',
+  'La somma S per ognuno dei sedici piani possibili, e il valore quantistico':
+    'The sum S for each of the sixteen possible plans, and the quantum value',
+  'I sedici piani': 'The sixteen plans',
+  'Se i risultati sono fissati in anticipo, ciascuno dei due osservatori dispone di due risposte, una per ogni domanda. I piani possibili sono sedici, e la somma S vale sempre 2 oppure −2.':
+    'If the results are fixed in advance, each of the two observers has two answers, one for every question. The possible plans are sixteen, and the sum S is always 2 or −2.',
+  'Una teoria che scelga il piano a caso ottiene una media dei sedici valori, compresa quindi fra −2 e 2.':
+    'A theory that chooses the plan at random obtains a mean of the sixteen values, which therefore lies between −2 and 2.',
+  'Una coppia di Bell dà {0}. Nessuna mescolanza di piani la può imitare, comunque sia costruita.':
+    'A Bell pair gives {0}. No mixture of plans can imitate it, however it is constructed.',
+  // figures/transition/resonators.mjs
+  'L’energia media di cinque risonatori di frequenza crescente alla stessa temperatura':
+    'The mean energy of five resonators of increasing frequency at the same temperature',
+  'Sulla base sono indicati i valori di hν/kT. Secondo la fisica classica ogni risonatore possiede in media la stessa energia kT, qualunque sia la sua frequenza.':
+    'The base shows the values of hν/kT. According to classical physics every resonator has on average the same energy kT, whatever its frequency.',
+  'Secondo la formula di Planck l’energia media diminuisce al crescere della frequenza: è il {0} di kT quando hν = kT, e lo {1} quando hν = 8kT.':
+    'According to Planck’s formula the mean energy decreases as the frequency grows: it is {0} of kT when hν = kT, and {1} when hν = 8kT.',
+  'Raddoppiando la temperatura ogni rapporto si dimezza, e le frequenze più alte cominciano a partecipare. Le altezze sono riferite al nuovo valore di kT.':
+    'When the temperature is doubled every ratio is halved, and the higher frequencies begin to take part. The heights refer to the new value of kT.',
+  // figures/transition/returning.mjs
+  'La probabilità di trovare un oscillatore in ogni punto, a tre livelli di energia':
+    'The probability of finding an oscillator at every point, at three levels of energy',
+  'Posizione, come parte dell’ampiezza': 'Position, as a part of the amplitude',
+  Quantistica: 'Quantum',
+  Classica: 'Classical',
+  'Un oscillatore classico si trova più spesso vicino agli estremi, dove rallenta. Al primo livello eccitato la distribuzione quantistica non le somiglia affatto, ed è nulla al centro.':
+    'A classical oscillator is found more often near the ends, where it slows down. At the first excited level the quantum distribution does not resemble it at all, and is zero at the centre.',
+  'Al sesto livello le oscillazioni si infittiscono, e la loro media si avvicina alla curva classica.':
+    'At the sixth level the oscillations become denser, and their mean approaches the classical curve.',
+  'Al quarantesimo uno strumento di risoluzione limitata vedrebbe soltanto la media, che coincide con la distribuzione classica. Le oscillazioni restano, e una misura abbastanza fine le rivelerebbe.':
+    'At the fortieth an instrument of limited resolution would see only the mean, which coincides with the classical distribution. The oscillations remain, and a sufficiently fine measurement would reveal them.',
+  // figures/transition/spectrum.mjs
+  'La densità di energia della radiazione secondo tre leggi, in funzione della frequenza':
+    'The energy density of the radiation according to three laws, as a function of the frequency',
+  'Frequenza, come rapporto hν/kT': 'Frequency, as the ratio hν/kT',
+  Equipartizione: 'Equipartition',
+  'La formula di Planck, espressa in funzione di hν/kT, è una sola curva per tutte le temperature. Il massimo si trova a hν = {0} kT, e si sposta quindi in proporzione alla temperatura.':
+    'Planck’s formula, expressed as a function of hν/kT, is a single curve for all temperatures. The maximum is at hν = {0} kT, and therefore moves in proportion to the temperature.',
+  'La legge di Wien ne riproduce il ramo di destra: a hν = 6kT vale il {0} di quella di Planck, a hν = kT/2 soltanto il {1}.':
+    'Wien’s law reproduces its right-hand branch: at hν = 6kT it is {0} of Planck’s, at hν = kT/2 only {1}.',
+  'L’equipartizione dell’energia ne riproduce l’inizio, e cresce poi senza limite: attribuirebbe alla radiazione un’energia totale infinita.':
+    'The equipartition of energy reproduces its beginning, and then grows without limit: it would attribute an infinite total energy to the radiation.',
+  // figures/transition/states.mjs
+  'Lo spazio delle fasi di un pendolo, con quattro traiettorie':
+    'The phase space of a pendulum, with four trajectories',
+  Angolo: 'Angle',
+  'Quantità di moto': 'Momentum',
+  Oscillazioni: 'Oscillations',
+  Rotazioni: 'Rotations',
+  'Un punto del piano è uno stato: indica insieme l’angolo e la quantità di moto. Qui il pendolo è fermo nel punto di massima inclinazione.':
+    'A point of the plane is a state: it indicates together the angle and the momentum. Here the pendulum is at rest at the point of greatest inclination.',
+  'La legge del moto assegna a ogni punto il successivo. Il pendolo che oscilla percorre una linea chiusa, sulla quale l’energia resta costante.':
+    'The law of motion assigns to every point the next one. The pendulum that oscillates travels along a closed line, on which the energy remains constant.',
+  'Con un’energia maggiore la linea chiusa è più ampia. Per ogni punto passa una sola traiettoria, e due traiettorie non si incontrano mai.':
+    'With a larger energy the closed line is wider. A single trajectory passes through every point, and two trajectories never meet.',
+  'Oltre la linea tratteggiata il pendolo compie giri completi, e la traiettoria attraversa tutto il diagramma.':
+    'Beyond the dashed line the pendulum makes complete turns, and the trajectory crosses the whole diagram.',
+  'Due stati iniziali quasi uguali, scritti in base due, e la loro distanza dopo alcuni passi':
+    'Two almost equal initial states, written in base two, and their distance after some steps',
+  distanza: 'distance',
+  'Ogni passo raddoppia un numero compreso fra 0 e 1 e ne toglie la parte intera. I due stati iniziali hanno le prime dieci cifre uguali: con dieci cifre di precisione sono lo stesso stato.':
+    'Every step doubles a number between 0 and 1 and removes its whole part. The two initial states have the first ten digits equal: with ten digits of precision they are the same state.',
+  'In base due un passo elimina la prima cifra e ne porta alla luce una nuova. Dopo quattro passi le cifre che distinguono i due stati, in ambra, sono entrate nella finestra.':
+    'In base two a step eliminates the first digit and brings a new one to light. After four steps the digits that distinguish the two states, in amber, have entered the window.',
+  'Dopo otto passi le cifre comuni sono due, e la distanza è {0}.':
+    'After eight steps the common digits are two, and the distance is {0}.',
+  'Dopo dieci passi delle cifre note all’inizio non ne rimane alcuna. La legge ha determinato ogni passaggio, e la previsione è diventata impossibile.':
+    'After ten steps none of the digits known at the beginning remains. The law has determined every passage, and the forecast has become impossible.',
   // glossary/entry.mjs
   'Esegui nel laboratorio': 'Run in the laboratory',
   Lezioni: 'Lessons',
@@ -1070,13 +1357,41 @@ export default {
   'Con quattro incognite e modulo 97 il segreto si trova anche esaminando tutte le possibilità, e l’esperimento ha soltanto valore illustrativo. ML-KEM applica lo stesso principio a polinomi, con dimensioni da 512 a 1024 e modulo 3329.':
     'With four unknowns and modulus 97 the secret is found also by examining all the possibilities, and the experiment has an illustrative value only. ML-KEM applies the same principle to polynomials, with dimensions from 512 to 1024 and modulus 3329.',
   'Risultato {0}: bit {1}': 'Result {0}: bit {1}',
+  // lab/experiments/pendulums.mjs
+  'Due pendoli quasi uguali': 'Two almost equal pendulums',
+  'Tempo trascorso': 'Time elapsed',
+  'Distanza fra i due stati': 'Distance between the two states',
+  'Distanza maggiore di 1': 'Distance greater than 1',
+  mai: 'never',
+  'dal tempo {0}': 'from time {0}',
+  Ferma: 'Stop',
+  'Due pendoli identici, smorzati e sospinti da una stessa forza periodica, partono da angoli che differiscono pochissimo. Il primo diagramma mostra i due stati, con l’angolo in orizzontale e la velocità in verticale; il secondo la distanza fra di essi al passare del tempo, su una scala in cui ogni tacca vale cento volte la precedente.':
+    'Two identical pendulums, damped and driven by the same periodic force, start from angles that differ very slightly. The first diagram shows the two states, with the angle horizontally and the velocity vertically; the second the distance between them as time passes, on a scale in which every notch is a hundred times the previous one.',
+  'Le traiettorie dei due pendoli': 'The trajectories of the two pendulums',
+  'La distanza fra i due stati nel tempo': 'The distance between the two states over time',
+  'Ampiezza della forza': 'Amplitude of the force',
+  'Differenza iniziale': 'Initial difference',
+  'Con una forza debole l’attrito cancella la differenza iniziale, e i due moti finiscono per coincidere. Con ampiezza 1,2 la distanza cresce in media in modo esponenziale: rendere cento volte più precisa la conoscenza dello stato iniziale prolunga la previsione di un intervallo di tempo limitato.':
+    'With a weak force friction erases the initial difference, and the two motions end up coinciding. With amplitude 1.2 the distance grows on average exponentially: making the knowledge of the initial state a hundred times more precise extends the forecast by a limited interval of time.',
+  // lab/experiments/radiation.mjs
+  'Lo spettro del corpo nero': 'The spectrum of the black body',
+  'Massimo dell’emissione': 'Maximum of the emission',
+  'Energia nella luce visibile': 'Energy in visible light',
+  'Wien rispetto a Planck': 'Wien compared with Planck',
+  'Equipartizione rispetto a Planck': 'Equipartition compared with Planck',
+  'L’energia emessa da un corpo nero a ogni lunghezza d’onda, secondo la legge di Planck, secondo quella di Wien e secondo l’equipartizione della fisica classica. La scala verticale si adatta alla temperatura, così che il massimo della curva di Planck conservi la stessa altezza.':
+    'The energy emitted by a black body at every wavelength, according to Planck’s law, to Wien’s and to the equipartition of classical physics. The vertical scale adapts to the temperature, so that the maximum of Planck’s curve keeps the same height.',
+  'Lo spettro previsto dalle tre leggi': 'The spectrum predicted by the three laws',
+  Temperatura: 'Temperature',
+  'Lunghezza d’onda del confronto': 'Wavelength of the comparison',
+  'La banda chiara indica la luce visibile. La curva dell’equipartizione cresce senza limite verso le lunghezze d’onda minori ed esce dal diagramma; alle maggiori si avvicina a quella di Planck, dalla quale invece la legge di Wien si allontana.':
+    'The light band indicates visible light. The curve of equipartition grows without limit towards the shorter wavelengths and leaves the diagram; at the longer ones it approaches Planck’s, from which Wien’s law instead moves away.',
   // lab/experiments/slits.mjs
   'Schermo con i singoli arrivi': 'Screen with the single arrivals',
   Arrivi: 'Arrivals',
   'Distanza fra le frange': 'Distance between the fringes',
   'Contrasto delle frange': 'Contrast of the fringes',
   'Un arrivo alla volta': 'One arrival at a time',
-  Ferma: 'Stop',
   'Ogni particella lascia un segno in un solo punto, e la distribuzione prevista diventa riconoscibile dopo molti arrivi. Un rivelatore accanto alle fenditure registra il cammino percorso: quanto più i suoi due stati sono distinguibili, tanto più le frange si attenuano.':
     'Every particle leaves a mark at a single point, and the expected distribution becomes recognisable after many arrivals. A detector next to the slits records the path followed: the more distinguishable its two states are, the more the fringes fade.',
   'Conteggi e distribuzione prevista': 'Counts and expected distribution',
@@ -1109,27 +1424,29 @@ export default {
   // lab/lessons/study.mjs
   'Probabilità dei risultati': 'Probabilities of the results',
   'LEZIONE {0}': 'LESSON {0}',
-  'Modulo {0}': 'Module {0}',
   'Le lezioni seguono un ordine progressivo, e ciascuna si può leggere anche separatamente. Gli esempi si aprono nell’editor, dove è possibile eseguirli una porta alla volta.':
     'The lessons follow a progressive order, and each can also be read separately. The examples open in the editor, where they can be run one gate at a time.',
   'Glossario e indici': 'Glossary and indexes',
   'Slide del modulo (PDF)': 'Slides of the module (PDF, in Italian)',
   'Pagina del corso': 'Page of the course',
   '← Percorso': '← Path',
-  'Modulo {0} · Lezione {1}': 'Module {0} · Lesson {1}',
+  'Lezione {0}': 'Lesson {0}',
   Precedente: 'Previous',
   Successiva: 'Next',
   'Termini nel glossario': 'Terms in the glossary',
   'Torna al laboratorio': 'Back to the laboratory',
   'Modalità di lettura': 'Reading mode',
   'Lezione successiva: {0}': 'Next lesson: {0}',
-  'Modulo successivo: {0}': 'Next module: {0}',
+  'Prosegui con {0}: {1}': 'Continue with {0}: {1}',
   'Slide del modulo {0}, da pagina {1}': 'Slides of module {0}, from page {1} (in Italian)',
   Fonti: 'Sources',
   'Apri l’esperimento': 'Open the experiment',
   'Circuito {0}': 'Circuit {0}',
   Esegui: 'Run',
   'Al rallentatore': 'Slow motion',
+  'Mostra una risposta commentata': 'Show an answer with comments',
+  'Nascondi la risposta': 'Hide the answer',
+  Domanda: 'Question',
   Suggerimento: 'Hint',
   'Mostra la soluzione': 'Show the solution',
   'Nascondi la soluzione': 'Hide the solution',
@@ -1143,6 +1460,12 @@ export default {
   'Macchine, linguaggi, complessità, informazione.': 'Machines, languages, complexity, information.',
   'La teoria classica del calcolo da cui muove quella quantistica: la macchina di Turing e i suoi limiti, i circuiti e il costo dell’irreversibilità, le classi di complessità, l’entropia e il segreto.':
     'The classical theory of computation, from which the quantum one moves: the Turing machine and its limits, circuits and the cost of irreversibility, complexity classes, entropy and secrecy.',
+  Origini: 'Origins',
+  'Dalla meccanica classica alla meccanica quantistica': 'From classical mechanics to quantum mechanics',
+  'Stato, campo, probabilità, quanti, interpretazioni.':
+    'State, field, probability, quanta, interpretations.',
+  'Come la fisica classica è giunta a quella quantistica, dal 1687 al 1985: i problemi, gli esperimenti e le ipotesi di ogni passaggio, e le questioni epistemologiche che esso ha posto, alcune delle quali restano aperte.':
+    'How classical physics arrived at quantum physics, from 1687 to 1985: the problems, the experiments and the hypotheses of every passage, and the epistemological questions that it raised, some of which remain open.',
   Fenomeni: 'Phenomena',
   'Dai fenomeni al qubit': 'From phenomena to the qubit',
   'Onde, cammini e ambiente.': 'Waves, paths and environment.',
@@ -1182,6 +1505,7 @@ export default {
   'Cifrari esposti, reticoli, equazioni con errori.': 'Exposed ciphers, lattices, equations with errors.',
   'Gli effetti degli algoritmi quantistici sui cifrari in uso, i problemi sui reticoli su cui poggiano i nuovi standard e un bilancio conclusivo sulla tesi di Church–Turing.':
     'The effects of quantum algorithms on the ciphers in use, the problems on lattices on which the new standards rest and a concluding assessment of the Church–Turing thesis.',
+  'Modulo {0}': 'Module {0}',
   // lab/page/editor.mjs
   Programma: 'Program',
   // lab/page/experiment.mjs

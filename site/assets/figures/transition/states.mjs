@@ -54,7 +54,7 @@ const FIRST = '011010011010110100101';
 const SECOND = '011010011001101011010';
 const SEEN = 10;
 /** The window of digits after some steps, and how far apart the two numbers are there. */
-export function window(steps) {
+export function after(steps) {
   const [a, b] = [FIRST, SECOND].map(digits => digits.slice(steps, steps + SEEN));
   const value = digits => parseInt(digits, 2) / 2 ** SEEN;
   return { a, b, apart: Math.abs(value(a) - value(b)) };
@@ -75,11 +75,11 @@ export function forecast() {
   const steps = [
     it`Ogni passo raddoppia un numero compreso fra 0 e 1 e ne toglie la parte intera. I due stati iniziali hanno le prime dieci cifre uguali: con dieci cifre di precisione sono lo stesso stato.`,
     it`In base due un passo elimina la prima cifra e ne porta alla luce una nuova. Dopo quattro passi le cifre che distinguono i due stati, in ambra, sono entrate nella finestra.`,
-    it`Dopo otto passi le cifre comuni sono due, e la distanza è ${number(window(8).apart, 2)}.`,
+    it`Dopo otto passi le cifre comuni sono due, e la distanza è ${number(after(8).apart, 2)}.`,
     it`Dopo dieci passi delle cifre note all’inizio non ne rimane alcuna. La legge ha determinato ogni passaggio, e la previsione è diventata impossibile.`,
   ];
   function show(k, t) {
-    const seen = window(stops[t < 0.5 && k ? k - 1 : k]);
+    const seen = after(stops[t < 0.5 && k ? k - 1 : k]);
     [seen.a, seen.b].forEach((digits, r) =>
       [...digits].forEach((digit, i) => {
         rows[r][i].digit.write(digit);
@@ -87,7 +87,7 @@ export function forecast() {
       }),
     );
     const apart = between(
-      stops.map(stop => window(stop).apart),
+      stops.map(stop => after(stop).apart),
       k,
       t,
     );

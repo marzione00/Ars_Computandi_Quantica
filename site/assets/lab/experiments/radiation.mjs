@@ -61,8 +61,8 @@ export function mount(host) {
     );
   };
   const legend = [
-    ['curve', it`Planck`],
-    ['curve other', it`Wien`],
+    ['curve', 'Planck'],
+    ['curve other', 'Wien'],
     ['curve faint', it`Equipartizione`],
   ];
   const control = (key, label, min, max, step, show) =>

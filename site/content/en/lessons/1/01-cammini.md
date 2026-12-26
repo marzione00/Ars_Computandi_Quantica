@@ -9,7 +9,7 @@ Quantum computing uses a rule for combining possibilities that differs from that
 
 ## From quanta to waves of probability {#storia}
 
-In October 1900 Max Planck proposed a correct formula for the spectrum of the radiation emitted by a hot body, and in December he managed to deduce it by supposing that matter exchanges energy with light of frequency $\nu$ only in quantities that are multiples of $h\nu$, where $h$ is a new constant of nature. Five years later Albert Einstein attributed the discrete structure to light itself, and explained the photoelectric effect in this way. Light, which throughout the nineteenth century had been described as a wave on the evidence of interference, now also presented itself as a collection of corpuscles.
+In October 1900 Max Planck proposed a correct formula for the spectrum of the radiation emitted by a hot body, and in December he managed to deduce it by dividing the energy of the bodies that exchange light of frequency $\nu$ into elements of size $h\nu$, where $h$ is a constant of nature. What he meant by that division is discussed in the part on the origins, which reconstructs the whole story. Five years later Albert Einstein attributed a discrete structure to light itself, and explained the photoelectric effect in this way. Light, which throughout the nineteenth century had been described as a wave on the evidence of interference, now also presented itself as a collection of corpuscles.
 
 Between 1923 and 1924 Louis de Broglie extended the ambiguity to matter, proposing to associate with every particle of momentum $p$ a wavelength
 

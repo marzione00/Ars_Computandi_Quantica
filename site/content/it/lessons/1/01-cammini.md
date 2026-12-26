@@ -9,7 +9,7 @@ Il calcolo quantistico utilizza una regola per combinare le possibilità diversa
 
 ## Dai quanti alle onde di probabilità {#storia}
 
-Nell’ottobre del 1900 Max Planck propose una formula corretta per lo spettro della radiazione emessa da un corpo caldo, e in dicembre riuscì a dedurla supponendo che la materia scambi energia con la luce di frequenza $\nu$ soltanto in quantità multiple di $h\nu$, dove $h$ è una nuova costante di natura. Cinque anni più tardi Albert Einstein attribuì la struttura discreta alla luce stessa, e spiegò in questo modo l’effetto fotoelettrico. La luce, che per tutto l’Ottocento era stata descritta come un’onda in base alle prove fornite dall’interferenza, si presentava ora anche come un insieme di corpuscoli.
+Nell’ottobre del 1900 Max Planck propose una formula corretta per lo spettro della radiazione emessa da un corpo caldo, e in dicembre riuscì a dedurla dividendo l’energia dei corpi che scambiano luce di frequenza $\nu$ in elementi di grandezza $h\nu$, dove $h$ è una costante di natura. Che cosa egli intendesse per tale divisione è discusso nella parte sulle origini, che ricostruisce l’intera vicenda. Cinque anni più tardi Albert Einstein attribuì una struttura discreta alla luce stessa, e spiegò in questo modo l’effetto fotoelettrico. La luce, che per tutto l’Ottocento era stata descritta come un’onda in base alle prove fornite dall’interferenza, si presentava ora anche come un insieme di corpuscoli.
 
 Fra il 1923 e il 1924 Louis de Broglie estese l’ambiguità alla materia, proponendo di associare a ogni particella di quantità di moto $p$ una lunghezza d’onda
 
