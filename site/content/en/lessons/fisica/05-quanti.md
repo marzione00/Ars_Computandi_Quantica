@@ -32,7 +32,7 @@ Millikan’s attitude is sometimes told as a case of obstinacy. From the logical
 
 ## Bohr’s atom {#bohr}
 
-In 1909 Hans Geiger and Ernest Marsden observed that some α particles, directed against a gold foil, came back. Ernest Rutherford deduced in 1911 that the positive charge and almost all the mass of the atom are concentrated in a nucleus, around which the electrons are found. The model was in conflict with electromagnetism. A charge moving on an orbit radiates energy, and the electron should have fallen on the nucleus in a time of the order of $10^{-11}$ seconds.
+In 1909 Hans Geiger and Ernest Marsden observed that some α particles, directed against a gold foil, came back. Ernest Rutherford deduced in 1911 that at the centre of the atom an intense electric charge is concentrated in a very small volume, and left undetermined its sign, on which his conclusions did not depend. In the years immediately following the model took the form that has become customary, with a positive nucleus that contains almost all the mass and the electrons arranged around it, and it was in conflict with electromagnetism. A charge moving on an orbit radiates energy, and the electron should have fallen on the nucleus in a time of the order of $10^{-11}$ seconds.
 
 A second set of data had long awaited an explanation. Atoms emit light only at certain frequencies, and in 1885 Johann Balmer, a schoolteacher in Basel, had captured the visible lines of hydrogen in a formula that can be written
 

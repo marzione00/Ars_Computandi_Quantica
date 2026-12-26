@@ -32,7 +32,7 @@ L’atteggiamento di Millikan è talvolta raccontato come un caso di ostinazione
 
 ## L’atomo di Bohr {#bohr}
 
-Nel 1909 Hans Geiger ed Ernest Marsden osservarono che alcune particelle α, dirette contro una lamina d’oro, tornavano indietro. Ernest Rutherford ne dedusse nel 1911 che la carica positiva e quasi tutta la massa dell’atomo sono concentrate in un nucleo, attorno al quale si trovano gli elettroni. Il modello era in conflitto con l’elettromagnetismo. Una carica in moto su un’orbita irradia energia, e l’elettrone sarebbe dovuto cadere sul nucleo in un tempo dell’ordine di $10^{-11}$ secondi.
+Nel 1909 Hans Geiger ed Ernest Marsden osservarono che alcune particelle α, dirette contro una lamina d’oro, tornavano indietro. Ernest Rutherford ne dedusse nel 1911 che al centro dell’atomo una carica elettrica intensa è concentrata in un volume piccolissimo, e ne lasciò indeterminato il segno, dal quale le sue conclusioni non dipendevano. Il modello assunse negli anni immediatamente successivi la forma divenuta abituale, con un nucleo positivo che contiene quasi tutta la massa e gli elettroni disposti attorno a esso, ed era in conflitto con l’elettromagnetismo. Una carica in moto su un’orbita irradia energia, e l’elettrone sarebbe dovuto cadere sul nucleo in un tempo dell’ordine di $10^{-11}$ secondi.
 
 Un secondo insieme di dati attendeva da tempo una spiegazione. Gli atomi emettono luce soltanto a certe frequenze, e nel 1885 Johann Balmer, insegnante a Basilea, aveva racchiuso le righe visibili dell’idrogeno in una formula che si può scrivere
 

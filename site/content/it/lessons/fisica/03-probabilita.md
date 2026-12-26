@@ -42,7 +42,7 @@ La risposta sposta la difficoltà senza eliminarla. Il ragionamento statistico, 
 
 ## L’insieme e l’ignoranza {#ignoranza}
 
-Josiah Willard Gibbs diede alla disciplina, nel 1902, il nome di meccanica statistica e una formulazione generale. Invece di seguire un sistema, egli considerò un insieme immaginario di copie, distribuite nello spazio delle fasi con una densità $\rho(q, p)$ che dipende da quanto si conosce del sistema. La probabilità è così separata dalla dinamica: ogni copia evolve secondo le equazioni di Hamilton, e $\rho$ viene trasportata dal moto come un fluido incomprimibile. L’entropia è un funzionale della densità,
+Josiah Willard Gibbs diede alla disciplina il nome di meccanica statistica, che compare nel titolo di una sua comunicazione del 1884, e nel 1902 una formulazione generale. Invece di seguire un sistema, egli considerò un insieme immaginario di copie, distribuite nello spazio delle fasi con una densità $\rho(q, p)$ che dipende da quanto si conosce del sistema. La probabilità è così separata dalla dinamica: ogni copia evolve secondo le equazioni di Hamilton, e $\rho$ viene trasportata dal moto come un fluido incomprimibile. L’entropia è un funzionale della densità,
 
 $$S = -k \int \rho \ln \rho \; dq\,dp,$$
 

@@ -42,7 +42,7 @@ The reply shifts the difficulty without eliminating it. Statistical reasoning, a
 
 ## The ensemble and ignorance {#ignoranza}
 
-In 1902 Josiah Willard Gibbs gave the discipline the name of statistical mechanics and a general formulation. Instead of following one system, he considered an imaginary set of copies, distributed in phase space with a density $\rho(q, p)$ that depends on how much is known of the system. Probability is thus separated from dynamics: every copy evolves according to Hamilton’s equations, and $\rho$ is carried by the motion like an incompressible fluid. The entropy is a functional of the density,
+Josiah Willard Gibbs gave the discipline the name of statistical mechanics, which appears in the title of a communication of his of 1884, and in 1902 a general formulation. Instead of following one system, he considered an imaginary set of copies, distributed in phase space with a density $\rho(q, p)$ that depends on how much is known of the system. Probability is thus separated from dynamics: every copy evolves according to Hamilton’s equations, and $\rho$ is carried by the motion like an incompressible fluid. The entropy is a functional of the density,
 
 $$S = -k \int \rho \ln \rho \; dq\,dp,$$
 

@@ -8,7 +8,7 @@ Accanto alla macchina di Turing esiste una seconda descrizione del calcolo, più
 
 ## Porte e circuiti {#porte}
 
-Un **circuito booleano** è una rete priva di cicli, composta da porte che ricevono uno o due bit e ne restituiscono uno. Con le porte AND, OR e NOT si realizza qualunque funzione $f$ da $n$ bit a un bit, poiché basta costruire, per ogni ingresso $x$ su cui $f(x) = 1$, un prodotto di negazioni e di variabili che valga 1 soltanto in $x$, e unire i risultati con porte OR. Si dice per questo che il loro insieme è **universale**; Henry Sheffer aveva mostrato già nel 1913 che una sola operazione è sufficiente, e questa può essere tanto la NOR, la negazione dell’OR, quanto la NAND, la negazione dell’AND. Charles Sanders Peirce era giunto alla stessa conclusione nel 1880, in uno scritto rimasto inedito.
+Un **circuito booleano** è una rete priva di cicli, composta da porte che ricevono uno o due bit e ne restituiscono uno. Con le porte AND, OR e NOT si realizza qualunque funzione $f$ da $n$ bit a un bit, poiché basta costruire, per ogni ingresso $x$ su cui $f(x) = 1$, un prodotto di negazioni e di variabili che valga 1 soltanto in $x$, e unire i risultati con porte OR. Si dice per questo che il loro insieme è **universale**; Henry Sheffer aveva mostrato già nel 1913 che una sola operazione è sufficiente, e questa può essere tanto la NOR, la negazione dell’OR, quanto la NAND, la negazione dell’AND. Charles Sanders Peirce era giunto alla stessa conclusione nel 1880, in uno scritto pubblicato soltanto nel 1933.
 
 ```figura nome=sommatore
 Il semisommatore. Due porte sono sufficienti a sommare due cifre binarie: l’XOR ne calcola la cifra delle unità, l’AND il riporto.

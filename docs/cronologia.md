@@ -2,6 +2,10 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 1.8.1
+
+Controllo delle fonti storiche nei moduli da 0 a 8 e nella parte «Origini». Corretti cinque passi: Rutherford nel 1911 lasciò indeterminato il segno della carica centrale dell’atomo; il nome di meccanica statistica risale a una comunicazione di Gibbs del 1884, e il trattato è del 1902; Feynman espose la propria osservazione nel 1981 e la pubblicò l’anno seguente; Shor trovò l’algoritmo per la fattorizzazione nella settimana in cui espose in un seminario quello per i logaritmi discreti; lo scritto di Peirce del 1880 fu pubblicato nel 1933. Aggiornato il primato di fattorizzazione, che dal settembre 2026 riguarda un numero di 896 bit.
+
 ## 1.8.0
 
 Due parti nuove fra «Origini» e il modulo 1, nelle due lingue. **Algebra**, dodici lezioni: numeri complessi, spazi vettoriali, proiezioni, analisi di Fourier, applicazioni lineari, spazi di funzioni, teorema spettrale, esponenziale, prodotto tensoriale, matrici densità, gruppi, algebra lineare sui bit. **Meccanica**, dieci lezioni: hamiltoniana, onde, ottica e meccanica, equazione di Schrödinger, indeterminazione, barriera, livelli di energia, oscillatore, postulati, spin. Settantuno figure animate, dodici esperimenti, sei esempi e 66 esercizi teorici con lo svolgimento, un blocco nuovo per il formato delle lezioni.

@@ -1,4 +1,4 @@
-# 1.8.0 · Stato delle verifiche
+# 1.8.1 · Stato delle verifiche
 
 Verifica del 26 dicembre 2026, con Node.js, Python e Chromium in Linux.
 
@@ -36,6 +36,7 @@ Verifica del 26 dicembre 2026, con Node.js, Python e Chromium in Linux.
 ## Limiti noti e parti non verificate
 
 - La parte storica è fondata sulle opere indicate fra le fonti di ogni lezione, consultate in parte direttamente e in parte attraverso le voci della Stanford Encyclopedia of Philosophy, riassunti e rassegne storiografiche. Le posizioni degli storici su Planck provengono dalla rassegna di Olivier Darrigol; i libri di Klein, Kuhn, Bachelard e Lakatos non sono stati letti.
+- Per «Origini» e per i moduli da 0 a 8 il controllo delle voci bibliografiche e delle notizie, con ciò che resta senza riscontro, è in [fonti/storia.md](../fonti/storia.md).
 - In Algebra e Meccanica le notizie storiche sono state riscontrate in parte sulle opere e in parte su fonti secondarie; quelle sul problema di Sun Zi e sull’attacco di Håstad provengono da fonti secondarie. Le lezioni attendono la lettura dell’autore.
 - Firefox, Safari e dispositivi veri: i passi sono nel [protocollo](protocollo.md).
 - Le suite del browser sul sito pubblicato: sono state eseguite su un server locale con gli stessi file.
