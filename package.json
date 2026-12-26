@@ -1,6 +1,6 @@
 {
   "name": "ars-computandi-quantica",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "private": true,
   "description": "Laboratorio di calcolo quantistico e crittografia post-quantum nel browser. Il sito non dipende da questi pacchetti: servono soltanto a chi modifica il codice.",
   "type": "module",

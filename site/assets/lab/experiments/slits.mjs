@@ -46,7 +46,8 @@ export function mount(host) {
   let next = random(7);
   let timer = 0;
   const draw = () => {
-    const top = Math.max(...p) * 1.12;
+    // The scale holds both the prediction and the tallest bar, which after few arrivals rises well above it.
+    const top = Math.max(...p, ...counts.map(count => count / (total || 1))) * 1.12;
     curve.setAttribute(
       'd',
       p
@@ -62,7 +63,7 @@ export function mount(host) {
         ? counts
             .map(
               (count, i) =>
-                `M${(i / BINS) * W + 0.6} ${H}V${Math.max(0, H - (count / total / top) * H).toFixed(1)}h${W / BINS - 1.2}V${H}Z`,
+                `M${(i / BINS) * W + 0.6} ${H}V${(H - (count / total / top) * H).toFixed(1)}h${W / BINS - 1.2}V${H}Z`,
             )
             .join('')
         : '',
@@ -141,9 +142,9 @@ export function mount(host) {
           'text',
           {
             class: 'note',
-            x: Math.min(W - 34, Math.max(14, ((x + HALF) / (2 * HALF)) * W)),
+            x: ((x + HALF) / (2 * HALF)) * W,
             y: H + 17,
-            'text-anchor': 'middle',
+            'text-anchor': x === -HALF ? 'start' : x === HALF ? 'end' : 'middle',
           },
           `${number(x)} mm`,
         ),

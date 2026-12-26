@@ -2,6 +2,10 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 1.5.1
+
+Correzioni dopo una rilettura completa del sito. Sul telefono la pagina dei crediti sta nello schermo, il menu mostra il modulo aperto e i grafici degli esperimenti hanno scritte leggibili. Nell’esperimento delle due fenditure la scala comprende le colonne più alte, e le etichette agli estremi sono intere. Nella pagina di ingresso la nota sui disegni descrive anche il reticolo del modulo 8.
+
 ## 1.5.0
 
 Nuovo colore del sito: nero, blu della luce Cherenkov e ambra, nei due temi, con logo, icone, simboli, sfondo e figure. In `theme.css` i nomi dicono la funzione di ogni colore: `accent` per la pagina e i comandi, `second` per ciò che se ne distingue, `good` e `red` per ciò che è corretto e ciò che è errato.

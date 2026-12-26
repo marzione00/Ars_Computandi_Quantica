@@ -72,6 +72,10 @@
   font: 600 1.25rem var(--title);
   color: var(--bright);
 }
+.credits pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 .credits .wide {
   overflow-x: auto;
   margin-top: 12px;

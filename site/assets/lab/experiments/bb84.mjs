@@ -200,7 +200,11 @@ function chart(q) {
       svg('path', { class: 'curve faint', d: path(0.25) }),
       q ? svg('path', { class: 'curve', d: path(q) }) : null,
       [0, 20, 40, 60].map(m =>
-        svg('text', { class: 'note', x: (m / M) * W, y: H + 19, 'text-anchor': 'middle' }, String(m)),
+        svg(
+          'text',
+          { class: 'note', x: (m / M) * W, y: H + 19, 'text-anchor': m === M ? 'end' : 'middle' },
+          String(m),
+        ),
       ),
     ),
     el(

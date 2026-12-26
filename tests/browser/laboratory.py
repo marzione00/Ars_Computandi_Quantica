@@ -169,11 +169,14 @@ def phone(base):
         ):
             page.goto(base + address)
             page.wait_for_timeout(600)
-            wide = page.evaluate('document.documentElement.scrollWidth - innerWidth')
-            assert wide <= 0, (address, wide)
-            for control in ('.modules a', '#theme', '#tongue'):
+            # A page wider than the phone widens innerWidth as well: the comparison is with the width of the device.
+            wide = page.evaluate('document.documentElement.scrollWidth')
+            assert wide <= 360, (address, wide)
+            for control in ('.modules', '#theme', '#tongue'):
                 expect(page.locator(control).first).to_be_in_viewport()
         for module in MODULES:
+            ready(page, f'{base}lab.html?modulo={module}')
+            expect(page.locator('.modules [aria-current]')).to_be_in_viewport(ratio=1)
             for lesson in json.loads((SITE / f'content/it/lessons/{module}/indice.json').read_text()):
                 ready(page, f'{base}lab.html?modulo={module}&lezione={lesson["file"][:-3]}')
                 wide = page.evaluate(

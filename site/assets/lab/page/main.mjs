@@ -28,7 +28,11 @@ function header() {
       },
       one.name,
     );
-  $('modules').append(...MODULES.map(link));
+  const menu = $('modules');
+  menu.append(...MODULES.map(link));
+  // On a narrow screen the menu scrolls: the open module goes to its centre.
+  const open = menu.querySelector('[aria-current]');
+  menu.scrollLeft = open.offsetLeft - menu.offsetLeft - (menu.clientWidth - open.offsetWidth) / 2;
   themeButton($('theme'));
 }
 /** The address follows the open lesson, and so does the link to the same page in the other language. */

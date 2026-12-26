@@ -1,4 +1,4 @@
-# 1.5.0 · Stato delle verifiche
+# 1.5.1 · Stato delle verifiche
 
 Verifica del 26 dicembre 2026, con Node.js, Python e Chromium in Linux.
 
@@ -23,6 +23,7 @@ Verifica del 26 dicembre 2026, con Node.js, Python e Chromium in Linux.
 - Un programma interrotto a metà di `OPENQASM` o con decine di migliaia di segni consecutivi causava un errore interno: ora riceve un messaggio.
 - Tre tabelle e una serie di pulsanti avevano nomi mancanti o discordanti per i lettori di schermo.
 - Sul telefono i nomi dei moduli sparivano dall’intestazione.
+- Sul telefono la pagina dei crediti era più larga dello schermo. La prova non se ne accorgeva, perché confrontava la pagina con una larghezza che cresceva insieme a essa.
 
 ## Limiti noti e parti non verificate
 

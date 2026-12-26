@@ -112,6 +112,12 @@
   font: 12px var(--mono);
   fill: var(--muted);
 }
+/* On a phone the plot is less than half its size, and the lettering must stay readable. */
+@media (max-width: 640px) {
+  .plot .note {
+    font-size: 18px;
+  }
+}
 .chart figcaption {
   margin-top: 6px;
   font-size: 0.9rem;
