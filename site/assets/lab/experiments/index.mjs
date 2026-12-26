@@ -1,6 +1,8 @@
 // The experiments by name. Each module exports title and mount(host), which may return a function that stops it.
 export const EXPERIMENTS = {
   fenditure: () => import('./slits.mjs'),
+  pendoli: () => import('./pendulums.mjs'),
+  radiazione: () => import('./radiation.mjs'),
   bb84: () => import('./bb84.mjs'),
   codici: () => import('./codes.mjs'),
   reticolo: () => import('./lattice.mjs'),

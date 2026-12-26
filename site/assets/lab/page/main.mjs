@@ -23,7 +23,7 @@ function header() {
     el(
       'a',
       {
-        href: `lab.html?${both('modulo', 'module')}=${one.number}`,
+        href: `lab.html?${both('modulo', 'module')}=${one.id}`,
         'aria-current': one === module && 'page',
       },
       one.name,
@@ -37,7 +37,7 @@ function header() {
 }
 /** The address follows the open lesson, and so does the link to the same page in the other language. */
 function address(lesson) {
-  const next = new URLSearchParams({ [both('modulo', 'module')]: module.number });
+  const next = new URLSearchParams({ [both('modulo', 'module')]: module.id });
   if (lesson) next.set(both('lezione', 'lesson'), lesson.file.replace('.md', ''));
   history.replaceState(null, '', '?' + next);
   otherLanguage();

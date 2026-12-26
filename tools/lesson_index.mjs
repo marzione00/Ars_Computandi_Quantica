@@ -6,11 +6,13 @@
 // order is that of the names. The English lessons have the same files, with their own titles.
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { MODULES } from '../site/assets/lab/modules.mjs';
 import { heading } from '../site/assets/lab/lessons/read.mjs';
 
 const CONTENT = new URL('../site/content/', import.meta.url);
 export const LANGUAGES = ['it', 'en'];
-export const folders = () => readdirSync(new URL('it/lessons/', CONTENT)).sort();
+/** The folders of the lessons, in the order in which the book presents them. */
+export const folders = () => MODULES.map(({ id }) => id);
 export const lessonsOf = folder =>
   readdirSync(folder)
     .filter(name => name.endsWith('.md'))

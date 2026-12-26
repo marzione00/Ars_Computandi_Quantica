@@ -5,7 +5,7 @@ import { percent } from '../../common/numbers.mjs';
 import { compile } from '../../circuit/compile.mjs';
 import { drawCircuit } from '../../circuit/drawing.mjs';
 import { figureNode } from '../../figures/index.mjs';
-import { COURSE, MODULES } from '../modules.mjs';
+import { COURSE, MODULES, called } from '../modules.mjs';
 import { check } from './check.mjs';
 import { colours } from './colours.mjs';
 import { explained } from './notes.mjs';
@@ -65,7 +65,7 @@ export class Study {
   }
   async index() {
     try {
-      this.lessons = JSON.parse(await load(`lessons/${this.module.number}/indice.json`));
+      this.lessons = JSON.parse(await load(`lessons/${this.module.id}/indice.json`));
     } catch (error) {
       this.host.replaceChildren(el('p', { class: 'empty' }, error.message));
       return;
@@ -91,7 +91,7 @@ export class Study {
       );
     this.openExercise(null);
     this.host.replaceChildren(
-      el('p', { class: 'eyebrow' }, it`Modulo ${module.number}`),
+      el('p', { class: 'eyebrow' }, called(module)),
       el('h2', {}, module.title),
       el('p', {}, module.about),
       el(
@@ -129,7 +129,7 @@ export class Study {
     this.figures = [];
     let blocks;
     try {
-      ({ blocks } = readLesson(await load(`lessons/${module.number}/${lesson.file}`)));
+      ({ blocks } = readLesson(await load(`lessons/${module.id}/${lesson.file}`)));
     } catch (error) {
       this.host.replaceChildren(el('p', { class: 'empty' }, error.message));
       return;
@@ -142,7 +142,7 @@ export class Study {
       this.address(null);
       this.path();
     });
-    const number = it`Modulo ${module.number} · Lezione ${place + 1}`;
+    const number = called(module) + ' · ' + it`Lezione ${place + 1}`;
     this.host.replaceChildren(
       el(
         'nav',
@@ -194,7 +194,7 @@ export class Study {
   /** The entries of the glossary that this lesson defines; without the index the lesson is complete anyway. */
   terms({ file }) {
     const place = el('section', { class: 'sources', hidden: true }, el('h3', {}, it`Termini nel glossario`));
-    const name = `${this.module.number}/${file.replace('.md', '')}`;
+    const name = `${this.module.id}/${file.replace('.md', '')}`;
     const show = text => {
       const defined = JSON.parse(text).terms.filter(({ places }) =>
         places.some(([lesson, , main]) => main && lesson === name),
@@ -226,8 +226,8 @@ export class Study {
     if (!later) return '';
     return el(
       'a',
-      { class: 'button onward', href: `lab.html?${both('modulo', 'module')}=${later.number}` },
-      it`Modulo successivo: ${later.title}`,
+      { class: 'button onward', href: `lab.html?${both('modulo', 'module')}=${later.id}` },
+      it`Prosegui con ${called(later)}: ${later.title}`,
     );
   }
   sources({ slide, fonti }) {
@@ -351,14 +351,14 @@ export class Study {
     this.collected = true;
     let lesson;
     try {
-      lesson = readLesson(await load(`examples/${module.number}.md`));
+      lesson = readLesson(await load(`examples/${module.id}.md`));
     } catch (error) {
       this.collected = false;
       this.examples.replaceChildren(el('p', { class: 'empty' }, error.message));
       return;
     }
     this.examples.replaceChildren(
-      el('p', { class: 'eyebrow' }, it`Modulo ${module.number}`),
+      el('p', { class: 'eyebrow' }, called(module)),
       el('h2', {}, it`Esempi`),
       el('p', {}, lesson.obiettivo),
       el(

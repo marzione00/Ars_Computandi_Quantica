@@ -458,6 +458,68 @@ def orologio():
     return s
 
 
+def moto():
+    s = Scene(centre=(32, 36))
+    s.box(-24, -20, -3, 48, 40, 3, top=LOW)
+    for r in (7, 13, 18):
+        points = [(1.15 * r * cos(pi * i / 18), 0.95 * r * sin(pi * i / 18), 0) for i in range(37)]
+        s.line(*points, **({'stroke': AMBER, 'stroke_width': 2} if r == 13 else {}))
+    s.ball(1.15 * 13 * cos(0.6), 0.95 * 13 * sin(0.6), 2, 4, fill=LIT)
+    return s
+
+
+def campo():
+    s = Scene(centre=(32, 38))
+    s.line((-26, 0, 0), (26, 0, 0), **DASH)
+    xs = [-24 + 48 * i / 60 for i in range(61)]
+    s.path([(x, 11 * sin((x + 24) * pi / 24), 0) for x in xs], close=False, stroke=AMBER, stroke_width=2)
+    s.path([(x, 0, 13 * sin((x + 24) * pi / 24)) for x in xs], close=False, stroke=LIT, stroke_width=2)
+    for x in (-18, -12, -6, 6, 12, 18):
+        s.line((x, 0, 0), (x, 0, 13 * sin((x + 24) * pi / 24)), stroke_opacity=0.6)
+    return s
+
+
+def gas():
+    s = Scene(centre=(32, 40))
+    s.box(-22, -13, -3, 44, 26, 3, top=LOW)
+    s.path([(0, -13, 0), (0, 13, 0), (0, 13, 20), (0, -13, 20)], fill=AMBER, fill_opacity=0.28)
+    for x, y, z in ((-15, -6, 6), (-10, 6, 14), (-17, 7, 4), (-6, -5, 17), (-12, 0, 24), (12, 3, 9)):
+        s.ball(x, y, z, 3.4, fill=LIT if x < 0 else AMBER)
+    return s
+
+
+def spettro():
+    s = Scene(centre=(32, 42))
+    s.box(-24, -8, -3, 48, 16, 3, top=LOW)
+    for i, h in enumerate((6, 19, 30, 25, 15, 8, 4)):
+        s.box(-22 + 6.4 * i, -5, 0, 5, 10, h, top=AMBER if i == 2 else LIT if h > 10 else MID)
+    return s
+
+
+def atomo():
+    s = Scene(centre=(32, 34))
+    for r in (24, 16, 9):
+        s.ring(0, 0, 0, r, fill=DARK if r == 24 else 'none')
+    s.arrow((15 * cos(2.4), 23 * sin(2.4), 0), (8 * cos(2.4), 11 * sin(2.4), 0), stroke=AMBER)
+    s.ball(0, 0, 0, 4.4, fill=AMBER)
+    s.ball(24 * cos(0.5), 24 * sin(0.5), 0, 3.4, fill=LIT)
+    s.ball(16 * cos(4.2), 16 * sin(4.2), 0, 3.4, fill=LIT)
+    return s
+
+
+def bivio():
+    s = Scene(centre=(30, 38))
+    ends = ((8, -16), (8, 12), (26, -22), (26, -9), (26, 6), (26, 19))
+    for a, b in (((-20, 0), ends[0]), ((-20, 0), ends[1])):
+        s.line((*a, 0), (*b, 0), stroke=AMBER, stroke_width=2)
+    for i in range(4):
+        s.line((*ends[i // 2], 0), (*ends[2 + i], 0), stroke=AMBER, stroke_width=2)
+    s.box(-24, -4, -2, 8, 8, 18, top=LIT)
+    for (x, y), h in zip(ends, (7, 12, 3, 5, 5, 9), strict=True):
+        s.box(x - 3.5, y - 3.5, -2, 7, 7, h, top=HIGH)
+    return s
+
+
 def equazioni():
     s = Scene(centre=(32, 40))
     for k in range(4):
@@ -494,6 +556,12 @@ NAMES = [
     'scudo',
     'codici',
     'nastro',
+    'moto',
+    'campo',
+    'gas',
+    'spettro',
+    'atomo',
+    'bivio',
     'automa',
     'crescita',
     'criostato',

@@ -1,6 +1,7 @@
-// The nine modules. Module 0 recalls the classical foundations; those from 1 to 7 follow the slides of the course; the
-// last one introduces post-quantum cryptography.
-// Their lessons are listed in content/it/lessons/<number>/indice.json.
+// The nine modules and the historical part. Module 0 recalls the classical foundations; the part on the origins, which
+// has no number, tells the passage from classical to quantum mechanics; the modules from 1 to 7 follow the slides of the
+// course; the last one introduces post-quantum cryptography.
+// The id is in the addresses and in the name of the folder: content/it/lessons/<id>/.
 import { it } from '../common/i18n.mjs';
 
 const SITE = 'https://marzione00.github.io/Personal_web_page/';
@@ -10,6 +11,7 @@ const PDF = SITE + 'media/docs/quantum-2026-2027/UniMI_Quantum_PostQuantum_2026-
 
 export const MODULES = [
   {
+    id: '0',
     number: 0,
     symbol: 'nastro',
     name: it`Fondamenti`,
@@ -19,6 +21,17 @@ export const MODULES = [
     pdf: null,
   },
   {
+    id: 'fisica',
+    number: null,
+    symbol: 'moto',
+    name: it`Origini`,
+    title: it`Dalla meccanica classica alla meccanica quantistica`,
+    use: it`Stato, campo, probabilità, quanti, interpretazioni.`,
+    about: it`Come la fisica classica è giunta a quella quantistica, dal 1687 al 1985: i problemi, gli esperimenti e le ipotesi di ogni passaggio, e le questioni epistemologiche che esso ha posto, alcune delle quali restano aperte.`,
+    pdf: null,
+  },
+  {
+    id: '1',
     number: 1,
     symbol: 'fenditure',
     name: it`Fenomeni`,
@@ -28,6 +41,7 @@ export const MODULES = [
     pdf: PDF + 'M01_fondamenti-fisici-e-simulazione.pdf',
   },
   {
+    id: '2',
     number: 2,
     symbol: 'matrice',
     name: it`Matematica`,
@@ -37,6 +51,7 @@ export const MODULES = [
     pdf: PDF + 'M02_fondamenti-matematici.pdf',
   },
   {
+    id: '3',
     number: 3,
     symbol: 'circuito',
     name: it`Circuiti`,
@@ -46,6 +61,7 @@ export const MODULES = [
     pdf: PDF + 'M03_circuiti-quantistici-deutsch-jozsa.pdf',
   },
   {
+    id: '4',
     number: 4,
     symbol: 'nascosta',
     name: it`Stringhe nascoste`,
@@ -55,6 +71,7 @@ export const MODULES = [
     pdf: PDF + 'M04_algoritmi-bernstein-vazirani-simon.pdf',
   },
   {
+    id: '5',
     number: 5,
     symbol: 'onda',
     name: it`Fourier e Shor`,
@@ -64,6 +81,7 @@ export const MODULES = [
     pdf: PDF + 'M05_shor-aritmetica-rsa-fourier.pdf',
   },
   {
+    id: '6',
     number: 6,
     symbol: 'ago',
     name: 'Grover',
@@ -73,6 +91,7 @@ export const MODULES = [
     pdf: PDF + 'M06_grover-amplificazione-ampiezza.pdf',
   },
   {
+    id: '7',
     number: 7,
     symbol: 'fotone',
     name: it`Protocolli`,
@@ -82,6 +101,7 @@ export const MODULES = [
     pdf: PDF + 'M07_protocolli-qkd-codifica-errori.pdf',
   },
   {
+    id: '8',
     number: 8,
     symbol: 'reticolo',
     name: 'Post-quantum',
@@ -91,3 +111,8 @@ export const MODULES = [
     pdf: null,
   },
 ];
+
+/** How a part of the book is called: by its number, or by its name when it has none. */
+export const called = ({ number, name }) => (number === null ? name : it`Modulo ${number}`);
+/** What stands for it in the number of a lesson: 3.2, or O.2 for the part on the origins. */
+export const mark = ({ number }) => number ?? 'O';

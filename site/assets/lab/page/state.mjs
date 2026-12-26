@@ -13,7 +13,7 @@ export const lab = {
 /** What the address asks for; the names are in Italian or in English, as in the pages. */
 const query = new URLSearchParams(location.search);
 export const asked = (italian, english) => query.get(italian) ?? query.get(english);
-export const module = MODULES.find(one => one.number === Number(asked('modulo', 'module'))) ?? MODULES[0];
+export const module = MODULES.find(one => one.id === asked('modulo', 'module')) ?? MODULES[0];
 
 /** What is happening on the page. */
 export const state = {

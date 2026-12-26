@@ -128,20 +128,23 @@ test('le quantità dichiarate sono quelle dei contenuti', () => {
       count.exercises += blocks.filter(block => block.kind === 'exercise').length;
     } else count.examples += blocks.filter(block => block.kind === 'example').length;
   }
-  assert.ok(read('index.html').includes(`${count.lessons} lezioni in nove moduli`), String(count.lessons));
-  assert.equal(MODULES.length, 9);
+  assert.ok(
+    read('index.html').includes(`${count.lessons} lezioni in nove moduli e una parte storica`),
+    String(count.lessons),
+  );
+  assert.equal(MODULES.filter(({ number }) => number !== null).length, 9);
   assert.ok(
     read('README.md').includes(
-      `${count.lessons} lezioni in nove moduli, con ${count.exercises} esercizi e ${count.examples} esempi`,
+      `${count.lessons} lezioni in nove moduli e una parte storica, con ${count.exercises} esercizi e ${count.examples} esempi`,
     ),
     JSON.stringify(count),
   );
 });
 test('i moduli della pagina di ingresso sono quelli del laboratorio', () => {
   const html = read('index.html');
-  for (const { number, name, title, use, about } of MODULES) {
-    assert.ok(html.includes(`<a href="lab.html?modulo=${number}">${name}</a>`), name);
-    assert.ok(html.includes(`<a href="lab.html?modulo=${number}">${title}</a>`), title);
+  for (const { id, name, title, use, about } of MODULES) {
+    assert.ok(html.includes(`<a href="lab.html?modulo=${id}">${name}</a>`), name);
+    assert.ok(html.includes(`<a href="lab.html?modulo=${id}">${title}</a>`), title);
     for (const text of [use, about]) assert.ok(html.includes(`>${text}</p>`), text);
   }
 });
@@ -221,10 +224,10 @@ test('il numero di versione è lo stesso in ogni file', () => {
 test('il menu delle pagine fisse comprende ogni modulo', () => {
   for (const file of PAGES.filter(name => !name.endsWith('lab.html'))) {
     const menu = read(file).match(/<nav class="modules"[^]*?<\/nav>/)[0];
-    const numbers = [...menu.matchAll(/modul[eo]=(\d)"/g)].map(found => Number(found[1]));
+    const numbers = [...menu.matchAll(/modul[eo]=(\w+)"/g)].map(found => found[1]);
     assert.deepEqual(
       numbers,
-      MODULES.map(one => one.number),
+      MODULES.map(one => one.id),
       file,
     );
   }

@@ -67,15 +67,15 @@ test('ogni formula usa soltanto la notazione prevista', () => {
 test('ogni modulo ha lezioni, esempi e un circuito per la pagina di ingresso', () => {
   assert.deepEqual(
     readdirSync(new URL('content/it/lessons/', SITE)).sort(),
-    MODULES.map(module => String(module.number)),
+    MODULES.map(module => module.id).sort(),
   );
   const symbols = new Set(
     [...read('assets/images/symbols.svg').matchAll(/<symbol id="([^"]+)"/g)].map(([, id]) => id),
   );
-  for (const { number, symbol } of MODULES) {
+  for (const { id, symbol } of MODULES) {
     assert.ok(symbols.has(symbol), symbol);
-    assert.ok(files('content/it/examples/').includes(`content/it/examples/${number}.md`));
-    for (const lesson of JSON.parse(read(`content/it/lessons/${number}/indice.json`)))
+    assert.ok(files('content/it/examples/').includes(`content/it/examples/${id}.md`));
+    for (const lesson of JSON.parse(read(`content/it/lessons/${id}/indice.json`)))
       assert.ok(symbols.has(lesson.simbolo), lesson.file);
   }
   for (const [, text] of read('index.html').matchAll(/data-program="([^"]*)"/g))

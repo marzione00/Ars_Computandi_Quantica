@@ -9,7 +9,8 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { readGlossary } from '../site/assets/glossary/read.mjs';
 import { readLesson } from '../site/assets/lab/lessons/read.mjs';
-import { LANGUAGES, folders, indexOf } from './lesson_index.mjs';
+import { MODULES, mark } from '../site/assets/lab/modules.mjs';
+import { LANGUAGES, indexOf } from './lesson_index.mjs';
 
 const CONTENT = new URL('../site/content/', import.meta.url);
 const MOST = 8; // a word that is everywhere leads only to the lessons that name it most often
@@ -18,18 +19,18 @@ const TERMS = JSON.parse(readFileSync(new URL('glossary_terms.json', import.meta
 
 /** The lessons of a language: name, number, title and the text of each section. */
 function lessonsIn(language) {
-  return folders().flatMap(module =>
-    indexOf(new URL(`${language}/lessons/${module}/`, CONTENT)).map(({ file, titolo }, i) => {
+  return MODULES.flatMap(module =>
+    indexOf(new URL(`${language}/lessons/${module.id}/`, CONTENT)).map(({ file, titolo }, i) => {
       const sections = [{ id: null, title: null, text: '' }];
-      for (const block of readLesson(read(`${language}/lessons/${module}/${file}`)).blocks) {
+      for (const block of readLesson(read(`${language}/lessons/${module.id}/${file}`)).blocks) {
         if (block.kind === 'title')
           sections.push({ id: block.id, title: block.text, text: block.text + '\n' });
         if (block.kind === 'text')
           sections.at(-1).text += block.text.replace(/\$\$[^]*?\$\$|\$[^$]*\$/g, ' ') + '\n';
       }
       return {
-        name: `${module}/${file.replace('.md', '')}`,
-        number: `${module}.${i + 1}`,
+        name: `${module.id}/${file.replace('.md', '')}`,
+        number: `${mark(module)}.${i + 1}`,
         title: titolo,
         sections,
       };

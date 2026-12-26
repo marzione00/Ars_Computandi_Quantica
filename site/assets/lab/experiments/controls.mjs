@@ -37,3 +37,6 @@ export const figures = list =>
       el('div', { class: kind ?? '' }, el('dt', {}, name), el('dd', {}, value)),
     ),
   );
+/** The line of a drawing through a list of points. */
+export const trace = points =>
+  points.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join('');

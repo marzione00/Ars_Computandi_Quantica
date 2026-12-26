@@ -28,7 +28,7 @@ async function share() {
   }
   try {
     await navigator.clipboard.writeText(
-      `${location.origin}${location.pathname}?${both('modulo', 'module')}=${module.number}#${hash}`,
+      `${location.origin}${location.pathname}?${both('modulo', 'module')}=${module.id}#${hash}`,
     );
     say(it`Collegamento copiato: apre questo programma.`);
   } catch {

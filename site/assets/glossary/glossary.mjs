@@ -130,9 +130,10 @@ function modules() {
   // The names are those of the menu of the page.
   const links = document.querySelectorAll('.modules a');
   $('module').append(
-    ...[...links].map(({ textContent, search }) =>
-      el('option', { value: search.split('=')[1] }, `${search.split('=')[1]} · ${textContent}`),
-    ),
+    ...[...links].map(({ textContent, search }) => {
+      const [, id] = search.split('=');
+      return el('option', { value: id }, /^\d/.test(id) ? `${id} · ${textContent}` : textContent);
+    }),
   );
 }
 async function start() {
