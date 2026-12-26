@@ -108,6 +108,9 @@ const FIGURES = {
   ellisse: () => import('./algebra/ellipse.mjs').then(module => module.figure()),
   invariante: () => import('./algebra/induction.mjs').then(module => module.figure()),
   equilibrio: () => import('./algebra/chain.mjs').then(module => module.figure()),
+  avvolgimento: () => import('./algebra/rotations.mjs').then(module => module.winding()),
+  cono: () => import('./algebra/rotations.mjs').then(module => module.cone()),
+  passi: () => import('./algebra/rotations.mjs').then(module => module.stairs()),
   // Mechanics
   paesaggio: () => import('./mechanics/phase.mjs').then(module => module.landscape()),
   rotore: () => import('./mechanics/phase.mjs').then(module => module.turning()),
@@ -136,6 +139,12 @@ const FIGURES = {
   livelli: () => import('./mechanics/oscillator.mjs').then(module => module.levels()),
   coerente: () => import('./mechanics/oscillator.mjs').then(module => module.swing()),
   salita: () => import('./mechanics/oscillator.mjs').then(module => module.climb()),
+  sottospazio: () => import('./mechanics/postulates.mjs').then(module => module.subspace()),
+  terna: () => import('./mechanics/postulates.mjs').then(module => module.axes()),
+  zenone: () => import('./mechanics/postulates.mjs').then(module => module.watched()),
+  precessione: () => import('./mechanics/spin.mjs').then(module => module.precession()),
+  giri: () => import('./mechanics/spin.mjs').then(module => module.twice()),
+  spirale: () => import('./mechanics/spin.mjs').then(module => module.spiral()),
   // The glossary
   percorsi: () => import('./concepts/computation.mjs').then(module => module.paths()),
   riduzione: () => import('./concepts/computation.mjs').then(module => module.reduction()),

@@ -14,6 +14,7 @@ import {
   reflected,
   turn,
 } from '../../site/assets/figures/algebra/mappings.mjs';
+import { about, compared, compose, distance, stepped } from '../../site/assets/figures/algebra/rotations.mjs';
 import { perpendicular, squares } from '../../site/assets/figures/algebra/projections.mjs';
 import { before, current, followed } from '../../site/assets/figures/mechanics/barrier.mjs';
 import { breathing, filled, functions } from '../../site/assets/figures/mechanics/oscillator.mjs';
@@ -21,7 +22,10 @@ import { COLLISION, collide, scatter } from '../../site/assets/figures/mechanics
 import { behind, cloud, spread } from '../../site/assets/figures/mechanics/packets.mjs';
 import { area, carried, motion, potential } from '../../site/assets/figures/mechanics/phase.mjs';
 import { arrivals, chain, delay, phases, quickest } from '../../site/assets/figures/mechanics/rays.mjs';
+import { squares as shares, stayed, triad } from '../../site/assets/figures/mechanics/postulates.mjs';
 import { FALL, falling, flow } from '../../site/assets/figures/mechanics/schroedinger.mjs';
+import { driven, joined, passage } from '../../site/assets/figures/mechanics/spin.mjs';
+import { turned } from '../../site/assets/figures/phenomena/bloch.mjs';
 import { group, plucked, returning } from '../../site/assets/figures/mechanics/waves.mjs';
 import { MODES, position } from '../../site/assets/figures/algebra/beads.mjs';
 import { after } from '../../site/assets/figures/algebra/chain.mjs';
@@ -385,4 +389,83 @@ test('oscillatore: funzioni, moto dei pacchetti, quanti, correzione del transmon
   ).map(({ value }) => value);
   near(states[1] - states[0], 5.03, 5e-3);
   near(states[2] - states[1], 4.74, 5e-3);
+});
+test('rotazioni: composizione, passi alternati e limite del commutatore', () => {
+  const [x, z] = [
+    [1, 0, 0],
+    [0, 0, 1],
+  ];
+  // A quarter of a turn around x and then one around z: a third of a turn around the diagonal of a cube.
+  const quarter = Math.PI / 2;
+  const both = compose(about(z, quarter), about(x, quarter));
+  both.forEach(value => near(value, 0.5));
+  compose(about(x, quarter), about(z, quarter)).forEach((v, i) => near(v, [0.5, 0.5, -0.5, 0.5][i]));
+  const v = [0.48, 0.6, 0.64];
+  const third = turned(
+    v,
+    x.map(() => 1 / Math.sqrt(3)),
+    (2 * Math.PI) / 3,
+  );
+  turned(turned(v, x, quarter), z, quarter).forEach((value, i) => near(value, third[i]));
+  near(distance(about(x, 2 * Math.PI), [-1, 0, 0, 0]), 0);
+  // The table of the lesson.
+  const table = [
+    [1, 0.197, 0.935, 1.234],
+    [2, 0.42, 0.413, 0.617],
+    [4, 0.481, 0.199, 0.308],
+    [8, 0.495, 0.098, 0.154],
+    [16, 0.499, 0.049, 0.077],
+  ];
+  for (const [count, zero, error, limit] of table) {
+    const found = compared(count);
+    near((1 + stepped(count).at(-1)[2]) / 2, zero, 6e-4);
+    near(found.error, error, 6e-4);
+    near(found.limit, limit, 6e-4);
+  }
+  for (const degrees of [10, 60, 140]) {
+    const angle = (degrees * Math.PI) / 180;
+    const { error, limit } = compared(3, [Math.sin(angle), 0, Math.cos(angle)]);
+    assert.ok(error <= limit);
+  }
+  // The sum of the series for −20 with sixteen digits, and the way that divides and squares.
+  const series = value => {
+    let [term, sum] = [1, 1];
+    for (let k = 1; k < 120; k++) sum += term *= value / k;
+    return sum;
+  };
+  near(series(-20) * 1e9, 6.1, 0.1);
+  near(series(-20 / 64) ** 64 / Math.exp(-20), 1, 1e-13);
+});
+test('postulati e spin: terne, misure ripetute, risonanza', () => {
+  for (const k of [0, 1, 2, 3])
+    near(
+      shares(triad(k)).reduce((sum, p) => sum + p, 0),
+      1,
+    );
+  for (const [n, p] of [
+    [1, 0],
+    [2, 0.25],
+    [4, 0.531],
+    [16, 0.857],
+    [64, 0.962],
+    [247, 0.9901],
+  ])
+    // prettier-ignore
+    near(stayed(1, n), p, 6e-4);
+  // The vector of the spin obeys ds/dt = s × ω, with the main field, the weak one that turns and no other.
+  const [detuning, time, h] = [0.7, 1.3, 1e-5];
+  const phase = (10 - detuning) * time;
+  const field = [Math.cos(phase), -Math.sin(phase), 10];
+  const [s, before, after] = [0, -h, h].map(d => driven(time + d, detuning));
+  [0, 1, 2].forEach(i => {
+    const [j, k] = [(i + 1) % 3, (i + 2) % 3];
+    near((after[i] - before[i]) / (2 * h), s[j] * field[k] - s[k] * field[j], 1e-6);
+  });
+  near((1 - s[2]) / 2, passage(time, detuning));
+  near(passage(Math.PI, 0), 1);
+  near(passage(Math.PI / Math.sqrt(10), 3), 0.1);
+  near(passage(Math.PI, Math.sqrt(3)), 0);
+  near(joined(2 * Math.PI), 0);
+  near(joined(4 * Math.PI), 1);
+  assert.match(mathMarkup('\\mathbf{B}\\boldsymbol{\\sigma}'), /\u{1d401}.*\u{1d6d4}/u);
 });
