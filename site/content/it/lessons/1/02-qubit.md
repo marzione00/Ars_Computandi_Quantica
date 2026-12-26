@@ -5,7 +5,7 @@ simbolo: sfera
 slide: 169
 fonti: F. Bloch, Nuclear Induction, 1946 | R. P. Feynman, F. L. Vernon, R. W. Hellwarth, Geometrical Representation of the Schrödinger Equation for Solving Maser Problems, 1957 | A. S. Holevo, Bounds for the Quantity of Information Transmitted by a Quantum Communication Channel, 1973 | B. Schumacher, Quantum Coding, 1995 | Mermin, §§1.5, 1.8 | Haroche, Raimond, §§2.1, 3.3
 ---
-La lezione precedente ha trattato due cammini; la descrizione ottenuta si applica senza modifiche a qualunque sistema fisico che possieda due stati distinguibili, quali le due polarizzazioni di un fotone, le due orientazioni dello spin di un elettrone o due livelli di energia di un atomo. L’osservazione che tali sistemi costituiscono l’unità naturale dell’informazione quantistica, come il bit lo è di quella classica, si consolidò negli anni Novanta, e nel 1995 Benjamin Schumacher introdusse nella letteratura il termine **qubit**, dimostrando per gli stati quantistici l’analogo del primo teorema di Shannon.
+La lezione precedente ha trattato due cammini; la descrizione ottenuta si applica senza modifiche a qualunque sistema fisico che possieda due stati distinguibili, quali le due polarizzazioni di un fotone, le due orientazioni dello spin di un elettrone o due livelli di energia di un atomo. L’osservazione che tali sistemi costituiscono l’unità naturale dell’informazione quantistica, come il bit lo è di quella classica, si consolidò negli anni Novanta, e il termine **qubit**, nato in una conversazione fra Benjamin Schumacher e William Wootters, si affermò con l’articolo che Schumacher consegnò nel 1993 e pubblicò nel 1995, nel quale è dimostrato per gli stati quantistici l’analogo del primo teorema di Shannon.
 
 ## Le ampiezze {#ampiezze}
 

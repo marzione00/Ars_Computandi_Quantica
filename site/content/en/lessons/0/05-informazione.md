@@ -40,7 +40,7 @@ The proof guarantees that the codes exist without constructing them, and the sea
 
 ## Perfect secrecy {#segreto}
 
-During the war Shannon had applied the same ideas to cryptography, in a report published in 1949. A cipher offers **perfect secrecy** when knowledge of the ciphertext leaves the probabilities of the messages unchanged, and the one-time pad, which derives from the cipher devised by Gilbert Vernam around 1917, has this property. It adds to the message $m$ a key $k$ of the same length, drawn at random and used only once:
+During the war Shannon had applied the same ideas to cryptography, in a report published in 1949. A cipher offers **perfect secrecy** when knowledge of the ciphertext leaves the probabilities of the messages unchanged, and the one-time pad, described by Frank Miller in 1882 and developed again from the telegraphic device that Gilbert Vernam conceived around 1917, has this property. It adds to the message $m$ a key $k$ of the same length, drawn at random and used only once:
 
 $$c = m \oplus k, \quad c \oplus k = m.$$
 

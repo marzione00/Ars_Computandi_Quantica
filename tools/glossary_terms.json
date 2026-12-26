@@ -1712,8 +1712,12 @@
       "forms": ["Michelson"]
     },
     {
+      "name": "Miller, Frank",
+      "forms": ["Frank Miller"]
+    },
+    {
       "name": "Miller, Gary",
-      "forms": ["Miller"]
+      "forms": ["(?<!Frank )Miller"]
     },
     {
       "name": "Millikan, Robert",

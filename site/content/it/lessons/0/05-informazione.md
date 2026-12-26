@@ -40,7 +40,7 @@ La dimostrazione assicura l’esistenza dei codici senza costruirli, e la loro r
 
 ## Il segreto perfetto {#segreto}
 
-Durante la guerra Shannon aveva applicato le stesse idee alla crittografia, in un rapporto pubblicato nel 1949. Un cifrario offre **segretezza perfetta** quando la conoscenza del cifrato lascia immutate le probabilità dei messaggi, e il cifrario a blocco monouso, che deriva da quello ideato da Gilbert Vernam intorno al 1917, possiede questa proprietà. Esso somma al messaggio $m$ una chiave $k$ della stessa lunghezza, estratta a caso e impiegata una volta soltanto:
+Durante la guerra Shannon aveva applicato le stesse idee alla crittografia, in un rapporto pubblicato nel 1949. Un cifrario offre **segretezza perfetta** quando la conoscenza del cifrato lascia immutate le probabilità dei messaggi, e il cifrario a blocco monouso, descritto da Frank Miller nel 1882 e sviluppato di nuovo a partire dal dispositivo telegrafico che Gilbert Vernam ideò intorno al 1917, possiede questa proprietà. Esso somma al messaggio $m$ una chiave $k$ della stessa lunghezza, estratta a caso e impiegata una volta soltanto:
 
 $$c = m \oplus k, \quad c \oplus k = m.$$
 

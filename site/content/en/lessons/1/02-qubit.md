@@ -5,7 +5,7 @@ simbolo: sfera
 slide: 169
 fonti: F. Bloch, Nuclear Induction, 1946 | R. P. Feynman, F. L. Vernon, R. W. Hellwarth, Geometrical Representation of the Schrödinger Equation for Solving Maser Problems, 1957 | A. S. Holevo, Bounds for the Quantity of Information Transmitted by a Quantum Communication Channel, 1973 | B. Schumacher, Quantum Coding, 1995 | Mermin, §§1.5, 1.8 | Haroche, Raimond, §§2.1, 3.3
 ---
-The previous lesson dealt with two paths; the description obtained applies without changes to any physical system that has two distinguishable states, such as the two polarisations of a photon, the two orientations of the spin of an electron or two energy levels of an atom. The observation that such systems are the natural unit of quantum information, as the bit is of classical information, became established in the nineteen-nineties, and in 1995 Benjamin Schumacher introduced the term **qubit** into the literature, proving for quantum states the analogue of Shannon’s first theorem.
+The previous lesson dealt with two paths; the description obtained applies without changes to any physical system that has two distinguishable states, such as the two polarisations of a photon, the two orientations of the spin of an electron or two energy levels of an atom. The observation that such systems are the natural unit of quantum information, as the bit is of classical information, became established in the nineteen-nineties, and the term **qubit**, born in a conversation between Benjamin Schumacher and William Wootters, established itself with the article that Schumacher submitted in 1993 and published in 1995, in which the analogue of Shannon’s first theorem is proved for quantum states.
 
 ## The amplitudes {#ampiezze}
 
