@@ -2,6 +2,10 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 1.8.1
+
+Il laboratorio si apre anche nella finestra del sito dell’autore, Topological Manifolds, dalla quale si torna al sito senza perdere il punto di partenza. Dentro ogni altra pagina continua a non avviarsi: `site/assets/common/portal.mjs` interroga i due soli indirizzi di quel sito e controlla l’origine della risposta.
+
 ## 1.8.0
 
 Due parti nuove fra «Origini» e il modulo 1, nelle due lingue. **Algebra**, dodici lezioni: numeri complessi, spazi vettoriali, proiezioni, analisi di Fourier, applicazioni lineari, spazi di funzioni, teorema spettrale, esponenziale, prodotto tensoriale, matrici densità, gruppi, algebra lineare sui bit. **Meccanica**, dieci lezioni: hamiltoniana, onde, ottica e meccanica, equazione di Schrödinger, indeterminazione, barriera, livelli di energia, oscillatore, postulati, spin. Settantuno figure animate, dodici esperimenti, sei esempi e 66 esercizi teorici con lo svolgimento, un blocco nuovo per il formato delle lezioni.
