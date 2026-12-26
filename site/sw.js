@@ -3,7 +3,7 @@
 //
 // A new release arrives with a new number: the browser downloads it beside the old one, which goes on serving the open
 // pages, and uses it when they have all been closed.
-const VERSION = '1.5.1';
+const VERSION = '1.5.2';
 const PREFIX = `computandi-quantica ${new URL(self.registration.scope).pathname} `;
 const NAME = PREFIX + VERSION;
 const SCOPE = self.registration.scope;
@@ -291,8 +291,8 @@ const SUMS = {
   'content/it/lessons/8/03-equazioni.md': 'yNFJnbxwJGGjCXtuziujaSDY/y3uKBn3WJsp8tvO0T0=',
   'content/it/lessons/8/04-conclusione.md': 'p4ZOSHcX/9WDulvyStQwoDKiqXXymmfd/OJCCGNwYMw=',
   'content/it/lessons/8/indice.json': 'LVVcgbxykd1o/0V0cf0NQ8JKK2/8xbSwUxoEoOYmmYs=',
-  'crediti.html': '7EDdrv7hZbfEewL8CPvbFaXUVwejP0TPC2Y23RjnFCU=',
-  'en/credits.html': '3j7TiGzt2C+8EN0MmgjJrJbFaK1GY4FhQOe01oq2qWw=',
+  'crediti.html': 'mSJ/T7y/HyV7EqYTjcpiSxHSreulzOl41QyUy4i+cDg=',
+  'en/credits.html': 'UQx5c1XNbpZkBdebGwGXTJUGYgk2fwwtSPTkZniJP20=',
   'en/index.html': 'kjHz180R8KaLiTbqq55VFr72QT/nMy7qfd3Mf+g5s6I=',
   'en/lab.html': 'yeeqWl2svNNoZmhUXA8UAbRaIbTvx8ljsIrldnzEI0A=',
   'en/manifest.webmanifest': 'SzR6x5jvh0UmvrfwPlJmE9Fm3dTFXGtENOtq1eIOrtc=',

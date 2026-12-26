@@ -2,6 +2,10 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 1.5.2
+
+Pagina dei crediti aggiornata: il menu comprende il modulo 0, che il testo indica fra le aggiunte del sito. Una prova confronta i menu delle pagine con l’elenco dei moduli.
+
 ## 1.5.1
 
 Correzioni dopo una rilettura completa del sito. Sul telefono la pagina dei crediti sta nello schermo, il menu mostra il modulo aperto e i grafici degli esperimenti hanno scritte leggibili. Nell’esperimento delle due fenditure la scala comprende le colonne più alte, e le etichette agli estremi sono intere. Nella pagina di ingresso la nota sui disegni descrive anche il reticolo del modulo 8.

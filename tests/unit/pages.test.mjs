@@ -208,3 +208,15 @@ test('il numero di versione è lo stesso in ogni file', () => {
     assert.equal(number, version, file + ': node tools/version.mjs ' + version);
   assert.ok(read('docs/cronologia.md').includes(`\n## ${version}\n`), 'manca la voce nella cronologia');
 });
+
+test('il menu delle pagine fisse comprende ogni modulo', () => {
+  for (const file of ['index.html', 'crediti.html', 'en/index.html', 'en/credits.html']) {
+    const menu = read(file).match(/<nav class="modules"[^]*?<\/nav>/)[0];
+    const numbers = [...menu.matchAll(/modul[eo]=(\d)"/g)].map(found => Number(found[1]));
+    assert.deepEqual(
+      numbers,
+      MODULES.map(one => one.number),
+      file,
+    );
+  }
+});
