@@ -137,10 +137,25 @@
 .prose .formula math {
   font-size: 1.2em;
 }
+.prose {
+  counter-reset: formula;
+}
+/* Every formula on a line of its own has a number, which the text quotes as «la (3)». */
 .prose .formula {
+  display: grid;
+  grid-template-columns: minmax(2.6em, 1fr) minmax(0, auto) minmax(2.6em, 1fr);
+  align-items: center;
   padding: 4px 0;
-  text-align: center;
   overflow-x: auto;
+  counter-increment: formula;
+}
+.prose .formula::before {
+  content: '';
+}
+.prose .formula::after {
+  content: '(' counter(formula) ')';
+  justify-self: end;
+  color: var(--soft);
 }
 /* A program with its comments: on a phone what a line does stands above it, on a wide panel beside it. */
 .explained {

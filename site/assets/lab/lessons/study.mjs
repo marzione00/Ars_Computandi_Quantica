@@ -143,6 +143,7 @@ export class Study {
         back,
         near(-1, it`Precedente`),
         near(1, it`Successiva`),
+        this.readingButton(),
       ),
       el(
         'header',
@@ -171,6 +172,15 @@ export class Study {
     const experiment = blocks.find(one => one.kind === 'experiment');
     if (first) this.openProgram(first.text);
     else if (experiment) await this.openExperiment(experiment.name, false);
+  }
+  /** The text alone, on the whole width of the page, for the study of a lesson. */
+  readingButton() {
+    const label = on => (on ? it`Torna al laboratorio` : it`Modalità di lettura`);
+    const control = button(label(this.reading()), () => {
+      control.textContent = label(this.reading(!this.reading()));
+    });
+    control.id = 'reading';
+    return control;
   }
   onward(place) {
     const next = this.lessons[place + 1];

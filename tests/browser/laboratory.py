@@ -109,6 +109,18 @@ def editor(page, base):
     report('guida: le porte entrano nel programma')
 
 
+def reading(page, base):
+    """The text alone, and the return to the laboratory when a program is run."""
+    ready(page, f'{base}lab.html?modulo=4&lezione=03-simon')
+    page.click('#reading')
+    expect(page.locator('#code')).to_be_hidden()
+    assert page.locator('#panel-path .prose').bounding_box()['width'] > 700
+    page.locator('#panel-path .example').first.get_by_role('button', name='Esegui').click()
+    expect(page.locator('#code')).to_be_visible()
+    expect(page.locator('#reading')).to_have_text('Modalità di lettura')
+    report('lettura: il testo a tutta pagina, e il ritorno al laboratorio')
+
+
 def exercises(page, base):
     """A wrong start is refused; the solution, copied from the page, is accepted."""
     count = 0
@@ -175,7 +187,7 @@ def main():
     with serve() as base:
         with chromium(permissions=['clipboard-read', 'clipboard-write'], reduced_motion='reduce') as context:
             page = watched(context, base)
-            for part in (entry, lessons, examples, steps, editor, exercises, experiments):
+            for part in (entry, lessons, examples, steps, editor, reading, exercises, experiments):
                 part(page, base)
                 assert not page.wrong, (part.__name__, page.wrong)
         phone(base)

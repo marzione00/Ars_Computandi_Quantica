@@ -8,7 +8,7 @@ import { MODULES } from '../modules.mjs';
 import { Editor } from './editor.mjs';
 import { openExperiment } from './experiment.mjs';
 import { showGuide } from './guide.mjs';
-import { area, connect as connectLayout, showPanel } from './layout.mjs';
+import { area, connect as connectLayout, reading, showPanel } from './layout.mjs';
 import { connect as connectRun, edited, openProgram, run } from './run.mjs';
 import { connect as connectSharing, sharedProgram } from './sharing.mjs';
 import { asked, lab, module, state } from './state.mjs';
@@ -49,8 +49,16 @@ function createParts() {
     examples: $('panel-examples'),
     module,
     address,
-    openProgram,
-    openExperiment,
+    reading,
+    // A program that is run, or an exercise that begins, needs the laboratory next to the text.
+    openProgram: (text, options) => {
+      if (options) reading(false);
+      openProgram(text, options);
+    },
+    openExperiment: (name, move) => {
+      if (move) reading(false);
+      return openExperiment(name, move);
+    },
     text: () => lab.editor.text,
     openExercise: exercise => {
       state.exercise = exercise;

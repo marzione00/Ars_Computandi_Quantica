@@ -1,5 +1,7 @@
 # Scrivere le lezioni
 
+Questa pagina descrive il formato dei file. Registro, impianto e notazione sono nella [Guida di stile](stile.md).
+
 Ogni lezione è un file Markdown nella cartella del suo modulo, `site/content/it/lessons/1/` fino a `8/`. Il numero all’inizio del nome dà l’ordine. Per aggiungerne una si crea il file, si traduce la copia inglese, si esegue `npm run refresh`, che riscrive `indice.json`, e si controlla con `npm test`: la verifica esegue ogni esempio, confronta il risultato con quello scritto nel testo, prova la soluzione di ogni esercizio e controlla che le risposte sbagliate vengano respinte.
 
 ## In due lingue

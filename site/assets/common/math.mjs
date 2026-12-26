@@ -99,6 +99,7 @@ const GREEK = {
   langle: '⟨',
   rangle: '⟩',
   wedge: '∧',
+  vee: '∨',
   otimes: '⊗',
   oplus: '⊕',
   dagger: '†',
@@ -207,6 +208,17 @@ export function mathMarkup(tex) {
     }
     if (/[A-Za-z]/.test(c)) return '<mi>' + c + '</mi>';
     if (/\s/.test(c)) return '';
+    // A minus is a sign when nothing precedes it, an operation otherwise.
+    if (c === '-') {
+      const before = tex
+        .slice(0, i - 1)
+        .trimEnd()
+        .at(-1);
+      return !before || '([{=,<>+-&'.includes(before)
+        ? '<mo form="prefix" lspace="0" rspace="0">−</mo>'
+        : '<mo>−</mo>';
+    }
+    if (c === '/') return '<mo lspace="0" rspace="0">/</mo>';
     if (c === '|') return BAR;
     if ('()[]'.includes(c)) return '<mo stretchy="false">' + c + '</mo>';
     return '<mo>' + escapeHTML(c) + '</mo>';

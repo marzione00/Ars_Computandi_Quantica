@@ -1,0 +1,50 @@
+# Guida di stile
+
+Le lezioni compongono un libro di testo universitario, accompagnato da un laboratorio. Questa guida fissa il registro, l’impianto e le convenzioni; il formato dei file è descritto in [Scrivere le lezioni](scrivere-le-lezioni.md). Il modulo 4 ne è il campione.
+
+## Registro
+
+- La prosa è accademica e impersonale, con periodi articolati in subordinate e connettivi che rendono esplicito il rapporto di causa, condizione, concessione o conseguenza fra le proposizioni.
+- Ogni affermazione è dimostrata, calcolata in un caso esplicito oppure attribuita a una fonte. Quando una dimostrazione viene omessa, il testo lo dichiara e rinvia al luogo in cui si trova.
+- Un termine tecnico è definito prima di essere usato e conserva lo stesso nome in tutto il sito.
+- Sono escluse le figure retoriche prive di funzione argomentativa: personificazioni, chiuse sentenziose, domande retoriche, serie ternarie a effetto, analogie che non vengano sviluppate e delimitate.
+- Sono escluse le formule stereotipate, in particolare l’antitesi del tipo «non A, ma B» usata come ornamento, le frasi nominali, i periodi di poche parole posti in chiusura e i puntini di sospensione.
+- Una lezione comprende di norma da 1200 a 1500 parole. La media attesa è di circa trenta parole per periodo; la misura serve come segnale e la decisione spetta alla rilettura.
+
+## Impianto di una lezione
+
+1. Il problema, la sua origine storica e il legame con le lezioni precedenti.
+2. Le definizioni e la notazione.
+3. Il costo o il limite dei procedimenti classici, con dimostrazione.
+4. La derivazione del procedimento quantistico, con equazioni numerate.
+5. Un caso calcolato per esteso e verificato con un programma.
+6. Il corrispettivo nell’informatica teorica classica.
+7. Il significato e i limiti del risultato, gli sviluppi successivi, gli esercizi.
+
+Le formule isolate sono numerate automaticamente, nell’ordine in cui compaiono; il testo le richiama con il numero fra parentesi.
+
+## Storia
+
+- La storia espone la successione dei problemi e delle idee: quale questione fosse aperta, quale strumento la rese trattabile, quali conseguenze ne derivarono. Le notizie biografiche compaiono quando spiegano un passaggio.
+- Date, titoli e attribuzioni provengono dalla fonte primaria o da una testimonianza diretta, indicata fra le fonti della lezione. Le ricostruzioni posteriori sono presentate come tali.
+- Si distingue l’anno di presentazione da quello di pubblicazione, quando la differenza è rilevante per la priorità.
+
+## Confronto con la teoria classica
+
+- Ogni procedimento quantistico è accompagnato dal miglior procedimento classico conosciuto e, quando esiste, dal limite inferiore dimostrato. I due termini del confronto usano lo stesso modello di costo.
+- Si dichiara sempre la natura del vantaggio: dimostrato in un modello a interrogazioni, fondato su un’ipotesi di complessità, oppure osservato in un caso particolare.
+- I concetti classici richiamati (macchina di Turing, circuito booleano, classe di complessità, riduzione, entropia di Shannon) rinviano alle lezioni che li definiscono.
+
+## Notazione
+
+| Oggetto | Scrittura |
+|---|---|
+| Stringa di bit | $x = x_{n-1} \ldots x_0$, con la cifra più significativa a sinistra |
+| XOR e prodotto scalare modulo 2 | $x \oplus y$ e $x \cdot y$ |
+| Oracolo | $U_f \ket{x}\ket{t} = \ket{x}\ket{t \oplus f(x)}$ |
+| Registro d’ingresso e bersaglio | `a` e `b`, come i registri A e B delle slide |
+| Classi di complessità | carattere tondo: P, BPP, BQP, PSPACE |
+
+## Commenti ai programmi
+
+Un commento è una frase compiuta, con verbo e punto finale, che dice quale effetto ha l’istruzione nel procedimento. Un commento non continua in quello seguente.

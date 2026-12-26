@@ -255,6 +255,8 @@ export default {
   Lezioni: 'Lessons',
   Precedente: 'Previous',
   Successiva: 'Next',
+  'Torna al laboratorio': 'Back to the laboratory',
+  'Modalità di lettura': 'Reading mode',
   'Lezione successiva: {0}': 'Next lesson: {0}',
   'Modulo successivo: {0}': 'Next module: {0}',
   'Slide del modulo {0}, da pagina {1}': 'Slides of module {0}, from page {1} (in Italian)',

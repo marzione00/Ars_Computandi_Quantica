@@ -29,6 +29,15 @@ function openPanel(id) {
   for (const name of PANELS) $('panel-' + name).hidden = 'tab-' + name !== id;
   if (id === 'tab-examples') lab.study.collection(module);
 }
+/** Says whether the lesson has the page for itself; with a value, changes it. */
+export function reading(on) {
+  if (on !== undefined) {
+    $('lab').dataset.reading = String(on);
+    const control = $('reading');
+    if (control && !on) control.textContent = it`Modalità di lettura`;
+  }
+  return $('lab').dataset.reading === 'true';
+}
 function widen() {
   const wide = $('lab').dataset.wide !== 'true';
   $('lab').dataset.wide = String(wide);

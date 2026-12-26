@@ -367,6 +367,25 @@ main {
     max-height: 38vh;
   }
 }
+/* The reading of a lesson: the text alone, with lines of the length of those of a book. */
+main[data-reading='true'] {
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr) !important;
+  grid-template-areas: 'study' !important;
+}
+main[data-reading='true'] > :is(#code, #result) {
+  display: none;
+}
+main[data-reading='true'] #panel-path > * {
+  max-width: 50rem;
+  margin-inline: auto;
+}
+main[data-reading='true'] .prose {
+  font-size: 1.09rem;
+  line-height: 1.72;
+}
+main[data-reading='true'] .prose > p:not(.formula) {
+  hyphens: auto;
+}
 .areas-bar {
   display: none;
 }
@@ -398,6 +417,9 @@ main {
     flex-wrap: nowrap;
     overflow-x: auto;
     scrollbar-width: none;
+  }
+  #reading {
+    display: none;
   }
   .areas-bar {
     display: flex;
@@ -460,7 +482,16 @@ main {
   }
 }
 @media print {
+  :root,
+  body,
+  main,
+  #study {
+    background: none !important;
+  }
   .top,
+  .onward,
+  .hints:empty,
+  .check-result,
   .areas-bar,
   #code,
   #result,
@@ -469,15 +500,38 @@ main {
   .lesson-nav {
     display: none !important;
   }
-  main {
-    display: block;
+  html,
+  body,
+  main,
+  main[data-reading='true'],
+  #study,
+  .panel {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  .panel[hidden],
+  .signature {
+    display: none !important;
   }
   body,
   html {
     height: auto;
   }
-  .panel {
+  .panel,
+  #study {
     overflow: visible;
+    border: 0;
+  }
+  .formula,
+  .exercise,
+  .strip,
+  table,
+  .explained .line {
+    break-inside: avoid;
+  }
+  h3 {
+    break-after: avoid;
   }
 }
 

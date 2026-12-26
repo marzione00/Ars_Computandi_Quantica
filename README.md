@@ -17,7 +17,7 @@ Laboratorio di calcolo quantistico e crittografia post-quantum nel browser, su c
 | 7. Comunicare e proteggere | BB84, codifica superdensa, teletrasporto, codici di correzione |
 | 8. Resistere a un calcolatore quantistico | effetto di Shor e di Grover sui cifrari, reticoli, equazioni con errori |
 
-- **Lezioni.** 24 lezioni in otto moduli, con 22 esercizi e 16 esempi. Ogni programma ha una spiegazione iniziale e un commento per ogni istruzione.
+- **Lezioni.** 25 lezioni in otto moduli, con 23 esercizi e 16 esempi. Ogni programma ha una spiegazione iniziale e un commento per ogni istruzione.
 - **Al rallentatore.** Qualunque circuito, anche scritto da chi usa il sito, si segue un passo alla volta, con una frase che dice che cosa è cambiato. Dopo una misura si può seguire anche l’altro esito.
 - **Esperimenti.** Due fenditure con un rivelatore, BB84 con un intercettatore, quattro codici di correzione, un reticolo, la cifratura con errori.
 

@@ -37,7 +37,7 @@ const ELEMENTS = new Set(
     'math mrow mi mn mo mtext mspace mfrac msqrt msub msup msubsup munder mover munderover mtable mtr mtd',
   ].flatMap(names => names.split(' ')),
 );
-const KEPT = ['stretchy', 'lspace', 'rspace', 'width'];
+const KEPT = ['form', 'stretchy', 'lspace', 'rspace', 'width'];
 const MATH = 'http://www.w3.org/1998/Math/MathML';
 export function markup(source) {
   const parsed = new DOMParser().parseFromString(

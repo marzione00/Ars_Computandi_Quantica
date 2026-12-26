@@ -7,6 +7,7 @@ import { SITE, read } from '../support/files.mjs';
 import { compile } from '../../site/assets/circuit/compile.mjs';
 import { outcomes } from '../../site/assets/circuit/run.mjs';
 import { EXPERIMENTS } from '../../site/assets/lab/experiments/index.mjs';
+import { mathMarkup } from '../../site/assets/common/math.mjs';
 import { check } from '../../site/assets/lab/lessons/check.mjs';
 import { readLesson } from '../../site/assets/lab/lessons/read.mjs';
 import { MODULES } from '../../site/assets/lab/modules.mjs';
@@ -54,6 +55,15 @@ for (const language of ['it', 'en'])
       }
     assert.ok(programs >= 52 && exercises >= 20, `${programs} programmi, ${exercises} esercizi`);
   });
+test('ogni formula usa soltanto la notazione prevista', () => {
+  for (const file of files('content/')) {
+    const text = read(file).replace(/^```[^]*?^```$/gm, '');
+    for (const [, shown, inline] of text.matchAll(/\$\$([^]+?)\$\$|\$([^$\n]+)\$/g)) {
+      const made = mathMarkup((shown ?? inline).trim());
+      assert.ok(made.startsWith('<math') && !made.includes('\\'), `${file}: ${shown ?? inline}`);
+    }
+  }
+});
 test('ogni modulo ha lezioni, esempi e un circuito per la pagina di ingresso', () => {
   assert.deepEqual(
     readdirSync(new URL('content/it/lessons/', SITE)).sort(),
