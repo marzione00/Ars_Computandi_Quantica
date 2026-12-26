@@ -2,6 +2,10 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 1.7.1
+
+Controllo delle fonti della parte storica. Corretta la definizione del principio di corrispondenza, nella lezione sui quanti, nell’ultima lezione e nel glossario: per Bohr esso collega ogni passaggio consentito a una componente del moto classico, e l’accordo per numeri quantici elevati ne è una conseguenza. Corretta la data del concorso vinto da Fresnel, annunciato nel 1817, e descritta con più precisione la relazione di Arago. Precisati la replica di Steane a Deutsch, il giudizio di Lakatos sui programmi regressivi, la data del manoscritto di Wiesner. Aggiunti il contributo di Ghirardi al teorema di non clonazione e la disuguaglianza di Greenberger e Yasin.
+
 ## 1.7.0
 
 Una parte storica ed epistemologica, «Dalla meccanica classica alla meccanica quantistica», fra il modulo 0 e il modulo 1. Dieci lezioni nelle due lingue: lo stato e la legge, il campo, la probabilità, il corpo nero, i quanti e gli atomi, le matrici e le onde, l’indeterminazione, la realtà, le interpretazioni, il ritorno del classico. Ogni lezione comprende il confronto con l’informatica teorica e tre domande con una risposta commentata, un blocco nuovo per il formato delle lezioni. Ventisei figure animate, due esperimenti (due pendoli quasi uguali, lo spettro del corpo nero), tre esempi, quindici voci del glossario. Nella lezione 1.1 la frase sul lavoro di Planck del 1900 è stata corretta. Sul telefono le formule lunghe scorrono, e il loro numero non le copre più.

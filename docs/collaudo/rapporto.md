@@ -1,4 +1,4 @@
-# 1.7.0 · Stato delle verifiche
+# 1.7.1 · Stato delle verifiche
 
 Verifica del 26 dicembre 2026, con Node.js, Python e Chromium in Linux.
 
@@ -33,7 +33,7 @@ Verifica del 26 dicembre 2026, con Node.js, Python e Chromium in Linux.
 
 ## Limiti noti e parti non verificate
 
-- La parte storica è fondata sulle opere indicate fra le fonti di ogni lezione, lette in parte direttamente e in parte attraverso le voci della Stanford Encyclopedia of Philosophy e rassegne storiografiche: le posizioni degli storici su Planck provengono dalla rassegna di Olivier Darrigol.
+- La parte storica è fondata sulle opere indicate fra le fonti di ogni lezione, consultate in parte direttamente e in parte attraverso le voci della Stanford Encyclopedia of Philosophy, riassunti e rassegne storiografiche. Le posizioni degli storici su Planck provengono dalla rassegna di Olivier Darrigol; i libri di Klein, Kuhn, Bachelard e Lakatos non sono stati letti.
 - Firefox, Safari e dispositivi veri: i passi sono nel [protocollo](protocollo.md).
 - Le suite del browser sul sito pubblicato: sono state eseguite su un server locale con gli stessi file.
 - La lettura dei file scaricati con Qiskit.

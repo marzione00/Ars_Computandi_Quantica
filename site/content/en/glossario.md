@@ -255,7 +255,7 @@ The passage from the third to the second level of hydrogen, and the light that c
 rinvii: fisica/05-quanti#programma | fisica/10-ritorno#limite | fisica/10-ritorno#rivoluzione
 vedi: modello-bohr | decoerenza
 
-A requirement, formulated by Bohr and so named in 1920, according to which quantum predictions must agree with the classical ones for large quantum numbers. It served as a guide to the construction of the new mechanics. In a general form it asks every theory to explain the success of the previous one in the domain in which the latter was confirmed. The classical limit requires further hypotheses: the mean over small intervals, the interaction with the environment and packets narrow compared with the scale of the forces.
+A rule formulated by Bohr, and so named in 1920, which makes a harmonic component of the classical motion correspond to every allowed passage between two stationary states. Bohr regarded it as a law of quantum theory, valid for every quantum number, of which the agreement with classical physics for large numbers is a consequence. Textbooks often give the same name to the agreement alone, or to the general requirement that a theory explain the success of the previous one. The classical limit requires further hypotheses: the mean over small intervals, the interaction with the environment and packets narrow compared with the scale of the forces.
 
 ```figura nome=limite momento=3
 The position of an oscillator at the fortieth level, compared with the classical one.

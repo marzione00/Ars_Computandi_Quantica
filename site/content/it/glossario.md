@@ -255,7 +255,7 @@ Il passaggio dal terzo al secondo livello dell’idrogeno, e la luce che ne deri
 rinvii: fisica/05-quanti#programma | fisica/10-ritorno#limite | fisica/10-ritorno#rivoluzione
 vedi: modello-bohr | decoerenza
 
-Requisito, formulato da Bohr e così chiamato nel 1920, secondo il quale le previsioni quantistiche devono accordarsi con quelle classiche per numeri quantici elevati. Servì come guida alla costruzione della nuova meccanica. In una forma generale chiede a ogni teoria di spiegare il successo della precedente nel dominio in cui questa era confermata. Il limite classico richiede ipotesi ulteriori: la media su intervalli piccoli, l’interazione con l’ambiente e pacchetti stretti rispetto alla scala delle forze.
+Regola formulata da Bohr, e così chiamata nel 1920, che a ogni passaggio consentito fra due stati stazionari fa corrispondere una componente armonica del moto classico. Bohr la considerava una legge della teoria quantistica, valida per ogni numero quantico, della quale l’accordo con la fisica classica per numeri elevati è una conseguenza. I manuali chiamano spesso con lo stesso nome il solo accordo, o il requisito generale che una teoria spieghi il successo della precedente. Il limite classico richiede ipotesi ulteriori: la media su intervalli piccoli, l’interazione con l’ambiente e pacchetti stretti rispetto alla scala delle forze.
 
 ```figura nome=limite momento=3
 La posizione di un oscillatore al quarantesimo livello, confrontata con quella classica.

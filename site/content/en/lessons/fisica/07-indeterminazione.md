@@ -62,7 +62,7 @@ with the equality sign when the second system is in a pure state.
 The contrast of the fringes and the distinguishability of the paths for three traces of different sharpness.
 ```
 
-William Wootters and Wojciech Zurek gave a first quantitative version of it in 1979; the form (3) was obtained in 1995 by Gregg Jaeger, Abner Shimony and Lev Vaidman, and in 1996 by Berthold-Georg Englert. It turns a principle, stated in terms of all or nothing, into a law that admits intermediate degrees.
+William Wootters and Wojciech Zurek gave a first quantitative version of it in 1979, and Daniel Greenberger and Allaine Yasin obtained in 1988 a related inequality, which concerns the possibility of predicting the path without any trace; the form (3) was obtained in 1995 by Gregg Jaeger, Abner Shimony and Lev Vaidman, and in 1996 by Berthold-Georg Englert. It turns a principle, stated in terms of all or nothing, into a law that admits intermediate degrees.
 
 The program verifies a case of it. The qubit `q` represents the path and the qubit `m` the trace. A controlled rotation takes `m` from $\ket{0}$ to a state that has with it scalar product 3/5; one expects $V = 3/5$ and $D = 4/5$.
 

@@ -62,7 +62,7 @@ con il segno di uguaglianza quando il secondo sistema si trova in uno stato puro
 Il contrasto delle frange e la distinguibilità dei cammini per tre tracce di diversa nettezza.
 ```
 
-William Wootters e Wojciech Zurek ne diedero nel 1979 una prima versione quantitativa; la forma (3) fu ottenuta nel 1995 da Gregg Jaeger, Abner Shimony e Lev Vaidman, e nel 1996 da Berthold-Georg Englert. Essa trasforma un principio, enunciato in termini di tutto o niente, in una legge che ammette gradi intermedi.
+William Wootters e Wojciech Zurek ne diedero nel 1979 una prima versione quantitativa, e Daniel Greenberger e Allaine Yasin ottennero nel 1988 una disuguaglianza affine, che riguarda la possibilità di prevedere il cammino senza alcuna traccia; la forma (3) fu ottenuta nel 1995 da Gregg Jaeger, Abner Shimony e Lev Vaidman, e nel 1996 da Berthold-Georg Englert. Essa trasforma un principio, enunciato in termini di tutto o niente, in una legge che ammette gradi intermedi.
 
 Il programma ne verifica un caso. Il qubit `q` rappresenta il cammino e il qubit `m` la traccia. Una rotazione controllata porta `m` da $\ket{0}$ a uno stato che ha con esso prodotto scalare 3/5; ci si attende $V = 3/5$ e $D = 4/5$.
 
