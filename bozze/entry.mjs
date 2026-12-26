@@ -13,6 +13,8 @@ import a7 from '/home/claude/acq/bozze/algebra/07-autovalori.md';
 import a8 from '/home/claude/acq/bozze/algebra/08-esponenziale.md';
 import a9 from '/home/claude/acq/bozze/algebra/09-tensori.md';
 import a10 from '/home/claude/acq/bozze/algebra/10-densita.md';
+import a11 from '/home/claude/acq/bozze/algebra/11-gruppi.md';
+import a12 from '/home/claude/acq/bozze/algebra/12-bit.md';
 import m1 from '/home/claude/acq/bozze/meccanica/01-stato.md';
 import m2 from '/home/claude/acq/bozze/meccanica/02-onde.md';
 import m3 from '/home/claude/acq/bozze/meccanica/03-ottica.md';
@@ -24,9 +26,33 @@ import m8 from '/home/claude/acq/bozze/meccanica/08-oscillatore.md';
 import m9 from '/home/claude/acq/bozze/meccanica/09-postulati.md';
 import m10 from '/home/claude/acq/bozze/meccanica/10-spin.md';
 const LESSONS = Object.fromEntries(
-  Object.entries({ a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, m1, m2, m3, m4, m5, m6, m7, m8, m9, m10 }).map(
-    ([key, text]) => [key, [`${key[0] === 'a' ? 'Algebra' : 'Meccanica'} · Lezione ${key.slice(1)}`, text]],
-  ),
+  Object.entries({
+    a1,
+    a2,
+    a3,
+    a4,
+    a5,
+    a6,
+    a7,
+    a8,
+    a9,
+    a10,
+    a11,
+    a12,
+    m1,
+    m2,
+    m3,
+    m4,
+    m5,
+    m6,
+    m7,
+    m8,
+    m9,
+    m10,
+  }).map(([key, text]) => [
+    key,
+    [`${key[0] === 'a' ? 'Algebra' : 'Meccanica'} · Lezione ${key.slice(1)}`, text],
+  ]),
 );
 const wanted = () => (Object.hasOwn(LESSONS, location.hash.slice(1)) ? location.hash.slice(1) : 'a1');
 class Draft extends Study {

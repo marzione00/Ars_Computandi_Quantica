@@ -62,6 +62,7 @@ const GREEK = {
   ne: '≠',
   sim: '∼',
   equiv: '≡',
+  cong: '≅',
   propto: '∝',
   ll: '≪',
   gg: '≫',
@@ -119,7 +120,9 @@ const bold = letter => {
   const [first, start] = code > 900 ? [0x3b1, 0x1d6c2] : code > 96 ? [97, 0x1d41a] : [65, 0x1d400];
   return String.fromCodePoint(start + code - first);
 };
-const NAMED = new Set('log ln exp sin cos tan sinh cosh max min lim det Pr arg sup inf'.split(' '));
+/** The letters of the sets of numbers. */
+const DOUBLE = { C: 'ℂ', F: '𝔽', N: 'ℕ', Q: 'ℚ', R: 'ℝ', Z: 'ℤ' };
+const NAMED = new Set('log ln exp sin cos tan sinh cosh max min lim det dim gcd Pr arg sup inf'.split(' '));
 export function mathMarkup(tex) {
   if (typeof tex !== 'string' || tex.length > 1000) return '<code>' + escapeHTML(tex) + '</code>';
   let i = 0;
@@ -182,11 +185,18 @@ export function mathMarkup(tex) {
         );
       if (cmd === 'bmod') return '<mo lspace="0.35em" rspace="0.35em">mod</mo>';
       if (cmd === 'pmod')
-        return '<mrow><mtext>\u2003(mod </mtext>' + group(depth + 1) + '<mo stretchy="false">)</mo></mrow>';
+        return (
+          '<mrow><mtext>\u2003(mod\u00a0</mtext>' + group(depth + 1) + '<mo stretchy="false">)</mo></mrow>'
+        );
       if (cmd === 'mathbf' || cmd === 'boldsymbol')
         return group(depth + 1).replace(
           /<mi>([A-Za-zα-ω])<\/mi>/g,
           (_, letter) => `<mi>${bold(letter)}</mi>`,
+        );
+      if (cmd === 'mathbb')
+        return group(depth + 1).replace(
+          /<mi>([A-Z])<\/mi>/g,
+          (_, letter) => `<mi>${DOUBLE[letter] ?? letter}</mi>`,
         );
       if (cmd === 'pmatrix') return matrix(depth + 1);
       if (cmd === 'frac') return '<mfrac>' + group(depth + 1) + group(depth + 1) + '</mfrac>';
@@ -204,7 +214,7 @@ export function mathMarkup(tex) {
         const after = /[\w})]\s*$/.test(tex.slice(0, i - cmd.length - 1));
         return `<mo lspace="${after ? '0.16em' : '0'}" rspace="0.16em">${cmd}</mo>`;
       }
-      if (['mathcal', 'mathbb', 'mathit', 'mathsf', 'displaystyle', 'textstyle'].includes(cmd))
+      if (['mathcal', 'mathit', 'mathsf', 'displaystyle', 'textstyle'].includes(cmd))
         return cmd.endsWith('style') ? '<mspace width="0"/>' : group(depth + 1);
       if (Object.hasOwn(GREEK, cmd)) {
         const tag = LETTER.test(GREEK[cmd]) ? 'mi' : 'mo';

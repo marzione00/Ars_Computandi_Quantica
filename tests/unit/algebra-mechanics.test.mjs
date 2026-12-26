@@ -15,6 +15,9 @@ import {
   turn,
 } from '../../site/assets/figures/algebra/mappings.mjs';
 import { about, compared, compose, distance, stepped } from '../../site/assets/figures/algebra/rotations.mjs';
+import { eliminated, orthogonal, parity, SYSTEM } from '../../site/assets/figures/algebra/bits.mjs';
+import { characters, cosets, gcd, orbit, roots, units } from '../../site/assets/figures/algebra/groups.mjs';
+import { closest, solved } from '../../site/assets/lab/experiments/noise.mjs';
 import { chord, INSIDE, reduced, WHOLE } from '../../site/assets/figures/algebra/mixtures.mjs';
 import {
   BEST,
@@ -482,6 +485,7 @@ test('postulati e spin: terne, misure ripetute, risonanza', () => {
   near(passage(Math.PI, Math.sqrt(3)), 0);
   near(joined(2 * Math.PI), 0);
   near(joined(4 * Math.PI), 1);
+  assert.match(mathMarkup('\\mathbb{Z}_N \\pmod{N}'), /ℤ.*mod\u00a0/u);
   assert.match(mathMarkup('\\mathbf{B}\\boldsymbol{\\sigma}'), /\u{1d401}.*\u{1d6d4}/u);
 });
 test('sistemi composti: prodotti, Schmidt, ranghi e immagini', () => {
@@ -555,4 +559,94 @@ test('matrici densità: corde, traccia parziale, misure a distanza', () => {
           value,
         ),
       );
+});
+test('gruppi: ordini, classi laterali, radici di 1, caratteri', () => {
+  assert.deepEqual(orbit(2, 21), [1, 2, 4, 8, 16, 11]);
+  assert.deepEqual(orbit(2, 21, 5), [5, 10, 20, 19, 17, 13]);
+  assert.deepEqual(roots(21), [1, 8, 13, 20]);
+  for (let n = 3; n <= 60; n++)
+    for (const a of units(n)) {
+      const list = cosets(a, n);
+      assert.equal(list.flat().length, units(n).length);
+      assert.ok(list.every(cycle => cycle.length === list[0].length));
+    }
+  for (const list of [
+    [0, 4],
+    [1, 5],
+  ])
+    characters(list, 8).forEach((p, k) => near(p, k % 2 ? 0 : 0.25));
+  characters([1, 3, 5, 7], 8).forEach((p, k) => near(p, k % 4 ? 0 : 0.5));
+  // The choices that lead to the factors: more than half of them for every product of two odd primes.
+  const primes = [3, 5, 7, 11, 13, 17, 19, 23];
+  const good = {};
+  for (const p of primes)
+    for (const q of primes.filter(other => other > p)) {
+      const n = p * q;
+      const found = units(n).filter(a => {
+        const powers = orbit(a, n);
+        return powers.length % 2 === 0 && powers[powers.length / 2] !== n - 1;
+      });
+      good[n] = found.length;
+      assert.ok(2 * found.length >= units(n).length, String(n));
+    }
+  assert.deepEqual([good[21], good[15]], [6, 6]);
+  // The exercises: the key 23, the message 12 sent three times.
+  for (let m = 0; m < 187; m++) {
+    const power = e => Array.from({ length: e }).reduce(x => (x * m) % 187, 1);
+    const cipher = power(7);
+    assert.equal(
+      Array.from({ length: 23 }).reduce(x => (x * cipher) % 187, 1),
+      m,
+    );
+  }
+  assert.deepEqual(
+    [55, 391, 1189].map(n => 1728 % n),
+    [23, 164, 539],
+  );
+  assert.equal(gcd(55, 391) * gcd(55, 1189) * gcd(391, 1189), 1);
+});
+test('bit: eliminazione, ortogonali, codice di Hamming, sistemi con errori', () => {
+  const stages = eliminated(SYSTEM, 4);
+  assert.deepEqual(stages.at(-1).matrix, [
+    [1, 0, 1, 0, 1],
+    [0, 1, 1, 0, 1],
+    [0, 0, 0, 1, 1],
+    [0, 0, 0, 0, 0],
+  ]);
+  const solutions = Array.from({ length: 16 }, (_, x) => x).filter(x =>
+    SYSTEM.every(line => parity(parseInt(line.slice(0, 4).join(''), 2), x) === line[4]),
+  );
+  assert.deepEqual(solutions, [0b0011, 0b1101]);
+  assert.deepEqual(orthogonal([0, 6], 3), [0, 1, 6, 7]);
+  assert.deepEqual(orthogonal([0, 7], 3), [0, 3, 5, 6]);
+  // The code with seven bits: 16 words at distance 3, balls that fill the space, the orthogonal one inside it.
+  const checks = [0b0001111, 0b0110011, 0b1010101];
+  const words = orthogonal(checks, 7);
+  assert.equal(words.length, 16);
+  const ones = x => [...x.toString(2)].filter(bit => bit === '1').length;
+  assert.equal(Math.min(...words.filter(Boolean).map(ones)), 3);
+  assert.equal(
+    new Set(words.flatMap(x => [x, ...Array.from({ length: 7 }, (_, i) => x ^ (1 << i))])).size,
+    128,
+  );
+  assert.ok(checks.every(row => words.includes(row)));
+  // Systems made with a fixed sequence of numbers between 0 and 1.
+  let seed = 7;
+  const next = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
+  const trials = 300;
+  let [straight, searched] = [0, 0];
+  for (let i = 0; i < trials; i++) {
+    const secret = 1 + Math.floor(next() * 1023);
+    const make = share =>
+      Array.from({ length: 40 }, () => {
+        const row = 1 + Math.floor(next() * 1023);
+        return { row, term: parity(row, secret) ^ Number(next() < share) };
+      });
+    assert.equal(solved(make(0), 10), secret);
+    const wrong = make(0.05);
+    if (solved(wrong, 10) === secret) straight++;
+    if (closest(wrong, 10).value === secret) searched++;
+  }
+  near(straight / trials, 0.95 ** 10, 0.09);
+  assert.ok(searched / trials > 0.97, String(searched / trials));
 });

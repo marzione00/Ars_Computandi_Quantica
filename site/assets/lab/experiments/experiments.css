@@ -99,11 +99,17 @@
 .plot .curve.other {
   stroke: var(--second);
 }
+.plot .curve.thin {
+  stroke-width: 1.4;
+}
 .plot .dot {
   fill: var(--accent);
 }
 .plot .dot.other {
   fill: var(--second);
+}
+.plot .dot.rest {
+  fill: var(--muted);
 }
 .plot.square {
   max-width: 460px;
@@ -130,6 +136,15 @@
 }
 .plot .point {
   fill: var(--accent);
+}
+.plot .point.term {
+  fill: var(--second);
+}
+.plot .point.none {
+  fill: var(--line-2);
+}
+.plot .point.wrong {
+  fill: var(--red);
 }
 .plot .axis,
 .plot .grid {
