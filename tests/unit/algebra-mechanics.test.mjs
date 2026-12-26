@@ -4,10 +4,21 @@ import assert from 'node:assert/strict';
 import { lowest } from '../../site/assets/common/eigen.mjs';
 import { coordinates, single } from '../../site/assets/figures/algebra/bases.mjs';
 import { partial as powers } from '../../site/assets/figures/algebra/complex.mjs';
+import { bins, inside, smeared, wave } from '../../site/assets/figures/algebra/functions.mjs';
 import { missing, partial, transform, twins } from '../../site/assets/figures/algebra/harmonics.mjs';
+import {
+  apply as move,
+  determinant,
+  mirror,
+  multiply,
+  reflected,
+  turn,
+} from '../../site/assets/figures/algebra/mappings.mjs';
 import { perpendicular, squares } from '../../site/assets/figures/algebra/projections.mjs';
+import { behind, cloud, spread } from '../../site/assets/figures/mechanics/packets.mjs';
 import { area, carried, motion, potential } from '../../site/assets/figures/mechanics/phase.mjs';
 import { arrivals, chain, delay, phases, quickest } from '../../site/assets/figures/mechanics/rays.mjs';
+import { FALL, falling, flow } from '../../site/assets/figures/mechanics/schroedinger.mjs';
 import { group, plucked, returning } from '../../site/assets/figures/mechanics/waves.mjs';
 import { MODES, position } from '../../site/assets/figures/algebra/beads.mjs';
 import { after } from '../../site/assets/figures/algebra/chain.mjs';
@@ -18,6 +29,7 @@ import { density, mean, sampled } from '../../site/assets/figures/mechanics/box.
 import { moved } from '../../site/assets/figures/mechanics/wells.mjs';
 import { apply, spectrum } from '../../site/assets/lab/experiments/eigenvectors.mjs';
 import { left, SHAPES, sum } from '../../site/assets/lab/experiments/harmonics.mjs';
+import { packet, widthAt } from '../../site/assets/lab/experiments/packets.mjs';
 import { leftmost, onRight, solve } from '../../site/assets/lab/experiments/wells.mjs';
 
 const near = (a, b, error = 1e-9) => assert.ok(Math.abs(a - b) <= error, `${a} invece di ${b}`);
@@ -189,4 +201,71 @@ test('meccanica: energia, area, onde, raggi e tempi di arrivo', () => {
   const { time } = arrivals();
   near(time.get('5,7'), 5);
   near(time.get('6,7'), 7);
+});
+test('applicazioni lineari e spazi di funzioni', () => {
+  // Two mirrors make a turn of twice the angle between their axes; in the other order the turn is the opposite.
+  const [a, b] = [0, Math.PI / 8];
+  const both = multiply(mirror(b), mirror(a));
+  both.flat().forEach((v, i) => near(v, turn(Math.PI / 4).flat()[i]));
+  near(determinant(mirror(b)), -1);
+  const [start, , end] = reflected(0.7, [a, b]);
+  const image = move(both, [Math.cos(start), Math.sin(start)]);
+  near(Math.atan2(image[1], image[0]), end);
+  near(
+    determinant([
+      [1.2, 0.6],
+      [0.8, 0.4],
+    ]),
+    0,
+  );
+  near(
+    integral(x => wave(x) ** 2, 0, 1),
+    1,
+    1e-6,
+  );
+  for (const count of [8, 16, 64]) near(bins(count).reduce((sum, v) => sum + v, 0) / count, 1, 1e-5);
+  near(
+    inside,
+    integral(x => wave(x) ** 2, 0.1, 0.4),
+    1e-6,
+  );
+  // The mean with a narrow bell tends to the value in the middle.
+  near(smeared(0.05), 0.5 + 4 * 0.05 ** 2, 1e-4);
+  // The derivative and the product by the variable, on polynomials of degree less than n: the trace of their commutator.
+  const n = 6;
+  const degree = Array.from({ length: n }, (_, k) => (k < n - 1 ? k + 1 : 0) - k);
+  assert.deepEqual(degree, [1, 1, 1, 1, 1, -(n - 1)]);
+});
+test('equazione di Schrödinger: continuità, caduta, pacchetto libero, fenditura', () => {
+  // The density of the figure changes as the current requires: the period is 2π/(3π²/2).
+  const omega = (3 * Math.PI ** 2) / 2;
+  const [x, share, h] = [0.37, 0.18, 1e-4];
+  const inTime = (flow(x, share + h)[0] - flow(x, share - h)[0]) / ((4 * Math.PI * h) / omega);
+  const inSpace = (flow(x + h, share)[1] - flow(x - h, share)[1]) / (2 * h);
+  near(inTime + inSpace, 0, 1e-4);
+  near(flow(0, share)[1], 0);
+  near(falling(4 / 3).middle, FALL.speed * (4 / 3) * 0.5);
+  near(falling(5).width, spread(FALL.width, 5));
+  near(spread(1, 6), spread(3, 6));
+  for (const time of [0, 1.5, 4]) near(area(cloud(time)), Math.PI / 2, 1e-2);
+  near(behind(4, 0.25), 0);
+  // The packet of the experiment obeys iψ' = −(ħ/2m)ψ″, with ħ/m in nm²/fs, and keeps its norm.
+  const set = { width: 1.3, number: 2 };
+  const value = (place, time) => {
+    const [re, , im] = packet(set, place, time);
+    return [re, im];
+  };
+  const [place, time, d] = [6, 20, 1e-3];
+  const later = value(place, time + d).map((v, i) => (v - value(place, time - d)[i]) / (2 * d));
+  const bent = value(place, time).map(
+    (v, i) => (value(place + d, time)[i] - 2 * v + value(place - d, time)[i]) / d ** 2,
+  );
+  near(later[0], (-0.1157676 / 2) * bent[1], 1e-6);
+  near(later[1], (0.1157676 / 2) * bent[0], 1e-6);
+  near(
+    integral(x => packet(set, x, 20)[1], -40, 60),
+    1,
+    1e-6,
+  );
+  near(widthAt(1, 17.276), Math.SQRT2, 1e-4);
 });

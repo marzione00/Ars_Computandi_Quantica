@@ -50,7 +50,7 @@ Ogni addendo è una freccia di lunghezza 1, e la somma si ottiene disponendole u
 La somma (4) per 121 percorsi che attraversano la superficie in punti equidistanti. In ambra i percorsi vicini a quello di tempo minimo.
 ```
 
-Ogni percorso dà quindi il proprio contributo, e il raggio è la regione nella quale i contributi si rinforzano; l’ipotesi di una scelta anticipata diventa superflua. Quanto più breve è il periodo, tanto più sottile è la regione, e l’ottica geometrica ne è il limite. Richard Feynman estese il ragionamento agli elettroni in un lavoro del 1948, fondando una formulazione della meccanica quantistica nella quale l’ampiezza di un processo è la somma, su tutte le storie possibili, di frecce la cui fase è l’azione divisa per $\hbar$. La somma sui cammini di un circuito quantistico, incontrata nel modulo 1, ne è la versione discreta.
+Ogni percorso dà quindi il proprio contributo, e il raggio è la regione nella quale i contributi si rinforzano; l’ipotesi di una scelta anticipata diventa superflua. Quanto più breve è il periodo, tanto più sottile è la regione, e l’ottica geometrica ne è il limite. Richard Feynman estese il ragionamento agli elettroni in un lavoro del 1948, fondando una formulazione della meccanica quantistica nella quale l’ampiezza di un processo è la somma, su tutte le storie possibili, di frecce la cui fase è l’azione divisa per $\hbar$. La somma sui cammini di un circuito quantistico, che il modulo 1 introdurrà, ne è la versione discreta.
 
 ## Dalla luce ai corpi {#maupertuis}
 

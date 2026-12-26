@@ -154,19 +154,20 @@ export class Scene {
     const [cx, cy] = this.at(centre);
     return this.add(new Part(this, 'solid ball', svg('circle', { class: 'top', cx, cy, r }))).colour(colour);
   }
-  /** A base with its grid, on which the rest stands. */
-  board([w, d], step = 40) {
-    this.box([0, 0, -8], [w, d, 8], 'board');
+  /** A base with its grid, on which the rest stands; from: its corner, when it is not the origin. */
+  board([w, d], step = 40, from = [0, 0]) {
+    const [x0, y0] = from;
+    this.box([x0, y0, -8], [w, d, 8], 'board');
     const grid = [];
     for (let x = step; x < w; x += step)
       grid.push([
-        [x, 0],
-        [x, d],
+        [x0 + x, y0],
+        [x0 + x, y0 + d],
       ]);
     for (let y = step; y < d; y += step)
       grid.push([
-        [0, y],
-        [w, y],
+        [x0, y0 + y],
+        [x0 + w, y0 + y],
       ]);
     this.add(
       new Part(

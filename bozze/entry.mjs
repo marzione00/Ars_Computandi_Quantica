@@ -7,13 +7,17 @@ import a1 from '/home/claude/acq/bozze/algebra/01-complessi.md';
 import a2 from '/home/claude/acq/bozze/algebra/02-spazi-basi.md';
 import a3 from '/home/claude/acq/bozze/algebra/03-proiezioni.md';
 import a4 from '/home/claude/acq/bozze/algebra/04-fourier.md';
+import a5 from '/home/claude/acq/bozze/algebra/05-applicazioni.md';
+import a6 from '/home/claude/acq/bozze/algebra/06-funzioni.md';
 import a7 from '/home/claude/acq/bozze/algebra/07-autovalori.md';
 import m1 from '/home/claude/acq/bozze/meccanica/01-stato.md';
 import m2 from '/home/claude/acq/bozze/meccanica/02-onde.md';
 import m3 from '/home/claude/acq/bozze/meccanica/03-ottica.md';
+import m4 from '/home/claude/acq/bozze/meccanica/04-schroedinger.md';
+import m5 from '/home/claude/acq/bozze/meccanica/05-indeterminazione.md';
 import m7 from '/home/claude/acq/bozze/meccanica/07-buca.md';
 const LESSONS = Object.fromEntries(
-  Object.entries({ a1, a2, a3, a4, a7, m1, m2, m3, m7 }).map(([key, text]) => [
+  Object.entries({ a1, a2, a3, a4, a5, a6, a7, m1, m2, m3, m4, m5, m7 }).map(([key, text]) => [
     key,
     [`${key[0] === 'a' ? 'Algebra' : 'Meccanica'} · Lezione ${key[1]}`, text],
   ]),

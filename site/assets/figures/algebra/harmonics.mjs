@@ -66,7 +66,7 @@ export function shift() {
   const scene = new Scene(it`Una successione di otto valori che si sposta, e la sua trasformata`);
   const [gap, side, deep] = [38, 26, 250];
   scene.board([8 * gap + 24, 104]);
-  scene.box([0, 146, -8], [8 * gap + 24, deep - 126, 8], 'board');
+  scene.board([8 * gap + 24, deep - 126], 40, [0, 146]);
   const left = i => 24 + gap * i;
   const columns = SEQUENCE.map((_, x) => scene.column([left(x), 30, 0], [side, side], 'blue'));
   const heights = SEQUENCE.map((_, y) => scene.column([left(y), 166, 0], [side, side], 'amber'));

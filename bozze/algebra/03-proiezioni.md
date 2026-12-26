@@ -111,7 +111,7 @@ ry(-pi/6) q;
 1 1/2
 ```
 
-Due stati si possono distinguere con certezza soltanto se sono ortogonali. In tal caso esiste una base che li contiene entrambi, e la misura corrispondente dà sempre il risultato corretto. Se il prodotto scalare è diverso da zero, ogni direzione che escluda il primo stato attribuisce comunque una probabilità minore di 1 al riconoscimento del secondo. La crittografia quantistica del modulo 6 deriva da questa impossibilità la propria sicurezza.
+Due stati si possono distinguere con certezza soltanto se sono ortogonali. In tal caso esiste una base che li contiene entrambi, e la misura corrispondente dà sempre il risultato corretto. Se il prodotto scalare è diverso da zero, ogni direzione che escluda il primo stato attribuisce comunque una probabilità minore di 1 al riconoscimento del secondo. La crittografia quantistica del modulo 7 deriva da questa impossibilità la propria sicurezza.
 
 ## Il corrispettivo classico {#classico}
 

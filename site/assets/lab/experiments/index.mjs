@@ -4,6 +4,7 @@ export const EXPERIMENTS = {
   pendoli: () => import('./pendulums.mjs'),
   radiazione: () => import('./radiation.mjs'),
   forme: () => import('./harmonics.mjs'),
+  pacchetto: () => import('./packets.mjs'),
   autovettori: () => import('./eigenvectors.mjs'),
   buche: () => import('./wells.mjs'),
   bb84: () => import('./bb84.mjs'),
