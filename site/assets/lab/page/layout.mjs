@@ -1,0 +1,43 @@
+// The parts of the page: which one is seen on a narrow screen, the tabs, the wide drawing.
+import { $, tabs } from '../../common/dom.mjs';
+import { it } from '../../common/i18n.mjs';
+import { lab, module, state } from './state.mjs';
+import { pause, showStep } from './steps.mjs';
+
+const VIEWS = ['results', 'amplitudes', 'interference', 'spheres', 'matrix', 'bonds', 'experiment'];
+const PANELS = ['path', 'examples', 'guide'];
+
+/** On a narrow screen one part at a time: study, code or result. */
+export function area(name) {
+  $('lab').dataset.area = name;
+  for (const one of document.querySelectorAll('.areas-bar button'))
+    one.setAttribute('aria-pressed', String(one.dataset.area === name));
+}
+let chooseView;
+let choosePanel;
+export const showView = name => chooseView('view-' + name);
+export const showPanel = name => choosePanel('tab-' + name);
+
+function openView(id) {
+  state.view = id.replace('view-', '');
+  for (const name of VIEWS) $('panel-' + name).hidden = name !== state.view;
+  $('steps').hidden = state.view === 'experiment';
+  if (state.view === 'results') pause();
+  if (state.view !== 'experiment' && state.program) showStep(false);
+}
+function openPanel(id) {
+  for (const name of PANELS) $('panel-' + name).hidden = 'tab-' + name !== id;
+  if (id === 'tab-examples') lab.study.collection(module);
+}
+function widen() {
+  const wide = $('lab').dataset.wide !== 'true';
+  $('lab').dataset.wide = String(wide);
+  $('widen').textContent = wide ? it`Mostra le lezioni` : it`Allarga il disegno`;
+}
+export function connect() {
+  for (const one of document.querySelectorAll('.areas-bar button'))
+    one.onclick = () => area(one.dataset.area);
+  chooseView = tabs($('views'), openView);
+  choosePanel = tabs($('study-tabs'), openPanel);
+  $('widen').onclick = widen;
+}

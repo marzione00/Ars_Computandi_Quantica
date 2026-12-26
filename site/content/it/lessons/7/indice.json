@@ -1,0 +1,7 @@
+[
+  {"file":"01-bb84.md","titolo":"BB84: una chiave dalle basi","obiettivo":"Costruire bit condivisi e riconoscere un’intercettazione.","simbolo":"fotone","slide":10,"fonti":["Mermin, §6.2"]},
+  {"file":"02-superdensa.md","titolo":"Codifica superdensa","obiettivo":"Trasmettere due bit con un qubit e leggere il bilancio entropico.","simbolo":"busta","slide":46,"fonti":["Mermin, §6.4","Wilde, §§6.2, 11.4"]},
+  {"file":"03-teletrasporto.md","titolo":"Teletrasporto","obiettivo":"Trasferire uno stato ignoto con una coppia di Bell e due bit.","simbolo":"teletrasporto","fonti":["Mermin, §6.5","Wilde, §6.2"]},
+  {"file":"04-sindrome.md","titolo":"Leggere un errore senza leggere il dato","obiettivo":"Correggere un’inversione di bit con due parità.","simbolo":"scudo","slide":57,"fonti":["Mermin, §5.2"]},
+  {"file":"05-codici.md","titolo":"Codici a cinque, sette e nove qubit","obiettivo":"Proteggere un qubit da qualunque errore singolo.","simbolo":"codici","slide":76,"fonti":["Mermin, §§5.5–5.7, app. N"]}
+]

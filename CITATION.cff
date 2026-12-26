@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: Per citare Ars Computandi Quantica si possono usare questi dati.
+title: Ars Computandi Quantica
+abstract: Laboratorio di calcolo quantistico e post-quantum nel browser, con lezioni, esercizi e circuiti seguiti porta per porta.
+type: software
+authors:
+  - family-names: De Corato
+    given-names: Marzio
+version: 1.0.0
+date-released: 2026-12-26
+license: CC-BY-NC-SA-4.0
+url: https://marzione00.github.io/Ars_Computandi_Quantica/
+repository-code: https://github.com/marzione00/Ars_Computandi_Quantica

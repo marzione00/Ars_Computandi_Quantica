@@ -1,0 +1,152 @@
+"""Attacks against the published pages, in Chromium.
+
+Every scenario plays somebody who wants to run code in the page or to change what the site shows: a link, a program, a
+page that frames this one, a changed file, another site of the same origin. Nothing leaves the local server.
+"""
+
+import shutil
+import tempfile
+from pathlib import Path
+from urllib.parse import quote
+
+from playwright.sync_api import expect
+from served import SITE, chromium, ready, report, serve, watched
+
+PAGES = ('', 'crediti.html', 'lab.html', 'en/', 'en/credits.html', 'en/lab.html')
+TAKEN = 'window.__preso'
+HOSTILE = [
+    '__proto__',
+    'constructor',
+    'toString',
+    '../../sw.js',
+    '//esempio.invalid',
+    'javascript:window.__preso=1',
+    '<img src=x onerror=window.__preso=1>',
+    '%00',
+    '%E0%A4%A',
+    '9' * 400,
+    'x' * 5000,
+]
+
+
+def gate(context, base):
+    """No text becomes code or markup, on any page."""
+    for name in PAGES:
+        page = context.new_page()
+        page.goto(base + name)
+        page.wait_for_timeout(300)
+        # In a task of the page: the evaluations of the test itself are exempt from the policy.
+        accepted = page.evaluate("""() => new Promise(yes => setTimeout(() => {
+          const tries = {
+            markup: () => document.body.insertAdjacentHTML('beforeend', '<img src=x onerror="window.__preso=1">'),
+            inner: () => { document.createElement('div').innerHTML = '<b>1</b>'; },
+            script: () => { document.createElement('script').textContent = 'window.__preso=2'; },
+            remote: () => { document.createElement('script').src = 'data:text/javascript,window.__preso=3'; },
+            evaluated: () => (0, eval)('window.__preso=4'),
+            built: () => new Function('window.__preso=5')(),
+            timer: () => setTimeout('window.__preso=6', 0),
+            worker: () => new Worker('data:text/javascript,1'),
+            blob: () => new Worker(URL.createObjectURL(new Blob(['1']))),
+            own: () => new Worker(new URL('assets/common/theme.js', location.href)),
+            policy: () => trustedTypes.createPolicy('altra', { createHTML: text => text }),
+            again: () => trustedTypes.createPolicy('default', { createHTML: text => text }),
+          };
+          yes(Object.keys(tries).filter(name => { try { tries[name](); return true; } catch { return false; } }));
+        }))""")
+        assert not accepted, (name, accepted)
+        page.wait_for_timeout(150)
+        assert page.evaluate(TAKEN) is None, name
+        page.close()
+    report('testo: marcatura, script, valutazione, worker e nuove regole rifiutati in ogni pagina')
+
+
+def links(context, base):
+    """The address of a page is data, whatever it contains."""
+    for value in HOSTILE:
+        for where in (
+            'modulo={}',
+            'modulo=1&lezione={}',
+            'modulo=1&sezione={}',
+            'modulo=1&esperimento={}',
+            'modulo=1#{}',
+        ):
+            page = context.new_page()
+            page.on('dialog', lambda dialog: (_ for _ in ()).throw(AssertionError('finestra')))
+            page.goto(base + 'lab.html?' + where.format(value))
+            page.wait_for_selector('html[data-ready=true]', timeout=15000)
+            assert page.evaluate(TAKEN) is None and page.url.startswith(base), (where, value)
+            assert page.locator('#panel-path h2').count(), (where, value)
+            page.close()
+    report(f'collegamenti: {len(HOSTILE)} valori ostili in cinque posizioni')
+
+
+def programs(context, base):
+    """A program received with a link is shown and not run; what it contains stays text, and it ends in any case."""
+    page = watched(context, base)
+    hostile = 'qubit[2] q;\n// <img src=x onerror=window.__preso=1>\nh q;\n"<svg onload=window.__preso=1>"\n'
+    ready(page, base + 'lab.html?modulo=1#' + quote(hostile, safe=''))
+    assert page.locator('textarea').input_value().startswith('qubit[2] q;')
+    assert not page.locator('.paint img, .paint svg').count()
+    heavy = [
+        'qubit q;\n' + 'for int i in [0:9] {' * 12 + 'x q;' + '}' * 12,
+        'qubit q;\nrx(' + '-' * 15000 + '1) q;',
+        'qubit[12] q;\nbit[12] c;\nh q;\nc = measure q;\nh q;\n',
+        'qubit[999999999] q;',
+        'qubit[12] q;\nfor int i in [1:200] { h q; }\n',
+    ]
+    for text in heavy:
+        page.locator('textarea').fill(text)
+        page.click('#run')
+        page.wait_for_timeout(100)
+        assert page.evaluate('1 + 1', None) == 2
+        assert page.locator('#status').inner_text(), text[:40]
+    assert page.evaluate(TAKEN) is None
+    assert not page.wrong, page.wrong
+    page.close()
+    report('programmi: testo ostile inerte, calcoli senza misura fermati con un messaggio')
+
+
+def frames(context, base):
+    """The laboratory refuses to work inside another page."""
+    with tempfile.TemporaryDirectory() as temp:
+        (Path(temp) / 'index.html').write_text(
+            f'<iframe src="{base}lab.html" width="900" height="700"></iframe>'
+        )
+        with serve(temp) as other:
+            page = context.new_page()
+            page.goto(other)
+            frame = page.frame_locator('iframe')
+            expect(frame.locator('body')).to_have_text('Apri il laboratorio in una scheda propria.')
+            page.close()
+    report('cornici: dentro un’altra pagina il laboratorio non si avvia')
+
+
+def changed(context):
+    """A script that is not the one of the release does not start."""
+    with tempfile.TemporaryDirectory() as temp:
+        copy = Path(temp) / 'site'
+        shutil.copytree(SITE, copy)
+        target = copy / 'assets/lab/page/main.mjs'
+        target.write_text('window.__preso = 1;\n' + target.read_text())
+        with serve(copy) as base:
+            page = context.new_page()
+            page.goto(base + 'lab.html')
+            page.wait_for_timeout(600)
+            assert page.evaluate(TAKEN) is None
+            assert page.locator('html[data-ready=true]').count() == 0
+            page.close()
+    report('integrità: uno script modificato viene rifiutato dal browser')
+
+
+def main():
+    with serve() as base, chromium() as context:
+        gate(context, base)
+        links(context, base)
+        programs(context, base)
+        frames(context, base)
+        changed(context)
+    print('SUPERATA: attacks')
+
+
+if __name__ == '__main__':
+    main()

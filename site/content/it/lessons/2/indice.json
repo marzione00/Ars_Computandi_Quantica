@@ -1,0 +1,5 @@
+[
+  {"file":"01-vettori.md","titolo":"Lo stato come vettore","obiettivo":"Passare dalla notazione di Dirac alla lista delle ampiezze.","simbolo":"vettori","slide":319,"fonti":["Mermin, app. A"]},
+  {"file":"02-porte.md","titolo":"Una porta è una matrice","obiettivo":"Leggere una matrice unitaria per colonne e comporre due porte.","simbolo":"matrice","slide":354,"fonti":["Mermin, §§1.3, 1.6"]},
+  {"file":"03-tensore.md","titolo":"Stati prodotto e stati entangled","obiettivo":"Riconoscere uno stato che non si divide in parti.","simbolo":"legami","slide":449,"fonti":["Mermin, §1.5","Wilde, §3.6"]}
+]

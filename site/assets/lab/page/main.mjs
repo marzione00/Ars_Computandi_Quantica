@@ -1,0 +1,91 @@
+// The page of the laboratory. It connects the parts and opens the place that the address asks for.
+import { $, el } from '../../common/dom.mjs';
+import { both, it } from '../../common/i18n.mjs';
+import { offline } from '../../common/offline.mjs';
+import { themeButton } from '../../common/theme-button.mjs';
+import { Study } from '../lessons/study.mjs';
+import { MODULES } from '../modules.mjs';
+import { Editor } from './editor.mjs';
+import { openExperiment } from './experiment.mjs';
+import { showGuide } from './guide.mjs';
+import { area, connect as connectLayout, showPanel } from './layout.mjs';
+import { connect as connectRun, edited, openProgram, run } from './run.mjs';
+import { connect as connectSharing, sharedProgram } from './sharing.mjs';
+import { asked, lab, module, state } from './state.mjs';
+import { connect as connectSteps } from './steps.mjs';
+
+const BLANK = it`// Prepara due qubit legati e li legge. Cambia il programma e premi Esegui.\n\n// Due qubit, che partono da 0.\nqubit[2] q;\n// Due bit per i risultati.\nbit[2] c;\n\n// Mette q[1] in una sovrapposizione.\nh q[1];\n// Lega q[0] a q[1].\ncx q[1], q[0];\n// Legge entrambi.\nc = measure q;\n`;
+
+function header() {
+  $('title').textContent = module.title;
+  document.title = module.title + ' · Ars Computandi Quantica';
+  const link = one =>
+    el(
+      'a',
+      {
+        href: `lab.html?${both('modulo', 'module')}=${one.number}`,
+        'aria-current': one === module && 'page',
+      },
+      one.name,
+    );
+  $('modules').append(...MODULES.map(link));
+  themeButton($('theme'));
+}
+/** The address follows the open lesson, and so does the link to the same page in the other language. */
+function address(lesson) {
+  const next = new URLSearchParams({ [both('modulo', 'module')]: module.number });
+  if (lesson) next.set(both('lezione', 'lesson'), lesson.file.replace('.md', ''));
+  history.replaceState(null, '', '?' + next);
+  otherLanguage();
+}
+function otherLanguage() {
+  const link = $('tongue');
+  link.href = link.href.split('?')[0] + location.search;
+}
+function createParts() {
+  lab.editor = new Editor($('editor-host'), { change: edited, run });
+  lab.study = new Study({
+    host: $('panel-path'),
+    examples: $('panel-examples'),
+    module,
+    address,
+    openProgram,
+    openExperiment,
+    text: () => lab.editor.text,
+    openExercise: exercise => {
+      state.exercise = exercise;
+      $('check').hidden = !exercise;
+    },
+  });
+}
+async function openPlace() {
+  const lesson = asked('lezione', 'lesson');
+  const section = asked('sezione', 'section');
+  await lab.study.index();
+  openProgram(sharedProgram() || BLANK);
+  if (lesson && !location.hash) await lab.study.open(lesson, false);
+  if (section === 'esempi') showPanel('examples');
+  if (section === 'guida') showPanel('guide');
+  const experiment = asked('esperimento', 'experiment');
+  if (experiment) await openExperiment(experiment);
+}
+async function start() {
+  header();
+  for (const connect of [connectLayout, connectRun, connectSteps, connectSharing]) connect();
+  createParts();
+  otherLanguage();
+  showPanel('path');
+  const insert = text => {
+    lab.editor.insert(text);
+    area('code');
+  };
+  await Promise.all([showGuide($('panel-guide'), insert), openPlace()]);
+  document.documentElement.dataset.ready = 'true';
+  await offline();
+}
+
+if (window.top !== window.self) {
+  document.body.replaceChildren(it`Apri il laboratorio in una scheda propria.`);
+  throw Error(it`Il laboratorio non si apre dentro un’altra pagina.`);
+}
+await start();

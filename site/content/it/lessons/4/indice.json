@@ -1,0 +1,4 @@
+[
+  {"file":"01-bernstein.md","titolo":"Bernstein–Vazirani","obiettivo":"Leggere una stringa segreta con una sola interrogazione.","simbolo":"nascosta","slide":3,"fonti":["Mermin, §2.4"]},
+  {"file":"02-simon.md","titolo":"Simon","obiettivo":"Ricavare un periodo nascosto da equazioni modulo 2.","simbolo":"coppie","slide":60,"fonti":["Mermin, §2.5, app. G"]}
+]

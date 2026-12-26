@@ -1,0 +1,186 @@
+"""The laboratory as a user works in it: lessons, editor, results, steps, views, exercises, experiments, links."""
+
+import json
+import re
+
+from playwright.sync_api import expect
+from served import EXPERIMENTS, MODULES, SITE, chromium, ready, report, serve, watched
+
+VIEWS = ['amplitudes', 'interference', 'spheres', 'matrix', 'bonds']
+
+
+def entry(page, base):
+    page.goto(base)
+    expect(page.locator('#scelta > li')).to_have_count(8)
+    expect(page.locator('#scelta figure > svg')).to_have_count(8)
+    page.click('#scelta li:nth-child(3) h2 a')
+    expect(page.locator('#title')).to_have_text('Dal qubit al programma')
+    report('pagina di ingresso: otto moduli, un disegno per ciascuno, il collegamento apre il laboratorio')
+
+
+def lessons(page, base):
+    """Every lesson opens, every drawing appears, every example runs and can be followed to its end."""
+    count = 0
+    for module in MODULES:
+        for lesson in json.loads((SITE / f'content/it/lessons/{module}/indice.json').read_text()):
+            name = lesson['file'].removesuffix('.md')
+            ready(page, f'{base}lab.html?modulo={module}&lezione={name}')
+            expect(page.locator('.lesson-head h2')).to_have_text(lesson['titolo'])
+            assert not page.locator('#panel-path .prose code', has_text='\\').count(), name
+            for example in page.locator('#panel-path .example').all():
+                expect(example.locator('.strip svg').first).to_be_visible()
+                example.get_by_role('button', name='Esegui').click()
+                expect(page.locator('#status')).to_contain_text('Eseguito')
+                assert page.locator('#panel-results').inner_text().strip(), name
+                count += 1
+    report(f'lezioni: tutte aperte, {count} programmi eseguiti dalla pagina')
+
+
+def examples(page, base):
+    count = 0
+    for module in MODULES:
+        ready(page, f'{base}lab.html?modulo={module}&sezione=esempi')
+        for example in page.locator('#panel-examples .example').all():
+            example.get_by_role('button', name='Esegui').click()
+            expect(page.locator('#status')).to_contain_text('Eseguito')
+            count += 1
+    report(f'esempi: {count} programmi eseguiti dalla raccolta')
+
+
+def steps(page, base):
+    ready(page, f'{base}lab.html?modulo=7&lezione=03-teletrasporto')
+    total = int(re.search(r'di (\d+)', page.locator('#status').inner_text())[1])
+    for view in VIEWS:
+        page.click('#view-' + view)
+        if page.locator('#first').is_enabled():
+            page.click('#first')
+        for step in range(1, total + 1):
+            page.click('#step')
+            expect(page.locator('#status')).to_contain_text(f'Passo {step} di {total}')
+            assert page.locator('#panel-' + view).inner_text().strip(), (view, step)
+        expect(page.locator('#step')).to_be_disabled()
+        page.click('#back')
+        expect(page.locator('#status')).to_contain_text(f'Passo {total - 1} di {total}')
+    report(f'passi: {total} operazioni seguite in {len(VIEWS)} viste')
+    # The other outcome of a measurement.
+    page.click('#first')
+    while not page.locator('#status button').count():
+        page.click('#step')
+    follow = page.locator('#status button')
+    wanted = follow.inner_text()[-1]
+    follow.click()
+    expect(page.locator('#status')).to_contain_text(f'legge {wanted}')
+    report('misure: si può seguire l’esito che non è uscito')
+    page.click('#watch')
+    expect(page.locator('#watch')).to_have_text('Pausa')
+    page.wait_for_timeout(3000)
+    page.click('#watch')
+    assert re.search(r'Passo [1-9]', page.locator('#status').inner_text())
+    report('rallentatore: avanza da solo e si ferma')
+
+
+def editor(page, base):
+    ready(page, base + 'lab.html?modulo=1')
+    typed = page.locator('textarea')
+    typed.fill('qubit[2] q;\nbit[2] c;\nh q[1];\ncx q[1], q[0]\nc = measure q;\n')
+    page.click('#run')
+    expect(page.locator('#status')).to_contain_text('Riga 4')
+    expect(page.locator('.mark.error')).to_be_visible()
+    typed.fill('qubit[2] q;\nbit[2] c;\nh q[1];\ncx q[1], q[0];\nc = measure q;\n')
+    typed.press('Control+Enter')
+    expect(page.locator('#panel-results tbody tr')).to_have_count(2)
+    expect(page.locator('#panel-results tbody')).to_contain_text('50%')
+    with page.expect_download() as download:
+        page.click('#download')
+    text = download.value.path().read_text()
+    assert text.startswith('OPENQASM 3.0;\ninclude "stdgates.inc";\n') and 'cx q[1], q[0];' in text
+    page.click('#share')
+    link = page.evaluate('navigator.clipboard.readText()')
+    ready(page, link)
+    assert typed.input_value().startswith('qubit[2] q;')
+    typed.fill('')
+    page.click('#run')
+    expect(page.locator('#status')).to_have_attribute('data-error', 'true')
+    page.click('#step')
+    report('editor: errori sulla riga, tastiera, file, collegamento, testo vuoto')
+    page.click('#tab-guide')
+    page.locator('#panel-guide .gates button').first.click()
+    assert typed.input_value().strip()
+    report('guida: le porte entrano nel programma')
+
+
+def exercises(page, base):
+    """A wrong start is refused; the solution, copied from the page, is accepted."""
+    count = 0
+    for module in MODULES:
+        for lesson in json.loads((SITE / f'content/it/lessons/{module}/indice.json').read_text()):
+            ready(page, f'{base}lab.html?modulo={module}&lezione={lesson["file"][:-3]}')
+            for exercise in page.locator('.exercise').all():
+                exercise.get_by_role('button', name='Comincia').click()
+                page.click('#check')
+                expect(exercise.locator('.failed')).to_be_visible()
+                exercise.get_by_role('button', name='Suggerimento').click()
+                assert exercise.locator('.hints li').count() == 1
+                exercise.get_by_role('button', name='Mostra la soluzione').click()
+                page.locator('textarea').fill('\n'.join(exercise.locator('.explained pre').all_inner_texts()))
+                exercise.get_by_role('button', name='Verifica').click()
+                expect(exercise.locator('.passed')).to_be_visible()
+                count += 1
+    report(f'esercizi: {count} respinti all’inizio e accettati con la soluzione')
+
+
+def experiments(page, base):
+    for name, module in EXPERIMENTS.items():
+        ready(page, f'{base}lab.html?modulo={module}&esperimento={name}')
+        place = page.locator('#panel-experiment')
+        expect(place.locator('.experiment')).to_be_visible()
+        before = place.inner_html()
+        for control in place.locator('input[type=range]').all():
+            control.focus()
+            control.press('ArrowRight')
+        for control in place.locator('button').all():
+            control.click()
+        page.wait_for_timeout(200)
+        assert place.inner_html() != before, name
+        assert not re.search(r'NaN|undefined|Infinity', place.inner_text()), name
+    report(f'esperimenti: {len(EXPERIMENTS)}, con ogni comando')
+
+
+def phone(base):
+    with chromium(viewport={'width': 360, 'height': 740}, has_touch=True, is_mobile=True) as context:
+        page = watched(context, base)
+        for address in (
+            '',
+            'crediti.html',
+            'lab.html?modulo=5&lezione=02-periodo',
+            'lab.html?modulo=7&esperimento=bb84',
+        ):
+            page.goto(base + address)
+            page.wait_for_timeout(600)
+            wide = page.evaluate('document.documentElement.scrollWidth - innerWidth')
+            assert wide <= 0, (address, wide)
+            for control in ('.modules a', '#theme', '#tongue'):
+                expect(page.locator(control).first).to_be_in_viewport()
+        ready(page, base + 'lab.html?modulo=3&lezione=01-leggere')
+        for area in ('code', 'result', 'study'):
+            page.click(f'.areas-bar [data-area={area}]')
+            expect(page.locator('#' + area)).to_be_visible()
+        page.locator('#panel-path .example').first.get_by_role('button', name='Al rallentatore').click()
+        expect(page.locator('#result')).to_be_visible()
+        assert not page.wrong, page.wrong
+    report('telefono: una parte alla volta, nessuno scorrimento laterale della pagina')
+
+
+def main():
+    with serve() as base:
+        with chromium(permissions=['clipboard-read', 'clipboard-write'], reduced_motion='reduce') as context:
+            page = watched(context, base)
+            for part in (entry, lessons, examples, steps, editor, exercises, experiments):
+                part(page, base)
+                assert not page.wrong, (part.__name__, page.wrong)
+        phone(base)
+    print('SUPERATA: laboratory')
+
+
+if __name__ == '__main__':
+    main()

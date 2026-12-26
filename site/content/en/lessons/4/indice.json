@@ -1,0 +1,4 @@
+[
+  {"file":"01-bernstein.md","titolo":"Bernstein–Vazirani","obiettivo":"Read a secret string with a single query.","simbolo":"nascosta","slide":3,"fonti":["Mermin, §2.4"]},
+  {"file":"02-simon.md","titolo":"Simon","obiettivo":"Obtain a hidden period from equations modulo 2.","simbolo":"coppie","slide":60,"fonti":["Mermin, §2.5, app. G"]}
+]

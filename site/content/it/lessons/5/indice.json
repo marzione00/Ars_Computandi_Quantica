@@ -1,0 +1,5 @@
+[
+  {"file":"01-fourier.md","titolo":"La trasformata di Fourier","obiettivo":"Costruire il circuito e leggere una frequenza.","simbolo":"onda","slide":192,"fonti":["Mermin, §3.5"]},
+  {"file":"02-periodo.md","titolo":"Trovare un periodo","obiettivo":"Ottenere da una misura il periodo di una moltiplicazione modulare.","simbolo":"periodo","slide":152,"fonti":["Mermin, §§3.4, 3.7"]},
+  {"file":"03-rsa.md","titolo":"Dal periodo al messaggio","obiettivo":"Decifrare un messaggio RSA usando soltanto dati pubblici.","simbolo":"chiave","slide":115,"fonti":["Mermin, §§3.1, 3.3, 3.10"]}
+]

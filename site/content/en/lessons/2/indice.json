@@ -1,0 +1,5 @@
+[
+  {"file":"01-vettori.md","titolo":"The state as a vector","obiettivo":"Go from the notation of Dirac to the list of the amplitudes.","simbolo":"vettori","slide":319,"fonti":["Mermin, app. A"]},
+  {"file":"02-porte.md","titolo":"A gate is a matrix","obiettivo":"Read a unitary matrix by columns and compose two gates.","simbolo":"matrice","slide":354,"fonti":["Mermin, §§1.3, 1.6"]},
+  {"file":"03-tensore.md","titolo":"Product states and entangled states","obiettivo":"Recognise a state that cannot be divided into parts.","simbolo":"legami","slide":449,"fonti":["Mermin, §1.5","Wilde, §3.6"]}
+]

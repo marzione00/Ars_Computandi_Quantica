@@ -1,0 +1,457 @@
+/* The circuit and the views of a step. */
+.circuit-strip {
+  flex: none;
+  max-height: max(26vh, 190px);
+  padding: 6px 10px;
+  overflow: auto;
+  background: var(--field) linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 28px 28px;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  border-bottom: 1px solid var(--line);
+  scrollbar-color: var(--line-2) transparent;
+}
+.circuit {
+  display: block;
+  color: var(--ink);
+}
+.circuit text {
+  font: 500 12px var(--mono);
+  fill: var(--soft);
+}
+.circuit .wire {
+  stroke: var(--line-3);
+  stroke-width: 1.4;
+}
+.circuit .bits,
+.circuit .classical {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.1;
+}
+.circuit .bond {
+  stroke: var(--gold);
+  stroke-width: 1.8;
+}
+.circuit .bond.classical {
+  stroke: var(--muted);
+  stroke-width: 1.1;
+}
+.circuit .dot {
+  fill: var(--gold);
+  stroke: var(--gold);
+  stroke-width: 1.6;
+}
+.circuit .dot.empty {
+  fill: var(--field);
+}
+.circuit .dot.classical {
+  fill: var(--muted);
+}
+.circuit .box {
+  fill: var(--gold-bg);
+  stroke: var(--gold);
+  stroke-width: 1.5;
+}
+.circuit .box.turn {
+  fill: var(--cyan-bg);
+  stroke: var(--cyan);
+}
+.circuit .box.meter {
+  fill: var(--raised);
+  stroke: var(--ink);
+}
+.circuit .dial,
+.circuit .cross {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.6;
+}
+.circuit .cross {
+  stroke: var(--gold);
+  stroke-width: 2.2;
+}
+.circuit .fall {
+  fill: var(--muted);
+}
+.circuit .plus {
+  fill: var(--field);
+  stroke: var(--gold);
+  stroke-width: 1.8;
+}
+.circuit path.plus {
+  fill: none;
+}
+.circuit .gate-name {
+  font-weight: 600;
+  font-size: 14px;
+  fill: var(--bright);
+}
+.circuit .angle {
+  font-size: 9.5px;
+  fill: var(--soft);
+}
+.circuit .note,
+.circuit .group-name {
+  font-size: 10.5px;
+  fill: var(--muted);
+}
+.circuit .group {
+  fill: none;
+  stroke: var(--line-2);
+  stroke-dasharray: 4 3;
+}
+.circuit .group-name {
+  fill: var(--gold);
+}
+.circuit .barrier {
+  stroke: var(--muted);
+  stroke-dasharray: 3 4;
+}
+.circuit .cursor {
+  fill: var(--gold);
+  fill-opacity: 0.13;
+  stroke: var(--gold);
+  stroke-opacity: 0.6;
+}
+.circuit.live .op {
+  cursor: pointer;
+}
+.circuit.stepping .op {
+  opacity: 0.42;
+}
+.circuit.stepping .op.done,
+.circuit.stepping .op.now {
+  opacity: 1;
+}
+.circuit.stepping .op.now .box {
+  filter: drop-shadow(0 0 5px var(--gold));
+}
+
+/* Discs and arrows */
+.disc .rim,
+.sums .rim {
+  fill: none;
+  stroke: var(--line-3);
+  stroke-width: 1.2;
+}
+.disc.void .rim {
+  stroke-dasharray: 2 4;
+  opacity: 0.7;
+}
+.amplitudes ol,
+.sums,
+.balls {
+  list-style: none;
+  padding: 0;
+}
+.discs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 8px;
+}
+.discs.s62 {
+  grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+}
+.discs.s46 {
+  grid-template-columns: repeat(auto-fill, minmax(74px, 1fr));
+  gap: 6px;
+}
+.discs li,
+.sums li,
+.balls li {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 8px 4px 6px;
+  background: var(--deep);
+  border: 1px solid var(--line);
+}
+.discs li.moved,
+.balls li.moved {
+  border-color: var(--line-2);
+  background: var(--raised);
+}
+.discs li.zero .ket,
+.discs li.zero .share {
+  color: var(--muted);
+}
+.ket {
+  font: 600 0.92rem var(--mono);
+  color: var(--bright);
+  white-space: nowrap;
+}
+.s46 .ket {
+  font-size: 0.74rem;
+}
+.share {
+  font: 0.82rem var(--mono);
+  color: var(--soft);
+}
+.sums {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(178px, 1fr));
+  gap: 8px;
+}
+.sums .axis {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.from {
+  font: 0.8rem var(--mono);
+  color: var(--muted);
+}
+.effect {
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+.balls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 250px));
+  gap: 10px;
+}
+.balls strong {
+  font: 600 0.95rem var(--mono);
+  color: var(--gold);
+}
+.values {
+  font: 0.78rem var(--mono);
+  color: var(--soft);
+  white-space: pre;
+}
+.sphere {
+  width: 100%;
+  max-width: 230px;
+}
+.sphere .ball {
+  fill: var(--field);
+  stroke: var(--line-2);
+  stroke-width: 1.6;
+}
+.sphere .thin,
+.sphere .equator {
+  fill: none;
+  stroke: var(--line-2);
+  stroke-width: 0.9;
+}
+.sphere .equator {
+  stroke: var(--gold);
+  stroke-width: 1.1;
+}
+.sphere .back {
+  opacity: 0.28;
+}
+.sphere .front {
+  opacity: 0.75;
+}
+.sphere .axis {
+  stroke: var(--muted);
+  stroke-width: 0.9;
+  stroke-dasharray: 2 4;
+}
+.pole {
+  font: 600 12.5px var(--mono);
+  fill: var(--soft);
+}
+.sphere .trail {
+  fill: none;
+  stroke: var(--cyan);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+.sphere .drop {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+.tip {
+  fill: var(--gold-2);
+}
+
+/* Matrix */
+.matrix-view > * + * {
+  margin-top: 10px;
+}
+.mono {
+  font-family: var(--mono) !important;
+}
+.gate-matrix {
+  border-collapse: separate;
+  border-spacing: 5px;
+}
+.gate-matrix caption {
+  caption-side: bottom;
+  padding-top: 8px;
+  text-align: left;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+.gate-matrix th {
+  font: 500 0.84rem var(--mono);
+  color: var(--gold);
+}
+.gate-matrix tbody td {
+  padding: 4px;
+  text-align: center;
+  background: var(--deep);
+  border: 1px solid var(--line);
+}
+.gate-matrix.k3 {
+  border-spacing: 2px;
+}
+.gate-matrix.k3 tbody td {
+  padding: 1px;
+}
+.gate-matrix td span {
+  display: block;
+  font: 0.86rem var(--mono);
+  color: var(--soft);
+}
+.gate-matrix svg {
+  display: block;
+  margin: 0 auto;
+}
+.projectors {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 0;
+}
+.projectors li {
+  display: grid;
+  gap: 8px;
+  padding: 14px 18px;
+  background: var(--deep);
+  border: 1px solid var(--line);
+  color: var(--soft);
+}
+.projectors .chosen {
+  border-color: var(--gold);
+  background: var(--gold-bg);
+  color: var(--bright);
+}
+
+/* Bonds */
+.two {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px 26px;
+  align-items: start;
+}
+.web {
+  width: 100%;
+  max-width: 460px;
+}
+.web .bond {
+  stroke: var(--gold);
+  stroke-opacity: 0.55;
+  stroke-linecap: round;
+}
+.web .bond.quantum {
+  stroke: var(--cyan);
+  stroke-opacity: 0.8;
+}
+.web .node {
+  fill: var(--deep);
+  stroke: var(--gold);
+  stroke-width: 1.6;
+}
+.web .level {
+  fill: var(--cyan);
+  fill-opacity: 0.38;
+}
+.web text {
+  font: 600 12px var(--mono);
+  fill: var(--bright);
+}
+.meter-cell {
+  width: 55%;
+}
+meter {
+  width: 100%;
+  height: 12px;
+  accent-color: var(--cyan);
+}
+.sums-of-entropy {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 14px;
+  margin: 12px 0 0;
+  font-family: var(--mono);
+  font-size: 0.92rem;
+}
+.sums-of-entropy dd {
+  margin: 0;
+  text-align: right;
+}
+.sums-of-entropy .negative {
+  color: var(--cyan);
+  font-weight: 600;
+}
+
+/* Results */
+.outcomes {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--mono);
+  font-size: 0.94rem;
+}
+.outcomes caption {
+  text-align: left;
+  padding-bottom: 4px;
+  color: var(--muted);
+}
+.outcomes th,
+.outcomes td {
+  padding: 4px 12px 4px 0;
+  text-align: left;
+  font-weight: 400;
+  white-space: nowrap;
+}
+.outcomes thead th {
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+.outcomes tbody th {
+  font-weight: 600;
+  color: var(--bright);
+}
+.outcomes .number {
+  text-align: right;
+}
+.outcomes .bar {
+  width: 100%;
+}
+.outcomes svg {
+  display: block;
+  width: 100%;
+  height: 18px;
+}
+.track {
+  fill: var(--raised);
+}
+.exact {
+  fill: var(--gold);
+}
+.seen {
+  fill: var(--cyan);
+}
+.results > .tools {
+  margin-top: 14px;
+}
+.spectrum svg {
+  width: 100%;
+}
+.spectrum .axis {
+  stroke: var(--line-3);
+}
+.spectrum .note {
+  font: 11px var(--mono);
+  fill: var(--muted);
+}
+.spectrum figcaption {
+  font-size: 0.92rem;
+  color: var(--soft);
+}

@@ -1,0 +1,94 @@
+# Scrivere le lezioni
+
+Ogni lezione è un file Markdown nella cartella del suo modulo, `site/content/it/lessons/1/` fino a `8/`. Il numero all’inizio del nome dà l’ordine. Per aggiungerne una si crea il file, si traduce la copia inglese, si esegue `npm run refresh`, che riscrive `indice.json`, e si controlla con `npm test`: la verifica esegue ogni esempio, confronta il risultato con quello scritto nel testo, prova la soluzione di ogni esercizio e controlla che le risposte sbagliate vengano respinte.
+
+## In due lingue
+
+Ogni lezione e ogni raccolta di esempi ha una copia in `site/content/en/`, con lo stesso nome di file. Le due copie hanno gli stessi blocchi nello stesso ordine; i nomi dei blocchi e degli attributi restano in italiano. Nella copia inglese si traducono testo, commenti e nomi delle porte definite nel programma. I nomi degli esercizi, come `{#costante}`, non cambiano.
+
+`tests/unit/i18n.test.mjs` confronta la struttura delle due copie, i programmi e i risultati, e cerca testo italiano rimasto in quella inglese.
+
+## Intestazione
+
+```
+---
+titolo: Deutsch e Deutsch–Jozsa
+obiettivo: Trasformare il valore di una funzione in un segno.
+simbolo: oracolo
+slide: 94
+fonti: Mermin, §2.2 | Wilde, §6.2
+---
+```
+
+`simbolo` è un disegno di `site/assets/images/symbols.svg`. `slide` è la pagina del PDF del modulo da cui comincia l’argomento, e manca se il corso non lo tratta. Le fonti sono separate da una barra verticale; i libri sono descritti nella pagina dei crediti.
+
+Le raccolte di esempi hanno soltanto `titolo` e `obiettivo`.
+
+## Testo
+
+Sono ammessi titoli, grassetto, corsivo, elenchi, tabelle, citazioni, codice e formule fra `$`, o fra `$$` su una riga propria. Collegamenti, immagini e HTML restano testo. Ogni colonna di una tabella ha un nome.
+
+Oltre alla notazione comune di LaTeX le formule comprendono `\ket{0}`, `\bra{0}`, `\braket{a}{b}` e `\pmatrix{a & b \\ c & d}`.
+
+I blocchi delimitati da tre accenti gravi hanno un nome che ne indica il ruolo:
+
+| Blocco | Effetto |
+|---|---|
+| `esempio` | programma completo, con il circuito disegnato e i pulsanti che lo aprono nel laboratorio |
+| `esempio vista=nome` | al rallentatore si apre nella vista indicata: `results`, `amplitudes`, `interference`, `spheres`, `matrix`, `bonds` |
+| `uscita` | i risultati dell’esempio che precede, uno per riga: etichetta e probabilità, come `00 1/2` o `1 0.0625` |
+| `esperimento nome=bb84` | pulsante che apre l’esperimento |
+
+I risultati si scrivono sempre, tranne quando sono troppi per essere letti.
+
+## Commenti ai programmi
+
+Ogni programma comincia con un commento che dice che cosa fa, seguito da una riga vuota; poi ogni istruzione ha sopra di sé un commento che la spiega a chi non conosce il linguaggio. Restano senza commento le righe che chiudono soltanto un blocco. Un commento ha al massimo 320 caratteri. `tests/unit/notes.test.mjs` lo controlla in lezioni ed esempi, nelle due lingue. Nella pagina i commenti diventano testo accanto al codice; nell’editor si adattano alla larghezza dello schermo.
+
+````
+```esempio vista=bonds
+// Una coppia di Bell.
+
+// Il primo qubit.
+qubit a;
+// Il secondo qubit.
+qubit b;
+// a in una sovrapposizione: per ora i due qubit sono indipendenti.
+h a;
+// In ciascun termine b prende il valore di a: nasce il legame.
+cx a, b;
+```
+```uscita
+00 1/2
+11 1/2
+```
+````
+
+## Esercizi
+
+Un esercizio comincia con `## Esercizio: Titolo {#nome}`. Il nome contiene lettere minuscole, cifre e trattini bassi. Dopo il testo seguono i blocchi:
+
+| Blocco | Effetto |
+|---|---|
+| `inizio` | codice da cui parte lo studente; la verifica deve respingerlo |
+| `soluzione` | programma corretto, mostrato su richiesta |
+| `sbagliata` | programma che la verifica deve respingere; serve soltanto al controllo |
+| `suggerimento` | aiuto mostrato su richiesta, uno alla volta |
+| `regola vieta="espressione"` | respinge il programma se il codice, tolti i commenti, contiene l’espressione regolare; il contenuto è il messaggio |
+| `regola richiede="espressione"` | respinge il programma se l’espressione manca |
+
+La verifica confronta ciò che fanno i due programmi e accetta quindi ogni soluzione equivalente. L’attributo `confronta` della soluzione sceglie il confronto:
+
+| Valore | Che cosa deve coincidere |
+|---|---|
+| `stato` | lo stato finale, a meno di una fase comune; è il valore predefinito |
+| `uscita` | la probabilità di ogni risultato classico |
+| `trasformazione` | l’effetto su ogni ingresso, a meno di una fase comune |
+
+# Aggiungere esempi
+
+Le raccolte stanno in `site/content/it/examples/`, un file per modulo. Ogni esempio ha un titolo con un nome, una o due frasi, il programma e i risultati, con le stesse regole delle lezioni.
+
+# Aggiungere un simbolo
+
+I simboli sono disegnati da `tools/symbols.py` in proiezione isometrica. Un simbolo nuovo è una funzione che restituisce le sue facce, con il nome aggiunto all’elenco in fondo al file.

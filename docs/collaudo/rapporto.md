@@ -1,0 +1,31 @@
+# 1.0.0 · Stato delle verifiche
+
+Verifica del 26 dicembre 2026, con Node.js, Python e Chromium in Linux.
+
+## Verifiche
+
+| Verifica | Esito e perimetro |
+|---|---|
+| Forma del codice | Prettier, ESLint e Ruff senza segnalazioni. |
+| Prove unitarie | 50 superate: linguaggio, porte, risultati esatti, esperimenti, contenuti, traduzioni, pagine, dipendenze fra moduli, robustezza. |
+| Lezioni ed esempi | 52 programmi e 22 esercizi per ciascuna lingua. I risultati scritti nel testo coincidono con quelli calcolati; ogni soluzione è accettata, ogni testo di partenza e ogni risposta sbagliata sono respinti. In due esempi i risultati sono troppi per essere scritti: viene controllata la sola esecuzione. |
+| Laboratorio | `tests/browser/laboratory.py`: tutte le lezioni aperte, tutti i programmi eseguiti dalla pagina, passi in cinque viste, editor, file, collegamenti, esercizi, esperimenti, larghezza di telefono. |
+| Inglese | `tests/browser/english.py`: nessuna parola italiana in pagine, lezioni, viste, esercizi, guida ed esperimenti. |
+| Accessibilità | `tests/browser/accessibility.py`: axe-core 4.14.1 in 19 situazioni, due temi e due larghezze, senza violazioni; schede, passi ed editor con la tastiera. |
+| Sicurezza | `tests/browser/attacks.py`: testo ostile, 11 valori in cinque parti dell’indirizzo, cornici, script modificati. |
+| Uso senza rete | `tests/browser/offline.py`, su HTTPS locale: apertura senza rete dopo la prima visita, copie alterate sostituite, passaggio a una versione nuova. |
+| Integrità | SHA-256 di 163 file pubblicati e SRI di 56 risorse locali verificati. |
+
+## Difetti trovati e corretti durante il collaudo
+
+- Un programma interrotto a metà di `OPENQASM` o con decine di migliaia di segni consecutivi causava un errore interno: ora riceve un messaggio.
+- Tre tabelle e una serie di pulsanti avevano nomi mancanti o discordanti per i lettori di schermo.
+- Sul telefono i nomi dei moduli sparivano dall’intestazione.
+
+## Limiti noti e parti non verificate
+
+- Firefox, Safari e dispositivi veri: i passi sono nel [protocollo](protocollo.md).
+- Il sito pubblicato: le prove sono state eseguite su un server locale. La pubblicazione richiede l’impostazione descritta in [Pubblicazione e controlli](../pubblicazione.md).
+- La lettura dei file scaricati con Qiskit.
+- I collegamenti alle slide e alle altre pagine esterne.
+- axe-core decide soltanto una parte dei criteri di accessibilità.

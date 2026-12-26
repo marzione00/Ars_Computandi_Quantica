@@ -1,0 +1,5 @@
+[
+  {"file":"01-cammini.md","titolo":"Due cammini, un esito","obiettivo":"Seguire due possibilità che si sommano o si cancellano.","simbolo":"fenditure","slide":96,"fonti":["Mermin, §1.6","Haroche, Raimond, §2.2"]},
+  {"file":"02-qubit.md","titolo":"Che cosa contiene un qubit","obiettivo":"Leggere le ampiezze di un qubit e collocarlo sulla sfera di Bloch.","simbolo":"sfera","slide":169,"fonti":["Mermin, §§1.5, 1.8","Haroche, Raimond, §3.3"]},
+  {"file":"03-ambiente.md","titolo":"Quando l’ambiente prende nota","obiettivo":"Capire perché un cammino registrato non interferisce più.","simbolo":"ambiente","slide":281,"fonti":["Haroche, Raimond, §§2.5, 4.1"]}
+]

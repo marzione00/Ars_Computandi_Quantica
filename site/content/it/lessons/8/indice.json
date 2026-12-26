@@ -1,0 +1,5 @@
+[
+  {"file":"01-minaccia.md","titolo":"Che cosa cade e che cosa resta","obiettivo":"Distinguere l’effetto di Shor da quello di Grover sui cifrari.","simbolo":"orologio","fonti":["NIST, FIPS 203, 204, 205, 2024","NIST IR 8547"]},
+  {"file":"02-reticoli.md","titolo":"Reticoli e basi","obiettivo":"Vedere perché una base corta è un segreto.","simbolo":"reticolo","fonti":["D. Micciancio, O. Regev, Lattice-based Cryptography, 2009"]},
+  {"file":"03-equazioni.md","titolo":"Equazioni con errori","obiettivo":"Cifrare un bit con un sistema lineare leggermente sbagliato.","simbolo":"equazioni","fonti":["O. Regev, On Lattices, Learning with Errors, 2005","NIST, FIPS 203, 2024"]}
+]

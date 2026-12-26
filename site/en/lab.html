@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types default">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="author" content="Marzio De Corato">
+  <meta name="theme-color" content="#0c0b09">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="A laboratory of quantum circuits: editor, lessons, execution in slow motion.">
+  <title>Laboratory · Ars Computandi Quantica</title>
+  <link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+  <link rel="alternate" hreflang="it" href="../lab.html">
+  <link rel="alternate" hreflang="en" href="lab.html">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="../assets/images/mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/images/icon-192.png">
+  <script src="../assets/common/guard.js" integrity="sha384-6QuerTVsMJKXvNb6e+3UdRvF0+sxmsR5MUZ0dir5NWIRSVXd/u8xlvcEl/WrARDh"></script>
+  <script src="../assets/common/theme.js" integrity="sha384-1nfH/WyuoRvaSjlDT1fGQgypmnRkNr7MwjqCb/nhmkMZWTzXLtPQAvfLN6Jr3dBW"></script>
+  <link rel="stylesheet" href="../assets/common/fonts.css" integrity="sha384-lpte+PTY+Nt5Yv5vy5i+mTWIO5snPvXskX5ytbNUFxwbEVGTUvB8DbX6SncJs/L4">
+  <link rel="stylesheet" href="../assets/common/theme.css" integrity="sha384-lQKdy3YpqjWFnP+XWIgQ4ormeg5VbrjmSb4Po7EZt6jWMvtvzz8NhyXX72e/SLlG">
+  <link rel="stylesheet" href="../assets/common/signature.css" integrity="sha384-58cqGNh5vp6Mb3pt4SvyGl8G+VqOOTfzYmuoDshEXxMIwqeoSX5ecefE9nbwb9yv">
+  <link rel="stylesheet" href="../assets/lab/page/lab.css" integrity="sha384-uDEz6XwmImNzT6n6OO9iqnHxjG/AF2q+1kPrI9K+R+IZJFjetMbBdMKDaoTTnqc7">
+  <link rel="stylesheet" href="../assets/lab/lessons/lessons.css" integrity="sha384-GWXoSoil48/ZFsoMJ5PXMZzf/c6oBFhvaAioO/SVxqfvuOI/XqZffc3RSt8Lg1So">
+  <link rel="stylesheet" href="../assets/lab/views/views.css" integrity="sha384-riPayy1br16UlpgZuqTB6xd7cjDDY3uaqbyVBRmehKmOdDFgNvoMW2jqDulYeitE">
+  <link rel="stylesheet" href="../assets/lab/experiments/experiments.css" integrity="sha384-EyjQsr/WmICI75yNY44x0m8kq23hZz5OsT+24kdle8qx8Lfg4CYFVRwwhjU/dDhi">
+  <script type="module" src="../assets/lab/page/main.mjs" integrity="sha384-5qjk9OCwv/+vHROzogyVTj1WSmvDgAyfvc/cJyV3vH8O9MNUGXv+2udBqGQ6IWdk"></script>
+</head>
+<body>
+  <a class="skip" href="#editor">Go to the editor</a>
+  <header class="top">
+    <a class="brand" href="./">
+      <img src="../assets/images/mark.svg" width="32" height="32" alt="">
+      <span>Ars <strong>Computandi Quantica</strong></span>
+    </a>
+    <h1 id="title" class="sr-only">Laboratory</h1>
+    <nav id="modules" class="modules" aria-label="Modules"></nav>
+    <a class="tongue" id="tongue" href="../lab.html" hreflang="it" lang="it" title="Italiano">IT</a>
+    <button type="button" id="theme" class="quiet">Light theme</button>
+  </header>
+  <main id="lab" data-area="study">
+    <section id="study" class="area" aria-label="Study">
+      <div class="tabs">
+        <div role="tablist" id="study-tabs" aria-label="Study">
+          <button type="button" role="tab" id="tab-path" aria-controls="panel-path" aria-selected="true">Path</button>
+          <button type="button" role="tab" id="tab-examples" aria-controls="panel-examples" aria-selected="false" tabindex="-1">Examples</button>
+          <button type="button" role="tab" id="tab-guide" aria-controls="panel-guide" aria-selected="false" tabindex="-1">Guide</button>
+        </div>
+      </div>
+      <div id="panel-path" class="panel" role="tabpanel" aria-labelledby="tab-path" tabindex="0"></div>
+      <div id="panel-examples" class="panel" role="tabpanel" aria-labelledby="tab-examples" tabindex="0" hidden></div>
+      <div id="panel-guide" class="panel" role="tabpanel" aria-labelledby="tab-guide" tabindex="0" hidden></div>
+    </section>
+    <section id="code" class="area" aria-label="Program">
+      <div class="tools run-tools">
+        <button type="button" id="run" class="primary">Run</button>
+        <button type="button" id="check" hidden>Check exercise</button>
+        <button type="button" id="share" class="quiet">Copy link</button>
+        <button type="button" id="download" class="quiet">Download .qasm</button>
+      </div>
+      <div id="editor-host" class="editor"></div>
+      <div class="status-line">
+        <span id="editor-keys">Ctrl/⌘ Enter: run</span>
+        <span>OpenQASM 3</span>
+      </div>
+    </section>
+    <section id="result" class="area" aria-label="Circuit and results">
+      <div class="tabs">
+        <div role="tablist" id="views" aria-label="Views">
+          <button type="button" role="tab" id="view-results" aria-controls="panel-results" aria-selected="true">Results</button>
+          <button type="button" role="tab" id="view-amplitudes" aria-controls="panel-amplitudes" aria-selected="false" tabindex="-1">Amplitudes</button>
+          <button type="button" role="tab" id="view-interference" aria-controls="panel-interference" aria-selected="false" tabindex="-1">Interference</button>
+          <button type="button" role="tab" id="view-spheres" aria-controls="panel-spheres" aria-selected="false" tabindex="-1">Spheres</button>
+          <button type="button" role="tab" id="view-matrix" aria-controls="panel-matrix" aria-selected="false" tabindex="-1">Matrix</button>
+          <button type="button" role="tab" id="view-bonds" aria-controls="panel-bonds" aria-selected="false" tabindex="-1">Bonds</button>
+          <button type="button" role="tab" id="view-experiment" aria-controls="panel-experiment" aria-selected="false" tabindex="-1" hidden>Experiment</button>
+        </div>
+      </div>
+      <div id="steps">
+        <div class="tools step-tools">
+          <button type="button" id="watch">Slow motion</button>
+          <button type="button" id="back" aria-label="Step back">Back</button>
+          <button type="button" id="step">Step</button>
+          <button type="button" id="first">Restart</button>
+          <button type="button" id="widen" class="quiet">Widen the drawing</button>
+        </div>
+        <div id="circuit" class="circuit-strip" tabindex="0" role="region" aria-label="Circuit"></div>
+      </div>
+      <p id="status" class="status" role="status"></p>
+      <div id="panel-results" class="panel" role="tabpanel" aria-labelledby="view-results" tabindex="0"></div>
+      <div id="panel-amplitudes" class="panel" role="tabpanel" aria-labelledby="view-amplitudes" tabindex="0" hidden></div>
+      <div id="panel-interference" class="panel" role="tabpanel" aria-labelledby="view-interference" tabindex="0" hidden></div>
+      <div id="panel-spheres" class="panel" role="tabpanel" aria-labelledby="view-spheres" tabindex="0" hidden></div>
+      <div id="panel-matrix" class="panel" role="tabpanel" aria-labelledby="view-matrix" tabindex="0" hidden></div>
+      <div id="panel-bonds" class="panel" role="tabpanel" aria-labelledby="view-bonds" tabindex="0" hidden></div>
+      <div id="panel-experiment" class="panel" role="tabpanel" aria-labelledby="view-experiment" tabindex="0" hidden></div>
+    </section>
+  </main>
+  <footer class="signature slim"><a href="credits.html"><strong>Marzio De Corato</strong> · Licence CC BY-NC-SA 4.0</a></footer>
+  <nav class="areas-bar" aria-label="Parts of the laboratory">
+    <button type="button" data-area="study" aria-pressed="true">Lessons</button>
+    <button type="button" data-area="code" aria-pressed="false">Program</button>
+    <button type="button" data-area="result" aria-pressed="false">Circuit</button>
+  </nav>
+  <noscript>
+    <p class="notice">The laboratory runs the calculations in the browser and requires JavaScript.</p>
+  </noscript>
+</body>
+</html>

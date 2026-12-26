@@ -1,0 +1,5 @@
+[
+  {"file":"01-minaccia.md","titolo":"What falls and what remains","obiettivo":"Tell the effect of Shor from that of Grover on the ciphers.","simbolo":"orologio","fonti":["NIST, FIPS 203, 204, 205, 2024","NIST IR 8547"]},
+  {"file":"02-reticoli.md","titolo":"Lattices and bases","obiettivo":"See why a short basis is a secret.","simbolo":"reticolo","fonti":["D. Micciancio, O. Regev, Lattice-based Cryptography, 2009"]},
+  {"file":"03-equazioni.md","titolo":"Equations with errors","obiettivo":"Encrypt a bit with a slightly wrong linear system.","simbolo":"equazioni","fonti":["O. Regev, On Lattices, Learning with Errors, 2005","NIST, FIPS 203, 2024"]}
+]

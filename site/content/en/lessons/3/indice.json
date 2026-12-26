@@ -1,0 +1,5 @@
+[
+  {"file":"01-leggere.md","titolo":"Reading a circuit","obiettivo":"Follow a program gate by gate up to a Bell pair.","simbolo":"circuito","slide":3,"fonti":["Mermin, §§1.7, 6.1"]},
+  {"file":"02-reversibile.md","titolo":"Computing without erasing","obiettivo":"Build a reversible function and clean up the ancillas.","simbolo":"reversibile","slide":59,"fonti":["Mermin, §§2.1, 2.3"]},
+  {"file":"03-deutsch.md","titolo":"Deutsch and Deutsch–Jozsa","obiettivo":"Turn the value of a function into a sign.","simbolo":"oracolo","slide":94,"fonti":["Mermin, §2.2"]}
+]

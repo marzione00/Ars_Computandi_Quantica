@@ -1,0 +1,7 @@
+[
+  {"file":"01-bb84.md","titolo":"BB84: a key from the bases","obiettivo":"Build shared bits and recognise an interception.","simbolo":"fotone","slide":10,"fonti":["Mermin, §6.2"]},
+  {"file":"02-superdensa.md","titolo":"Superdense coding","obiettivo":"Send two bits with one qubit and read the balance of the entropies.","simbolo":"busta","slide":46,"fonti":["Mermin, §6.4","Wilde, §§6.2, 11.4"]},
+  {"file":"03-teletrasporto.md","titolo":"Teleportation","obiettivo":"Transfer an unknown state with a Bell pair and two bits.","simbolo":"teletrasporto","fonti":["Mermin, §6.5","Wilde, §6.2"]},
+  {"file":"04-sindrome.md","titolo":"Reading an error without reading the data","obiettivo":"Correct a bit flip with two parities.","simbolo":"scudo","slide":57,"fonti":["Mermin, §5.2"]},
+  {"file":"05-codici.md","titolo":"Codes with five, seven and nine qubits","obiettivo":"Protect a qubit from any single error.","simbolo":"codici","slide":76,"fonti":["Mermin, §§5.5–5.7, app. N"]}
+]

@@ -1,0 +1,5 @@
+[
+  {"file":"01-leggere.md","titolo":"Leggere un circuito","obiettivo":"Seguire un programma porta per porta fino a una coppia di Bell.","simbolo":"circuito","slide":3,"fonti":["Mermin, §§1.7, 6.1"]},
+  {"file":"02-reversibile.md","titolo":"Calcolare senza cancellare","obiettivo":"Costruire una funzione reversibile e ripulire gli ausiliari.","simbolo":"reversibile","slide":59,"fonti":["Mermin, §§2.1, 2.3"]},
+  {"file":"03-deutsch.md","titolo":"Deutsch e Deutsch–Jozsa","obiettivo":"Trasformare il valore di una funzione in un segno.","simbolo":"oracolo","slide":94,"fonti":["Mermin, §2.2"]}
+]

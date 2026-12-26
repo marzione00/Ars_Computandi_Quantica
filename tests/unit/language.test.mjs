@@ -1,0 +1,68 @@
+// The language: what a program becomes, and what is said of a program with an error.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { MAX_OPS, MAX_QUBITS, compile } from '../../site/assets/circuit/compile.mjs';
+import { pieces } from '../../site/assets/circuit/lexer.mjs';
+
+const refuse = (text, line, words) =>
+  assert.throws(
+    () => compile(text),
+    error => {
+      assert.equal(error.name, 'ProgramError', String(error.stack));
+      assert.equal(error.line, line, text + ' → ' + error.message);
+      assert.match([error.message, error.hint].join(' '), words, text);
+      return true;
+    },
+  );
+const names = text => compile(text).ops.map(op => op.name ?? op.kind);
+
+test('i registri diventano fili nell’ordine delle dichiarazioni, con l’indice più alto in alto', () => {
+  const { qubits, bits } = compile('qubit a;\nqubit[3] q;\nbit[2] c;\nbit r;\n');
+  assert.deepEqual(qubits, ['a', 'q[2]', 'q[1]', 'q[0]']);
+  assert.deepEqual(bits, ['c[1]', 'c[0]', 'r']);
+});
+test('una porta su un registro agisce su ogni qubit', () => {
+  const { ops } = compile('qubit[3] q;\nh q;\n');
+  assert.deepEqual(ops.map(op => op.targets[0]).sort(), [0, 1, 2]);
+});
+test('cicli, condizioni, modificatori e porte definite', () => {
+  assert.deepEqual(names('qubit[3] q;\nfor int k in [0:2] { x q[k]; }\n'), ['x', 'x', 'x']);
+  assert.deepEqual(names('qubit[3] q;\nfor int k in {2, 0} { x q[k]; }\n'), ['x', 'x']);
+  assert.deepEqual(names('gate coppia a, b { h a; cx a, b; }\nqubit[2] q;\ncoppia q[1], q[0];\n'), [
+    'h',
+    'cx',
+  ]);
+  const [, , corrected] = compile(
+    'qubit[2] q;\nbit c;\nh q[0];\nc = measure q[0];\nif (c == 1) x q[1];\n',
+  ).ops;
+  assert.equal(corrected.condition.value, 1);
+  const [controlled] = compile('qubit[3] q;\nctrl(2) @ z q[2], q[1], q[0];\n').ops;
+  assert.equal(controlled.controls.length, 2);
+  const [open] = compile('qubit[2] q;\nnegctrl @ x q[1], q[0];\n').ops;
+  assert.equal(open.controls[0].on, false);
+});
+test('la forma con intestazione e inclusione si legge come quella breve', () => {
+  const long = 'OPENQASM 3.0;\ninclude "stdgates.inc";\nqubit[2] q;\nh q;\n';
+  assert.deepEqual(names(long), names('qubit[2] q;\nh q;\n'));
+});
+test('gli errori indicano la riga e una via d’uscita', () => {
+  refuse('h q;\n', 1, /q/);
+  refuse('qubit q;\nh q\nx q;\n', 2, /;/);
+  refuse('qubit q;\nhh q;\n', 2, /hh/);
+  refuse('qubit[2] q;\nx q[2];\n', 2, /./);
+  refuse('qubit[2] q;\ncx q[0], q[0];\n', 2, /./);
+  refuse('qubit q;\nrx q;\n', 2, /./);
+  refuse('bit c;\n', 1, /qubit/);
+  refuse(`qubit[${MAX_QUBITS + 1}] q;\n`, 1, new RegExp(MAX_QUBITS));
+  refuse(`qubit q;\nfor int k in [0:${MAX_OPS}] { x q; }\n`, 2, /./);
+  refuse('gate g a { g a; }\nqubit q;\ng q;\n', 1, /./);
+});
+test('i pezzi colorati ricompongono il testo', () => {
+  const text = 'qubit[2] q; // nota\n/* a\nb */ h q[1];\n"testo" @ ? π\n';
+  assert.equal(
+    pieces(text)
+      .map(piece => piece.text)
+      .join(''),
+    text,
+  );
+});

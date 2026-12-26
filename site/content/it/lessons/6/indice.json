@@ -1,0 +1,4 @@
+[
+  {"file":"01-quattro.md","titolo":"Uno fra quattro","obiettivo":"Trovare con certezza una soluzione con una sola iterazione.","simbolo":"ago","slide":61,"fonti":["Mermin, §§4.2, 4.5"]},
+  {"file":"02-rotazione.md","titolo":"Fermarsi al momento giusto","obiettivo":"Vedere l’iterazione come rotazione e contare le ripetizioni.","simbolo":"rotazione","slide":123,"fonti":["Mermin, §§4.2, 4.4"]}
+]

@@ -1,0 +1,5 @@
+[
+  {"file":"01-cammini.md","titolo":"Two paths, one outcome","obiettivo":"Follow two possibilities that add up or cancel out.","simbolo":"fenditure","slide":96,"fonti":["Mermin, §1.6","Haroche, Raimond, §2.2"]},
+  {"file":"02-qubit.md","titolo":"What a qubit contains","obiettivo":"Read the amplitudes of a qubit and place it on the Bloch sphere.","simbolo":"sfera","slide":169,"fonti":["Mermin, §§1.5, 1.8","Haroche, Raimond, §3.3"]},
+  {"file":"03-ambiente.md","titolo":"When the environment takes note","obiettivo":"Understand why a recorded path no longer interferes.","simbolo":"ambiente","slide":281,"fonti":["Haroche, Raimond, §§2.5, 4.1"]}
+]

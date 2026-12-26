@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types default">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="author" content="Marzio De Corato">
+  <meta name="theme-color" content="#0c0b09">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="A laboratory of quantum computing and post-quantum cryptography in the browser: lessons, circuits followed gate by gate, experiments.">
+  <title>Ars Computandi Quantica · Quantum and post-quantum computing</title>
+  <link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+  <link rel="alternate" hreflang="it" href="../">
+  <link rel="alternate" hreflang="en" href="./">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="../assets/images/mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/images/icon-192.png">
+  <script src="../assets/common/guard.js" integrity="sha384-6QuerTVsMJKXvNb6e+3UdRvF0+sxmsR5MUZ0dir5NWIRSVXd/u8xlvcEl/WrARDh"></script>
+  <script src="../assets/common/theme.js" integrity="sha384-1nfH/WyuoRvaSjlDT1fGQgypmnRkNr7MwjqCb/nhmkMZWTzXLtPQAvfLN6Jr3dBW"></script>
+  <link rel="stylesheet" href="../assets/common/fonts.css" integrity="sha384-lpte+PTY+Nt5Yv5vy5i+mTWIO5snPvXskX5ytbNUFxwbEVGTUvB8DbX6SncJs/L4">
+  <link rel="stylesheet" href="../assets/common/theme.css" integrity="sha384-lQKdy3YpqjWFnP+XWIgQ4ormeg5VbrjmSb4Po7EZt6jWMvtvzz8NhyXX72e/SLlG">
+  <link rel="stylesheet" href="../assets/home/home.css" integrity="sha384-C9UDv0Q0qUWG6uuBFAWVoLsjQL0NynsvyCEZBHalE0CgXpb6iBeBgcm+ZrXJbjyv">
+  <link rel="stylesheet" href="../assets/lab/views/views.css" integrity="sha384-riPayy1br16UlpgZuqTB6xd7cjDDY3uaqbyVBRmehKmOdDFgNvoMW2jqDulYeitE">
+  <link rel="stylesheet" href="../assets/lab/experiments/experiments.css" integrity="sha384-EyjQsr/WmICI75yNY44x0m8kq23hZz5OsT+24kdle8qx8Lfg4CYFVRwwhjU/dDhi">
+  <link rel="stylesheet" href="../assets/common/signature.css" integrity="sha384-58cqGNh5vp6Mb3pt4SvyGl8G+VqOOTfzYmuoDshEXxMIwqeoSX5ecefE9nbwb9yv">
+  <script type="module" src="../assets/home/home.mjs" integrity="sha384-D0ORTV5R3wjbJ0nve53wZoXtUw9DjkoWyiTQV4xjFzK4j6DGT0Y1at1pYvdatvXw"></script>
+  <script defer src="../assets/common/background.js" integrity="sha384-oiwY6T26pG0WzVQy0FwtydezewV45h5Ka69dNaLe4jFklM2oBCeSzhRUnfpedA6B"></script>
+</head>
+<body>
+  <a class="skip" href="#scelta">Go to the choice of the module</a>
+  <header class="top">
+    <a class="brand" href="./" aria-current="page">
+      <img src="../assets/images/mark.svg" width="32" height="32" alt="">
+      <span>Ars <strong>Computandi Quantica</strong></span>
+    </a>
+    <nav class="modules" aria-label="Modules">
+      <a href="lab.html?module=1">Phenomena</a>
+      <a href="lab.html?module=2">Mathematics</a>
+      <a href="lab.html?module=3">Circuits</a>
+      <a href="lab.html?module=4">Hidden strings</a>
+      <a href="lab.html?module=5">Fourier and Shor</a>
+      <a href="lab.html?module=6">Grover</a>
+      <a href="lab.html?module=7">Protocols</a>
+      <a href="lab.html?module=8">Post-quantum</a>
+    </nav>
+    <a class="tongue" id="tongue" href="../" hreflang="it" lang="it" title="Italiano">IT</a>
+    <button type="button" id="theme" class="quiet">Light theme</button>
+  </header>
+  <main class="page">
+    <div class="opening">
+      <div>
+        <h1>Ars <em>Computandi Quantica</em></h1>
+        <p class="ask">Where do you want to start?</p>
+      </div>
+      <p class="lead">Each module holds lessons, examples and exercises, and a laboratory that shows in slow motion any circuit you write: the amplitudes, their interference, the Bloch spheres, the bonds between the qubits. No knowledge of physics is needed. The calculations take place on your device, with no account and nothing to install.</p>
+    </div>
+    <ol id="scelta" class="choices">
+      <li>
+        <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="../assets/images/symbols.svg#fenditure"/></svg></span>
+        <div>
+          <p class="eyebrow">Module 1</p>
+          <h2><a href="lab.html?module=1">From phenomena to the qubit</a></h2>
+          <p class="use">Waves, paths and environment.</p>
+          <p>Why two possibilities can cancel out, what a qubit is, and how an environment that takes note puts out the interference.</p>
+        </div>
+        <figure data-program="qubit q;&#10;bit c;&#10;h q;&#10;p(pi) q;&#10;h q;&#10;c = measure q;"></figure>
+      </li>
+      <li>
+        <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="../assets/images/symbols.svg#matrice"/></svg></span>
+        <div>
+          <p class="eyebrow">Module 2</p>
+          <h2><a href="lab.html?module=2">Mathematics takes shape</a></h2>
+          <p class="use">Vectors, matrices, tensor product.</p>
+          <p>The tools of linear algebra needed by the rest of the course, each one checked with a program: vectors, gates as matrices, states of several qubits.</p>
+        </div>
+        <figure data-program="qubit q;&#10;h q;&#10;z q;&#10;h q;"></figure>
+      </li>
+      <li>
+        <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="../assets/images/symbols.svg#circuito"/></svg></span>
+        <div>
+          <p class="eyebrow">Module 3</p>
+          <h2><a href="lab.html?module=3">From the qubit to the program</a></h2>
+          <p class="use">Circuits, reversibility, Deutsch–Jozsa.</p>
+          <p>How a circuit is read and written, why a quantum computation must be reversible, and the first problem solved with a single query.</p>
+        </div>
+        <figure data-program="qubit a;&#10;qubit b;&#10;bit[2] c;&#10;h a;&#10;cx a, b;&#10;c[1] = measure a;&#10;c[0] = measure b;"></figure>
+      </li>
+      <li>
+        <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="../assets/images/symbols.svg#nascosta"/></svg></span>
+        <div>
+          <p class="eyebrow">Module 4</p>
+          <h2><a href="lab.html?module=4">Hidden information</a></h2>
+          <p class="use">Bernstein–Vazirani and Simon.</p>
+          <p>Two problems in which a function hides a string: in the first one reading is enough, in the second each reading gives an equation.</p>
+        </div>
+        <figure data-program="qubit[3] a;&#10;qubit b;&#10;bit[3] c;&#10;x b;&#10;h a;&#10;h b;&#10;cx a[2], b;&#10;cx a[0], b;&#10;h a;&#10;c = measure a;"></figure>
+      </li>
+      <li>
+        <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="../assets/images/symbols.svg#onda"/></svg></span>
+        <div>
+          <p class="eyebrow">Module 5</p>
+          <h2><a href="lab.html?module=5">From periodicity to Shor</a></h2>
+          <p class="use">Fourier transform, period, RSA.</p>
+          <p>The circuit of the Fourier transform, the search for a period and an RSA message recovered from its ciphertext, with numbers small enough to follow every step.</p>
+        </div>
+        <figure data-program="qubit[3] q;&#10;h q[2];&#10;cp(pi/2) q[1], q[2];&#10;cp(pi/4) q[0], q[2];&#10;h q[1];&#10;cp(pi/2) q[0], q[1];&#10;h q[0];&#10;swap q[0], q[2];"></figure>
+      </li>
+      <li>
+        <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="../assets/images/symbols.svg#ago"/></svg></span>
+        <div>
+          <p class="eyebrow">Module 6</p>
+          <h2><a href="lab.html?module=6">Amplifying a possibility</a></h2>
+          <p class="use">Search and amplitude amplification.</p>
+          <p>Two reflections that move amplitude towards the solutions, the right number of repetitions and what happens when one goes too far.</p>
+        </div>
+        <figure data-program="qubit[2] q;&#10;bit[2] c;&#10;h q;&#10;cz q[1], q[0];&#10;h q;&#10;x q;&#10;cz q[1], q[0];&#10;x q;&#10;h q;&#10;c = measure q;"></figure>
+      </li>
+      <li>
+        <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="../assets/images/symbols.svg#fotone"/></svg></span>
+        <div>
+          <p class="eyebrow">Module 7</p>
+          <h2><a href="lab.html?module=7">Communicating and protecting</a></h2>
+          <p class="use">BB84, superdense coding, teleportation, codes.</p>
+          <p>A key built with bases chosen at random, two bits in one qubit, a state that changes place, an error repaired without looking at the data.</p>
+        </div>
+        <figure data-program="qubit[3] q;&#10;bit[2] c;&#10;x q[1];&#10;qubit[2] a;&#10;cx q[2], a[1];&#10;cx q[1], a[1];&#10;cx q[1], a[0];&#10;cx q[0], a[0];&#10;c = measure a;"></figure>
+      </li>
+      <li>
+        <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="../assets/images/symbols.svg#reticolo"/></svg></span>
+        <div>
+          <p class="eyebrow">Module 8</p>
+          <h2><a href="lab.html?module=8">Resisting a quantum computer</a></h2>
+          <p class="use">What falls, what remains, lattices.</p>
+          <p>Which ciphers lose their protection, why the migration begins before the machine exists, and the lattice problems on which the new standards rest.</p>
+        </div>
+        <figure id="lattice"></figure>
+      </li>
+    </ol>
+    <p class="note samples">Next to each module one of its circuits is drawn. Time runs from left to right; each line is a qubit.</p>
+    <div class="pair">
+      <section class="machine-path">
+        <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="../assets/images/symbols.svg#circuito"/></svg></span>
+        <div>
+          <h2><a href="lab.html?module=3&amp;section=guida">Writing a circuit</a></h2>
+          <p>The language is OpenQASM 3. The guide lists the gates and inserts them in the program; the drawing follows the text as you write.</p>
+        </div>
+      </section>
+      <section class="machine-path">
+        <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="../assets/images/symbols.svg#fenditure"/></svg></span>
+        <div>
+          <h2><a href="lab.html?module=1&amp;experiment=fenditure">Experiments</a></h2>
+          <p>Two slits with a detector, BB84 with an eavesdropper, four error-correcting codes, a lattice and encryption with errors.</p>
+        </div>
+      </section>
+    </div>
+    <p class="note">24 lessons in eight modules. The first seven follow the slides of the course “Quantum and post-quantum computing” of the University of Milan, by Marzio De Corato and Danilo Bruschi.</p>
+  </main>
+  <footer class="signature">
+    <div>
+      <p><strong>Marzio De Corato</strong> · Licence <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></p>
+      <nav aria-label="About the site">
+        <a href="credits.html">Licence and credits</a>
+        <a href="https://github.com/marzione00/Ars_Computandi_Quantica">Code of the site</a>
+      </nav>
+    </div>
+  </footer>
+  <noscript>
+    <p class="notice">The laboratory runs the calculations in the browser and requires JavaScript.</p>
+  </noscript>
+</body>
+</html>
