@@ -54,7 +54,7 @@ L’ultimo passaggio serve dopo **ogni** modifica a `site/`: senza, il browser r
 
 **Un esperimento.** Un file in `lab/experiments/` che esporta `title` e `mount(posto)`, e una riga in `index.mjs`. I calcoli stanno in funzioni esportate, così una prova li confronta con la teoria. Nella lezione lo richiama il blocco `esperimento`.
 
-**Una figura.** Un file in `figures/` con una funzione che restituisce `{ scene, steps, show }`: la scena disegnata, una frase per ogni momento, e `show(k, t)`, che dispone la scena nel momento `k` mentre `t` va da 0 a 1. `show()` dipende soltanto dai suoi argomenti, così ogni momento si raggiunge da qualunque altro. Ciò che la figura mostra viene calcolato da una funzione esportata, che `tests/unit/figures.test.mjs` confronta con la teoria. Una riga in `figures/index.mjs` le dà il nome; nella lezione la richiama il blocco `figura`.
+**Una figura.** Un file nella cartella del suo modulo, in `figures/`, con una funzione che restituisce `{ scene, steps, show }`: la scena disegnata, una frase per ogni momento, e `show(k, t)`, che dispone la scena nel momento `k` mentre `t` va da 0 a 1. `show()` dipende soltanto dai suoi argomenti, così ogni momento si raggiunge da qualunque altro. Ciò che la figura mostra viene calcolato da una funzione esportata, che `tests/unit/figures.test.mjs` confronta con la teoria. Una riga in `figures/index.mjs` le dà il nome; nella lezione la richiama il blocco `figura`.
 
 **Un modulo.** Una voce in `lab/modules.mjs`, una cartella di lezioni, un file di esempi, un blocco nella pagina di ingresso.
 

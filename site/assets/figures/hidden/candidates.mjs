@@ -1,7 +1,7 @@
 // The same problem solved with the readings of the quantum circuit: every reading y excludes the candidates for which
 // s · y = 1, half of those that are left.
-import { it } from '../common/i18n.mjs';
-import { Scene } from './scene.mjs';
+import { it } from '../../common/i18n.mjs';
+import { Scene } from '../engine/scene.mjs';
 
 const label = x => x.toString(2).padStart(3, '0');
 const odd = value => label(value).split('1').length % 2 === 0;

@@ -1,8 +1,8 @@
 // The entropy of a coin: a curve over the probability of heads, with a point that moves along it.
-import { it } from '../common/i18n.mjs';
-import { number } from '../common/numbers.mjs';
-import { Scene } from './scene.mjs';
-import { mix } from './space.mjs';
+import { it } from '../../common/i18n.mjs';
+import { number } from '../../common/numbers.mjs';
+import { Scene } from '../engine/scene.mjs';
+import { mix } from '../engine/space.mjs';
 
 const [WIDTH, HEIGHT] = [360, 170];
 const POINTS = [0.5, 0.75, 0.9, 0.99, 1];

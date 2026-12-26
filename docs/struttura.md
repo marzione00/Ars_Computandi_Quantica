@@ -55,13 +55,13 @@ Lingue (`i18n.mjs`, `texts-en.mjs`), elementi della pagina (`dom.mjs`), numeri s
 
 ### `figures/`
 
-| File | Contenuto |
+| Cartella o file | Contenuto |
 |---|---|
-| `space.mjs` | la proiezione isometrica, i cammini, i movimenti; nessun legame con la pagina |
-| `scene.mjs` | la scena: solidi, linee, testi, targhette, cubi che trasportano un valore |
-| `player.mjs` | la cornice: frase del momento, comandi, movimento |
+| `engine/space.mjs` | la proiezione isometrica, i cammini, i movimenti; nessun legame con la pagina |
+| `engine/scene.mjs` | la scena: solidi, linee, testi, targhette, cubi che trasportano un valore |
+| `engine/player.mjs` | la cornice: frase del momento, comandi, movimento |
 | `index.mjs` | i nomi con cui le lezioni richiamano le figure, ciascuna caricata quando serve |
-| gli altri | una figura per file |
+| `foundations/`, `phenomena/`, `mathematics/`, `circuits/`, `hidden/` | le figure dei moduli da 0 a 4, una per file |
 
 ### `lab/`
 

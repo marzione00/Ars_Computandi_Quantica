@@ -145,6 +145,19 @@
   stroke-dasharray: 5 5;
 }
 
+.arrow.bold path {
+  stroke-width: 4;
+}
+.arrow.bright path {
+  stroke: var(--bright);
+}
+.dots path {
+  fill: none;
+  stroke: var(--hue, var(--gold));
+  stroke-width: 3.2;
+  stroke-linecap: round;
+}
+
 /* Texts */
 .scene .engraved text {
   font-family: var(--title);

@@ -1,8 +1,8 @@
 // The erasure of a bit: a particle in a box is on the left or on the right of a wall. Taking the wall away and pushing
 // a piston always brings it to the left, and the work of the piston leaves as heat (Landauer, 1961).
-import { it } from '../common/i18n.mjs';
-import { Scene } from './scene.mjs';
-import { mix, mixPoint } from './space.mjs';
+import { it } from '../../common/i18n.mjs';
+import { Scene } from '../engine/scene.mjs';
+import { mix, mixPoint } from '../engine/space.mjs';
 
 const [W, D, H] = [300, 110, 90];
 // For each moment: the height of the wall, the place of the piston, that of the particle, the heat that has left.

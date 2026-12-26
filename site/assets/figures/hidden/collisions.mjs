@@ -1,8 +1,8 @@
 // The problem of Simon seen by a classical procedure: eight inputs, four values. Every query lights a column in the
 // colour of its value; the string s appears when two columns have the same one.
-import { it } from '../common/i18n.mjs';
-import { Scene } from './scene.mjs';
-import { during } from './space.mjs';
+import { it } from '../../common/i18n.mjs';
+import { Scene } from '../engine/scene.mjs';
+import { during } from '../engine/space.mjs';
 
 const S = 0b101;
 const COLOURS = { '00': 'gold', '01': 'cyan', 10: 'violet', 11: 'green' };

@@ -1,7 +1,7 @@
 // How three costs grow with the size of the input: n, n², 2ⁿ. The heights are in proportion.
-import { it } from '../common/i18n.mjs';
-import { Scene } from './scene.mjs';
-import { mix } from './space.mjs';
+import { it } from '../../common/i18n.mjs';
+import { Scene } from '../engine/scene.mjs';
+import { mix } from '../engine/space.mjs';
 
 const MOST = 8;
 const HEIGHT = 190; // of the greatest value, 2⁸

@@ -1,26 +1,42 @@
 // The figures by name, as the lessons call them. Each one is loaded when a page shows it, and returns
-// { scene, steps, show }: see player.mjs.
-import { Player } from './player.mjs';
+// { scene, steps, show }: see engine/player.mjs.
+import { Player } from './engine/player.mjs';
 
 const FIGURES = {
   // The classical foundations
-  macchina: () => import('./turing.mjs').then(module => module.figure()),
-  diagonale: () => import('./diagonal.mjs').then(module => module.figure()),
-  automa: () => import('./automaton.mjs').then(module => module.figure()),
-  linguaggi: () => import('./terraces.mjs').then(module => module.languages()),
-  sommatore: () => import('./adder.mjs').then(module => module.figure()),
-  cancellazione: () => import('./erasure.mjs').then(module => module.figure()),
-  crescita: () => import('./growth.mjs').then(module => module.figure()),
-  classi: () => import('./terraces.mjs').then(module => module.classes()),
-  entropia: () => import('./entropy.mjs').then(module => module.figure()),
-  canale: () => import('./channel.mjs').then(module => module.figure()),
-  cifrario: () => import('./pad.mjs').then(module => module.figure()),
+  macchina: () => import('./foundations/turing.mjs').then(module => module.figure()),
+  diagonale: () => import('./foundations/diagonal.mjs').then(module => module.figure()),
+  automa: () => import('./foundations/automaton.mjs').then(module => module.figure()),
+  linguaggi: () => import('./foundations/terraces.mjs').then(module => module.languages()),
+  sommatore: () => import('./foundations/adder.mjs').then(module => module.figure()),
+  cancellazione: () => import('./foundations/erasure.mjs').then(module => module.figure()),
+  crescita: () => import('./foundations/growth.mjs').then(module => module.figure()),
+  classi: () => import('./foundations/terraces.mjs').then(module => module.classes()),
+  entropia: () => import('./foundations/entropy.mjs').then(module => module.figure()),
+  canale: () => import('./foundations/channel.mjs').then(module => module.figure()),
+  cifrario: () => import('./foundations/pad.mjs').then(module => module.figure()),
+  // From the phenomena to the qubit
+  interferometro: () => import('./phenomena/interferometer.mjs').then(module => module.figure()),
+  frange: () => import('./phenomena/fringes.mjs').then(module => module.figure()),
+  sfera: () => import('./phenomena/bloch.mjs').then(module => module.figure()),
+  criostato: () => import('./phenomena/cryostat.mjs').then(module => module.figure()),
+  ambiente: () => import('./phenomena/environment.mjs').then(module => module.figure()),
+  // Mathematics
+  quadrati: () => import('./mathematics/squares.mjs').then(module => module.figure()),
+  prodotto: () => import('./mathematics/product.mjs').then(module => module.figure()),
+  magneti: () => import('./mathematics/magnets.mjs').then(module => module.figure()),
+  medie: () => import('./mathematics/averages.mjs').then(module => module.figure()),
+  tensore: () => import('./mathematics/tensor.mjs').then(module => module.figure()),
+  // Circuits
+  coppia: () => import('./circuits/pair.mjs').then(module => module.figure()),
+  pulizia: () => import('./circuits/cleaning.mjs').then(module => module.figure()),
+  deutsch: () => import('./circuits/deutsch.mjs').then(module => module.figure()),
   // Hidden strings
-  quantistiche: () => import('./terraces.mjs').then(module => module.quantum()),
-  oracolo: () => import('./oracle.mjs').then(module => module.figure()),
-  segni: () => import('./signs.mjs').then(module => module.figure()),
-  collisioni: () => import('./collisions.mjs').then(module => module.figure()),
-  candidati: () => import('./candidates.mjs').then(module => module.figure()),
+  quantistiche: () => import('./foundations/terraces.mjs').then(module => module.quantum()),
+  oracolo: () => import('./hidden/oracle.mjs').then(module => module.figure()),
+  segni: () => import('./hidden/signs.mjs').then(module => module.figure()),
+  collisioni: () => import('./hidden/collisions.mjs').then(module => module.figure()),
+  candidati: () => import('./hidden/candidates.mjs').then(module => module.figure()),
 };
 export const NAMES = Object.keys(FIGURES);
 

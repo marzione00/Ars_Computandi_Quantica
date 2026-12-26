@@ -1,8 +1,8 @@
 // A Turing machine that adds 1 to a binary number: the tape is a row of cells, the head moves above it and reads or
 // writes one symbol at a time, the state is written on the head. The run is computed, not described.
-import { it } from '../common/i18n.mjs';
-import { Scene } from './scene.mjs';
-import { during, mix } from './space.mjs';
+import { it } from '../../common/i18n.mjs';
+import { Scene } from '../engine/scene.mjs';
+import { during, mix } from '../engine/space.mjs';
 
 const CELL = 46;
 const BLANK = '·';

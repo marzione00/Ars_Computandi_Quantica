@@ -1,8 +1,8 @@
 // The interference in the algorithm of Bernstein and Vazirani: eight columns are the amplitudes of the register; the
 // oracle turns some of them over, then a Hadamard gate on each qubit adds and subtracts them in pairs.
-import { it } from '../common/i18n.mjs';
-import { Scene } from './scene.mjs';
-import { mix } from './space.mjs';
+import { it } from '../../common/i18n.mjs';
+import { Scene } from '../engine/scene.mjs';
+import { mix } from '../engine/space.mjs';
 
 const N = 3;
 const SECRET = 0b101;

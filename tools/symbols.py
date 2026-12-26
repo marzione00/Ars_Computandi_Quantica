@@ -110,6 +110,36 @@ def crescita():
     return s
 
 
+def criostato():
+    s = Scene(centre=(32, 54))
+    s.box(-5, -5, -3, 10, 10, 4, top=CYAN)
+    for i, (r, fill) in enumerate(((9, CYAN), (12, MID), (15, MID), (18, HIGH))):
+        z = 10 + 11 * i
+        for x, y in ((-0.6, 0.6), (0.6, -0.6)):
+            s.line((x * r, y * r, z - 9), (x * r, y * r, z))
+        s.ring(0, 0, z, r, fill=fill)
+    s.line((0, 0, 43), (0, 0, 54), **DASH)
+    return s
+
+
+def magnete():
+    s = Scene(centre=(30, 40))
+    s.box(-9, -9, -8, 18, 18, 9, top=MID)
+    s.arrow((-22, 0, 8), (24, -6, 16), size=4)
+    s.arrow((-22, 0, 8), (24, 8, 0), size=4, stroke='#618b8b')
+    s.box(-9, -9, 15, 18, 18, 9, top=HIGH)
+    return s
+
+
+def misura():
+    s = Scene(centre=(32, 42))
+    s.box(-18, -14, -4, 36, 28, 4, top=LOW)
+    for x, (h, fill) in zip((-15, -5, 5), ((9, MID), (26, LIT), (15, CYAN)), strict=True):
+        s.box(x, -4, 0, 8, 8, h, top=fill)
+    s.line((-18, 0, 20), (18, 0, 20), **DASH)
+    return s
+
+
 def fenditure():
     s = Scene(centre=(32, 40))
     # The screen with its bands, behind.
@@ -440,6 +470,9 @@ NAMES = [
     'nastro',
     'automa',
     'crescita',
+    'criostato',
+    'magnete',
+    'misura',
     'reticolo',
     'orologio',
     'equazioni',

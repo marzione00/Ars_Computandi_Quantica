@@ -91,6 +91,7 @@ const GREEK = {
   dots: '…',
   cdots: '⋯',
   ell: 'ℓ',
+  hbar: 'ℏ',
   prime: '′',
   lfloor: '⌊',
   rfloor: '⌋',
@@ -109,6 +110,8 @@ const GREEK = {
 };
 const LETTER = /^[\p{L}∞∅…⋯]$/u;
 const BAR = '<mo stretchy="false" lspace="0" rspace="0">|</mo>';
+const FENCES = new Set('langle rangle lfloor rfloor lceil rceil'.split(' '));
+const RIGHT = /^\\right(?![A-Za-z])/;
 const NAMED = new Set('log ln exp sin cos tan max min lim det Pr arg sup inf'.split(' '));
 export function mathMarkup(tex) {
   if (typeof tex !== 'string' || tex.length > 1000) return '<code>' + escapeHTML(tex) + '</code>';
@@ -198,26 +201,39 @@ export function mathMarkup(tex) {
         return cmd.endsWith('style') ? '<mspace width="0"/>' : group(depth + 1);
       if (Object.hasOwn(GREEK, cmd)) {
         const tag = LETTER.test(GREEK[cmd]) ? 'mi' : 'mo';
-        return `<${tag}>${GREEK[cmd]}</${tag}>`;
+        return `<${tag}${FENCES.has(cmd) ? ' stretchy="false"' : ''}>${GREEK[cmd]}</${tag}>`;
       }
-      if (cmd === 'left' || cmd === 'right') return atom(depth + 1);
+      // Between \left and \right the brackets are as tall as what they enclose.
+      if (cmd === 'left') {
+        const open = atom(depth + 1);
+        const inside = sequence(RIGHT, depth + 1);
+        if (!RIGHT.test(tex.slice(i))) throw Error('open bracket');
+        i += '\\right'.length;
+        return ('<mrow>' + open + inside + atom(depth + 1) + '</mrow>').replace(
+          /^<mrow><mo stretchy="false">|<mo stretchy="false">([^<]*)<\/mo><\/mrow>$/g,
+          (_, close) => (close === undefined ? '<mrow><mo>' : `<mo>${close}</mo></mrow>`),
+        );
+      }
       return '<mtext>' + escapeHTML('\\' + cmd) + '</mtext>';
     }
     if (/\d/.test(c)) {
-      while (/\d|\./.test(tex[i] ?? '')) c += tex[i++];
+      const [rest] = /^\d*(?:\.\d+)?/.exec(tex.slice(i));
+      i += rest.length;
+      c += rest;
       return '<mn>' + escapeHTML(c) + '</mn>';
     }
     if (/[A-Za-z]/.test(c)) return '<mi>' + c + '</mi>';
     if (/\s/.test(c)) return '';
-    // A minus is a sign when nothing precedes it, an operation otherwise.
-    if (c === '-') {
+    // A minus or a plus is a sign when nothing precedes it, an operation otherwise.
+    if (c === '-' || c === '+') {
       const before = tex
         .slice(0, i - 1)
         .trimEnd()
         .at(-1);
+      const sign = c === '-' ? '−' : '+';
       return !before || '([{=,<>+-&'.includes(before)
-        ? '<mo form="prefix" lspace="0" rspace="0">−</mo>'
-        : '<mo>−</mo>';
+        ? `<mo form="prefix" lspace="0" rspace="0">${sign}</mo>`
+        : `<mo>${sign}</mo>`;
     }
     if (c === '/') return '<mo lspace="0" rspace="0">/</mo>';
     if (c === '|') return BAR;
@@ -251,7 +267,8 @@ export function mathMarkup(tex) {
   const inner = cell => mathMarkup(cell).replace(/^<math[^>]*>|<\/math>$/g, '');
   function sequence(stop, depth) {
     let s = '';
-    while (i < tex.length && tex[i] !== stop) {
+    const ends = () => (stop === RIGHT ? RIGHT.test(tex.slice(i)) : tex[i] === stop);
+    while (i < tex.length && !ends()) {
       let a = atom(depth);
       let sub = null;
       let sup = null;

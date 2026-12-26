@@ -1,4 +1,4 @@
-# Ars Computandi Quantica 1.1.0
+# Ars Computandi Quantica 1.2.0
 
 **Sito: <https://marzione00.github.io/Ars_Computandi_Quantica/>** · **In English: <https://marzione00.github.io/Ars_Computandi_Quantica/en/>**
 
@@ -9,8 +9,8 @@ Laboratorio di calcolo quantistico e crittografia post-quantum nel browser, su c
 | Modulo | Argomenti |
 |---|---|
 | 0. I fondamenti classici | macchina di Turing, automi, circuiti booleani, complessità, informazione |
-| 1. Dai fenomeni al qubit | cammini, interferenza, sfera di Bloch, ambiente |
-| 2. La matematica prende forma | vettori, matrici unitarie, prodotto tensoriale |
+| 1. Dai fenomeni al qubit | ampiezze, sfera di Bloch, realizzazione fisica dei qubit, decoerenza |
+| 2. La matematica prende forma | vettori, matrici unitarie, osservabili, misura, entanglement |
 | 3. Dal qubit al programma | circuiti, calcolo reversibile, Deutsch–Jozsa |
 | 4. Informazione nascosta | oracoli, Bernstein–Vazirani, Simon |
 | 5. Dalla periodicità a Shor | trasformata di Fourier, periodo, RSA |
@@ -18,7 +18,7 @@ Laboratorio di calcolo quantistico e crittografia post-quantum nel browser, su c
 | 7. Comunicare e proteggere | BB84, codifica superdensa, teletrasporto, codici di correzione |
 | 8. Resistere a un calcolatore quantistico | effetto di Shor e di Grover sui cifrari, reticoli, equazioni con errori |
 
-- **Lezioni.** 30 lezioni in nove moduli, con 28 esercizi e 18 esempi. Ogni programma ha una spiegazione iniziale e un commento per ogni istruzione.
+- **Lezioni.** 33 lezioni in nove moduli, con 31 esercizi e 18 esempi. Ogni programma ha una spiegazione iniziale e un commento per ogni istruzione.
 - **Figure animate.** Scene isometriche che mostrano come funziona ciò di cui la lezione parla, dalla macchina di Turing all’interferenza delle ampiezze, un momento alla volta.
 - **Al rallentatore.** Qualunque circuito, anche scritto da chi usa il sito, si segue un passo alla volta, con una frase che dice che cosa è cambiato. Dopo una misura si può seguire anche l’altro esito.
 - **Esperimenti.** Due fenditure con un rivelatore, BB84 con un intercettatore, quattro codici di correzione, un reticolo, la cifratura con errori.

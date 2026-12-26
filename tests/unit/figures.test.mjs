@@ -4,19 +4,30 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync } from 'node:fs';
 import { SITE, read } from '../support/files.mjs';
-import { add } from '../../site/assets/figures/adder.mjs';
-import { path } from '../../site/assets/figures/automaton.mjs';
-import { compatible } from '../../site/assets/figures/candidates.mjs';
-import { majority } from '../../site/assets/figures/channel.mjs';
-import { f } from '../../site/assets/figures/collisions.mjs';
-import { opposite } from '../../site/assets/figures/diagonal.mjs';
-import { entropy } from '../../site/assets/figures/entropy.mjs';
+import { add } from '../../site/assets/figures/foundations/adder.mjs';
+import { path } from '../../site/assets/figures/foundations/automaton.mjs';
+import { compatible } from '../../site/assets/figures/hidden/candidates.mjs';
+import { majority } from '../../site/assets/figures/foundations/channel.mjs';
+import { f } from '../../site/assets/figures/hidden/collisions.mjs';
+import { opposite } from '../../site/assets/figures/foundations/diagonal.mjs';
+import { amplitudes } from '../../site/assets/figures/circuits/deutsch.mjs';
+import { CONTENTS } from '../../site/assets/figures/circuits/cleaning.mjs';
+import { entropy } from '../../site/assets/figures/foundations/entropy.mjs';
+import { EXPECTED, means } from '../../site/assets/figures/mathematics/averages.mjs';
+import { shares } from '../../site/assets/figures/mathematics/magnets.mjs';
+import { times } from '../../site/assets/figures/mathematics/product.mjs';
+import { determinant } from '../../site/assets/figures/mathematics/tensor.mjs';
+import { arrows, turned } from '../../site/assets/figures/phenomena/bloch.mjs';
+import { photons } from '../../site/assets/figures/phenomena/cryostat.mjs';
+import { contrast } from '../../site/assets/figures/phenomena/environment.mjs';
+import { arrivals, density } from '../../site/assets/figures/phenomena/fringes.mjs';
+import { exits } from '../../site/assets/figures/phenomena/interferometer.mjs';
 import { NAMES } from '../../site/assets/figures/index.mjs';
-import { value } from '../../site/assets/figures/oracle.mjs';
-import { xor } from '../../site/assets/figures/pad.mjs';
-import { hadamard, moments } from '../../site/assets/figures/signs.mjs';
-import { along, circle } from '../../site/assets/figures/space.mjs';
-import { run } from '../../site/assets/figures/turing.mjs';
+import { value } from '../../site/assets/figures/hidden/oracle.mjs';
+import { xor } from '../../site/assets/figures/foundations/pad.mjs';
+import { hadamard, moments } from '../../site/assets/figures/hidden/signs.mjs';
+import { along, circle } from '../../site/assets/figures/engine/space.mjs';
+import { run } from '../../site/assets/figures/foundations/turing.mjs';
 import { readLesson } from '../../site/assets/lab/lessons/read.mjs';
 
 const BITS = [0, 1];
@@ -59,6 +70,42 @@ test('le figure: le stringhe nascoste del modulo 4', () => {
     for (let y = 0; y < 8; y++) assert.equal(f(x) === f(y), y === x || y === (x ^ 0b101), `${x} ${y}`);
   assert.deepEqual(compatible([0b010, 0b111]), [0b101]);
   assert.equal(compatible([0b010]).length, 3);
+});
+const near = (found, wanted, tolerance = 1e-9) =>
+  wanted.forEach((value, i) => assert.ok(Math.abs(found[i] - value) <= tolerance, `${found} ${wanted}`));
+test('le figure: dai fenomeni al qubit', () => {
+  near(exits(0), [1, 0]);
+  near(exits(Math.PI / 2), [0.5, 0.5]);
+  near(turned([1, 0, 0], [0, 0, 1], Math.PI / 2), [0, 1, 0]);
+  // The gates of the figure go from the pole 0 to the pole 1 through three points of the equator.
+  near(arrows().at(-1), [0, 0, -1]);
+  near(
+    arrows().map(arrow => arrow[2]),
+    [1, 0, 0, 0, -1],
+  );
+  assert.ok(photons(5, 0.015) < 1e-6 && photons(5, 300) > 1000);
+  near([contrast(0), contrast(8)], [1, 0.75 ** 8]);
+  // Where the density is zero nothing arrives; the places are the same at every call.
+  const places = arrivals(2000);
+  assert.deepEqual(places.slice(0, 50), arrivals(50));
+  const dark = Math.PI / 22;
+  assert.ok(density(dark) < 1e-12);
+  const around = centre => places.filter(([u]) => Math.abs(Math.abs(u) - centre) < 0.03).length;
+  assert.ok(around(dark) * 10 < around(0) * 2);
+});
+test('le figure: matematica e circuiti', () => {
+  const s = Math.SQRT1_2;
+  const matrix = [
+    [s, s],
+    [s, -s],
+  ];
+  near(times(matrix, times(matrix, [0.6, 0.8])), [0.6, 0.8]);
+  assert.deepEqual(shares(['Z', 'Z', 'X']), [0.5, 1, 0.5]);
+  near([means(10000).at(-1)], [EXPECTED], 0.03);
+  near([determinant([0.6 * s, 0.6 * s, 0.8 * s, 0.8 * s]), determinant([s, 0, 0, s])], [0, 0.5]);
+  assert.deepEqual(CONTENTS.at(-1), ['x', '0', 'f(x)']);
+  for (const a of BITS)
+    for (const b of BITS) near(amplitudes([a, b]).ends.map(Math.abs), a === b ? [1, 0] : [0, 1]);
 });
 test('le figure: lo spazio', () => {
   assert.deepEqual(

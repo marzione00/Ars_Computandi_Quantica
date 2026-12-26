@@ -1,76 +1,94 @@
 ---
-titolo: Deutsch and Deutsch–Jozsa
-obiettivo: Turn the value of a function into a sign.
+titolo: The algorithms of Deutsch and of Deutsch–Jozsa
+obiettivo: Determine a global property of a function with a single query.
 simbolo: oracolo
 slide: 94
-fonti: Mermin, §2.2
+fonti: D. Deutsch, Quantum Theory, the Church–Turing Principle and the Universal Quantum Computer, 1985 | D. Deutsch, R. Jozsa, Rapid Solution of Problems by Quantum Computation, 1992 | R. Cleve, A. Ekert, C. Macchiavello, M. Mosca, Quantum Algorithms Revisited, 1998 | Mermin, §2.2
 ---
-A function $f$ turns a bit into a bit. It is given as an **oracle**, a box that can be queried without seeing how it is made. The question is: are $f(0)$ and $f(1)$ equal or different?
+In the article of 1985 that defined the universal quantum computer, David Deutsch wanted to show that the new machine could carry out at least one task in a way precluded to classical ones. The example he chose concerns a function of a single bit, has no practical use, and already contains the mechanism of the later algorithms: to place the function in a phase and make its values interfere. In the original version the procedure provided an answer only in half of the cases; the formulation in use today, which always succeeds, was published in 1998 by Richard Cleve, Artur Ekert, Chiara Macchiavello and Michele Mosca, who recognized a common structure in the various known algorithms.
 
-A classical procedure must query the box twice. Deutsch's algorithm uses phase kickback and queries it only once. With the target prepared in the state $\ket{-}$, the oracle writes the value of the function in a sign:
+## Deutsch’s problem {#problema}
 
-$$\ket{x}\ket{-} \mapsto (-1)^{f(x)}\ket{x}\ket{-}.$$
+The functions from one bit to one bit are four. Two are **constant**, $f(x) = 0$ and $f(x) = 1$, and two **balanced**, $f(x) = x$ and $f(x) = 1 \oplus x$. The function is accessible only through an oracle, that is, a device that computes its values and whose construction is unknown, and the question is whether it is constant or balanced, which amounts to determining the bit $f(0) \oplus f(1)$.
+
+A classical procedure must query the oracle twice. After a single answer, for example $f(0) = 0$, both a constant function and a balanced one remain possible, and no processing of that value makes it possible to decide.
+
+## The quantum solution {#deutsch}
+
+Prepare the target of the oracle in the state $\ket{-}$. By the phase kickback set out in the first lesson, the oracle multiplies each term by a sign determined by the value of the function:
+
+$$U_f \ket{x}\ket{-} = (-1)^{f(x)}\ket{x}\ket{-}.$$
+
+If the input register is in the state $\ket{+}$, after the query it contains $((-1)^{f(0)}\ket{0} + (-1)^{f(1)}\ket{1})/\sqrt{2}$, and the last H gate transforms it into
+
+$$\frac{(-1)^{f(0)} + (-1)^{f(1)}}{2}\ket{0} + \frac{(-1)^{f(0)} - (-1)^{f(1)}}{2}\ket{1}.$$
+
+If the two values coincide the second amplitude is zero, and the measurement gives 0; if they are different the first is zero, and the measurement gives 1. The outcome is equal to $f(0) \oplus f(1)$ with certainty, after a single query.
+
+```figura nome=deutsch
+The amplitudes of the register for the four functions, after the oracle and before the measurement. The columns that point downwards are negative.
+```
 
 ```esempio vista=interference
-// Deutsch: f(x) = 1 ⊕ x, a case in which the two values are different.
+// Recognizes that the function f(x) = 1 XOR x is balanced.
 
-// The input of the function.
+// The register contains the input of the function.
 qubit a;
-// The target, to which the oracle adds f(x).
+// The target of the oracle.
 qubit b;
-// The bit for the answer.
+// The bit receives the answer.
 bit c;
-// The target goes to 1…
+// Takes the target to the state 1.
 x b;
-// …and then to the minus state.
+// Takes the target to the state minus.
 h b;
-// Both inputs together.
+// Prepares the superposition of the two inputs.
 h a;
-// The oracle begins here: it adds x.
+// The oracle adds the value of x to the target.
 cx a, b;
-// It adds 1. The oracle ends: the query is a single one.
+// The oracle adds 1 to the target, and the query is complete.
 x b;
-// The two alternatives interfere.
+// Makes the two signs interfere.
 h a;
-// 0: equal values. 1: different values.
+// The outcome 1 indicates that the two values of the function are different.
 c = measure a;
 ```
 ```uscita
 1 1
 ```
 
-If $f$ is constant the two signs are equal and the last H brings `a` back to 0. If the values are different, the signs are opposite and the result is 1. The value of $f(0)$ remains unknown: the algorithm answers only the question asked, which concerns a relation between the two values.
+The algorithm reveals the relation between the two values and leaves the values themselves unknown: for the function $f(x) = x$ and for its negation the outcome is identical, and the final states differ by an overall sign, which is unobservable. The information obtained is one bit, as much as a classical query would provide, but it concerns a different question.
 
-## Many inputs {#jozsa}
+## The generalization to many inputs {#jozsa}
 
-In the Deutsch–Jozsa problem the function has $n$ input bits and it is known in advance that it is either **constant** or **balanced**, that is, equal to 1 on half of the inputs. The circuit is the same with $n$ lines. The amplitude of the state $0 \ldots 0$ at the end is the mean of the signs:
+In 1992 Deutsch and Richard Jozsa extended the problem to functions of $n$ bits, which are known in advance to be constant or balanced, that is, to take the value 1 on exactly half of the inputs. The circuit is the one already described, with $n$ qubits in the register. After the oracle the state is a sum of $2^n$ terms with signs $(-1)^{f(x)}$; the application of H to each qubit transforms every $\ket{x}$ into a combination in which $\ket{0 \ldots 0}$ always appears with the coefficient $1/\sqrt{2^n}$, and the amplitude of this outcome is
 
-$$\frac{1}{2^n}\sum_x (-1)^{f(x)}.$$
+$$A_{0 \ldots 0} = \frac{1}{2^n}\sum_x (-1)^{f(x)}.$$
 
-For a constant function the mean is $\pm 1$, for a balanced one 0. It is therefore enough to look at whether the register is all zeros.
+It is the mean of the signs, and is $\pm 1$ for a constant function, 0 for a balanced one. If the measurement gives $0 \ldots 0$ the function is constant; any other outcome proves that it is balanced.
 
 ```esempio vista=amplitudes
-// Deutsch–Jozsa with three bits: f(x) = x2 ⊕ (x1 ∧ x0), balanced.
+// Recognizes that the function f(x) = x2 XOR (x1 AND x0) is balanced.
 
-// The three bits of the input.
+// The register contains the three bits of the input.
 qubit[3] a;
 // The target of the oracle.
 qubit b;
-// Three bits for the reading of the register.
+// Three bits store the reading of the register.
 bit[3] c;
-// Takes the target to 1.
+// Takes the target to the state 1.
 x b;
-// The target is in the minus state.
+// Takes the target to the state minus.
 h b;
-// The eight inputs together.
+// Prepares the superposition of the eight inputs.
 h a;
-// The oracle, first part: it adds x2.
+// The oracle adds the digit x2 to the target.
 cx a[2], b;
-// Second part: it adds x1 ∧ x0.
+// The oracle adds the conjunction of the other two digits to the target.
 ccx a[1], a[0], b;
-// The eight signs interfere.
+// Makes the eight signs interfere.
 h a;
-// An outcome other than 000 says that the function is balanced.
+// An outcome different from 000 proves that the function is balanced.
 c = measure a;
 ```
 ```uscita
@@ -80,11 +98,23 @@ c = measure a;
 111 1/4
 ```
 
-A classical procedure that admits no errors may need $2^{n-1} + 1$ queries. If a small probability of being wrong is accepted, a few random trials are enough for it too: the advantage depends on what is asked.
+The function of the example is 1 on four of the eight inputs, and the outcome 000 has zero probability in agreement with (3).
+
+## The comparison with classical procedures {#confronto}
+
+A deterministic procedure that must answer with certainty may be forced to make $2^{n-1} + 1$ queries: as long as it has examined at most half of the inputs, always obtaining the same value, both possibilities remain open. With respect to this term of comparison the advantage of the quantum algorithm is exponential.
+
+The picture changes if a small error probability is allowed. A probabilistic procedure queries the function on $k$ random inputs and declares that it is constant if the answers are all equal. It is wrong only when the function is balanced, with probability
+
+$$P_{\text{error}} = 2 \cdot \frac{1}{2^k} = \frac{1}{2^{k-1}},$$
+
+which does not depend on $n$. Eleven queries reduce the error to less than one in a thousand. The problem therefore belongs to the class BPP, and the separation proved by Deutsch and Jozsa concerns exact procedures only.
+
+The episode is instructive from the historical point of view. The search for a problem in which the advantage would also withstand the comparison with probabilistic algorithms led within two years to the works of Bernstein and Vazirani, of Simon and of Shor, which are the subject of the next two modules.
 
 ## Exercise: A constant function {#costante}
 
-Write the oracle of the function that is always 1. The outcome must be 00.
+Write the oracle of the function that is 1 on every input. The outcome of the measurement must be 00.
 
 ```inizio
 qubit[2] a;
@@ -93,7 +123,7 @@ bit[2] c;
 x b;
 h b;
 h a;
-// The oracle: adds f(x) = 1 to b.
+// The oracle.
 
 h a;
 c = measure a;
@@ -105,7 +135,7 @@ bit[2] c;
 x b;
 h b;
 h a;
-// Adding 1 means flipping b, whatever the input.
+// The value 1 is added to the target whatever the input is.
 x b;
 h a;
 c = measure a;
@@ -122,8 +152,8 @@ h a;
 c = measure a;
 ```
 ```regola richiede="x\s+b\s*;[\s\S]*\bx\s+b\s*;"
-The oracle is still empty: as it is, it computes the function that is always 0.
+The oracle is still empty, and realizes the function that is always 0.
 ```
 ```suggerimento
-The value added does not depend on `a`, so the oracle contains no controls.
+The value to be added does not depend on the register `a`, and the oracle has no controls.
 ```

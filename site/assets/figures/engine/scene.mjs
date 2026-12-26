@@ -3,7 +3,7 @@
 //
 // Three sheets lie one above the other: the ground, with what does not move or moves in its place; the air, with the
 // packets; the names. What is drawn first stays behind.
-import { svg } from '../common/dom.mjs';
+import { svg } from '../../common/dom.mjs';
 import { COS, circle, line, plane, round } from './space.mjs';
 
 /** A part of a scene that can move, change its colour and disappear. */
@@ -134,6 +134,11 @@ export class Scene {
       );
       return part;
     };
+    // A square tile, for an area that changes.
+    part.flat = ([x0, y0], side) => {
+      part.node.replaceChildren(...this.sides([x0, y0, 0], [side, side, 6]));
+      return part;
+    };
     return part.grow(1);
   }
   /** A round plate, or a cylinder, by its centre at the base. */
@@ -204,6 +209,18 @@ export class Scene {
       return part;
     };
     return part.aim(from, to);
+  }
+
+  /** Many small points; first(count) shows only the first ones. */
+  dots(points, colour) {
+    const marks = this.points(points).map(([x, y]) => `M${round(x)} ${round(y)}h0`);
+    const path = svg('path');
+    const part = this.add(new Part(this, 'dots', path)).colour(colour);
+    part.first = count => {
+      path.setAttribute('d', marks.slice(0, count).join(''));
+      return part;
+    };
+    return part;
   }
 
   // ---- Texts

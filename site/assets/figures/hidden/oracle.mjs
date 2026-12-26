@@ -1,8 +1,8 @@
 // The oracle: a closed box that writes f(x) next to x. A classical procedure asks one value at a time; a quantum one
 // sends all the values together, and a reading leaves a single pair.
-import { it } from '../common/i18n.mjs';
-import { Scene } from './scene.mjs';
-import { during, mix } from './space.mjs';
+import { it } from '../../common/i18n.mjs';
+import { Scene } from '../engine/scene.mjs';
+import { during, mix } from '../engine/space.mjs';
 
 const INPUTS = ['00', '01', '10', '11'];
 export const value = x => Number(x[0]) & Number(x[1]); // the function of the lesson: AND

@@ -1,26 +1,32 @@
 ---
-titolo: Che cosa contiene un qubit
-obiettivo: Leggere le ampiezze di un qubit e collocarlo sulla sfera di Bloch.
+titolo: Il qubit e la sfera di Bloch
+obiettivo: Descrivere lo stato di un qubit mediante le ampiezze e rappresentarlo come punto di una sfera.
 simbolo: sfera
 slide: 169
-fonti: Mermin, §§1.5, 1.8 | Haroche, Raimond, §3.3
+fonti: F. Bloch, Nuclear Induction, 1946 | A. S. Holevo, Bounds for the Quantity of Information Transmitted by a Quantum Communication Channel, 1973 | B. Schumacher, Quantum Coding, 1995 | Mermin, §§1.5, 1.8 | Haroche, Raimond, §3.3
 ---
-Un bit si trova in uno di due stati. Un **qubit** ha due stati distinguibili, scritti $\ket{0}$ e $\ket{1}$, e può trovarsi in qualunque loro combinazione
+La lezione precedente ha trattato due cammini; la descrizione ottenuta si applica senza modifiche a qualunque sistema fisico che possieda due stati distinguibili, quali le due polarizzazioni di un fotone, le due orientazioni dello spin di un elettrone o due livelli di energia di un atomo. L’osservazione che tali sistemi costituiscono l’unità naturale dell’informazione quantistica, come il bit lo è di quella classica, si consolidò negli anni Novanta, e nel 1995 Benjamin Schumacher introdusse nella letteratura il termine **qubit**, dimostrando per gli stati quantistici l’analogo del primo teorema di Shannon.
 
-$$\ket{\psi} = \alpha\ket{0} + \beta\ket{1}.$$
+## Le ampiezze {#ampiezze}
 
-I numeri complessi $\alpha$ e $\beta$ sono le ampiezze. La lettura restituisce 0 con probabilità $|\alpha|^2$ e 1 con probabilità $|\beta|^2$, perciò la somma dei due quadrati vale 1. Dopo la lettura il qubit si trova nello stato corrispondente all’esito: una seconda lettura ripete la prima.
+Lo stato di un qubit è una combinazione
+
+$$\ket{\psi} = \alpha\ket{0} + \beta\ket{1}, \quad |\alpha|^2 + |\beta|^2 = 1,$$
+
+nella quale $\alpha$ e $\beta$ sono numeri complessi. Una lettura restituisce 0 con probabilità $|\alpha|^2$ e 1 con probabilità $|\beta|^2$, secondo la regola di Born, e la condizione di normalizzazione esprime la certezza che si ottenga uno dei due esiti. Dopo la lettura il qubit si trova nello stato corrispondente al risultato, sicché una seconda lettura immediata lo conferma. L’operazione è irreversibile: da un singolo esito è impossibile risalire alle ampiezze, che si possono soltanto stimare preparando molte volte lo stesso stato.
+
+Il programma seguente prepara lo stato di ampiezze 3/5 e 4/5 mediante la porta RY, che ruota lo stato $\ket{0}$ in $\cos(\theta/2)\ket{0} + \sin(\theta/2)\ket{1}$.
 
 ```esempio vista=amplitudes
-// Prepara un qubit con ampiezze 3/5 e 4/5.
+// Prepara un qubit con ampiezze 3/5 e 4/5 e lo legge.
 
-// Il qubit, che parte da 0.
+// Il qubit si trova inizialmente nello stato 0.
 qubit q;
-// Il bit per l’esito.
+// Il bit conserva l’esito.
 bit c;
-// La rotazione di un angolo t produce le ampiezze cos(t/2) e sin(t/2).
+// L’angolo è scelto in modo che il coseno della sua metà valga 3/5.
 ry(2 * arccos(0.6)) q;
-// Legge: 0 con probabilità 9/25, 1 con probabilità 16/25.
+// L’esito è 0 con probabilità 9/25 e 1 con probabilità 16/25.
 c = measure q;
 ```
 ```uscita
@@ -30,52 +36,76 @@ c = measure q;
 
 ## La sfera di Bloch {#sfera}
 
-Le due ampiezze contengono quattro numeri reali. La somma dei quadrati ne fissa uno; una fase comune a entrambe non ha effetti osservabili e ne toglie un altro. Restano due angoli, cioè un punto su una sfera.
+La (1) contiene quattro numeri reali, ma due di essi sono superflui. La normalizzazione ne elimina uno. Un altro si elimina osservando che due stati che differiscono per un fattore comune $e^{i\gamma}$ danno le stesse probabilità in qualunque misura, poiché il fattore scompare nel quadrato del modulo; si può quindi scegliere $\alpha$ reale e non negativo. Rimangono due angoli:
 
-Il polo superiore è $\ket{0}$, quello inferiore $\ket{1}$. L’altezza del punto decide le probabilità della lettura; la posizione attorno all’asse verticale è la fase relativa fra le due ampiezze. Tutti i punti dell’equatore danno 0 e 1 con probabilità 1/2, eppure sono stati diversi.
+$$\ket{\psi} = \cos\frac{\theta}{2}\ket{0} + e^{i\varphi}\sin\frac{\theta}{2}\ket{1}, \quad 0 \leq \theta \leq \pi, \quad 0 \leq \varphi < 2\pi.$$
+
+Essi individuano un punto su una sfera di raggio unitario, con $\theta$ misurato dal polo superiore e $\varphi$ attorno all’asse verticale. La rappresentazione deriva dal lavoro con cui Felix Bloch descrisse, nel 1946, il moto dei momenti magnetici nucleari in un campo esterno. I poli corrispondono a $\ket{0}$ e $\ket{1}$, e le probabilità della lettura dipendono dalla sola altezza $z = \cos\theta$:
+
+$$P(0) = \cos^2\frac{\theta}{2} = \frac{1 + z}{2}, \quad P(1) = \frac{1 - z}{2}.$$
+
+Gli angoli della (2) sono dimezzati rispetto a quelli della sfera, e due punti diametralmente opposti rappresentano perciò stati ortogonali, cioè distinguibili con certezza mediante una misura opportuna. Ogni porta su un solo qubit corrisponde a una rotazione della sfera attorno a un asse: la porta X compie mezzo giro attorno all’asse $x$, le porte S e Z ruotano di 90° e di 180° attorno all’asse verticale, la porta H di 180° attorno alla bisettrice degli assi $x$ e $z$.
+
+```figura nome=sfera
+Lo stato di un qubit sulla sfera di Bloch durante la successione di porte H, S, S, H. La traccia mostra la rotazione compiuta da ciascuna.
+```
+
+## Stati con le stesse probabilità {#equatore}
+
+Tutti i punti dell’equatore danno 0 e 1 con probabilità 1/2, e una misura diretta è incapace di distinguerli. I due stati $\ket{+} = (\ket{0} + \ket{1})/\sqrt{2}$ e $\ket{-} = (\ket{0} - \ket{1})/\sqrt{2}$ occupano tuttavia punti opposti, e una rotazione che porti l’equatore sui poli li rende riconoscibili. Il calcolo si esegue con la porta H, per la quale
+
+$$H\ket{+} = \ket{0}, \quad H\ket{-} = \ket{1}.$$
 
 ```esempio vista=spheres
-// Due stati con le stesse probabilità, resi distinguibili.
+// Distingue con certezza due stati che danno le stesse probabilità.
 
-// Il qubit che conterrà la somma delle due alternative.
+// Il primo qubit verrà preparato nello stato più.
 qubit a;
-// Il qubit che conterrà la loro differenza.
+// Il secondo qubit verrà preparato nello stato meno.
 qubit b;
-// Due bit: c[1] per a, c[0] per b.
+// Il bit c[1] riceve l’esito di a, il bit c[0] quello di b.
 bit[2] c;
-// a: somma delle due alternative.
+// Porta il primo qubit nello stato più.
 h a;
-// b parte dalla stessa somma.
+// Porta il secondo qubit nello stesso stato.
 h b;
-// Il termine 1 di b prende il segno meno. Fino a qui la lettura darebbe 0 o 1 a caso per entrambi.
+// Cambia il segno dell’ampiezza di 1 nel secondo qubit: una lettura diretta non rivelerebbe la differenza.
 z b;
-// Un’altra H porta a dall’equatore della sfera al polo 0.
+// Ruota il primo qubit dall’equatore al polo superiore.
 h a;
-// La stessa porta manda b al polo 1.
+// La stessa rotazione porta il secondo qubit al polo inferiore.
 h b;
-// Legge a: l’esito è sempre 0.
+// Legge il primo qubit, che vale sempre 0.
 c[1] = measure a;
-// Legge b: l’esito è sempre 1.
+// Legge il secondo qubit, che vale sempre 1.
 c[0] = measure b;
 ```
 ```uscita
 01 1
 ```
 
-Nella scheda **Sfere** le due frecce puntano in direzioni opposte sull’equatore. Una lettura diretta non le distinguerebbe; dopo una rotazione si leggono con certezza 0 e 1. Che cosa si può sapere di un qubit dipende quindi anche dalla domanda che gli si pone.
+L’informazione ottenibile da un qubit dipende dunque dalla misura prescelta, e una rotazione che precede la lettura equivale a scegliere un’altra misura. Il modulo 2 darà a questa osservazione la forma generale, mediante la nozione di osservabile.
 
-## Esercizio: Un punto dell’equatore {#equatore}
+## Il corrispettivo classico {#classico}
 
-Prepara lo stato $(\ket{0} + i\ket{1})/\sqrt{2}$, il punto indicato con +i sulla sfera.
+L’analogo classico della (1) è un bit casuale, descritto dalle probabilità $p$ e $1 - p$. Il suo insieme di stati è un segmento, i cui estremi sono i due valori certi; il segmento si ritrova nella sfera come diametro verticale, e ogni punto interno di quest’ultima rappresenta un qubit di cui si possiede una conoscenza incompleta. Lo spazio degli stati certi, che per il bit si riduce a due punti, è per il qubit una superficie continua.
+
+La continuità potrebbe suggerire che un qubit contenga una quantità illimitata di informazione, dato che l’angolo $\varphi$ ha infinite cifre. Un teorema dimostrato da Alexander Holevo nel 1973 lo esclude: l’informazione che si può ricavare con qualunque misura da $n$ qubit, preparati in stati scelti dal mittente, è al massimo di $n$ bit. Le ampiezze determinano il calcolo e rimangono in gran parte inaccessibili, e questa asimmetria fra la ricchezza della descrizione e la povertà della lettura è la difficoltà principale nella progettazione degli algoritmi quantistici.
+
+## Esercizio: Un punto dell’equatore {#equatore_i}
+
+Si prepari lo stato $(\ket{0} + i\ket{1})/\sqrt{2}$, indicato con +i nella figura.
 
 ```inizio
 qubit q;
-// Scrivi qui le porte.
+// Le porte che preparano lo stato.
+
 ```
 ```soluzione confronta=stato
 qubit q;
-// Prima la somma, poi una fase di 90 gradi su 1.
+// Porta lo stato sull’equatore, nel punto più.
 h q;
+// Aggiunge una fase di 90 gradi al termine 1.
 s q;
 ```
 ```sbagliata
@@ -83,8 +113,8 @@ qubit q;
 h q;
 ```
 ```suggerimento
-La porta `h` porta $\ket{0}$ nel punto +, anch’esso sull’equatore.
+La porta `h` conduce da $\ket{0}$ al punto $\ket{+}$, che appartiene all’equatore.
 ```
 ```suggerimento
-Da + a +i la distanza è un quarto di giro attorno all’asse verticale: la porta `s` ruota la fase di 90 gradi.
+Dal punto $\ket{+}$ al punto cercato la distanza è un quarto di giro attorno all’asse verticale.
 ```

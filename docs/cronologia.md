@@ -2,6 +2,10 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 1.2.0
+
+Moduli 1, 2 e 3 riscritti come libro di testo, in italiano e in inglese, con tre lezioni nuove: la realizzazione fisica dei qubit, autovalori e osservabili, misure e valori medi. Tredici nuove figure animate, fra cui l’interferometro, la sfera di Bloch, il refrigeratore a diluizione, i magneti di Stern e Gerlach. Formule: parentesi alte quanto il contenuto, segni e numeri decimali corretti. Intestazione adattata a nove moduli.
+
 ## 1.1.0
 
 Comincia la revisione dei testi secondo la [Guida di stile](stile.md): prosa da libro di testo, storia delle idee, confronto con l’informatica teorica classica. Nuovo modulo 0, con cinque lezioni sui fondamenti classici; modulo 4 riscritto, con una lezione in più sugli oracoli. Sedici figure animate, che si seguono un momento alla volta. Modalità di lettura, formule numerate, stampa delle lezioni.

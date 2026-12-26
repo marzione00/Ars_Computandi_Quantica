@@ -1,26 +1,30 @@
 ---
-titolo: Calcolare senza cancellare
-obiettivo: Costruire una funzione reversibile e ripulire gli ausiliari.
+titolo: Il calcolo reversibile nei circuiti quantistici
+obiettivo: Trasformare un calcolo classico in un circuito unitario e liberare i qubit ausiliari.
 simbolo: reversibile
 slide: 59
-fonti: Mermin, §§2.1, 2.3
+fonti: C. H. Bennett, Logical Reversibility of Computation, 1973 | E. Fredkin, T. Toffoli, Conservative Logic, 1982 | C. H. Bennett, Time/Space Trade-Offs for Reversible Computation, 1989 | Mermin, §§2.1, 2.3
 ---
-Una porta AND riceve due bit e ne restituisce uno: dall’uscita 0 non si risale agli ingressi. Le porte quantistiche sono unitarie, quindi reversibili, e un calcolo di questo tipo va riscritto conservando gli ingressi e **sommando** il risultato su un qubit a parte:
+Gli algoritmi quantistici contengono quasi sempre un calcolo classico, eseguito su una sovrapposizione di ingressi: la valutazione di una funzione, un’operazione aritmetica, la verifica di una condizione. Poiché le porte quantistiche sono invertibili, quel calcolo deve essere riformulato in modo reversibile. Gli strumenti necessari erano già disponibili quando il calcolo quantistico nacque, grazie alle ricerche sul costo energetico dell’informazione esposte nel modulo 0; Feynman li conosceva, e ne fece il punto di partenza del proprio modello.
 
-$$\ket{x}\ket{y} \mapsto \ket{x}\ket{y \oplus f(x)}.$$
+## La forma generale {#forma}
 
-Il segno $\oplus$ è lo XOR. Applicando la stessa operazione due volte si torna al punto di partenza, qualunque sia $f$. Per l’AND basta la porta di Toffoli, `ccx`. Nei programmi il registro `a` contiene $x$ e il qubit `b` riceve il risultato.
+Una funzione $f$ da $n$ a $m$ bit è in generale non invertibile, e la trasformazione $\ket{x} \mapsto \ket{f(x)}$ non può essere unitaria: due ingressi con lo stesso valore, che sono stati ortogonali, verrebbero portati nello stesso stato. Il rimedio consiste nel conservare l’ingresso e nel sommare il valore a un secondo registro:
+
+$$U_f \ket{x}\ket{y} = \ket{x}\ket{y \oplus f(x)}.$$
+
+L’operatore permuta gli stati di base, ed è il proprio inverso. Per la congiunzione di due bit coincide con la porta di Toffoli, scritta `ccx`. Il programma ne calcola i valori su tutti gli ingressi, contenuti in sovrapposizione nel registro `a`.
 
 ```esempio vista=amplitudes
-// L’AND di due bit, su tutti gli ingressi insieme.
+// Calcola la congiunzione di due bit su una sovrapposizione di tutti gli ingressi.
 
-// I due bit in ingresso.
+// Il registro contiene i due bit dell’ingresso.
 qubit[2] a;
-// Il posto per il risultato.
+// Il qubit riceve il valore della funzione.
 qubit b;
-// Tutti e quattro gli ingressi.
+// Prepara la sovrapposizione dei quattro ingressi.
 h a;
-// b diventa 1 soltanto quando entrambi valgono 1.
+// Inverte il bersaglio nel solo termine in cui entrambi i bit valgono 1.
 ccx a[1], a[0], b;
 ```
 ```uscita
@@ -30,34 +34,48 @@ ccx a[1], a[0], b;
 111 1/4
 ```
 
-Il circuito ha calcolato quattro valori con una sola porta, ma una lettura ne restituisce uno scelto a caso. Il vantaggio arriva soltanto se le ampiezze vengono fatte interferire prima di leggere.
+Lo stato risultante associa a ciascun ingresso il valore corrispondente. Una misura ne estrae una sola coppia, e il modulo 4 discuterà quali conclusioni se ne possano trarre.
 
-## Pulire dopo il calcolo {#pulire}
+## I qubit ausiliari {#ausiliari}
 
-I calcoli più lunghi usano qubit ausiliari per i risultati intermedi. Se alla fine restano legati all’ingresso, si comportano come l’ambiente del modulo 1: spengono l’interferenza. Occorre riportarli a zero ripetendo a ritroso le porte che li hanno riempiti.
+Con la porta di Toffoli e l’inversione si costruisce qualunque funzione booleana, a condizione di disporre di qubit che conservino i valori intermedi. Un calcolo composto di $T$ porte classiche richiede in prima istanza $T$ qubit ausiliari, inizialmente uguali a 0, e produce la trasformazione
 
-Qui si calcola $f(x) = (x_2 \oplus x_1) \wedge x_0$, con un ausiliario per lo XOR.
+$$\ket{x}\ket{0}\ket{y} \mapsto \ket{x}\ket{g(x)}\ket{y \oplus f(x)},$$
+
+dove $g(x)$ rappresenta l’insieme dei valori intermedi. In un calcolo classico essi verrebbero trascurati. Su una sovrapposizione di ingressi il registro ausiliario si comporta invece come l’ambiente del modulo 1: conserva una traccia di $x$, è entangled con gli altri registri, e impedisce ai termini di interferire.
+
+Il procedimento di Bennett risolve la difficoltà in tre fasi. Si esegue il calcolo $C$, si copia il risultato su un registro a parte mediante porte CNOT, si applicano le inverse delle porte di $C$ nell’ordine opposto. Al termine il registro ausiliario è tornato a zero, ed è separato dagli altri.
+
+```figura nome=pulizia
+Il procedimento di Bennett. Il blocco C calcola il risultato insieme ai valori intermedi, una CNOT lo copia, il blocco inverso riporta a zero gli ausiliari.
+```
+
+La copia mediante CNOT è compatibile con l’impossibilità di clonare gli stati, che riguarda stati ignoti qualsiasi: qui si duplica il valore di una funzione, cioè uno stato di base, termine per termine.
+
+## Un esempio {#pulire}
+
+Si calcoli la funzione $f(x) = (x_2 \oplus x_1) \wedge x_0$, che richiede un ausiliario per il valore dello XOR. Il risultato viene scritto direttamente nel qubit `b` dalla porta di Toffoli, e le ultime due porte annullano l’effetto delle prime due.
 
 ```esempio vista=bonds
-// Calcola, conserva il risultato, disfa i passaggi intermedi.
+// Calcola la funzione (x2 XOR x1) AND x0 e riporta a zero l’ausiliario.
 
-// I tre bit in ingresso.
+// Il registro contiene i tre bit dell’ingresso.
 qubit[3] a;
-// L’ausiliario, usato per un valore intermedio.
+// L’ausiliario conserva il valore intermedio.
 qubit w;
-// Il posto per il risultato.
+// Il qubit riceve il risultato.
 qubit b;
-// Tutti gli otto ingressi.
+// Prepara la sovrapposizione degli otto ingressi.
 h a;
-// L’ausiliario prende il valore di a[2].
+// Copia nell’ausiliario la prima cifra.
 cx a[2], w;
-// Ora contiene lo XOR fra a[2] e a[1].
+// Completa nell’ausiliario lo XOR delle prime due cifre.
 cx a[1], w;
-// Il risultato: AND fra l’ausiliario e a[0].
+// Scrive il risultato, che è la congiunzione fra l’ausiliario e l’ultima cifra.
 ccx w, a[0], b;
-// A ritroso: toglie a[1] dall’ausiliario.
+// Annulla la seconda operazione eseguita sull’ausiliario.
 cx a[1], w;
-// Toglie a[2]: l’ausiliario torna a 0.
+// Annulla la prima, e l’ausiliario torna a 0 in tutti i termini.
 cx a[2], w;
 ```
 ```uscita
@@ -71,23 +89,39 @@ cx a[2], w;
 11100 1/8
 ```
 
-Le cifre sono, nell’ordine, $x_2 x_1 x_0$, l’ausiliario e il risultato. La quarta cifra vale sempre 0: l’ausiliario è pulito e la scheda **Legami** lo mostra separato dagli altri.
+Le etichette riportano nell’ordine le tre cifre dell’ingresso, l’ausiliario e il risultato. La quarta cifra vale 0 in ogni termine, e la scheda **Legami** conferma che l’ausiliario ha entropia nulla.
 
-## Esercizio: Un OR reversibile {#or}
+## Il costo della reversibilità {#costo}
 
-Scrivi su `b` l’OR dei due ingressi, senza modificarli.
+Se il calcolo originale impiega $T$ porte e il risultato occupa $m$ bit, il circuito reversibile ne impiega
+
+$$2T + m,$$
+
+a cui si aggiungono i qubit ausiliari. Il tempo raddoppia, e la memoria cresce in proporzione al numero dei passi. Nel 1989 Bennett mostrò che la seconda conseguenza si può mitigare: suddividendo il calcolo in tratti, e cancellando i risultati parziali non appena sono serviti a produrre i successivi, un procedimento di tempo $T$ e memoria $S$ diventa reversibile con memoria dell’ordine di $S \log T$ e tempo $T^{1 + \varepsilon}$, con $\varepsilon$ piccolo a piacere.
+
+Il risultato ha per il calcolo quantistico un significato teorico preciso. Ogni funzione calcolabile in modo efficiente da un circuito classico è calcolabile in modo efficiente da un circuito quantistico, e l’inclusione della classe P nella classe BQP ne è una conseguenza. Sul piano pratico, invece, l’aritmetica reversibile è la parte più onerosa di molti algoritmi: nel calcolo di Shor quasi tutte le porte appartengono all’elevamento a potenza modulare.
+
+## Il corrispettivo classico {#classico}
+
+La liberazione degli ausiliari non ha equivalente nella programmazione ordinaria, dove la memoria non più utile viene semplicemente sovrascritta. Sovrascrivere significa cancellare, un’operazione irreversibile che cede informazione all’ambiente. Per un calcolo classico la conseguenza è un consumo minimo di energia, trascurabile nei dispositivi odierni; per un calcolo quantistico è la perdita dell’interferenza, e con essa del vantaggio. Una stessa proprietà fisica, che nel primo caso limita il rendimento, nel secondo decide della correttezza del risultato.
+
+## Esercizio: Una disgiunzione reversibile {#or}
+
+Si scriva sul qubit `b` la disgiunzione $x_1 \vee x_0$ dei due bit del registro `a`, che deve rimanere invariato.
 
 ```inizio
 qubit[2] a;
 qubit b;
-// Scrivi qui le porte.
+// Il calcolo della disgiunzione.
+
 ```
 ```soluzione confronta=trasformazione
 qubit[2] a;
 qubit b;
-// p OR q = p XOR q XOR (p AND q).
+// La disgiunzione è lo XOR fra le due cifre e la loro congiunzione.
 cx a[1], b;
 cx a[0], b;
+// Corregge il solo caso in cui entrambe valgono 1.
 ccx a[1], a[0], b;
 ```
 ```sbagliata
@@ -97,8 +131,8 @@ cx a[1], b;
 cx a[0], b;
 ```
 ```suggerimento
-Lo XOR è giusto in tre casi su quattro: in quale sbaglia?
+Lo XOR coincide con la disgiunzione in tre casi su quattro.
 ```
 ```suggerimento
-Va bene anche la strada di De Morgan, con le inversioni degli ingressi prima e dopo la `ccx`.
+Si può procedere anche con una delle leggi di De Morgan, negando gli ingressi prima e dopo la porta di Toffoli.
 ```

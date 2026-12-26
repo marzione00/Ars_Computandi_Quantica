@@ -1,4 +1,4 @@
-# 1.1.0 · Stato delle verifiche
+# 1.2.0 · Stato delle verifiche
 
 Verifica del 26 dicembre 2026, con Node.js, Python e Chromium in Linux.
 
@@ -7,16 +7,16 @@ Verifica del 26 dicembre 2026, con Node.js, Python e Chromium in Linux.
 | Verifica | Esito e perimetro |
 |---|---|
 | Forma del codice | Prettier, ESLint e Ruff senza segnalazioni. |
-| Prove unitarie | 55 superate: linguaggio, porte, risultati esatti, esperimenti, figure, contenuti, traduzioni, pagine, dipendenze fra moduli, robustezza. |
-| Lezioni ed esempi | 60 programmi e 28 esercizi per ciascuna lingua. I risultati scritti nel testo coincidono con quelli calcolati; ogni soluzione è accettata, ogni testo di partenza e ogni risposta sbagliata sono respinti. In due esempi i risultati sono troppi per essere scritti: viene controllata la sola esecuzione. |
+| Prove unitarie | 57 superate: linguaggio, porte, risultati esatti, esperimenti, figure, contenuti, traduzioni, pagine, dipendenze fra moduli, robustezza. |
+| Lezioni ed esempi | 65 programmi e 31 esercizi per ciascuna lingua. I risultati scritti nel testo coincidono con quelli calcolati; ogni soluzione è accettata, ogni testo di partenza e ogni risposta sbagliata sono respinti. In due esempi i risultati sono troppi per essere scritti: viene controllata la sola esecuzione. |
 | Laboratorio | `tests/browser/laboratory.py`: tutte le lezioni aperte, tutti i programmi eseguiti dalla pagina, passi in cinque viste, editor, file, collegamenti, esercizi, esperimenti, larghezza di telefono. |
-| Figure | `tests/browser/figures.py`: 16 figure e 80 momenti per ciascuna lingua, disegnati per intero dentro la cornice; avvio, pausa e ripresa. |
+| Figure | `tests/browser/figures.py`: 29 figure e 139 momenti per ciascuna lingua, disegnati per intero dentro la cornice; avvio, pausa e ripresa. |
 | Inglese | `tests/browser/english.py`: nessuna parola italiana in pagine, lezioni, viste, esercizi, guida ed esperimenti. |
-| Accessibilità | `tests/browser/accessibility.py`: axe-core 4.14.1 in 21 situazioni, due temi e due larghezze, senza violazioni; schede, passi ed editor con la tastiera. |
+| Accessibilità | `tests/browser/accessibility.py`: axe-core 4.14.1 in 23 situazioni, due temi e due larghezze, senza violazioni; schede, passi ed editor con la tastiera. |
 | Sicurezza | `tests/browser/attacks.py`: testo ostile, 11 valori in cinque parti dell’indirizzo, cornici, script modificati. |
 | Uso senza rete | `tests/browser/offline.py`, su HTTPS locale: apertura senza rete dopo la prima visita, copie alterate sostituite, passaggio a una versione nuova. |
 | Sito pubblicato | Controlli e pubblicazione su GitHub riusciti; la pagina di ingresso e una lezione si aprono dall’indirizzo pubblico. |
-| Integrità | SHA-256 di 198 file pubblicati e SRI di 58 risorse locali verificati. |
+| Integrità | SHA-256 di 217 file pubblicati e SRI di 58 risorse locali verificati. |
 
 ## Difetti trovati e corretti durante il collaudo
 

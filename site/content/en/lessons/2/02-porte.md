@@ -1,85 +1,116 @@
 ---
-titolo: A gate is a matrix
-obiettivo: Read a unitary matrix by columns and compose two gates.
+titolo: Unitary operators
+obiettivo: Represent gates by matrices, prove that they are unitary and compose them.
 simbolo: matrice
 slide: 354
-fonti: Mermin, §§1.3, 1.6
+fonti: A. Cayley, A Memoir on the Theory of Matrices, 1858 | M. H. Stone, Linear Transformations in Hilbert Space, 1930 | J. von Neumann, Mathematische Grundlagen der Quantenmechanik, 1932 | Mermin, §§1.3, 1.6
 ---
-A gate transforms the state linearly, so it is enough to know what it does to the basis vectors. The results, side by side, are the **columns** of its matrix.
+When Heisenberg presented his rules of multiplication in 1925, it was Born who recognized in them the product of matrices, a subject that Arthur Cayley had set in order in 1858 and that few physicists knew. Matrices later became the ordinary instrument for describing the transformations of states. This lesson establishes which matrices correspond to physically possible transformations and how they are composed.
 
-The H gate sends $\ket{0}$ to $(\ket{0} + \ket{1})/\sqrt{2}$ and $\ket{1}$ to $(\ket{0} - \ket{1})/\sqrt{2}$, hence
+## Linearity {#linearita}
+
+The evolution of a quantum state is **linear**: if a transformation $U$ takes $\ket{\psi_1}$ to $U\ket{\psi_1}$ and $\ket{\psi_2}$ to $U\ket{\psi_2}$, it takes every combination of the two to the same combination of the results. It is therefore sufficient to know its effect on the vectors of the basis. Placing $U\ket{0}$ and $U\ket{1}$ as columns one obtains the matrix of the transformation, and the action on any state is the product of the matrix and the vector. For the H gate, which transforms $\ket{0}$ into $\ket{+}$ and $\ket{1}$ into $\ket{-}$, the result is
 
 $$H = \frac{1}{\sqrt{2}} \pmatrix{1 & 1 \\ 1 & -1}.$$
 
-The probabilities must always add up to 1. The matrices that guarantee this for every state are the **unitary** ones: their inverse is obtained by transposing and conjugating, $U^\dagger U = I$. It follows that every gate can be undone.
+```figura nome=prodotto
+The H gate applied to four states. Every column of the matrix is multiplied by the corresponding amplitude, and every row is added.
+```
 
-## Composing {#comporre}
+## Unitarity {#unitarieta}
 
-In a circuit time goes from left to right; in a product of matrices the rightmost factor acts first. Applying H, then Z, then H corresponds to the product $H Z H$, which turns out to be equal to X.
+An admissible transformation must preserve the normalization of all states. Let $U^\dagger$ denote the **adjoint** matrix, obtained by transposing and conjugating $U$; the bra of $U\ket{\psi}$ is then $\bra{\psi}U^\dagger$, and the condition becomes
+
+$$\bra{\psi} U^\dagger U \ket{\psi} = 1 \quad \text{for every}\; \ket{\psi}.$$
+
+It is equivalent to $U^\dagger U = I$. That the second condition implies the first is evident. For the converse set $M = U^\dagger U$: applying (2) to $\ket{0}$ and to $\ket{1}$ one finds that the diagonal elements of $M$ are 1; applying it to $(\ket{0} + \ket{1})/\sqrt{2}$ and to $(\ket{0} + i\ket{1})/\sqrt{2}$ one finds that the sum of the two off-diagonal elements and their difference are zero, and therefore that $M$ is the identity matrix. The argument extends without difficulty to higher dimensions.
+
+The matrices that satisfy $U^\dagger U = I$ are called **unitary**. Their columns are orthonormal vectors, the scalar products between states are preserved, and the inverse is the adjoint: every gate can therefore be undone. The original formulation of the theory reaches the same result by another route, since the solutions of Schrödinger’s equation for a system with constant energy $W$ are written
+
+$$\ket{\psi(t)} = e^{-i W t / \hbar}\ket{\psi(0)},$$
+
+and the exponential is a unitary operator. A theorem proved by Marshall Stone in 1930 ensures that every unitary evolution continuous in time has this form. Building a gate thus means having a suitable energy available and letting it act for the correct duration, as happens with the pulses described in module 1.
+
+## Composition {#comporre}
+
+Applying first $U$ and then $V$ to a state one obtains $V(U\ket{\psi}) = (VU)\ket{\psi}$. In the product the factor furthest to the right acts first, while in a circuit time flows from left to right: the two orders of writing are opposite.
+
+An identity that recurs throughout the course concerns the sequence H, Z, H. Multiplying the matrices one finds
+
+$$H Z H = \frac{1}{2}\pmatrix{1 & 1 \\ 1 & -1}\pmatrix{1 & 0 \\ 0 & -1}\pmatrix{1 & 1 \\ 1 & -1} = \pmatrix{0 & 1 \\ 1 & 0} = X.$$
+
+The Z gate changes only a sign, the two H gates transform that sign into an exchange between 0 and 1. The program verifies it on the state $\ket{0}$, and the tab **Matrix** shows at every step the matrix of the gate applied.
 
 ```esempio vista=matrix
-// H, Z, H: a phase becomes an exchange.
+// Verifies that the gates H, Z, H are equivalent to the X gate.
 
-// The qubit, in the state 0.
+// The qubit is in the state 0.
 qubit q;
-// The two amplitudes become equal.
+// The first H gate makes the two amplitudes equal.
 h q;
-// The second changes sign.
+// The Z gate changes the sign of the second.
 z q;
-// The difference in sign brings everything to the value 1.
+// The second H gate translates the difference of sign into the value 1.
 h q;
 ```
 ```uscita
 1 1
 ```
 
-Look at the **Matrix** tab at each step, then go back to the amplitudes. Z only changes a sign; the two H gates turn it into an exchange between 0 and 1. This identity will return in all the algorithms: information is written in the phases and made readable at the end.
-
-## The order matters {#ordine}
-
-Products of matrices depend on the order. Here the same pair of gates acts on the two qubits in opposite order.
+The product of matrices is not commutative, and the order of the gates is in general essential. In the following program two qubits receive the same two gates in opposite order, and a final reading in the basis of $\ket{+}$ and $\ket{-}$ reveals that the states obtained are orthogonal.
 
 ```esempio vista=spheres
-// The same two gates in a different order.
+// Applies the same two gates in opposite order to two qubits.
 
-// The qubit that receives H first and then Z.
+// The first qubit receives first H and then Z.
 qubit a;
-// The qubit that receives Z first and then H.
+// The second qubit receives first Z and then H.
 qubit b;
-// Two bits: c[1] for a, c[0] for b.
+// The bit c[1] receives the outcome of a, the bit c[0] that of b.
 bit[2] c;
-// a becomes 0 + 1.
+// Takes the first qubit to the state plus.
 h a;
-// a becomes 0 − 1.
+// Transforms it into the state minus.
 z a;
-// On 0 the gate Z has no effect.
+// Leaves the second qubit, which is in the state 0, unchanged.
 z b;
-// b becomes 0 + 1.
+// Takes it to the state plus.
 h b;
-// A last H makes the difference visible: a ends in 1.
+// Brings the first qubit back to the basis of the reading: the state minus becomes 1.
 h a;
-// b ends in 0.
+// Brings the second qubit back to the basis of the reading: the state plus becomes 0.
 h b;
-// Reads a.
+// Reads the first qubit.
 c[1] = measure a;
-// Reads b.
+// Reads the second qubit.
 c[0] = measure b;
 ```
 ```uscita
 10 1
 ```
 
-## Exercise: Z without Z {#z_senza_z}
+## The classical counterpart {#classico}
 
-Build a gate equivalent to Z using only `h` and `x`. The check tries all the inputs.
+The elementary transformation of a probabilistic machine is a stochastic matrix, with non-negative elements and columns of sum 1. The comparison with unitary matrices can be conducted on two levels.
+
+The first concerns invertibility. A stochastic matrix that describes a genuine random choice has no stochastic inverse, because no procedure can give certainty back to a bit that has been made random; the only matrices belonging to both families are the permutations, that is, the reversible deterministic computations. The second concerns the root of a transformation. The flip of a bit, represented by the matrix X, is not the square of any stochastic matrix: no classical procedure, applied twice, produces it. It is instead the square of the unitary matrix
+
+$$\sqrt{X} = \frac{1}{2}\pmatrix{1 + i & 1 - i \\ 1 - i & 1 + i},$$
+
+as one checks by multiplying it by itself. Applied only once to $\ket{0}$, this gate produces a state that gives 0 and 1 with equal probability, and that a further application transforms with certainty into $\ket{1}$.
+
+## Exercise: The Z gate from H and X {#z_senza_z}
+
+Build a sequence equivalent to the Z gate using only `h` and `x`. The check examines the effect on all the inputs.
 
 ```inizio
 qubit q;
-// Write the gates here.
+// The gates equivalent to Z.
+
 ```
 ```soluzione confronta=trasformazione
 qubit q;
-// The same identity, read the other way.
+// Multiplying (4) by H on both sides, and recalling that the square of H is the identity, one obtains HXH = Z.
 h q;
 x q;
 h q;
@@ -91,8 +122,8 @@ h q;
 x q;
 ```
 ```regola vieta="\b(z|s|t|p|rz|rx|ry|U|y|cz)\b"
-Use only h and x.
+Only the gates h and x are allowed.
 ```
 ```suggerimento
-If $H Z H = X$, multiplying on the left and on the right by H one finds…
+The square of the matrix H is the identity matrix.
 ```

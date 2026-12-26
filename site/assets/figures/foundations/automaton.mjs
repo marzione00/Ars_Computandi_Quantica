@@ -1,8 +1,8 @@
 // A finite automaton that recognises the multiples of 3 written in binary: the state is the remainder of the number
 // read so far, and each digit moves the automaton along an arc.
-import { it } from '../common/i18n.mjs';
-import { Scene } from './scene.mjs';
-import { along, bow, circle } from './space.mjs';
+import { it } from '../../common/i18n.mjs';
+import { Scene } from '../engine/scene.mjs';
+import { along, bow, circle } from '../engine/space.mjs';
 
 const INPUT = '10010';
 const PLACES = [

@@ -337,7 +337,7 @@ textarea {
   }
 }
 /* The names of the modules on a line of their own, when they do not fit next to the title. */
-@media (max-width: 1190px) {
+@media (max-width: 1290px) {
   .modules {
     order: 3;
     flex: 1 0 100%;
@@ -351,7 +351,7 @@ textarea {
     white-space: nowrap;
   }
 }
-@media (min-width: 1191px) and (max-width: 1350px) {
+@media (min-width: 1291px) and (max-width: 1430px) {
   .top {
     gap: 4px 8px;
     padding: 6px 12px 0;

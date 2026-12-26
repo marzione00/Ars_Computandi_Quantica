@@ -4,8 +4,8 @@
 //   steps       the sentences, one for each moment
 //   show(k, t)  draws the moment k; t goes from 0 to 1 while the moment arrives from the one before
 // show() depends on nothing else, so that a moment can be reached from any other.
-import { button, el, still } from '../common/dom.mjs';
-import { it } from '../common/i18n.mjs';
+import { button, el, still } from '../../common/dom.mjs';
+import { it } from '../../common/i18n.mjs';
 import { smooth } from './space.mjs';
 
 const MOVE = 1300; // milliseconds of a movement

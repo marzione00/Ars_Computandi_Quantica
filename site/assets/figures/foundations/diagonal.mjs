@@ -1,8 +1,8 @@
 // The argument of the diagonal: a table says which machines stop on which inputs, and a row built by changing the
 // diagonal cannot be one of the table.
-import { it } from '../common/i18n.mjs';
-import { Scene } from './scene.mjs';
-import { during } from './space.mjs';
+import { it } from '../../common/i18n.mjs';
+import { Scene } from '../engine/scene.mjs';
+import { during } from '../engine/space.mjs';
 
 const CELL = 44;
 // 1: the machine of the row stops when it receives the description of the machine of the column.

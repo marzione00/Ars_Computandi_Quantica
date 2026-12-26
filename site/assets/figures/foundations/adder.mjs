@@ -1,7 +1,7 @@
 // A half adder built with two logic gates. The four pairs of inputs cross it one after the other.
-import { it } from '../common/i18n.mjs';
-import { Scene } from './scene.mjs';
-import { along, during } from './space.mjs';
+import { it } from '../../common/i18n.mjs';
+import { Scene } from '../engine/scene.mjs';
+import { along, during } from '../engine/space.mjs';
 
 const GATES = {
   xor: { place: [190, 40], name: 'XOR', run: (a, b) => a ^ b },

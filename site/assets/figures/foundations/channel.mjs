@@ -1,8 +1,8 @@
 // The scheme of a communication (Shannon, 1948): a bit is repeated three times, the channel changes one copy, the
 // decoder decides by majority.
-import { it } from '../common/i18n.mjs';
-import { Scene } from './scene.mjs';
-import { mix } from './space.mjs';
+import { it } from '../../common/i18n.mjs';
+import { Scene } from '../engine/scene.mjs';
+import { mix } from '../engine/space.mjs';
 
 const BLOCKS = [
   { x: 30, name: it`Sorgente` },

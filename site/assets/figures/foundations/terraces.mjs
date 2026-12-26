@@ -1,7 +1,7 @@
 // Families contained one in the other, drawn as terraces: the widest is the lowest. Three figures use them: the
 // hierarchy of the languages, the classes of complexity, the classical and the quantum classes.
-import { it } from '../common/i18n.mjs';
-import { Scene } from './scene.mjs';
+import { it } from '../../common/i18n.mjs';
+import { Scene } from '../engine/scene.mjs';
 
 const STEP = 38; // width of the border that a terrace leaves in sight
 const HEIGHT = 30;

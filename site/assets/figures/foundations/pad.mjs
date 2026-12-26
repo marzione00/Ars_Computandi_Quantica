@@ -1,8 +1,8 @@
 // The one-time pad: the message, the key and the ciphertext are three rows of bits, each the XOR of the other two.
 // With another key the same ciphertext becomes another message.
-import { it } from '../common/i18n.mjs';
-import { Scene } from './scene.mjs';
-import { during } from './space.mjs';
+import { it } from '../../common/i18n.mjs';
+import { Scene } from '../engine/scene.mjs';
+import { during } from '../engine/space.mjs';
 
 const CELL = 42;
 const MESSAGE = [1, 0, 1, 1, 0, 0, 1, 0];

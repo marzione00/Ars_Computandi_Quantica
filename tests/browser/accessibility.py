@@ -14,6 +14,8 @@ PLACES = [
     (LAB + '0&lezione=01-decisione', None),
     (LAB + '0&lezione=05-informazione', None),
     (LAB + '1', None),
+    (LAB + '1&lezione=03-realizzazione', None),
+    (LAB + '2&lezione=04-misura', None),
     (LAB + '3&lezione=01-leggere', None),
     (LAB + '5&lezione=02-periodo', '#run'),
     (LAB + '7&lezione=04-sindrome', '#view-amplitudes'),

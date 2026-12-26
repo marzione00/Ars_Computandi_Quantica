@@ -1,38 +1,54 @@
 ---
-titolo: Reading a circuit
-obiettivo: Follow a program gate by gate up to a Bell pair.
+titolo: The circuit model
+obiettivo: Read and write a quantum circuit and establish which gates are sufficient for every computation.
 simbolo: circuito
 slide: 3
-fonti: Mermin, §§1.7, 6.1
+fonti: R. P. Feynman, Quantum Mechanical Computers, 1985 | D. Deutsch, Quantum Computational Networks, 1989 | A. C.-C. Yao, Quantum Circuit Complexity, 1993 | A. Barenco and others, Elementary Gates for Quantum Computation, 1995 | Mermin, §§1.7, 6.1
 ---
-A circuit is a program. Each horizontal line is a qubit, each symbol an operation, and time runs from left to right: along a line one meets the same qubit at successive instants.
+The first complete definition of a quantum computer, the one given by David Deutsch in 1985, had the form of a Turing machine. In the same year Richard Feynman represented computation by a sequence of reversible gates, with a drawing of horizontal lines close to the present one, and in 1989 Deutsch systematically defined quantum networks. In 1993 Andrew Yao proved that the two models simulate each other with a polynomial increase in resources, provided that the networks are built by an efficient procedure. Since then the **circuit model** has been the ordinary language of the discipline, as Shannon’s logic networks are for digital electronics.
 
-| Symbol | Instruction | Meaning |
+## Reading a circuit {#lettura}
+
+In a circuit every horizontal line represents a qubit and every symbol an operation; time flows from left to right. The lines of a classical circuit are conductors along which a signal travels, and they can branch. Those of a quantum circuit indicate the same qubit at successive instants, and no branching is possible, since it would require the copy of a state.
+
+| Symbol | Instruction | Effect |
 |---|---|---|
-| box with a letter | `h q;` | a gate on one qubit |
-| full dot and crossed circle | `cx a, b;` | flips `b` if `a` is 1 |
-| two full dots | `cz a, b;` | flips the sign if both are 1 |
-| two crosses | `swap a, b;` | swaps the two qubits |
-| dial | `c = measure q;` | reads and writes a classical bit |
+| box with a letter | `h q;` | applies a gate to a qubit |
+| full dot and circle with a cross | `cx a, b;` | flips `b` in the terms in which `a` is 1 |
+| two full dots | `cz a, b;` | changes the sign of the term in which both are 1 |
+| two crosses | `swap a, b;` | exchanges the states of the two qubits |
+| dial | `c = measure q;` | measures a qubit and writes the outcome in a bit |
 
-The following program prepares a Bell pair and reads it. Press **Step** and check, at each gate, what changes in the amplitudes.
+The programs of this site are written in **OpenQASM 3**, the most widespread language for describing circuits. A program declares the qubits, which start from the state $\ket{0}$, and the classical bits, then lists the operations.
+
+## An example followed in full {#coppia}
+
+The circuit that prepares and measures a Bell pair contains all the elements of the model. Starting from $\ket{00}$ one has
+
+$$\ket{00} \mapsto \frac{\ket{00} + \ket{10}}{\sqrt{2}} \mapsto \frac{\ket{00} + \ket{11}}{\sqrt{2}},$$
+
+where the first transformation is due to the H gate on the first qubit, the second to the CNOT.
+
+```figura nome=coppia
+The preparation of a Bell pair, represented by the amplitudes of the four basis states, and the measurement of the first qubit.
+```
 
 ```esempio vista=amplitudes
-// A Bell pair, from the preparation to the reading.
+// Prepares a Bell pair and measures its two qubits.
 
-// The wire at the top.
+// The first qubit, drawn at the top.
 qubit a;
-// The wire below.
+// The second qubit, drawn at the bottom.
 qubit b;
-// Two classical bits for the outcomes.
+// A classical bit for each outcome.
 bit[2] c;
-// 00 becomes 00 + 10.
+// Divides the amplitude between the states 00 and 10.
 h a;
-// The term 10 becomes 11.
+// Transforms the term 10 into 11.
 cx a, b;
-// Reads a: the outcome is random.
+// Measures the first qubit, with a random outcome.
 c[1] = measure a;
-// Reads b: the outcome is already decided.
+// Measures the second qubit, whose value is already determined.
 c[0] = measure b;
 ```
 ```uscita
@@ -40,57 +56,76 @@ c[0] = measure b;
 11 1/2
 ```
 
-At the first measurement the laboratory draws an outcome and offers to follow the other. In both cases the second measurement repeats the first with certainty.
+By pressing **Step** the operations are performed one at a time. At the first measurement the laboratory draws an outcome and allows the other to be followed: in both cases the second measurement agrees with certainty.
 
-## The CNOT in both directions {#versi}
+## Universal gates {#universalita}
 
-On the basis states the `cx` leaves the control alone. On superpositions the control can change: when the target is in $\ket{-} = (\ket{0} - \ket{1})/\sqrt{2}$, the flip multiplies it by $-1$, and that sign belongs to the term in which the control is 1.
+A set of gates is called **universal** when its combinations can realize, or approximate with arbitrary precision, any unitary transformation. In the classical case the NAND gate alone is sufficient. In 1995 Adriano Barenco and eight other authors proved that every unitary transformation on $n$ qubits decomposes exactly into gates on a single qubit and CNOT gates; a single interaction between pairs, together with the rotations of the single qubits, is therefore all that a device must offer.
+
+The rotations however form a continuous set, whereas a computer protected from errors has a finite number of gates. The result known as the Solovay–Kitaev theorem ensures that a finite set such as H, T and CNOT makes it possible to approximate every gate on one qubit within an error $\varepsilon$ with a number of operations of the order of
+
+$$\log^c \frac{1}{\varepsilon},$$
+
+where $c$ is a constant. The choice of the elementary gates thus changes the cost of an algorithm only moderately, and the complexity classes do not depend on it.
+
+The cost of a circuit is measured by the number of its gates, called **size**, and by the number of steps needed when the gates that act on different qubits are performed together, called **depth**. The second quantity is the one to be compared with the coherence time of the device. Universality does not imply efficiency: a counting argument similar to Shannon’s shows that almost all the transformations on $n$ qubits require a number of gates exponential in $n$.
+
+## The CNOT and phase kickback {#versi}
+
+On the basis states the CNOT gate leaves the control unchanged and modifies the target. On superpositions the distinction of roles fails. If the target is in the state $\ket{-}$, the flip multiplies it by $-1$, and since it takes place only in the term in which the control is 1 one obtains
+
+$$(\alpha\ket{0} + \beta\ket{1})\ket{-} \mapsto (\alpha\ket{0} - \beta\ket{1})\ket{-}.$$
+
+The target has remained the same, the control has undergone the effect of a Z gate. The phenomenon takes the name of **phase kickback**, and is the mechanism common to the algorithms set out in the following modules.
 
 ```esempio vista=spheres
-// The sign goes back from the target to the control.
+// Shows that a CNOT can change the control and leave the target unchanged.
 
-// The control.
+// The control qubit.
 qubit a;
-// The target.
+// The target qubit.
 qubit b;
-// The bit for the reading of the control.
+// The bit stores the outcome of the measurement of the control.
 bit c;
-// The control is 0 and 1 together.
+// Takes the control to the state plus.
 h a;
-// The target goes to 1…
+// Takes the target to the state 1.
 x b;
-// …and then to the minus state, 0 − 1.
+// Takes the target to the state minus.
 h b;
-// b stays as it is; the term 1 of a changes sign.
+// Changes the sign of the term in which the control is 1, and takes the control to the state minus.
 cx a, b;
-// The phase of a becomes a readable value.
+// Translates the phase acquired by the control into a readable value.
 h a;
-// Reads the control: the outcome is always 1.
+// Measures the control, which is 1 with certainty.
 c = measure a;
 ```
 ```uscita
 1 1
 ```
 
-This is called **phase kickback**, and it will be the engine of the algorithms of the next modules.
+## The classical counterpart {#classico}
 
-## Exercise: Swapping with three CNOTs {#scambio}
+A quantum circuit contains the classical ones as a particular case, when the gates transform basis states into basis states. In this circumstance every step is a permutation of the $2^n$ configurations, and the computation is followed by storing $n$ bits. There is an intermediate family, formed by the circuits made of the gates H, S and CNOT alone, which produces strongly entangled states and can nevertheless be simulated in polynomial time by a classical computer, as Daniel Gottesman and Emanuel Knill proved at the end of the nineteen-nineties. Entanglement is therefore necessary for the quantum advantage, in the case of pure states, and insufficient to ensure it; at least one gate outside that family is needed, for example T, whose realization protected from errors is the most expensive operation of present designs.
 
-Swap the two qubits using only the gate `cx`.
+## Exercise: The swap with three CNOTs {#scambio}
+
+Realize the exchange of two qubits using only `cx` gates.
 
 ```inizio
 qubit a;
 qubit b;
-// Write the gates here.
+// The gates that realize the exchange.
+
 ```
 ```soluzione confronta=trasformazione
 qubit a;
 qubit b;
-// a, b  →  a, a⊕b
+// The second qubit becomes the XOR of the two initial values.
 cx a, b;
-// →  b, a⊕b
+// The first qubit becomes the initial value of the second.
 cx b, a;
-// →  b, a
+// The second qubit becomes the initial value of the first.
 cx a, b;
 ```
 ```sbagliata
@@ -100,11 +135,11 @@ cx a, b;
 cx b, a;
 ```
 ```regola vieta="swap"
-The swap has to be built: use only cx.
+Only cx gates are allowed.
 ```
 ```suggerimento
-With bits, two variables are swapped without a third by using three XORs.
+Two variables can be exchanged without a third one by means of three XOR operations.
 ```
 ```suggerimento
-Alternate the roles of control and target.
+The roles of control and target alternate.
 ```

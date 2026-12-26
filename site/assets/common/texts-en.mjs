@@ -94,14 +94,55 @@ export default {
   // common/theme-button.mjs
   'Tema scuro': 'Dark theme',
   'Tema chiaro': 'Light theme',
-  // figures/adder.mjs
+  // figures/circuits/cleaning.mjs
+  Ingresso: 'Input',
+  Ausiliari: 'Auxiliary',
+  Risultato: 'Result',
+  'Un calcolo reversibile che riporta a zero i qubit ausiliari':
+    'A reversible computation that brings the auxiliary qubits back to zero',
+  'L’ingresso contiene x; i qubit ausiliari e quello del risultato valgono 0.':
+    'The input contains x; the auxiliary qubits and that of the result are 0.',
+  'Il blocco C calcola f(x) e lascia negli ausiliari, insieme al risultato, tutti i valori intermedi, indicati con g(x).':
+    'The block C computes f(x) and leaves in the auxiliary qubits, together with the result, all the intermediate values, denoted by g(x).',
+  'Una porta CNOT somma il risultato al registro di destinazione. Gli ausiliari sono ancora correlati con l’ingresso, e impedirebbero l’interferenza.':
+    'A CNOT gate adds the result to the target register. The auxiliary qubits are still correlated with the input, and would prevent interference.',
+  'Le porte inverse di C, eseguite nell’ordine opposto, riportano gli ausiliari a 0. Rimangono l’ingresso e il risultato.':
+    'The inverse gates of C, performed in the opposite order, bring the auxiliary qubits back to 0. The input and the result remain.',
+  // figures/circuits/deutsch.mjs
+  'I segni prodotti dall’oracolo di Deutsch e le ampiezze dopo l’ultima porta':
+    'The signs produced by Deutsch’s oracle and the amplitudes after the last gate',
+  'Dopo l’oracolo': 'After the oracle',
+  'Prima della misura': 'Before the measurement',
+  '{0}: i segni sono {1} e {2}, e le ampiezze finali {3} e {4}.':
+    '{0}: the signs are {1} and {2}, and the final amplitudes {3} and {4}.',
+  ' L’esito 0 indica che la funzione è costante.': ' The outcome 0 indicates that the function is constant.',
+  ' L’esito 1 indica che i due valori sono diversi.':
+    ' The outcome 1 indicates that the two values are different.',
+  // figures/circuits/pair.mjs
+  'Le ampiezze dei quattro stati di base durante la preparazione di una coppia di Bell':
+    'The amplitudes of the four basis states during the preparation of a Bell pair',
+  'All’inizio entrambi i qubit valgono 0, e tutta l’ampiezza si trova nello stato 00.':
+    'At the beginning both qubits are 0, and the whole amplitude is in the state 00.',
+  'La porta H sul primo qubit ripartisce l’ampiezza fra 00 e 10.':
+    'The H gate on the first qubit divides the amplitude between 00 and 10.',
+  'La porta CNOT inverte il secondo qubit nel solo termine in cui il primo vale 1: l’ampiezza di 10 passa a 11. I due qubit sono ora entangled.':
+    'The CNOT gate flips the second qubit only in the term in which the first is 1: the amplitude of 10 passes to 11. The two qubits are now entangled.',
+  'La misura del primo qubit estrae un esito, qui 1, e lascia il solo termine 11: il valore del secondo qubit è determinato.':
+    'The measurement of the first qubit draws an outcome, here 1, and leaves only the term 11: the value of the second qubit is determined.',
+  // figures/engine/player.mjs
+  Indietro: 'Back',
+  Passo: 'Step',
+  Pausa: 'Pause',
+  Ricomincia: 'Start again',
+  Avvia: 'Play',
+  // figures/foundations/adder.mjs
   'Un semisommatore composto da una porta XOR e da una porta AND':
     'A half adder made of an XOR gate and an AND gate',
   Somma: 'Sum',
   Riporto: 'Carry',
   'Con a = {0} e b = {1} la porta XOR dà la cifra {2} e la porta AND dà il riporto {3}: la somma in base due è {4}{5}.':
     'With a = {0} and b = {1} the XOR gate gives the digit {2} and the AND gate gives the carry {3}: the sum in base two is {4}{5}.',
-  // figures/automaton.mjs
+  // figures/foundations/automaton.mjs
   'Un automa a tre stati che riconosce i multipli di 3 scritti in base due':
     'An automaton with three states that recognizes the multiples of 3 written in base two',
   'Resto 0: accettazione': 'Remainder 0: accepting',
@@ -111,17 +152,7 @@ export default {
   'Letta la cifra {0}, il numero diventa {1} e lo stato è {2}, il resto della divisione per 3.':
     'After the digit {0} the number becomes {1} and the state is {2}, the remainder of the division by 3.',
   ' La parola è accettata: 18 è un multiplo di 3.': ' The word is accepted: 18 is a multiple of 3.',
-  // figures/candidates.mjs
-  'Le sette stringhe possibili e quelle escluse da ciascuna lettura':
-    'The seven possible strings and those that each reading excludes',
-  'Stringhe s ancora possibili': 'Strings s still possible',
-  'Prima delle letture sono possibili sette stringhe, tutte tranne quella nulla.':
-    'Before the readings seven strings are possible, all of them except the null one.',
-  'La lettura y = {0} impone s · y = 0: restano {1}.':
-    'The reading y = {0} requires s · y = 0: the strings left are {1}.',
-  'La lettura y = {0} impone s · y = 0: resta soltanto {1}, che è la stringa cercata.':
-    'The reading y = {0} requires s · y = 0: only {1} is left, and it is the string we are looking for.',
-  // figures/channel.mjs
+  // figures/foundations/channel.mjs
   Sorgente: 'Source',
   Codificatore: 'Encoder',
   Canale: 'Channel',
@@ -139,17 +170,7 @@ export default {
     'The decoder receives 101 and decides by majority: a single error in three copies is corrected.',
   'La destinazione riceve il valore originario. Il prezzo è la velocità, ridotta a un terzo; Shannon dimostrò che esistono codici molto più economici.':
     'The destination receives the original value. The price is the rate, reduced to one third; Shannon proved that far more economical codes exist.',
-  // figures/collisions.mjs
-  'Gli otto ingressi della funzione e i valori scoperti con una interrogazione alla volta':
-    'The eight inputs of the function and the values found with one query at a time',
-  'Gli otto ingressi sono ripartiti in quattro coppie, ma chi interroga la funzione ignora quali siano.':
-    'The eight inputs are divided into four pairs, which are unknown to whoever queries the function.',
-  'Interrogazione {0}: f({1}) = {2}.': 'Query {0}: f({1}) = {2}.',
-  ' Nessun valore si è ancora ripetuto, e si può soltanto escludere che s sia la differenza fra due degli ingressi esaminati.':
-    ' No value has been repeated yet, and all that can be excluded is that s is the difference of two of the inputs examined.',
-  ' Il valore era già comparso per l’ingresso 000: la collisione rivela la stringa.':
-    ' The value had already appeared for the input 000: the collision reveals the string.',
-  // figures/diagonal.mjs
+  // figures/foundations/diagonal.mjs
   T: 'H',
   C: 'R',
   'Una tabella delle macchine e la riga ottenuta invertendo la diagonale':
@@ -168,7 +189,7 @@ export default {
     'The row of D differs from the first row in the first cell, from the second in the second, and so on: D does not appear in the table.',
   'Poiché la tabella comprende per ipotesi tutte le macchine, D non può esistere, e con essa non può esistere il procedimento supposto.':
     'Since by hypothesis the table contains all the machines, D cannot exist, and neither can the procedure that was supposed.',
-  // figures/entropy.mjs
+  // figures/foundations/entropy.mjs
   'L’entropia di una moneta in funzione della probabilità di testa':
     'The entropy of a coin as a function of the probability of heads',
   'Probabilità di testa': 'Probability of heads',
@@ -179,7 +200,7 @@ export default {
     'When the result is certain the entropy is zero: the outcome says nothing that was not already known.',
   'Se testa ha probabilità {0} l’entropia scende a {1} bit: una lunga serie di lanci si può descrivere con altrettanti bit per lancio.':
     'If heads has probability {0} the entropy falls to {1} bits: a long series of tosses can be described with that many bits per toss.',
-  // figures/erasure.mjs
+  // figures/foundations/erasure.mjs
   'Una particella in una scatola, un setto e un pistone che la riporta a sinistra':
     'A particle in a box, a partition and a piston that brings it back to the left',
   Setto: 'Partition',
@@ -193,7 +214,7 @@ export default {
     'The piston compresses the volume into the left half. The work done, which at constant temperature is at least kT ln 2, is given to the environment as heat.',
   'Rimesso il setto e ritirato il pistone, il bit vale 0 qualunque fosse il valore iniziale: due stati diversi hanno avuto lo stesso esito, e l’operazione è irreversibile.':
     'With the partition back in place and the piston withdrawn, the bit is 0 whatever its initial value was: two different states have had the same outcome, and the operation is irreversible.',
-  // figures/growth.mjs
+  // figures/foundations/growth.mjs
   'Il numero delle operazioni al crescere dell’ingresso, per tre leggi di crescita':
     'The number of operations as the input grows, for three laws of growth',
   'Dimensione dell’ingresso': 'Size of the input',
@@ -201,21 +222,7 @@ export default {
     'With an input of size {0} the three costs are {1}, {2} and {3} operations.',
   'A un miliardo di operazioni al secondo, un ingresso di dimensione 100 richiede 10 microsecondi con la legge n² e circa quaranta mila miliardi di anni con la legge 2ⁿ.':
     'At a billion operations per second, an input of size 100 takes 10 microseconds with the law n² and about forty trillion years with the law 2ⁿ.',
-  // figures/oracle.mjs
-  'Un oracolo interrogato con un ingresso alla volta e con una sovrapposizione':
-    'An oracle queried with one input at a time and with a superposition',
-  Oracolo: 'Oracle',
-  'L’oracolo riceve un ingresso x e restituisce la coppia formata da x e da f(x), qui la congiunzione delle due cifre.':
-    'The oracle receives an input x and returns the pair formed by x and f(x), here the conjunction of the two digits.',
-  'Un procedimento classico lo interroga con un ingresso per volta: per x = 01 ottiene f(x) = 0.':
-    'A classical procedure queries it with one input at a time: for x = 01 it obtains f(x) = 0.',
-  'Un’altra interrogazione, con x = 11, dà f(x) = 1. Ogni valore richiede una consultazione.':
-    'Another query, with x = 11, gives f(x) = 1. Every value requires a query.',
-  'Un procedimento quantistico può interrogarlo con la sovrapposizione dei quattro ingressi: lo stato in uscita contiene le quattro coppie.':
-    'A quantum procedure can query it with the superposition of the four inputs: the state that comes out contains the four pairs.',
-  'La misura ne conserva una sola, estratta a caso. L’informazione su tutti i valori si perde, se prima non si fanno interferire i termini.':
-    'The measurement keeps only one of them, drawn at random. The information about all the values is lost, unless the terms are first made to interfere.',
-  // figures/pad.mjs
+  // figures/foundations/pad.mjs
   'Messaggio, chiave e cifrato come tre righe di bit': 'Message, key and ciphertext as three rows of bits',
   Messaggio: 'Message',
   Chiave: 'Key',
@@ -227,28 +234,7 @@ export default {
     'The ciphertext is the XOR of the two rows, bit by bit. Whoever has the key adds it again and recovers the message.',
   'Chi intercetta il solo cifrato può immaginare una chiave diversa, altrettanto probabile, che lo trasforma in un altro messaggio: il cifrato è compatibile con tutti i messaggi di quella lunghezza.':
     'Whoever intercepts the ciphertext alone can imagine a different key, equally likely, that turns it into another message: the ciphertext is compatible with every message of that length.',
-  // figures/player.mjs
-  Indietro: 'Back',
-  Passo: 'Step',
-  Pausa: 'Pause',
-  Ricomincia: 'Start again',
-  Avvia: 'Play',
-  // figures/signs.mjs
-  'Le otto ampiezze del registro durante l’algoritmo di Bernstein e Vazirani':
-    'The eight amplitudes of the register during the algorithm of Bernstein and Vazirani',
-  'Ampiezza positiva': 'Positive amplitude',
-  'Ampiezza negativa': 'Negative amplitude',
-  'Dopo le prime porte di Hadamard le otto ampiezze sono uguali, e una misura darebbe ogni stringa con la stessa probabilità.':
-    'After the first Hadamard gates the eight amplitudes are equal, and a measurement would give every string with the same probability.',
-  'L’oracolo cambia il segno delle ampiezze per le quali s · x = 1. I moduli restano uguali, e con essi le probabilità.':
-    'The oracle changes the sign of the amplitudes for which s · x = 1. The moduli stay the same, and so do the probabilities.',
-  'La porta di Hadamard sul primo qubit somma e sottrae le ampiezze delle etichette che differiscono per la prima cifra: metà di esse si annulla.':
-    'The Hadamard gate on the first qubit adds and subtracts the amplitudes of the labels that differ in the first digit: half of them vanish.',
-  'La porta sul secondo qubit compie la stessa operazione sulla cifra centrale e concentra lo stato su due etichette.':
-    'The gate on the second qubit does the same with the middle digit and concentrates the state on two labels.',
-  'La terza porta lascia una sola ampiezza diversa da zero, uguale a 1: la misura restituisce la stringa 101 con certezza.':
-    'The third gate leaves a single amplitude different from zero, equal to 1: the measurement returns the string 101 with certainty.',
-  // figures/terraces.mjs
+  // figures/foundations/terraces.mjs
   'I quattro livelli della gerarchia di Chomsky': 'The four levels of the Chomsky hierarchy',
   'Ogni livello contiene quelli superiori: una macchina più potente riconosce tutti i linguaggi delle macchine più semplici.':
     'Every level contains those above it: a more powerful machine recognizes all the languages of the simpler ones.',
@@ -296,7 +282,7 @@ export default {
     'BQP: a quantum computer simulates every probabilistic computation and, according to current conjectures, solves problems that are out of reach for a classical one.',
   'PSPACE: le probabilità di un circuito quantistico si calcolano sommando un cammino alla volta, con poca memoria e molto tempo.':
     'PSPACE: the probabilities of a quantum circuit are calculated by adding one path at a time, with little memory and much time.',
-  // figures/turing.mjs
+  // figures/foundations/turing.mjs
   'si sposta a sinistra': 'moves left',
   'resta ferma': 'stays where it is',
   'si sposta a destra': 'moves right',
@@ -311,6 +297,178 @@ export default {
   'Testina e stato': 'Head and state',
   Nastro: 'Tape',
   Regole: 'Rules',
+  // figures/hidden/candidates.mjs
+  'Le sette stringhe possibili e quelle escluse da ciascuna lettura':
+    'The seven possible strings and those that each reading excludes',
+  'Stringhe s ancora possibili': 'Strings s still possible',
+  'Prima delle letture sono possibili sette stringhe, tutte tranne quella nulla.':
+    'Before the readings seven strings are possible, all of them except the null one.',
+  'La lettura y = {0} impone s · y = 0: restano {1}.':
+    'The reading y = {0} requires s · y = 0: the strings left are {1}.',
+  'La lettura y = {0} impone s · y = 0: resta soltanto {1}, che è la stringa cercata.':
+    'The reading y = {0} requires s · y = 0: only {1} is left, and it is the string we are looking for.',
+  // figures/hidden/collisions.mjs
+  'Gli otto ingressi della funzione e i valori scoperti con una interrogazione alla volta':
+    'The eight inputs of the function and the values found with one query at a time',
+  'Gli otto ingressi sono ripartiti in quattro coppie, ma chi interroga la funzione ignora quali siano.':
+    'The eight inputs are divided into four pairs, which are unknown to whoever queries the function.',
+  'Interrogazione {0}: f({1}) = {2}.': 'Query {0}: f({1}) = {2}.',
+  ' Nessun valore si è ancora ripetuto, e si può soltanto escludere che s sia la differenza fra due degli ingressi esaminati.':
+    ' No value has been repeated yet, and all that can be excluded is that s is the difference of two of the inputs examined.',
+  ' Il valore era già comparso per l’ingresso 000: la collisione rivela la stringa.':
+    ' The value had already appeared for the input 000: the collision reveals the string.',
+  // figures/hidden/oracle.mjs
+  'Un oracolo interrogato con un ingresso alla volta e con una sovrapposizione':
+    'An oracle queried with one input at a time and with a superposition',
+  Oracolo: 'Oracle',
+  'L’oracolo riceve un ingresso x e restituisce la coppia formata da x e da f(x), qui la congiunzione delle due cifre.':
+    'The oracle receives an input x and returns the pair formed by x and f(x), here the conjunction of the two digits.',
+  'Un procedimento classico lo interroga con un ingresso per volta: per x = 01 ottiene f(x) = 0.':
+    'A classical procedure queries it with one input at a time: for x = 01 it obtains f(x) = 0.',
+  'Un’altra interrogazione, con x = 11, dà f(x) = 1. Ogni valore richiede una consultazione.':
+    'Another query, with x = 11, gives f(x) = 1. Every value requires a query.',
+  'Un procedimento quantistico può interrogarlo con la sovrapposizione dei quattro ingressi: lo stato in uscita contiene le quattro coppie.':
+    'A quantum procedure can query it with the superposition of the four inputs: the state that comes out contains the four pairs.',
+  'La misura ne conserva una sola, estratta a caso. L’informazione su tutti i valori si perde, se prima non si fanno interferire i termini.':
+    'The measurement keeps only one of them, drawn at random. The information about all the values is lost, unless the terms are first made to interfere.',
+  // figures/hidden/signs.mjs
+  'Le otto ampiezze del registro durante l’algoritmo di Bernstein e Vazirani':
+    'The eight amplitudes of the register during the algorithm of Bernstein and Vazirani',
+  'Ampiezza positiva': 'Positive amplitude',
+  'Ampiezza negativa': 'Negative amplitude',
+  'Dopo le prime porte di Hadamard le otto ampiezze sono uguali, e una misura darebbe ogni stringa con la stessa probabilità.':
+    'After the first Hadamard gates the eight amplitudes are equal, and a measurement would give every string with the same probability.',
+  'L’oracolo cambia il segno delle ampiezze per le quali s · x = 1. I moduli restano uguali, e con essi le probabilità.':
+    'The oracle changes the sign of the amplitudes for which s · x = 1. The moduli stay the same, and so do the probabilities.',
+  'La porta di Hadamard sul primo qubit somma e sottrae le ampiezze delle etichette che differiscono per la prima cifra: metà di esse si annulla.':
+    'The Hadamard gate on the first qubit adds and subtracts the amplitudes of the labels that differ in the first digit: half of them vanish.',
+  'La porta sul secondo qubit compie la stessa operazione sulla cifra centrale e concentra lo stato su due etichette.':
+    'The gate on the second qubit does the same with the middle digit and concentrates the state on two labels.',
+  'La terza porta lascia una sola ampiezza diversa da zero, uguale a 1: la misura restituisce la stringa 101 con certezza.':
+    'The third gate leaves a single amplitude different from zero, equal to 1: the measurement returns the string 101 with certainty.',
+  // figures/mathematics/averages.mjs
+  'La media dei risultati al crescere del numero delle misure':
+    'The mean of the results as the number of measurements grows',
+  'Numero delle misure': 'Number of measurements',
+  'Valore atteso': 'Expected value',
+  'Deviazione standard della media': 'Standard deviation of the mean',
+  'La prima misura fornisce uno dei due valori possibili, qui {0}. Il valore atteso è {1}, che nessuna singola misura può restituire.':
+    'The first measurement gives one of the two possible values, here {0}. The expected value is {1}, which no single measurement can return.',
+  'Dopo {0} misure la media è {1}, e la sua deviazione standard {2}.':
+    'After {0} measurements the mean is {1}, and its standard deviation {2}.',
+  // figures/mathematics/magnets.mjs
+  'Una successione di magneti che dividono un fascio di particelle':
+    'A sequence of magnets that divide a beam of particles',
+  Fascio: 'Beam',
+  'Il primo magnete divide il fascio in due parti uguali secondo la componente z. Quella inferiore viene fermata.':
+    'The first magnet divides the beam into two equal parts according to the z component. The lower one is stopped.',
+  'Un secondo magnete con la stessa orientazione devia verso l’alto tutte le particelle: la misura ripetuta conferma il risultato della prima.':
+    'A second magnet with the same orientation deflects all the particles upwards: the repeated measurement confirms the result of the first.',
+  'Un magnete orientato secondo x divide di nuovo il fascio a metà, perché lo stato di componente z definita è una sovrapposizione dei due stati di componente x.':
+    'A magnet oriented along x divides the beam in half again, because the state with a definite z component is a superposition of the two states with a definite x component.',
+  'Un terzo magnete, orientato ancora secondo z, trova entrambi i risultati con uguale frequenza: la misura della componente x ha cancellato quanto si sapeva della componente z.':
+    'A third magnet, again oriented along z, finds both results with equal frequency: the measurement of the x component has erased what was known of the z component.',
+  // figures/mathematics/product.mjs
+  ' Le ampiezze in uscita sono {0} e {1}.': ' The output amplitudes are {0} and {1}.',
+  'La matrice della porta H applicata a uno stato, colonna per colonna':
+    'The matrix of the H gate applied to a state, column by column',
+  'Matrice H': 'Matrix H',
+  'Ampiezze in ingresso': 'Input amplitudes',
+  'Ampiezze in uscita': 'Output amplitudes',
+  'L’ingresso |0⟩ seleziona la prima colonna della matrice, che compare in uscita: le due ampiezze valgono 1/√2.':
+    'The input |0⟩ selects the first column of the matrix, which appears at the output: the two amplitudes are 1/√2.',
+  'L’ingresso |1⟩ seleziona la seconda colonna, il cui ultimo elemento è negativo.':
+    'The input |1⟩ selects the second column, whose last element is negative.',
+  'Con entrambe le ampiezze in ingresso le colonne si combinano: nella prima riga i contributi si sommano, nella seconda si elidono, e il risultato è |0⟩.':
+    'With both amplitudes at the input the columns combine: in the first row the contributions add up, in the second they cancel, and the result is |0⟩.',
+  'Cambiando segno alla seconda ampiezza i ruoli delle righe si scambiano, e il risultato è |1⟩.':
+    'When the second amplitude changes sign the rows exchange their roles, and the result is |1⟩.',
+  // figures/mathematics/squares.mjs
+  'Uno stato nel piano delle ampiezze, con i quadrati costruiti sulle due proiezioni':
+    'A state in the plane of the amplitudes, with the squares built on the two projections',
+  'Ampiezze {0} e {1}. Le aree dei quadrati, {2} e {3}, sono le probabilità dei due esiti, e la loro somma è uguale a 1 per il teorema di Pitagora.':
+    'Amplitudes {0} and {1}. The areas of the squares, {2} and {3}, are the probabilities of the two outcomes, and their sum is equal to 1 by the theorem of Pythagoras.',
+  // figures/mathematics/tensor.mjs
+  'Le quattro ampiezze di due qubit disposte in una tabella':
+    'The four amplitudes of two qubits arranged in a table',
+  'Ampiezze di a': 'Amplitudes of a',
+  'Ampiezze di b': 'Amplitudes of b',
+  'Nessun fattore': 'No factors',
+  'I qubit sono indipendenti, con ampiezze ({0}) e ({1}). Ogni casella è il prodotto della riga per la colonna: {2}.':
+    'The qubits are independent, with amplitudes ({0}) and ({1}). Every cell is the product of the row and the column: {2}.',
+  'Nella coppia di Bell le ampiezze sono {0}. Il prodotto delle caselle sulla diagonale è 1/2, quello delle altre due è nullo, e non esistono due fattori che diano la tabella.':
+    'In the Bell pair the amplitudes are {0}. The product of the cells on the diagonal is 1/2, that of the other two is zero, and there are no two factors that give the table.',
+  // figures/phenomena/bloch.mjs
+  'La sfera di Bloch con lo stato di un qubit rappresentato da una freccia':
+    'The Bloch sphere with the state of a qubit represented by an arrow',
+  'Lo stato |0⟩ è il polo superiore della sfera. La lettura restituisce 0 con certezza.':
+    'The state |0⟩ is the upper pole of the sphere. The reading returns 0 with certainty.',
+  'La porta H ruota la freccia di mezzo giro attorno a un asse obliquo e la porta sull’equatore, nel punto |+⟩: la lettura darebbe 0 con probabilità {0}.':
+    'The H gate rotates the arrow by half a turn around an oblique axis and takes it to the equator, at the point |+⟩: the reading would give 0 with probability {0}.',
+  'La porta S ruota la freccia di un quarto di giro attorno all’asse verticale. L’altezza rimane la stessa, e con essa la probabilità {0}; è cambiata la fase relativa.':
+    'The S gate rotates the arrow by a quarter of a turn around the vertical axis. The height stays the same, and with it the probability {0}; the relative phase has changed.',
+  'Una seconda porta S conduce al punto |−⟩, opposto a |+⟩. Una lettura diretta non distinguerebbe i due stati.':
+    'A second S gate leads to the point |−⟩, opposite to |+⟩. A direct reading would not distinguish the two states.',
+  'Un’altra porta H trasforma la differenza di fase in una differenza di altezza: dal punto |−⟩ la freccia giunge a |1⟩, e la lettura restituisce 1 con certezza.':
+    'Another H gate turns the difference of phase into a difference of height: from the point |−⟩ the arrow reaches |1⟩, and the reading returns 1 with certainty.',
+  // figures/phenomena/cryostat.mjs
+  'I piani di un refrigeratore a diluizione, con il processore appeso all’ultimo':
+    'The plates of a dilution refrigerator, with the processor hanging from the last one',
+  'L’impulso a microonde che comanda una porta parte dall’elettronica a temperatura ambiente e scende lungo un cavo.':
+    'The microwave pulse that drives a gate leaves the electronics at room temperature and goes down along a cable.',
+  'Il primo piano, a circa 50 kelvin, intercetta la maggior parte del calore che proviene dall’esterno.':
+    'The first plate, at about 50 kelvin, intercepts most of the heat that comes from outside.',
+  'Il secondo è alla temperatura dell’elio liquido, 4 kelvin. Il cavo contiene attenuatori che riducono, insieme al segnale, il rumore termico che lo accompagna.':
+    'The second is at the temperature of liquid helium, 4 kelvin. The cable contains attenuators that reduce, together with the signal, the thermal noise that comes with it.',
+  'Sotto 1 kelvin il freddo è prodotto facendo passare l’elio-3 da una fase liquida ricca a una diluita in elio-4.':
+    'Below 1 kelvin the cold is produced by making helium-3 pass from a rich liquid phase to one diluted in helium-4.',
+  'A 100 millikelvin il segnale viene attenuato un’altra volta.':
+    'At 100 millikelvin the signal is attenuated once more.',
+  'Il processore si trova a circa 15 millikelvin. A 5 gigahertz, la frequenza tipica di un qubit superconduttore, il numero medio di fotoni termici è inferiore a uno su un milione, e il qubit rimane nello stato fondamentale finché un impulso non lo modifica.':
+    'The processor is at about 15 millikelvin. At 5 gigahertz, the typical frequency of a superconducting qubit, the mean number of thermal photons is less than one in a million, and the qubit stays in the ground state until a pulse changes it.',
+  // figures/phenomena/environment.mjs
+  'Un qubit circondato da particelle che ne registrano in parte lo stato':
+    'A qubit surrounded by particles that record part of its state',
+  'Contrasto dell’interferenza': 'Contrast of the interference',
+  Ambiente: 'Environment',
+  'Il qubit è in una sovrapposizione, e le particelle circostanti non hanno ancora interagito con esso. Un’interferenza avrebbe il massimo contrasto.':
+    'The qubit is in a superposition, and the surrounding particles have not yet interacted with it. An interference would have the greatest contrast.',
+  'La prima particella assume due stati leggermente diversi secondo il valore del qubit. La loro sovrapposizione è {0}, e il contrasto si riduce nella stessa misura.':
+    'The first particle takes two slightly different states according to the value of the qubit. Their overlap is {0}, and the contrast is reduced to the same extent.',
+  'Dopo {0} incontri il contrasto è il prodotto delle singole sovrapposizioni, {1}.':
+    'After {0} meetings the contrast is the product of the single overlaps, {1}.',
+  'Dopo {0} incontri rimane il {1}. La diminuzione è esponenziale nel numero delle particelle, e in un corpo macroscopico esse sono innumerevoli.':
+    'After {0} meetings {1} is left. The decrease is exponential in the number of particles, and in a macroscopic body they are countless.',
+  // figures/phenomena/fringes.mjs
+  'Uno schermo dietro due fenditure, con i punti di arrivo delle particelle':
+    'A screen behind two slits, with the points of arrival of the particles',
+  Schermo: 'Screen',
+  'Due fenditure': 'Two slits',
+  'Una sorgente molto debole invia una particella per volta verso una parete con due fenditure. Lo schermo registra il punto in cui ciascuna arriva.':
+    'A very weak source sends one particle at a time towards a wall with two slits. The screen records the point at which each one arrives.',
+  'Dopo {0} arrivi i punti sembrano disposti a caso. Ogni particella lascia una traccia localizzata e indivisa.':
+    'After {0} arrivals the points seem to be placed at random. Every particle leaves a localized and undivided trace.',
+  'Dopo {0} arrivi alcune zone risultano più popolate di altre.':
+    'After {0} arrivals some areas are more populated than others.',
+  'Dopo {0} arrivi si riconoscono le frange. La curva è la distribuzione prevista: descrive l’insieme degli arrivi, e il punto in cui cadrà la prossima particella rimane imprevedibile.':
+    'After {0} arrivals the fringes can be recognized. The curve is the expected distribution: it describes the arrivals as a whole, and the point where the next particle will fall remains unpredictable.',
+  // figures/phenomena/interferometer.mjs
+  'Un interferometro con due divisori, due specchi e due rivelatori':
+    'An interferometer with two splitters, two mirrors and two detectors',
+  Divisore: 'Splitter',
+  'Uscita 0': 'Exit 0',
+  'Uscita 1': 'Exit 1',
+  Ritardo: 'Delay',
+  'Il primo divisore ripartisce la particella fra due cammini, il secondo li ricongiunge. Due rivelatori registrano l’uscita.':
+    'The first splitter divides the particle between two paths, the second brings them together. Two detectors record the exit.',
+  'Con i cammini di uguale lunghezza la particella esce sempre dall’uscita 0: i due contributi all’uscita 1 hanno segno opposto e si elidono.':
+    'With paths of equal length the particle always leaves by exit 0: the two contributions to exit 1 have opposite signs and cancel.',
+  'Un ritardo di 90° su uno dei cammini rende le due uscite equiprobabili.':
+    'A delay of 90° on one of the paths makes the two exits equally probable.',
+  'Con un ritardo di 180° i ruoli si scambiano e la particella esce sempre dall’uscita 1, benché il ritardo non abbia modificato la probabilità di alcun cammino.':
+    'With a delay of 180° the roles are exchanged and the particle always leaves by exit 1, although the delay has not changed the probability of any path.',
+  'Se un cammino viene chiuso, metà delle particelle è assorbita e le altre si dividono in parti uguali. L’uscita 1, prima irraggiungibile a cammini uguali, riceve ora un quarto delle particelle.':
+    'If a path is closed, half of the particles are absorbed and the others divide into equal parts. Exit 1, which could not be reached with equal paths, now receives a quarter of the particles.',
   // lab/experiments/bb84.mjs
   'Prime trasmissioni': 'First transmissions',
   'Le prime sedici trasmissioni': 'The first sixteen transmissions',
@@ -425,7 +583,6 @@ export default {
     'With four unknowns and modulo 97 the secret can also be found by trying: it is a model for understanding, not a protection. ML-KEM uses the same principle with polynomials, in dimension 512 to 1024 and modulo 3329.',
   'Risultato {0}: bit {1}': 'Result {0}: bit {1}',
   // lab/experiments/slits.mjs
-  'Due fenditure': 'Two slits',
   'Schermo con i singoli arrivi': 'Screen with the single arrivals',
   Arrivi: 'Arrivals',
   'Distanza fra le frange': 'Distance between the fringes',

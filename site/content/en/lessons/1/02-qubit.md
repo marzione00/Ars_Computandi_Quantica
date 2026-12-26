@@ -1,26 +1,32 @@
 ---
-titolo: What a qubit contains
-obiettivo: Read the amplitudes of a qubit and place it on the Bloch sphere.
+titolo: The qubit and the Bloch sphere
+obiettivo: Describe the state of a qubit by its amplitudes and represent it as a point of a sphere.
 simbolo: sfera
 slide: 169
-fonti: Mermin, §§1.5, 1.8 | Haroche, Raimond, §3.3
+fonti: F. Bloch, Nuclear Induction, 1946 | A. S. Holevo, Bounds for the Quantity of Information Transmitted by a Quantum Communication Channel, 1973 | B. Schumacher, Quantum Coding, 1995 | Mermin, §§1.5, 1.8 | Haroche, Raimond, §3.3
 ---
-A bit is in one of two states. A **qubit** has two distinguishable states, written $\ket{0}$ and $\ket{1}$, and can be in any combination of them
+The previous lesson dealt with two paths; the description obtained applies without changes to any physical system that has two distinguishable states, such as the two polarizations of a photon, the two orientations of the spin of an electron or two energy levels of an atom. The observation that such systems are the natural unit of quantum information, as the bit is of classical information, became established in the nineteen-nineties, and in 1995 Benjamin Schumacher introduced the term **qubit** into the literature, proving for quantum states the analogue of Shannon’s first theorem.
 
-$$\ket{\psi} = \alpha\ket{0} + \beta\ket{1}.$$
+## The amplitudes {#ampiezze}
 
-The complex numbers $\alpha$ and $\beta$ are the amplitudes. Reading gives 0 with probability $|\alpha|^2$ and 1 with probability $|\beta|^2$, so the sum of the two squares is 1. After the reading the qubit is in the state that corresponds to the outcome: a second reading repeats the first.
+The state of a qubit is a combination
+
+$$\ket{\psi} = \alpha\ket{0} + \beta\ket{1}, \quad |\alpha|^2 + |\beta|^2 = 1,$$
+
+in which $\alpha$ and $\beta$ are complex numbers. A reading returns 0 with probability $|\alpha|^2$ and 1 with probability $|\beta|^2$, according to Born’s rule, and the normalization condition expresses the certainty that one of the two outcomes is obtained. After the reading the qubit is in the state corresponding to the result, so that an immediate second reading confirms it. The operation is irreversible: from a single outcome it is impossible to go back to the amplitudes, which can only be estimated by preparing the same state many times.
+
+The following program prepares the state with amplitudes 3/5 and 4/5 by means of the RY gate, which rotates the state $\ket{0}$ into $\cos(\theta/2)\ket{0} + \sin(\theta/2)\ket{1}$.
 
 ```esempio vista=amplitudes
-// Prepares a qubit with amplitudes 3/5 and 4/5.
+// Prepares a qubit with amplitudes 3/5 and 4/5 and reads it.
 
-// The qubit, which starts from 0.
+// The qubit is initially in the state 0.
 qubit q;
-// The bit for the outcome.
+// The bit stores the outcome.
 bit c;
-// The rotation by an angle t produces the amplitudes cos(t/2) and sin(t/2).
+// The angle is chosen so that the cosine of its half is 3/5.
 ry(2 * arccos(0.6)) q;
-// Reads: 0 with probability 9/25, 1 with probability 16/25.
+// The outcome is 0 with probability 9/25 and 1 with probability 16/25.
 c = measure q;
 ```
 ```uscita
@@ -30,52 +36,76 @@ c = measure q;
 
 ## The Bloch sphere {#sfera}
 
-The two amplitudes contain four real numbers. The sum of the squares fixes one of them; a phase common to both has no observable effect and removes another. Two angles are left, that is, a point on a sphere.
+Formula (1) contains four real numbers, but two of them are superfluous. The normalization removes one. Another is removed by observing that two states that differ by a common factor $e^{i\gamma}$ give the same probabilities in any measurement, since the factor disappears in the squared modulus; $\alpha$ can therefore be chosen real and non-negative. Two angles remain:
 
-The upper pole is $\ket{0}$, the lower one $\ket{1}$. The height of the point decides the probabilities of the reading; the position around the vertical axis is the relative phase of the two amplitudes. All the points of the equator give 0 and 1 with probability 1/2, and yet they are different states.
+$$\ket{\psi} = \cos\frac{\theta}{2}\ket{0} + e^{i\varphi}\sin\frac{\theta}{2}\ket{1}, \quad 0 \leq \theta \leq \pi, \quad 0 \leq \varphi < 2\pi.$$
+
+They identify a point on a sphere of unit radius, with $\theta$ measured from the upper pole and $\varphi$ around the vertical axis. The representation derives from the work in which Felix Bloch described, in 1946, the motion of nuclear magnetic moments in an external field. The poles correspond to $\ket{0}$ and $\ket{1}$, and the probabilities of the reading depend only on the height $z = \cos\theta$:
+
+$$P(0) = \cos^2\frac{\theta}{2} = \frac{1 + z}{2}, \quad P(1) = \frac{1 - z}{2}.$$
+
+The angles in (2) are halved with respect to those of the sphere, and two diametrically opposite points therefore represent orthogonal states, that is, states that a suitable measurement distinguishes with certainty. Every gate on a single qubit corresponds to a rotation of the sphere around an axis: the X gate makes half a turn around the $x$ axis, the gates S and Z rotate by 90° and by 180° around the vertical axis, the H gate by 180° around the bisector of the $x$ and $z$ axes.
+
+```figura nome=sfera
+The state of a qubit on the Bloch sphere during the sequence of gates H, S, S, H. The trace shows the rotation made by each of them.
+```
+
+## States with the same probabilities {#equatore}
+
+All the points of the equator give 0 and 1 with probability 1/2, and a direct measurement is unable to distinguish them. The two states $\ket{+} = (\ket{0} + \ket{1})/\sqrt{2}$ and $\ket{-} = (\ket{0} - \ket{1})/\sqrt{2}$ nevertheless occupy opposite points, and a rotation that takes the equator to the poles makes them recognizable. The calculation is carried out with the H gate, for which
+
+$$H\ket{+} = \ket{0}, \quad H\ket{-} = \ket{1}.$$
 
 ```esempio vista=spheres
-// Two states with the same probabilities, made distinguishable.
+// Distinguishes with certainty two states that give the same probabilities.
 
-// The qubit that will hold the sum of the two alternatives.
+// The first qubit will be prepared in the state plus.
 qubit a;
-// The qubit that will hold their difference.
+// The second qubit will be prepared in the state minus.
 qubit b;
-// Two bits: c[1] for a, c[0] for b.
+// The bit c[1] receives the outcome of a, the bit c[0] that of b.
 bit[2] c;
-// a: the sum of the two alternatives.
+// Takes the first qubit to the state plus.
 h a;
-// b starts from the same sum.
+// Takes the second qubit to the same state.
 h b;
-// The term 1 of b takes a minus sign. Up to here a reading would give 0 or 1 at random for both.
+// Changes the sign of the amplitude of 1 in the second qubit: a direct reading would not reveal the difference.
 z b;
-// Another H takes a from the equator of the sphere to the pole 0.
+// Rotates the first qubit from the equator to the upper pole.
 h a;
-// The same gate takes b to the pole 1.
+// The same rotation takes the second qubit to the lower pole.
 h b;
-// Reads a: the outcome is always 0.
+// Reads the first qubit, which is always 0.
 c[1] = measure a;
-// Reads b: the outcome is always 1.
+// Reads the second qubit, which is always 1.
 c[0] = measure b;
 ```
 ```uscita
 01 1
 ```
 
-In the **Spheres** tab the two arrows point in opposite directions on the equator. A direct reading would not tell them apart; after a rotation they are read with certainty as 0 and 1. What can be known about a qubit therefore also depends on the question it is asked.
+The information that can be obtained from a qubit therefore depends on the measurement chosen, and a rotation that precedes the reading amounts to choosing another measurement. Module 2 will give this observation its general form, by means of the notion of observable.
 
-## Exercise: A point of the equator {#equatore}
+## The classical counterpart {#classico}
 
-Prepare the state $(\ket{0} + i\ket{1})/\sqrt{2}$, the point marked +i on the sphere.
+The classical analogue of (1) is a random bit, described by the probabilities $p$ and $1 - p$. Its set of states is a segment, whose ends are the two certain values; the segment is found again in the sphere as the vertical diameter, and every inner point of the sphere represents a qubit of which one has incomplete knowledge. The space of the certain states, which for the bit reduces to two points, is a continuous surface for the qubit.
+
+Continuity might suggest that a qubit contains an unlimited amount of information, since the angle $\varphi$ has infinitely many digits. A theorem proved by Alexander Holevo in 1973 excludes it: the information that any measurement can extract from $n$ qubits, prepared in states chosen by the sender, is at most $n$ bits. The amplitudes determine the computation and remain for the most part inaccessible, and this asymmetry between the richness of the description and the poverty of the reading is the main difficulty in the design of quantum algorithms.
+
+## Exercise: A point of the equator {#equatore_i}
+
+Prepare the state $(\ket{0} + i\ket{1})/\sqrt{2}$, denoted by +i in the figure.
 
 ```inizio
 qubit q;
-// Write the gates here.
+// The gates that prepare the state.
+
 ```
 ```soluzione confronta=stato
 qubit q;
-// First the sum, then a phase of 90 degrees on 1.
+// Takes the state to the equator, at the point plus.
 h q;
+// Adds a phase of 90 degrees to the term 1.
 s q;
 ```
 ```sbagliata
@@ -83,8 +113,8 @@ qubit q;
 h q;
 ```
 ```suggerimento
-The gate `h` takes $\ket{0}$ to the point +, which is also on the equator.
+The gate `h` leads from $\ket{0}$ to the point $\ket{+}$, which belongs to the equator.
 ```
 ```suggerimento
-From + to +i the distance is a quarter turn about the vertical axis: the gate `s` turns the phase by 90 degrees.
+From the point $\ket{+}$ to the one sought the distance is a quarter of a turn around the vertical axis.
 ```
