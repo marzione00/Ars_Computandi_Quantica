@@ -16,7 +16,7 @@ function inlineFragment(line, depth) {
     out += escapeHTML(line.slice(last, m.index));
     if (m[1] !== undefined) out += escapeHTML(m[1]);
     else if (m[2] !== undefined)
-      out += mathMarkup(m[2]) + '\u2060'; // the punctuation that follows stays with it
+      out += mathMarkup(m[2]);
     else if (m[3] !== undefined) out += '<strong>' + inlineFragment(m[3], depth + 1) + '</strong>';
     else if (m[4] !== undefined) out += '<code>' + escapeHTML(m[4]) + '</code>';
     else if (m[7] !== undefined)

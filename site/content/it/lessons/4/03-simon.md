@@ -9,7 +9,7 @@ Il problema studiato da Daniel Simon nacque dall’intento di rafforzare la sepa
 
 ## Il problema {#problema}
 
-Sia $f$ una funzione definita sulle stringhe di $n$ bit e si sappia che esiste una stringa $s$, diversa da quella nulla, per la quale
+Sia $f$ una funzione definita sulle stringhe di $n$ bit e si sappia che esiste una stringa non nulla $s$ per la quale
 
 $$f(x) = f(y) \quad \Leftrightarrow \quad y = x \;\text{oppure}\; y = x \oplus s.$$
 
