@@ -1,4 +1,4 @@
-# 1.4.0 · Stato delle verifiche
+# 1.4.1 · Stato delle verifiche
 
 Verifica del 26 dicembre 2026, con Node.js, Python e Chromium in Linux.
 

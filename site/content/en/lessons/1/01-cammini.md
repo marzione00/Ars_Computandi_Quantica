@@ -3,21 +3,21 @@ titolo: From quanta to probability amplitudes
 obiettivo: Reconstruct the origin of the notion of amplitude and compute the interference between two paths.
 simbolo: fenditure
 slide: 96
-fonti: M. Born, Zur Quantenmechanik der Stoßvorgänge, 1926 | C. Davisson, L. H. Germer, Diffraction of Electrons by a Crystal of Nickel, 1927 | P. G. Merli, G. F. Missiroli, G. Pozzi, On the Statistical Aspect of Electron Interference Phenomena, 1976 | Mermin, §1.6 | Haroche, Raimond, §2.2
+fonti: M. Planck, Zur Theorie des Gesetzes der Energieverteilung im Normalspectrum, 1900 | M. Born, Zur Quantenmechanik der Stoßvorgänge, 1926 | C. Davisson, L. H. Germer, Diffraction of Electrons by a Crystal of Nickel, 1927 | P. G. Merli, G. F. Missiroli, G. Pozzi, On the Statistical Aspect of Electron Interference Phenomena, 1976 | Mermin, §1.6 | Haroche, Raimond, §2.2
 ---
 Quantum computing uses a rule for combining possibilities that differs from that of the classical theory of probability, and the rule was imposed on physics by experiments before anyone imagined a use for it in computation. This lesson retraces its origin and applies it to the simplest case, that of a system that can follow two paths. All the algorithms of the course are, in the last analysis, an elaboration of it.
 
 ## From quanta to waves of probability {#storia}
 
-In December 1900 Max Planck obtained a correct formula for the spectrum of the radiation emitted by a hot body, by supposing that matter exchanges energy with light of frequency $\nu$ only in quantities that are multiples of $h\nu$, where $h$ is a new constant of nature. Five years later Albert Einstein attributed the discrete structure to light itself, and explained the photoelectric effect in this way. Light, which throughout the nineteenth century had been described as a wave on the evidence of interference, now also presented itself as a collection of corpuscles.
+In October 1900 Max Planck proposed a correct formula for the spectrum of the radiation emitted by a hot body, and in December he managed to deduce it by supposing that matter exchanges energy with light of frequency $\nu$ only in quantities that are multiples of $h\nu$, where $h$ is a new constant of nature. Five years later Albert Einstein attributed the discrete structure to light itself, and explained the photoelectric effect in this way. Light, which throughout the nineteenth century had been described as a wave on the evidence of interference, now also presented itself as a collection of corpuscles.
 
-In 1924 Louis de Broglie extended the ambiguity to matter, proposing to associate with every particle of momentum $p$ a wavelength
+Between 1923 and 1924 Louis de Broglie extended the ambiguity to matter, proposing to associate with every particle of momentum $p$ a wavelength
 
 $$\lambda = \frac{h}{p}.$$
 
 Confirmation came in 1927, when Clinton Davisson and Lester Germer observed that electrons reflected by a crystal of nickel are distributed along the directions expected for the diffraction of a wave. It remained to establish which quantity was oscillating. Erwin Schrödinger, who had written the equation of these waves in 1926, initially interpreted them as a material distribution of charge; in the same year Max Born, studying collisions, recognized that the intensity of the wave at a point determines the **probability** of finding the particle there. The wave was thus understood as an instrument for computing probabilities, and its value, a complex number, took the name of **probability amplitude**.
 
-A direct verification of this reading requires particles sent one at a time. In 1976 Pier Giorgio Merli, Gian Franco Missiroli and Giulio Pozzi recorded in Bologna, with an electron microscope, the arrival of single electrons that had crossed a device equivalent to two slits: each one left an isolated point, and the fringes formed by accumulation.
+A direct verification of this reading requires particles sent one at a time. In 1974 Pier Giorgio Merli, Gian Franco Missiroli and Giulio Pozzi recorded in Bologna, in an experiment published two years later, with an electron microscope, the arrival of single electrons that had crossed a device equivalent to two slits: each one left an isolated point, and the fringes formed by accumulation.
 
 ```figura nome=frange
 The arrivals of single particles on a screen placed behind two slits. The positions are drawn from the theoretical distribution.

@@ -3,21 +3,21 @@ titolo: Dai quanti all’ampiezza di probabilità
 obiettivo: Ricostruire l’origine della nozione di ampiezza e calcolare l’interferenza fra due cammini.
 simbolo: fenditure
 slide: 96
-fonti: M. Born, Zur Quantenmechanik der Stoßvorgänge, 1926 | C. Davisson, L. H. Germer, Diffraction of Electrons by a Crystal of Nickel, 1927 | P. G. Merli, G. F. Missiroli, G. Pozzi, On the Statistical Aspect of Electron Interference Phenomena, 1976 | Mermin, §1.6 | Haroche, Raimond, §2.2
+fonti: M. Planck, Zur Theorie des Gesetzes der Energieverteilung im Normalspectrum, 1900 | M. Born, Zur Quantenmechanik der Stoßvorgänge, 1926 | C. Davisson, L. H. Germer, Diffraction of Electrons by a Crystal of Nickel, 1927 | P. G. Merli, G. F. Missiroli, G. Pozzi, On the Statistical Aspect of Electron Interference Phenomena, 1976 | Mermin, §1.6 | Haroche, Raimond, §2.2
 ---
 Il calcolo quantistico utilizza una regola per combinare le possibilità diversa da quella della teoria classica delle probabilità, e la regola fu imposta alla fisica dagli esperimenti prima che se ne immaginasse un impiego nel calcolo. Questa lezione ne ripercorre l’origine e la applica al caso più semplice, quello di un sistema che può seguire due cammini. Tutti gli algoritmi del corso ne sono, in ultima analisi, un’elaborazione.
 
 ## Dai quanti alle onde di probabilità {#storia}
 
-Nel dicembre del 1900 Max Planck ottenne una formula corretta per lo spettro della radiazione emessa da un corpo caldo, supponendo che la materia scambi energia con la luce di frequenza $\nu$ soltanto in quantità multiple di $h\nu$, dove $h$ è una nuova costante di natura. Cinque anni più tardi Albert Einstein attribuì la struttura discreta alla luce stessa, e spiegò in questo modo l’effetto fotoelettrico. La luce, che per tutto l’Ottocento era stata descritta come un’onda in base alle prove fornite dall’interferenza, si presentava ora anche come un insieme di corpuscoli.
+Nell’ottobre del 1900 Max Planck propose una formula corretta per lo spettro della radiazione emessa da un corpo caldo, e in dicembre riuscì a dedurla supponendo che la materia scambi energia con la luce di frequenza $\nu$ soltanto in quantità multiple di $h\nu$, dove $h$ è una nuova costante di natura. Cinque anni più tardi Albert Einstein attribuì la struttura discreta alla luce stessa, e spiegò in questo modo l’effetto fotoelettrico. La luce, che per tutto l’Ottocento era stata descritta come un’onda in base alle prove fornite dall’interferenza, si presentava ora anche come un insieme di corpuscoli.
 
-Nel 1924 Louis de Broglie estese l’ambiguità alla materia, proponendo di associare a ogni particella di quantità di moto $p$ una lunghezza d’onda
+Fra il 1923 e il 1924 Louis de Broglie estese l’ambiguità alla materia, proponendo di associare a ogni particella di quantità di moto $p$ una lunghezza d’onda
 
 $$\lambda = \frac{h}{p}.$$
 
 La conferma giunse nel 1927, quando Clinton Davisson e Lester Germer osservarono che gli elettroni riflessi da un cristallo di nichel si distribuiscono secondo le direzioni previste per la diffrazione di un’onda. Rimaneva da stabilire quale grandezza oscillasse. Erwin Schrödinger, che nel 1926 aveva scritto l’equazione di queste onde, le interpretò inizialmente come una distribuzione materiale di carica; nello stesso anno Max Born, studiando gli urti, riconobbe che l’intensità dell’onda in un punto determina la **probabilità** di trovarvi la particella. L’onda fu così intesa come uno strumento per calcolare probabilità, e il suo valore, un numero complesso, prese il nome di **ampiezza di probabilità**.
 
-Una verifica diretta di questa lettura richiede particelle inviate una alla volta. Nel 1976 Pier Giorgio Merli, Gian Franco Missiroli e Giulio Pozzi registrarono a Bologna, con un microscopio elettronico, l’arrivo di singoli elettroni che avevano attraversato un dispositivo equivalente a due fenditure: ciascuno lasciava un punto isolato, e le frange si formavano per accumulo.
+Una verifica diretta di questa lettura richiede particelle inviate una alla volta. Nel 1974 Pier Giorgio Merli, Gian Franco Missiroli e Giulio Pozzi registrarono a Bologna, in un esperimento pubblicato due anni dopo, con un microscopio elettronico, l’arrivo di singoli elettroni che avevano attraversato un dispositivo equivalente a due fenditure: ciascuno lasciava un punto isolato, e le frange si formavano per accumulo.
 
 ```figura nome=frange
 Gli arrivi di singole particelle su uno schermo posto dietro due fenditure. Le posizioni sono estratte dalla distribuzione teorica.

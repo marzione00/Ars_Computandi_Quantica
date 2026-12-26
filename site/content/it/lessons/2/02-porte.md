@@ -3,7 +3,7 @@ titolo: Operatori unitari
 obiettivo: Rappresentare le porte con matrici, dimostrare che sono unitarie e comporle.
 simbolo: matrice
 slide: 354
-fonti: A. Cayley, A Memoir on the Theory of Matrices, 1858 | M. H. Stone, Linear Transformations in Hilbert Space, 1930 | J. von Neumann, Mathematische Grundlagen der Quantenmechanik, 1932 | Mermin, §§1.3, 1.6
+fonti: A. Cayley, A Memoir on the Theory of Matrices, 1858 | M. H. Stone, Linear Transformations in Hilbert Space, 1930 | M. H. Stone, On One-Parameter Unitary Groups in Hilbert Space, 1932 | J. von Neumann, Mathematische Grundlagen der Quantenmechanik, 1932 | Mermin, §§1.3, 1.6
 ---
 Quando Heisenberg presentò nel 1925 le proprie regole di moltiplicazione, fu Born a riconoscervi il prodotto fra matrici, un argomento che Arthur Cayley aveva sistemato nel 1858 e che pochi fisici conoscevano. Le matrici divennero in seguito lo strumento ordinario per descrivere le trasformazioni degli stati. Questa lezione stabilisce quali matrici corrispondano a trasformazioni fisicamente possibili e in che modo si compongano.
 
@@ -29,7 +29,7 @@ Le matrici che soddisfano $U^\dagger U = I$ si dicono **unitarie**. Le loro colo
 
 $$\ket{\psi(t)} = e^{-i W t / \hbar}\ket{\psi(0)},$$
 
-e l’esponenziale è un operatore unitario. Un teorema dimostrato da Marshall Stone nel 1930 assicura che ogni evoluzione unitaria continua nel tempo possiede questa forma. Costruire una porta significa quindi disporre di un’energia adatta e farla agire per la durata corretta, come accade con gli impulsi descritti nel modulo 1.
+e l’esponenziale è un operatore unitario. Un teorema che Marshall Stone formulò nel 1930 e dimostrò per esteso nel 1932 assicura che ogni evoluzione unitaria continua nel tempo possiede questa forma. Costruire una porta significa quindi disporre di un’energia adatta e farla agire per la durata corretta, come accade con gli impulsi descritti nel modulo 1.
 
 ## La composizione {#comporre}
 

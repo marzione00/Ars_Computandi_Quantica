@@ -3,7 +3,7 @@ titolo: Il qubit e la sfera di Bloch
 obiettivo: Descrivere lo stato di un qubit mediante le ampiezze e rappresentarlo come punto di una sfera.
 simbolo: sfera
 slide: 169
-fonti: F. Bloch, Nuclear Induction, 1946 | A. S. Holevo, Bounds for the Quantity of Information Transmitted by a Quantum Communication Channel, 1973 | B. Schumacher, Quantum Coding, 1995 | Mermin, §§1.5, 1.8 | Haroche, Raimond, §3.3
+fonti: F. Bloch, Nuclear Induction, 1946 | R. P. Feynman, F. L. Vernon, R. W. Hellwarth, Geometrical Representation of the Schrödinger Equation for Solving Maser Problems, 1957 | A. S. Holevo, Bounds for the Quantity of Information Transmitted by a Quantum Communication Channel, 1973 | B. Schumacher, Quantum Coding, 1995 | Mermin, §§1.5, 1.8 | Haroche, Raimond, §§2.1, 3.3
 ---
 La lezione precedente ha trattato due cammini; la descrizione ottenuta si applica senza modifiche a qualunque sistema fisico che possieda due stati distinguibili, quali le due polarizzazioni di un fotone, le due orientazioni dello spin di un elettrone o due livelli di energia di un atomo. L’osservazione che tali sistemi costituiscono l’unità naturale dell’informazione quantistica, come il bit lo è di quella classica, si consolidò negli anni Novanta, e nel 1995 Benjamin Schumacher introdusse nella letteratura il termine **qubit**, dimostrando per gli stati quantistici l’analogo del primo teorema di Shannon.
 
@@ -40,7 +40,7 @@ La (1) contiene quattro numeri reali, ma due di essi sono superflui. La normaliz
 
 $$\ket{\psi} = \cos\frac{\theta}{2}\ket{0} + e^{i\varphi}\sin\frac{\theta}{2}\ket{1}, \quad 0 \leq \theta \leq \pi, \quad 0 \leq \varphi < 2\pi.$$
 
-Essi individuano un punto su una sfera di raggio unitario, con $\theta$ misurato dal polo superiore e $\varphi$ attorno all’asse verticale. La rappresentazione deriva dal lavoro con cui Felix Bloch descrisse, nel 1946, il moto dei momenti magnetici nucleari in un campo esterno. I poli corrispondono a $\ket{0}$ e $\ket{1}$, e le probabilità della lettura dipendono dalla sola altezza $z = \cos\theta$:
+Essi individuano un punto su una sfera di raggio unitario, con $\theta$ misurato dal polo superiore e $\varphi$ attorno all’asse verticale. La rappresentazione deriva dal lavoro con cui Felix Bloch descrisse, nel 1946, il moto dei momenti magnetici nucleari in un campo esterno, e fu estesa nel 1957 a ogni sistema con due livelli da Richard Feynman, Frank Vernon e Robert Hellwarth. I poli corrispondono a $\ket{0}$ e $\ket{1}$, e le probabilità della lettura dipendono dalla sola altezza $z = \cos\theta$:
 
 $$P(0) = \cos^2\frac{\theta}{2} = \frac{1 + z}{2}, \quad P(1) = \frac{1 - z}{2}.$$
 

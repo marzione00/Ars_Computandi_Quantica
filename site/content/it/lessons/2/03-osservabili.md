@@ -2,7 +2,7 @@
 titolo: Autovalori e osservabili
 obiettivo: Associare a una grandezza fisica un operatore hermitiano e ricavarne i valori possibili.
 simbolo: magnete
-fonti: W. Gerlach, O. Stern, Der experimentelle Nachweis der Richtungsquantelung im Magnetfeld, 1922 | W. Pauli, Zur Quantenmechanik des magnetischen Elektrons, 1927 | J. von Neumann, Mathematische Grundlagen der Quantenmechanik, 1932 | Haroche, Raimond, §1.2
+fonti: W. Gerlach, O. Stern, Der experimentelle Nachweis der Richtungsquantelung im Magnetfeld, 1922 | W. Pauli, Zur Quantenmechanik des magnetischen Elektrons, 1927 | J. von Neumann, Mathematische Grundlagen der Quantenmechanik, 1932 | Haroche, Raimond, §2.1
 ---
 Nel 1922 Otto Stern e Walther Gerlach inviarono un fascio di atomi d’argento attraverso un campo magnetico disomogeneo, che devia ciascun atomo in misura proporzionale alla componente verticale del suo momento magnetico. La fisica classica prevedeva una distribuzione continua di deviazioni, poiché i momenti sono orientati a caso; sullo schermo comparvero due strisce separate. La grandezza misurata assume dunque due soli valori, e la teoria deve spiegare sia la discretezza dei valori sia il modo in cui le probabilità dipendono dallo stato. L’interpretazione corretta, fondata sullo spin dell’elettrone, divenne disponibile soltanto fra il 1925 e il 1927, e Wolfgang Pauli le diede la forma matematica che segue.
 

@@ -3,7 +3,7 @@ titolo: The qubit and the Bloch sphere
 obiettivo: Describe the state of a qubit by its amplitudes and represent it as a point of a sphere.
 simbolo: sfera
 slide: 169
-fonti: F. Bloch, Nuclear Induction, 1946 | A. S. Holevo, Bounds for the Quantity of Information Transmitted by a Quantum Communication Channel, 1973 | B. Schumacher, Quantum Coding, 1995 | Mermin, §§1.5, 1.8 | Haroche, Raimond, §3.3
+fonti: F. Bloch, Nuclear Induction, 1946 | R. P. Feynman, F. L. Vernon, R. W. Hellwarth, Geometrical Representation of the Schrödinger Equation for Solving Maser Problems, 1957 | A. S. Holevo, Bounds for the Quantity of Information Transmitted by a Quantum Communication Channel, 1973 | B. Schumacher, Quantum Coding, 1995 | Mermin, §§1.5, 1.8 | Haroche, Raimond, §§2.1, 3.3
 ---
 The previous lesson dealt with two paths; the description obtained applies without changes to any physical system that has two distinguishable states, such as the two polarizations of a photon, the two orientations of the spin of an electron or two energy levels of an atom. The observation that such systems are the natural unit of quantum information, as the bit is of classical information, became established in the nineteen-nineties, and in 1995 Benjamin Schumacher introduced the term **qubit** into the literature, proving for quantum states the analogue of Shannon’s first theorem.
 
@@ -40,7 +40,7 @@ Formula (1) contains four real numbers, but two of them are superfluous. The nor
 
 $$\ket{\psi} = \cos\frac{\theta}{2}\ket{0} + e^{i\varphi}\sin\frac{\theta}{2}\ket{1}, \quad 0 \leq \theta \leq \pi, \quad 0 \leq \varphi < 2\pi.$$
 
-They identify a point on a sphere of unit radius, with $\theta$ measured from the upper pole and $\varphi$ around the vertical axis. The representation derives from the work in which Felix Bloch described, in 1946, the motion of nuclear magnetic moments in an external field. The poles correspond to $\ket{0}$ and $\ket{1}$, and the probabilities of the reading depend only on the height $z = \cos\theta$:
+They identify a point on a sphere of unit radius, with $\theta$ measured from the upper pole and $\varphi$ around the vertical axis. The representation derives from the work in which Felix Bloch described, in 1946, the motion of nuclear magnetic moments in an external field, and was extended in 1957 to every system with two levels by Richard Feynman, Frank Vernon and Robert Hellwarth. The poles correspond to $\ket{0}$ and $\ket{1}$, and the probabilities of the reading depend only on the height $z = \cos\theta$:
 
 $$P(0) = \cos^2\frac{\theta}{2} = \frac{1 + z}{2}, \quad P(1) = \frac{1 - z}{2}.$$
 

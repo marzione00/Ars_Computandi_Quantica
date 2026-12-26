@@ -2,7 +2,7 @@
 titolo: Informazione e segretezza
 obiettivo: Misurare l’informazione e stabilire quando un cifrario è inviolabile.
 simbolo: chiave
-fonti: C. E. Shannon, A Mathematical Theory of Communication, 1948 | C. E. Shannon, Communication Theory of Secrecy Systems, 1949 | W. Diffie, M. E. Hellman, New Directions in Cryptography, 1976 | Wilde, §§2.1, 10.1
+fonti: C. E. Shannon, A Mathematical Theory of Communication, 1948 | C. E. Shannon, Communication Theory of Secrecy Systems, 1949 | W. Diffie, M. E. Hellman, New Directions in Cryptography, 1976 | Wilde, §§2.1, 2.2, 10.1
 ---
 La teoria della complessità misura il costo di un calcolo e trascura il contenuto dei dati su cui esso opera. Una seconda grandezza, l’informazione, ricevette una definizione matematica nel 1948, quando Claude Shannon, ricercatore dei Bell Laboratories, pubblicò un lavoro sul problema tecnico di trasmettere messaggi attraverso linee disturbate. La sua impostazione rinunciava deliberatamente al significato: un messaggio è un elemento scelto in un insieme di possibilità, e ciò che conta è quante fossero le alternative e quanto ciascuna fosse probabile.
 

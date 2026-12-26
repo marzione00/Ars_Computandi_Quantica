@@ -2,13 +2,13 @@
 titolo: Circuiti booleani, energia e reversibilità
 obiettivo: Descrivere un calcolo mediante porte logiche e valutarne il costo fisico.
 simbolo: reversibile
-fonti: C. E. Shannon, A Symbolic Analysis of Relay and Switching Circuits, 1938 | R. Landauer, Irreversibility and Heat Generation in the Computing Process, 1961 | C. H. Bennett, Logical Reversibility of Computation, 1973 | T. Toffoli, Reversible Computing, 1980
+fonti: H. M. Sheffer, A Set of Five Independent Postulates for Boolean Algebras, 1913 | C. E. Shannon, A Symbolic Analysis of Relay and Switching Circuits, 1938 | R. Landauer, Irreversibility and Heat Generation in the Computing Process, 1961 | C. H. Bennett, Logical Reversibility of Computation, 1973 | T. Toffoli, Reversible Computing, 1980
 ---
 Accanto alla macchina di Turing esiste una seconda descrizione del calcolo, più vicina ai dispositivi e adottata dal calcolo quantistico come proprio modello principale. Essa trae origine dalla tesi di master che Claude Shannon presentò nel 1937 e pubblicò l’anno seguente, nella quale l’algebra della logica elaborata da George Boole a metà dell’Ottocento veniva applicata alle reti di interruttori: a ogni circuito corrisponde una formula, e la semplificazione della seconda equivale a un risparmio di componenti nel primo.
 
 ## Porte e circuiti {#porte}
 
-Un **circuito booleano** è una rete priva di cicli, composta da porte che ricevono uno o due bit e ne restituiscono uno. Con le porte AND, OR e NOT si realizza qualunque funzione $f$ da $n$ bit a un bit, poiché basta costruire, per ogni ingresso $x$ su cui $f(x) = 1$, un prodotto di negazioni e di variabili che valga 1 soltanto in $x$, e unire i risultati con porte OR. Si dice per questo che il loro insieme è **universale**; Henry Sheffer aveva osservato già nel 1913 che la sola porta NAND, la negazione dell’AND, possiede la stessa proprietà.
+Un **circuito booleano** è una rete priva di cicli, composta da porte che ricevono uno o due bit e ne restituiscono uno. Con le porte AND, OR e NOT si realizza qualunque funzione $f$ da $n$ bit a un bit, poiché basta costruire, per ogni ingresso $x$ su cui $f(x) = 1$, un prodotto di negazioni e di variabili che valga 1 soltanto in $x$, e unire i risultati con porte OR. Si dice per questo che il loro insieme è **universale**; Henry Sheffer aveva mostrato già nel 1913 che una sola operazione è sufficiente, e questa può essere tanto la NOR, la negazione dell’OR, quanto la NAND, la negazione dell’AND. Charles Sanders Peirce era giunto alla stessa conclusione nel 1880, in uno scritto rimasto inedito.
 
 ```figura nome=sommatore
 Il semisommatore. Due porte sono sufficienti a sommare due cifre binarie: l’XOR ne calcola la cifra delle unità, l’AND il riporto.

@@ -3,7 +3,7 @@ titolo: The environment and decoherence
 obiettivo: Compute the loss of interference produced by a system that records the path.
 simbolo: ambiente
 slide: 281
-fonti: H. D. Zeh, On the Interpretation of Measurement in Quantum Theory, 1970 | W. H. Zurek, Environment-Induced Superselection Rules, 1982 | M. Brune and others, Observing the Progressive Decoherence of the “Meter” in a Quantum Measurement, 1996 | Haroche, Raimond, §§2.5, 4.1
+fonti: H. D. Zeh, On the Interpretation of Measurement in Quantum Theory, 1970 | W. H. Zurek, Environment-Induced Superselection Rules, 1982 | M. Brune and others, Observing the Progressive Decoherence of the “Meter” in a Quantum Measurement, 1996 | Haroche, Raimond, §§2.5, 4.1, 7.5
 ---
 The quantum laws apply to every physical system, and yet everyday experience offers no examples of bodies in superposition. For some decades the question was considered mainly philosophical, and was entrusted to the idea that the classical description of measuring instruments was a presupposition of the theory. In 1970 Heinz-Dieter Zeh drew attention to a neglected fact: a macroscopic system is never isolated, and the interaction with what surrounds it changes its observable behaviour. The quantitative analysis, developed by Wojciech Zurek from 1981 onwards, took the name of theory of **decoherence**, and in 1996 the group of Serge Haroche observed its gradual course in an electromagnetic field made of a few photons.
 

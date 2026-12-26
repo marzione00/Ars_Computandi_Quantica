@@ -2,7 +2,7 @@
 titolo: Information and secrecy
 obiettivo: Measure information and establish when a cipher is unbreakable.
 simbolo: chiave
-fonti: C. E. Shannon, A Mathematical Theory of Communication, 1948 | C. E. Shannon, Communication Theory of Secrecy Systems, 1949 | W. Diffie, M. E. Hellman, New Directions in Cryptography, 1976 | Wilde, §§2.1, 10.1
+fonti: C. E. Shannon, A Mathematical Theory of Communication, 1948 | C. E. Shannon, Communication Theory of Secrecy Systems, 1949 | W. Diffie, M. E. Hellman, New Directions in Cryptography, 1976 | Wilde, §§2.1, 2.2, 10.1
 ---
 Complexity theory measures the cost of a computation and disregards the content of the data on which it operates. A second quantity, information, received a mathematical definition in 1948, when Claude Shannon, a researcher at Bell Laboratories, published a work on the technical problem of transmitting messages over noisy lines. His approach deliberately gave up meaning: a message is an element chosen from a set of possibilities, and what counts is how many alternatives there were and how probable each of them was.
 

@@ -2,13 +2,13 @@
 titolo: Boolean circuits, energy and reversibility
 obiettivo: Describe a computation by means of logic gates and assess its physical cost.
 simbolo: reversibile
-fonti: C. E. Shannon, A Symbolic Analysis of Relay and Switching Circuits, 1938 | R. Landauer, Irreversibility and Heat Generation in the Computing Process, 1961 | C. H. Bennett, Logical Reversibility of Computation, 1973 | T. Toffoli, Reversible Computing, 1980
+fonti: H. M. Sheffer, A Set of Five Independent Postulates for Boolean Algebras, 1913 | C. E. Shannon, A Symbolic Analysis of Relay and Switching Circuits, 1938 | R. Landauer, Irreversibility and Heat Generation in the Computing Process, 1961 | C. H. Bennett, Logical Reversibility of Computation, 1973 | T. Toffoli, Reversible Computing, 1980
 ---
 Beside the Turing machine there is a second description of computation, closer to the devices and adopted by quantum computing as its principal model. It originates in the master’s thesis that Claude Shannon submitted in 1937 and published the following year, in which the algebra of logic elaborated by George Boole in the middle of the nineteenth century was applied to networks of switches: every circuit corresponds to a formula, and the simplification of the latter amounts to a saving of components in the former.
 
 ## Gates and circuits {#porte}
 
-A **Boolean circuit** is a network without cycles, made of gates that receive one or two bits and return one. The gates AND, OR and NOT realize any function $f$ from $n$ bits to one bit, since it is enough to build, for every input $x$ on which $f(x) = 1$, a product of variables and negations that is 1 only at $x$, and to join the results with OR gates. Their set is for this reason said to be **universal**; Henry Sheffer had already observed in 1913 that the NAND gate alone, the negation of the AND, has the same property.
+A **Boolean circuit** is a network without cycles, made of gates that receive one or two bits and return one. The gates AND, OR and NOT realize any function $f$ from $n$ bits to one bit, since it is enough to build, for every input $x$ on which $f(x) = 1$, a product of variables and negations that is 1 only at $x$, and to join the results with OR gates. Their set is for this reason said to be **universal**; Henry Sheffer had already shown in 1913 that a single operation is sufficient, and this can be either the NOR, the negation of the OR, or the NAND, the negation of the AND. Charles Sanders Peirce had reached the same conclusion in 1880, in a paper that remained unpublished.
 
 ```figura nome=sommatore
 The half adder. Two gates are sufficient to add two binary digits: the XOR computes the digit of the units, the AND the carry.

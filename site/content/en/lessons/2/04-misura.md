@@ -2,7 +2,7 @@
 titolo: Measurements and expected values
 obiettivo: Compute the expected value of an observable and the precision with which it is estimated.
 simbolo: misura
-fonti: M. Born, Zur Quantenmechanik der Stoßvorgänge, 1926 | W. Heisenberg, Über den anschaulichen Inhalt der quantentheoretischen Kinematik und Mechanik, 1927 | H. P. Robertson, The Uncertainty Principle, 1929 | N. Metropolis, S. Ulam, The Monte Carlo Method, 1949 | Haroche, Raimond, §1.2
+fonti: M. Born, Zur Quantenmechanik der Stoßvorgänge, 1926 | W. Heisenberg, Über den anschaulichen Inhalt der quantentheoretischen Kinematik und Mechanik, 1927 | H. P. Robertson, The Uncertainty Principle, 1929 | N. Metropolis, S. Ulam, The Monte Carlo Method, 1949 | Haroche, Raimond, §2.1
 ---
 The theory provides the probabilities of the outcomes, while a device returns one outcome at a time. The connection between the two is entrusted to statistics: the same state is prepared many times, the measurement is repeated and the frequencies are compared with the predictions. This lesson examines the quantity that one most often wants to estimate, the mean value of an observable, and the number of repetitions that the estimate requires.
 

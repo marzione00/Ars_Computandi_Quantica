@@ -2,6 +2,10 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 1.4.1
+
+Fonti dei moduli da 0 a 3 controllate. I rinvii a Mermin, Wilde e Haroche–Raimond, in tutti i moduli, sono stati confrontati con gli indici dei tre volumi; sette sono stati corretti o completati. Precisate nove notizie storiche: Gödel e Rosser, le due pubblicazioni di Church del 1936, il procedimento diagonale di Cantor, l’operazione di Sheffer e il precedente di Peirce, la formula di Planck, l’ipotesi di de Broglie, l’esperimento di Bologna del 1974, l’estensione della sfera di Bloch, il teorema di Stone.
+
 ## 1.4.0
 
 Raccolta degli esempi riscritta, in italiano e in inglese: ogni programma è preceduto dall’esposizione del metodo, della sua origine e del calcolo che lo giustifica. Due esempi nuovi, il logaritmo discreto e l’attacco di Kuwakado e Morii a un cifrario di Even e Mansour. Guida, esperimenti, viste e verifica degli esercizi nello stile delle lezioni. Corretto l’ordine in cui due esercizi, sulle frazioni continue e sulle equazioni con errori, riportavano le cifre lette.

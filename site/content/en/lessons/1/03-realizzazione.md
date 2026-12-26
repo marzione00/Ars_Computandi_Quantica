@@ -2,7 +2,7 @@
 titolo: The physical realization of qubits
 obiettivo: Recognize the requirements of a quantum computer and the way in which present devices meet them.
 simbolo: criostato
-fonti: J. I. Cirac, P. Zoller, Quantum Computations with Cold Trapped Ions, 1995 | Y. Nakamura, Yu. A. Pashkin, J. S. Tsai, Coherent Control of Macroscopic Quantum States in a Single-Cooper-Pair Box, 1999 | D. P. DiVincenzo, The Physical Implementation of Quantum Computation, 2000 | Haroche, Raimond, §§3.3, 8.2
+fonti: J. I. Cirac, P. Zoller, Quantum Computations with Cold Trapped Ions, 1995 | Y. Nakamura, Yu. A. Pashkin, J. S. Tsai, Coherent Control of Macroscopic Quantum States in a Single-Cooper-Pair Box, 1999 | D. P. DiVincenzo, The Physical Implementation of Quantum Computation, 2000 | Haroche, Raimond, §§3.3, 8.4, 8.6
 ---
 The theory of quantum computing disregards the physical system that hosts its states, as that of classical computing disregards transistors. The passage from the theory to the device nevertheless meets a difficulty unknown to digital electronics, because it requires systems so isolated as to preserve the amplitudes and, at the same time, so accessible that they can be manipulated and read. The available technologies differ in the compromise that they strike between these two needs.
 

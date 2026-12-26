@@ -2,7 +2,7 @@
 titolo: Il calcolo come problema matematico
 obiettivo: Seguire la nascita della nozione di algoritmo e dimostrare che alcuni problemi non ne ammettono.
 simbolo: nastro
-fonti: D. Hilbert, W. Ackermann, Grundzüge der theoretischen Logik, 1928 | K. Gödel, Über formal unentscheidbare Sätze, 1931 | A. Church, An Unsolvable Problem of Elementary Number Theory, 1936 | A. M. Turing, On Computable Numbers, 1936
+fonti: D. Hilbert, W. Ackermann, Grundzüge der theoretischen Logik, 1928 | K. Gödel, Über formal unentscheidbare Sätze, 1931 | J. B. Rosser, Extensions of Some Theorems of Gödel and Church, 1936 | A. Church, An Unsolvable Problem of Elementary Number Theory, 1936 | A. Church, A Note on the Entscheidungsproblem, 1936 | A. M. Turing, On Computable Numbers, 1936
 ---
 L’idea che il ragionamento possa essere ricondotto a un calcolo precede di secoli l’esistenza dei calcolatori. Gottfried Wilhelm Leibniz immaginò nel Seicento una lingua simbolica nella quale le controversie si sarebbero risolte eseguendo operazioni, e nell’Ottocento la logica matematica fornì a quel progetto un linguaggio rigoroso. Restava tuttavia indeterminata la nozione di procedimento sulla quale esso si fondava: finché ci si limitava a esibire metodi che funzionavano, l’intuizione era sufficiente a riconoscerli, mentre per dimostrare che un metodo non esiste occorreva una definizione capace di comprenderli tutti.
 
@@ -10,11 +10,11 @@ L’idea che il ragionamento possa essere ricondotto a un calcolo precede di sec
 
 La questione divenne urgente con il programma di David Hilbert, che intendeva porre l’intera matematica su basi assiomatiche di cui fosse dimostrabile la coerenza. Nel trattato pubblicato nel 1928 con Wilhelm Ackermann egli indicò come problema principale della logica l’**Entscheidungsproblem**, il problema della decisione: trovare un procedimento che, data una formula della logica del primo ordine, stabilisca in un numero finito di passi se essa sia universalmente valida.
 
-Un primo limite emerse nel 1931, quando Kurt Gödel dimostrò che ogni sistema assiomatico coerente, sufficientemente espressivo e i cui assiomi siano riconoscibili con un procedimento effettivo, contiene proposizioni che non può né dimostrare né confutare. Il teorema colpiva la pretesa di completezza e lasciava aperto il problema della decisione, poiché un procedimento avrebbe potuto riconoscere le formule valide senza passare da una dimostrazione interna al sistema. Per rispondere occorreva stabilire che cosa si dovesse intendere per procedimento.
+Un primo limite emerse nel 1931, quando Kurt Gödel dimostrò che ogni sistema assiomatico coerente, sufficientemente espressivo e i cui assiomi siano riconoscibili con un procedimento effettivo, contiene proposizioni che non può né dimostrare né confutare; l’ipotesi di coerenza che egli impiegava era più forte di quella ordinaria, alla quale Barkley Rosser ricondusse il risultato nel 1936. Il teorema colpiva la pretesa di completezza e lasciava aperto il problema della decisione, poiché un procedimento avrebbe potuto riconoscere le formule valide senza passare da una dimostrazione interna al sistema. Per rispondere occorreva stabilire che cosa si dovesse intendere per procedimento.
 
 ## La macchina di Turing {#macchina}
 
-Nel 1936 la risposta giunse per due vie indipendenti. Alonzo Church propose di identificare le funzioni effettivamente calcolabili con quelle definibili nel suo $\lambda$-calcolo, e dimostrò che il problema della decisione è privo di soluzione. Alan Turing, non ancora ventiquattrenne, pervenne alla stessa conclusione partendo dall’analisi di ciò che fa una persona quando esegue un calcolo con carta e matita: osserva un numero limitato di simboli, ne modifica qualcuno, sposta l’attenzione poco lontano e passa da una disposizione mentale a un’altra, scelta fra un numero finito di possibilità.
+Nel 1936 la risposta giunse per due vie indipendenti. Alonzo Church propose di identificare le funzioni effettivamente calcolabili con quelle definibili nel suo $\lambda$-calcolo, e dimostrò che il problema della decisione è privo di soluzione, dapprima per i sistemi che contengono una parte dell’aritmetica e poi, in una breve nota dello stesso anno, per la logica considerata da Hilbert. Alan Turing, non ancora ventiquattrenne, pervenne alla stessa conclusione partendo dall’analisi di ciò che fa una persona quando esegue un calcolo con carta e matita: osserva un numero limitato di simboli, ne modifica qualcuno, sposta l’attenzione poco lontano e passa da una disposizione mentale a un’altra, scelta fra un numero finito di possibilità.
 
 La macchina che ne risulta è composta da un nastro illimitato diviso in celle, da una testina che ne legge una alla volta e da una tabella. Formalmente essa è descritta da una funzione
 
@@ -66,7 +66,7 @@ Si supponga che una macchina $H$ risolva il problema, e si costruisca una macchi
 
 $$D(\langle M \rangle) \;\text{termina} \quad \Leftrightarrow \quad M(\langle M \rangle) \;\text{non termina}.$$
 
-Ponendo $M = D$ si ottiene che $D$, applicata alla propria descrizione, termina se e soltanto se non termina. La contraddizione mostra che $H$ non può esistere. La struttura dell’argomento è quella del procedimento diagonale con il quale Georg Cantor aveva provato, nel 1891, che i numeri reali non si possono elencare: si costruisce un oggetto che differisce da ciascun elemento della lista almeno nella posizione che gli corrisponde.
+Ponendo $M = D$ si ottiene che $D$, applicata alla propria descrizione, termina se e soltanto se non termina. La contraddizione mostra che $H$ non può esistere. La struttura dell’argomento è quella del procedimento diagonale con il quale Georg Cantor aveva provato, nel 1891, che le successioni infinite di due simboli non si possono elencare, ritrovando per altra via il risultato sui numeri reali da lui ottenuto nel 1874: si costruisce un oggetto che differisce da ciascun elemento della lista almeno nella posizione che gli corrisponde.
 
 ```figura nome=diagonale
 L’argomento diagonale applicato alle macchine. La riga di D è ottenuta invertendo la diagonale della tabella, e non può coincidere con alcuna delle righe elencate.

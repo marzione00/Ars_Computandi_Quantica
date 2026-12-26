@@ -3,7 +3,7 @@ titolo: Unitary operators
 obiettivo: Represent gates by matrices, prove that they are unitary and compose them.
 simbolo: matrice
 slide: 354
-fonti: A. Cayley, A Memoir on the Theory of Matrices, 1858 | M. H. Stone, Linear Transformations in Hilbert Space, 1930 | J. von Neumann, Mathematische Grundlagen der Quantenmechanik, 1932 | Mermin, §§1.3, 1.6
+fonti: A. Cayley, A Memoir on the Theory of Matrices, 1858 | M. H. Stone, Linear Transformations in Hilbert Space, 1930 | M. H. Stone, On One-Parameter Unitary Groups in Hilbert Space, 1932 | J. von Neumann, Mathematische Grundlagen der Quantenmechanik, 1932 | Mermin, §§1.3, 1.6
 ---
 When Heisenberg presented his rules of multiplication in 1925, it was Born who recognized in them the product of matrices, a subject that Arthur Cayley had set in order in 1858 and that few physicists knew. Matrices later became the ordinary instrument for describing the transformations of states. This lesson establishes which matrices correspond to physically possible transformations and how they are composed.
 
@@ -29,7 +29,7 @@ The matrices that satisfy $U^\dagger U = I$ are called **unitary**. Their column
 
 $$\ket{\psi(t)} = e^{-i W t / \hbar}\ket{\psi(0)},$$
 
-and the exponential is a unitary operator. A theorem proved by Marshall Stone in 1930 ensures that every unitary evolution continuous in time has this form. Building a gate thus means having a suitable energy available and letting it act for the correct duration, as happens with the pulses described in module 1.
+and the exponential is a unitary operator. A theorem that Marshall Stone formulated in 1930 and proved in full in 1932 ensures that every unitary evolution continuous in time has this form. Building a gate thus means having a suitable energy available and letting it act for the correct duration, as happens with the pulses described in module 1.
 
 ## Composition {#comporre}
 

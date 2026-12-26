@@ -3,7 +3,7 @@ titolo: L’ambiente e la decoerenza
 obiettivo: Calcolare la perdita di interferenza prodotta da un sistema che registra il cammino.
 simbolo: ambiente
 slide: 281
-fonti: H. D. Zeh, On the Interpretation of Measurement in Quantum Theory, 1970 | W. H. Zurek, Environment-Induced Superselection Rules, 1982 | M. Brune e altri, Observing the Progressive Decoherence of the “Meter” in a Quantum Measurement, 1996 | Haroche, Raimond, §§2.5, 4.1
+fonti: H. D. Zeh, On the Interpretation of Measurement in Quantum Theory, 1970 | W. H. Zurek, Environment-Induced Superselection Rules, 1982 | M. Brune e altri, Observing the Progressive Decoherence of the “Meter” in a Quantum Measurement, 1996 | Haroche, Raimond, §§2.5, 4.1, 7.5
 ---
 Le leggi quantistiche si applicano a ogni sistema fisico, e l’esperienza quotidiana non offre tuttavia esempi di corpi in sovrapposizione. Per alcuni decenni la questione fu considerata prevalentemente filosofica, e affidata all’idea che la descrizione classica degli strumenti di misura fosse un presupposto della teoria. Nel 1970 Heinz-Dieter Zeh richiamò l’attenzione su un fatto trascurato: un sistema macroscopico non è mai isolato, e l’interazione con ciò che lo circonda ne modifica il comportamento osservabile. L’analisi quantitativa, sviluppata da Wojciech Zurek a partire dal 1981, prese il nome di teoria della **decoerenza**, e nel 1996 il gruppo di Serge Haroche ne osservò lo svolgimento graduale in un campo elettromagnetico composto da pochi fotoni.
 

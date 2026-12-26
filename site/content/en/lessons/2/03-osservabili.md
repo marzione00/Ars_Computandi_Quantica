@@ -2,7 +2,7 @@
 titolo: Eigenvalues and observables
 obiettivo: Associate a Hermitian operator with a physical quantity and obtain its possible values.
 simbolo: magnete
-fonti: W. Gerlach, O. Stern, Der experimentelle Nachweis der Richtungsquantelung im Magnetfeld, 1922 | W. Pauli, Zur Quantenmechanik des magnetischen Elektrons, 1927 | J. von Neumann, Mathematische Grundlagen der Quantenmechanik, 1932 | Haroche, Raimond, §1.2
+fonti: W. Gerlach, O. Stern, Der experimentelle Nachweis der Richtungsquantelung im Magnetfeld, 1922 | W. Pauli, Zur Quantenmechanik des magnetischen Elektrons, 1927 | J. von Neumann, Mathematische Grundlagen der Quantenmechanik, 1932 | Haroche, Raimond, §2.1
 ---
 In 1922 Otto Stern and Walther Gerlach sent a beam of silver atoms through an inhomogeneous magnetic field, which deflects each atom in proportion to the vertical component of its magnetic moment. Classical physics predicted a continuous distribution of deflections, since the moments are oriented at random; two separate stripes appeared on the screen. The quantity measured thus takes only two values, and the theory must explain both the discreteness of the values and the way in which the probabilities depend on the state. The correct interpretation, founded on the spin of the electron, became available only between 1925 and 1927, and Wolfgang Pauli gave it the mathematical form that follows.
 
