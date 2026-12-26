@@ -28,8 +28,8 @@ export function figure() {
     scene.engrave([318, 152 + 90 * i, 0], `a = ${i}`, { size: 18, name: 'quiet' });
   }
   const names = [
-    scene.plate([30, 200, 10], [-40, -90], it`Ampiezze di a`, 'cyan'),
-    scene.plate([200, 30, 10], [60, -90], it`Ampiezze di b`, 'violet'),
+    scene.plate([30, 200, 10], [-40, -90], it`Ampiezze di a`, 'amber'),
+    scene.plate([200, 30, 10], [60, -90], it`Ampiezze di b`, 'teal'),
   ];
   const none = scene.plate([120, 120, 0], [-130, -120], it`Nessun fattore`, 'red');
   scene.room([147, 120, TALL]);
@@ -45,9 +45,9 @@ export function figure() {
       const value = mix(from ?? 0, to ?? 0, t);
       part.grow(value * TALL).colour(value > 0.01 ? colour : '');
     };
-    row.forEach((part, i) => paint(part, before.a?.[i], now.a?.[i], 'cyan'));
-    column.forEach((part, i) => paint(part, before.b?.[i], now.b?.[i], 'violet'));
-    cells.forEach((part, i) => paint(part, before.cells[i], now.cells[i], 'gold'));
+    row.forEach((part, i) => paint(part, before.a?.[i], now.a?.[i], 'amber'));
+    column.forEach((part, i) => paint(part, before.b?.[i], now.b?.[i], 'teal'));
+    cells.forEach((part, i) => paint(part, before.cells[i], now.cells[i], 'blue'));
     for (const name of names) name.fade(now.a ? 1 : 1 - t);
     none.fade(now.a ? 0 : t);
   }

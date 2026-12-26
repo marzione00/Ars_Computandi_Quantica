@@ -16,8 +16,8 @@ function places(label) {
     [BOB, Y, 0],
   ]);
   for (const [x, name, colour] of [
-    [ALICE, 'Alice', 'gold'],
-    [BOB, 'Bob', 'cyan'],
+    [ALICE, 'Alice', 'blue'],
+    [BOB, 'Bob', 'amber'],
   ]) {
     scene.box([x - 70, Y - 80, 0], [140, 160, 10]);
     scene.engrave([x, Y + 68, 10], name, { size: 24, name: colour });
@@ -28,7 +28,7 @@ function places(label) {
         [ALICE, Y, 20],
         [BOB, Y, 20],
       ],
-      'beam violet',
+      'beam teal',
     ),
   );
   scene.room([310, Y - 40, 110]);
@@ -46,9 +46,9 @@ const between = (from, to, t) => [mix(from[0], to[0], t), mix(from[1], to[1], t)
 
 export function dense() {
   const { scene, bond } = places(it`La codifica superdensa: due bit trasmessi inviando un solo qubit`);
-  const gate = scene.box([ALICE - 60, Y - 50, 10], [50, 50, 24], 'violet');
+  const gate = scene.box([ALICE - 60, Y - 50, 10], [50, 50, 24], 'teal');
   const name = scene.engrave([ALICE - 35, Y - 18, 34], 'ZX', { size: 24, name: 'bright' });
-  const [a, b] = [scene.packet('gold').write('a'), scene.packet('cyan').write('b')];
+  const [a, b] = [scene.packet('blue').write('a'), scene.packet('amber').write('b')];
   const result = scene.plate([BOB, Y - 60, 30], [50, -80], it`Messaggio letto: 11`, 'green');
   const steps = [
     it`Una sorgente produce una coppia di Bell e ne invia una metà ad Alice, l’altra a Bob. La coppia non contiene ancora alcun messaggio.`,
@@ -77,8 +77,8 @@ export function dense() {
 export function teleport() {
   const { scene, bond } = places(it`Il teletrasporto: uno stato trasferito con una coppia di Bell e due bit`);
   const start = [ALICE - 35, Y - 20];
-  const [a, b] = [scene.packet('cyan').write('a'), scene.packet('cyan').write('b')];
-  const m = scene.packet('gold').write('m: ψ');
+  const [a, b] = [scene.packet('amber').write('a'), scene.packet('amber').write('b')];
+  const m = scene.packet('blue').write('m: ψ');
   const bits = scene.packet('green').write('10');
   const measured = scene.above(() =>
     scene.wire(
@@ -101,14 +101,14 @@ export function teleport() {
     const placeA = between(MIDDLE, HOME.a, apart);
     const placeB = between(MIDDLE, HOME.b, apart);
     const done = k > 1 || (k === 1 && t === 1);
-    m.colour(done ? '' : 'gold')
+    m.colour(done ? '' : 'blue')
       .write(done ? 'm' : 'm: ψ')
       .place([...start, 10], done ? 0.45 : 1);
-    a.colour(done ? '' : 'cyan').place([...placeA, 10], done ? 0.45 : 1);
+    a.colour(done ? '' : 'amber').place([...placeA, 10], done ? 0.45 : 1);
     bond.draw(arch(placeA, placeB)).fade(k === 0 ? 0.8 : k === 1 ? 0.8 * (1 - t) : 0);
     measured.reveal(k === 1 ? t : 1).fade(k === 1 ? 1 : 0);
     const state = k < 2 ? 'b' : k === 4 && t === 1 ? 'b: ψ' : 'b: Zψ';
-    b.colour(k === 4 && t === 1 ? 'gold' : 'cyan')
+    b.colour(k === 4 && t === 1 ? 'blue' : 'amber')
       .write(state)
       .place([...placeB, 10]);
     const road = bow([ALICE, Y + 30, 12], [BOB, Y + 30], -0.12);

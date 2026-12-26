@@ -4,8 +4,8 @@
   "short_name": "Computandi Quantica",
   "lang": "en",
   "display": "standalone",
-  "background_color": "#0c0b09",
-  "theme_color": "#0c0b09",
+  "background_color": "#090b0d",
+  "theme_color": "#090b0d",
   "icons": [
     {
       "src": "../assets/images/icon-192.png",

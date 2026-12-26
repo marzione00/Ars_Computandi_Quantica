@@ -19,14 +19,14 @@ export function figure() {
   scene.wire([at(0.5), [at(0.5)[0], 40, 0]], 'axis dashed');
   scene.wire(
     Array.from({ length: 121 }, (_, i) => at(i / 120)),
-    'curve gold',
+    'curve blue',
   );
   for (const p of [0, 0.5, 1]) scene.engrave([at(p)[0], 66, 0], number(p, 1), { size: 18, name: 'quiet' });
-  const stem = scene.wire([at(0.5), [at(0.5)[0], 40, 0]], 'beam cyan');
-  const bar = scene.column([20, 90, 0], [30, 30], 'cyan');
-  const point = scene.packet('cyan');
+  const stem = scene.wire([at(0.5), [at(0.5)[0], 40, 0]], 'beam amber');
+  const bar = scene.column([20, 90, 0], [30, 30], 'amber');
+  const point = scene.packet('amber');
   scene.engrave([210, 124, 0], it`Probabilità di testa`, { size: 17 });
-  scene.plate(at(0.12), [-40, -70], it`Entropia, in bit`, 'gold');
+  scene.plate(at(0.12), [-40, -70], it`Entropia, in bit`, 'blue');
   scene.room(at(0.5).with(2, HEIGHT + 60));
 
   const steps = POINTS.map((p, k) =>

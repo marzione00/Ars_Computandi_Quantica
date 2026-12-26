@@ -20,15 +20,15 @@ export function figure() {
     const angle = (2 * Math.PI * (i * 3)) / COUNT + 0.3;
     return [centre[0] + 108 * Math.cos(angle), centre[1] + 108 * Math.sin(angle), 10];
   });
-  const links = around.map(place => scene.wire([centre, place], 'beam cyan'));
+  const links = around.map(place => scene.wire([centre, place], 'beam amber'));
   const balls = around.map(place => scene.ball(place, 11));
-  scene.ball(centre, 30, 'gold');
+  scene.ball(centre, 30, 'blue');
   const arrow = scene.arrow(centre, centre, 'arrow bright bold');
-  const bar = scene.column([340, 130, 0], [40, 40], 'gold');
+  const bar = scene.column([340, 130, 0], [40, 40], 'blue');
   const value = scene.above(() => scene.text([360, 150, 0], '', 'large'));
   scene.plate([350, 170, 2], [-20, 66], it`Contrasto dell’interferenza`);
-  scene.plate([centre[0] - 20, centre[1] - 20, 44], [-60, -90], 'Qubit', 'gold');
-  scene.plate(around[5], [70, -60], it`Ambiente`, 'cyan');
+  scene.plate([centre[0] - 20, centre[1] - 20, 44], [-60, -90], 'Qubit', 'blue');
+  scene.plate(around[5], [70, -60], it`Ambiente`, 'amber');
   scene.room([360, 150, TALL + 30]);
   const steps = [
     it`Il qubit è in una sovrapposizione, e le particelle circostanti non hanno ancora interagito con esso. Un’interferenza avrebbe il massimo contrasto.`,
@@ -46,7 +46,7 @@ export function figure() {
     around.forEach((_, i) => {
       const share = Math.max(0, Math.min(1, n - i));
       links[i].reveal(share).fade(share ? 0.8 : 0);
-      balls[i].colour(share === 1 ? 'cyan' : '');
+      balls[i].colour(share === 1 ? 'amber' : '');
     });
     const left = contrast(n);
     arrow.aim(centre, [centre[0], centre[1], centre[2] + 70 * left + 2]);

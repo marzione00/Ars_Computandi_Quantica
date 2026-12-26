@@ -29,7 +29,7 @@ export function figure() {
     return disc;
   });
   scene.engrave([200, 208, 0], it`× 13 modulo 15`, { size: 20 });
-  const packet = scene.packet('gold');
+  const packet = scene.packet('blue');
   const last = values.length - 1;
   scene.plate([place(last)[0], place(last)[1] - 20, 12], [-10, -80], it`Unità`);
   scene.plate([place(2)[0] - 20, place(2)[1] + 20, 6], [-60, 50], it`Messaggio`, 'green');
@@ -50,7 +50,7 @@ export function figure() {
     packet.write(`13^${k + 1}`).place([x, y, 26]);
     discs.forEach((disc, i) => {
       const reached = i < k || (i === k && t === 1);
-      disc.colour(!reached ? '' : values[i] === MESSAGE ? 'green' : 'gold');
+      disc.colour(!reached ? '' : values[i] === MESSAGE ? 'green' : 'blue');
     });
   }
   return { scene, steps, show };

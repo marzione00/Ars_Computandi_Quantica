@@ -8,8 +8,8 @@
 }
 .experiment .verdict {
   padding: 10px 14px;
-  border-left: 3px solid var(--cyan);
-  background: var(--cyan-bg);
+  border-left: 3px solid var(--good);
+  background: var(--good-bg);
   color: var(--ink);
 }
 .sliders {
@@ -26,14 +26,14 @@
 }
 .slider output {
   font-family: var(--mono);
-  color: var(--gold);
+  color: var(--accent);
 }
 .slider input {
   grid-column: 1 / -1;
   width: 100%;
   min-height: 26px;
   padding: 0;
-  accent-color: var(--gold);
+  accent-color: var(--accent);
   background: transparent;
   border: 0;
 }
@@ -43,9 +43,9 @@
   gap: 6px;
 }
 .options [aria-pressed='true'] {
-  border-color: var(--gold);
-  background: var(--gold-bg);
-  color: var(--gold);
+  border-color: var(--accent);
+  background: var(--accent-bg);
+  color: var(--accent);
   font-weight: 600;
 }
 .figures {
@@ -73,7 +73,7 @@
   color: var(--red-ink);
 }
 .figures .cool dd {
-  color: var(--cyan);
+  color: var(--good);
 }
 .screen {
   display: block;
@@ -88,7 +88,7 @@
 }
 .plot .curve {
   fill: none;
-  stroke: var(--gold);
+  stroke: var(--accent);
   stroke-width: 2.4;
 }
 .plot .curve.faint {
@@ -97,7 +97,7 @@
   opacity: 0.7;
 }
 .plot .bars {
-  fill: var(--cyan);
+  fill: var(--second);
   fill-opacity: 0.55;
 }
 .plot .axis,
@@ -158,15 +158,19 @@
   font-weight: 600;
 }
 .signals .cool {
-  background: var(--cyan-bg);
-  color: var(--cyan);
+  background: var(--good-bg);
+  color: var(--good);
+}
+.signals .sum {
+  background: var(--second-bg);
+  color: var(--second);
 }
 .signals .dim,
 .controls .dim {
   color: var(--muted);
 }
 .signals .lit td {
-  background: var(--gold-bg);
+  background: var(--accent-bg);
 }
 .controls .part {
   color: var(--bright);
@@ -188,7 +192,7 @@
   width: 58px;
   height: 62px;
   padding: 2px;
-  border-color: var(--gold);
+  border-color: var(--accent);
 }
 .code-qubit > span {
   display: grid;
@@ -210,33 +214,33 @@
 }
 .lattice .basis {
   fill: none;
-  stroke: var(--gold);
+  stroke: var(--accent);
   stroke-width: 2.6;
   stroke-linecap: round;
 }
 .lattice .cell {
-  fill: var(--gold);
+  fill: var(--accent);
   fill-opacity: 0.12;
-  stroke: var(--gold);
+  stroke: var(--accent);
   stroke-opacity: 0.6;
   stroke-dasharray: 4 4;
 }
 .lattice .target {
-  fill: var(--cyan);
+  fill: var(--second);
 }
 .lattice .found {
-  fill: var(--gold-2);
+  fill: var(--accent-2);
 }
 .lattice .found.bad {
   fill: var(--red);
 }
 .lattice .ring {
   fill: none;
-  stroke: var(--cyan);
+  stroke: var(--second);
   stroke-width: 1.8;
 }
 .lattice .good {
-  stroke: var(--cyan);
+  stroke: var(--good);
   stroke-width: 1.8;
 }
 .lattice .bad {
@@ -256,11 +260,11 @@
 .clock .zero,
 .clock .one {
   fill: none;
-  stroke: var(--gold);
+  stroke: var(--accent);
   stroke-width: 7;
 }
 .clock .one {
-  stroke: var(--cyan);
+  stroke: var(--second);
 }
 .clock .tick {
   fill: var(--muted);

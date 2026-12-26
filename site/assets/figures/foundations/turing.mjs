@@ -68,10 +68,10 @@ export function figure() {
     [61, 151, 18],
   ];
   const head = scene.above(() => ({
-    beam: scene.wire(ray, 'beam cyan'),
-    box: scene.box([44, 134, 62], [34, 34, 30], 'cyan'),
-    state: scene.engrave([61, 168, 69], 'A', { side: 'left', size: 22, name: 'cyan' }),
-    name: scene.plate([44, 151, 92], [-30, -56], it`Testina e stato`, 'cyan'),
+    beam: scene.wire(ray, 'beam amber'),
+    box: scene.box([44, 134, 62], [34, 34, 30], 'amber'),
+    state: scene.engrave([61, 168, 69], 'A', { side: 'left', size: 22, name: 'amber' }),
+    name: scene.plate([44, 151, 92], [-30, -56], it`Testina e stato`, 'amber'),
   }));
   scene.plate([310, 172, 8], [70, 50], it`Nastro`);
   scene.plate([382, 40, 4], [40, -60], it`Regole`);
@@ -84,10 +84,10 @@ export function figure() {
     head.state.write(t > 0.5 ? state : before.state);
     cells.forEach(({ box, text }, i) => {
       text.write(t > 0.35 ? tape[i] : before.tape[i]);
-      box.colour(Math.round(at) === i ? 'cyan' : rule && before.head === i ? 'gold' : '');
+      box.colour(Math.round(at) === i ? 'amber' : rule && before.head === i ? 'blue' : '');
     });
     for (const { key, tile } of rules)
-      tile.colour(rule && key === `${rule.state} ${rule.read}` ? 'gold' : '');
+      tile.colour(rule && key === `${rule.state} ${rule.read}` ? 'blue' : '');
   }
   return { scene, steps: moments.map(sentence), show };
 }

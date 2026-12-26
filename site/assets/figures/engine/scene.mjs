@@ -13,7 +13,7 @@ class Part {
     this.name = name;
     this.node = svg('g', { class: name }, children);
   }
-  /** A colour: gold, cyan, violet, green, red, or nothing for the ordinary one. */
+  /** A colour: blue, amber, teal, green, red, or nothing for the ordinary one. */
   colour(name = '') {
     this.node.setAttribute('class', `${this.name} ${name}`.trim());
     return this;
@@ -283,7 +283,7 @@ export class Scene {
     });
   }
   /** A small cube with a tag, which carries a value: place(point, opacity) puts it somewhere. */
-  packet(colour = 'gold') {
+  packet(colour = 'blue') {
     const half = 7;
     const size = 2 * half;
     const cube = this.sides([-half, -half, 0], [size, size, size]);

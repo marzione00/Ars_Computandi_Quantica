@@ -38,8 +38,8 @@ export function figure() {
     scene.engrave([420, 78 + 80 * i, 0], `|${i}⟩`, { size: 20, name: 'quiet' });
   }
   scene.plate([90, 60, 0], [-60, -40], it`Matrice H`);
-  scene.plate([117, 294, 4], [-50, 60], it`Ampiezze in ingresso`, 'gold');
-  scene.plate([394, 60, 20], [40, -70], it`Ampiezze in uscita`, 'gold');
+  scene.plate([117, 294, 4], [-50, 60], it`Ampiezze in ingresso`, 'blue');
+  scene.plate([394, 60, 20], [40, -70], it`Ampiezze in uscita`, 'blue');
   scene.room([367, 40, TALL + 20], [117, 40, TALL]);
   const steps = [
     it`L’ingresso |0⟩ seleziona la prima colonna della matrice, che compare in uscita: le due ampiezze valgono 1/√2.`,
@@ -48,7 +48,7 @@ export function figure() {
     it`Cambiando segno alla seconda ampiezza i ruoli delle righe si scambiano, e il risultato è |1⟩.`,
   ].map((text, k) => text + ending(times(H, INPUTS[k])));
   const paint = (column, value) =>
-    column.grow(value * TALL).colour(Math.abs(value) < 0.01 ? '' : value > 0 ? 'gold' : 'cyan');
+    column.grow(value * TALL).colour(Math.abs(value) < 0.01 ? '' : value > 0 ? 'blue' : 'amber');
   function show(k, t) {
     const [now, before] = [INPUTS[k], INPUTS[Math.max(0, k - 1)]];
     const vector = now.map((value, i) => mix(before[i], value, during(t, 0, 0.6)));

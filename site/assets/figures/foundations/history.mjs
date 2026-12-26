@@ -6,37 +6,37 @@ import { mixPoint } from '../engine/space.mjs';
 const STAGES = [
   {
     year: 1936,
-    colour: 'gold',
+    colour: 'blue',
     text: it`Church e Turing definiscono la calcolabilità e dimostrano che esistono problemi privi di soluzione algoritmica.`,
   },
   {
     year: 1948,
-    colour: 'gold',
+    colour: 'blue',
     text: it`Shannon misura l’informazione e ne stabilisce i limiti di compressione e di trasmissione.`,
   },
   {
     year: 1973,
-    colour: 'gold',
+    colour: 'blue',
     text: it`Bennett dimostra che ogni calcolo si può rendere reversibile; pochi anni prima Cook aveva individuato i problemi NP-completi.`,
   },
   {
     year: 1985,
-    colour: 'cyan',
+    colour: 'amber',
     text: it`Deutsch definisce il calcolatore quantistico universale, tre anni dopo l’osservazione di Feynman sulla simulazione dei sistemi fisici.`,
   },
   {
     year: 1994,
-    colour: 'cyan',
+    colour: 'amber',
     text: it`Shor fattorizza gli interi in tempo polinomiale; nel biennio seguente si aggiungono i codici di correzione e l’algoritmo di Grover.`,
   },
   {
     year: 2005,
-    colour: 'violet',
+    colour: 'teal',
     text: it`Regev fonda un cifrario sulle equazioni con errori, per le quali non si conosce un attacco quantistico efficiente.`,
   },
   {
     year: 2024,
-    colour: 'violet',
+    colour: 'teal',
     text: it`Il NIST pubblica i primi standard post-quantum, e un codice di superficie mostra errori logici che diminuiscono al crescere delle dimensioni.`,
   },
 ];
@@ -56,7 +56,7 @@ export function figure() {
       scene.engrave([62, y(i) + RUN / 2 + 8, h], String(STAGES[i].year), { size: 26, name: 'bright' });
       return { i, box };
     });
-  const packet = scene.packet('gold');
+  const packet = scene.packet('blue');
   const place = i => [110, y(i) + RUN / 2, RISE * (i + 1)];
   scene.room([...place(STAGES.length - 1).slice(0, 2), RISE * STAGES.length + 60]);
   const steps = STAGES.map(({ text }) => text);

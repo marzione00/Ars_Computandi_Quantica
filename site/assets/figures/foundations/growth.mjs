@@ -7,8 +7,8 @@ const MOST = 8;
 const HEIGHT = 190; // of the greatest value, 2⁸
 const COSTS = [
   { name: 'n', of: n => n, colour: 'green' },
-  { name: 'n²', of: n => n ** 2, colour: 'cyan' },
-  { name: '2ⁿ', of: n => 2 ** n, colour: 'gold' },
+  { name: 'n²', of: n => n ** 2, colour: 'amber' },
+  { name: '2ⁿ', of: n => 2 ** n, colour: 'blue' },
 ];
 
 export function figure() {

@@ -48,7 +48,7 @@ main {
   z-index: 2;
   width: 20px;
   height: 20px;
-  border: 3px solid var(--gold);
+  border: 3px solid var(--accent);
   pointer-events: none;
 }
 #code::before {
@@ -89,8 +89,8 @@ main {
   color: var(--bright);
 }
 .tabs [role='tab'][aria-selected='true'] {
-  border-color: var(--gold);
-  color: var(--gold);
+  border-color: var(--accent);
+  color: var(--accent);
   font-weight: 600;
 }
 .tabs [role='tab']:focus-visible {
@@ -120,9 +120,9 @@ main {
 .exercise {
   margin-top: 28px;
   padding: 20px 22px;
-  border: 1px solid var(--gold);
+  border: 1px solid var(--accent);
   background:
-    linear-gradient(135deg, var(--gold) 8px, transparent 8px) 0 0 / 16px 16px no-repeat,
+    linear-gradient(135deg, var(--accent) 8px, transparent 8px) 0 0 / 16px 16px no-repeat,
     var(--raised);
 }
 .exercise h3 {
@@ -159,11 +159,11 @@ main {
   background: var(--red-bg);
 }
 .check-result:has(.passed) {
-  border-color: var(--cyan);
-  background: var(--cyan-bg);
+  border-color: var(--good);
+  background: var(--good-bg);
 }
 .passed {
-  color: var(--cyan);
+  color: var(--good);
   font-weight: 600;
 }
 .passed::before {
@@ -188,7 +188,7 @@ main {
   font: 500 0.75rem var(--mono);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--accent);
   padding: 18px 0 6px;
 }
 .data thead th {
@@ -207,7 +207,7 @@ main {
 }
 .data th[scope='row'] {
   font-family: var(--mono);
-  color: var(--gold);
+  color: var(--accent);
   white-space: nowrap;
 }
 .data .value {
@@ -278,7 +278,7 @@ main {
 .typed {
   background: transparent;
   color: transparent;
-  caret-color: var(--gold);
+  caret-color: var(--accent);
   resize: none;
   scrollbar-color: var(--line-2) transparent;
 }
@@ -286,10 +286,10 @@ main {
   outline: none;
 }
 .editor:focus-within {
-  box-shadow: inset 0 0 0 2px var(--gold);
+  box-shadow: inset 0 0 0 2px var(--accent);
 }
 .typed::selection {
-  background: color-mix(in srgb, var(--gold) 32%, transparent);
+  background: color-mix(in srgb, var(--accent) 32%, transparent);
   color: transparent;
 }
 .typed:disabled {
@@ -307,8 +307,8 @@ main {
   height: 24px;
 }
 .mark.current {
-  background: var(--gold-bg);
-  border-left: 4px solid var(--gold);
+  background: var(--accent-bg);
+  border-left: 4px solid var(--accent);
 }
 .mark.error {
   background: var(--red-bg);
@@ -432,9 +432,9 @@ main[data-reading='true'] .prose > p:not(.formula) {
     flex: 1;
   }
   .areas-bar [aria-pressed='true'] {
-    border-color: var(--gold);
-    color: var(--gold);
-    background: var(--gold-bg);
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-bg);
     font-weight: 600;
   }
   .panel {

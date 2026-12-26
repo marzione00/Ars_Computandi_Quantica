@@ -39,8 +39,8 @@ export function figure() {
   scene.key(
     [330, -60, 150],
     [
-      ['gold', it`Ampiezza positiva`],
-      ['cyan', it`Ampiezza negativa`],
+      ['blue', it`Ampiezza positiva`],
+      ['amber', it`Ampiezza negativa`],
     ],
   );
   const steps = [
@@ -54,7 +54,7 @@ export function figure() {
     const [now, before] = [states[k], states[Math.max(0, k - 1)]];
     columns.forEach((column, i) => {
       const value = mix(before[i], now[i], t);
-      column.grow(value * HEIGHT).colour(Math.abs(value) < 0.01 ? '' : value > 0 ? 'gold' : 'cyan');
+      column.grow(value * HEIGHT).colour(Math.abs(value) < 0.01 ? '' : value > 0 ? 'blue' : 'amber');
     });
   }
   return { scene, steps, show };

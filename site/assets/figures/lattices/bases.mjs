@@ -33,11 +33,11 @@ export function figure() {
       if (inside(point)) scene.ball(at(point), 4);
     }
   const pair = (basis, name) => basis.map(v => scene.arrow(at([0, 0]), at(v), `arrow ${name} bold`));
-  const arrows = { short: pair(SHORT, 'gold'), long: pair(LONG, 'violet') };
+  const arrows = { short: pair(SHORT, 'blue'), long: pair(LONG, 'teal') };
   const target = scene.ball(at(TARGET), 7, 'red');
   const answers = [
     { basis: SHORT, colour: 'green' },
-    { basis: LONG, colour: 'cyan' },
+    { basis: LONG, colour: 'amber' },
   ].map(({ basis, colour }) => {
     const found = rounded(basis, TARGET);
     return {
@@ -46,8 +46,8 @@ export function figure() {
     };
   });
   const names = [
-    scene.plate(at(SHORT[1]), [40, -110], it`Base corta`, 'gold'),
-    scene.plate(at(LONG[0]), [90, -30], it`Base lunga`, 'violet'),
+    scene.plate(at(SHORT[1]), [40, -110], it`Base corta`, 'blue'),
+    scene.plate(at(LONG[0]), [90, -30], it`Base lunga`, 'teal'),
     scene.plate(at(TARGET), [70, 90], it`Punto disturbato`, 'red'),
   ];
   const steps = [

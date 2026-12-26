@@ -6,10 +6,10 @@ import { mix } from '../engine/space.mjs';
 
 const PLATES = [
   { r: 116, temperature: '50 K', colour: 'red' },
-  { r: 104, temperature: '4 K', colour: 'gold' },
-  { r: 92, temperature: '1 K', colour: 'gold' },
-  { r: 78, temperature: '100 mK', colour: 'cyan' },
-  { r: 64, temperature: '15 mK', colour: 'cyan' },
+  { r: 104, temperature: '4 K', colour: 'blue' },
+  { r: 92, temperature: '1 K', colour: 'blue' },
+  { r: 78, temperature: '100 mK', colour: 'amber' },
+  { r: 64, temperature: '15 mK', colour: 'amber' },
 ];
 const GAP = 84;
 const level = i => GAP * (PLATES.length - i);
@@ -51,7 +51,7 @@ export function figure() {
       'track dashed',
     ),
   );
-  const pulse = scene.packet('gold');
+  const pulse = scene.packet('blue');
   scene.room([0, 0, level(0) + 110]);
   const steps = [
     it`L’impulso a microonde che comanda una porta parte dall’elettronica a temperatura ambiente e scende lungo un cavo.`,
@@ -67,7 +67,7 @@ export function figure() {
     const z = mix(stop(Math.max(0, k - 1)), last ? 42 : stop(k), t);
     pulse.place([0, 0, z], last && t === 1 ? 0 : 1);
     plates.forEach((plate, i) => plate.colour(i === k - 1 && t === 1 ? PLATES[i].colour : ''));
-    chip.colour(last && t === 1 ? 'cyan' : '');
+    chip.colour(last && t === 1 ? 'amber' : '');
     cable.fade(0.7);
   }
   return { scene, steps, show };

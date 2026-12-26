@@ -36,7 +36,7 @@ export async function showGuide(host, insert) {
     el(
       'p',
       { class: 'aside' },
-      it`Nel disegno sono in azzurro le porte che modificano soltanto le fasi, e in ambra quelle che combinano o scambiano le ampiezze.`,
+      it`Nel disegno sono in ambra le porte che modificano soltanto le fasi, e in blu quelle che combinano o scambiano le ampiezze.`,
     ),
     el(
       'p',

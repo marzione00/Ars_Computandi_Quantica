@@ -48,7 +48,7 @@ export function figure() {
     scene.engrave([corner[0] + 20, corner[1] + 25, 10], digit, { size: 21 });
     return box;
   });
-  const walker = scene.packet('cyan');
+  const walker = scene.packet('amber');
   scene.room([90, 90, 90]);
   scene.plate([90, 90, 12], [-70, -50], it`Resto 0: accettazione`, 'green');
   scene.plate([260, 397, 10], [60, 30], it`Parola letta`);
@@ -63,9 +63,9 @@ export function figure() {
     const moving = k > 0 && t < 1;
     const from = states[Math.max(0, k - 1)];
     const used = k ? arcs[from + INPUT[k - 1]] : null;
-    for (const { wire } of Object.values(arcs)) wire.colour(wire === used?.wire ? 'gold' : '');
-    discs.forEach((disc, i) => disc.colour(!moving && i === states[k] ? (i ? 'cyan' : 'green') : ''));
-    cells.forEach((cell, i) => cell.colour(i === k - 1 ? 'gold' : ''));
+    for (const { wire } of Object.values(arcs)) wire.colour(wire === used?.wire ? 'blue' : '');
+    discs.forEach((disc, i) => disc.colour(!moving && i === states[k] ? (i ? 'amber' : 'green') : ''));
+    cells.forEach((cell, i) => cell.colour(i === k - 1 ? 'blue' : ''));
     const [x, y] = used ? along(used.points, t) : PLACES[0];
     walker.write(String(moving ? from : states[k])).place([x, y, moving ? 4 : 14]);
   }

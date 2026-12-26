@@ -34,12 +34,12 @@ export function figure() {
     });
   };
   const rows = {
-    bits: row(it`Bit di Alice`, 20, 'gold'),
-    sent: row(it`Base di Alice`, 64, 'gold'),
-    used: row(it`Base di Bob`, 190, 'cyan'),
-    seen: row(it`Bit di Bob`, 234, 'cyan'),
+    bits: row(it`Bit di Alice`, 20, 'blue'),
+    sent: row(it`Base di Alice`, 64, 'blue'),
+    used: row(it`Base di Bob`, 190, 'amber'),
+    seen: row(it`Bit di Bob`, 234, 'amber'),
   };
-  const packets = ALICE.bits.map(() => scene.packet('gold'));
+  const packets = ALICE.bits.map(() => scene.packet('blue'));
   const spy = [
     scene.box([140, 130, 0], [CELL * 8 + 8, 28, 26], 'glass'),
     scene.engrave([70, 150, 0], 'Eve', { size: 18, name: 'red' }),
@@ -70,12 +70,12 @@ export function figure() {
       const same = kept.includes(i);
       const pale = same ? 1 : 1 - 0.75 * sifted;
       const bad = listened && same && values[i] !== bit && sifted === 1;
-      put(rows.bits[i], bit, bit ? 'gold' : '', drop * pale);
-      put(rows.sent[i], ALICE.bases[i], 'violet', drop * pale);
-      put(rows.used[i], BOB.bases[i], 'violet', arrived * pale);
-      put(rows.seen[i], values[i], bad ? 'red' : values[i] ? 'cyan' : '', arrived * pale);
+      put(rows.bits[i], bit, bit ? 'blue' : '', drop * pale);
+      put(rows.sent[i], ALICE.bases[i], 'teal', drop * pale);
+      put(rows.used[i], BOB.bases[i], 'teal', arrived * pale);
+      put(rows.seen[i], values[i], bad ? 'red' : values[i] ? 'amber' : '', arrived * pale);
       const y = 88 + 110 * during(t, 0, 0.7);
-      packets[i].colour(listened && y > 150 ? 'red' : 'gold');
+      packets[i].colour(listened && y > 150 ? 'red' : 'blue');
       packets[i].place([148 + CELL * i + 20, y, 14], flying && t < 0.75 ? 1 : 0);
     });
     for (const part of spy) part.fade(listened ? 1 : 0);

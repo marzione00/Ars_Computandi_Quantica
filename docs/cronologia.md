@@ -2,6 +2,10 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 1.5.0
+
+Nuovo colore del sito: nero, blu della luce Cherenkov e ambra, nei due temi, con logo, icone, simboli, sfondo e figure. In `theme.css` i nomi dicono la funzione di ogni colore: `accent` per la pagina e i comandi, `second` per ciò che se ne distingue, `good` e `red` per ciò che è corretto e ciò che è errato.
+
 ## 1.4.2
 
 Il sito si presenta come un libro online unito a un laboratorio. Commenti delle dichiarazioni completati, nelle lezioni e nelle due lingue: ciascuno è ora una frase con il proprio verbo.

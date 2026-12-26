@@ -18,11 +18,11 @@ export function figure() {
       [OUT + 20, lane(i), 0],
     ]);
   });
-  scene.box([BOX, 14, 0], [90, 210, 78], 'violet');
+  scene.box([BOX, 14, 0], [90, 210, 78], 'teal');
   scene.engrave([BOX + 45, 128, 78], 'Uf', { size: 38, name: 'bright' });
-  const asking = INPUTS.map(() => scene.packet('gold'));
-  const answers = INPUTS.map(() => scene.packet('cyan'));
-  scene.plate([BOX + 90, 14, 70], [60, -60], it`Oracolo`, 'violet');
+  const asking = INPUTS.map(() => scene.packet('blue'));
+  const answers = INPUTS.map(() => scene.packet('amber'));
+  scene.plate([BOX + 90, 14, 70], [60, -60], it`Oracolo`, 'teal');
   scene.room([IN, lane(0), 60]);
   const steps = [
     it`L’oracolo riceve un ingresso x e restituisce la coppia formata da x e da f(x), qui la congiunzione delle due cifre.`,

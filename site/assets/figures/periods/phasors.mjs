@@ -18,9 +18,9 @@ export function figure() {
   const arrows = Array.from({ length: Q }, (_, y) => {
     scene.disc([centre(y)[0], centre(y)[1], 0], R, 8);
     scene.engrave([centre(y)[0], 108, 0], String(y), { size: 20, name: 'quiet' });
-    return scene.arrow(centre(y), centre(y), 'arrow gold bold');
+    return scene.arrow(centre(y), centre(y), 'arrow blue bold');
   });
-  scene.plate([centre(0)[0], 26, 8], [-20, -60], it`Fase dell’ampiezza`, 'gold');
+  scene.plate([centre(0)[0], 26, 8], [-20, -60], it`Fase dell’ampiezza`, 'blue');
   scene.plate([centre(7)[0], 116, 0], [30, 40], it`Etichetta y`);
   const steps = INPUTS.map(x => {
     if (!x) return it`Con l’ingresso x = 0 le otto ampiezze hanno la stessa fase.`;

@@ -131,7 +131,7 @@ export function mount(host) {
     el(
       'p',
       {},
-      it`Le due basi generano gli stessi punti. Il bersaglio azzurro è un punto del reticolo al quale è stato aggiunto un disturbo, e il problema consiste nel ritrovare il punto di partenza arrotondando le coordinate agli interi.`,
+      it`Le due basi generano gli stessi punti. Il bersaglio in ambra è un punto del reticolo al quale è stato aggiunto un disturbo, e il problema consiste nel ritrovare il punto di partenza arrotondando le coordinate agli interi.`,
     ),
     el(
       'div',

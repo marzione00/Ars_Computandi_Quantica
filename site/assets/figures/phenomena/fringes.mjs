@@ -33,10 +33,10 @@ export function figure() {
   scene.box([8, 10, 0], [12, WIDTH, HEIGHT]);
   const curve = scene.wire(
     Array.from({ length: 161 }, (_, i) => at(i / 80 - 1, HEIGHT + 8 + 46 * density(i / 80 - 1))),
-    'curve cyan',
+    'curve amber',
   );
   const places = arrivals(COUNTS.at(-1)).map(([u, height]) => at(u, 10 + (HEIGHT - 20) * height));
-  const dots = scene.dots(places, 'gold');
+  const dots = scene.dots(places, 'blue');
   const middle = 10 + WIDTH / 2;
   const wall = [
     [10, middle - 30],
@@ -44,9 +44,9 @@ export function figure() {
     [middle + 30, WIDTH + 10],
   ];
   for (const [from, to] of wall) scene.box([SCREEN, from, 0], [8, to - from, 70], 'glass');
-  const packet = scene.packet('gold');
+  const packet = scene.packet('blue');
   scene.plate([20, 40, HEIGHT - 20], [-60, -40], it`Schermo`);
-  scene.plate([SCREEN + 8, middle + 60, 40], [40, 60], it`Due fenditure`, 'cyan');
+  scene.plate([SCREEN + 8, middle + 60, 40], [40, 60], it`Due fenditure`, 'amber');
   scene.room([SCREEN + 90, middle, 40]);
   const steps = [
     it`Una sorgente molto debole invia una particella per volta verso una parete con due fenditure. Lo schermo registra il punto in cui ciascuna arriva.`,

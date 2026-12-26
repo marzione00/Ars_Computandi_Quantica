@@ -2,7 +2,7 @@
 import { svg } from '../../common/dom.mjs';
 
 const TAU = 2 * Math.PI;
-// The colour goes round with the phase: amber 0°, green 90°, cyan 180°, coral 270°. The arrow says the same thing.
+// The colour goes round with the phase: blue 0°, green 90°, amber 180°, coral 270°. The arrow says the same thing.
 export function phaseColour(re, im) {
   const quarter = (((Math.atan2(im, re) / TAU + 1) % 1) * 4) % 4;
   const from = Math.floor(quarter + 1e-9) % 4;
@@ -143,7 +143,7 @@ export function sphere(size = 190) {
   const set = (v, path = []) => {
     const [x, y] = at(v);
     const [fx, fy] = at([v[0], v[1], 0]);
-    arrow.set(c, c, x, y, 'var(--gold)');
+    arrow.set(c, c, x, y, 'var(--accent)');
     dot.setAttribute('cx', x);
     dot.setAttribute('cy', y);
     drop.setAttribute('d', `M${x.toFixed(1)} ${y.toFixed(1)}L${fx.toFixed(1)} ${fy.toFixed(1)}L${c} ${c}`);

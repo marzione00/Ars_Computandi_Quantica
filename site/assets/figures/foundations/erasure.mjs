@@ -20,10 +20,10 @@ export function figure() {
   scene.box([0, 0, 0], [W, D, 4]);
   scene.engrave([75, 80, 4], '0', { size: 46, name: 'quiet' });
   scene.engrave([225, 80, 4], '1', { size: 46, name: 'quiet' });
-  const wall = scene.box([W / 2 - 3, 0, 4], [6, D, H], 'gold');
-  const ball = scene.ball([0, 0, 0], 13, 'cyan lit');
-  const piston = scene.box([0, 0, 4], [10, D, H], 'violet');
-  const rod = scene.box([10, D / 2 - 5, 40], [110, 10, 10], 'violet');
+  const wall = scene.box([W / 2 - 3, 0, 4], [6, D, H], 'blue');
+  const ball = scene.ball([0, 0, 0], 13, 'amber lit');
+  const piston = scene.box([0, 0, 4], [10, D, H], 'teal');
+  const rod = scene.box([10, D / 2 - 5, 40], [110, 10, 10], 'teal');
   scene.box([0, 0, 4], [W, D, H], 'glass');
   const waves = HEAT.map(([x, y, z]) =>
     scene.wire(
@@ -31,8 +31,8 @@ export function figure() {
       'beam red',
     ),
   );
-  const name = scene.plate([W / 2, 0, H], [-120, -70], it`Setto`, 'gold');
-  scene.plate([W + 60, D / 2, 50], [30, -60], it`Pistone`, 'violet');
+  const name = scene.plate([W / 2, 0, H], [-120, -70], it`Setto`, 'blue');
+  scene.plate([W + 60, D / 2, 50], [30, -60], it`Pistone`, 'teal');
   const heat = scene.plate([150, D + 60, 10], [-90, 50], it`Calore: almeno kT ln 2`, 'red');
   scene.room([W / 2, 0, H + 110]);
 

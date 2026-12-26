@@ -74,8 +74,8 @@ export function figure() {
   const lamps = { sum: pad([390, 75]), carry: pad([390, 205]) };
   scene.plate([390, 75, 6], [40, -50], it`Somma`);
   scene.plate([390, 205, 6], [-10, 64], it`Riporto`);
-  const packets = ['aXor', 'aAnd', 'bXor', 'bAnd'].map(wire => ({ wire, packet: scene.packet('gold') }));
-  const results = ['sum', 'carry'].map(wire => ({ wire, packet: scene.packet('cyan') }));
+  const packets = ['aXor', 'aAnd', 'bXor', 'bAnd'].map(wire => ({ wire, packet: scene.packet('blue') }));
+  const results = ['sum', 'carry'].map(wire => ({ wire, packet: scene.packet('amber') }));
   scene.room([190, 40, 90]);
 
   const steps = PAIRS.map(pair => {
@@ -86,20 +86,20 @@ export function figure() {
     const pair = PAIRS[k];
     const result = add(pair);
     const [going, coming] = [during(t, 0, 0.5), during(t, 0.55, 0.95)];
-    padA.colour(pair[0] ? 'gold' : '');
-    padB.colour(pair[1] ? 'gold' : '');
+    padA.colour(pair[0] ? 'blue' : '');
+    padB.colour(pair[1] ? 'blue' : '');
     for (const { wire, packet } of packets) {
       const value = pair[wire[0] === 'a' ? 0 : 1];
       packet.write(String(value)).place([...along(WIRES[wire], going), 0], going > 0 && going < 1 ? 1 : 0);
-      lines[wire].colour(value ? 'gold' : '');
+      lines[wire].colour(value ? 'blue' : '');
     }
     for (const { wire, packet } of results) {
       packet.write(String(result[wire])).place([...along(WIRES[wire], coming), 0], coming > 0 ? 1 : 0);
-      lines[wire].colour(t === 1 && result[wire] ? 'cyan' : '');
-      lamps[wire].colour(t === 1 && result[wire] ? 'cyan' : '');
+      lines[wire].colour(t === 1 && result[wire] ? 'amber' : '');
+      lamps[wire].colour(t === 1 && result[wire] ? 'amber' : '');
     }
-    boxes.xor.colour(going === 1 && result.sum ? 'gold' : '');
-    boxes.and.colour(going === 1 && result.carry ? 'gold' : '');
+    boxes.xor.colour(going === 1 && result.sum ? 'blue' : '');
+    boxes.and.colour(going === 1 && result.carry ? 'blue' : '');
   }
   return { scene, steps, show };
 }

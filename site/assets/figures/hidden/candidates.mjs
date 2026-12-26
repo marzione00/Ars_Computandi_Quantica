@@ -21,7 +21,7 @@ export function figure() {
     ];
     return parts;
   });
-  scene.plate([40, 34, 60], [-20, -60], it`Stringhe s ancora possibili`, 'gold');
+  scene.plate([40, 34, 60], [-20, -60], it`Stringhe s ancora possibili`, 'blue');
   const steps = [
     it`Prima delle letture sono possibili sette stringhe, tutte tranne quella nulla.`,
     ...READINGS.map((y, i) => {
@@ -42,7 +42,7 @@ export function figure() {
       const share = now.includes(s) ? 1 : before.includes(s) ? 1 - t : 0;
       column
         .grow(4 + 56 * share)
-        .colour(now.length === 1 && share === 1 ? 'cyan' : share > 0.5 ? 'gold' : '');
+        .colour(now.length === 1 && share === 1 ? 'amber' : share > 0.5 ? 'blue' : '');
       text.shift([0, 0, -56 * (1 - share)]).colour(share > 0.5 ? '' : 'quiet');
     });
   }

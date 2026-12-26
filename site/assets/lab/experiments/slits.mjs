@@ -81,7 +81,7 @@ export function mount(host) {
     counts = new Array(BINS).fill(0);
     total = 0;
     next = random(7);
-    paint.fillStyle = '#0f0d0a';
+    paint.fillStyle = '#0a0e11';
     paint.fillRect(0, 0, canvas.width, canvas.height);
     draw();
   };

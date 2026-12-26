@@ -21,13 +21,13 @@
 .opening h1 em {
   display: block;
   font-style: normal;
-  color: var(--gold);
+  color: var(--accent);
   text-shadow: 0 0 34px var(--glow);
 }
 .ask {
   margin-top: 14px;
   padding-left: 14px;
-  border-left: 3px solid var(--cyan);
+  border-left: 3px solid var(--second);
   font-size: 1.2rem;
   color: var(--ink);
 }
@@ -58,14 +58,14 @@
   margin-top: 6px;
 }
 .credits li::marker {
-  color: var(--gold);
+  color: var(--accent);
 }
 .credits .licence {
   margin-top: 22px;
   padding: 18px 22px;
-  border: 1px solid var(--gold);
+  border: 1px solid var(--accent);
   background:
-    linear-gradient(135deg, var(--gold) 8px, transparent 8px) 0 0 / 16px 16px no-repeat,
+    linear-gradient(135deg, var(--accent) 8px, transparent 8px) 0 0 / 16px 16px no-repeat,
     var(--raised);
 }
 .licence strong {
@@ -90,7 +90,7 @@
   border-bottom: 1px solid var(--line);
 }
 .credits thead th {
-  color: var(--gold);
+  color: var(--accent);
   font-weight: 600;
 }
 .credits tbody th {
@@ -129,10 +129,10 @@
 .choices li:focus-within,
 .machine-path:hover,
 .machine-path:focus-within {
-  border-color: var(--gold);
+  border-color: var(--accent);
   box-shadow: 0 0 22px var(--glow);
   background:
-    linear-gradient(135deg, var(--gold) 8px, transparent 8px) 0 0 / 16px 16px no-repeat,
+    linear-gradient(135deg, var(--accent) 8px, transparent 8px) 0 0 / 16px 16px no-repeat,
     var(--raised);
 }
 .choices .stand {
@@ -161,7 +161,7 @@
 }
 .choices li:has(a:focus-visible),
 .machine-path:has(h2 a:focus-visible) {
-  outline: 2px solid var(--gold-2);
+  outline: 2px solid var(--accent-2);
   outline-offset: 3px;
 }
 .choices p {
@@ -181,7 +181,7 @@
   margin-top: 28px;
   padding: 18px 22px;
   border: 1px solid var(--line-2);
-  border-left: 3px solid var(--cyan);
+  border-left: 3px solid var(--second);
   background: var(--surface);
 }
 .machine-path .stand {
@@ -216,10 +216,10 @@
 #sfondo-velo {
   background: linear-gradient(
     90deg,
-    rgb(12 11 9 / 0) 0,
-    rgb(12 11 9 / 0.78) 22%,
-    rgb(12 11 9 / 0.78) 78%,
-    rgb(12 11 9 / 0) 100%
+    rgb(9 11 13 / 0) 0,
+    rgb(9 11 13 / 0.78) 22%,
+    rgb(9 11 13 / 0.78) 78%,
+    rgb(9 11 13 / 0) 100%
   );
 }
 :root[data-theme='chiaro'] #sfondo,

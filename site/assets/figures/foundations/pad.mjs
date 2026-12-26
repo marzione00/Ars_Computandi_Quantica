@@ -28,7 +28,7 @@ export function figure() {
       return put;
     });
   };
-  const rows = [row(it`Messaggio`, 24, 'gold'), row(it`Chiave`, 94, 'violet'), row(it`Cifrato`, 164, 'cyan')];
+  const rows = [row(it`Messaggio`, 24, 'blue'), row(it`Chiave`, 94, 'teal'), row(it`Cifrato`, 164, 'amber')];
   scene.room([128 + CELL * 4, 24, 90]);
   const steps = [
     it`Il messaggio è una stringa di otto bit.`,
@@ -43,7 +43,7 @@ export function figure() {
       cells.forEach((put, i) => {
         const falls = during(t, i / 12, (i + 5) / 12);
         const drop = fake ? (r < 2 ? falls : 1) : r < k ? 1 : r === k ? falls : 0;
-        put(values[r][i], drop, fake && r < 2 ? 'red' : ['gold', 'violet', 'cyan'][r]);
+        put(values[r][i], drop, fake && r < 2 ? 'red' : ['blue', 'teal', 'amber'][r]);
       }),
     );
   }

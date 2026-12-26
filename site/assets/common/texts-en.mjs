@@ -763,8 +763,8 @@ export default {
     'The rounding has led to the nearest point of the lattice.',
   'L’arrotondamento ha condotto a un punto diverso dal più vicino: in questa base uno spostamento piccolo del bersaglio modifica le coordinate più di mezza unità.':
     'The rounding has led to a point other than the nearest: in this basis a small displacement of the target changes the coordinates by more than half a unit.',
-  'Le due basi generano gli stessi punti. Il bersaglio azzurro è un punto del reticolo al quale è stato aggiunto un disturbo, e il problema consiste nel ritrovare il punto di partenza arrotondando le coordinate agli interi.':
-    'The two bases generate the same points. The cyan target is a point of the lattice to which a disturbance has been added, and the problem consists in finding the starting point again by rounding the coordinates to integers.',
+  'Le due basi generano gli stessi punti. Il bersaglio in ambra è un punto del reticolo al quale è stato aggiunto un disturbo, e il problema consiste nel ritrovare il punto di partenza arrotondando le coordinate agli interi.':
+    'The two bases generate the same points. The amber target is a point of the lattice to which a disturbance has been added, and the problem consists in finding the starting point again by rounding the coordinates to integers.',
   Base: 'Basis',
   'Base corta (segreta)': 'Short basis (secret)',
   'Base lunga (pubblica)': 'Long basis (public)',
@@ -919,8 +919,8 @@ export default {
   'Inserisci {0}': 'Insert {0}',
   Guida: 'Guide',
   'Le porte': 'The gates',
-  'Nel disegno sono in azzurro le porte che modificano soltanto le fasi, e in ambra quelle che combinano o scambiano le ampiezze.':
-    'In the drawing the gates that modify only the phases are in cyan, and those that combine or swap the amplitudes in amber.',
+  'Nel disegno sono in ambra le porte che modificano soltanto le fasi, e in blu quelle che combinano o scambiano le ampiezze.':
+    'In the drawing the gates that modify only the phases are in amber, and those that combine or swap the amplitudes in blue.',
   'Altri 87 esperimenti dello stesso corso sono in ': 'Another 87 experiments of the same course are in ',
   '.': ' (in Italian).',
   // lab/page/layout.mjs

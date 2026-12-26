@@ -25,9 +25,9 @@ export function figure() {
   scene.engrave(at(Math.PI / 2, 1.32), '|B⟩', { size: 24, name: 'green' });
   const arc = (from, to, r) => Array.from({ length: 33 }, (_, i) => at(mix(from, to, i / 32), r));
   scene.wire(arc(-Math.PI / 2.6, Math.PI / 1.6, 1), 'track dashed');
-  scene.wire([at(angle, 0), at(angle, 1)], 'track gold');
-  scene.plate(at(angle, 0.7), [90, 30], it`Stato iniziale`, 'gold');
-  const trail = scene.wire([at(0), at(0)], 'curve cyan');
+  scene.wire([at(angle, 0), at(angle, 1)], 'track blue');
+  scene.plate(at(angle, 0.7), [90, 30], it`Stato iniziale`, 'blue');
+  const trail = scene.wire([at(0), at(0)], 'curve amber');
   const arrow = scene.arrow(at(0, 0), at(angle), 'arrow bright bold');
   const degrees = units => number((units * angle * 180) / Math.PI, 1);
   const steps = [

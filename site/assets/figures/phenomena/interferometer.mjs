@@ -47,23 +47,23 @@ export function figure() {
   const mirror = (x, y) => scene.box([x - 16, y - 16, 0], [32, 32, 14]);
   const splitter = (x, y) => scene.box([x - 18, y - 18, 0], [36, 36, 22], 'glass');
   mirror(LEFT, NEAR);
-  const second = scene.column([RIGHT - 18, 4, 0], [36, 30], 'violet');
+  const second = scene.column([RIGHT - 18, 4, 0], [36, 30], 'teal');
   splitter(RIGHT, NEAR);
   const first = scene.column([420, NEAR - 18, 0], [36, 36], 'green');
   splitter(LEFT, FAR);
-  const delay = scene.box([190, FAR - 16, 0], [40, 32, 16], 'gold');
+  const delay = scene.box([190, FAR - 16, 0], [40, 32, 16], 'blue');
   const angle = scene.engrave([210, FAR + 5, 16], '', { size: 17, name: 'bright' });
   const stop = scene.box([245, FAR - 20, 0], [12, 40, 44], 'red');
   mirror(RIGHT, FAR);
-  const packets = [0, 1, 2, 3].map(() => scene.packet('gold'));
+  const packets = [0, 1, 2, 3].map(() => scene.packet('blue'));
   const names = [
     scene.above(() => scene.text([438, NEAR, 0], '', 'large')),
     scene.above(() => scene.text([RIGHT, 18, 0], '', 'large')),
   ];
-  scene.plate([LEFT, FAR, 22], [-20, -90], it`Divisore`, 'cyan');
+  scene.plate([LEFT, FAR, 22], [-20, -90], it`Divisore`, 'amber');
   scene.plate([438, NEAR + 18, 10], [30, 60], it`Uscita 0`, 'green');
-  scene.plate([RIGHT + 18, 19, 40], [90, -70], it`Uscita 1`, 'violet');
-  scene.plate([210, FAR + 16, 8], [-40, 60], it`Ritardo`, 'gold');
+  scene.plate([RIGHT + 18, 19, 40], [90, -70], it`Uscita 1`, 'teal');
+  scene.plate([210, FAR + 16, 8], [-40, 60], it`Ritardo`, 'blue');
   scene.room([RIGHT, 19, TALL + 30], [438, NEAR, TALL + 30]);
 
   const steps = [
@@ -86,7 +86,7 @@ export function figure() {
     packets[0].place(along([START, PATHS[0][0]], enter), enter < 1 ? 1 : 0);
     PATHS.forEach((path, i) => {
       const shut = closed && i === 1 && cross > 0.24;
-      packets[i + 1].colour(i ? 'cyan' : 'gold');
+      packets[i + 1].colour(i ? 'amber' : 'blue');
       packets[i + 1].place(along(path, cross), enter === 1 && cross < 1 && !shut ? 0.75 : 0);
     });
     const middle = PATHS[0][2];

@@ -30,7 +30,7 @@
   stroke-width: 1.1;
 }
 .circuit .bond {
-  stroke: var(--gold);
+  stroke: var(--accent);
   stroke-width: 1.8;
 }
 .circuit .bond.classical {
@@ -38,8 +38,8 @@
   stroke-width: 1.1;
 }
 .circuit .dot {
-  fill: var(--gold);
-  stroke: var(--gold);
+  fill: var(--accent);
+  stroke: var(--accent);
   stroke-width: 1.6;
 }
 .circuit .dot.empty {
@@ -49,13 +49,13 @@
   fill: var(--muted);
 }
 .circuit .box {
-  fill: var(--gold-bg);
-  stroke: var(--gold);
+  fill: var(--accent-bg);
+  stroke: var(--accent);
   stroke-width: 1.5;
 }
 .circuit .box.turn {
-  fill: var(--cyan-bg);
-  stroke: var(--cyan);
+  fill: var(--second-bg);
+  stroke: var(--second);
 }
 .circuit .box.meter {
   fill: var(--raised);
@@ -68,7 +68,7 @@
   stroke-width: 1.6;
 }
 .circuit .cross {
-  stroke: var(--gold);
+  stroke: var(--accent);
   stroke-width: 2.2;
 }
 .circuit .fall {
@@ -76,7 +76,7 @@
 }
 .circuit .plus {
   fill: var(--field);
-  stroke: var(--gold);
+  stroke: var(--accent);
   stroke-width: 1.8;
 }
 .circuit path.plus {
@@ -102,16 +102,16 @@
   stroke-dasharray: 4 3;
 }
 .circuit .group-name {
-  fill: var(--gold);
+  fill: var(--accent);
 }
 .circuit .barrier {
   stroke: var(--muted);
   stroke-dasharray: 3 4;
 }
 .circuit .cursor {
-  fill: var(--gold);
+  fill: var(--accent);
   fill-opacity: 0.13;
-  stroke: var(--gold);
+  stroke: var(--accent);
   stroke-opacity: 0.6;
 }
 .circuit.live .op {
@@ -125,7 +125,7 @@
   opacity: 1;
 }
 .circuit.stepping .op.now .box {
-  filter: drop-shadow(0 0 5px var(--gold));
+  filter: drop-shadow(0 0 5px var(--accent));
 }
 
 /* Discs and arrows */
@@ -212,7 +212,7 @@
 }
 .balls strong {
   font: 600 0.95rem var(--mono);
-  color: var(--gold);
+  color: var(--accent);
 }
 .values {
   font: 0.78rem var(--mono);
@@ -235,7 +235,7 @@
   stroke-width: 0.9;
 }
 .sphere .equator {
-  stroke: var(--gold);
+  stroke: var(--accent);
   stroke-width: 1.1;
 }
 .sphere .back {
@@ -255,7 +255,7 @@
 }
 .sphere .trail {
   fill: none;
-  stroke: var(--cyan);
+  stroke: var(--second);
   stroke-width: 2.4;
   stroke-linecap: round;
 }
@@ -266,7 +266,7 @@
   stroke-dasharray: 2 3;
 }
 .tip {
-  fill: var(--gold-2);
+  fill: var(--accent-2);
 }
 
 /* Matrix */
@@ -289,7 +289,7 @@
 }
 .gate-matrix th {
   font: 500 0.84rem var(--mono);
-  color: var(--gold);
+  color: var(--accent);
 }
 .gate-matrix tbody td {
   padding: 4px;
@@ -328,8 +328,8 @@
   color: var(--soft);
 }
 .projectors .chosen {
-  border-color: var(--gold);
-  background: var(--gold-bg);
+  border-color: var(--accent);
+  background: var(--accent-bg);
   color: var(--bright);
 }
 
@@ -345,21 +345,21 @@
   max-width: 460px;
 }
 .web .bond {
-  stroke: var(--gold);
+  stroke: var(--accent);
   stroke-opacity: 0.55;
   stroke-linecap: round;
 }
 .web .bond.quantum {
-  stroke: var(--cyan);
+  stroke: var(--second);
   stroke-opacity: 0.8;
 }
 .web .node {
   fill: var(--deep);
-  stroke: var(--gold);
+  stroke: var(--accent);
   stroke-width: 1.6;
 }
 .web .level {
-  fill: var(--cyan);
+  fill: var(--second);
   fill-opacity: 0.38;
 }
 .web text {
@@ -372,7 +372,7 @@
 meter {
   width: 100%;
   height: 12px;
-  accent-color: var(--cyan);
+  accent-color: var(--second);
 }
 .sums-of-entropy {
   display: grid;
@@ -387,7 +387,7 @@ meter {
   text-align: right;
 }
 .sums-of-entropy .negative {
-  color: var(--cyan);
+  color: var(--second);
   font-weight: 600;
 }
 
@@ -433,10 +433,10 @@ meter {
   fill: var(--raised);
 }
 .exact {
-  fill: var(--gold);
+  fill: var(--accent);
 }
 .seen {
-  fill: var(--cyan);
+  fill: var(--second);
 }
 .results > .tools {
   margin-top: 14px;

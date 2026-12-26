@@ -22,7 +22,7 @@ export function figure() {
       [20, Y, HIGH],
       [xOf(0), Y, HIGH],
     ],
-    'beam gold',
+    'beam blue',
   );
   const parts = [0, 1, 2].map(i => {
     const x = xOf(i);
@@ -32,7 +32,7 @@ export function figure() {
         [x + 70, Y, HIGH],
         [x + 130, Y + SPLIT, HIGH - 34],
       ],
-      'beam cyan',
+      'beam amber',
     );
     const stop = scene.box([x + 126, Y + SPLIT - 16, 0], [10, 32, 40]);
     const high = scene.wire(
@@ -41,19 +41,19 @@ export function figure() {
         [x + 120, Y, HIGH],
         [x + 170, Y, HIGH],
       ],
-      'beam gold',
+      'beam blue',
     );
     const magnet = [
-      scene.box([x, Y - 34, 0], [70, 68, 34], 'violet'),
-      scene.box([x, Y - 34, HIGH + 26], [70, 68, 24], 'violet'),
+      scene.box([x, Y - 34, 0], [70, 68, 34], 'teal'),
+      scene.box([x, Y - 34, HIGH + 26], [70, 68, 24], 'teal'),
     ];
     const letter = scene.engrave([x + 35, Y + 12, HIGH + 50], '', { size: 34, name: 'bright' });
-    const share = scene.above(() => scene.text([x + 142, Y + SPLIT, 66], '', 'cyan'));
+    const share = scene.above(() => scene.text([x + 142, Y + SPLIT, 66], '', 'amber'));
     return { low, stop, high, magnet, letter, share };
   });
   const last = scene.above(() => scene.text([0, Y, HIGH + 24], '', 'large'));
-  const packet = scene.packet('gold');
-  scene.plate([20, Y, HIGH], [-10, -80], it`Fascio`, 'gold');
+  const packet = scene.packet('blue');
+  scene.plate([20, Y, HIGH], [-10, -80], it`Fascio`, 'blue');
   scene.room([xOf(2) + 200, Y, HIGH + 40]);
   const steps = [
     it`Il primo magnete divide il fascio in due parti uguali secondo la componente z. Quella inferiore viene fermata.`,
@@ -71,7 +71,7 @@ export function figure() {
       for (const part of [low, stop, share]) part.fade(divided);
       letter.write(setup[i] ?? '');
       share.write(percent(1 / 2, 0));
-      for (const part of magnet) part.colour(setup[i] === 'X' ? 'green' : 'violet');
+      for (const part of magnet) part.colour(setup[i] === 'X' ? 'green' : 'teal');
     });
     const end = [xOf(setup.length - 1) + 190, Y, HIGH];
     last.write(percent(split.at(-1), 0)).shift([end[0], 0, 0]);

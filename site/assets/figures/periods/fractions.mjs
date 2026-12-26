@@ -40,7 +40,7 @@ export function squares(width, height) {
 export function figure() {
   const scene = new Scene(it`Un rettangolo di lati 16 e 11 riempito con quadrati`);
   scene.board([Q * UNIT + 40, M * UNIT + 40], UNIT);
-  const colours = ['gold', 'cyan', 'green'];
+  const colours = ['blue', 'amber', 'green'];
   const tiles = squares(Q, M).map(({ x, y, side, round }) => {
     const box = scene.box(
       [20 + x * UNIT, 20 + y * UNIT, 0],

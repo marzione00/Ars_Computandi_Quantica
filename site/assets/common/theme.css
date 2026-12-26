@@ -1,44 +1,45 @@
-/* Colours, type and controls of every page. The look is that of Ars Programmandi and of SistemiLab
-   (see docs/licenza.md): warm black, amber, cyan for what is right, cut corners. The light theme keeps shapes
-   and hues with a paper background. The four --phase colours are those of 0°, 90°, 180° and 270°. */
+/* Colours, type and controls of every page. The shapes are those of Ars Programmandi and of SistemiLab
+   (see docs/licenza.md); the colours are of this site: black, the blue of Cherenkov light, amber. The names say what a
+   colour is for: accent for the page and its controls, second for what must stand apart from it, good and red for what
+   is right and what is wrong. The four --phase colours are those of 0°, 90°, 180° and 270°. */
 :root {
   color-scheme: dark;
-  --bg: #0c0b09;
-  --deep: #100e0b;
-  --surface: #14120e;
-  --raised: #1b1812;
-  --field: #0f0d0a;
-  --line: #3a3120;
-  --line-2: #6b5425;
-  --line-3: #4a4233;
-  --edge: #8a6a2c;
-  --gold: #f2b648;
-  --gold-2: #ffd98a;
-  --gold-bg: #2a2110;
-  --on-gold: #14110a;
-  --cyan: #5ad1e6;
-  --cyan-bg: #10201f;
-  --cyan-line: #2c5560;
-  --on-cyan: #d9f4f8;
+  --bg: #090b0d;
+  --deep: #0b0f12;
+  --surface: #0f1418;
+  --raised: #141c22;
+  --field: #0a0e11;
+  --line: #22343f;
+  --line-2: #315a75;
+  --line-3: #35474f;
+  --edge: #397aa3;
+  --accent: #35b4ff;
+  --accent-2: #a4dcff;
+  --accent-bg: #12222d;
+  --on-accent: #06121a;
+  --second: #f2b648;
+  --second-bg: #241c0f;
+  --good: #7ddc8c;
+  --good-bg: #0f2317;
   --red: #ff6b5a;
   --red-bg: #2a1512;
   --red-ink: #ffb3a8;
-  --ink: #ece3cf;
-  --soft: #c9bfa6;
-  --muted: #a69a80;
-  --bright: #fbf4e2;
-  --grid: rgb(242 182 72 / 0.05);
-  --glow: rgb(242 182 72 / 0.22);
-  --k-keyword: #f2b648;
+  --ink: #e4ebf0;
+  --soft: #bbc5cb;
+  --muted: #98a4ab;
+  --bright: #f4f9fc;
+  --grid: rgb(53 180 255 / 0.05);
+  --glow: rgb(53 180 255 / 0.24);
+  --k-keyword: #35b4ff;
   --k-string: #a9d6a0;
-  --k-comment: #a69a80;
+  --k-comment: #98a4ab;
   --k-number: #ffb3a8;
-  --k-function: #8fdcea;
-  --k-type: #5ad1e6;
-  --k-constant: #ffd98a;
-  --phase-0: #f2b648;
-  --phase-1: #8fcf83;
-  --phase-2: #5ad1e6;
+  --k-function: #ffd98a;
+  --k-type: #f2b648;
+  --k-constant: #a4dcff;
+  --phase-0: #35b4ff;
+  --phase-1: #7ddc8c;
+  --phase-2: #f2b648;
   --phase-3: #ff7f8f;
   --title: 'Chakra Petch', 'Space Grotesk', system-ui, sans-serif;
   --sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -47,42 +48,42 @@
 }
 :root[data-theme='chiaro'] {
   color-scheme: light;
-  --bg: #f4efe2;
-  --deep: #ebe4d2;
-  --surface: #fffdf7;
-  --raised: #f3ecdb;
-  --field: #fffdf7;
-  --line: #d8ccb0;
-  --line-2: #b39a62;
-  --line-3: #c4b48e;
-  --edge: #8a6a2c;
-  --gold: #764e00;
-  --gold-2: #5c3d00;
-  --gold-bg: #f8e6bd;
-  --on-gold: #ffffff;
-  --cyan: #0a5c6c;
-  --cyan-bg: #e0f2f4;
-  --cyan-line: #7fb6c0;
-  --on-cyan: #0b3d47;
+  --bg: #edf3f8;
+  --deep: #e0eaf2;
+  --surface: #fcfeff;
+  --raised: #eaf1f7;
+  --field: #fcfeff;
+  --line: #c3d3df;
+  --line-2: #6f9cbb;
+  --line-3: #9fb8ca;
+  --edge: #4b7896;
+  --accent: #005c94;
+  --accent-2: #00446f;
+  --accent-bg: #cfe7f8;
+  --on-accent: #ffffff;
+  --second: #925600;
+  --second-bg: #fbeed2;
+  --good: #1f6b3a;
+  --good-bg: #e0f3e6;
   --red: #a3271a;
   --red-bg: #fbe3de;
   --red-ink: #8f2115;
-  --ink: #221c10;
-  --soft: #40372a;
-  --muted: #5d523d;
-  --bright: #14100a;
-  --grid: rgb(118 78 0 / 0.05);
-  --glow: rgb(118 78 0 / 0.14);
-  --k-keyword: #764e00;
+  --ink: #101a22;
+  --soft: #2d3c48;
+  --muted: #4a5b68;
+  --bright: #070d12;
+  --grid: rgb(0 92 148 / 0.05);
+  --glow: rgb(0 92 148 / 0.14);
+  --k-keyword: #005c94;
   --k-string: #2b5a24;
-  --k-comment: #5d523d;
+  --k-comment: #4a5b68;
   --k-number: #8f2115;
-  --k-function: #0a5c6c;
-  --k-type: #0a5c6c;
-  --k-constant: #5b3a86;
-  --phase-0: #a06a00;
+  --k-function: #8a5200;
+  --k-type: #8a5200;
+  --k-constant: #00446f;
+  --phase-0: #0a74b8;
   --phase-1: #2f7a2a;
-  --phase-2: #0a6f84;
+  --phase-2: #a06a00;
   --phase-3: #b8324a;
 }
 * {
@@ -118,11 +119,11 @@ h3 {
   color: var(--bright);
 }
 a {
-  color: var(--gold);
+  color: var(--accent);
   text-underline-offset: 3px;
 }
 a:hover {
-  color: var(--gold-2);
+  color: var(--accent-2);
 }
 code,
 pre {
@@ -155,7 +156,7 @@ button,
 button:hover:not(:disabled),
 .button:hover {
   color: var(--bright);
-  border-color: var(--gold);
+  border-color: var(--accent);
 }
 button:disabled {
   opacity: 0.5;
@@ -163,18 +164,18 @@ button:disabled {
 }
 .primary,
 .primary:hover:not(:disabled) {
-  background: var(--gold);
-  border-color: var(--gold);
-  color: var(--on-gold);
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
   font-weight: 600;
   clip-path: var(--cut);
 }
 .primary:hover:not(:disabled) {
-  background: var(--gold-2);
+  background: var(--accent-2);
 }
 /* The cut corners also cut the outline: the focus is drawn inside. */
 .primary:focus-visible {
-  outline: 3px solid var(--on-gold);
+  outline: 3px solid var(--on-accent);
   outline-offset: -6px;
 }
 .quiet {
@@ -191,7 +192,7 @@ textarea {
   min-width: 0;
 }
 :focus-visible {
-  outline: 2px solid var(--gold-2);
+  outline: 2px solid var(--accent-2);
   outline-offset: 2px;
 }
 .skip {
@@ -199,13 +200,13 @@ textarea {
   left: -999px;
   top: 8px;
   z-index: 50;
-  background: var(--gold);
-  color: var(--on-gold);
+  background: var(--accent);
+  color: var(--on-accent);
   padding: 8px 14px;
 }
 .skip:focus {
   left: 8px;
-  color: var(--on-gold);
+  color: var(--on-accent);
 }
 .sr-only {
   position: absolute;
@@ -217,27 +218,27 @@ textarea {
 }
 .symbol {
   flex: none;
-  color: #f2bd59;
+  color: #58c2ff;
 }
 /* The stand of a symbol stays dark in both themes, because the symbols are drawn for a dark background. */
 .stand {
   flex: none;
   display: grid;
   place-items: center;
-  background: #1b1812 linear-gradient(rgb(242 182 72 / 0.08) 1px, transparent 1px) 0 0 / 16px 16px;
+  background: #101a21 linear-gradient(rgb(53 180 255 / 0.08) 1px, transparent 1px) 0 0 / 16px 16px;
   background-image:
-    linear-gradient(rgb(242 182 72 / 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(242 182 72 / 0.08) 1px, transparent 1px);
-  border: 1px solid var(--gold);
+    linear-gradient(rgb(53 180 255 / 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(53 180 255 / 0.08) 1px, transparent 1px);
+  border: 1px solid var(--accent);
 }
 .eyebrow {
   font: 500 0.75rem/1.6 var(--mono);
   letter-spacing: 0.18em;
-  color: var(--gold);
+  color: var(--accent);
   text-transform: uppercase;
 }
 .eyebrow.c {
-  color: var(--cyan);
+  color: var(--second);
 }
 
 /* Header */
@@ -264,7 +265,7 @@ textarea {
   color: var(--bright);
 }
 .brand strong {
-  color: var(--gold);
+  color: var(--accent);
   font-weight: 700;
 }
 .modules {
@@ -288,8 +289,8 @@ textarea {
   color: var(--bright);
 }
 .modules a[aria-current] {
-  color: var(--gold);
-  border-color: var(--gold);
+  color: var(--accent);
+  border-color: var(--accent);
   font-weight: 600;
 }
 .top .quiet {
@@ -297,8 +298,8 @@ textarea {
 }
 .notice {
   padding: 10px 20px;
-  background: var(--gold-bg);
-  border-bottom: 1px solid var(--gold);
+  background: var(--accent-bg);
+  border-bottom: 1px solid var(--accent);
 }
 .tools {
   display: flex;
@@ -379,7 +380,7 @@ textarea {
 }
 .tongue:hover {
   color: var(--bright);
-  border-bottom-color: var(--gold);
+  border-bottom-color: var(--accent);
 }
 /* On a phone the title and the language stay on the first line, the modules and the theme on the second. */
 @media (max-width: 480px) {

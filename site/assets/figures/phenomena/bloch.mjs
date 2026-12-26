@@ -46,9 +46,9 @@ export function figure() {
     if (direction.some(v => v > 0)) scene.wire([far(direction, -R), far(direction, R)], 'axis dashed');
     scene.text(far(direction, R * 1.22), name, name.length > 1 || name === '−' ? 'quiet' : 'large');
   }
-  const trail = scene.wire([[0, 0, R]], 'curve cyan');
-  const arrow = scene.arrow([0, 0, 0], [0, 0, R], 'arrow gold bold');
-  const tip = scene.packet('gold');
+  const trail = scene.wire([[0, 0, R]], 'curve amber');
+  const arrow = scene.arrow([0, 0, 0], [0, 0, R], 'arrow blue bold');
+  const tip = scene.packet('blue');
   scene.points([
     [0, 0, R * 1.6],
     [R * 1.4, 0, 0],

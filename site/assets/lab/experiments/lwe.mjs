@@ -101,7 +101,7 @@ export function mount(host) {
               'tr',
               { class: cipher.chosen[i] ? 'lit' : 'dim' },
               row.map(x => el('td', {}, String(x))),
-              el('td', { class: 'cool' }, String(pair.b[i])),
+              el('td', { class: 'sum' }, String(pair.b[i])),
               el('td', { class: 'dim' }, number(pair.errors[i])),
             ),
           ),

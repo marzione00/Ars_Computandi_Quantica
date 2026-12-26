@@ -23,7 +23,7 @@ export function figure() {
   scene.board([480, 170]);
   const place = x => [x, 50, 0];
   const signs = [40, 120].map(x => scene.column(place(x), [48, 48]));
-  scene.box([222, 40, 0], [50, 68, 26], 'violet');
+  scene.box([222, 40, 0], [50, 68, 26], 'teal');
   scene.engrave([247, 84, 26], 'H', { size: 32, name: 'bright' });
   const ends = [320, 400].map(x => scene.column(place(x), [48, 48]));
   for (const [x, name] of [
@@ -44,7 +44,7 @@ export function figure() {
       : text + it` L’esito 1 indica che i due valori sono diversi.`;
   });
   const paint = (column, value) =>
-    column.grow(value * TALL).colour(Math.abs(value) < 0.01 ? '' : value > 0 ? 'gold' : 'cyan');
+    column.grow(value * TALL).colour(Math.abs(value) < 0.01 ? '' : value > 0 ? 'blue' : 'amber');
   function show(k, t) {
     const [before, now] = [FUNCTIONS[Math.max(0, k - 1)], FUNCTIONS[k]].map(one => amplitudes(one.values));
     signs.forEach((column, i) => paint(column, mix(before.signs[i], now.signs[i], t)));

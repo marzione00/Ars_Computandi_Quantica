@@ -10,9 +10,9 @@ const ROWS = [
   { name: it`Risultato`, y: 170 },
 ];
 const BLOCKS = [
-  { x: 150, y: 24, d: 112, name: 'C', colour: 'violet' },
+  { x: 150, y: 24, d: 112, name: 'C', colour: 'teal' },
   { x: 280, y: 94, d: 112, name: 'XOR', colour: 'green' },
-  { x: 410, y: 24, d: 112, name: 'C†', colour: 'violet' },
+  { x: 410, y: 24, d: 112, name: 'C†', colour: 'teal' },
 ];
 const STOPS = [120, 250, 380, 520];
 /** What each row contains after each block: the input, the auxiliary qubits, the result. */
@@ -37,7 +37,7 @@ export function figure() {
     scene.box([x, y, 0], [70, d, 30], colour);
     scene.engrave([x + 35, y + d / 2 + 8, 30], name, { size: 24, name: 'bright' });
   }
-  const packets = ROWS.map(() => scene.packet('gold'));
+  const packets = ROWS.map(() => scene.packet('blue'));
   scene.room([120, 30, 60]);
   const steps = [
     it`L’ingresso contiene x; i qubit ausiliari e quello del risultato valgono 0.`,
@@ -45,12 +45,12 @@ export function figure() {
     it`Una porta CNOT somma il risultato al registro di destinazione. Gli ausiliari sono ancora correlati con l’ingresso, e impedirebbero l’interferenza.`,
     it`Le porte inverse di C, eseguite nell’ordine opposto, riportano gli ausiliari a 0. Rimangono l’ingresso e il risultato.`,
   ];
-  const colours = { x: 'gold', 0: '', 'g(x)': 'red', 'f(x)': 'green' };
+  const colours = { x: 'blue', 0: '', 'g(x)': 'red', 'f(x)': 'green' };
   function show(k, t) {
     const x = mix(STOPS[Math.max(0, k - 1)], STOPS[k], t);
     const contents = CONTENTS[t < 0.55 ? Math.max(0, k - 1) : k];
     packets.forEach((packet, i) => {
-      packet.colour(colours[contents[i]] || 'cyan').write(contents[i]);
+      packet.colour(colours[contents[i]] || 'amber').write(contents[i]);
       packet.place([x, ROWS[i].y + 20, 30]);
     });
   }

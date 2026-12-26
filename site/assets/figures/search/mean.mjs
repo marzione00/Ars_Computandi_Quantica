@@ -49,7 +49,7 @@ export function figure() {
     const [before, now] = [states[Math.max(0, k - 1)], states[k]];
     const values = now.map((a, x) => mix(before[x], a, t));
     columns.forEach((column, x) => {
-      const colour = values[x] < 0 ? 'cyan' : x === SOLUTION ? 'green' : 'gold';
+      const colour = values[x] < 0 ? 'amber' : x === SOLUTION ? 'green' : 'blue';
       column.grow(values[x] * TALL).colour(colour);
     });
     const level = mean(values) * TALL;

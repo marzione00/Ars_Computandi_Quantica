@@ -7,7 +7,7 @@ import { mix } from '../engine/space.mjs';
 const BLOCKS = [
   { x: 30, name: it`Sorgente` },
   { x: 150, name: it`Codificatore` },
-  { x: 290, name: it`Canale`, colour: 'violet' },
+  { x: 290, name: it`Canale`, colour: 'teal' },
   { x: 430, name: it`Decodificatore` },
   { x: 550, name: it`Destinazione` },
 ];
@@ -42,7 +42,7 @@ export function figure() {
     'beam red',
   );
   const name = scene.plate([328, 20, 26], [70, -60], it`Rumore`, 'red');
-  const packets = [0, 1, 2].map(() => scene.packet('gold'));
+  const packets = [0, 1, 2].map(() => scene.packet('blue'));
   scene.room([68, Y, 120]);
   const steps = [
     it`La sorgente produce un bit, di valore 1.`,
@@ -59,10 +59,10 @@ export function figure() {
       const bit = bits[i];
       const wrong = bits.length === 3 && bit === 0;
       const spread = bits.length === 1 ? 0 : (i - 1) * 34;
-      packet.colour(wrong ? 'red' : 'gold').write(bit === undefined ? '' : String(bit));
+      packet.colour(wrong ? 'red' : 'blue').write(bit === undefined ? '' : String(bit));
       packet.place([x, Y + 38 + spread, 28], bit === undefined ? 0 : 1);
     });
-    boxes.forEach((box, i) => box.colour(i === now.block && t === 1 ? (BLOCKS[i].colour ?? 'cyan') : ''));
+    boxes.forEach((box, i) => box.colour(i === now.block && t === 1 ? (BLOCKS[i].colour ?? 'amber') : ''));
     const storm = k === 2 ? 1 : 0;
     noise.reveal(storm ? Math.max(0.05, t) : 1).fade(storm);
     name.fade(storm);

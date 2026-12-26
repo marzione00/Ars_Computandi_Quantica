@@ -27,8 +27,8 @@ export function figure() {
     return scene.column([x, y, 0], [50, 50]);
   });
   const centre = i => [corner(i)[0] + 25, 85, 0];
-  const path = scene.above(() => scene.wire([centre(0), centre(1)], 'beam cyan'));
-  const packet = scene.packet('cyan');
+  const path = scene.above(() => scene.wire([centre(0), centre(1)], 'beam amber'));
+  const packet = scene.packet('amber');
   scene.room([corner(0)[0], 60, TALL], [corner(3)[0] + 25, 60, TALL]);
   const steps = [
     it`All’inizio entrambi i qubit valgono 0, e tutta l’ampiezza si trova nello stato 00.`,
@@ -42,7 +42,7 @@ export function figure() {
     const [travel] = [...(now.copies ?? []), ...(now.moves ?? [])];
     columns.forEach((column, i) => {
       const value = mix(before.amplitudes[i], now.amplitudes[i], t);
-      column.grow(value * TALL).colour(value > 0.01 ? (k === 3 && t === 1 ? 'green' : 'gold') : '');
+      column.grow(value * TALL).colour(value > 0.01 ? (k === 3 && t === 1 ? 'green' : 'blue') : '');
     });
     path.fade(travel ? 1 : 0);
     packet.fade(0);

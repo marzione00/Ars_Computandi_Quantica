@@ -31,12 +31,12 @@ export function figure() {
     });
   });
   const y = 60 + CELL * size;
-  const name = scene.engrave([32, y + 26, 0], 'D', { size: 20, name: 'cyan' });
+  const name = scene.engrave([32, y + 26, 0], 'D', { size: 20, name: 'amber' });
   const row = opposite(TABLE).map((stops, j) => {
     const corner = [60 + CELL * j, y, 0];
     return {
-      box: scene.box(corner, [CELL - 5, CELL - 5, 8], 'cyan'),
-      text: scene.engrave([corner[0] + 19, corner[1] + 27, 8], letter(stops), { size: 18, name: 'cyan' }),
+      box: scene.box(corner, [CELL - 5, CELL - 5, 8], 'amber'),
+      text: scene.engrave([corner[0] + 19, corner[1] + 27, 8], letter(stops), { size: 18, name: 'amber' }),
     };
   });
   scene.key(
@@ -44,8 +44,8 @@ export function figure() {
     [
       ['', it`T: la macchina termina`],
       ['', it`C: continua per sempre`],
-      ['gold', it`Diagonale`],
-      ['cyan', it`Macchina D`],
+      ['blue', it`Diagonale`],
+      ['amber', it`Macchina D`],
     ],
   );
   const steps = [
@@ -58,7 +58,7 @@ export function figure() {
   function show(k, t) {
     tiles.forEach((line, i) =>
       line.forEach((tile, j) =>
-        tile.colour(i === j && k > 0 && (k > 1 || during(t, i / size, 1) > 0) ? 'gold' : ''),
+        tile.colour(i === j && k > 0 && (k > 1 || during(t, i / size, 1) > 0) ? 'blue' : ''),
       ),
     );
     const shown = k < 2 ? 0 : k === 2 ? t : 1;
@@ -66,7 +66,7 @@ export function figure() {
     row.forEach(({ box, text }, j) => {
       const own = during(shown, j / size, (j + 1) / size);
       for (const part of [box, text]) part.shift([0, -(1 - own) * (y - 36 - CELL * j), 0]).fade(own ? 1 : 0);
-      box.colour(k === 4 ? 'red' : 'cyan');
+      box.colour(k === 4 ? 'red' : 'amber');
     });
   }
   return { scene, steps, show };

@@ -9,7 +9,7 @@ export const CHECKS = [
   [1, 3, 5, 6],
   [0, 4, 5, 6],
 ];
-const COLOURS = ['gold', 'cyan', 'violet'];
+const COLOURS = ['blue', 'amber', 'teal'];
 // Three corners, the middles of the three sides, the centre.
 const CORNERS = { 2: [200, 40], 1: [370, 330], 0: [30, 330] };
 const middle = (...points) => [0, 1].map(k => points.reduce((sum, p) => sum + p[k], 0) / points.length);
@@ -42,19 +42,19 @@ export function figure() {
     [...middle(PLACES[2], PLACES[3], PLACES[6], PLACES[4]), 1],
     [140, -40],
     it`Controllo M2`,
-    'gold',
+    'blue',
   );
   scene.plate(
     [...middle(PLACES[1], PLACES[3], PLACES[6], PLACES[5]), 1],
     [130, 20],
     it`Controllo M1`,
-    'cyan',
+    'amber',
   );
   scene.plate(
     [...middle(PLACES[0], PLACES[4], PLACES[6], PLACES[5]), 1],
     [-150, 60],
     it`Controllo M0`,
-    'violet',
+    'teal',
   );
   const steps = ERRORS.map(qubit => {
     if (qubit === null)

@@ -1,14 +1,14 @@
 """Draws site/assets/images/symbols.svg: python3 tools/symbols.py
 
 Every symbol is a small isometric scene in a square of 64: x goes down to the right, y down to the left, z up.
-The colours are those of the symbols of SistemiLab and of Ars Programmandi.
+The shapes follow the symbols of SistemiLab and of Ars Programmandi, the colours are those of this site.
 """
 
 import re
 from math import cos, pi, sin, sqrt
 from pathlib import Path
 
-DARK, LOW, MID, HIGH, CYAN, LIT = '#211d14', '#30291a', '#554525', '#94753a', '#618b8b', '#f2bd59'
+DARK, LOW, MID, HIGH, AMBER, LIT = '#111b22', '#182b38', '#24506d', '#3683b1', '#c9973f', '#58c2ff'
 C, S = sqrt(3) / 2, 0.5
 
 
@@ -86,8 +86,8 @@ def nastro():
     # The tape, with some cells written, and the head above one of them.
     for i, fill in enumerate((MID, LIT, MID, LIT, LIT, MID)):
         s.box(-27 + 9 * i, -5, -4, 9, 10, 4, top=fill)
-    s.path([(-4, 0, 1), (0, -4, 11), (4, 0, 11)], fill=CYAN)
-    s.box(-6, -6, 11, 12, 12, 9, top=CYAN)
+    s.path([(-4, 0, 1), (0, -4, 11), (4, 0, 11)], fill=AMBER)
+    s.box(-6, -6, 11, 12, 12, 9, top=AMBER)
     return s
 
 
@@ -95,7 +95,7 @@ def automa():
     s = Scene(centre=(32, 34))
     places = [(-13, -13), (13, -13), (0, 13)]
     for (x, y), (u, v) in zip(places, places[1:] + places[:1], strict=True):
-        s.arrow((x, y, 0), (x + (u - x) * 0.62, y + (v - y) * 0.62, 0), size=4, stroke='#618b8b')
+        s.arrow((x, y, 0), (x + (u - x) * 0.62, y + (v - y) * 0.62, 0), size=4, stroke=AMBER)
     for (x, y), fill in zip(places, (LIT, MID, MID), strict=True):
         s.ring(x, y, 0, 8, fill=DARK)
         s.ring(x, y, 5, 8, fill=fill)
@@ -112,8 +112,8 @@ def crescita():
 
 def criostato():
     s = Scene(centre=(32, 54))
-    s.box(-5, -5, -3, 10, 10, 4, top=CYAN)
-    for i, (r, fill) in enumerate(((9, CYAN), (12, MID), (15, MID), (18, HIGH))):
+    s.box(-5, -5, -3, 10, 10, 4, top=AMBER)
+    for i, (r, fill) in enumerate(((9, AMBER), (12, MID), (15, MID), (18, HIGH))):
         z = 10 + 11 * i
         for x, y in ((-0.6, 0.6), (0.6, -0.6)):
             s.line((x * r, y * r, z - 9), (x * r, y * r, z))
@@ -126,7 +126,7 @@ def magnete():
     s = Scene(centre=(30, 40))
     s.box(-9, -9, -8, 18, 18, 9, top=MID)
     s.arrow((-22, 0, 8), (24, -6, 16), size=4)
-    s.arrow((-22, 0, 8), (24, 8, 0), size=4, stroke='#618b8b')
+    s.arrow((-22, 0, 8), (24, 8, 0), size=4, stroke=AMBER)
     s.box(-9, -9, 15, 18, 18, 9, top=HIGH)
     return s
 
@@ -134,7 +134,7 @@ def magnete():
 def misura():
     s = Scene(centre=(32, 42))
     s.box(-18, -14, -4, 36, 28, 4, top=LOW)
-    for x, (h, fill) in zip((-15, -5, 5), ((9, MID), (26, LIT), (15, CYAN)), strict=True):
+    for x, (h, fill) in zip((-15, -5, 5), ((9, MID), (26, LIT), (15, AMBER)), strict=True):
         s.box(x, -4, 0, 8, 8, h, top=fill)
     s.line((-18, 0, 20), (18, 0, 20), **DASH)
     return s
@@ -144,8 +144,8 @@ def quoziente():
     s = Scene(centre=(30, 30))
     # The rectangle 16 x 11 filled with squares, as in the figure of the lesson.
     s.box(-19, -13, 0, 25, 25, 3, top=HIGH)
-    s.box(7, -13, 0, 11.5, 11.5, 3, top=CYAN)
-    s.box(7, -1, 0, 11.5, 11.5, 3, top=CYAN)
+    s.box(7, -13, 0, 11.5, 11.5, 3, top=AMBER)
+    s.box(7, -1, 0, 11.5, 11.5, 3, top=AMBER)
     for k in range(4):
         s.box(7 + 2.9 * k, 11, 0, 2.4, 2.4, 3, top=LIT)
     return s
@@ -158,11 +158,11 @@ def fenditure():
     for y, fill in ((-11, MID), (-4.5, HIGH), (2, LIT), (8.5, HIGH)):
         s.path([(-14, y, 2), (-14, y + 3, 2), (-14, y + 3, 24), (-14, y, 24)], fill=fill, stroke_width='.8')
     for r in (6, 11, 16):
-        s.ring(8, 0, 9, r, turn=(0.36, 0.64), stroke='#618b8b')
+        s.ring(8, 0, 9, r, turn=(0.36, 0.64), stroke=AMBER)
     # The plate with two slits, in front.
     s.box(6, -14, 0, 2.5, 28, 20, top=MID, left=LOW, right=DARK)
     for y in (-6, 3):
-        s.path([(8.5, y, 4), (8.5, y + 3, 4), (8.5, y + 3, 16), (8.5, y, 16)], fill=CYAN)
+        s.path([(8.5, y, 4), (8.5, y + 3, 4), (8.5, y + 3, 16), (8.5, y, 16)], fill=AMBER)
     return s
 
 
@@ -174,7 +174,7 @@ def sfera():
     s.ring(0, 0, 0, 19.6, plane='yz', stroke_opacity='.45')
     s.line((0, 0, -23), (0, 0, 23), **DASH)
     s.arrow((0, 0, 0), (13, -3, 15), size=5)
-    s.ball(0, 0, 0, 1.6, fill=CYAN)
+    s.ball(0, 0, 0, 1.6, fill=AMBER)
     return s
 
 
@@ -185,7 +185,7 @@ def ambiente():
     for a in range(8):
         x, y = 24 * cos(a * pi / 4), 24 * sin(a * pi / 4)
         s.line((x * 0.42, y * 0.42, -4), (x * 0.9, y * 0.9, -10), **DASH)
-        s.ball(x * 0.98, y * 0.98, -10, 2.2, fill=CYAN)
+        s.ball(x * 0.98, y * 0.98, -10, 2.2, fill=AMBER)
     s.ball(0, 0, 0, 9, fill=MID)
     s.arrow((0, 0, 0), (3, -3, 7), size=3)
     return s
@@ -194,7 +194,7 @@ def ambiente():
 def matrice():
     s = Scene(centre=(32, 32))
     s.box(-18, -18, -6, 36, 36, 4, top=LOW)
-    for i, row in enumerate(((LIT, CYAN), (CYAN, HIGH))):
+    for i, row in enumerate(((LIT, AMBER), (AMBER, HIGH))):
         for j, fill in enumerate(row):
             s.box(-14 + 15 * j, -14 + 15 * i, -2, 12, 12, 12 if i == j else 5, top=fill)
     return s
@@ -209,7 +209,7 @@ def vettori():
     s.arrow((-14, 18, 0), (12, 18, 0), size=4)
     s.arrow((-14, 18, 0), (-14, -10, 0), size=4)
     s.arrow((-14, 18, 0), (-14, 18, 28), size=4)
-    s.path([(-14, 18, 0), (6, -4, 0), (6, -4, 22)], fill=CYAN, fill_opacity='.45', stroke='none')
+    s.path([(-14, 18, 0), (6, -4, 0), (6, -4, 22)], fill=AMBER, fill_opacity='.45', stroke='none')
     s.arrow((-14, 18, 0), (6, -4, 22), size=5)
     return s
 
@@ -218,8 +218,8 @@ def legami():
     s = Scene(centre=(32, 34))
     s.ring(0, 0, -9, 25, fill=DARK, stroke_opacity='.5')
     for k in range(3):
-        s.ring(0, 0, 0, 8 + 4 * k, turn=(0.02, 0.48), stroke='#618b8b')
-    s.line((-15, 15, 0), (15, -15, 0), stroke_width='2.4', stroke='#618b8b')
+        s.ring(0, 0, 0, 8 + 4 * k, turn=(0.02, 0.48), stroke=AMBER)
+    s.line((-15, 15, 0), (15, -15, 0), stroke_width='2.4', stroke=AMBER)
     for x, y in ((-15, 15), (15, -15)):
         s.ball(x, y, 0, 9, fill=MID)
         s.ring(x, y, 0, 7.4, stroke_opacity='.6')
@@ -233,7 +233,7 @@ def circuito():
     for y in (-10, 0, 10):
         s.line((-20, y, -1), (20, y, -1))
     s.box(-15, -13.5, -1, 7, 7, 7, top=LIT)
-    s.box(4, 6.5, -1, 7, 7, 7, top=CYAN)
+    s.box(4, 6.5, -1, 7, 7, 7, top=AMBER)
     s.line((0, -10, -1), (0, 0, -1), stroke_width='2.2')
     s.ball(0, -10, -1, 2, fill=LIT)
     s.ball(0, 0, -1, 3.4, fill=DARK)
@@ -249,7 +249,7 @@ def reversibile():
     s.arrow((9, 3, 1), (25, 3, 1), size=4)
     s.arrow((25, -14, 12), (9, -14, 12), size=4)
     s.arrow((-9, -14, 12), (-25, -14, 12), size=4)
-    s.ring(0, 0, 8, 4.5, fill=CYAN)
+    s.ring(0, 0, 8, 4.5, fill=AMBER)
     return s
 
 
@@ -257,8 +257,8 @@ def oracolo():
     s = Scene(centre=(32, 38))
     s.box(-13, -13, -8, 26, 26, 24, top=LOW)
     s.path([(-7, 13, 3), (7, 13, 3), (7, 13, 5.5), (-7, 13, 5.5)], fill=LIT)
-    s.path([(13, -7, 3), (13, 7, 3), (13, 7, 5.5), (13, -7, 5.5)], fill=CYAN)
-    s.path([(13, -1.3, -2.8), (13, 1.3, -2.8), (13, 1.3, 11), (13, -1.3, 11)], fill=CYAN)
+    s.path([(13, -7, 3), (13, 7, 3), (13, 7, 5.5), (13, -7, 5.5)], fill=AMBER)
+    s.path([(13, -1.3, -2.8), (13, 1.3, -2.8), (13, 1.3, 11), (13, -1.3, 11)], fill=AMBER)
     s.ring(0, 0, 16, 7, fill=MID)
     s.ball(0, 0, 16, 2.2, fill=LIT)
     return s
@@ -274,7 +274,7 @@ def nascosta():
 
 def coppie():
     s = Scene(centre=(32, 38))
-    for x, fill in ((-17, LIT), (-5, CYAN), (7, LIT), (19, CYAN)):
+    for x, fill in ((-17, LIT), (-5, AMBER), (7, LIT), (19, AMBER)):
         s.box(x - 4, 6, -4, 8, 8, 6, top=fill)
         s.box(x - 4, -14, -4, 8, 8, 6, top=fill)
     for a, b, y, h in ((-17, 7, -10, 14), (-5, 19, 10, 12)):
@@ -286,7 +286,7 @@ def coppie():
 def onda():
     s = Scene(centre=(32, 34))
     s.path([(-22, 14, -10), (22, 14, -10), (22, -14, -10), (-22, -14, -10)], fill=DARK)
-    for y, n, r, col in ((-9, 3, 5, '#618b8b'), (0, 2, 7, '#94753a')):
+    for y, n, r, col in ((-9, 3, 5, AMBER), (0, 2, 7, HIGH)):
         s.line(
             *[(-22 + 44 * i / 60, y, r * sin(2 * pi * n * i / 60)) for i in range(61)],
             stroke=col,
@@ -343,9 +343,9 @@ def rotazione():
     s.line((0, -24, 0), (0, 24, 0), **DASH)
     for a, op in ((0.02, '.45'), (-0.075, '.7')):
         s.arrow((0, 0, 0), (22 * cos(2 * pi * a), 22 * sin(2 * pi * a), 0), size=4, stroke_opacity=op)
-    s.ring(0, 0, 0, 15, turn=(0.02, -0.17), stroke='#618b8b', stroke_width='2')
+    s.ring(0, 0, 0, 15, turn=(0.02, -0.17), stroke=AMBER, stroke_width='2')
     s.arrow((0, 0, 0), (22 * cos(2 * pi * -0.17), 22 * sin(2 * pi * -0.17), 0), size=5)
-    s.box(-2, -2, 0, 4, 4, 5, top=CYAN)
+    s.box(-2, -2, 0, 4, 4, 5, top=AMBER)
     return s
 
 
@@ -357,8 +357,8 @@ def fotone():
         *[(-14 + 28 * i / 40, 0, 1 + 5 * sin(2 * pi * 3 * i / 40) * sin(pi * i / 40)) for i in range(41)],
         stroke_width='2',
     )
-    s.path([(0, -11, -9), (0, 11, -9), (0, 11, 13), (0, -11, 13)], fill=CYAN, fill_opacity='.28')
-    s.line((0, -7, -5), (0, 7, 9), stroke='#618b8b', stroke_width='2')
+    s.path([(0, -11, -9), (0, 11, -9), (0, 11, 13), (0, -11, 13)], fill=AMBER, fill_opacity='.28')
+    s.line((0, -7, -5), (0, 7, 9), stroke=AMBER, stroke_width='2')
     return s
 
 
@@ -369,7 +369,7 @@ def busta():
     s.line((-18, 13, 0), (-3, 1, 0))
     s.line((18, 13, 0), (3, 1, 0))
     for x in (-7, 7):
-        s.ball(x, -2, 15, 4.6, fill=LIT if x < 0 else CYAN)
+        s.ball(x, -2, 15, 4.6, fill=LIT if x < 0 else AMBER)
         s.line((x, -2, 9), (x, -2, 3), **DASH)
     return s
 
@@ -384,7 +384,7 @@ def teletrasporto():
         s.line((x + 7.8, -7.8, -5), (x + 7.8, -7.8, 14), **DASH)
     s.ball(-17, 0, 4, 5, fill='none', **DASH)
     s.ball(17, 0, 4, 5, fill=LIT)
-    s.arrow((-8, 0, 4), (9, 0, 4), size=4, stroke='#618b8b')
+    s.arrow((-8, 0, 4), (9, 0, 4), size=4, stroke=AMBER)
     return s
 
 
@@ -396,7 +396,7 @@ def scudo():
     s.path(back, fill=DARK)
     s.path(front, fill=MID)
     s.path([(x * 0.6, 3, z * 0.66) for x, z in outline], fill=LOW)
-    s.line((-4.5, 3, 0), (-1, 3, -4.5), (5.5, 3, 6), stroke='#618b8b', stroke_width='2.6')
+    s.line((-4.5, 3, 0), (-1, 3, -4.5), (5.5, 3, 6), stroke=AMBER, stroke_width='2.6')
     return s
 
 
@@ -408,7 +408,7 @@ def codici():
         s.line((0, 0, 0), (x, y, 0), stroke_opacity='.7')
         s.line((x, y, 0), (*points[(k + 1) % 6], 0), stroke_opacity='.7')
     for k, (x, y) in enumerate(points):
-        s.ball(x, y, 0, 4.4, fill=CYAN if k == 1 else MID)
+        s.ball(x, y, 0, 4.4, fill=AMBER if k == 1 else MID)
     s.ball(0, 0, 0, 6, fill=LIT)
     return s
 
@@ -422,7 +422,7 @@ def reticolo():
     s.arrow((0, 0, 0), (9, 0, 0), size=3.4)
     s.arrow((0, 0, 0), (0, -9, 0), size=3.4)
     s.line((-7, 13, 0), (-7, 13, 18), **DASH)
-    s.ball(-7, 13, 18, 3.4, fill=CYAN)
+    s.ball(-7, 13, 18, 3.4, fill=AMBER)
     return s
 
 
@@ -438,7 +438,7 @@ def orologio():
         )
     s.out.append('<path d="M32 33L32 21M32 33L41 38" stroke-width="2.6"/>')
     s.out.append(
-        f'<path d="M32 33L32 17A16 16 0 0 1 45.9 41Z" fill="{CYAN}" fill-opacity=".45" stroke="none"/>'
+        f'<path d="M32 33L32 17A16 16 0 0 1 45.9 41Z" fill="{AMBER}" fill-opacity=".45" stroke="none"/>'
     )
     s.out.append(f'<circle cx="32" cy="33" r="2.4" fill="{LIT}"/>')
     return s
@@ -450,7 +450,7 @@ def equazioni():
         z = 24 - 8.6 * k
         for j in range(4):
             s.box(-24 + 7.6 * j, 0, z - 6, 6, 5, 6, top=MID, left=LOW)
-        s.box(14, 0, z - 6 + (1.8 if k % 2 else -1.2), 6, 5, 6, top=CYAN, left=CYAN)
+        s.box(14, 0, z - 6 + (1.8 if k % 2 else -1.2), 6, 5, 6, top=AMBER, left=AMBER)
         s.line((8.5, 5, z - 2), (11.8, 5, z - 2))
         s.line((8.5, 5, z - 4), (11.8, 5, z - 4))
     return s

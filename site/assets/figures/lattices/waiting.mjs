@@ -19,16 +19,16 @@ export function figure() {
   scene.board([20 + YEAR * 20, 190], YEAR);
   const bar = (y, colour) => scene.column([10, y, 0], [1, 1], colour);
   const [migration, secret, danger, machine] = [
-    bar(24, 'violet'),
-    bar(24, 'gold'),
+    bar(24, 'teal'),
+    bar(24, 'blue'),
     bar(24, 'red'),
-    bar(104, 'cyan'),
+    bar(104, 'amber'),
   ];
   for (let n = 0; n <= 20; n += 5)
     scene.engrave([10 + YEAR * n, 176, 0], String(n), { size: 17, name: 'quiet' });
-  scene.plate([10 + YEAR * 2, 24, 26], [-10, -80], it`Migrazione, y`, 'violet');
-  scene.plate([10 + YEAR * 9, 24, 26], [30, -100], it`Durata del segreto, x`, 'gold');
-  scene.plate([10 + YEAR * 3, 144, 13], [-90, 60], it`Attesa della macchina, z`, 'cyan');
+  scene.plate([10 + YEAR * 2, 24, 26], [-10, -80], it`Migrazione, y`, 'teal');
+  scene.plate([10 + YEAR * 9, 24, 26], [30, -100], it`Durata del segreto, x`, 'blue');
+  scene.plate([10 + YEAR * 3, 144, 13], [-90, 60], it`Attesa della macchina, z`, 'amber');
   scene.plate([10 + YEAR * 16, 176, 0], [-10, 60], it`Anni`);
   const steps = CASES.map(one => {
     const { x, y, z } = one;

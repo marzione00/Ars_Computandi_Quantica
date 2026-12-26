@@ -20,12 +20,12 @@ export function figure() {
       const column = scene.column([24 + 40 * k, y, 0], [30, 30]);
       return { column, height: of(k) * TALL, colour };
     });
-  const rows = [row(20, 'gold', quantum), row(84, 'cyan', classical)];
+  const rows = [row(20, 'blue', quantum), row(84, 'amber', classical)];
   for (let k = 0; k <= LAST; k += 2)
     scene.engrave([39 + 40 * k, 148, 0], String(k), { size: 18, name: 'quiet' });
   scene.room([24 + 40 * 6, 20, TALL]);
-  scene.plate([24, 35, 10], [-20, -90], it`Algoritmo di Grover`, 'gold');
-  scene.plate([24 + 40 * LAST + 30, 100, 10], [40, 70], it`Ricerca classica`, 'cyan');
+  scene.plate([24, 35, 10], [-20, -90], it`Algoritmo di Grover`, 'blue');
+  scene.plate([24 + 40 * LAST + 30, 100, 10], [40, 70], it`Ricerca classica`, 'amber');
   const steps = [
     it`Prima di ogni interrogazione la probabilità di indovinare la casella è 1/64.`,
     it`Dopo tre interrogazioni l’algoritmo di Grover ha probabilità di successo ${percent(quantum(3), 0)}; una ricerca classica che apra tre caselle e scelga poi a caso fra le altre, ${percent(classical(3), 0)}.`,

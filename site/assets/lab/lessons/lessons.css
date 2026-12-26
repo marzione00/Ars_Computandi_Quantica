@@ -22,7 +22,7 @@
   width: 44px;
   height: 44px;
   padding: 2px;
-  background: #14120e;
+  background: #0f1418;
 }
 .card > span {
   display: grid;
@@ -31,7 +31,7 @@
 .card .k {
   font: 500 0.75rem var(--mono);
   letter-spacing: 0.1em;
-  color: var(--gold);
+  color: var(--accent);
 }
 .card .v {
   font-size: 1.05rem;
@@ -88,7 +88,7 @@
   margin-top: 4px;
 }
 .prose li::marker {
-  color: var(--gold);
+  color: var(--accent);
 }
 .prose h2,
 .prose h3,
@@ -111,8 +111,8 @@
 .prose blockquote {
   margin: 16px 0;
   padding: 8px 16px;
-  border-left: 3px solid var(--cyan);
-  background: var(--cyan-bg);
+  border-left: 3px solid var(--second);
+  background: var(--second-bg);
   color: var(--soft);
 }
 /* A table wider than the column scrolls by itself. */
@@ -133,7 +133,7 @@
   background: var(--deep);
   font: 500 0.8rem var(--mono);
   letter-spacing: 0.06em;
-  color: var(--gold);
+  color: var(--accent);
 }
 .prose math {
   font-size: 1.06em;
@@ -165,7 +165,7 @@
 .explained {
   background: var(--deep);
   border: 1px solid var(--line);
-  border-left: 3px solid var(--gold);
+  border-left: 3px solid var(--accent);
   container-type: inline-size;
   padding: 6px 0;
 }
@@ -274,8 +274,8 @@
   margin-top: 22px;
   min-height: 50px;
   width: 100%;
-  border-color: var(--gold);
-  color: var(--gold);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 .aside {
   max-width: 78ch;

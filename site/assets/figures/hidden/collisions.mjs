@@ -5,7 +5,7 @@ import { Scene } from '../engine/scene.mjs';
 import { during } from '../engine/space.mjs';
 
 const S = 0b101;
-const COLOURS = { '00': 'gold', '01': 'cyan', 10: 'violet', 11: 'green' };
+const COLOURS = { '00': 'blue', '01': 'amber', 10: 'teal', 11: 'green' };
 const label = x => x.toString(2).padStart(3, '0');
 /** f(x) = (x2 ⊕ x0, x1), whose period is 101. */
 export const f = x => `${(x >> 2) ^ (x & 1)}${(x >> 1) & 1}`;

@@ -23,7 +23,7 @@ function terraces(label, intro, list) {
   blocks.reverse();
   const steps = [intro, ...list.map(({ text }) => text)];
   const show = k =>
-    blocks.forEach((block, i) => block.colour(i === k - 1 ? 'gold' : k && i < k - 1 ? 'cyan' : ''));
+    blocks.forEach((block, i) => block.colour(i === k - 1 ? 'blue' : k && i < k - 1 ? 'amber' : ''));
   return { scene, steps, show };
 }
 

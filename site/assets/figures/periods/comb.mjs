@@ -7,7 +7,7 @@ import { mix } from '../engine/space.mjs';
 const Q = 16;
 const [BASE, MODULUS] = [2, 15];
 const TALL = 130;
-const COLOURS = { 1: 'gold', 2: 'cyan', 4: 'violet', 8: 'green' };
+const COLOURS = { 1: 'blue', 2: 'amber', 4: 'teal', 8: 'green' };
 export const remainder = x => Number(BigInt(BASE) ** BigInt(x) % BigInt(MODULUS));
 
 /** The moduli of the amplitudes that are left when the remainder has been read. */

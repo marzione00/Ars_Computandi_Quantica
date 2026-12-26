@@ -35,15 +35,15 @@ export function figure() {
       const n = 10 ** (i / 10);
       return at(n, Math.max(-1, Math.min(1, EXPECTED + (side * DEVIATION) / Math.sqrt(n))));
     });
-  scene.wire(spread(1), 'curve violet');
-  scene.wire(spread(-1), 'curve violet');
-  scene.wire([at(1, EXPECTED), at(10000, EXPECTED)], 'track gold');
-  const line = scene.wire([at(1, values[0]), at(1, values[0])], 'curve cyan');
-  const point = scene.packet('cyan');
+  scene.wire(spread(1), 'curve teal');
+  scene.wire(spread(-1), 'curve teal');
+  scene.wire([at(1, EXPECTED), at(10000, EXPECTED)], 'track blue');
+  const line = scene.wire([at(1, values[0]), at(1, values[0])], 'curve amber');
+  const point = scene.packet('amber');
   for (const n of COUNTS) scene.engrave([at(n, 0)[0], 80, 0], whole(n), { size: 17, name: 'quiet' });
   scene.engrave([240, 114, 0], it`Numero delle misure`, { size: 17 });
-  scene.plate(at(10000, EXPECTED), [26, -60], it`Valore atteso`, 'gold');
-  scene.plate(at(4, EXPECTED + DEVIATION / 2), [60, -60], it`Deviazione standard della media`, 'violet');
+  scene.plate(at(10000, EXPECTED), [26, -60], it`Valore atteso`, 'blue');
+  scene.plate(at(4, EXPECTED + DEVIATION / 2), [60, -60], it`Deviazione standard della media`, 'teal');
   scene.room(at(1, 1.6));
   const steps = COUNTS.map((n, k) =>
     k === 0

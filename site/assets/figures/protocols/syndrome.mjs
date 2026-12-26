@@ -40,8 +40,8 @@ export function figure() {
     const box = scene.box([at[0] - 28, at[1] - 8, 0], [56, 56, 26]);
     return { box, text: scene.engrave([at[0], at[1] + 32, 26], '', { size: 30, name: 'bright' }) };
   });
-  scene.plate([155 - 28, 200, 13], [-60, 50], it`Parità di q2 e q1`, 'cyan');
-  scene.plate([305 + 28, 190, 13], [60, 50], it`Parità di q1 e q0`, 'cyan');
+  scene.plate([155 - 28, 200, 13], [-60, 50], it`Parità di q2 e q1`, 'amber');
+  scene.plate([305 + 28, 190, 13], [60, 50], it`Parità di q1 e q0`, 'amber');
   scene.room([x(1), 70, 70]);
   const steps = ERRORS.map(flipped => {
     const [left, right] = syndrome(flipped);
@@ -57,14 +57,14 @@ export function figure() {
     const found = syndrome(flipped);
     for (const { i, disc, mark } of qubits) {
       const hit = flipped.includes(i);
-      disc.colour(hit ? 'red' : 'gold');
+      disc.colour(hit ? 'red' : 'blue');
       mark.write(hit ? 'X' : '').shift([0, 0, hit ? 50 * (1 - t) : 0]);
     }
     boxes.forEach(({ box, text }, c) => {
       const lit = t > 0.6 ? found[c] : 0;
-      box.colour(lit ? 'cyan' : '');
+      box.colour(lit ? 'amber' : '');
       text.write(String(lit));
-      for (const wire of wires[c]) wire.colour(lit ? 'cyan' : '');
+      for (const wire of wires[c]) wire.colour(lit ? 'amber' : '');
     });
   }
   return { scene, steps, show };

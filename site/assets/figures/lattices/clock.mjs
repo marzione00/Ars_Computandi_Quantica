@@ -31,8 +31,8 @@ export function figure() {
   const place = (value, r = RING) => circle(CENTRE, r, { from: share(value), to: share(value) + 1 })[0];
   const sector = (from, to, name) =>
     scene.wire(circle(CENTRE, RING, { from: share(from), to: share(to) }), `curve ${name}`);
-  sector(-Q / 4, Q / 4, 'gold');
-  sector(Q / 4, (3 * Q) / 4, 'cyan');
+  sector(-Q / 4, Q / 4, 'blue');
+  sector(Q / 4, (3 * Q) / 4, 'amber');
   for (const value of [0, 24, 48, 73]) {
     const [x, y] = place(value, RING * 0.8);
     scene.engrave([x, y + 6, 0], String(value), { size: 19, name: 'quiet' });
@@ -40,8 +40,8 @@ export function figure() {
   scene.engrave([180, 346, 0], it`modulo 97`, { size: 20, name: 'quiet' });
   const hand = scene.wire([CENTRE, place(0)], 'beam green');
   const packet = scene.packet('green');
-  scene.plate(place(-6), [-70, -50], it`Zona del bit 0`, 'gold');
-  scene.plate(place(54), [70, 60], it`Zona del bit 1`, 'cyan');
+  scene.plate(place(-6), [-70, -50], it`Zona del bit 0`, 'blue');
+  scene.plate(place(54), [70, 60], it`Zona del bit 1`, 'amber');
   scene.room([...place(0).slice(0, 2), 60]);
   const steps = CASES.map(one => {
     const { value, bit } = decrypted(one);

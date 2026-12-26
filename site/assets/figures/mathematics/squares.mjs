@@ -19,8 +19,8 @@ export function figure() {
   const at = (a, b) => [ox + UNIT * a, oy - UNIT * b, 0];
   scene.wire([at(-0.1, 0), at(1.25, 0)], 'axis');
   scene.wire([at(0, -0.1), at(0, 1.25)], 'axis');
-  const zero = scene.column([ox, oy + 4, 0], [1, 1], 'gold');
-  const one = scene.column([ox - 4, oy, 0], [1, 1], 'cyan');
+  const zero = scene.column([ox, oy + 4, 0], [1, 1], 'blue');
+  const one = scene.column([ox - 4, oy, 0], [1, 1], 'amber');
   const rim = Array.from({ length: 33 }, (_, i) => (i / 32) * (Math.PI / 2));
   scene.wire(
     rim.map(angle => at(Math.cos(angle), Math.sin(angle))),
