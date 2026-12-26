@@ -1,0 +1,1113 @@
+{
+  "entries": {
+    "macchina-di-turing": ["macchin[ae] di Turing", "macchina universale"],
+    "arresto": ["arresto"],
+    "church-turing": ["tesi di Church–Turing", "tesi estesa"],
+    "linguaggio": ["linguaggi? formal[ei]", "gerarchia di Chomsky", "linguaggi regolari"],
+    "automa": ["autom[ai]", "automi finiti"],
+    "nondeterminismo": [
+      "non determinis\\w+",
+      "macchin[ae] probabilistic[ah]e?",
+      "macchin[ae] quantistic[ah]e?"
+    ],
+    "riduzione": ["una riduzione", "riduzioni"],
+    "circuito-booleano": ["circuit[oi] boolean[oi]", "NAND"],
+    "landauer": ["Landauer"],
+    "reversibile": ["reversibil[ei]", "reversibilità"],
+    "costo": ["tempo polinomiale", "costo polinomiale", "polinomial[ei]"],
+    "p-np": ["NP", "NP-complet[oi]", "soddisfacibilità"],
+    "bpp": ["BPP"],
+    "entropia": ["entropia"],
+    "canale": ["canal[ei]"],
+    "cifrario": ["blocco monouso", "segretezza perfetta", "Vernam"],
+    "unidirezionale": ["funzion[ei] unidirezional[ei]", "logaritm[oi] discret[oi]"],
+    "ampiezza": ["ampiezz[ae]"],
+    "interferenza": ["interferenza", "interferi\\w+"],
+    "fenditure": ["fenditur[ae]"],
+    "qubit": ["qubit"],
+    "sovrapposizione": ["sovrapposizion[ei]"],
+    "bloch": ["sfera di Bloch", "sfera"],
+    "fase": ["fase relativa", "fase globale"],
+    "misura": ["la misura", "misura di", "misure"],
+    "decoerenza": ["decoerenza"],
+    "coerenza": ["temp[oi] di coerenza"],
+    "rabi": ["Rabi", "impuls[oi]"],
+    "superconduttori": ["superconduttor[ei]", "Josephson"],
+    "ioni": ["ioni", "ione"],
+    "ket": ["ket", "bra", "vettori? riga"],
+    "base": ["bas[ei] ortonormal[ei]", "base computazionale", "cambiamento di base", "base di Hadamard"],
+    "born": ["regola di Born", "Born"],
+    "prodotto-scalare": ["prodott[oi] scalar[ei]"],
+    "unitario": [
+      "operator[ei] unitario?",
+      "trasformazion[ei] unitari[ae]",
+      "matric[ei] unitari[ae]",
+      "unitarietà"
+    ],
+    "hadamard": ["porta di Hadamard", "porte H", "porta H"],
+    "pauli": ["matric[ei] di Pauli", "Pauli"],
+    "autovettore": ["autovettor[ei]", "autovalor[ei]"],
+    "osservabile": ["osservabili qualsiasi", "di osservabil[ei]", "l’osservabile", "dell’osservabile"],
+    "indeterminazione": ["indeterminazione", "osservabili compatibili", "commutano"],
+    "valore-atteso": ["valor[ei] attes[oi]", "varianza"],
+    "tensore": ["prodotto tensoriale", "tensorial[ei]"],
+    "entanglement": ["entanglement", "entangled"],
+    "disuguaglianza": ["disuguaglianza di Bell", "CHSH"],
+    "misto": ["stat[oi] mist[oi]", "entropia di von Neumann"],
+    "circuito": ["modello a circuiti", "circuit[oi] quantistic[oi]"],
+    "cnot": ["CNOT"],
+    "toffoli": ["Toffoli"],
+    "porta-di-fase": ["port[ae] di fase", "porta T", "porta S", "fasi controllate"],
+    "universale": ["insieme universale", "porte universali", "universalità"],
+    "profondita": ["profondità"],
+    "ritorno": ["ritorno di fase"],
+    "ausiliario": ["qubit ausiliari\\w*", "un ausiliario", "l’ausiliario", "gli ausiliari"],
+    "deutsch-jozsa": ["Deutsch–Jozsa", "problema di Deutsch"],
+    "oracolo": ["oracol[oi]"],
+    "bqp": ["BQP"],
+    "bernstein-vazirani": ["Bernstein–Vazirani"],
+    "simon": ["Simon"],
+    "equazioni-binarie": ["equazion[ei] lineari?", "eliminazione di Gauss", "equazioni indipendenti"],
+    "sottogruppo": ["sottogrupp[oi]"],
+    "vantaggio": [
+      "vantaggio quantistico",
+      "vantaggio è quadratico",
+      "vantaggio quadratico",
+      "vantaggio esponenziale",
+      "vantaggio dell’algoritmo",
+      "natura del vantaggio"
+    ],
+    "fourier": ["trasformata discreta", "trasformata di Fourier", "trasformata rapida"],
+    "qft": ["trasformata di Fourier quantistica", "trasformata quantistica", "QFT"],
+    "stima-fase": ["stima della fase"],
+    "periodo": ["period[oi]"],
+    "shor": ["algoritmo di Shor", "Shor"],
+    "frazione": ["frazion[ei] continu[ae]", "convergent[ei]"],
+    "rsa": ["RSA"],
+    "grover": ["Grover"],
+    "diffusore": ["diffusore"],
+    "limite": ["Bennett, Ethan Bernstein, Gilles Brassard"],
+    "amplificazione": ["amplificazione di ampiezza", "amplificazione dell’ampiezza", "stima dell’ampiezza"],
+    "clonazione": ["clonazione", "copiare uno stato"],
+    "bb84": ["BB84"],
+    "stati-di-bell": ["stat[oi] di Bell", "coppi[ae] di Bell"],
+    "superdensa": ["superdensa"],
+    "teletrasporto": ["teletrasporto"],
+    "scambio": ["ripetitori quantistici", "scambio dell’entanglement"],
+    "swap-test": ["SWAP test", "test di scambio"],
+    "correzione": [
+      "correzione degli errori",
+      "codice a tre qubit",
+      "codici quantistici",
+      "codici correttori"
+    ],
+    "sindrome": ["sindrom[ei]"],
+    "stabilizzatore": ["stabilizzator[ei]"],
+    "steane": ["codice di Steane", "Steane"],
+    "superficie": ["codic[ei] di superficie"],
+    "soglia": ["nozione di \\*\\*soglia", "qubit logic[oi]"],
+    "gottesman-knill": ["Gottesman e Emanuel Knill", "Emanuel Knill"],
+    "pubblica": ["chiav[ei] pubblic[ah]e?"],
+    "simmetrica": ["crittografia simmetrica", "cifrari simmetrici", "chiave simmetrica", "AES"],
+    "post-quantum": ["post-quantum"],
+    "reticolo": ["reticol[oi]"],
+    "vettore-corto": ["vettori corti", "vettore non nullo più corto", "reticolo più vicino"],
+    "lll": ["LLL", "Lenstra"],
+    "lwe": ["LWE", "apprendimento con errori"],
+    "ml-kem": ["ML-KEM"]
+  },
+  "subjects": [
+    {
+      "it": "Aggiunta di una matrice",
+      "en": "Adjoint of a matrix",
+      "forms": ["aggiunt[ae] di", "operatore aggiunto", "trasposta coniugata", "\\baggiunta\\b"]
+    },
+    {
+      "it": "Algoritmo di Euclide",
+      "en": "Euclid’s algorithm",
+      "forms": ["algoritmo di Euclide"]
+    },
+    {
+      "it": "Anticommutazione",
+      "en": "Anticommutation",
+      "forms": ["anticommut\\w+"]
+    },
+    {
+      "it": "Atomi neutri",
+      "en": "Neutral atoms",
+      "forms": ["atomi neutri"]
+    },
+    {
+      "it": "Autenticazione del canale",
+      "en": "Authentication of the channel",
+      "forms": ["autenticat[oi]", "autenticazione"]
+    },
+    {
+      "it": "Base computazionale",
+      "en": "Computational basis",
+      "forms": ["base computazionale"]
+    },
+    {
+      "it": "Bit casuale",
+      "en": "Random bit",
+      "forms": ["bit casual[ei]"]
+    },
+    {
+      "it": "Calcolabilità",
+      "en": "Computability",
+      "forms": ["calcolabil[ei]", "calcolabilità"]
+    },
+    {
+      "it": "Campione quantistico",
+      "en": "Quantum sample",
+      "forms": ["campion[ei] quantistic[oi]"]
+    },
+    {
+      "it": "Catena di Markov",
+      "en": "Markov chain",
+      "forms": ["Markov"]
+    },
+    {
+      "it": "Certificato di una soluzione",
+      "en": "Certificate of a solution",
+      "forms": ["certificat[oi]"]
+    },
+    {
+      "it": "Circuito classico",
+      "en": "Classical circuit",
+      "forms": ["circuit[oi] classic[oi]"]
+    },
+    {
+      "it": "Classi di complessità",
+      "en": "Complexity classes",
+      "forms": ["class[ei] di complessità"]
+    },
+    {
+      "it": "Codice a ripetizione",
+      "en": "Repetition code",
+      "forms": ["codic[ei] a ripetizione", "ripetizione dei dati", "ripete ogni bit"]
+    },
+    {
+      "it": "Codice degenere",
+      "en": "Degenerate code",
+      "forms": ["degener[ei]"]
+    },
+    {
+      "it": "Codice di Hamming",
+      "en": "Hamming code",
+      "forms": ["codice di Hamming", "Hamming"]
+    },
+    {
+      "it": "Codice di Shor",
+      "en": "Shor code",
+      "forms": ["codice di Shor"]
+    },
+    {
+      "it": "Collisione",
+      "en": "Collision",
+      "forms": ["collision[ei]"]
+    },
+    {
+      "it": "Compressione dei dati",
+      "en": "Data compression",
+      "forms": ["compressione"]
+    },
+    {
+      "it": "Contrasto dell’interferenza",
+      "en": "Contrast of the interference",
+      "forms": ["contrasto"]
+    },
+    {
+      "it": "Crittografia fondata sui codici",
+      "en": "Code-based cryptography",
+      "forms": ["HQC", "McEliece"]
+    },
+    {
+      "it": "Curva ellittica",
+      "en": "Elliptic curve",
+      "forms": ["curve ellittiche"]
+    },
+    {
+      "it": "Discretizzazione degli errori",
+      "en": "Discretization of errors",
+      "forms": ["discretizzazione", "errore continuo", "errori continui"]
+    },
+    {
+      "it": "Distribuzione quantistica delle chiavi",
+      "en": "Quantum key distribution",
+      "forms": ["distribuzione quantistica", "distribuzione delle chiavi"]
+    },
+    {
+      "it": "Effetto fotoelettrico",
+      "en": "Photoelectric effect",
+      "forms": ["fotoelettric[oi]"]
+    },
+    {
+      "it": "Elettrone",
+      "en": "Electron",
+      "forms": ["elettron[ei]"]
+    },
+    {
+      "it": "Eliminazione di Gauss",
+      "en": "Gaussian elimination",
+      "forms": ["eliminazione di Gauss", "eliminazione"]
+    },
+    {
+      "it": "Equazione di Schrödinger",
+      "en": "Schrödinger equation",
+      "forms": ["equazione di Schrödinger"]
+    },
+    {
+      "it": "Esperimento di Google",
+      "en": "Google experiments",
+      "forms": ["di ricerca di Google", "ricercatori di Google"]
+    },
+    {
+      "it": "Esperimento di Stern e Gerlach",
+      "en": "Stern–Gerlach experiment",
+      "forms": ["Gerlach"]
+    },
+    {
+      "it": "Fattorizzazione",
+      "en": "Factoring",
+      "forms": ["fattorizzazione", "fattori primi"]
+    },
+    {
+      "it": "Firma digitale",
+      "en": "Digital signature",
+      "forms": ["firm[ae] digital[ei]", "firm[ae]"]
+    },
+    {
+      "it": "Fotone",
+      "en": "Photon",
+      "forms": ["foton[ei]"]
+    },
+    {
+      "it": "Funzione di riassunto (hash)",
+      "en": "Hash function",
+      "forms": ["funzion[ei] di riassunto", "funzion[ei] hash", "hash"]
+    },
+    {
+      "it": "Gruppo commutativo",
+      "en": "Commutative group",
+      "forms": ["grupp[oi] commutativ[oi]"]
+    },
+    {
+      "it": "Incapsulamento di una chiave",
+      "en": "Key encapsulation",
+      "forms": ["incapsulamento"]
+    },
+    {
+      "it": "Intercettazione",
+      "en": "Eavesdropping",
+      "forms": ["intercett\\w+"]
+    },
+    {
+      "it": "Interferometro",
+      "en": "Interferometer",
+      "forms": ["interferometr[oi]"]
+    },
+    {
+      "it": "Legge di Planck",
+      "en": "Planck’s law",
+      "forms": ["legge di Planck"]
+    },
+    {
+      "it": "Linearità",
+      "en": "Linearity",
+      "forms": ["linearità"]
+    },
+    {
+      "it": "Massimo comune divisore",
+      "en": "Greatest common divisor",
+      "forms": ["massimo comun[e]? divisore"]
+    },
+    {
+      "it": "Matrice hermitiana",
+      "en": "Hermitian matrix",
+      "forms": ["hermitian[aoie]"]
+    },
+    {
+      "it": "Matrice stocastica",
+      "en": "Stochastic matrix",
+      "forms": ["matric[ei] stocastic\\w+"]
+    },
+    {
+      "it": "Metodo Monte Carlo",
+      "en": "Monte Carlo method",
+      "forms": ["Monte Carlo"]
+    },
+    {
+      "it": "ML-DSA",
+      "en": "ML-DSA",
+      "forms": ["ML-DSA"]
+    },
+    {
+      "it": "Nastro ausiliario",
+      "en": "Work tape",
+      "forms": ["nastro ausiliario"]
+    },
+    {
+      "it": "Neurone di McCulloch e Pitts",
+      "en": "McCulloch–Pitts neuron",
+      "forms": ["McCulloch"]
+    },
+    {
+      "it": "NIST",
+      "en": "NIST",
+      "forms": ["NIST"]
+    },
+    {
+      "it": "Normalizzazione",
+      "en": "Normalization",
+      "forms": ["normalizzazione"]
+    },
+    {
+      "it": "Numero complesso",
+      "en": "Complex number",
+      "forms": ["numer[oi] compless[oi]"]
+    },
+    {
+      "it": "OpenQASM",
+      "en": "OpenQASM",
+      "forms": ["OpenQASM"]
+    },
+    {
+      "it": "Paradosso di Einstein, Podolsky e Rosen",
+      "en": "Einstein–Podolsky–Rosen paradox",
+      "forms": ["Podolsky"]
+    },
+    {
+      "it": "Parità",
+      "en": "Parity",
+      "forms": ["parità"]
+    },
+    {
+      "it": "Polarizzazione della luce",
+      "en": "Polarization of light",
+      "forms": ["polarizzazion[ei]"]
+    },
+    {
+      "it": "Probabilità di errore",
+      "en": "Error probability",
+      "forms": ["probabilità di errore"]
+    },
+    {
+      "it": "Problema della decisione (Entscheidungsproblem)",
+      "en": "Decision problem of Hilbert (Entscheidungsproblem)",
+      "forms": ["Entscheidungsproblem", "problema della decisione"]
+    },
+    {
+      "it": "Problema di decisione",
+      "en": "Decision problem (yes or no)",
+      "forms": ["problem[ai] di decisione"]
+    },
+    {
+      "it": "Procedimento diagonale",
+      "en": "Diagonal argument",
+      "forms": ["procedimento diagonale"]
+    },
+    {
+      "it": "Proiezione",
+      "en": "Projection",
+      "forms": ["proiezion[ei]"]
+    },
+    {
+      "it": "PSPACE",
+      "en": "PSPACE",
+      "forms": ["PSPACE"]
+    },
+    {
+      "it": "Refrigeratore a diluizione",
+      "en": "Dilution refrigerator",
+      "forms": ["diluizione"]
+    },
+    {
+      "it": "Risonanza magnetica",
+      "en": "Magnetic resonance",
+      "forms": ["risonanza magnetica"]
+    },
+    {
+      "it": "Scambio di chiavi di Diffie e Hellman",
+      "en": "Diffie–Hellman key exchange",
+      "forms": ["Diffie"]
+    },
+    {
+      "it": "Separabilità di uno stato",
+      "en": "Separability of a state",
+      "forms": ["separabilità", "separabil[ei]"]
+    },
+    {
+      "it": "Simulazione classica",
+      "en": "Classical simulation",
+      "forms": [
+        "simulare con una macchina di Turing",
+        "simulare conservandone",
+        "essere simulato",
+        "si simulano a vicenda"
+      ]
+    },
+    {
+      "it": "Soddisfacibilità di una formula",
+      "en": "Satisfiability of a formula",
+      "forms": ["soddisfacibilità", "formula booleana", "soddisfacibil[ei]"]
+    },
+    {
+      "it": "Sommatore",
+      "en": "Adder",
+      "forms": ["sommatore", "semisommatore"]
+    },
+    {
+      "it": "Spin",
+      "en": "Spin",
+      "forms": ["\\bspin\\b"]
+    },
+    {
+      "it": "Statistica della stima",
+      "en": "Statistics of the estimate",
+      "forms": ["deviazione standard", "radice quadrata del numero"]
+    },
+    {
+      "it": "Teorema di Holevo",
+      "en": "Holevo’s theorem",
+      "forms": ["Holevo"]
+    },
+    {
+      "it": "Teorema di Pitagora",
+      "en": "Theorem of Pythagoras",
+      "forms": ["Pitagora"]
+    },
+    {
+      "it": "Teorema di Solovay–Kitaev",
+      "en": "Solovay–Kitaev theorem",
+      "forms": ["Solovay–Kitaev"]
+    },
+    {
+      "it": "Teoria dell’informazione",
+      "en": "Information theory",
+      "forms": ["teoria dell’informazione"]
+    },
+    {
+      "it": "Termodinamica",
+      "en": "Thermodynamics",
+      "forms": ["termodinamic\\w+"]
+    },
+    {
+      "it": "Transistor",
+      "en": "Transistor",
+      "forms": ["transistor"]
+    },
+    {
+      "it": "Trasformata di Hadamard",
+      "en": "Walsh–Hadamard transform",
+      "forms": ["Walsh"]
+    },
+    {
+      "it": "Uniformità di una famiglia di circuiti",
+      "en": "Uniformity of a family of circuits",
+      "forms": ["uniform[ei] di circuiti", "famigli[ae] di circuiti"]
+    },
+    {
+      "it": "XOR",
+      "en": "XOR",
+      "forms": ["XOR"]
+    }
+  ],
+  "people": [
+    {
+      "name": "Ackermann, Wilhelm",
+      "forms": ["Ackermann"]
+    },
+    {
+      "name": "Adleman, Leonard",
+      "forms": ["Adleman"]
+    },
+    {
+      "name": "Ajtai, Miklós",
+      "forms": ["Ajtai"]
+    },
+    {
+      "name": "Aspect, Alain",
+      "forms": ["Aspect"]
+    },
+    {
+      "name": "Babai, László",
+      "forms": ["Babai"]
+    },
+    {
+      "name": "Baker, Theodore",
+      "forms": ["Baker"]
+    },
+    {
+      "name": "Barenco, Adriano",
+      "forms": ["Barenco"]
+    },
+    {
+      "name": "Bell, John",
+      "forms": ["John Bell", "Bell nel", "Bell dimostr\\w+"]
+    },
+    {
+      "name": "Bennett, Charles",
+      "forms": ["Bennett"]
+    },
+    {
+      "name": "Bernstein, Ethan",
+      "forms": ["Bernstein(?!–)"]
+    },
+    {
+      "name": "Bloch, Felix",
+      "forms": ["Felix Bloch"]
+    },
+    {
+      "name": "Boltzmann, Ludwig",
+      "forms": ["Boltzmann"]
+    },
+    {
+      "name": "Boole, George",
+      "forms": ["Boole"]
+    },
+    {
+      "name": "Born, Max",
+      "forms": ["Max Born", "Born nel"]
+    },
+    {
+      "name": "Boyer, Michel",
+      "forms": ["Boyer"]
+    },
+    {
+      "name": "Brassard, Gilles",
+      "forms": ["Brassard"]
+    },
+    {
+      "name": "Broglie, Louis de",
+      "forms": ["de Broglie"]
+    },
+    {
+      "name": "Cantor, Georg",
+      "forms": ["Cantor"]
+    },
+    {
+      "name": "Cayley, Arthur",
+      "forms": ["Cayley"]
+    },
+    {
+      "name": "Chomsky, Noam",
+      "forms": ["Chomsky"]
+    },
+    {
+      "name": "Church, Alonzo",
+      "forms": ["Church(?!–)"]
+    },
+    {
+      "name": "Cirac, Ignacio",
+      "forms": ["Cirac"]
+    },
+    {
+      "name": "Clarke, John",
+      "forms": ["Clarke"]
+    },
+    {
+      "name": "Clauser, John",
+      "forms": ["Clauser"]
+    },
+    {
+      "name": "Cleve, Richard",
+      "forms": ["Cleve"]
+    },
+    {
+      "name": "Cobham, Alan",
+      "forms": ["Cobham"]
+    },
+    {
+      "name": "Cook, Stephen",
+      "forms": ["Cook"]
+    },
+    {
+      "name": "Cooley, James",
+      "forms": ["Cooley"]
+    },
+    {
+      "name": "Coppersmith, Don",
+      "forms": ["Coppersmith"]
+    },
+    {
+      "name": "Crépeau, Claude",
+      "forms": ["Crépeau"]
+    },
+    {
+      "name": "Davisson, Clinton",
+      "forms": ["Davisson"]
+    },
+    {
+      "name": "De Martini, Francesco",
+      "forms": ["De Martini"]
+    },
+    {
+      "name": "Deutsch, David",
+      "forms": ["Deutsch(?!–)"]
+    },
+    {
+      "name": "Devoret, Michel",
+      "forms": ["Devoret"]
+    },
+    {
+      "name": "Dieks, Dennis",
+      "forms": ["Dieks"]
+    },
+    {
+      "name": "Diffie, Whitfield",
+      "forms": ["Diffie"]
+    },
+    {
+      "name": "Dirac, Paul",
+      "forms": ["Dirac"]
+    },
+    {
+      "name": "DiVincenzo, David",
+      "forms": ["DiVincenzo"]
+    },
+    {
+      "name": "Eastin, Bryan",
+      "forms": ["Eastin"]
+    },
+    {
+      "name": "Edmonds, Jack",
+      "forms": ["Edmonds"]
+    },
+    {
+      "name": "Einstein, Albert",
+      "forms": ["Einstein"]
+    },
+    {
+      "name": "Ekerå, Martin",
+      "forms": ["Ekerå"]
+    },
+    {
+      "name": "Ekert, Artur",
+      "forms": ["Ekert"]
+    },
+    {
+      "name": "Euclide",
+      "en": "Euclid",
+      "forms": ["Euclide"]
+    },
+    {
+      "name": "Eulero",
+      "en": "Euler, Leonhard",
+      "forms": ["Eulero"]
+    },
+    {
+      "name": "Feynman, Richard",
+      "forms": ["Feynman"]
+    },
+    {
+      "name": "Fourier, Joseph",
+      "forms": ["Joseph Fourier"]
+    },
+    {
+      "name": "Gauss, Carl Friedrich",
+      "forms": ["Gauss"]
+    },
+    {
+      "name": "Gerlach, Walther",
+      "forms": ["Gerlach"]
+    },
+    {
+      "name": "Germer, Lester",
+      "forms": ["Germer"]
+    },
+    {
+      "name": "Gidney, Craig",
+      "forms": ["Gidney"]
+    },
+    {
+      "name": "Gill, John",
+      "forms": ["Gill"]
+    },
+    {
+      "name": "Gödel, Kurt",
+      "forms": ["Gödel"]
+    },
+    {
+      "name": "Goldreich, Oded",
+      "forms": ["Goldreich"]
+    },
+    {
+      "name": "Gottesman, Daniel",
+      "forms": ["Gottesman"]
+    },
+    {
+      "name": "Grover, Lov",
+      "forms": ["Lov Grover", "Grover nel"]
+    },
+    {
+      "name": "Hadamard, Jacques",
+      "forms": ["Jacques Hadamard"]
+    },
+    {
+      "name": "Hamming, Richard",
+      "forms": ["Hamming"]
+    },
+    {
+      "name": "Haroche, Serge",
+      "forms": ["Haroche"]
+    },
+    {
+      "name": "Hartmanis, Juris",
+      "forms": ["Hartmanis"]
+    },
+    {
+      "name": "Heisenberg, Werner",
+      "forms": ["Heisenberg"]
+    },
+    {
+      "name": "Hellman, Martin",
+      "forms": ["Hellman"]
+    },
+    {
+      "name": "Hellwarth, Robert",
+      "forms": ["Hellwarth"]
+    },
+    {
+      "name": "Helstrom, Carl",
+      "forms": ["Helstrom"]
+    },
+    {
+      "name": "Hilbert, David",
+      "forms": ["Hilbert"]
+    },
+    {
+      "name": "Holevo, Alexander",
+      "forms": ["Holevo"]
+    },
+    {
+      "name": "Høyer, Peter",
+      "forms": ["Høyer"]
+    },
+    {
+      "name": "Jordan, Pascual",
+      "forms": ["Jordan"]
+    },
+    {
+      "name": "Josephson, Brian",
+      "forms": ["Josephson"]
+    },
+    {
+      "name": "Jozsa, Richard",
+      "forms": ["(?<!–)Jozsa"]
+    },
+    {
+      "name": "Karp, Richard",
+      "forms": ["Karp"]
+    },
+    {
+      "name": "Kitaev, Alexei",
+      "forms": ["(?<!–)Kitaev"]
+    },
+    {
+      "name": "Kleene, Stephen",
+      "forms": ["Kleene"]
+    },
+    {
+      "name": "Knill, Emanuel",
+      "forms": ["Knill"]
+    },
+    {
+      "name": "Laflamme, Raymond",
+      "forms": ["Laflamme"]
+    },
+    {
+      "name": "Lagrange, Joseph-Louis",
+      "forms": ["Lagrange"]
+    },
+    {
+      "name": "Landauer, Rolf",
+      "forms": ["Landauer"]
+    },
+    {
+      "name": "Leibniz, Gottfried Wilhelm",
+      "forms": ["Leibniz"]
+    },
+    {
+      "name": "Lenstra, Arjen",
+      "forms": ["Lenstra"]
+    },
+    {
+      "name": "Lenstra, Hendrik",
+      "forms": ["Lenstra"]
+    },
+    {
+      "name": "Levin, Leonid",
+      "forms": ["Levin"]
+    },
+    {
+      "name": "Lovász, László",
+      "forms": ["Lovász"]
+    },
+    {
+      "name": "Lyubashevsky, Vadim",
+      "forms": ["Lyubashevsky"]
+    },
+    {
+      "name": "Macchiavello, Chiara",
+      "forms": ["Macchiavello"]
+    },
+    {
+      "name": "Martinis, John",
+      "forms": ["Martinis"]
+    },
+    {
+      "name": "McCulloch, Warren",
+      "forms": ["McCulloch"]
+    },
+    {
+      "name": "McEliece, Robert",
+      "forms": ["McEliece"]
+    },
+    {
+      "name": "Merli, Pier Giorgio",
+      "forms": ["Merli"]
+    },
+    {
+      "name": "Metropolis, Nicholas",
+      "forms": ["Metropolis"]
+    },
+    {
+      "name": "Miller, Gary",
+      "forms": ["Miller"]
+    },
+    {
+      "name": "Minkowski, Hermann",
+      "forms": ["Minkowski"]
+    },
+    {
+      "name": "Missiroli, Gian Franco",
+      "forms": ["Missiroli"]
+    },
+    {
+      "name": "Mosca, Michele",
+      "forms": ["Mosca"]
+    },
+    {
+      "name": "Nakamura, Yasunobu",
+      "forms": ["Nakamura"]
+    },
+    {
+      "name": "Neumann, John von",
+      "forms": ["von Neumann"]
+    },
+    {
+      "name": "Park, James",
+      "forms": ["Park"]
+    },
+    {
+      "name": "Pauli, Wolfgang",
+      "forms": ["Wolfgang Pauli"]
+    },
+    {
+      "name": "Peikert, Chris",
+      "forms": ["Peikert"]
+    },
+    {
+      "name": "Peirce, Charles Sanders",
+      "forms": ["Peirce"]
+    },
+    {
+      "name": "Peres, Asher",
+      "forms": ["Peres"]
+    },
+    {
+      "name": "Pitagora",
+      "en": "Pythagoras",
+      "forms": ["Pitagora"]
+    },
+    {
+      "name": "Pitts, Walter",
+      "forms": ["Pitts"]
+    },
+    {
+      "name": "Planck, Max",
+      "forms": ["Planck"]
+    },
+    {
+      "name": "Podolsky, Boris",
+      "forms": ["Podolsky"]
+    },
+    {
+      "name": "Pozzi, Giulio",
+      "forms": ["Pozzi"]
+    },
+    {
+      "name": "Rabi, Isidor",
+      "forms": ["Rabi"]
+    },
+    {
+      "name": "Rabin, Michael",
+      "forms": ["Rabin"]
+    },
+    {
+      "name": "Raz, Ran",
+      "forms": ["Raz"]
+    },
+    {
+      "name": "Regev, Oded",
+      "forms": ["Regev"]
+    },
+    {
+      "name": "Rivest, Ronald",
+      "forms": ["Rivest"]
+    },
+    {
+      "name": "Robertson, Howard",
+      "forms": ["Robertson"]
+    },
+    {
+      "name": "Rosen, Nathan",
+      "forms": ["Rosen"]
+    },
+    {
+      "name": "Rosser, Barkley",
+      "forms": ["Rosser"]
+    },
+    {
+      "name": "Schrödinger, Erwin",
+      "forms": ["Schrödinger"]
+    },
+    {
+      "name": "Schumacher, Benjamin",
+      "forms": ["Schumacher"]
+    },
+    {
+      "name": "Scott, Dana",
+      "forms": ["Scott"]
+    },
+    {
+      "name": "Shamir, Adi",
+      "forms": ["Shamir"]
+    },
+    {
+      "name": "Shannon, Claude",
+      "forms": ["Shannon"]
+    },
+    {
+      "name": "Sheffer, Henry",
+      "forms": ["Sheffer"]
+    },
+    {
+      "name": "Shor, Peter",
+      "forms": ["Peter Shor", "Shor nel", "Shor pubblic\\w+", "Shor dimostr\\w+"]
+    },
+    {
+      "name": "Simon, Daniel",
+      "forms": ["Daniel Simon"]
+    },
+    {
+      "name": "Solovay, Robert",
+      "forms": ["(?<!–)Solovay(?!–)"]
+    },
+    {
+      "name": "Steane, Andrew",
+      "forms": ["Steane"]
+    },
+    {
+      "name": "Stearns, Richard",
+      "forms": ["Stearns"]
+    },
+    {
+      "name": "Stern, Otto",
+      "forms": ["Stern"]
+    },
+    {
+      "name": "Stone, Marshall",
+      "forms": ["Stone"]
+    },
+    {
+      "name": "Strassen, Volker",
+      "forms": ["Strassen"]
+    },
+    {
+      "name": "Sylvester, James Joseph",
+      "forms": ["Sylvester"]
+    },
+    {
+      "name": "Tal, Avishay",
+      "forms": ["Tal"]
+    },
+    {
+      "name": "Tapp, Alain",
+      "forms": ["Tapp"]
+    },
+    {
+      "name": "Toffoli, Tommaso",
+      "forms": ["Tommaso Toffoli", "Toffoli nel", "Toffoli mostr\\w+"]
+    },
+    {
+      "name": "Tukey, John",
+      "forms": ["Tukey"]
+    },
+    {
+      "name": "Turing, Alan",
+      "forms": ["Alan Turing", "(?<!macchina di )(?<!macchine di )(?<!–)Turing"]
+    },
+    {
+      "name": "Ulam, Stanislaw",
+      "forms": ["Ulam"]
+    },
+    {
+      "name": "Vazirani, Umesh",
+      "forms": ["(?<!–)Vazirani"]
+    },
+    {
+      "name": "Vernam, Gilbert",
+      "forms": ["Vernam"]
+    },
+    {
+      "name": "Vernon, Frank",
+      "forms": ["Vernon"]
+    },
+    {
+      "name": "Walsh, Joseph",
+      "forms": ["Walsh"]
+    },
+    {
+      "name": "Wiener, Michael",
+      "forms": ["Wiener"]
+    },
+    {
+      "name": "Wiesner, Stephen",
+      "forms": ["Wiesner"]
+    },
+    {
+      "name": "Wineland, David",
+      "forms": ["Wineland"]
+    },
+    {
+      "name": "Wootters, William",
+      "forms": ["Wootters"]
+    },
+    {
+      "name": "Yao, Andrew",
+      "forms": ["Yao"]
+    },
+    {
+      "name": "Zalka, Christof",
+      "forms": ["Zalka"]
+    },
+    {
+      "name": "Zeh, Heinz-Dieter",
+      "forms": ["Zeh"]
+    },
+    {
+      "name": "Zeilinger, Anton",
+      "forms": ["Zeilinger"]
+    },
+    {
+      "name": "Zoller, Peter",
+      "forms": ["Zoller"]
+    },
+    {
+      "name": "Zurek, Wojciech",
+      "forms": ["Zurek"]
+    }
+  ]
+}

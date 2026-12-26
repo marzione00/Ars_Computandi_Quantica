@@ -1,0 +1,93 @@
+// The glossary: the entries of the two languages correspond, every reference leads somewhere, every circuit does what its
+// caption says, and the indexes are those derived from the lessons.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { read } from '../support/files.mjs';
+import { compile } from '../../site/assets/circuit/compile.mjs';
+import { outcomes } from '../../site/assets/circuit/run.mjs';
+import { initial, order, plain, readGlossary } from '../../site/assets/glossary/read.mjs';
+import { glossaryIndex, inverted, writtenIndex } from '../../tools/glossary_index.mjs';
+import { LANGUAGES } from '../../tools/lesson_index.mjs';
+
+const entries = Object.fromEntries(
+  LANGUAGES.map(language => [language, readGlossary(read(`content/${language}/glossario.md`))]),
+);
+const made = glossaryIndex();
+const statements = text => text.replace(/^\/\/.*\n/gm, '');
+
+test('le voci delle due lingue si corrispondono', () => {
+  const shape = ({ id, places, near, figure, moment, program }) => ({
+    ...{ id, places, near, figure, moment },
+    program: program && statements(program),
+  });
+  assert.deepEqual(entries.en.map(shape), entries.it.map(shape));
+  assert.equal(new Set(entries.it.map(({ id }) => id)).size, entries.it.length);
+  for (const language of LANGUAGES)
+    for (const { id, title, text, caption, figure, program } of entries[language]) {
+      assert.ok(title && caption && Boolean(figure) !== Boolean(program), id);
+      const words = text.split(/\s+/).length;
+      assert.ok(words >= 45 && words <= 125, `${language} ${id}: ${words} parole`);
+    }
+});
+test('i rinvii delle voci portano a voci e a paragrafi che esistono', () => {
+  const ids = new Set(entries.it.map(({ id }) => id));
+  for (const { id, near, places } of entries.it) {
+    for (const other of near) assert.ok(ids.has(other) && other !== id, `${id} → ${other}`);
+    for (const { lesson, section } of places)
+      assert.ok(made.it.lessons[lesson]?.sections[section], `${id} → ${lesson}#${section}`);
+  }
+});
+test('i circuiti delle voci danno i risultati descritti', () => {
+  const exact = {
+    hadamard: [['1', 1]],
+    toffoli: [['111', 1]],
+    cnot: [['00', 1]],
+    'deutsch-jozsa': [['11', 1]],
+    sottogruppo: [
+      ['00', 0.5],
+      ['11', 0.5],
+    ],
+    'stima-fase': [['001', 1]],
+    'swap-test': [
+      ['0', 0.75],
+      ['1', 0.25],
+    ],
+    stabilizzatore: [['0', 1]],
+  };
+  for (const { id, program } of entries.it) {
+    if (!program) continue;
+    const { table } = outcomes(compile(program));
+    exact[id]?.forEach(([label, p], i) => {
+      assert.equal(table[i][0], label, id);
+      assert.ok(Math.abs(table[i][1] - p) < 1e-9, id);
+    });
+    delete exact[id];
+  }
+  assert.deepEqual(exact, {});
+});
+test('gli indici sono quelli ricavati dalle lezioni', () => {
+  for (const language of LANGUAGES) {
+    assert.equal(
+      read(`content/${language}/glossario.json`),
+      writtenIndex(made[language]),
+      'node tools/glossary_index.mjs',
+    );
+    const { terms, subjects, people } = made[language];
+    for (const { title, places } of [...terms, ...subjects, ...people]) assert.ok(places.length, title);
+  }
+  assert.ok(read('index.html').includes(`${entries.it.length} voci, ciascuna con una figura`));
+});
+test('un titolo che contiene un nome sta nell’indice sotto quel nome', () => {
+  for (const [title, heading] of [
+    ['Algoritmo di Grover', 'Grover, algoritmo di'],
+    ['Trasformata di Fourier discreta', 'Fourier, trasformata discreta di'],
+    ['Scambio di chiavi di Diffie e Hellman', 'Diffie e Hellman, scambio di chiavi di'],
+    ['Classe BQP', 'BQP, classe'],
+    ['Teorema di non clonazione', 'Teorema di non clonazione'],
+  ])
+    assert.equal(inverted(title, 'it'), heading);
+  assert.equal(inverted('The class BPP', 'en'), 'BPP, class');
+  const titles = order([{ title: 'Zeh' }, { title: 'Ámbito' }, { title: 'Bit' }], 'it').map(one => one.title);
+  assert.deepEqual(titles, ['Ámbito', 'Bit', 'Zeh']);
+  assert.deepEqual([initial('Ámbito'), plain('L’Entropía')], ['A', "l'entropia"]);
+});

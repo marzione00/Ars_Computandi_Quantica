@@ -1,4 +1,4 @@
-# 1.5.2 · Stato delle verifiche
+# 1.6.0 · Stato delle verifiche
 
 Verifica del 26 dicembre 2026, con Node.js, Python e Chromium in Linux.
 
@@ -7,16 +7,17 @@ Verifica del 26 dicembre 2026, con Node.js, Python e Chromium in Linux.
 | Verifica | Esito e perimetro |
 |---|---|
 | Forma del codice | Prettier, ESLint e Ruff senza segnalazioni. |
-| Prove unitarie | 61 superate: linguaggio, porte, risultati esatti, esperimenti, figure, contenuti, traduzioni, pagine, dipendenze fra moduli, robustezza. |
+| Prove unitarie | 68 superate: linguaggio, porte, risultati esatti, esperimenti, figure, contenuti, glossario e indici, traduzioni, pagine, dipendenze fra moduli, robustezza. |
 | Lezioni ed esempi | 71 programmi e 35 esercizi per ciascuna lingua. I risultati scritti nel testo coincidono con quelli calcolati; ogni soluzione è accettata, ogni testo di partenza e ogni risposta sbagliata sono respinti. In tre esempi i risultati sono troppi per essere scritti: viene controllata la sola esecuzione. |
 | Laboratorio | `tests/browser/laboratory.py`: tutte le lezioni aperte, tutti i programmi eseguiti dalla pagina, passi in cinque viste, editor, file, collegamenti, esercizi, esperimenti, larghezza di telefono. |
 | Figure | `tests/browser/figures.py`: 45 figure e 215 momenti per ciascuna lingua, disegnati per intero dentro la cornice; avvio, pausa e ripresa. |
+| Glossario | `tests/browser/glossary.py`: 94 voci per ciascuna lingua, con 74 figure, 307 momenti e 20 circuiti; ricerca, moduli, indice analitico e indice dei nomi, rinvii al paragrafo della lezione e ritorno, larghezza di telefono. |
 | Inglese | `tests/browser/english.py`: nessuna parola italiana in pagine, lezioni, viste, esercizi, guida ed esperimenti. |
-| Accessibilità | `tests/browser/accessibility.py`: axe-core 4.14.1 in 23 situazioni, due temi e due larghezze, senza violazioni; schede, passi ed editor con la tastiera. |
+| Accessibilità | `tests/browser/accessibility.py`: axe-core 4.14.1 in 28 situazioni, due temi e due larghezze, senza violazioni; schede, passi ed editor con la tastiera. |
 | Sicurezza | `tests/browser/attacks.py`: testo ostile, 11 valori in cinque parti dell’indirizzo, cornici, script modificati. |
 | Uso senza rete | `tests/browser/offline.py`, su HTTPS locale: apertura senza rete dopo la prima visita, copie alterate sostituite, passaggio a una versione nuova. |
 | Sito pubblicato | Controlli e pubblicazione su GitHub riusciti; la pagina di ingresso e una lezione si aprono dall’indirizzo pubblico. |
-| Integrità | SHA-256 di 238 file pubblicati e SRI di 58 risorse locali verificati. |
+| Integrità | SHA-256 di 255 file pubblicati e SRI di 80 risorse locali verificati. |
 
 ## Difetti trovati e corretti durante il collaudo
 
@@ -24,6 +25,9 @@ Verifica del 26 dicembre 2026, con Node.js, Python e Chromium in Linux.
 - Tre tabelle e una serie di pulsanti avevano nomi mancanti o discordanti per i lettori di schermo.
 - Sul telefono i nomi dei moduli sparivano dall’intestazione.
 - Sul telefono la pagina dei crediti era più larga dello schermo. La prova non se ne accorgeva, perché confrontava la pagina con una larghezza che cresceva insieme a essa.
+- Le scritte incise nelle figure avevano tutte la stessa dimensione, perché il foglio di stile prevaleva su quella indicata da ciascuna.
+- In due figure del glossario le scritte dei termini non ancora trattati avevano un contrasto insufficiente.
+- La sigla `s` e la sigla `t`, già nomi di porte, impedivano la compilazione di due circuiti del glossario: ora una prova li esegue tutti.
 
 ## Limiti noti e parti non verificate
 

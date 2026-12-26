@@ -1,0 +1,245 @@
+/* The page of the glossary: the bar with the search, the entries, the two indexes. */
+.glossary h1 {
+  font-size: clamp(2rem, 5vw, 2.9rem);
+}
+.glossary .lead {
+  max-width: 84ch;
+  margin-top: 12px;
+}
+.finder {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: grid;
+  gap: 8px;
+  margin-top: 22px;
+  padding: 10px 0 8px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line-2);
+}
+.kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.kinds [aria-selected='true'] {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-bg);
+  font-weight: 600;
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.filters div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+}
+.filters div:first-child {
+  flex: 1 1 240px;
+  max-width: 480px;
+}
+.filters input {
+  flex: 1 1 auto;
+  min-height: 42px;
+}
+.filters select {
+  min-width: 0;
+  min-height: 42px;
+  max-width: 100%;
+  padding: 6px 10px;
+  color: var(--ink);
+  background: var(--field);
+  border: 1px solid var(--edge);
+  border-radius: 0;
+}
+.filters p {
+  margin-left: auto;
+  font: 0.86rem var(--mono);
+  color: var(--soft);
+}
+.letters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+.letters button {
+  min-width: 32px;
+  min-height: 32px;
+  padding: 0 6px;
+  background: transparent;
+  border-color: transparent;
+  color: var(--accent);
+  font: 600 1rem var(--title);
+}
+.letters button:hover {
+  border-color: var(--accent);
+}
+#panel:focus {
+  outline: none;
+}
+.letter,
+.entry {
+  scroll-margin-top: 170px;
+}
+#panel {
+  scroll-margin-top: 145px;
+}
+.initial {
+  margin-top: 30px;
+  font-size: 1.7rem;
+  color: var(--accent);
+}
+.initial:focus {
+  outline: none;
+}
+
+/* The entries: the words on the left, the picture on the right. */
+.entry {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 14px 34px;
+  align-items: start;
+  margin-top: 14px;
+  padding: 22px;
+  background: var(--surface);
+  border: 1px solid var(--line-2);
+}
+.entry:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 22px var(--glow);
+}
+.entry h2 {
+  font-size: 1.5rem;
+}
+.entry h2 a {
+  color: var(--bright);
+  text-decoration: none;
+}
+.entry h2 a:hover {
+  color: var(--accent);
+}
+.entry .other {
+  margin-top: 2px;
+  font: 0.9rem var(--mono);
+  color: var(--muted);
+}
+.definition {
+  margin-top: 12px;
+  font-size: 1.04rem;
+  line-height: 1.66;
+}
+.definition math {
+  font-size: 1.05em;
+}
+.entry dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px 16px;
+  margin: 16px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 0.94rem;
+}
+.entry dt {
+  padding-top: 5px;
+  font: 500 0.76rem/1.6 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+.entry dd {
+  margin: 0;
+}
+.entry dd ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+  padding: 0;
+  list-style: none;
+}
+.entry dd a {
+  display: inline-block;
+  padding: 3px 0;
+}
+.entry .figure {
+  min-width: 0;
+  margin: 0;
+}
+.entry .waiting {
+  min-height: 420px;
+}
+.drawn .stage {
+  padding: 14px 10px;
+}
+@media (min-width: 961px) {
+  .drawn svg {
+    max-width: 100%;
+    height: auto;
+  }
+}
+@media (max-width: 960px) {
+  .entry {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 16px 14px;
+  }
+}
+
+/* The indexes, in columns. */
+.rows ul {
+  columns: 330px 3;
+  column-gap: 34px;
+  margin-top: 8px;
+  padding: 0;
+  list-style: none;
+}
+.rows li {
+  break-inside: avoid;
+  padding: 4px 0 4px 1em;
+  text-indent: -1em;
+  border-bottom: 1px solid var(--line);
+}
+.rows li > * {
+  text-indent: 0;
+}
+.places {
+  margin-left: 12px;
+  font: 0.88rem/1.9 var(--mono);
+}
+.places a {
+  display: inline-block;
+  min-width: 26px;
+  margin-right: 8px;
+}
+.places .main {
+  font-weight: 600;
+  color: var(--second);
+}
+.empty {
+  margin-top: 26px;
+  color: var(--soft);
+}
+/* On a low or narrow window the bar scrolls with the page. */
+@media (max-width: 700px), (max-height: 640px) {
+  .finder {
+    position: static;
+  }
+  #panel,
+  .letter,
+  .entry {
+    scroll-margin-top: 12px;
+  }
+  .letters button {
+    min-width: 36px;
+    min-height: 36px;
+  }
+  .filters p {
+    margin-left: 0;
+  }
+}

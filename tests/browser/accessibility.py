@@ -9,8 +9,13 @@ LAB = 'lab.html?modulo='
 PLACES = [
     ('', None),
     ('crediti.html', None),
+    ('glossario.html', None),
+    ('glossario.html#stima-fase', None),
+    ('glossario.html#indice', None),
+    ('glossario.html#nomi', None),
     ('en/', None),
     ('en/credits.html', None),
+    ('en/glossary.html', None),
     (LAB + '0&lezione=01-decisione', None),
     (LAB + '0&lezione=05-informazione', None),
     (LAB + '1', None),
@@ -76,7 +81,7 @@ def main():
                     found = []
                     for address, control in PLACES:
                         page.goto(base + address)
-                        if 'lab.html' in address:
+                        if 'lab.html' in address or 'gloss' in address:
                             page.wait_for_selector('html[data-ready=true]')
                         if control:
                             page.evaluate('s => document.querySelector(s).click()', control)

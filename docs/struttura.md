@@ -27,13 +27,14 @@ site/sw.js              uso senza rete e impronte dei file conservati
 site/SHA256SUMS         impronte di tutti i file pubblicati
 ```
 
-Il codice è diviso in cinque parti. Ognuna conosce soltanto quelle elencate dopo di lei, e una prova lo controlla (`tests/unit/modules.test.mjs`).
+Il codice è diviso in sei parti. Ognuna conosce soltanto quelle elencate dopo di lei, e una prova lo controlla (`tests/unit/modules.test.mjs`).
 
 | Cartella di `site/assets/` | Contenuto | Può usare |
 |---|---|---|
 | `lab/` | il laboratorio | `figures/`, `circuit/`, `common/` |
+| `glossary/` | glossario e indici | `figures/`, `circuit/`, `common/` |
 | `home/` | pagina di ingresso | `figures/`, `circuit/`, `common/` |
-| `figures/` | le figure animate delle lezioni | `common/` |
+| `figures/` | le figure animate delle lezioni e del glossario | `common/` |
 | `circuit/` | linguaggio, simulatore, disegno del circuito | `common/` |
 | `common/` | ciò che serve a tutte le pagine | nient’altro |
 
@@ -63,6 +64,15 @@ Lingue (`i18n.mjs`, `texts-en.mjs`), elementi della pagina (`dom.mjs`), numeri s
 | `index.mjs` | i nomi con cui le lezioni richiamano le figure, ciascuna caricata quando serve |
 | `foundations/`, `phenomena/`, `mathematics/`, `circuits/`, `hidden/` | le figure dei moduli da 0 a 4, una per file |
 | `periods/`, `search/`, `protocols/`, `lattices/` | le figure dei moduli da 5 a 8 |
+| `concepts/` | le figure che compaiono soltanto nel glossario, raccolte per argomento |
+
+### `glossary/`
+
+| File | Contenuto |
+|---|---|
+| `read.mjs` | dal testo del glossario alle voci; ordine alfabetico, ricerca senza accenti |
+| `entry.mjs` | una voce: definizione, rinvii, figura o circuito, preparati quando chi legge si avvicina |
+| `glossary.mjs` | la pagina: tre elenchi, ricerca, moduli, lettere, indirizzi |
 
 ### `lab/`
 

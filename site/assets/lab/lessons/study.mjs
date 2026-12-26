@@ -12,6 +12,7 @@ import { explained } from './notes.mjs';
 import { readLesson } from './read.mjs';
 
 const CONTENT = new URL(`../../../content/${LANG}/`, import.meta.url);
+const GLOSSARY = both('glossario.html', 'glossary.html');
 const SHOWN = 8; // results listed under an example
 async function load(path) {
   const answer = await fetch(new URL(path, CONTENT));
@@ -50,16 +51,6 @@ const expectedList = expected =>
     expected.length > SHOWN ? el('li', {}, '…') : null,
   );
 
-/** A figure takes its place when its module has arrived; the caption is there at once. */
-function figure({ name, text }) {
-  const place = el('figure', { class: 'figure waiting' }, el('figcaption', {}, text));
-  figureNode(name, text).then(
-    node => place.replaceWith(node),
-    () => place.classList.remove('waiting'),
-  );
-  return place;
-}
-
 export class Study {
   /**
    * host and examples: the two panels. address(lesson): tells the page what is open. openProgram, openExperiment,
@@ -69,6 +60,8 @@ export class Study {
     Object.assign(this, parts);
     this.lessons = [];
     this.drawn = 0;
+    this.figures = [];
+    this.glossary = null;
   }
   async index() {
     try {
@@ -111,26 +104,29 @@ export class Study {
         { class: 'aside' },
         it`Le lezioni seguono un ordine progressivo, e ciascuna si può leggere anche separatamente. Gli esempi si aprono nell’editor, dove è possibile eseguirli una porta alla volta.`,
       ),
-      module.pdf
-        ? el(
-            'p',
-            { class: 'aside' },
-            external(module.pdf, it`Slide del modulo (PDF)`),
-            ' · ',
-            external(COURSE, it`Pagina del corso`),
-          )
-        : '',
+      el(
+        'p',
+        { class: 'aside' },
+        el('a', { href: GLOSSARY }, it`Glossario e indici`),
+        module.pdf && [
+          ' · ',
+          external(module.pdf, it`Slide del modulo (PDF)`),
+          ' · ',
+          external(COURSE, it`Pagina del corso`),
+        ],
+      ),
     );
     this.host.scrollTop = 0;
   }
-  /** Opens a lesson by the name of its file, with or without the extension. */
-  async open(file, focus = true) {
+  /** Opens a lesson by the name of its file, with or without the extension, at the beginning or at a section. */
+  async open(file, focus = true, section = null) {
     const { module, lessons } = this;
     const place = lessons.findIndex(one => one.file === file || one.file === file + '.md');
     if (place < 0) return;
     const lesson = lessons[place];
     this.address(lesson);
     this.openExercise(null);
+    this.figures = [];
     let blocks;
     try {
       ({ blocks } = readLesson(await load(`lessons/${module.number}/${lesson.file}`)));
@@ -174,6 +170,7 @@ export class Study {
         blocks.map(block => this.block(block)),
       ),
       this.sources(lesson),
+      this.terms(lesson),
       this.onward(place),
     );
     this.host.scrollTop = 0;
@@ -183,6 +180,34 @@ export class Study {
     const experiment = blocks.find(one => one.kind === 'experiment');
     if (first) this.openProgram(first.text);
     else if (experiment) await this.openExperiment(experiment.name, false);
+    if (section) await this.reach(section);
+  }
+  /** Goes to a section when the figures before it have taken their place. */
+  async reach(section) {
+    const title = [...this.host.querySelectorAll('.prose > h3')].find(({ id }) => id === section);
+    if (!title) return;
+    await Promise.all(this.figures);
+    title.tabIndex = -1;
+    title.scrollIntoView();
+    title.focus({ preventScroll: true });
+  }
+  /** The entries of the glossary that this lesson defines; without the index the lesson is complete anyway. */
+  terms({ file }) {
+    const place = el('section', { class: 'sources', hidden: true }, el('h3', {}, it`Termini nel glossario`));
+    const name = `${this.module.number}/${file.replace('.md', '')}`;
+    const show = text => {
+      const defined = JSON.parse(text).terms.filter(({ places }) =>
+        places.some(([lesson, , main]) => main && lesson === name),
+      );
+      const items = defined.map(({ id, title }) =>
+        el('li', {}, el('a', { href: `${GLOSSARY}#${id}` }, title)),
+      );
+      place.append(el('ul', { class: 'terms' }, items));
+      place.hidden = !items.length;
+    };
+    this.glossary ??= load('glossario.json');
+    this.glossary.then(show, () => place.remove());
+    return place;
   }
   /** The text alone, on the whole width of the page, for the study of a lesson. */
   readingButton() {
@@ -225,9 +250,20 @@ export class Study {
     if (block.kind === 'title') return el('h3', { id: block.id }, block.text);
     if (block.kind === 'example') return this.example(block);
     if (block.kind === 'exercise') return this.exercise(block);
-    if (block.kind === 'figure') return figure(block);
+    if (block.kind === 'figure') return this.figure(block);
     const open = () => this.openExperiment(block.name, true);
     return el('p', { class: 'tools' }, button(it`Apri l’esperimento`, open, { class: 'primary' }));
+  }
+  /** A figure takes its place when its module has arrived; the caption is there at once. */
+  figure({ name, text }) {
+    const place = el('figure', { class: 'figure waiting' }, el('figcaption', {}, text));
+    this.figures.push(
+      figureNode(name, text).then(
+        node => place.replaceWith(node),
+        () => place.classList.remove('waiting'),
+      ),
+    );
+    return place;
   }
   example({ text, expected, view }) {
     const drawing = drawCircuit(compile(text), { compact: true }).node;

@@ -68,7 +68,7 @@ const shape = text =>
 
 test('lezioni, esempi e guida in inglese hanno la struttura di quelli italiani', () => {
   assert.deepEqual(files('content/en/'), TEXTS.map(twin));
-  for (const name of TEXTS.filter(name => !name.endsWith('guida.md'))) {
+  for (const name of TEXTS.filter(name => !/(?:guida|glossario)\.md$/.test(name))) {
     const [here, there] = [name, twin(name)].map(one => readLesson(read(one)));
     for (const key of ['simbolo', 'slide']) assert.equal(there[key], here[key], name);
     const compare = (a, b) => {
@@ -98,13 +98,20 @@ test('lezioni, esempi e guida in inglese hanno la struttura di quelli italiani',
 });
 test('nelle pagine in inglese non resta testo italiano', () => {
   const left = [];
-  for (const name of [...files('content/en/'), 'en/index.html', 'en/lab.html', 'en/credits.html'])
+  for (const name of [
+    ...files('content/en/'),
+    'en/index.html',
+    'en/lab.html',
+    'en/credits.html',
+    'en/glossary.html',
+  ])
     read(name)
       .split('\n')
       .forEach((line, i) => {
         const text = line
           .replace(/^(?:titolo|obiettivo|simbolo|slide|fonti): /, '')
           .replace(/^```.*/, '')
+          .replace(/^(?:rinvii|vedi): .*| \{#[\w-]+\}$/g, '')
           .replace(/<a class="tongue".*|“Quantum e post-quantum computing”|Università degli Studi/g, '')
           .replace(/<[^>]*>/g, ' ');
         if (ITALIAN.test(text) || /[«»—]|[A-Za-z][àèìòù](?!\p{L})/u.test(text))

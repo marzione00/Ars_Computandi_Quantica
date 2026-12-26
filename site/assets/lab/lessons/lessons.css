@@ -270,6 +270,17 @@
   margin-top: 6px;
   padding-left: 1.3em;
 }
+.sources .terms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 20px;
+  padding: 0;
+  list-style: none;
+}
+.sources .terms a {
+  display: inline-block;
+  padding: 4px 0;
+}
 .onward {
   margin-top: 22px;
   min-height: 50px;

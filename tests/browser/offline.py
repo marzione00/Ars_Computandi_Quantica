@@ -45,6 +45,7 @@ def main():
                 ('lab.html?modulo=8&esperimento=reticolo', '.experiment'),
                 ('en/lab.html?module=4', '.lesson-list'),
                 ('crediti.html', '.licence'),
+                ('glossario.html#bloch', '#bloch .scene'),
             ):
                 page.goto(base + address)
                 expect(page.locator(selector).first).to_be_visible()

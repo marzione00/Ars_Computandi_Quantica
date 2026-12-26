@@ -4,6 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync } from 'node:fs';
 import { SITE, read } from '../support/files.mjs';
+import { readGlossary } from '../../site/assets/glossary/read.mjs';
 import { explained, fit, rows } from '../../site/assets/lab/lessons/notes.mjs';
 
 const PROGRAM =
@@ -55,24 +56,26 @@ test('le misure conservano l’ordine delle cifre', () => {
 });
 for (const language of ['it', 'en'])
   test(`${language}: ogni programma è spiegato, nell’insieme e riga per riga`, () => {
-    let programs = 0;
+    const programs = readGlossary(read(`content/${language}/glossario.md`))
+      .filter(({ program }) => program)
+      .map(({ id, program }) => [`glossario#${id}`, program.trimEnd()]);
     for (const folder of ['lessons', 'examples']) {
       const place = `content/${language}/${folder}/`;
       for (const file of readdirSync(new URL(place, SITE), { recursive: true }).filter(name =>
         name.endsWith('.md'),
       ))
-        for (const [, code] of read(place + file).matchAll(/^```esempio[^\n]*\n([^]*?)\n```$/gm)) {
-          const where = `${place}${file}: ${code.split('\n')[0]}`;
-          programs++;
-          const parts = explained(code);
-          assert.ok(
-            parts[0].notes.length && !parts[0].code.length,
-            where + ': manca la spiegazione del programma',
-          );
-          assert.deepEqual(unexplained(code), [], where);
-          for (const { notes } of parts)
-            assert.ok(notes.join(' ').length <= 320, where + ': un commento è troppo lungo');
-        }
+        for (const [, code] of read(place + file).matchAll(/^```esempio[^\n]*\n([^]*?)\n```$/gm))
+          programs.push([`${place}${file}: ${code.split('\n')[0]}`, code]);
     }
-    assert.ok(programs >= 52, `${programs} programmi`);
+    for (const [where, code] of programs) {
+      const parts = explained(code);
+      assert.ok(
+        parts[0].notes.length && !parts[0].code.length,
+        where + ': manca la spiegazione del programma',
+      );
+      assert.deepEqual(unexplained(code), [], where);
+      for (const { notes } of parts)
+        assert.ok(notes.join(' ').length <= 320, where + ': un commento è troppo lungo');
+    }
+    assert.ok(programs.length >= 72, `${programs.length} programmi`);
   });

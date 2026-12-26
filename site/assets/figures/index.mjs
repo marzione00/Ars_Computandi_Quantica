@@ -57,10 +57,39 @@ const FIGURES = {
   reticolo: () => import('./lattices/bases.mjs').then(module => module.figure()),
   quadrante: () => import('./lattices/clock.mjs').then(module => module.figure()),
   storia: () => import('./foundations/history.mjs').then(module => module.figure()),
+  // The glossary
+  percorsi: () => import('./concepts/computation.mjs').then(module => module.paths()),
+  riduzione: () => import('./concepts/computation.mjs').then(module => module.reduction()),
+  maggioranza: () => import('./concepts/computation.mjs').then(module => module.majority()),
+  potenze: () => import('./concepts/computation.mjs').then(module => module.oneWay()),
+  ampiezza: () => import('./concepts/qubits.mjs').then(module => module.amplitude()),
+  bit: () => import('./concepts/qubits.mjs').then(module => module.bit()),
+  fasi: () => import('./concepts/qubits.mjs').then(module => module.phases()),
+  lettura: () => import('./concepts/qubits.mjs').then(module => module.reading()),
+  tempi: () => import('./concepts/qubits.mjs').then(module => module.times()),
+  impulso: () => import('./concepts/qubits.mjs').then(module => module.pulse()),
+  ioni: () => import('./concepts/qubits.mjs').then(module => module.ions()),
+  braket: () => import('./concepts/vectors.mjs').then(module => module.product()),
+  basi: () => import('./concepts/vectors.mjs').then(module => module.bases()),
+  distinguere: () => import('./concepts/vectors.mjs').then(module => module.overlap()),
+  autovettori: () => import('./concepts/vectors.mjs').then(module => module.eigenvectors()),
+  disuguaglianza: () => import('./concepts/vectors.mjs').then(module => module.inequality()),
+  misto: () => import('./concepts/vectors.mjs').then(module => module.mixed()),
+  orologio: () => import('./concepts/procedures.mjs').then(module => module.ring()),
+  amplifica: () => import('./concepts/procedures.mjs').then(module => module.amplified()),
+  vantaggio: () => import('./concepts/procedures.mjs').then(module => module.advantage()),
+  copia: () => import('./concepts/protection.mjs').then(module => module.copy()),
+  quartetto: () => import('./concepts/protection.mjs').then(module => module.quartet()),
+  superficie: () => import('./concepts/protection.mjs').then(module => module.surface()),
+  soglia: () => import('./concepts/protection.mjs').then(module => module.threshold()),
+  chiavi: () => import('./concepts/protection.mjs').then(module => module.keys()),
+  margine: () => import('./concepts/lattices.mjs').then(module => module.margin()),
+  accorcia: () => import('./concepts/lattices.mjs').then(module => module.shorter()),
+  matrici: () => import('./concepts/lattices.mjs').then(module => module.matrices()),
 };
 export const NAMES = Object.keys(FIGURES);
 
-/** The node of a figure, with the caption written by the lesson. */
-export async function figureNode(name, caption) {
-  return new Player(await FIGURES[name](), caption).node;
+/** The node of a figure, with the caption written by the lesson; it opens at the given moment, counted from 0. */
+export async function figureNode(name, caption, moment) {
+  return new Player(await FIGURES[name](), caption, moment).node;
 }

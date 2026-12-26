@@ -129,6 +129,270 @@ export default {
     'The CNOT gate flips the second qubit only in the term in which the first is 1: the amplitude of 10 passes to 11. The two qubits are now entangled.',
   'La misura del primo qubit estrae un esito, qui 1, e lascia il solo termine 11: il valore del secondo qubit è determinato.':
     'The measurement of the first qubit draws an outcome, here 1, and leaves only the term 11: the value of the second qubit is determined.',
+  // figures/concepts/computation.mjs
+  'I quattro cammini di un calcolo in due passi, che conducono a due conclusioni':
+    'The four paths of a computation in two steps, which lead to two conclusions',
+  'Macchina non deterministica: una conclusione è raggiunta quando esiste almeno un cammino che vi conduce, e qui lo sono entrambe.':
+    'Nondeterministic machine: a conclusion is reached when at least one path leads to it, and here both are.',
+  'Macchina probabilistica: ogni cammino ha probabilità 1/4, e i contributi si sommano. Le due conclusioni hanno probabilità {0} ciascuna.':
+    'Probabilistic machine: every path has probability 1/4, and the contributions are added. The two conclusions have probability {0} each.',
+  'Macchina quantistica: si sommano le ampiezze, e una delle quattro, in rosso, è negativa. I due contributi alla conclusione 1 si elidono, e la conclusione 0 è certa.':
+    'Quantum machine: the amplitudes are added, and one of the four, in red, is negative. The two contributions to conclusion 1 cancel, and conclusion 0 is certain.',
+  sì: 'yes',
+  'Una riduzione: la domanda di un problema viene tradotta in una domanda di un altro':
+    'A reduction: the question of one problem is translated into a question of another',
+  Traduttore: 'Translator',
+  'Solutore di B': 'Solver of B',
+  'domanda di A': 'question of A',
+  'domanda di B': 'question of B',
+  risposta: 'answer',
+  'Si vuole rispondere a una domanda del problema A disponendo soltanto di un procedimento per il problema B.':
+    'A question of problem A must be answered, and only a procedure for problem B is available.',
+  'Il traduttore trasforma la domanda in una del problema B che ha la stessa risposta.':
+    'The translator transforms the question into one of problem B that has the same answer.',
+  'Il solutore di B risponde, e la risposta vale anche per A. Se è noto che A non ha soluzione efficiente, e il traduttore è efficiente, non può averne neppure B.':
+    'The solver of B answers, and the answer also holds for A. If A is known to have no efficient solution, and the translator is efficient, B cannot have one either.',
+  'La probabilità di errore della maggioranza al crescere delle ripetizioni':
+    'The error probability of the majority as the repetitions increase',
+  'Un procedimento probabilistico sbaglia con probabilità 1/3, qui {0}.':
+    'A probabilistic procedure is wrong with probability 1/3, here {0}.',
+  'Ripetendolo tre volte e adottando la risposta più frequente l’errore scende a {0}.':
+    'By repeating it three times and adopting the most frequent answer the error falls to {0}.',
+  'Con 41 ripetizioni è {0}. La diminuzione è esponenziale, e il valore iniziale di 1/3 è quindi convenzionale.':
+    'With 41 repetitions it is {0}. The decrease is exponential, and the initial value of 1/3 is therefore conventional.',
+  'I resti delle potenze di 3 modulo 17, un esponente dopo l’altro':
+    'The remainders of the powers of 3 modulo 17, one exponent after the other',
+  'L’altezza di ogni colonna è il resto di 3ˣ nella divisione per 17. I resti compaiono tutti una volta, senza un ordine riconoscibile.':
+    'The height of each column is the remainder of 3ˣ in the division by 17. Every remainder appears once, without a recognisable order.',
+  'Nel verso diretto il calcolo è rapido: per x = {0} bastano poche moltiplicazioni e si trova {1}.':
+    'In the direct sense the calculation is quick: for x = {0} a few multiplications are enough, and the result is {1}.',
+  'Nel verso opposto, dato {0}, si chiede l’esponente. Qui si esaminano le potenze una dopo l’altra; con numeri di centinaia di cifre nessun procedimento classico conosciuto è efficiente.':
+    'In the opposite sense, given {0}, the exponent is required. Here the powers are examined one after the other; with numbers of hundreds of digits no known classical procedure is efficient.',
+  // figures/concepts/lattices.mjs
+  'Il numero di prove necessarie contro una chiave simmetrica, come esponente di 2':
+    'The number of trials needed against a symmetric key, as an exponent of 2',
+  'Una ricerca classica esamina tutte le chiavi: con n bit occorrono fino a 2ⁿ prove.':
+    'A classical search examines all the keys: with n bits up to 2ⁿ trials are needed.',
+  'L’algoritmo di Grover dimezza l’esponente. Una chiave di 256 bit conserva un margine di 128, le cui prove vanno inoltre eseguite una dopo l’altra.':
+    'Grover’s algorithm halves the exponent. A key of 256 bits keeps a margin of 128, whose trials must moreover be performed one after the other.',
+  'Una base di un reticolo che si accorcia sottraendo multipli di un vettore dall’altro':
+    'A basis of a lattice that becomes shorter as multiples of one vector are subtracted from the other',
+  'I due vettori sono lunghi {0} e {1}, e quasi paralleli.':
+    'The two vectors have lengths {0} and {1}, and are almost parallel.',
+  'Dal più lungo si sottrae il multiplo intero dell’altro che lo accorcia di più, qui il doppio: la sua lunghezza diventa {0}, e il reticolo resta lo stesso.':
+    'From the longer one the integer multiple of the other that shortens it most is subtracted, here twice the other: its length becomes {0}, and the lattice remains the same.',
+  'Ora si accorcia l’altro vettore, fino a {0}. Nessuna sottrazione migliora più il risultato, e in due dimensioni la base trovata è la più corta.':
+    'Now the other vector is shortened, down to {0}. No further subtraction improves the result, and in two dimensions the basis found is the shortest.',
+  'La chiave di ML-KEM: una matrice pubblica, un segreto, un errore e il loro risultato':
+    'The key of ML-KEM: a public matrix, a secret, an error and their result',
+  'La matrice A è pubblica e casuale. Nella versione ML-KEM-768 ha tre righe e tre colonne, e ogni casella è un polinomio con 256 coefficienti modulo 3329.':
+    'The matrix A is public and random. In the version ML-KEM-768 it has three rows and three columns, and each cell is a polynomial with 256 coefficients modulo 3329.',
+  'Il segreto s e l’errore e contengono coefficienti molto piccoli, e restano nascosti.':
+    'The secret s and the error e contain very small coefficients, and remain hidden.',
+  'Il risultato b si pubblica insieme ad A. Ricavarne s è un problema di equazioni con errori, con una struttura che permette di abbreviare le chiavi.':
+    'The result b is published together with A. Obtaining s from it is a problem of equations with errors, with a structure that makes the keys shorter.',
+  // figures/concepts/procedures.mjs
+  'I numeri modulo 15 su una circonferenza e le potenze successive di 2':
+    'The numbers modulo 15 on a circle and the successive powers of 2',
+  'Nell’aritmetica modulo 15 contano i soli resti, da 0 a 14: dopo il 14 si ricomincia da 0. Si parte da 1 e si moltiplica ripetutamente per 2.':
+    'In arithmetic modulo 15 only the remainders count, from 0 to 14: after 14 one starts again from 0. The start is 1, which is repeatedly multiplied by 2.',
+  'Le prime potenze sono 2, 4 e 8.': 'The first powers are 2, 4 and 8.',
+  'Il doppio di 8 è 16, che ha resto 1: il ciclo si chiude dopo {0} moltiplicazioni, e {1} è l’ordine di 2 modulo 15.':
+    'Twice 8 is 16, which has remainder 1: the cycle closes after {0} multiplications, and {1} is the order of 2 modulo 15.',
+  'L’angolo dello stato e la probabilità di successo durante l’amplificazione di ampiezza':
+    'The angle of the state and the probability of success during amplitude amplification',
+  successo: 'success',
+  'Un procedimento ha successo con probabilità {0}: lo stato forma con la direzione degli insuccessi |A⟩ un angolo di {1}.':
+    'A procedure succeeds with probability {0}: the state forms an angle of {1} with the direction of the failures |A⟩.',
+  'Un’iterazione triplica l’angolo, {0}, e la probabilità sale a {1}.':
+    'One iteration triples the angle, {0}, and the probability rises to {1}.',
+  'Una seconda lo porta a {0}, quasi sulla direzione dei successi |B⟩: la probabilità è {1}.':
+    'A second one brings it to {0}, almost on the direction of the successes |B⟩: the probability is {1}.',
+  'Le interrogazioni necessarie al problema di Simon, con un procedimento classico e con quello quantistico':
+    'The queries needed for Simon’s problem, with a classical procedure and with the quantum one',
+  Classico: 'Classical',
+  Quantistico: 'Quantum',
+  'Con stringhe di 4 bit i due procedimenti si equivalgono: circa 4 interrogazioni ciascuno, a meno di fattori costanti.':
+    'With strings of 4 bits the two procedures are equivalent: about 4 queries each, up to constant factors.',
+  'Con 8 bit il procedimento classico ne richiede circa {0}, quello quantistico circa {1}.':
+    'With 8 bits the classical procedure requires about {0}, the quantum one about {1}.',
+  'Con 12 bit sono circa {0} e {1}: la prima quantità raddoppia ogni due bit, la seconda cresce in proporzione.':
+    'With 12 bits they are about {0} and {1}: the first quantity doubles every two bits, the second grows in proportion.',
+  // figures/concepts/protection.mjs
+  'Le ampiezze di due qubit dopo un tentativo di copia con la porta CNOT':
+    'The amplitudes of two qubits after an attempt to copy with the gate CNOT',
+  'Lo stato |0⟩ viene copiato: l’uscita è |00⟩, cioè due qubit uguali.':
+    'The state |0⟩ is copied: the output is |00⟩, that is, two equal qubits.',
+  'Anche |1⟩ viene copiato, e l’uscita è |11⟩.': '|1⟩ is copied as well, and the output is |11⟩.',
+  'Con |+⟩ in ingresso la stessa porta produce una coppia di Bell, le cui ampiezze sono diverse da zero soltanto in 00 e in 11.':
+    'With |+⟩ as input the same gate produces a Bell pair, whose amplitudes are different from zero only at 00 and at 11.',
+  'Due copie di |+⟩ avrebbero invece quattro ampiezze uguali a 1/2. Lo stato ottenuto coincide con quello voluto con probabilità {0}.':
+    'Two copies of |+⟩ would instead have four amplitudes equal to 1/2. The state obtained coincides with the desired one with probability {0}.',
+  'Le ampiezze dei quattro stati di Bell': 'The amplitudes of the four Bell states',
+  'Ampiezza +1/√2': 'Amplitude +1/√2',
+  'Ampiezza −1/√2': 'Amplitude −1/√2',
+  'Il primo stato si prepara con una porta H e una CNOT: i due qubit danno sempre esiti uguali.':
+    'The first state is prepared with a gate H and a CNOT: the two qubits always give equal outcomes.',
+  'Una porta Z sul primo qubit cambia il segno del termine 11. Le probabilità restano le stesse, lo stato è ortogonale al precedente.':
+    'A gate Z on the first qubit changes the sign of the term 11. The probabilities remain the same, the state is orthogonal to the previous one.',
+  'Una porta X sul primo qubit scambia i termini: gli esiti sono sempre diversi.':
+    'A gate X on the first qubit exchanges the terms: the outcomes are always different.',
+  'Applicandole entrambe si ottiene il quarto stato. I quattro sono ortogonali fra loro, e una misura congiunta li distingue con certezza.':
+    'Applying both gives the fourth state. The four are orthogonal to each other, and a joint measurement distinguishes them with certainty.',
+  'Il codice di superficie di distanza 3, con i qubit dei dati e i controlli':
+    'The surface code of distance 3, with the data qubits and the checks',
+  'Controllo di tipo X': 'Check of type X',
+  'Controllo di tipo Z': 'Check of type Z',
+  'Errore e controlli violati': 'Error and violated checks',
+  'I nove qubit dei dati occupano i vertici di una griglia. Ogni controllo riguarda soltanto i qubit vicini, quattro all’interno e due sui lati.':
+    'The nine data qubits occupy the vertices of a grid. Each check concerns only the neighbouring qubits, four inside and two on the sides.',
+  'Un errore X sul qubit centrale viola i due controlli di tipo Z che lo contengono.':
+    'An error X on the central qubit violates the two checks of type Z that contain it.',
+  'Sull’angolo ne viola uno solo. Il decodificatore riceve la posizione dei controlli violati e ne deduce l’errore più probabile.':
+    'On the corner it violates only one. The decoder receives the position of the violated checks and deduces the most probable error.',
+  'L’errore logico al crescere della distanza del codice, sotto e sopra la soglia':
+    'The logical error as the distance of the code increases, below and above the threshold',
+  'L’errore di ogni porta è due terzi della soglia. Passando da distanza {0} a {1} l’errore logico si riduce a ogni aumento dello stesso fattore, 1,5.':
+    'The error of each gate is two thirds of the threshold. Passing from distance {0} to {1} the logical error is reduced at each increase by the same factor, 1.5.',
+  'L’errore di ogni porta supera la soglia di un quarto: aggiungere qubit peggiora il risultato. Le altezze seguono la legge approssimata p elevato a (d + 1)/2, con p misurato in soglie.':
+    'The error of each gate exceeds the threshold by a quarter: adding qubits makes the result worse. The heights follow the approximate law p raised to (d + 1)/2, with p measured in thresholds.',
+  'Un messaggio cifrato con la chiave pubblica di Bob e decifrato con quella privata':
+    'A message encrypted with Bob’s public key and decrypted with the private one',
+  'Linea intercettata': 'Intercepted line',
+  'Chiave privata': 'Private key',
+  'Bob genera due chiavi legate fra loro. Quella privata resta presso di lui.':
+    'Bob generates two keys tied to each other. The private one stays with him.',
+  'La chiave pubblica viaggia allo scoperto, e chiunque la può leggere.':
+    'The public key travels in the open, and anyone can read it.',
+  'Alice la usa per cifrare. Chi intercetta il cifrato e la chiave pubblica dovrebbe invertire una funzione unidirezionale.':
+    'Alice uses it to encrypt. Whoever intercepts the ciphertext and the public key would have to invert a one-way function.',
+  'Bob decifra con la chiave privata, che rende facile l’inversione.':
+    'Bob decrypts with the private key, which makes the inversion easy.',
+  'chiave pubblica': 'public key',
+  cifrato: 'ciphertext',
+  messaggio: 'message',
+  // figures/concepts/qubits.mjs
+  'Un’ampiezza come freccia nel piano complesso, con la probabilità che ne deriva':
+    'An amplitude as an arrow in the complex plane, with the probability that follows from it',
+  reale: 'real',
+  probabilità: 'probability',
+  'L’ampiezza è un numero complesso, rappresentato da una freccia di lunghezza {0} e direzione {1}. Il quadrato della lunghezza, {2}, è la probabilità.':
+    'The amplitude is a complex number, represented by an arrow of length {0} and direction {1}. The square of the length, {2}, is the probability.',
+  'La fase cambia da {0} a {1}: la freccia ruota, la lunghezza e la probabilità restano le stesse.':
+    'The phase changes from {0} to {1}: the arrow turns, the length and the probability remain the same.',
+  'Se la lunghezza si riduce a {0} la probabilità scende a {1}.':
+    'If the length is reduced to {0} the probability falls to {1}.',
+  'Un bit con le sue due posizioni accanto a un qubit con le sue ampiezze':
+    'A bit with its two positions beside a qubit with its amplitudes',
+  'Un bit occupa una di due posizioni. Il qubit possiede due stati corrispondenti, |0⟩ e |1⟩, rappresentati da due direzioni perpendicolari.':
+    'A bit occupies one of two positions. The qubit has two corresponding states, |0⟩ and |1⟩, represented by two perpendicular directions.',
+  'Il bit passa da 0 a 1 scambiando posizione, il qubit con una rotazione di un quarto di giro.':
+    'The bit passes from 0 to 1 by changing position, the qubit by a rotation of a quarter turn.',
+  'Il qubit ammette anche ogni direzione intermedia: qui le ampiezze sono 3/5 e 4/5, e una lettura restituisce 1 con probabilità {0}. Il bit non ha posizioni corrispondenti.':
+    'The qubit also admits every intermediate direction: here the amplitudes are 3/5 and 4/5, and a reading returns 1 with probability {0}. The bit has no corresponding positions.',
+  'Le frecce delle due ampiezze di un qubit, e la probabilità dell’esito 0 dopo la porta H':
+    'The arrows of the two amplitudes of a qubit, and the probability of the outcome 0 after the gate H',
+  'esito 0 dopo H': 'outcome 0 after H',
+  'Le due ampiezze hanno la stessa lunghezza e la stessa fase: dopo una porta H l’esito 0 è certo.':
+    'The two amplitudes have the same length and the same phase: after a gate H the outcome 0 is certain.',
+  'Una fase globale ruota insieme le due frecce. Il loro angolo reciproco non cambia, e con esso nessuna probabilità.':
+    'A global phase turns the two arrows together. The angle between them does not change, and with it no probability.',
+  'Una fase relativa ruota una sola freccia: ora le due sono opposte, e dopo la porta H l’esito 0 è impossibile.':
+    'A relative phase turns only one arrow: now the two are opposite, and after the gate H the outcome 0 is impossible.',
+  'Uno stato nel piano di |0⟩ e |1⟩ prima e dopo una lettura':
+    'A state in the plane of |0⟩ and |1⟩ before and after a reading',
+  'esito 0': 'outcome 0',
+  'esito 1': 'outcome 1',
+  'Con ampiezze 3/5 e 4/5 la lettura dà 0 con probabilità {0} e 1 con probabilità {1}. Quale dei due si presenterà è impossibile da prevedere.':
+    'With amplitudes 3/5 and 4/5 the reading gives 0 with probability {0} and 1 with probability {1}. Which of the two will occur is impossible to predict.',
+  'La lettura ha dato 1, e lo stato è diventato |1⟩. Le ampiezze precedenti non si possono più ricavare.':
+    'The reading has given 1, and the state has become |1⟩. The previous amplitudes can no longer be obtained.',
+  'Una seconda lettura immediata conferma l’esito: lo stato è già |1⟩.':
+    'A second immediate reading confirms the outcome: the state is already |1⟩.',
+  'La perdita di energia e la perdita di fase di un qubit nel tempo':
+    'The loss of energy and the loss of phase of a qubit over time',
+  'Energia, T₁': 'Energy, T₁',
+  'Fase, T₂': 'Phase, T₂',
+  'Dopo {0} microsecondi il qubit è ancora in |1⟩ con probabilità {1}, e il contrasto dell’interferenza è {2}.':
+    'After {0} microseconds the qubit is still in |1⟩ with probability {1}, and the contrast of the interference is {2}.',
+  'Due qubit partono al tempo 0: uno nello stato |1⟩, l’altro in una sovrapposizione. I valori T₁ = {0} e T₂ = {1} microsecondi sono di esempio.':
+    'Two qubits start at time 0: one in the state |1⟩, the other in a superposition. The values T₁ = {0} and T₂ = {1} microseconds are an example.',
+  'La probabilità del livello superiore in funzione della durata di un impulso':
+    'The probability of the upper level as a function of the duration of a pulse',
+  'Il qubit si trova nel livello inferiore, |0⟩, e l’impulso comincia ad agire.':
+    'The qubit is in the lower level, |0⟩, and the pulse begins to act.',
+  'Un impulso con Ωt = π/2 porta la probabilità di |1⟩ al {0}: è una sovrapposizione con ampiezze di uguale modulo.':
+    'A pulse with Ωt = π/2 brings the probability of |1⟩ to {0}: it is a superposition with amplitudes of equal modulus.',
+  'Prolungato fino a π, l’impulso inverte il qubit, come la porta X.':
+    'Prolonged up to π, the pulse inverts the qubit, like the gate X.',
+  'Con 2π il qubit è tornato al livello inferiore: la durata dell’impulso determina quale porta venga eseguita.':
+    'With 2π the qubit is back in the lower level: the duration of the pulse determines which gate is performed.',
+  'Una fila di ioni sospesi fra gli elettrodi di una trappola':
+    'A row of ions suspended between the electrodes of a trap',
+  Elettrodo: 'Electrode',
+  Laser: 'Laser',
+  'I campi elettrici tengono sospesi nel vuoto alcuni ioni, che si respingono e si dispongono in fila. Due livelli interni di ciascuno rappresentano 0 e 1.':
+    'The electric fields keep a few ions suspended in a vacuum; they repel each other and arrange themselves in a row. Two internal levels of each represent 0 and 1.',
+  'Un impulso laser diretto su un solo ione ne ruota lo stato: è una porta su un qubit.':
+    'A laser pulse aimed at a single ion turns its state: it is a gate on one qubit.',
+  'Due impulsi su ioni diversi ne accoppiano gli stati attraverso la vibrazione comune della fila, e realizzano una porta su due qubit.':
+    'Two pulses on different ions couple their states through the common vibration of the row, and realize a gate on two qubits.',
+  // figures/concepts/vectors.mjs
+  'Il bra di uno stato moltiplicato per il suo ket, componente per componente':
+    'The bra of a state multiplied by its ket, component by component',
+  'Il ket è la colonna delle ampiezze, qui 3/5 e 4i/5.':
+    'The ket is the column of the amplitudes, here 3/5 and 4i/5.',
+  'Il bra è la riga delle ampiezze coniugate: il segno della parte immaginaria si inverte.':
+    'The bra is the row of the conjugate amplitudes: the sign of the imaginary part is inverted.',
+  'Ogni elemento della riga si moltiplica per quello corrispondente della colonna: 9/25 e, poiché −4i per 4i è 16, 16/25.':
+    'Each element of the row is multiplied by the corresponding one of the column: 9/25 and, since −4i times 4i is 16, 16/25.',
+  'La somma dei due prodotti è 1. Per qualunque stato il prodotto ⟨ψ|ψ⟩ è la somma delle probabilità.':
+    'The sum of the two products is 1. For any state the product ⟨ψ|ψ⟩ is the sum of the probabilities.',
+  'Lo stesso stato proiettato sugli assi di due basi': 'The same state projected on the axes of two bases',
+  primo: 'first',
+  secondo: 'second',
+  'Lo stato ha ampiezze 3/5 e 4/5. Nella base di |0⟩ e |1⟩ le sue proiezioni danno le probabilità {0} e {1}.':
+    'The state has amplitudes 3/5 and 4/5. In the basis of |0⟩ and |1⟩ its projections give the probabilities {0} and {1}.',
+  'Nella base di |+⟩ e |−⟩ la stessa freccia dà {0} e {1}. Lo stato è rimasto fermo, ed è cambiata la domanda.':
+    'In the basis of |+⟩ and |−⟩ the same arrow gives {0} and {1}. The state has stayed still, and the question has changed.',
+  'Due stati nel piano delle ampiezze, il loro prodotto scalare e la possibilità di distinguerli':
+    'Two states in the plane of the amplitudes, their scalar product and the possibility of distinguishing them',
+  prodotto: 'product',
+  riconoscerli: 'recognising them',
+  'I due stati sono perpendicolari: il prodotto scalare è 0, e una misura li distingue con certezza.':
+    'The two states are perpendicular: the scalar product is 0, and a measurement distinguishes them with certainty.',
+  'Con un angolo di 45° il prodotto è {0}, e la migliore misura riconosce lo stato preparato con probabilità {1}.':
+    'With an angle of 45° the product is {0}, and the best measurement recognises the prepared state with probability {1}.',
+  'Con un angolo di 10° il prodotto è {0}. La probabilità è {1}, vicina a quella di una risposta a caso.':
+    'With an angle of 10° the product is {0}. The probability is {1}, close to that of a random answer.',
+  'Quattro stati nel piano delle ampiezze e le loro immagini attraverso la porta X':
+    'Four states in the plane of the amplitudes and their images through the gate X',
+  Stato: 'State',
+  'Immagine attraverso X': 'Image through X',
+  'La porta X trasforma |0⟩ in |1⟩: l’immagine ha un’altra direzione, e |0⟩ non è un autovettore.':
+    'The gate X transforms |0⟩ into |1⟩: the image has another direction, and |0⟩ is not an eigenvector.',
+  'Uno stato a 20° viene portato a 70°. Per quasi tutte le direzioni l’immagine è diversa dallo stato.':
+    'A state at 20° is brought to 70°. For almost all directions the image differs from the state.',
+  'Lo stato |+⟩, a 45°, coincide con la propria immagine: è un autovettore, con autovalore +1.':
+    'The state |+⟩, at 45°, coincides with its own image: it is an eigenvector, with eigenvalue +1.',
+  'Lo stato |−⟩ viene rovesciato e conserva la propria retta: è un autovettore, con autovalore −1.':
+    'The state |−⟩ is reversed and keeps its own line: it is an eigenvector, with eigenvalue −1.',
+  'I quattro termini della disuguaglianza di Bell e la loro somma':
+    'The four terms of Bell’s inequality and their sum',
+  'Limite classico, 2': 'Classical limit, 2',
+  'Se le quattro grandezze hanno valori fissati in anticipo, per esempio tutti uguali a 1, i termini sono 1, 1, 1 e −1. La somma S è 2, e nessuna scelta la supera.':
+    'If the four quantities have values fixed in advance, for example all equal to 1, the terms are 1, 1, 1 and −1. The sum S is 2, and no choice exceeds it.',
+  'Una coppia di Bell dà a ciascun termine il valore {0}, con il segno che compare nella somma: S raggiunge {1} e supera il limite.':
+    'A Bell pair gives each term the value {0}, with the sign that appears in the sum: S reaches {1} and exceeds the limit.',
+  'La freccia di un qubit nella sfera di Bloch, che si accorcia quando il qubit è legato ad altri':
+    'The arrow of a qubit in the Bloch sphere, which becomes shorter when the qubit is tied to others',
+  'entropia, in bit': 'entropy, in bits',
+  'Una freccia di lunghezza 1 termina sulla superficie: il qubit possiede uno stato proprio, e la sua entropia è nulla.':
+    'An arrow of length 1 ends on the surface: the qubit has a state of its own, and its entropy is zero.',
+  'Una freccia di lunghezza 0,6 rappresenta uno stato misto. L’entropia è {0} bit.':
+    'An arrow of length 0.6 represents a mixed state. The entropy is {0} bits.',
+  'Al centro la freccia si annulla e ogni misura dà esiti equiprobabili: è la condizione di ciascun qubit di una coppia di Bell, con entropia 1 bit.':
+    'At the centre the arrow vanishes and every measurement gives equally likely outcomes: it is the condition of each qubit of a Bell pair, with an entropy of 1 bit.',
   // figures/engine/player.mjs
   Indietro: 'Back',
   Passo: 'Step',
@@ -294,7 +558,6 @@ export default {
   Probabilistico: 'Probabilistic',
   'BPP: la macchina può estrarre bit a caso e sbagliare con probabilità limitata. Si congettura che coincida con P.':
     'BPP: the machine can draw random bits and be wrong with bounded probability. It is conjectured to coincide with P.',
-  Quantistico: 'Quantum',
   'BQP: un calcolatore quantistico simula ogni calcolo probabilistico e, secondo le congetture correnti, risolve problemi che un calcolatore classico non può affrontare.':
     'BQP: a quantum computer simulates every probabilistic computation and, according to current conjectures, solves problems that are out of reach for a classical one.',
   'PSPACE: le probabilità di un circuito quantistico si calcolano sommando un cammino alla volta, con poca memoria e molto tempo.':
@@ -682,6 +945,16 @@ export default {
     'The second iteration begins with another reflection about |A⟩.',
   'L’angolo è ora 5θ = {0}°, vicino alla direzione delle soluzioni, e la probabilità di successo {1}. Una terza iterazione porterebbe a {2}°.':
     'The angle is now 5θ = {0}°, close to the direction of the solutions, and the probability of success {1}. A third iteration would lead to {2}°.',
+  // glossary/entry.mjs
+  'Esegui nel laboratorio': 'Run in the laboratory',
+  Lezioni: 'Lessons',
+  'Vedi anche': 'See also',
+  // glossary/glossary.mjs
+  'Il testo non è disponibile.': 'The text is not available.',
+  'Nessun risultato.': 'No result.',
+  '1 voce': '1 entry',
+  '{0} voci': '{0} entries',
+  'Lettera {0}': 'Letter {0}',
   // lab/experiments/bb84.mjs
   'Prime trasmissioni': 'First transmissions',
   'Le prime sedici trasmissioni': 'The first sixteen transmissions',
@@ -692,7 +965,6 @@ export default {
   'Bob: base': 'Bob: basis',
   'Bob: esito': 'Bob: outcome',
   'Si conserva': 'Kept',
-  sì: 'yes',
   errore: 'error',
   Trasmessi: 'Sent',
   'Basi uguali': 'Equal bases',
@@ -835,19 +1107,19 @@ export default {
   'La trasformazione è corretta sui singoli stati di base, mentre le fasi relative sono diverse da quelle richieste.':
     'The transformation is correct on the single basis states, while the relative phases are different from those required.',
   // lab/lessons/study.mjs
-  'Il testo non è disponibile.': 'The text is not available.',
   'Probabilità dei risultati': 'Probabilities of the results',
   'LEZIONE {0}': 'LESSON {0}',
   'Modulo {0}': 'Module {0}',
   'Le lezioni seguono un ordine progressivo, e ciascuna si può leggere anche separatamente. Gli esempi si aprono nell’editor, dove è possibile eseguirli una porta alla volta.':
     'The lessons follow a progressive order, and each can also be read separately. The examples open in the editor, where they can be run one gate at a time.',
+  'Glossario e indici': 'Glossary and indexes',
   'Slide del modulo (PDF)': 'Slides of the module (PDF, in Italian)',
   'Pagina del corso': 'Page of the course',
   '← Percorso': '← Path',
   'Modulo {0} · Lezione {1}': 'Module {0} · Lesson {1}',
-  Lezioni: 'Lessons',
   Precedente: 'Previous',
   Successiva: 'Next',
+  'Termini nel glossario': 'Terms in the glossary',
   'Torna al laboratorio': 'Back to the laboratory',
   'Modalità di lettura': 'Reading mode',
   'Lezione successiva: {0}': 'Next lesson: {0}',
@@ -1011,7 +1283,6 @@ export default {
   'Ordine delle cifre: ': 'Order of the digits: ',
   'Bit letto: ': 'Bit read: ',
   Esito: 'Outcome',
-  Stato: 'State',
   'Probabilità esatta': 'Exact probability',
   'Su ': 'Out of ',
   Ripetizioni: 'Repetitions',

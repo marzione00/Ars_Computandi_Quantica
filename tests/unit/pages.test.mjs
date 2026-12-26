@@ -9,7 +9,16 @@ import { written } from '../../tools/version.mjs';
 import { readLesson } from '../../site/assets/lab/lessons/read.mjs';
 import { MODULES } from '../../site/assets/lab/modules.mjs';
 
-const PAGES = ['crediti.html', 'en/credits.html', 'en/index.html', 'en/lab.html', 'index.html', 'lab.html'];
+const PAGES = [
+  'crediti.html',
+  'en/credits.html',
+  'en/glossary.html',
+  'en/index.html',
+  'en/lab.html',
+  'glossario.html',
+  'index.html',
+  'lab.html',
+];
 const inEnglish = page => page.startsWith('en/');
 const SKIPPED = new Set(['.git', '__pycache__', '.ruff_cache', 'node_modules']);
 const files = (root, folder = '') =>
@@ -22,7 +31,7 @@ const project = files(ROOT);
 const POLICY =
   "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types default";
 
-test('nessun documento oltre alle tre pagine italiane e alle tre inglesi', () => {
+test('nessun documento oltre alle quattro pagine italiane e alle quattro inglesi', () => {
   assert.deepEqual(
     all.filter(name => /\.(?:x?html?|xht|xml|mht|svgz|pdf|swf)$/i.test(name)),
     PAGES,
@@ -210,7 +219,7 @@ test('il numero di versione è lo stesso in ogni file', () => {
 });
 
 test('il menu delle pagine fisse comprende ogni modulo', () => {
-  for (const file of ['index.html', 'crediti.html', 'en/index.html', 'en/credits.html']) {
+  for (const file of PAGES.filter(name => !name.endsWith('lab.html'))) {
     const menu = read(file).match(/<nav class="modules"[^]*?<\/nav>/)[0];
     const numbers = [...menu.matchAll(/modul[eo]=(\d)"/g)].map(found => Number(found[1]));
     assert.deepEqual(

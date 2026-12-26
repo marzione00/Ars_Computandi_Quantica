@@ -149,5 +149,19 @@
   "I fondamenti classici": "The classical foundations",
   "Modulo 0": "Module 0",
   "Macchine, linguaggi, complessità, informazione.": "Machines, languages, complexity, information.",
-  "La teoria classica del calcolo da cui muove quella quantistica: la macchina di Turing e i suoi limiti, i circuiti e il costo dell’irreversibilità, le classi di complessità, l’entropia e il segreto.": "The classical theory of computation, from which the quantum one moves: the Turing machine and its limits, circuits and the cost of irreversibility, complexity classes, entropy and secrecy."
+  "La teoria classica del calcolo da cui muove quella quantistica: la macchina di Turing e i suoi limiti, i circuiti e il costo dell’irreversibilità, le classi di complessità, l’entropia e il segreto.": "The classical theory of computation, from which the quantum one moves: the Turing machine and its limits, circuits and the cost of irreversibility, complexity classes, entropy and secrecy.",
+  "Vai alle voci": "Go to the entries",
+  "Glossario illustrato, indice analitico e indice dei nomi di Ars Computandi Quantica.": "Illustrated glossary, analytical index and index of names of Ars Computandi Quantica.",
+  "Glossario e indici · Ars Computandi Quantica": "Glossary and indexes · Ars Computandi Quantica",
+  "Glossario e indici": "Glossary and indexes",
+  "Le voci definiscono i termini adoperati nelle lezioni, ciascuna con una figura o un circuito e con il rinvio ai paragrafi che trattano l’argomento. L’indice analitico e l’indice dei nomi elencano le lezioni che nominano un termine o una persona; sono in evidenza quelle che contengono la definizione.": "The entries define the terms used in the lessons, each with a figure or a circuit and with a reference to the sections that deal with the subject. The analytical index and the index of names list the lessons that mention a term or a person; those that contain the definition stand out.",
+  "Glossario": "Glossary",
+  "Indice analitico": "Analytical index",
+  "Indice dei nomi": "Index of names",
+  "Cerca": "Search",
+  "Modulo": "Module",
+  "Tutti i moduli": "All modules",
+  "Lettere": "Letters",
+  "Il glossario richiede JavaScript.": "The glossary requires JavaScript.",
+  "94 voci, ciascuna con una figura o un circuito, l’indice analitico e l’indice dei nomi, con i rinvii alle lezioni.": "94 entries, each with a figure or a circuit, the analytical index and the index of names, with references to the lessons."
 }

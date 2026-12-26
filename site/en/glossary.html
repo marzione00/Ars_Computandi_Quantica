@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types default">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="author" content="Marzio De Corato">
+  <meta name="theme-color" content="#090b0d">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="Illustrated glossary, analytical index and index of names of Ars Computandi Quantica.">
+  <title>Glossary and indexes · Ars Computandi Quantica</title>
+  <link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+  <link rel="alternate" hreflang="it" href="../glossario.html">
+  <link rel="alternate" hreflang="en" href="glossary.html">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="../assets/images/mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/images/icon-192.png">
+  <script src="../assets/common/guard.js" integrity="sha384-6QuerTVsMJKXvNb6e+3UdRvF0+sxmsR5MUZ0dir5NWIRSVXd/u8xlvcEl/WrARDh"></script>
+  <script src="../assets/common/theme.js" integrity="sha384-1nfH/WyuoRvaSjlDT1fGQgypmnRkNr7MwjqCb/nhmkMZWTzXLtPQAvfLN6Jr3dBW"></script>
+  <link rel="stylesheet" href="../assets/common/fonts.css" integrity="sha384-lpte+PTY+Nt5Yv5vy5i+mTWIO5snPvXskX5ytbNUFxwbEVGTUvB8DbX6SncJs/L4">
+  <link rel="stylesheet" href="../assets/common/theme.css" integrity="sha384-oFX3Xaa8kC4u+tcflMNKOmyquIBkdCMCxlXsVIRjg0L/ClaF7vmpHNhIea0zeI9v">
+  <link rel="stylesheet" href="../assets/home/home.css" integrity="sha384-WCZ9Pyj24qMU7JnZ0hc6tTGVCmFzi5oknsRJMuzxSf27+KB+MdVVTrRucsxN0nmP">
+  <link rel="stylesheet" href="../assets/common/signature.css" integrity="sha384-guZVAOyggjtl2LFOGXcDCh9Mp18et0HDa8tk9fG6ED1epLk64dI9HRleKAD5qxK8">
+  <link rel="stylesheet" href="../assets/figures/figures.css" integrity="sha384-C4QWjd3w4+2/4RKWjWKR6ML6Nfc9fObd5NvhsZwsbc9tRX9gnMkzCzoOzjvFGgtP">
+  <link rel="stylesheet" href="../assets/lab/views/views.css" integrity="sha384-zLyfPqL2sGfervjBUgw3CFFm3Yw2ts2FXt4dYM2fQ1RD7xflLk8i+dAcVvO/N7rv">
+  <link rel="stylesheet" href="../assets/glossary/glossary.css" integrity="sha384-JrQEeN9zLTjsv2UfrOnWZLPjpQZoLA+q/qMqiDfkl0pxWPCKjwOk6qlM1gvdSB5R">
+  <script type="module" src="../assets/glossary/glossary.mjs" integrity="sha384-+KOWLhysGfWIUEpvsZTWV6zsU75nP8WQywRL3XcEenkD8UNEIKcmXUGZMYQKpH8S"></script>
+  <script defer src="../assets/common/background.js" integrity="sha384-zL2G4HrGCJTETnnxLufbVHgtmgnlurR+OLeJl7WksUqdw3XbfYzbOU2SMWj3xjCV"></script>
+</head>
+<body>
+  <a class="skip" href="#panel">Go to the entries</a>
+  <header class="top">
+    <a class="brand" href="./">
+      <img src="../assets/images/mark.svg" width="32" height="32" alt="">
+      <span>Ars <strong>Computandi Quantica</strong></span>
+    </a>
+    <nav class="modules" aria-label="Modules">
+      <a href="lab.html?module=0">Foundations</a>
+      <a href="lab.html?module=1">Phenomena</a>
+      <a href="lab.html?module=2">Mathematics</a>
+      <a href="lab.html?module=3">Circuits</a>
+      <a href="lab.html?module=4">Hidden strings</a>
+      <a href="lab.html?module=5">Fourier and Shor</a>
+      <a href="lab.html?module=6">Grover</a>
+      <a href="lab.html?module=7">Protocols</a>
+      <a href="lab.html?module=8">Post-quantum</a>
+    </nav>
+    <a class="tongue" id="tongue" href="../glossario.html" hreflang="it" lang="it" title="Italiano">IT</a>
+    <button type="button" id="theme" class="quiet">Light theme</button>
+  </header>
+  <main class="page glossary">
+    <h1>Glossary and indexes</h1>
+    <p class="lead">The entries define the terms used in the lessons, each with a figure or a circuit and with a reference to the sections that deal with the subject. The analytical index and the index of names list the lessons that mention a term or a person; those that contain the definition stand out.</p>
+    <div class="finder">
+      <div class="kinds" id="kinds" role="tablist" aria-label="Glossary and indexes">
+        <button type="button" role="tab" id="entries" aria-controls="panel" aria-selected="true">Glossary</button>
+        <button type="button" role="tab" id="subjects" aria-controls="panel" aria-selected="false" tabindex="-1">Analytical index</button>
+        <button type="button" role="tab" id="people" aria-controls="panel" aria-selected="false" tabindex="-1">Index of names</button>
+      </div>
+      <div class="filters">
+        <div>
+          <label for="search">Search</label>
+          <input type="search" id="search" autocomplete="off" spellcheck="false">
+        </div>
+        <div>
+          <label for="module">Module</label>
+          <select id="module"><option value="">All modules</option></select>
+        </div>
+        <p id="count" role="status"></p>
+      </div>
+      <nav class="letters" id="letters" aria-label="Letters"></nav>
+    </div>
+    <div id="panel" role="tabpanel" aria-labelledby="entries" tabindex="-1"></div>
+    <noscript>
+      <p class="notice">The glossary requires JavaScript.</p>
+    </noscript>
+  </main>
+  <footer class="signature">
+    <div>
+      <p><strong>Marzio De Corato</strong> · Licence <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></p>
+      <nav aria-label="About the site">
+        <a href="glossary.html">Glossary and indexes</a>
+        <a href="credits.html">Licence and credits</a>
+        <a href="https://github.com/marzione00/Ars_Computandi_Quantica">Code of the site</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

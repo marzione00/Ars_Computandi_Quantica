@@ -23,18 +23,19 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory site
 | Comando | Effetto |
 |---|---|
 | `npm run format` | mette in ordine JavaScript, CSS e Python |
-| `npm run refresh` | riscrive ciò che si ricava da altro: traduzioni in ordine, indici delle lezioni, pagine inglesi, impronte |
+| `npm run refresh` | riscrive ciò che si ricava da altro: traduzioni in ordine, indici delle lezioni e del glossario, pagine inglesi, impronte |
 | `npm run check` | controlla forma, regole, prove unitarie e impronte: è ciò che fa GitHub a ogni proposta |
 | `npm test` | soltanto prove unitarie e impronte |
 | `python3 tools/check.py --browser` | anche le prove in Chromium, pochi minuti |
 | `python3 tools/check.py --browser laboratory offline` | soltanto le prove indicate |
 
-`npm run refresh` chiama quattro strumenti, che si possono usare anche da soli.
+`npm run refresh` chiama cinque strumenti, che si possono usare anche da soli.
 
 | Strumento | Effetto |
 |---|---|
 | `node tools/translations.mjs` | mette in ordine `texts-en.mjs`, toglie le traduzioni inutili, elenca quelle che mancano |
 | `node tools/lesson_index.mjs` | ricava dalle intestazioni gli indici delle lezioni, nelle due lingue |
+| `node tools/glossary_index.mjs` | ricava dalle lezioni l’indice analitico e l’indice dei nomi |
 | `node tools/english_pages.mjs` | riscrive le pagine in inglese; si ferma se una frase non ha traduzione |
 | `python3 tools/verify_release.py --refresh` | riscrive `site/SHA256SUMS`, gli attributi `integrity` e la tabella in fondo a `site/sw.js` |
 
@@ -47,6 +48,8 @@ L’ultimo passaggio serve dopo **ogni** modifica a `site/`: senza, il browser r
 **Una pagina.** Si corregge quella italiana, poi la traduzione in `tools/english_pages.json`, poi `npm run refresh`. Le pagine non contengono né script né stili nel testo: la politica di sicurezza li rifiuta.
 
 **Una lezione o un esempio.** Si corregge in `site/content/it/` e nella copia inglese: [Scrivere le lezioni](scrivere-le-lezioni.md).
+
+**Una voce del glossario.** Si scrive in `glossario.md`, nelle due lingue, e si aggiungono le forme da cercare in `tools/glossary_terms.json`: [Scrivere le lezioni](scrivere-le-lezioni.md#glossario-e-indici).
 
 **Una porta.** È una riga di `GATES` in `circuit/gates.mjs`: etichetta, numero di angoli e di controlli, matrice, frase. Le prove la controllano da sole, perché percorrono tutto l’elenco; va aggiunta anche a [Il linguaggio](laboratorio/linguaggio.md).
 
@@ -93,11 +96,13 @@ tests/support/    parti comuni
 | `language`, `circuit` | errori con la riga, porte unitarie, identità note, risultati esatti, teletrasporto |
 | `experiments` | i numeri degli esperimenti confrontati con la teoria |
 | `figures` | i calcoli mostrati dalle figure confrontati con la teoria |
+| `glossary` | voci corrispondenti nelle due lingue, rinvii esistenti, circuiti eseguiti, indici ricavati dalle lezioni |
 | `lessons`, `notes` | tutti i programmi eseguiti, tutti gli esercizi verificati, un commento per ogni istruzione |
 | `i18n`, `pages`, `modules` | traduzioni, politica delle pagine, quantità dichiarate, dipendenze fra le parti |
 | `robustness` | testi casuali e testi costruiti per bloccare il compilatore |
 | `browser/laboratory` | il laboratorio usato come fa chi studia, anche sul telefono |
 | `browser/figures` | ogni figura percorsa per intero nelle due lingue, dentro la propria cornice |
+| `browser/glossary` | figure e circuiti di ogni voce, ricerca, indici, rinvii alle lezioni e ritorno |
 | `browser/english` | nessuna parola italiana nelle pagine inglesi |
 | `browser/accessibility` | regole di axe-core nei due temi e a due larghezze, uso con la tastiera |
 | `browser/attacks` | testi ostili, cornici, file modificati |

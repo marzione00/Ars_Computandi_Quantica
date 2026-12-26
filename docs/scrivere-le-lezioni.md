@@ -95,3 +95,23 @@ Le raccolte stanno in `site/content/it/examples/`, un file per modulo. Ogni esem
 # Aggiungere un simbolo
 
 I simboli sono disegnati da `tools/symbols.py` in proiezione isometrica. Un simbolo nuovo è una funzione che restituisce le sue facce, con il nome aggiunto all’elenco in fondo al file.
+
+## Glossario e indici
+
+Le voci sono in `site/content/it/glossario.md` e nella copia inglese, nello stesso ordine; la pagina le dispone in ordine alfabetico. Ogni voce ha un titolo con il proprio nome, i paragrafi che definiscono il termine, le voci vicine, un testo di 45–125 parole e un solo blocco, una figura oppure un circuito:
+
+````
+## Qubit {#qubit}
+rinvii: 1/02-qubit#ampiezze | 1/03-realizzazione#requisiti
+vedi: ampiezza | bloch | misura
+
+Sistema quantistico con due stati distinguibili…
+
+```figura nome=bit momento=3
+Un bit possiede due posizioni, un qubit una direzione qualsiasi.
+```
+````
+
+`momento` è il punto da cui la figura parte. Il blocco `circuito` contiene il programma, con un commento per ogni istruzione, poi una riga con tre trattini e la didascalia.
+
+L’indice analitico e quello dei nomi si ricavano dalle lezioni italiane con `node tools/glossary_index.mjs`, che cerca le forme elencate in `tools/glossary_terms.json`. Un termine nuovo dell’indice è una voce di quel file: nome nelle due lingue e forme da cercare. Per ogni lezione l’indice conserva un solo paragrafo, e una parola molto frequente rinvia alle otto lezioni che la nominano di più. `tests/unit/glossary.test.mjs` controlla rinvii, circuiti e indici.

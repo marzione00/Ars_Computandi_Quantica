@@ -27,6 +27,11 @@ def main():
         for name in ('en/', 'en/credits.html'):
             page.goto(base + name)
             read(page, name)
+        for place in ('', '#index', '#names'):
+            page.goto('about:blank')
+            ready(page, base + 'en/glossary.html' + place)
+            page.evaluate("document.querySelectorAll('.other').forEach(node => node.remove())")
+            read(page, 'en/glossary.html' + place)
         page.goto(base)
         expect(page.locator('#english')).to_be_visible()
         report('pagine: testo in inglese, e quella italiana indica la versione inglese')

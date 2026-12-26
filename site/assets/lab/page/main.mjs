@@ -75,7 +75,7 @@ async function openPlace() {
   const section = asked('sezione', 'section');
   await lab.study.index();
   openProgram(sharedProgram() || BLANK);
-  if (lesson && !location.hash) await lab.study.open(lesson, false);
+  if (lesson && !location.hash) await lab.study.open(lesson, false, asked('paragrafo', 'part'));
   if (section === 'esempi') showPanel('examples');
   if (section === 'guida') showPanel('guide');
   const experiment = asked('esperimento', 'experiment');

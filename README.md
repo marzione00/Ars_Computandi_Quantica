@@ -1,4 +1,4 @@
-# Ars Computandi Quantica 1.5.2
+# Ars Computandi Quantica 1.6.0
 
 **Sito: <https://marzione00.github.io/Ars_Computandi_Quantica/>** · **In English: <https://marzione00.github.io/Ars_Computandi_Quantica/en/>**
 
@@ -19,6 +19,7 @@ Libro online sul calcolo quantistico e sulla crittografia post-quantum, con un l
 | 8. Resistere a un calcolatore quantistico | effetto di Shor e di Grover sui cifrari, reticoli, equazioni con errori, tesi di Church–Turing |
 
 - **Lezioni.** 36 lezioni in nove moduli, con 35 esercizi e 20 esempi. Ogni programma ha una spiegazione iniziale e un commento per ogni istruzione.
+- **Glossario e indici.** 94 voci illustrate, con figure animate e circuiti, l’indice analitico e l’indice dei nomi.
 - **Figure animate.** Scene isometriche che mostrano come funziona ciò di cui la lezione parla, dalla macchina di Turing all’interferenza delle ampiezze, un momento alla volta.
 - **Al rallentatore.** Qualunque circuito, anche scritto da chi usa il sito, si segue un passo alla volta, con una frase che dice che cosa è cambiato. Dopo una misura si può seguire anche l’altro esito.
 - **Esperimenti.** Due fenditure con un rivelatore, BB84 con un intercettatore, quattro codici di correzione, un reticolo, la cifratura con errori.

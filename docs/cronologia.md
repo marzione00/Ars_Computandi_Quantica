@@ -2,6 +2,10 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 1.6.0
+
+Glossario, indice analitico e indice dei nomi, nelle due lingue. Le 94 voci definiscono i termini delle lezioni, ciascuna con una figura animata o un circuito che si apre nel laboratorio; le figure disegnate per l’occasione sono 28. Gli indici sono ricavati dal testo delle lezioni, e ogni rinvio apre il paragrafo indicato. In fondo a ogni lezione si trovano i termini che essa definisce. Le scritte incise sulle basi delle figure hanno ora la dimensione stabilita da ciascuna: prima erano tutte uguali.
+
 ## 1.5.2
 
 Pagina dei crediti aggiornata: il menu comprende il modulo 0, che il testo indica fra le aggiunte del sito. Una prova confronta i menu delle pagine con l’elenco dei moduli.

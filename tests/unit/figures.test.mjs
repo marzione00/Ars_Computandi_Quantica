@@ -41,6 +41,13 @@ import { recovered, syndrome } from '../../site/assets/figures/protocols/syndrom
 import { LONG, SHORT, TARGET, rounded } from '../../site/assets/figures/lattices/bases.mjs';
 import { decrypted } from '../../site/assets/figures/lattices/clock.mjs';
 import { exposed } from '../../site/assets/figures/lattices/waiting.mjs';
+import { ends, powers as thirds, wrong } from '../../site/assets/figures/concepts/computation.mjs';
+import { shortened } from '../../site/assets/figures/concepts/lattices.mjs';
+import { orbit, queries, slope } from '../../site/assets/figures/concepts/procedures.mjs';
+import * as protection from '../../site/assets/figures/concepts/protection.mjs';
+import { excited, left, zeroAfterH } from '../../site/assets/figures/concepts/qubits.mjs';
+import * as vectors from '../../site/assets/figures/concepts/vectors.mjs';
+import { readGlossary } from '../../site/assets/glossary/read.mjs';
 import { readLesson } from '../../site/assets/lab/lessons/read.mjs';
 
 const BITS = [0, 1];
@@ -173,6 +180,43 @@ test('le figure: protocolli e reticoli', () => {
   assert.equal(decrypted({ bit: 0, errors: [30] }).bit, 1);
   assert.deepEqual([exposed({ x: 5, y: 6, z: 15 }), exposed({ x: 10, y: 6, z: 15 })], [0, 1]);
 });
+test('le figure del glossario: calcolo e qubit', () => {
+  assert.deepEqual(ends, { choice: [1, 1], chance: [0.5, 0.5], quantum: [1, 0] });
+  // Three votes: two wrong ones out of three, or all.
+  near([wrong(1, 1 / 3), wrong(3, 1 / 3)], [1 / 3, 7 / 27]);
+  assert.equal(new Set(thirds).size, 16);
+  assert.deepEqual(orbit(), [1, 2, 4, 8, 1]);
+  near([zeroAfterH(1, 1), zeroAfterH(0, Math.PI), left(100, 100)], [1, 0, Math.exp(-1)]);
+  near([excited(Math.PI / 2), excited(Math.PI), excited(2 * Math.PI)], [0.5, 1, 0]);
+  near([Math.sin(3 * slope(0.1)) ** 2], [success(1, slope(0.1))]);
+  assert.deepEqual(queries(8), { classical: 16, quantum: 8 });
+});
+test('le figure del glossario: vettori, protocolli e reticoli', () => {
+  const { exchanged, inBasis, told, TERMS, total, uncertainty } = vectors;
+  near(inBasis(Math.PI / 4, 0), [0.5, 0.5]);
+  near([told(Math.PI / 2), told(0), exchanged(Math.PI / 4)], [1, 0.5, Math.PI / 4]);
+  near([total(TERMS.classical), total(TERMS.quantum)], [2, 2 * Math.SQRT2]);
+  near([uncertainty(0), uncertainty(1)], [1, 0]);
+  const { BELL, CHECKS: surface, copied, fidelity, logical, twice, violated } = protection;
+  const plus = [Math.SQRT1_2, Math.SQRT1_2];
+  near([fidelity(copied(plus), twice(plus)), fidelity(copied([0, 1]), twice([0, 1]))], [0.5, 1]);
+  for (const [i, { amplitudes: a }] of BELL.entries())
+    for (const [j, { amplitudes: b }] of BELL.entries()) near([fidelity(a, b)], [Number(i === j)]);
+  // The checks of the surface code commute: one of type X and one of type Z share an even number of qubits.
+  for (const a of surface)
+    for (const b of surface)
+      if (a.kind !== b.kind) assert.equal(a.qubits.filter(qubit => b.qubits.includes(qubit)).length % 2, 0);
+  assert.deepEqual([violated(4).length, violated(0).length], [2, 1]);
+  assert.ok(logical(2 / 3, 5) < logical(2 / 3, 3) && logical(1.25, 5) > logical(1.25, 3));
+  const area = ([[a, b], [c, d]]) => Math.abs(a * d - b * c);
+  const long = [
+    [7, 1],
+    [3, 1],
+  ];
+  const met = shortened(long);
+  for (const basis of met) assert.equal(area(basis), area(long));
+  assert.ok(Math.hypot(...met.at(-1)[1]) < Math.hypot(...long[1]));
+});
 test('le figure: lo spazio', () => {
   assert.deepEqual(
     along(
@@ -189,10 +233,10 @@ test('le figure: lo spazio', () => {
   first.forEach((v, i) => assert.ok(Math.abs(v - last[i]) < 1e-9));
 });
 // Every figure is used, and only those that exist are called.
-test('le figure richiamate dalle lezioni sono quelle disponibili', () => {
+test('le figure richiamate dalle lezioni e dal glossario sono quelle disponibili', () => {
   const used = new Set();
   for (const name of readdirSync(new URL('content/', SITE), { recursive: true })) {
-    if (!name.endsWith('.md') || name.endsWith('guida.md')) continue;
+    if (!name.endsWith('.md') || /(?:guida|glossario)\.md$/.test(name)) continue;
     for (const block of readLesson(read('content/' + name)).blocks)
       if (block.kind === 'figure') {
         assert.ok(NAMES.includes(block.name), `${name}: ${block.name}`);
@@ -200,5 +244,6 @@ test('le figure richiamate dalle lezioni sono quelle disponibili', () => {
         used.add(block.name);
       }
   }
+  for (const { figure } of readGlossary(read('content/it/glossario.md'))) if (figure) used.add(figure);
   assert.deepEqual([...used].sort(), [...NAMES].sort());
 });

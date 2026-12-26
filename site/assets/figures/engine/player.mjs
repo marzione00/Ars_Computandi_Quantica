@@ -13,8 +13,9 @@ const READING = 24; // milliseconds for each character of a sentence
 const SHORTEST = 1500;
 
 export class Player {
-  constructor({ scene, steps = [], show }, caption) {
-    Object.assign(this, { steps, show, at: 0, playing: false, frame: 0, timer: 0 });
+  constructor({ scene, steps = [], show }, caption, moment = 0) {
+    const at = Math.min(moment, Math.max(0, steps.length - 1));
+    Object.assign(this, { steps, show, at, playing: false, frame: 0, timer: 0 });
     this.sentence = el('p', { class: 'moment' });
     this.node = el(
       'figure',

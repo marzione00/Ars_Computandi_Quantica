@@ -239,7 +239,10 @@ export class Scene {
     const [x, y] = this.at(point);
     const turn = { top: [COS, 0.5, -COS, 0.5], left: [COS, 0.5, 0, 1], right: [COS, -0.5, 0, 1] }[side];
     const transform = `matrix(${turn.join(' ')} ${round(x)} ${round(y)})`;
-    return this.add(new Label(this, `engraved ${name}`, svg('text', { transform, 'font-size': size }, text)));
+    const node = svg('text', { transform }, text);
+    // As a style: the attribute would yield to the size that figures.css gives to every text.
+    node.style.fontSize = `${size}px`;
+    return this.add(new Label(this, `engraved ${name}`, node));
   }
   /** A plate with a name, at a distance on the drawing from the point that it names; a thin line joins them. */
   plate(target, [dx, dy], text, colour) {

@@ -10,6 +10,7 @@ export const PAGES = {
   'index.html': 'en/index.html',
   'lab.html': 'en/lab.html',
   'crediti.html': 'en/credits.html',
+  'glossario.html': 'en/glossary.html',
 };
 const INLINE = /^<\/?(?:a|strong|em|code|kbd|span|b|i|abbr|br|time|var|small)\b/;
 const READ = /\b(aria-label|title|alt|placeholder|content|label)="([^"]*)"/g;
@@ -117,6 +118,7 @@ export function translate(html, page, words, missing = new Set()) {
     .replace('<html lang="it">', '<html lang="en">')
     .replace(/\b(href|src)="(assets\/[^"]*)"/g, '$1="../$2"')
     .replaceAll('href="crediti.html"', 'href="credits.html"')
+    .replaceAll('href="glossario.html"', 'href="glossary.html"')
     .replaceAll('lab.html?modulo=', 'lab.html?module=')
     .replaceAll('&amp;sezione=', '&amp;section=')
     .replaceAll('&amp;esperimento=', '&amp;experiment=')

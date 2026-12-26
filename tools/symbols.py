@@ -362,6 +362,20 @@ def fotone():
     return s
 
 
+def glossario():
+    s = Scene(centre=(32, 40))
+    # A thick book, with three markers that come out of its pages.
+    s.box(-19, -15, -5, 38, 30, 3, top=MID)
+    s.box(-17, -13, -2, 35, 27, 8, top=HIGH, left=LIT, right=MID)
+    s.box(-19, -15, 6, 38, 30, 3, top=LOW)
+    for x, fill in ((-11, AMBER), (0, LIT), (11, AMBER)):
+        s.box(x - 3, 14, 0, 6, 6, 1.5, top=fill)
+    s.path([(-12, -8, 9), (12, -8, 9), (12, -2, 9), (-12, -2, 9)], fill=AMBER)
+    s.line((-12, 4, 9), (12, 4, 9))
+    s.line((-12, 8, 9), (4, 8, 9))
+    return s
+
+
 def busta():
     s = Scene(centre=(32, 37))
     s.box(-18, -13, -3, 36, 26, 3, top=LOW)
@@ -488,6 +502,7 @@ NAMES = [
     'reticolo',
     'orologio',
     'equazioni',
+    'glossario',
 ]
 
 

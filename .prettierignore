@@ -4,6 +4,7 @@ site/vendor/
 site/en/
 site/SHA256SUMS
 site/**/indice.json
+site/**/glossario.json
 package-lock.json
 tests/fixtures/
 # Testi, che hanno la loro forma
