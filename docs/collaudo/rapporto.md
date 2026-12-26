@@ -1,6 +1,6 @@
 # 1.9.0 · Stato delle verifiche
 
-Verifica del 26 dicembre 2026, con Node.js, Python e Chromium in Linux. Dopo l’aggiunta della bibliografia sono state ripetute la forma del codice, le prove unitarie, l’integrità e tutte le suite del browser tranne `figures`, perché le figure non sono cambiate; per essa vale il risultato ottenuto dopo la correzione delle fonti storiche. La versione non è pubblicata.
+Verifica del 26 dicembre 2026, con Node.js, Python e Chromium in Linux. Prima della pubblicazione sono state ripetute la forma del codice, le prove unitarie, l’integrità e tutte le suite del browser.
 
 ## Verifiche
 
