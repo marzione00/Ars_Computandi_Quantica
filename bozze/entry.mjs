@@ -15,9 +15,11 @@ import m2 from '/home/claude/acq/bozze/meccanica/02-onde.md';
 import m3 from '/home/claude/acq/bozze/meccanica/03-ottica.md';
 import m4 from '/home/claude/acq/bozze/meccanica/04-schroedinger.md';
 import m5 from '/home/claude/acq/bozze/meccanica/05-indeterminazione.md';
+import m6 from '/home/claude/acq/bozze/meccanica/06-barriera.md';
 import m7 from '/home/claude/acq/bozze/meccanica/07-buca.md';
+import m8 from '/home/claude/acq/bozze/meccanica/08-oscillatore.md';
 const LESSONS = Object.fromEntries(
-  Object.entries({ a1, a2, a3, a4, a5, a6, a7, m1, m2, m3, m4, m5, m7 }).map(([key, text]) => [
+  Object.entries({ a1, a2, a3, a4, a5, a6, a7, m1, m2, m3, m4, m5, m6, m7, m8 }).map(([key, text]) => [
     key,
     [`${key[0] === 'a' ? 'Algebra' : 'Meccanica'} · Lezione ${key[1]}`, text],
   ]),

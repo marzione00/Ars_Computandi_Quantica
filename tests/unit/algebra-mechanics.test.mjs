@@ -15,6 +15,9 @@ import {
   turn,
 } from '../../site/assets/figures/algebra/mappings.mjs';
 import { perpendicular, squares } from '../../site/assets/figures/algebra/projections.mjs';
+import { before, current, followed } from '../../site/assets/figures/mechanics/barrier.mjs';
+import { breathing, filled, functions } from '../../site/assets/figures/mechanics/oscillator.mjs';
+import { COLLISION, collide, scatter } from '../../site/assets/figures/mechanics/scattering.mjs';
 import { behind, cloud, spread } from '../../site/assets/figures/mechanics/packets.mjs';
 import { area, carried, motion, potential } from '../../site/assets/figures/mechanics/phase.mjs';
 import { arrivals, chain, delay, phases, quickest } from '../../site/assets/figures/mechanics/rays.mjs';
@@ -29,6 +32,9 @@ import { density, mean, sampled } from '../../site/assets/figures/mechanics/box.
 import { moved } from '../../site/assets/figures/mechanics/wells.mjs';
 import { apply, spectrum } from '../../site/assets/lab/experiments/eigenvectors.mjs';
 import { left, SHAPES, sum } from '../../site/assets/lab/experiments/harmonics.mjs';
+import { mathMarkup } from '../../site/assets/common/math.mjs';
+import { obstacles, small } from '../../site/assets/lab/experiments/barrier.mjs';
+import { mean as average, quanta } from '../../site/assets/lab/experiments/parabola.mjs';
 import { packet, widthAt } from '../../site/assets/lab/experiments/packets.mjs';
 import { leftmost, onRight, solve } from '../../site/assets/lab/experiments/wells.mjs';
 
@@ -268,4 +274,115 @@ test('equazione di Schrödinger: continuità, caduta, pacchetto libero, fenditur
     1e-6,
   );
   near(widthAt(1, 17.276), Math.SQRT2, 1e-4);
+});
+test('gradino e barriera: probabilità, risonanze, urto di un pacchetto', () => {
+  const unit = 5.1231673;
+  const barrier = (energy, thick) => scatter(energy, [[0, thick, 1]]);
+  // The formula of the lesson, below the barrier.
+  for (const [energy, thick] of [
+    [0.5, 0.25],
+    [0.5, 1],
+    [0.2, 0.7],
+  ]) {
+    // prettier-ignore
+    const lost = Math.sinh(unit * Math.sqrt(1 - energy) * thick) ** 2;
+    const { through, back, size } = barrier(energy, thick);
+    near(through, 1 / (1 + lost / (4 * energy * (1 - energy))));
+    near(through + back, 1);
+    near(size(-1e-9), size(1e-9), 1e-6);
+    near(size(thick + 1), through);
+  }
+  near(barrier(1 + (Math.PI / unit) ** 2, 1).through, 1);
+  // A step: the formula of the strings, and the total reflection.
+  near(before(0.5).back, ((1 - Math.SQRT1_2) / (1 + Math.SQRT1_2)) ** 2);
+  near(before(1.25).back, 1);
+  near(scatter(1, [[0, 0.01, -8]], -8).back, 0.25);
+  // A step that rises gradually, cut in thin pieces, against the formula with the hyperbolic sines.
+  for (const a of [0.1, 0.2]) {
+    const height = x => 1 / (1 + Math.exp(-x / a));
+    const pieces = Array.from({ length: 4000 }, (_, i) => {
+      const from = -15 * a + (30 * a * i) / 4000;
+      return [from, from + (30 * a) / 4000, height(from + (15 * a) / 4000)];
+    });
+    const [k, q] = [unit * Math.sqrt(1.2), unit * Math.sqrt(0.2)];
+    const wanted = (Math.sinh(Math.PI * (k - q) * a) / Math.sinh(Math.PI * (k + q) * a)) ** 2;
+    near(scatter(1.2, pieces, 1).back, wanted, 1e-4);
+  }
+  // Two barriers let everything through at some energies, though each one sends back almost all.
+  const best = Array.from({ length: 4001 }, (_, i) => 0.18 + i * 1e-5).map(
+    energy => scatter(energy, obstacles({ thick: 0.5, count: 2 })).through,
+  );
+  assert.ok(Math.max(...best) > 0.99 && barrier(0.19, 0.5).through < 0.06);
+  // The packet keeps its norm, and passes as much as the mean over its energies.
+  const { places, list } = collide(81);
+  near(list.at(-1).reduce((sum, v) => sum + v, 0) * COLLISION.step, 1, 1e-6);
+  const passed = list.at(-1).reduce((sum, v, i) => sum + (places[i] > 0 ? v : 0), 0) * COLLISION.step;
+  const weight = k => Math.exp(-2 * COLLISION.width ** 2 * (k - unit * Math.SQRT1_2) ** 2);
+  const expected =
+    integral(k => weight(k) * barrier((k / unit) ** 2, COLLISION.thick).through, 2, 5.4) /
+    integral(weight, 2, 5.4);
+  near(passed, expected, 2e-3);
+  // One atom alone gives the factor of the lesson; the others, farther from the tip, make it a little smaller.
+  const [seen, alone] = [current(0, 0.645) / current(0, 0.745), Math.exp(0.2 * unit * Math.sqrt(4.5))];
+  near(alone, 8.79, 5e-3);
+  assert.ok(seen < alone && seen > 0.94 * alone);
+  near(current(0.7, followed(0.7, 1e-4)), 1e-4, 1e-9);
+  assert.equal(small(9.99e-4), '1 · 10⁻³');
+  assert.match(mathMarkup('a\\text{ per }b'), /\u00a0per\u00a0/);
+});
+test('oscillatore: funzioni, moto dei pacchetti, quanti, correzione del transmon', () => {
+  const at = n => x => functions(x, 6)[n];
+  near(
+    integral(x => at(3)(x) ** 2, -9, 9),
+    1,
+    1e-6,
+  );
+  near(
+    integral(x => at(3)(x) * at(1)(x), -9, 9),
+    0,
+    1e-6,
+  );
+  for (const n of [0, 2, 5]) {
+    near(
+      integral(x => x ** 2 * at(n)(x) ** 2, -10, 10),
+      n + 0.5,
+      1e-6,
+    );
+    near(
+      integral(x => x ** 4 * at(n)(x) ** 2, -10, 10),
+      (6 * n * n + 6 * n + 3) / 4,
+      1e-6,
+    );
+  }
+  near(breathing(Math.SQRT1_2, 1.1), Math.SQRT1_2);
+  // A coherent state has the distribution of Poisson; another width at rest has only even numbers.
+  const poisson = quanta({ away: 3, width: 1 });
+  let share = Math.exp(-4.5);
+  poisson.forEach((p, n) => {
+    if (n) share *= 4.5 / n;
+    near(p, share, 1e-8);
+  });
+  const squeezed = quanta({ away: 0, width: 0.6 });
+  near(squeezed[1] + squeezed[3], 0);
+  const other = { away: 1.5, width: 0.7 };
+  near(
+    quanta(other, 60).reduce((sum, p, n) => sum + n * p, 0),
+    average(other),
+    1e-4,
+  );
+  const [equal, pair] = filled(Math.PI, 40);
+  near(
+    equal.reduce((sum, p) => sum + p, 0),
+    1,
+  );
+  near(pair[1], 1);
+  // The first two distances of the transmon of the lesson, from the matrix in the base of the charges.
+  const [EJ, EC, side] = [14, 0.25, 20];
+  const states = lowest(
+    Array.from({ length: 2 * side + 1 }, (_, i) => 4 * EC * (i - side) ** 2),
+    -EJ / 2,
+    3,
+  ).map(({ value }) => value);
+  near(states[1] - states[0], 5.03, 5e-3);
+  near(states[2] - states[1], 4.74, 5e-3);
 });

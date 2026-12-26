@@ -115,7 +115,7 @@ const FENCES = new Set('langle rangle lfloor rfloor lceil rceil'.split(' '));
 const RIGHT = /^\\right(?![A-Za-z])/;
 /** The bold letter of the mathematical alphabet, for a vector. */
 const bold = letter => String.fromCodePoint(0x1d41a + letter.charCodeAt(0) - 97);
-const NAMED = new Set('log ln exp sin cos tan max min lim det Pr arg sup inf'.split(' '));
+const NAMED = new Set('log ln exp sin cos tan sinh cosh max min lim det Pr arg sup inf'.split(' '));
 export function mathMarkup(tex) {
   if (typeof tex !== 'string' || tex.length > 1000) return '<code>' + escapeHTML(tex) + '</code>';
   let i = 0;
@@ -153,7 +153,9 @@ export function mathMarkup(tex) {
         const label = /^\s*\{([^{}]*)\}/.exec(tex.slice(i));
         if (label) {
           i += label[0].length;
-          return '<mtext>' + escapeHTML(label[1]) + '</mtext>';
+          // MathML drops the spaces at the ends of a text: those that are written there are kept.
+          const kept = label[1].replace(/^\s+|\s+$/g, '\u00a0');
+          return '<mtext>' + escapeHTML(kept) + '</mtext>';
         }
       }
       if (cmd === 'ket' || cmd === 'bra') {
@@ -182,12 +184,12 @@ export function mathMarkup(tex) {
       if (cmd === 'pmatrix') return matrix(depth + 1);
       if (cmd === 'frac') return '<mfrac>' + group(depth + 1) + group(depth + 1) + '</mfrac>';
       if (cmd === 'sqrt') return '<msqrt>' + group(depth + 1) + '</msqrt>';
-      if (['bar', 'hat', 'tilde', 'overline', 'widehat', 'vec'].includes(cmd))
+      if (['bar', 'hat', 'tilde', 'overline', 'widehat', 'vec', 'dot', 'ddot'].includes(cmd))
         return (
           '<mover>' +
           group(depth + 1) +
           '<mo>' +
-          ({ hat: '^', widehat: '^', tilde: '~', vec: '→' }[cmd] ?? '¯') +
+          ({ hat: '^', widehat: '^', tilde: '~', vec: '→', dot: '˙', ddot: '¨' }[cmd] ?? '¯') +
           '</mo></mover>'
         );
       if (NAMED.has(cmd)) {

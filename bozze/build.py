@@ -26,12 +26,12 @@ css+='''
 .exercise h3{margin-top:2px!important}.exercise p+p{margin-top:12px}.exercise .prose{margin-top:16px}/*.question{*/
 .eyebrow+h3{margin-top:2px!important}.trial .experiment{margin-top:10px}
 '''
-sy=(A/'images/symbols.svg').read_text(); syms=''.join(re.search(r'<symbol id="%s".*?</symbol>'%n,sy,re.S)[0] for n in('matrice','onda','rotazione','vettori','misura','periodo','moto','bivio','circuito','spettro','campo','crescita'))
+sy=(A/'images/symbols.svg').read_text(); syms=''.join(re.search(r'<symbol id="%s".*?</symbol>'%n,sy,re.S)[0] for n in('matrice','onda','rotazione','vettori','misura','periodo','moto','bivio','circuito','spettro','campo','crescita','orologio'))
 theme=(A/'common/theme.js').read_text()
 html=f'''<!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Algebra e Meccanica, bozza</title>
-<meta name="description" content="Tredici lezioni in bozza di Ars Computandi Quantica: algebra e meccanica, dai numeri complessi alla buca di potenziale. Figure animate, quattro esperimenti, trentanove esercizi svolti.">
+<meta name="description" content="Quindici lezioni in bozza di Ars Computandi Quantica: algebra e meccanica, dai numeri complessi alla buca di potenziale. Figure animate, sei esperimenti, quarantacinque esercizi svolti.">
 <style>{css}.lesson-head h1{{font-size:clamp(1.45rem,6vw,2rem)}}</style><script>{theme}</script></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">{syms}</svg>
 <p class="draft">Lezioni in bozza, in attesa di approvazione. Non fanno ancora parte del sito.</p>
