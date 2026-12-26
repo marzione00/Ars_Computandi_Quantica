@@ -3,6 +3,7 @@ export const EXPERIMENTS = {
   fenditure: () => import('./slits.mjs'),
   pendoli: () => import('./pendulums.mjs'),
   radiazione: () => import('./radiation.mjs'),
+  forme: () => import('./harmonics.mjs'),
   autovettori: () => import('./eigenvectors.mjs'),
   buche: () => import('./wells.mjs'),
   bb84: () => import('./bb84.mjs'),

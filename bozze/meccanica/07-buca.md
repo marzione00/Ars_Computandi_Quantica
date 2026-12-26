@@ -189,7 +189,7 @@ e quindi
 
 $$P_n = \frac{1}{3} - \frac{1}{2n\pi}\,\sin\frac{2n\pi}{3}.$$
 
-Per $n = 1$ il seno vale $\sqrt{3}/2$, e $P_1 = 1/3 - \sqrt{3}/(4\pi) \approx 0{,}333 - 0{,}138 = 0{,}196$: nel livello inferiore la particella sta di preferenza al centro. Per $n = 2$ il seno vale $-\sqrt{3}/2$, e $P_2 = 1/3 + \sqrt{3}/(8\pi) \approx 0{,}333 + 0{,}069 = 0{,}402$, perché uno dei due massimi, a $L/4$, cade nel primo terzo. Per $n = 3$ il seno si annulla e $P_3 = 1/3$; la densità ha tre massimi uguali, uno per ogni terzo.
+Per $n = 1$ il seno vale $\sqrt{3}/2$, e $P_1 = 1/3 - \sqrt{3}/(4\pi)$, circa 0,196: nel livello inferiore la particella sta di preferenza al centro. Per $n = 2$ il seno vale $-\sqrt{3}/2$, e $P_2 = 1/3 + \sqrt{3}/(8\pi)$, circa 0,402, perché uno dei due massimi, a $L/4$, cade nel primo terzo. Per $n = 3$ il seno si annulla e $P_3 = 1/3$; la densità ha tre massimi uguali, uno per ogni terzo.
 
 Una particella classica che rimbalzi fra le pareti a velocità costante trascorre in ogni tratto un tempo proporzionale alla sua lunghezza, e la probabilità è $1/3$. Lo scarto della formula quantistica è al più $1/(2n\pi)$, e tende a zero al crescere di $n$. L’accordo riguarda la media su un intervallo di lunghezza fissata; la densità nei singoli punti continua a oscillare fra 0 e $2/L$.
 ```

@@ -12,7 +12,7 @@ css+='''
 .sheet .prose{max-width:none}
 .draft{padding:9px 18px;text-align:center;font-size:.92rem;background:var(--second-bg);color:var(--ink);border-bottom:1px solid var(--second)}
 .top{padding-bottom:0}.top .quiet{margin-left:auto}
-#choice{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin-bottom:26px}
+#choice{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:26px}
 #choice button{display:block;text-align:left;height:auto;padding:10px 16px}#choice strong{display:block;margin-top:2px}
 #choice [aria-pressed=true]{border-color:var(--accent);background:var(--accent-bg)}
 #contents{display:flex;flex-wrap:wrap;gap:2px 18px;margin:0 0 22px}
@@ -26,17 +26,17 @@ css+='''
 .exercise h3{margin-top:2px!important}.exercise p+p{margin-top:12px}.exercise .prose{margin-top:16px}/*.question{*/
 .eyebrow+h3{margin-top:2px!important}.trial .experiment{margin-top:10px}
 '''
-sy=(A/'images/symbols.svg').read_text(); syms=''.join(re.search(r'<symbol id="%s".*?</symbol>'%n,sy,re.S)[0] for n in('matrice','onda'))
+sy=(A/'images/symbols.svg').read_text(); syms=''.join(re.search(r'<symbol id="%s".*?</symbol>'%n,sy,re.S)[0] for n in('matrice','onda','rotazione','vettori','misura','periodo','moto','bivio'))
 theme=(A/'common/theme.js').read_text()
 html=f'''<!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Algebra e Meccanica, lezioni campione</title>
-<meta name="description" content="Due lezioni campione di Ars Computandi Quantica: autovalori e teorema spettrale, la buca e i livelli di energia. Figure animate, due esperimenti, sei esercizi svolti.">
+<title>Algebra e Meccanica, bozza</title>
+<meta name="description" content="Nove lezioni in bozza di Ars Computandi Quantica: algebra e meccanica, dai numeri complessi alla buca di potenziale. Figure animate, tre esperimenti, ventisette esercizi svolti.">
 <style>{css}</style><script>{theme}</script></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">{syms}</svg>
-<p class="draft">Lezioni campione, in attesa di approvazione. Non fanno ancora parte del sito.</p>
+<p class="draft">Lezioni in bozza, in attesa di approvazione. Non fanno ancora parte del sito.</p>
 <header class="top"><span class="brand"><span>Ars <strong>Computandi Quantica</strong></span></span><button type="button" id="theme" class="quiet">Tema chiaro</button></header>
-<main class="sheet"><nav id="choice" aria-label="Lezioni campione"></nav>
+<main class="sheet"><nav id="choice" aria-label="Lezioni in bozza"></nav>
 <header class="lesson-head"><span class="stand" id="stand"></span><div><p class="eyebrow" id="place"></p><h1 id="title" tabindex="-1"></h1><p id="aim"></p></div></header>
 <nav id="contents" aria-label="In questa lezione"></nav><div class="prose" id="lesson"></div>
 <section class="sources"><h3>Fonti</h3><ul id="sources"></ul></section></main>

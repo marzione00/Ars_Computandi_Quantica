@@ -190,7 +190,11 @@ export function mathMarkup(tex) {
           ({ hat: '^', widehat: '^', tilde: '~', vec: '→' }[cmd] ?? '¯') +
           '</mo></mover>'
         );
-      if (NAMED.has(cmd)) return '<mo lspace="0" rspace="0.16em">' + cmd + '</mo>';
+      if (NAMED.has(cmd)) {
+        // A thin space on the left too, when a factor comes before the name.
+        const after = /[\w})]\s*$/.test(tex.slice(0, i - cmd.length - 1));
+        return `<mo lspace="${after ? '0.16em' : '0'}" rspace="0.16em">${cmd}</mo>`;
+      }
       if (['mathcal', 'mathbb', 'mathit', 'boldsymbol', 'mathsf', 'displaystyle', 'textstyle'].includes(cmd))
         return cmd.endsWith('style') ? '<mspace width="0"/>' : group(depth + 1);
       if (Object.hasOwn(GREEK, cmd)) {

@@ -177,15 +177,23 @@ export class Scene {
     );
   }
 
-  /** A flat shape on the ground, by its corners. */
+  /** A flat shape on the ground, by its corners; draw(points) gives it another form. */
   tile(points, colour) {
-    return this.add(new Part(this, 'solid tile', this.face('top', points))).colour(colour);
+    const face = this.face('top', points);
+    const part = this.add(new Part(this, 'solid tile', face)).colour(colour);
+    part.draw = list => {
+      face.setAttribute('d', line(this.points(list)) + 'Z');
+      return part;
+    };
+    return part;
   }
 
   // ---- Lines
   /** A line through some points: a track, a wire, an axis. reveal(share) draws only its beginning. */
   wire(points, name = 'track') {
-    const path = svg('path', { d: line(this.points(points)), pathLength: 1 });
+    // The dashes are measured on the drawing, the beginning that is revealed as a share of the whole.
+    const measure = name.includes('dashed') ? {} : { pathLength: 1 };
+    const path = svg('path', { d: line(this.points(points)), ...measure });
     const part = this.add(new Part(this, name, path));
     part.reveal = share => {
       path.setAttribute('stroke-dasharray', `${share} 2`);
