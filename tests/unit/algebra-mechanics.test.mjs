@@ -73,6 +73,8 @@ test('buca: i livelli su pochi punti e la sovrapposizione', () => {
   }
 });
 test('buca finita e doppia buca: energie, code e passaggio', () => {
+  // The lowest level of the well of 100 pm and 450 eV that Halliday, §39.3, gives as 27 eV.
+  near(bound({ depth: 450, width: 0.1 }).energy, 26.74, 0.01);
   const one = bound({ depth: 1 });
   near(one.energy, 0.19076, 1e-5);
   near(2 * integral(x => one.wave(x) ** 2, 0.5, 6), 0.0577, 1e-4);
