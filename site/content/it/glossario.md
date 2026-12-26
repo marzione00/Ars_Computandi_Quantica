@@ -182,7 +182,7 @@ I resti di 3ˣ modulo 17: calcolarne uno è rapido, risalire all’esponente ric
 ```
 
 ## Spazio delle fasi {#spazio-fasi}
-rinvii: fisica/01-stato#fasi
+rinvii: fisica/01-stato#fasi | meccanica/01-stato#piano
 vedi: caos | meccanica-statistica
 
 Insieme di tutti gli stati di un sistema classico, ciascuno individuato dalle posizioni $q$ e dalle quantità di moto $p$. Per $N$ particelle libere di muoversi in tre dimensioni ha $6N$ dimensioni. Le equazioni di Hamilton assegnano a ogni punto il successivo: per ciascuno passa una sola traiettoria, e il volume di una regione trasportata dal moto rimane costante. Ogni grandezza del sistema è una funzione del punto, e possiede perciò un valore determinato prima di essere misurata.
@@ -331,6 +331,326 @@ Passaggio dello stato, a seguito di una misura, a quello corrispondente all’es
 Le teorie del collasso rinunciano all’evoluzione lineare.
 ```
 
+## Numero complesso {#numero-complesso}
+rinvii: algebra/01-complessi#definizione | algebra/01-complessi#piano | algebra/01-complessi#esponenziale
+vedi: fase | ampiezza
+
+Espressione della forma $a + ib$, dove $a$ e $b$ sono numeri reali e $i^2 = -1$. Si rappresenta come una freccia nel piano, individuata dal modulo, che ne è la lunghezza, e dalla fase, l’angolo con l’asse reale. Nella moltiplicazione i moduli si moltiplicano e le fasi si sommano, sicché un fattore $e^{i\varphi}$ esprime una rotazione. Le ampiezze della teoria quantistica sono numeri di questo tipo.
+
+```figura nome=giro momento=2
+Il prodotto di due numeri complessi: una rotazione seguita da un cambiamento di scala.
+```
+
+## Spazio vettoriale {#spazio-vettoriale}
+rinvii: algebra/02-spazi-basi#definizione | algebra/02-spazi-basi#dimensione | algebra/06-funzioni#lista
+vedi: base | sovrapposizione | hilbert
+
+Insieme di oggetti che si possono sommare fra loro e moltiplicare per un numero, con le regole consuete del calcolo. Gli oggetti possono essere frecce, liste di numeri, polinomi, funzioni o stringhe di bit. La dimensione è il numero dei vettori di una base, uguale per tutte le basi. Gli stati di un sistema quantistico formano uno spazio vettoriale complesso, e la possibilità di sommarli è la sovrapposizione.
+
+```figura nome=dimensione momento=2
+Lo spazio generato da uno, due e tre vettori indipendenti.
+```
+
+## Procedimento di Gram e Schmidt {#gram-schmidt}
+rinvii: algebra/03-proiezioni#ortonormali | algebra/03-proiezioni#proiezione
+vedi: base | prodotto-scalare
+
+Costruzione che da vettori indipendenti ricava una base ortonormale dello stesso spazio. Si percorrono i vettori uno alla volta, si sottrae da ciascuno la proiezione su quelli già ottenuti e si divide il resto per la sua lunghezza. In aritmetica approssimata l’ordine in cui si eseguono le sottrazioni è importante, perché gli errori di arrotondamento possono distruggere l’ortogonalità quando i vettori di partenza sono quasi allineati.
+
+```figura nome=ortogonali momento=4
+Due vettori resi perpendicolari e di lunghezza 1.
+```
+
+## Determinante {#determinante}
+rinvii: algebra/05-applicazioni#determinante | algebra/07-autovalori#caratteristica
+vedi: autovettore | unitario
+
+Numero associato a una matrice quadrata, uguale al rapporto fra l’area, o il volume, dell’immagine di una figura e quella della figura stessa. È negativo se l’orientamento viene rovesciato, ed è zero quando la trasformazione riduce la dimensione e non si può invertire. Il determinante di un prodotto è il prodotto dei determinanti. Gli autovalori di $A$ sono i numeri per i quali $\det(A - \lambda I) = 0$.
+
+```figura nome=determinante momento=1
+Un quadrato e la sua immagine; con due colonne scambiate il determinante cambia segno.
+```
+
+## Commutatore {#commutatore}
+rinvii: algebra/05-applicazioni#commutatore | algebra/05-applicazioni#limite | algebra/08-esponenziale#prodotti
+vedi: indeterminazione | pauli | hamiltoniana
+
+Differenza $[A, B] = AB - BA$ fra i prodotti di due operatori nei due ordini. È nullo quando l’ordine è indifferente, e in tal caso i due operatori, se hermitiani, possiedono una base comune di autovettori. Per la posizione e la quantità di moto vale $i\hbar$, una relazione che nessuna coppia di matrici finite può soddisfare. Il suo valore medio determina il limite inferiore della relazione di indeterminazione.
+
+```figura nome=specchi momento=2
+Due riflessioni eseguite nei due ordini conducono a posizioni diverse.
+```
+
+## Spazio di Hilbert {#hilbert}
+rinvii: algebra/06-funzioni#convergenza | algebra/06-funzioni#lista
+vedi: spazio-vettoriale | prodotto-scalare | delta
+
+Spazio vettoriale dotato di prodotto scalare e completo, nel quale cioè ogni successione i cui termini si avvicinano indefinitamente fra loro ha un limite appartenente allo spazio. Le funzioni di quadrato integrabile ne sono l’esempio più importante, e gli stati di una particella su una retta vi appartengono. In dimensione finita la completezza è automatica, e la distinzione rispetto a uno spazio con prodotto scalare scompare.
+
+```figura nome=gradini momento=2
+La densità di probabilità su un numero crescente di intervalli.
+```
+
+## Delta di Dirac {#delta}
+rinvii: algebra/06-funzioni#generalizzati
+vedi: hilbert | autovettore
+
+Regola che associa a ogni funzione continua il suo valore in un punto. Si può immaginare come il limite di una successione di picchi sempre più alti e stretti con area 1, e nessuna funzione ordinaria raggiunge quel limite. Paul Dirac la introdusse per descrivere gli stati di posizione definita, e Laurent Schwartz le diede una collocazione rigorosa nella teoria delle distribuzioni.
+
+```figura nome=picco momento=2
+Tre picchi con area 1, sempre più stretti: la media della funzione tende al valore nel centro.
+```
+
+## Teorema spettrale {#spettrale}
+rinvii: algebra/07-autovalori#teorema | algebra/07-autovalori#decomposizione | algebra/07-autovalori#funzioni
+vedi: autovettore | osservabile | esponenziale
+
+Teorema secondo il quale ogni operatore hermitiano su uno spazio di dimensione finita possiede una base ortonormale di autovettori, con autovalori reali. L’operatore si scrive allora $A = \sum_k a_k P_k$, dove $P_k$ sono i proiettori sui sottospazi degli autovettori, e una funzione di $A$ si ottiene applicandola agli autovalori. La teoria della misura e quella dell’evoluzione ne dipendono; la forma generale, valida anche in dimensione infinita, è dovuta a John von Neumann.
+
+```figura nome=invariante momento=2
+La dimostrazione: trovato un autovettore, il piano perpendicolare viene trasformato in sé.
+```
+
+## Esponenziale di un operatore {#esponenziale}
+rinvii: algebra/08-esponenziale#serie | algebra/08-esponenziale#unitarie | algebra/08-esponenziale#rotazioni
+vedi: unitario | spettrale | trotter
+
+Operatore $e^A$ definito dalla somma delle potenze di $A$ divise per i rispettivi fattoriali. Se $H$ è hermitiano, $e^{-iHt/\hbar}$ è unitario, e descrive l’evoluzione di un sistema isolato con energia $H$; gli autovettori restano fermi e ciascuno acquista una fase proporzionale al proprio autovalore. Il teorema di Stone afferma il viceversa: ogni evoluzione unitaria e continua nel tempo ha questa forma.
+
+```figura nome=avvolgimento momento=2
+Tre energie su una retta e le fasi corrispondenti su un cerchio.
+```
+
+## Formula di Trotter {#trotter}
+rinvii: algebra/08-esponenziale#prodotti | algebra/08-esponenziale#classico
+vedi: esponenziale | commutatore
+
+Espressione dell’esponenziale di una somma mediante passi alternati, $e^{A+B} = \lim_{n \to \infty}(e^{A/n}e^{B/n})^n$. Quando i due operatori non commutano il prodotto dei due esponenziali è diverso da quello della somma, e l’errore di $n$ passi diminuisce come $1/n$. Su di essa si fonda la simulazione quantistica di un sistema fisico: l’evoluzione complessiva viene ottenuta alternando evoluzioni semplici, ciascuna eseguibile con poche porte.
+
+```figura nome=passi momento=3
+Il percorso di uno stato sulla sfera, ottenuto con un numero crescente di passi.
+```
+
+## Decomposizione di Schmidt {#schmidt}
+rinvii: algebra/09-tensori#schmidt | algebra/09-tensori#pochi_termini
+vedi: tensore | entanglement | traccia-parziale
+
+Scrittura di uno stato di due sistemi come somma $\sum_k s_k\ket{u_k}\ket{v_k}$, nella quale i vettori di ciascun sistema sono ortonormali e i coefficienti positivi. Il numero dei termini si chiama rango di Schmidt: vale 1 se e soltanto se lo stato è un prodotto, e misura quanti numeri occorrano per rappresentarlo. Nessuna operazione unitaria eseguita separatamente sui due sistemi modifica i coefficienti.
+
+```figura nome=schmidt momento=2
+I coefficienti di uno stato di due qubit in basi che ruotano: a 31,7 gradi ne restano due.
+```
+
+## Stato a prodotto di matrici {#prodotto-matrici}
+rinvii: algebra/09-tensori#pochi_termini | algebra/09-tensori#classico
+vedi: schmidt | gottesman-knill | vantaggio
+
+Rappresentazione di uno stato di molti qubit disposti in fila mediante una matrice per ciascun posto e per ciascun valore. Se il rango di Schmidt di ogni taglio non supera $D$, il numero dei dati cresce come $nD^2$ e non come $2^n$, e un calcolatore classico può seguire l’evoluzione. Gli stati con molto entanglement richiedono matrici di ordine esponenziale, e sfuggono a questo metodo.
+
+```figura nome=catena momento=3
+Otto qubit in fila e il rango di Schmidt di ciascun taglio.
+```
+
+## Traccia parziale {#traccia-parziale}
+rinvii: algebra/10-densita#parte | algebra/10-densita#evoluzione
+vedi: misto | schmidt | decoerenza
+
+Operazione che dalla matrice densità di un sistema composto ricava quella di una sua parte. Si divide la matrice in blocchi, uno per ogni coppia di valori della parte che interessa, e si sostituisce ciascun blocco con la somma dei suoi elementi diagonali. Il risultato contiene tutte le previsioni sulle misure eseguite su quella parte soltanto. Se lo stato complessivo è entangled, la matrice ridotta descrive uno stato misto.
+
+```figura nome=traccia momento=2
+La matrice densità di due qubit divisa in blocchi e quella ridotta del primo.
+```
+
+## Gruppo {#gruppo}
+rinvii: algebra/11-gruppi#gruppi | algebra/11-gruppi#lagrange
+vedi: sottogruppo | carattere | periodo
+
+Insieme con un’operazione associativa, un elemento neutro e un inverso per ogni elemento. Ne sono esempi i resti modulo $N$ con la somma, quelli privi di divisori comuni con $N$ rispetto al prodotto, le rotazioni e gli operatori unitari. Il teorema di Lagrange afferma che il numero degli elementi di un sottogruppo divide quello del gruppo, perché le classi laterali lo ripartiscono in parti uguali.
+
+```figura nome=orbita momento=3
+I resti invertibili modulo 21 e i cicli della moltiplicazione per 2.
+```
+
+## Carattere di un gruppo {#carattere}
+rinvii: algebra/11-gruppi#caratteri
+vedi: gruppo | fourier | sottogruppo
+
+Funzione che associa a ogni elemento di un gruppo commutativo un numero complesso di modulo 1, trasformando l’operazione del gruppo in una moltiplicazione. Per i resti modulo $N$ i caratteri sono le onde $e^{2\pi ikx/N}$, per le stringhe di bit i segni $(-1)^{k \cdot x}$. La trasformata di Fourier è il passaggio alla base dei caratteri, e porta la sovrapposizione di un sottogruppo nei caratteri che valgono 1 su di esso.
+
+```figura nome=duale momento=3
+Gli elementi sovrapposti di un gruppo e le probabilità dei suoi caratteri.
+```
+
+## Teorema cinese dei resti {#teorema-cinese}
+rinvii: algebra/11-gruppi#cinese
+vedi: gruppo | rsa | shor
+
+Se $p$ e $q$ sono privi di divisori comuni, un numero compreso fra 0 e $pq - 1$ è determinato dai suoi resti per $p$ e per $q$, e ogni coppia di resti corrisponde a un numero. I calcoli modulo $pq$ si possono quindi eseguire separatamente sui due moduli, con numeri più piccoli. Il teorema rende veloce la decifrazione di RSA e spiega le quattro radici quadrate di 1 dalle quali l’algoritmo di Shor ricava i fattori.
+
+```figura nome=quadro momento=2
+I resti modulo 21 in una tabella di tre righe e sette colonne.
+```
+
+## Codice lineare {#codice-lineare}
+rinvii: algebra/12-bit#codici | algebra/12-bit#ortogonalita
+vedi: equazioni-binarie | correzione | steane
+
+Sottospazio dello spazio delle stringhe di $n$ bit, i cui elementi sono le parole ammesse. Si descrive con una matrice generatrice, le cui righe lo generano, oppure con una matrice di controllo $H$, le cui righe gli sono ortogonali: una stringa è una parola quando $Hx = 0$. La distanza è il minor numero di posizioni in cui due parole differiscono, e un codice con distanza $d$ corregge ogni errore su meno di $d/2$ bit.
+
+```figura nome=intorni momento=2
+Il codice a ripetizione di tre bit: ogni errore singolo resta vicino alla parola di partenza.
+```
+
+## Hamiltoniana {#hamiltoniana}
+rinvii: meccanica/01-stato#energia | meccanica/04-schroedinger#generale
+vedi: spazio-fasi | schroedinger | commutatore
+
+Energia di un sistema espressa mediante le posizioni e le quantità di moto. Nella meccanica classica è una funzione, e le sue derivate danno la legge del moto; nella meccanica quantistica è un operatore hermitiano, che determina l’evoluzione mediante l’equazione di Schrödinger e i cui autovalori sono i livelli di energia. Assegnarla equivale a specificare il sistema.
+
+```figura nome=paesaggio momento=2
+Un’energia potenziale con due minimi e le traiettorie corrispondenti nel piano delle fasi.
+```
+
+## Teorema di Liouville {#liouville}
+rinvii: meccanica/01-stato#area | meccanica/05-indeterminazione#classico_nuvola
+vedi: spazio-fasi | hamiltoniana | reversibile
+
+Teorema secondo il quale il moto di un sistema hamiltoniano conserva l’area, o il volume, di ogni regione dello spazio delle fasi, per quanto la deformi. Stati distinti restano quindi distinti, e l’incertezza iniziale, misurata dall’area, non aumenta e non diminuisce. Un’operazione logica irreversibile, che fa coincidere stati diversi, è possibile soltanto se l’informazione perduta passa all’ambiente. Il corrispettivo quantistico è l’unitarietà.
+
+```figura nome=area momento=3
+Un insieme di stati di un pendolo, la cui area resta la stessa mentre la forma cambia.
+```
+
+## Modo normale {#modo}
+rinvii: meccanica/02-onde#stazionari | algebra/07-autovalori#perle | meccanica/07-buca#corda
+vedi: autovettore | fourier | stato-stazionario
+
+Moto di un sistema composto di parti collegate nel quale tutte oscillano con la stessa frequenza, così che la forma si conserva e ne varia soltanto l’ampiezza. I modi sono gli autovettori della matrice che descrive i richiami fra le parti, e ogni moto è una loro sovrapposizione. Quelli di una corda fissata agli estremi sono sinusoidi, con frequenze multiple della prima.
+
+```figura nome=pizzico momento=2
+Una corda pizzicata: la sua forma è in ogni istante una somma di modi.
+```
+
+## Velocità di gruppo {#velocita-gruppo}
+rinvii: meccanica/02-onde#gruppo | meccanica/02-onde#dispersione
+vedi: pacchetto | campo
+
+Velocità $d\omega/dk$ con cui si sposta il profilo di un gruppo di onde con numeri d’onda vicini. È in generale diversa dalla velocità di fase $\omega/k$, con cui si muove una singola cresta: sull’acqua profonda ne è la metà, per un elettrone libero il doppio. Un’onda di de Broglie ha velocità di gruppo uguale a quella della particella, e questa coincidenza rese plausibile l’ipotesi.
+
+```figura nome=gruppo momento=1
+Un gruppo di onde sull’acqua e una cresta che lo attraversa.
+```
+
+## Principio di Fermat {#fermat}
+rinvii: meccanica/03-ottica#fermat | meccanica/03-ottica#stazionario | meccanica/03-ottica#maupertuis
+vedi: interferenza | hamiltoniana
+
+Principio secondo il quale la luce segue fra due punti un percorso il cui tempo è stazionario, di solito minimo. Ne discende la legge della rifrazione. La spiegazione viene dalla teoria ondulatoria: la luce percorre tutti i cammini, e soltanto quelli vicini al tempo stazionario hanno fasi concordi e si sommano. Maupertuis ed Euler estesero l’idea ai corpi, sostituendo al tempo l’azione, e Feynman alle ampiezze quantistiche.
+
+```figura nome=rifrazione momento=2
+Tre percorsi della luce dall’aria all’acqua, con i tempi impiegati.
+```
+
+## Equazione di Schrödinger {#schroedinger}
+rinvii: meccanica/04-schroedinger#costruzione | meccanica/04-schroedinger#generale | fisica/06-matrici-onde#schroedinger
+vedi: hamiltoniana | stato-stazionario | esponenziale
+
+Legge di evoluzione dello stato di un sistema isolato, $i\hbar\,d\ket{\psi}/dt = H\ket{\psi}$, dove $H$ è l’operatore dell’energia. Per una particella su una retta è un’equazione differenziale per la funzione d’onda. È lineare e del primo ordine nel tempo, sicché lo stato iniziale determina i successivi, e conserva la somma delle probabilità perché $H$ è hermitiano. Erwin Schrödinger la pubblicò nel 1926.
+
+```figura nome=elica momento=2
+La funzione d’onda di un pacchetto, disegnata come una curva nello spazio.
+```
+
+## Corrente di probabilità {#corrente}
+rinvii: meccanica/04-schroedinger#probabilita | meccanica/06-barriera#gradino
+vedi: schroedinger | tunnel
+
+Quantità di probabilità che attraversa un punto nell’unità di tempo, uguale a $\frac{\hbar}{m}\text{Im}(\psi^*\psi')$. La probabilità contenuta in una regione aumenta di quanto entra e diminuisce di quanto esce: essa si sposta con continuità, senza scomparire in un luogo per ricomparire in un altro. I rapporti fra le correnti dell’onda incidente, di quella riflessa e di quella trasmessa danno le probabilità di riflessione e di trasmissione.
+
+```figura nome=corrente momento=1
+La densità di probabilità di una particella fra due pareti, con la corrente che la sposta.
+```
+
+## Stato stazionario e livelli di energia {#stato-stazionario}
+rinvii: meccanica/04-schroedinger#stazionari | meccanica/07-buca#pareti | meccanica/07-buca#finita
+vedi: schroedinger | quanto | modello-bohr
+
+Stato con energia definita, autovettore dell’hamiltoniana. Nel tempo ne cambia soltanto la fase globale, e nessuna probabilità varia. Per una particella confinata le condizioni agli estremi selezionano valori discreti dell’energia, i livelli, come selezionano le frequenze di una corda; la radiazione emessa nel passaggio da un livello a un altro ha frequenza uguale alla differenza divisa per $h$.
+
+```figura nome=pareti momento=1
+Il livello inferiore di un elettrone in una buca con pareti di altezza finita.
+```
+
+## Pacchetto d’onda {#pacchetto}
+rinvii: meccanica/05-indeterminazione#libera | meccanica/02-onde#gruppo
+vedi: velocita-gruppo | indeterminazione | coerente
+
+Sovrapposizione di onde con quantità di moto vicine, concentrata in una regione dello spazio. Il centro si muove con la velocità di gruppo, uguale a quella di una particella classica. In assenza di forze la larghezza aumenta, tanto più rapidamente quanto più il pacchetto era stretto, perché le sue componenti hanno velocità diverse. Per un elettrone l’effetto è immediato, per un granello di polvere impercettibile.
+
+```figura nome=allargamento momento=3
+Due pacchetti con la stessa velocità: quello inizialmente più stretto diventa il più largo.
+```
+
+## Effetto tunnel {#tunnel}
+rinvii: meccanica/06-barriera#barriera | meccanica/06-barriera#forma | meccanica/07-buca#doppia
+vedi: corrente | stato-stazionario | superconduttori
+
+Passaggio di una particella attraverso una regione in cui la sua energia è inferiore a quella potenziale, e nella quale una particella classica non potrebbe entrare. La probabilità diminuisce esponenzialmente con lo spessore della barriera e con la radice della sua altezza e della massa. Spiega la radioattività α, è il principio del microscopio a effetto tunnel e delle memorie a stato solido, e collega i due stati localizzati di una doppia buca.
+
+```figura nome=urto momento=3
+Un pacchetto incontra una barriera e si divide in una parte riflessa e una trasmessa.
+```
+
+## Oscillatore armonico {#oscillatore}
+rinvii: meccanica/08-oscillatore#operatori | meccanica/08-oscillatore#funzioni | meccanica/01-stato#oscillatore
+vedi: coerente | quanto | superconduttori
+
+Sistema nel quale la forza di richiamo è proporzionale allo spostamento. I livelli sono equidistanti, $E_n = \hbar\omega(n + \frac{1}{2})$, e si ricavano con due operatori che aggiungono e sottraggono un quanto. Il livello inferiore ha energia diversa da zero. Descrive le vibrazioni delle molecole, ogni modo del campo elettromagnetico e i circuiti superconduttori; l’equidistanza impedisce di usarlo direttamente come qubit.
+
+```figura nome=livelli momento=3
+I primi quattro livelli e le rispettive funzioni d’onda.
+```
+
+## Stato coerente {#coerente}
+rinvii: meccanica/08-oscillatore#moto
+vedi: oscillatore | pacchetto
+
+Autovettore dell’operatore di distruzione dell’oscillatore armonico. È un pacchetto gaussiano che oscilla come una particella classica conservando la propria forma, e il numero dei quanti vi segue la distribuzione di Poisson. Schrödinger lo trovò nel 1926; il nome è di Roy Glauber, che nel 1963 se ne servì per descrivere la luce. Un segnale classico applicato a un oscillatore produce sempre stati di questo tipo.
+
+```figura nome=coerente momento=1
+Due pacchetti nella stessa parabola: soltanto quello coerente mantiene la propria larghezza.
+```
+
+## Teorema di Gleason {#gleason}
+rinvii: meccanica/09-postulati#gleason
+vedi: born | contestualita
+
+Teorema del 1957 secondo il quale la regola di Born è l’unica possibile, se si richiede che a ogni proiettore sia assegnata una probabilità, che quelle dei risultati di una misura abbiano somma 1 e che il numero assegnato a un proiettore sia lo stesso in tutte le misure in cui esso compare. Vale quando lo spazio ha dimensione almeno 3; per un solo qubit esistono altre regole.
+
+```figura nome=terna momento=2
+Un vettore fisso e una terna di assi che ruota: la somma dei quadrati delle proiezioni è sempre 1.
+```
+
+## Effetto Zenone quantistico {#zenone}
+rinvii: meccanica/09-postulati#zenone
+vedi: misura | problema-misura | decoerenza
+
+Rallentamento dell’evoluzione di un sistema prodotto da misure ripetute. Per tempi brevi la probabilità di lasciare lo stato iniziale cresce con il quadrato del tempo; se ogni misura riporta il sistema al principio, $n$ misure in un tempo fissato riducono la probabilità complessiva in proporzione a $1/n$. Il fenomeno fu osservato nel 1990 con ioni di berillio. Non richiede un osservatore: è sufficiente che l’esito venga impresso in un altro sistema.
+
+```figura nome=zenone momento=2
+La probabilità di restare nello stato iniziale, con un numero crescente di misure.
+```
+
+## Spin {#spin}
+rinvii: meccanica/10-spin#due_valori | meccanica/10-spin#precessione | meccanica/10-spin#due_giri
+vedi: pauli | bloch | rabi
+
+Momento angolare proprio di una particella, indipendente dal suo moto nello spazio. Per l’elettrone, il protone e il neutrone ogni componente può assumere due soli valori, $\pm\hbar/2$, e gli operatori sono le matrici di Pauli moltiplicate per $\hbar/2$. In un campo magnetico i valori medi precedono come l’asse di una trottola; dopo un giro completo lo stato cambia segno, e ne occorrono due per ritornare a quello iniziale.
+
+```figura nome=precessione momento=1
+Uno spin inclinato rispetto al campo, che è verticale: descrive un cono.
+```
+
 ## Ampiezza di probabilità {#ampiezza}
 rinvii: 1/01-cammini#regola | 1/02-qubit#ampiezze | 2/01-vettori#born
 vedi: born | interferenza | fase
@@ -372,7 +692,7 @@ Un bit possiede due posizioni, un qubit una direzione qualsiasi fra due assi per
 ```
 
 ## Sovrapposizione {#sovrapposizione}
-rinvii: 1/02-qubit#ampiezze | 1/02-qubit#classico | 4/01-oracoli#interrogazioni
+rinvii: 1/02-qubit#ampiezze | 1/02-qubit#classico | 4/01-oracoli#interrogazioni | algebra/02-spazi-basi#sovrapposizione
 vedi: qubit | hadamard | misura
 
 Combinazione lineare di stati, anch’essa uno stato possibile del sistema. Una sovrapposizione differisce da un’ignoranza sul valore: un qubit nello stato $(\ket{0} + \ket{1})/\sqrt{2}$ torna con certezza a $\ket{0}$ dopo una porta H, mentre un bit casuale rimane tale. La nozione dipende dalla base prescelta, poiché lo stesso stato è un elemento della base formata da $\ket{+}$ e $\ket{-}$.
@@ -451,7 +771,7 @@ La probabilità di trovare ancora 1 e il contrasto dell’interferenza, al passa
 ```
 
 ## Oscillazioni di Rabi {#rabi}
-rinvii: 1/03-realizzazione#rabi
+rinvii: 1/03-realizzazione#rabi | meccanica/10-spin#risonanza
 vedi: qubit | bloch
 
 Variazione periodica della probabilità di trovare un sistema nel livello superiore mentre una radiazione risonante agisce su di esso: $P(1) = \sin^2(\Omega t/2)$. La durata dell’impulso determina la porta eseguita, la fase della radiazione l’asse della rotazione. Il metodo proviene dalla risonanza magnetica sviluppata da Isidor Rabi negli anni Trenta, ed è comune a quasi tutte le realizzazioni dei qubit.
@@ -461,7 +781,7 @@ La probabilità del livello superiore in funzione della durata dell’impulso.
 ```
 
 ## Qubit superconduttore {#superconduttori}
-rinvii: 1/03-realizzazione#superconduttori
+rinvii: 1/03-realizzazione#superconduttori | meccanica/08-oscillatore#circuito
 vedi: rabi | coerenza | ioni
 
 Circuito di metallo superconduttore i cui due livelli di energia più bassi rappresentano 0 e 1. Una giunzione Josephson, un sottile strato isolante attraversato da coppie di elettroni, rende diverse le distanze fra i livelli e permette di isolarne due. La frequenza di lavoro, di alcuni gigahertz, impone temperature di pochi centesimi di grado sopra lo zero assoluto, che si ottengono con un refrigeratore a diluizione.
@@ -491,7 +811,7 @@ Il bra e il ket dello stesso stato: la somma dei prodotti è 1.
 ```
 
 ## Base {#base}
-rinvii: 2/01-vettori#ket | 2/01-vettori#base
+rinvii: 2/01-vettori#ket | 2/01-vettori#base | algebra/02-spazi-basi#cambio
 vedi: ket | misura | hadamard
 
 Insieme di vettori con i quali ogni stato si scrive in un solo modo come combinazione. È ortonormale quando i vettori hanno lunghezza 1 e sono perpendicolari fra loro, e in tal caso a ogni base corrisponde una misura. La base computazionale è formata da $\ket{0}$ e $\ket{1}$, quella di Hadamard da $\ket{+}$ e $\ket{-}$. Un esito certo in una base può essere del tutto casuale in un’altra.
@@ -501,7 +821,7 @@ La stessa freccia, proiettata sugli assi di due basi, dà probabilità diverse.
 ```
 
 ## Regola di Born {#born}
-rinvii: 2/01-vettori#born | 1/01-cammini#storia
+rinvii: 2/01-vettori#born | 1/01-cammini#storia | algebra/03-proiezioni#misura
 vedi: ampiezza | misura
 
 Regola che assegna le probabilità degli esiti di una misura: se gli esiti corrispondono ai vettori ortonormali $\ket{e_k}$, l’esito $k$ si presenta con probabilità $|\braket{e_k}{\psi}|^2$. Le probabilità sommano a 1 per il teorema di Pitagora, poiché il quadrato della lunghezza di un vettore è la somma dei quadrati delle sue proiezioni. Max Born la formulò nel 1926, in una nota aggiunta durante la correzione delle bozze.
@@ -511,7 +831,7 @@ Le aree dei quadrati costruiti sulle proiezioni sono le probabilità dei due esi
 ```
 
 ## Prodotto scalare e distinguibilità {#prodotto-scalare}
-rinvii: 2/01-vettori#ket | 2/01-vettori#distinguibilita
+rinvii: 2/01-vettori#ket | 2/01-vettori#distinguibilita | algebra/03-proiezioni#prodotto
 vedi: ket | clonazione | bb84
 
 Numero complesso $\braket{\phi}{\psi}$ che misura quanto due stati si assomiglino. Quando è nullo gli stati sono ortogonali, e una misura li distingue con certezza; quando il suo modulo è 1 coincidono, a meno di una fase. Nei casi intermedi nessuna misura riesce sempre a riconoscere quale dei due sia stato preparato. Questa impossibilità è alla base della distribuzione quantistica delle chiavi.
@@ -521,7 +841,7 @@ Al diminuire dell’angolo il prodotto cresce, e i due stati diventano più diff
 ```
 
 ## Operatore unitario {#unitario}
-rinvii: 2/02-porte#unitarieta | 2/02-porte#linearita | 2/02-porte#comporre
+rinvii: 2/02-porte#unitarieta | 2/02-porte#linearita | 2/02-porte#comporre | algebra/08-esponenziale#unitarie
 vedi: hadamard | circuito | reversibile
 
 Trasformazione lineare $U$ che soddisfa $U^\dagger U = I$, dove $U^\dagger$ si ottiene trasponendo e coniugando la matrice. Conserva le lunghezze e i prodotti scalari, e possiede come inversa la propria aggiunta. Ogni evoluzione di un sistema quantistico isolato è di questo tipo, e una porta quantistica è un operatore unitario su uno o più qubit. Le colonne della matrice sono le immagini dei vettori della base.
@@ -575,7 +895,7 @@ Le porte X, Y e Z, ciascuna su un qubit preparato in |+⟩.
 ```
 
 ## Autovettore e autovalore {#autovettore}
-rinvii: 2/03-osservabili#autovalori | 5/01-fourier#frequenza
+rinvii: 2/03-osservabili#autovalori | 5/01-fourier#frequenza | algebra/07-autovalori#hermitiane
 vedi: osservabile | stima-fase
 
 Un vettore non nullo è autovettore di un operatore quando questo si limita a moltiplicarlo per un numero, il corrispondente autovalore: $A\ket{a} = a\ket{a}$. Gli autovalori di un’osservabile sono i risultati possibili della misura, e gli autovettori gli stati nei quali il risultato è certo. Gli autovalori di un operatore unitario hanno modulo 1, e sono quindi determinati da una fase, che l’algoritmo di stima della fase permette di leggere.
@@ -595,7 +915,7 @@ Magneti in successione, ciascuno dei quali misura una componente dello spin.
 ```
 
 ## Osservabili compatibili e indeterminazione {#indeterminazione}
-rinvii: 2/03-osservabili#compatibili | 2/04-misura#indeterminazione | fisica/07-indeterminazione#significati
+rinvii: 2/03-osservabili#compatibili | 2/04-misura#indeterminazione | fisica/07-indeterminazione#significati | meccanica/05-indeterminazione#robertson
 vedi: osservabile | stabilizzatore
 
 Due osservabili sono compatibili quando i loro operatori commutano, e possiedono allora una base comune di autovettori. Se non commutano, le loro dispersioni in uno stesso stato soddisfano la disuguaglianza $\Delta A\,\Delta B \geq |\langle AB - BA \rangle|/2$, della quale il principio di Heisenberg per posizione e velocità è un caso particolare. Le componenti X e Z di un qubit sono incompatibili; i prodotti $X \otimes X$ e $Z \otimes Z$ su due qubit commutano, e si possono quindi misurare insieme.
@@ -630,7 +950,7 @@ La media dei risultati si avvicina al valore atteso al crescere del numero delle
 ```
 
 ## Prodotto tensoriale {#tensore}
-rinvii: 2/05-tensore#prodotto | 2/05-tensore#criterio
+rinvii: 2/05-tensore#prodotto | 2/05-tensore#criterio | algebra/09-tensori#costruzione
 vedi: entanglement | circuito
 
 Operazione che compone gli spazi degli stati di più sistemi. Se due qubit indipendenti hanno ampiezze $(a_0, a_1)$ e $(b_0, b_1)$, le quattro ampiezze della coppia sono i prodotti $a_i b_j$. Lo spazio di $n$ qubit ha $2^n$ dimensioni, e la crescita esponenziale del numero delle ampiezze rende difficile la simulazione classica. Gli stati che non si scrivono come prodotto sono entangled.
@@ -660,7 +980,7 @@ I quattro termini e la loro somma, che nella coppia di Bell supera il limite cla
 ```
 
 ## Stato misto ed entropia di von Neumann {#misto}
-rinvii: 7/02-superdensa#entropia | 1/04-ambiente#traccia | 2/05-tensore#criterio
+rinvii: 7/02-superdensa#entropia | 1/04-ambiente#traccia | 2/05-tensore#criterio | algebra/10-densita#incerte | algebra/10-densita#entropia
 vedi: bloch | entropia | entanglement
 
 Condizione di un sistema al quale non si può attribuire un solo vettore di stato, perché è entangled con altri o perché la sua preparazione è incerta. Un qubit in uno stato misto occupa un punto interno della sfera di Bloch. L’entropia di von Neumann ne misura l’incertezza: vale 0 sulla superficie, 1 bit al centro. Per una coppia di Bell l’insieme ha entropia nulla e ciascuna parte 1 bit, una situazione che nella teoria classica è impossibile.
@@ -913,7 +1233,7 @@ Un procedimento classico cerca due ingressi con lo stesso valore, che rivelano l
 ```
 
 ## Equazioni binarie {#equazioni-binarie}
-rinvii: 4/03-simon#equazioni
+rinvii: 4/03-simon#equazioni | algebra/12-bit#eliminazione
 vedi: simon | lwe
 
 Sistema di equazioni lineari nel quale i coefficienti e le incognite valgono 0 o 1 e le somme si eseguono modulo 2. Ogni lettura dell’algoritmo di Simon ne fornisce una, della forma $s \cdot y = 0$, che dimezza il numero delle stringhe ancora possibili quando è indipendente dalle precedenti. Con $n - 1$ equazioni indipendenti resta una sola stringa non nulla, che l’eliminazione di Gauss determina in tempo polinomiale.
@@ -962,7 +1282,7 @@ Le interrogazioni necessarie al problema di Simon, a meno di fattori costanti.
 ```
 
 ## Trasformata di Fourier discreta {#fourier}
-rinvii: 5/01-fourier#discreta | 5/01-fourier#quantistica
+rinvii: 5/01-fourier#discreta | 5/01-fourier#quantistica | algebra/04-fourier#finita
 vedi: qft | periodo
 
 Trasformazione che scompone una successione di $Q$ numeri nelle sue componenti periodiche. Ogni elemento del risultato è una somma dei dati, ciascuno moltiplicato per un numero complesso di modulo 1 la cui fase avanza con regolarità. Una successione che si ripete con periodo $r$ ha come trasformata una serie di picchi a distanza $Q/r$. L’algoritmo rapido di Cooley e Tukey la calcola con un numero di operazioni proporzionale a $Q \log Q$.
@@ -1046,7 +1366,7 @@ La stima della fase della porta T: l’esito 001 corrisponde a 1/8 di giro.
 ```
 
 ## Ordine di un numero {#periodo}
-rinvii: 5/02-periodo#ordine | 5/02-periodo#leggere | 5/04-rsa#fattori
+rinvii: 5/02-periodo#ordine | 5/02-periodo#leggere | 5/04-rsa#fattori | algebra/11-gruppi#resti
 vedi: shor | frazione | rsa
 
 Il più piccolo intero positivo $r$ per il quale $a^r$ ha resto 1 nella divisione per $N$; è il periodo della funzione $a^x \bmod N$. Esiste quando $a$ e $N$ sono privi di divisori comuni. Conoscere l’ordine permette in genere di scomporre $N$ e di decifrare un messaggio RSA. I procedimenti classici conosciuti per determinarlo richiedono un tempo superiore a ogni polinomio nel numero delle cifre.

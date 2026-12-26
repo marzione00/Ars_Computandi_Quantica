@@ -15,7 +15,7 @@ Between 1923 and 1924 Louis de Broglie extended the ambiguity to matter, proposi
 
 $$\lambda = \frac{h}{p}.$$
 
-Confirmation came in 1927, when Clinton Davisson and Lester Germer observed that electrons reflected by a crystal of nickel are distributed along the directions expected for the diffraction of a wave. It remained to establish which quantity was oscillating. Erwin Schrödinger, who had written the equation of these waves in 1926, initially interpreted them as a material distribution of charge; in the same year Max Born, studying collisions, recognized that the intensity of the wave at a point determines the **probability** of finding the particle there. The wave was thus understood as an instrument for computing probabilities, and its value, a complex number, took the name of **probability amplitude**.
+Confirmation came in 1927, when Clinton Davisson and Lester Germer observed that electrons reflected by a crystal of nickel are distributed along the directions expected for the diffraction of a wave. It remained to establish which quantity was oscillating. Erwin Schrödinger, who had written the equation of these waves in 1926, initially interpreted them as a material distribution of charge; in the same year Max Born, studying collisions, recognised that the intensity of the wave at a point determines the **probability** of finding the particle there. The wave was thus understood as an instrument for computing probabilities, and its value, a complex number, took the name of **probability amplitude**.
 
 A direct verification of this reading requires particles sent one at a time. In 1974 Pier Giorgio Merli, Gian Franco Missiroli and Giulio Pozzi recorded in Bologna, in an experiment published two years later, with an electron microscope, the arrival of single electrons that had crossed a device equivalent to two slits: each one left an isolated point, and the fringes formed by accumulation.
 
@@ -51,10 +51,10 @@ $$P(0) = \frac{1 + \cos\varphi}{2}, \quad P(1) = \frac{1 - \cos\varphi}{2}.$$
 An interferometer crossed with different delays, and with one path closed. The columns show the probability of each exit.
 ```
 
-The following program realizes the apparatus with a delay of 180°. In the tab **Interference** one can follow the two contributions to each exit: for exit 0 they are opposite and cancel, for exit 1 they have the same direction and add up.
+The following program realises the apparatus with a delay of 180°. In the tab **Interference** one can follow the two contributions to each exit: for exit 0 they are opposite and cancel, for exit 1 they have the same direction and add up.
 
 ```esempio vista=interference
-// Realizes an interferometer with a delay of 180 degrees.
+// Realises an interferometer with a delay of 180 degrees.
 
 // The qubit represents the particle: 0 is the first path, 1 the second.
 qubit q;
@@ -78,7 +78,7 @@ The delay leaves the probability of each path unchanged, equal to 1/2 before and
 With a delay of 90° the two contributions are perpendicular in the complex plane, the interference term vanishes and the exits become equally probable again.
 
 ```esempio vista=interference
-// Realizes the same apparatus with a delay of 90 degrees.
+// Realises the same apparatus with a delay of 90 degrees.
 
 // The qubit represents the particle, which enters on path 0.
 qubit q;

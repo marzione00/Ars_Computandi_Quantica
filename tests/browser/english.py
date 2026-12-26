@@ -9,7 +9,10 @@ from served import EXPERIMENTS, MODULES, ROOT, SITE, chromium, ready, report, se
 SOURCE = (ROOT / 'tests/support/italian.mjs').read_text()
 WORDS = re.search(r'\(\?:il\|gli.*?\)(?=\(\?!)', SOURCE)[0]
 ITALIAN = re.compile(r'(?<![\w.{-])' + WORDS + r'(?!\w)', re.I)
-ALLOWED = re.compile(r'“Quantum e post-quantum computing”|Università degli Studi di Milano')
+ALLOWED = re.compile(
+    r'“Quantum e post-quantum computing”|Università degli Studi di Milano|Rolando Somma|Somma, Rolando|R\. D\. Somma'
+    r'|Calcolo geometrico secondo l’Ausdehnungslehre di'
+)
 
 
 def read(page, where):

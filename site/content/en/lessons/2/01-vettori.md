@@ -1,13 +1,13 @@
 ---
 titolo: States and vectors
-obiettivo: Express states as vectors and compute probabilities by means of the scalar product.
+obiettivo: Express states as vectors and compute probabilities by means of the inner product.
 simbolo: vettori
 slide: 319
 fonti: W. Heisenberg, Über quantentheoretische Umdeutung, 1925 | E. Schrödinger, Quantisierung als Eigenwertproblem, 1926 | P. A. M. Dirac, The Principles of Quantum Mechanics, 1930 | P. A. M. Dirac, A New Notation for Quantum Mechanics, 1939 | J. von Neumann, Mathematische Grundlagen der Quantenmechanik, 1932 | Mermin, app. A
 ---
 Quantum mechanics was formulated twice within a few months. In 1925 Werner Heisenberg, with Max Born and Pascual Jordan, represented physical quantities by tables of numbers whose product depends on the order of the factors, that is, matrices; in 1926 Erwin Schrödinger described the same phenomena with an equation for waves. The two theories, so different in language, gave identical results, and the explanation was found in the structure that they have in common: in both of them states are vectors and quantities are linear operators that act on them. Paul Dirac drew from this a unified formulation in 1930, John von Neumann made it rigorous in 1932, and the notation that Dirac proposed in 1939 is the one still in use.
 
-For quantum computing spaces with a finite number of dimensions are sufficient, and the necessary mathematics reduces to linear algebra. This module sets it out in the form required by the rest of the course.
+For quantum computing spaces with a finite number of dimensions are sufficient, and the necessary mathematics reduces to linear algebra. This module sets it out in the form required by the rest of the course, and can be read without other preliminaries. The complete proofs, the dimensions greater than 2 and the history of the notions are found in the part devoted to Algebra, to which the lessons refer; whoever has already studied it will find here the same instruments applied to qubits and verified with the programs.
 
 ## Column vectors and row vectors {#ket}
 
@@ -15,15 +15,15 @@ The state of a qubit is a vector with two complex components. The symbol $\ket{\
 
 $$\ket{0} = \pmatrix{1 \\ 0}, \quad \ket{1} = \pmatrix{0 \\ 1}, \quad \alpha\ket{0} + \beta\ket{1} = \pmatrix{\alpha \\ \beta}.$$
 
-The symbol $\bra{\psi}$, called a **bra**, denotes the row vector obtained by conjugating the components. Placing the bra of one state next to the ket of another one forms the **scalar product**, a complex number:
+The symbol $\bra{\psi}$, called a **bra**, denotes the row vector obtained by conjugating the components. Placing the bra of one state next to the ket of another one forms the **inner product**, a complex number:
 
 $$\braket{\phi}{\psi} = \pmatrix{\gamma^* & \delta^*}\pmatrix{\alpha \\ \beta} = \gamma^*\alpha + \delta^*\beta,$$
 
-where $\gamma$ and $\delta$ are the components of $\ket{\phi}$. Exchanging the two states gives the conjugate number. The product of a state with itself is the sum of the squared moduli of the amplitudes, and the normalization condition is written $\braket{\psi}{\psi} = 1$. Two states whose scalar product is zero are called **orthogonal**; $\ket{0}$ and $\ket{1}$ are, and they form an **orthonormal** basis.
+where $\gamma$ and $\delta$ are the components of $\ket{\phi}$. Exchanging the two states gives the conjugate number. The product of a state with itself is the sum of the squared moduli of the amplitudes, and the normalisation condition is written $\braket{\psi}{\psi} = 1$. Two states whose inner product is zero are called **orthogonal**; $\ket{0}$ and $\ket{1}$ are, and they form an **orthonormal** basis.
 
 ## Born’s rule {#born}
 
-The amplitudes of a state are its scalar products with the vectors of the basis, since $\braket{0}{\psi} = \alpha$ and $\braket{1}{\psi} = \beta$. The rule that assigns the probabilities can therefore be stated without reference to a particular basis: in a measurement whose outcomes correspond to the orthonormal vectors $\ket{e_1}, \ldots, \ket{e_d}$, the outcome $k$ occurs with probability
+The amplitudes of a state are its inner products with the vectors of the basis, since $\braket{0}{\psi} = \alpha$ and $\braket{1}{\psi} = \beta$. The rule that assigns the probabilities can therefore be stated without reference to a particular basis: in a measurement whose outcomes correspond to the orthonormal vectors $\ket{e_1}, \ldots, \ket{e_d}$, the outcome $k$ occurs with probability
 
 $$P(k) = |\braket{e_k}{\psi}|^2.$$
 
@@ -35,7 +35,7 @@ A state with real amplitudes in the plane of the vectors |0⟩ and |1⟩. The ar
 
 ## One arrow in two bases {#base}
 
-Let us compute the probabilities of the state $\ket{\psi} = (3\ket{0} + 4\ket{1})/5$ in a measurement whose outcomes correspond to $\ket{+}$ and $\ket{-}$. The scalar products are
+Let us compute the probabilities of the state $\ket{\psi} = (3\ket{0} + 4\ket{1})/5$ in a measurement whose outcomes correspond to $\ket{+}$ and $\ket{-}$. The inner products are
 
 $$\braket{+}{\psi} = \frac{1}{\sqrt{2}}\left(\frac{3}{5} + \frac{4}{5}\right) = \frac{7}{5\sqrt{2}}, \quad \braket{-}{\psi} = \frac{1}{\sqrt{2}}\left(\frac{3}{5} - \frac{4}{5}\right) = -\frac{1}{5\sqrt{2}},$$
 
@@ -52,7 +52,7 @@ bit c;
 ry(2 * arccos(0.6)) q;
 // Transforms the second basis into that of the reading.
 h q;
-// The probabilities are the squares of the scalar products of formula (4).
+// The probabilities are the squares of the inner products of formula (4).
 c = measure q;
 ```
 ```uscita
@@ -62,7 +62,7 @@ c = measure q;
 
 ## Distinguishability {#distinguibilita}
 
-The scalar product has an operational meaning. Two orthogonal states can be distinguished with certainty, because there is a measurement that has both of them among its outcomes. If the scalar product is different from zero no measurement always succeeds: according to a result obtained by Carl Helstrom in the nineteen-sixties, the greatest probability of recognizing which of two equally probable states was prepared is
+The inner product has an operational meaning. Two orthogonal states can be distinguished with certainty, because there is a measurement that has both of them among its outcomes. If the inner product is different from zero no measurement always succeeds: according to a result obtained by Carl Helstrom in the nineteen-sixties, which an exercise of lesson 10 of Algebra proves, the greatest probability of recognising which of two equally probable states was prepared is
 
 $$P_{\text{max}} = \frac{1}{2}\left(1 + \sqrt{1 - |\braket{\phi}{\psi}|^2}\right).$$
 
@@ -75,7 +75,7 @@ The state of a probabilistic machine is also a vector, whose components are the 
 | | Probabilistic machine | Quantum system |
 |---|---|---|
 | Components | real, non-negative | complex |
-| Normalization | sum of the components equal to 1 | sum of the squared moduli equal to 1 |
+| Normalisation | sum of the components equal to 1 | sum of the squared moduli equal to 1 |
 | Transformations allowed | stochastic matrices | unitary matrices |
 | Probability of an outcome | the component | the squared modulus of the component |
 
@@ -97,7 +97,7 @@ qubit q;
 ry(2 * arccos(0.6)) q;
 // Exchanges the two amplitudes, which become 4/5 and 3/5.
 x q;
-// Changes the sign of the second, and the scalar product becomes 12/25 − 12/25 = 0.
+// Changes the sign of the second, and the inner product becomes 12/25 − 12/25 = 0.
 z q;
 ```
 ```sbagliata

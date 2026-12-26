@@ -4,11 +4,11 @@ obiettivo: Order the machines by the memory they have and compare their power.
 simbolo: automa
 fonti: S. C. Kleene, Representation of Events in Nerve Nets and Finite Automata, 1956 | N. Chomsky, Three Models for the Description of Language, 1956 | M. O. Rabin, D. Scott, Finite Automata and Their Decision Problems, 1959
 ---
-The Turing machine describes everything that is computable, and for this reason it is ill suited to distinguishing simple problems from complex ones. In the nineteen-fifties, while electronic computers were coming into use, attention turned to weaker machines, born of interests far removed from one another: the model of neurons proposed by Warren McCulloch and Walter Pitts in 1943, which Stephen Kleene translated into the theory of automata, and the mathematical study of languages undertaken by Noam Chomsky. The two strands converged in a classification in which every type of grammar corresponds to a type of machine, characterized by the memory at its disposal.
+The Turing machine describes everything that is computable, and for this reason it is ill suited to distinguishing simple problems from complex ones. In the nineteen-fifties, while electronic computers were coming into use, attention turned to weaker machines, born of interests far removed from one another: the model of neurons proposed by Warren McCulloch and Walter Pitts in 1943, which Stephen Kleene translated into the theory of automata, and the mathematical study of languages undertaken by Noam Chomsky. The two strands converged in a classification in which every type of grammar corresponds to a type of machine, characterised by the memory at its disposal.
 
 ## Problems and languages {#linguaggi}
 
-To compare different machines it is convenient to consider problems whose answer is either yes or no. Given an alphabet $\Sigma$, the set of the finite words that can be formed with it is denoted by $\Sigma^*$; a decision problem is then identified with the **language** $L \subseteq \Sigma^*$ of the words for which the answer is yes, and to solve it means to recognize whether a given word belongs to it. The multiples of 3 written in base two, the expressions with balanced brackets and the programs that halt are, in this sense, three languages.
+To compare different machines it is convenient to consider problems whose answer is either yes or no. Given an alphabet $\Sigma$, the set of the finite words that can be formed with it is denoted by $\Sigma^*$; a decision problem is then identified with the **language** $L \subseteq \Sigma^*$ of the words for which the answer is yes, and to solve it means to recognise whether a given word belongs to it. The multiples of 3 written in base two, the expressions with balanced brackets and the programs that halt are, in this sense, three languages.
 
 ## Finite automata {#automi}
 
@@ -24,11 +24,11 @@ which depends only on the previous remainder and on the digit read. Three states
 The automaton that computes the remainder of the division by 3. The arrow followed at each step is determined by the state and by the digit read.
 ```
 
-The limitation of memory has consequences that can be proved. Consider the language of the words formed by $k$ zeros followed by $k$ ones. An automaton with $N$ states that reads $N + 1$ zeros passes twice through the same state, after reading $i$ of them and after reading $j$, with $i \neq j$; from then on it behaves in the same way in the two cases, and if it accepts the word with $i$ zeros and $i$ ones it necessarily also accepts the one with $j$ zeros and $i$ ones, which does not belong to the language. No finite automaton can therefore recognize it, because it would have to count without limit.
+The limitation of memory has consequences that can be proved. Consider the language of the words formed by $k$ zeros followed by $k$ ones. An automaton with $N$ states that reads $N + 1$ zeros passes twice through the same state, after reading $i$ of them and after reading $j$, with $i \neq j$; from then on it behaves in the same way in the two cases, and if it accepts the word with $i$ zeros and $i$ ones it necessarily also accepts the one with $j$ zeros and $i$ ones, which does not belong to the language. No finite automaton can therefore recognise it, because it would have to count without limit.
 
 ## The Chomsky hierarchy {#gerarchia}
 
-By adding memory one obtains progressively more powerful machines. A stack, from which only the last symbol stored can be read, makes it possible to recognize the context-free languages, which describe the nested structure of arithmetical expressions and of programs; a tape whose length is proportional to the input leads to the context-sensitive languages; an unlimited tape, finally, leads to the Turing machine. The inclusions between the four levels are all proper.
+By adding memory one obtains progressively more powerful machines. A stack, from which only the last symbol stored can be read, makes it possible to recognise the context-free languages, which describe the nested structure of arithmetical expressions and of programs; a tape whose length is proportional to the input leads to the context-sensitive languages; an unlimited tape, finally, leads to the Turing machine. The inclusions between the four levels are all proper.
 
 ```figura nome=linguaggi
 The four levels of the Chomsky hierarchy, with the kind of memory that each requires.

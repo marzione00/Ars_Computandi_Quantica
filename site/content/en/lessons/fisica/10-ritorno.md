@@ -47,7 +47,7 @@ The comparison with the facts suggests that the two positions describe different
 | probability as ignorance of a value | maintained only in some interpretations |
 | composition of systems by juxtaposition | replaced by the tensor product |
 
-Whoever considers the first rows will speak of continuity, and whoever considers the others of revolution. The last is the one that has the greatest consequences for computation, and was recognized as such with fifty years of delay.
+Whoever considers the first rows will speak of continuity, and whoever considers the others of revolution. The last is the one that has the greatest consequences for computation, and was recognised as such with fifty years of delay.
 
 ## From paradox to resource {#risorsa}
 
@@ -94,7 +94,7 @@ Bohr would add that quantum theory presupposes the classical one in order to des
 Choose an episode of this part and show how Kuhn and Lakatos would describe it.
 
 ```risposta
-Consider the period from 1922 to 1925. Kuhn would recognize in it a crisis: anomalies accumulate, the rules of Bohr’s atom are applied in different ways in different laboratories, the protagonists express dismay, and the community becomes ready to change the foundations. The adoption of the new mechanics would also depend on factors extraneous to logic, such as the age of the innovators and philosophical convictions.
+Consider the period from 1922 to 1925. Kuhn would recognise in it a crisis: anomalies accumulate, the rules of Bohr’s atom are applied in different ways in different laboratories, the protagonists express dismay, and the community becomes ready to change the foundations. The adoption of the new mechanics would also depend on factors extraneous to logic, such as the age of the innovators and philosophical convictions.
 
 Lakatos would describe a research programme that had become degenerating, incapable of new predictions, replaced by another that explained the successes of the previous one and added others. The change would be rational, and could be reconstructed as such even if the participants had a confused perception of it.
 

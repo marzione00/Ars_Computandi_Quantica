@@ -1,6 +1,6 @@
 ---
-titolo: The physical realization of qubits
-obiettivo: Recognize the requirements of a quantum computer and the way in which present devices meet them.
+titolo: The physical realisation of qubits
+obiettivo: Recognise the requirements of a quantum computer and the way in which present devices meet them.
 simbolo: criostato
 fonti: J. I. Cirac, P. Zoller, Quantum Computations with Cold Trapped Ions, 1995 | Y. Nakamura, Yu. A. Pashkin, J. S. Tsai, Coherent Control of Macroscopic Quantum States in a Single-Cooper-Pair Box, 1999 | D. P. DiVincenzo, The Physical Implementation of Quantum Computation, 2000 | Haroche, Raimond, §§3.3, 8.4, 8.6
 ---
@@ -8,9 +8,9 @@ The theory of quantum computing disregards the physical system that hosts its st
 
 ## The requirements {#requisiti}
 
-The first concrete proposals date from 1995, when Ignacio Cirac and Peter Zoller described a computer made of ions suspended in a trap and driven by laser pulses; a logic gate between two qubits was realized in the same year, with a single ion, by the group of David Wineland. In 2000 David DiVincenzo collected in five criteria the conditions that a device must satisfy:
+The first concrete proposals date from 1995, when Ignacio Cirac and Peter Zoller described a computer made of ions suspended in a trap and driven by laser pulses; a logic gate between two qubits was realised in the same year, with a single ion, by the group of David Wineland. In 2000 David DiVincenzo collected in five criteria the conditions that a device must satisfy:
 
-1. an extensible system, made of well characterized qubits;
+1. an extensible system, made of well characterised qubits;
 2. the possibility of taking the qubits to a known initial state, such as $\ket{0 \ldots 0}$;
 3. coherence times much longer than the duration of a gate;
 4. a universal set of gates;
@@ -20,7 +20,7 @@ The third criterion is expressed by means of two characteristic times: $T_1$, in
 
 ## Driving a qubit {#rabi}
 
-The method by which gates are realized is common to almost all devices, and comes from the magnetic resonance that Isidor Rabi developed in the nineteen-thirties. Two energy levels separated by $\Delta E$ are illuminated with radiation of frequency $\nu = \Delta E / h$. As long as the radiation acts, the state rotates on the Bloch sphere around a horizontal axis with an angular velocity $\Omega$ proportional to the strength of the field, and the probability of finding the system in the upper level, starting from the lower one, oscillates according to the law
+The method by which gates are realised is common to almost all devices, and comes from the magnetic resonance that Isidor Rabi developed in the nineteen-thirties. Two energy levels separated by $\Delta E$ are illuminated with radiation of frequency $\nu = \Delta E / h$. As long as the radiation acts, the state rotates on the Bloch sphere around a horizontal axis with an angular velocity $\Omega$ proportional to the strength of the field, and the probability of finding the system in the upper level, starting from the lower one, oscillates according to the law
 
 $$P(1) = \sin^2\frac{\Omega t}{2}.$$
 
@@ -59,14 +59,14 @@ and falls below one millionth at 15 millikelvin. For this reason the processor o
 The plates of a dilution refrigerator. The temperatures are indicative, and vary from one apparatus to another.
 ```
 
-## Other realizations {#altre}
+## Other realisations {#altre}
 
 | Technology | The two states | Drive | Strength | Main difficulty |
 |---|---|---|---|---|
 | Superconducting circuits | levels of a circuit with Josephson junctions | microwave pulses | very fast gates, tens of nanoseconds | short coherence, cooling, wiring |
 | Trapped ions | internal levels of an ion | laser or microwaves | long coherence, qubits identical to one another | slow gates, large traps |
 | Neutral atoms | internal levels of an atom held by light | laser | many qubits in variable arrangements | loss of atoms, speed of the reading |
-| Photons | polarization or path | optical elements | transmission over a distance | weak interaction between photons, losses |
+| Photons | polarisation or path | optical elements | transmission over a distance | weak interaction between photons, losses |
 | Spins in semiconductors | orientation of the spin of an electron | electric and magnetic fields | small size | uniformity of the devices |
 
 The variety of the solutions indicates that no technology has prevailed so far. The circuit model adopted in this course is common to all of them, although each has its own set of elementary gates, into which the program must be translated.

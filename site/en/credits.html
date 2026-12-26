@@ -19,8 +19,8 @@
   <script src="../assets/common/guard.js" integrity="sha384-6QuerTVsMJKXvNb6e+3UdRvF0+sxmsR5MUZ0dir5NWIRSVXd/u8xlvcEl/WrARDh"></script>
   <script src="../assets/common/theme.js" integrity="sha384-1nfH/WyuoRvaSjlDT1fGQgypmnRkNr7MwjqCb/nhmkMZWTzXLtPQAvfLN6Jr3dBW"></script>
   <link rel="stylesheet" href="../assets/common/fonts.css" integrity="sha384-lpte+PTY+Nt5Yv5vy5i+mTWIO5snPvXskX5ytbNUFxwbEVGTUvB8DbX6SncJs/L4">
-  <link rel="stylesheet" href="../assets/common/theme.css" integrity="sha384-XbfD1pVop0GKLAYChxuM4wdQDs8cFhh1ELbaoC2ic9SNFQ74Pgz3XHiW+/Aw3gdV">
-  <link rel="stylesheet" href="../assets/home/home.css" integrity="sha384-WCZ9Pyj24qMU7JnZ0hc6tTGVCmFzi5oknsRJMuzxSf27+KB+MdVVTrRucsxN0nmP">
+  <link rel="stylesheet" href="../assets/common/theme.css" integrity="sha384-qdgHLXiRRJqx1plcEyjEas8jSLr+7ckRy36FjPOFGizCc47g+THdOjpi80tqquHE">
+  <link rel="stylesheet" href="../assets/home/home.css" integrity="sha384-8ieJHpDsbyGKMPnWNGRAVEienqtK505KtimOCTmWa9NzDUKkbn90fc3zynKDbV3E">
   <link rel="stylesheet" href="../assets/common/signature.css" integrity="sha384-guZVAOyggjtl2LFOGXcDCh9Mp18et0HDa8tk9fG6ED1epLk64dI9HRleKAD5qxK8">
   <script type="module" src="../assets/common/theme-page.mjs" integrity="sha384-2GyiOfPtm/f9jEKTBOFEGmySBpX6JfdD2lk06wdigs6fmBRIu1YmTIHDmoAAuEq0"></script>
   <script defer src="../assets/common/background.js" integrity="sha384-zL2G4HrGCJTETnnxLufbVHgtmgnlurR+OLeJl7WksUqdw3XbfYzbOU2SMWj3xjCV"></script>
@@ -33,16 +33,27 @@
       <span>Ars <strong>Computandi Quantica</strong></span>
     </a>
     <nav class="modules" aria-label="Modules">
-      <a href="lab.html?module=0">Foundations</a>
-      <a href="lab.html?module=fisica">Origins</a>
-      <a href="lab.html?module=1">Phenomena</a>
-      <a href="lab.html?module=2">Mathematics</a>
-      <a href="lab.html?module=3">Circuits</a>
-      <a href="lab.html?module=4">Hidden strings</a>
-      <a href="lab.html?module=5">Fourier and Shor</a>
-      <a href="lab.html?module=6">Grover</a>
-      <a href="lab.html?module=7">Protocols</a>
-      <a href="lab.html?module=8">Post-quantum</a>
+      <div class="group" role="group" aria-label="Premises">
+        <span aria-hidden="true">Premises</span>
+        <a href="lab.html?module=0">Foundations</a>
+        <a href="lab.html?module=fisica">Origins</a>
+      </div>
+      <div class="group" role="group" aria-label="Theory">
+        <span aria-hidden="true">Theory</span>
+        <a href="lab.html?module=algebra">Algebra</a>
+        <a href="lab.html?module=meccanica">Mechanics</a>
+      </div>
+      <div class="group" role="group" aria-label="Quantum computing">
+        <span aria-hidden="true">Quantum computing</span>
+        <a href="lab.html?module=1">Phenomena</a>
+        <a href="lab.html?module=2">Mathematics</a>
+        <a href="lab.html?module=3">Circuits</a>
+        <a href="lab.html?module=4">Hidden strings</a>
+        <a href="lab.html?module=5">Fourier and Shor</a>
+        <a href="lab.html?module=6">Grover</a>
+        <a href="lab.html?module=7">Protocols</a>
+        <a href="lab.html?module=8">Post-quantum</a>
+      </div>
     </nav>
     <a class="tongue" id="tongue" href="../crediti.html" hreflang="it" lang="it" title="Italiano">IT</a>
     <button type="button" id="theme" class="quiet">Light theme</button>
@@ -110,11 +121,14 @@
 https://marzione00.github.io/Ars_Computandi_Quantica/
 CC BY-NC-SA 4.0</pre>
     <h2 id="corso">Course and books</h2>
-    <p>Modules 1 to 7 follow the order, the conventions and many examples of the slides of the course “Quantum e post-quantum computing”, by Marzio De Corato and Danilo Bruschi, Università degli Studi di Milano. Modules 0 and 8, the part on the origins and teleportation are additions of this site.</p>
+    <p>Modules 1 to 7 follow the order, the conventions and many examples of the slides of the course “Quantum e post-quantum computing”, by Marzio De Corato and Danilo Bruschi, Università degli Studi di Milano. Modules 0 and 8, the parts Origins, Algebra and Mechanics and teleportation are additions of this site.</p>
     <ul>
       <li>N. D. Mermin, <cite>Quantum Computer Science: An Introduction</cite>, Cambridge University Press, 2007.</li>
       <li>M. M. Wilde, <cite>Quantum Information Theory</cite>, 2nd ed., Cambridge University Press, 2017.</li>
       <li>S. Haroche, J.-M. Raimond, <cite>Exploring the Quantum: Atoms, Cavities, and Photons</cite>, Oxford University Press, 2006.</li>
+      <li>D. C. Lay, S. R. Lay, J. J. McDonald, <cite>Linear Algebra and Its Applications</cite>, 5th ed., Pearson, 2016.</li>
+      <li>A. Zee, <cite>Group Theory in a Nutshell for Physicists</cite>, Princeton University Press, 2016.</li>
+      <li>D. Halliday, R. Resnick, J. Walker, <cite>Fundamentals of Physics</cite>, 12th extended ed., Wiley.</li>
     </ul>
     <p>The lessons refer to these books for further study. The texts and the drawings of the site are original.</p>
     <h2 id="calcolo">What the laboratory calculates</h2>
@@ -129,7 +143,7 @@ CC BY-NC-SA 4.0</pre>
     </ul>
     <h2 id="garanzie">Warranty and version</h2>
     <p>The material is provided without warranties, within the limits of the licence. OpenQASM is an independent project, which has not endorsed this site.</p>
-    <p>version 1.7.1</p>
+    <p>version 1.8.0</p>
   </main>
   <footer class="signature">
     <div>

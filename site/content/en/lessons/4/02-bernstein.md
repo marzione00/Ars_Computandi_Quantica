@@ -9,7 +9,7 @@ The work that Ethan Bernstein and Umesh Vazirani presented in 1993, and publishe
 
 ## The problem and its classical cost {#problema}
 
-Consider a string $s = s_{n-1} \ldots s_0$ and the function that associates with every input $x$ the scalar product of the two strings, computed modulo 2:
+Consider a string $s = s_{n-1} \ldots s_0$ and the function that associates with every input $x$ the inner product of the two strings, computed modulo 2:
 
 $$f_s(x) = s \cdot x = s_{n-1}x_{n-1} \oplus \cdots \oplus s_0 x_0.$$
 
@@ -60,7 +60,7 @@ Let $s = 101$, so that $f_s(x) = x_2 \oplus x_0$. The table shows, for each inpu
 The amplitudes of the register in the circuit of Bernstein and Vazirani for s = 101. The columns that point downwards represent negative amplitudes.
 ```
 
-The terms of the fourth column have sum 8 and give $A_{101} = 1$; those of the last one cancel out and give $A_{100} = 0$. The following program realizes the circuit, in which the oracle is made of one `cx` gate for each 1 of the string.
+The terms of the fourth column have sum 8 and give $A_{101} = 1$; those of the last one cancel out and give $A_{100} = 0$. The following program realises the circuit, in which the oracle is made of one `cx` gate for each 1 of the string.
 
 ```esempio vista=amplitudes
 // Recovers the hidden string 101 with a single query.

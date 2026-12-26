@@ -65,7 +65,7 @@ Formula (4) governs the cost of many applications. In a computation whose result
 
 ## The uncertainty principle {#indeterminazione}
 
-In 1927 Heisenberg observed that the precision with which the position of a particle can be determined limits that with which its velocity can be known. The general form, proved by Howard Robertson two years later, concerns any two observables:
+In 1927 Heisenberg observed that the precision with which the position of a particle can be determined limits that with which its velocity can be known. The general form, proved by Howard Robertson two years later and derived in lesson 5 of Mechanics, concerns any two observables:
 
 $$\Delta A\, \Delta B \geq \frac{1}{2}\,|\langle AB - BA \rangle|.$$
 

@@ -18,7 +18,7 @@ and in order that the product oscillate with the correct frequencies it must hav
 
 $$(qp)(n, m) = \sum_k q(n, k)\, p(k, m).$$
 
-Equation (2) entailed a consequence that Heisenberg noted with unease: the product of two quantities depends on the order. Max Born, to whom he entrusted the manuscript, recognized after a few days the rule by which matrices are multiplied, learnt as a student and almost unknown to the physicists of the time. With Pascual Jordan, in an article completed in September, he gave the quantum condition the form
+Equation (2) entailed a consequence that Heisenberg noted with unease: the product of two quantities depends on the order. Max Born, to whom he entrusted the manuscript, recognised after a few days the rule by which matrices are multiplied, learnt as a student and almost unknown to the physicists of the time. With Pascual Jordan, in an article completed in September, he gave the quantum condition the form
 
 $$qp - pq = \frac{ih}{2\pi}\, I,$$
 
@@ -84,7 +84,7 @@ Born immediately indicated its import. The theory answers the question of how pr
 
 ## What equivalence means {#equivalenza}
 
-In March 1926 Schrödinger presented a proof of the relation between the two theories. Given a complete family of waves $\psi_n$, to every operator there corresponds a matrix, whose elements are computed by integrals, and the product of the operators becomes the product of the matrices. Carl Eckart and Pauli reached similar conclusions. Textbooks usually state that from that moment the two formulations were recognized as the same theory.
+In March 1926 Schrödinger presented a proof of the relation between the two theories. Given a complete family of waves $\psi_n$, to every operator there corresponds a matrix, whose elements are computed by integrals, and the product of the operators becomes the product of the matrices. Carl Eckart and Pauli reached similar conclusions. Textbooks usually state that from that moment the two formulations were recognised as the same theory.
 
 The philosopher of physics Fred Muller maintained in 1997 that this is a myth. In 1926 the inverse construction, from matrices to waves, remained incomplete; the two theories moreover differed in content, since matrix mechanics described atoms in stationary states and lacked a state that evolves in time. The equivalence became a theorem when both were modified and placed in Hilbert space, a work that John von Neumann completed in 1932. Slobodan Perovic has replied that Schrödinger’s proof must be judged in relation to the purpose for which it was written, that is, to show the agreement of the two theories with the stationary states of Bohr’s model, and that within these limits it had succeeded.
 

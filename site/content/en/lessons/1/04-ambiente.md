@@ -11,7 +11,7 @@ For quantum computing decoherence has an immediate practical importance, since i
 
 ## An environment of a single qubit {#registro}
 
-Consider the interferometer of the first lesson and add a second qubit, `e`, which represents the environment and is flipped when the particle follows path 1. The CNOT gate, written `cx`, realizes this recording, and transforms the state as follows:
+Consider the interferometer of the first lesson and add a second qubit, `e`, which represents the environment and is flipped when the particle follows path 1. The CNOT gate, written `cx`, realises this recording, and transforms the state as follows:
 
 $$\frac{\ket{0} + \ket{1}}{\sqrt{2}}\ket{0} \mapsto \frac{\ket{0}\ket{0} + \ket{1}\ket{1}}{\sqrt{2}}.$$
 
@@ -52,7 +52,7 @@ and exit 0 corresponds to the vector $(\ket{e_0} + \ket{e_1})/2$, whose squared 
 
 $$P(0) = \frac{1 + \mathrm{Re}\braket{e_0}{e_1}}{2}.$$
 
-The scalar product $\braket{e_0}{e_1}$ is 1 when the environment ignores the path and 0 when it distinguishes it with certainty. Its modulus is the **contrast** of the fringes, and measures how much of the interference has survived. In the following program the environment rotates by 90° on the Bloch sphere, and the contrast is reduced to $\cos 45° \approx 0.707$.
+The inner product $\braket{e_0}{e_1}$ is 1 when the environment ignores the path and 0 when it distinguishes it with certainty. Its modulus is the **contrast** of the fringes, and measures how much of the interference has survived. In the following program the environment rotates by 90° on the Bloch sphere, and the contrast is reduced to $\cos 45° \approx 0.707$.
 
 ```esempio vista=spheres
 // The environment records the path partially.
@@ -69,7 +69,7 @@ h q;
 cry(pi/2) q, e;
 // The second splitter brings the paths together.
 h q;
-// The probability of 0 is that of formula (3) with scalar product 0.707.
+// The probability of 0 is that of formula (3) with inner product 0.707.
 c = measure q;
 ```
 ```uscita
@@ -81,7 +81,7 @@ In the tab **Spheres** the arrow of the particle becomes shorter after the inter
 
 ## Many particles {#molte}
 
-A real environment includes photons, vibrations of the material, fluctuating electric fields. If each of $N$ particles records the path independently, their states are multiplied and so are the scalar products:
+A real environment includes photons, vibrations of the material, fluctuating electric fields. If each of $N$ particles records the path independently, their states are multiplied and so are the inner products:
 
 $$v = \prod_{k=1}^{N} |\braket{e_0^{(k)}}{e_1^{(k)}}|.$$
 

@@ -26,7 +26,7 @@ $$x \in L \quad \Leftrightarrow \quad \text{there is}\; w,\; |w| \leq |x|^k,\; \
 
 where the string $w$, called a certificate, has polynomial length. Every problem in P belongs to NP, because the verifier may ignore the certificate; whether the opposite inclusion also holds is the question **P = NP**, which is still open.
 
-In 1971 Stephen Cook proved that satisfiability represents the whole class: every problem in NP can be transformed in polynomial time into a problem of satisfiability, so that an efficient algorithm for this problem alone would provide one for all the others. Problems with this property are called **NP-complete**. Leonid Levin reached a similar result in the Soviet Union, and in 1972 Richard Karp showed that twenty-one classical problems of combinatorics and optimization are NP-complete, revealing an unsuspected kinship between questions that had until then been studied separately.
+In 1971 Stephen Cook proved that satisfiability represents the whole class: every problem in NP can be transformed in polynomial time into a problem of satisfiability, so that an efficient algorithm for this problem alone would provide one for all the others. Problems with this property are called **NP-complete**. Leonid Levin reached a similar result in the Soviet Union, and in 1972 Richard Karp showed that twenty-one classical problems of combinatorics and optimisation are NP-complete, revealing an unsuspected kinship between questions that had until then been studied separately.
 
 ```figura nome=classi
 The classes P, NP, PSPACE and EXP. The last one certainly contains problems outside the first, but it is not known which of the three inclusions is proper.

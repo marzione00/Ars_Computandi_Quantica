@@ -8,7 +8,7 @@ Beside the Turing machine there is a second description of computation, closer t
 
 ## Gates and circuits {#porte}
 
-A **Boolean circuit** is a network without cycles, made of gates that receive one or two bits and return one. The gates AND, OR and NOT realize any function $f$ from $n$ bits to one bit, since it is enough to build, for every input $x$ on which $f(x) = 1$, a product of variables and negations that is 1 only at $x$, and to join the results with OR gates. Their set is for this reason said to be **universal**; Henry Sheffer had already shown in 1913 that a single operation is sufficient, and this can be either the NOR, the negation of the OR, or the NAND, the negation of the AND. Charles Sanders Peirce had reached the same conclusion in 1880, in a paper that remained unpublished.
+A **Boolean circuit** is a network without cycles, made of gates that receive one or two bits and return one. The gates AND, OR and NOT realise any function $f$ from $n$ bits to one bit, since it is enough to build, for every input $x$ on which $f(x) = 1$, a product of variables and negations that is 1 only at $x$, and to join the results with OR gates. Their set is for this reason said to be **universal**; Henry Sheffer had already shown in 1913 that a single operation is sufficient, and this can be either the NOR, the negation of the OR, or the NAND, the negation of the AND. Charles Sanders Peirce had reached the same conclusion in 1880, in a paper that remained unpublished.
 
 ```figura nome=sommatore
 The half adder. Two gates are sufficient to add two binary digits: the XOR computes the digit of the units, the AND the carry.

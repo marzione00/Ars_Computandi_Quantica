@@ -4,7 +4,7 @@ obiettivo: Associate a Hermitian operator with a physical quantity and obtain it
 simbolo: magnete
 fonti: W. Gerlach, O. Stern, Der experimentelle Nachweis der Richtungsquantelung im Magnetfeld, 1922 | W. Pauli, Zur Quantenmechanik des magnetischen Elektrons, 1927 | J. von Neumann, Mathematische Grundlagen der Quantenmechanik, 1932 | Haroche, Raimond, §2.1
 ---
-In 1922 Otto Stern and Walther Gerlach sent a beam of silver atoms through an inhomogeneous magnetic field, which deflects each atom in proportion to the vertical component of its magnetic moment. Classical physics predicted a continuous distribution of deflections, since the moments are oriented at random; two separate stripes appeared on the screen. The quantity measured thus takes only two values, and the theory must explain both the discreteness of the values and the way in which the probabilities depend on the state. The correct interpretation, founded on the spin of the electron, became available only between 1925 and 1927, and Wolfgang Pauli gave it the mathematical form that follows.
+In 1922 Otto Stern and Walther Gerlach sent a beam of silver atoms through an inhomogeneous magnetic field, which deflects each atom in proportion to the vertical component of its magnetic moment. Classical physics predicted a continuous distribution of deflections, since the moments are oriented at random; two separate stripes appeared on the screen. The quantity measured thus takes only two values, and the theory must explain both the discreteness of the values and the way in which the probabilities depend on the state. The correct interpretation, founded on the spin of the electron, became available only between 1925 and 1927, and Wolfgang Pauli gave it the mathematical form that follows. Lesson 10 of Mechanics studies its motion in a field.
 
 ## Eigenvectors and eigenvalues {#autovalori}
 
@@ -12,13 +12,13 @@ A non-null vector $\ket{a}$ is an **eigenvector** of an operator $A$ when the op
 
 $$A\ket{a} = a\ket{a}.$$
 
-The eigenvalues are found by solving the equation $\det(A - aI) = 0$. For the matrix X it becomes $a^2 - 1 = 0$, hence $a = \pm 1$, and substituting into (1) one recognizes that the eigenvectors are $\ket{+}$ for the eigenvalue $+1$ and $\ket{-}$ for the eigenvalue $-1$. The matrix Z has the same eigenvalues, with eigenvectors $\ket{0}$ and $\ket{1}$.
+The eigenvalues are found by solving the equation $\det(A - aI) = 0$. For the matrix X it becomes $a^2 - 1 = 0$, hence $a = \pm 1$, and substituting into (1) one recognises that the eigenvectors are $\ket{+}$ for the eigenvalue $+1$ and $\ket{-}$ for the eigenvalue $-1$. The matrix Z has the same eigenvalues, with eigenvectors $\ket{0}$ and $\ket{1}$.
 
 ## Hermitian operators {#hermitiani}
 
 To physical quantities, called **observables**, correspond the operators equal to their own adjoint, $A^\dagger = A$, which take the name of Hermitian. Two properties justify their use.
 
-The first is that their eigenvalues are real, as the result of a measurement must be. If $A\ket{a} = a\ket{a}$ with $\ket{a}$ normalized, then $a = \bra{a}A\ket{a}$, and the conjugate of this number is $\bra{a}A^\dagger\ket{a} = \bra{a}A\ket{a} = a$. The second is that eigenvectors belonging to different eigenvalues are orthogonal: computing $\bra{b}A\ket{a}$ by letting $A$ act towards the right and then towards the left one obtains $a\braket{b}{a} = b\braket{b}{a}$, and if $a \neq b$ the scalar product must vanish. The spectral theorem completes the picture, ensuring that the eigenvectors of a Hermitian operator form an orthonormal basis and that the operator can be written
+The first is that their eigenvalues are real, as the result of a measurement must be. If $A\ket{a} = a\ket{a}$ with $\ket{a}$ normalised, then $a = \bra{a}A\ket{a}$, and the conjugate of this number is $\bra{a}A^\dagger\ket{a} = \bra{a}A\ket{a} = a$. The second is that eigenvectors belonging to different eigenvalues are orthogonal: computing $\bra{b}A\ket{a}$ by letting $A$ act towards the right and then towards the left one obtains $a\braket{b}{a} = b\braket{b}{a}$, and if $a \neq b$ the inner product must vanish. The spectral theorem, proved in lesson 7 of Algebra, completes the picture, ensuring that the eigenvectors of a Hermitian operator form an orthonormal basis and that the operator can be written
 
 $$A = \sum_k a_k \ket{a_k}\bra{a_k}.$$
 

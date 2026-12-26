@@ -19,12 +19,12 @@
   <script src="assets/common/guard.js" integrity="sha384-6QuerTVsMJKXvNb6e+3UdRvF0+sxmsR5MUZ0dir5NWIRSVXd/u8xlvcEl/WrARDh"></script>
   <script src="assets/common/theme.js" integrity="sha384-1nfH/WyuoRvaSjlDT1fGQgypmnRkNr7MwjqCb/nhmkMZWTzXLtPQAvfLN6Jr3dBW"></script>
   <link rel="stylesheet" href="assets/common/fonts.css" integrity="sha384-lpte+PTY+Nt5Yv5vy5i+mTWIO5snPvXskX5ytbNUFxwbEVGTUvB8DbX6SncJs/L4">
-  <link rel="stylesheet" href="assets/common/theme.css" integrity="sha384-XbfD1pVop0GKLAYChxuM4wdQDs8cFhh1ELbaoC2ic9SNFQ74Pgz3XHiW+/Aw3gdV">
-  <link rel="stylesheet" href="assets/home/home.css" integrity="sha384-WCZ9Pyj24qMU7JnZ0hc6tTGVCmFzi5oknsRJMuzxSf27+KB+MdVVTrRucsxN0nmP">
+  <link rel="stylesheet" href="assets/common/theme.css" integrity="sha384-qdgHLXiRRJqx1plcEyjEas8jSLr+7ckRy36FjPOFGizCc47g+THdOjpi80tqquHE">
+  <link rel="stylesheet" href="assets/home/home.css" integrity="sha384-8ieJHpDsbyGKMPnWNGRAVEienqtK505KtimOCTmWa9NzDUKkbn90fc3zynKDbV3E">
   <link rel="stylesheet" href="assets/lab/views/views.css" integrity="sha384-zLyfPqL2sGfervjBUgw3CFFm3Yw2ts2FXt4dYM2fQ1RD7xflLk8i+dAcVvO/N7rv">
-  <link rel="stylesheet" href="assets/lab/experiments/experiments.css" integrity="sha384-Qc3TFDpdzdUnsqKZ0xWesUWyoIUT8ah98e40CJVpEWjd10x9Sk2lzFrT+iUrZfe+">
+  <link rel="stylesheet" href="assets/lab/experiments/experiments.css" integrity="sha384-3r6SZkAdOoxCxTyaB+IahZ6yAh/OA4f0mhU6EUGTtm5Kw0l46p6RDFXGECgRmiD5">
   <link rel="stylesheet" href="assets/common/signature.css" integrity="sha384-guZVAOyggjtl2LFOGXcDCh9Mp18et0HDa8tk9fG6ED1epLk64dI9HRleKAD5qxK8">
-  <script type="module" src="assets/home/home.mjs" integrity="sha384-nxmInFg9msEynAFr2lb2RwOp66u3zt7xOBNmbDxXnTHehhFmQSH/1ModBzw8acu8"></script>
+  <script type="module" src="assets/home/home.mjs" integrity="sha384-LqmsUtnC1dI8zUEtarx4ace8Ip8IB8JozITKIC2pehp2Ef/YcTPZL8b7VvFdi6se"></script>
   <script defer src="assets/common/background.js" integrity="sha384-zL2G4HrGCJTETnnxLufbVHgtmgnlurR+OLeJl7WksUqdw3XbfYzbOU2SMWj3xjCV"></script>
 </head>
 <body>
@@ -35,16 +35,27 @@
       <span>Ars <strong>Computandi Quantica</strong></span>
     </a>
     <nav class="modules" aria-label="Moduli">
-      <a href="lab.html?modulo=0">Fondamenti</a>
-      <a href="lab.html?modulo=fisica">Origini</a>
-      <a href="lab.html?modulo=1">Fenomeni</a>
-      <a href="lab.html?modulo=2">Matematica</a>
-      <a href="lab.html?modulo=3">Circuiti</a>
-      <a href="lab.html?modulo=4">Stringhe nascoste</a>
-      <a href="lab.html?modulo=5">Fourier e Shor</a>
-      <a href="lab.html?modulo=6">Grover</a>
-      <a href="lab.html?modulo=7">Protocolli</a>
-      <a href="lab.html?modulo=8">Post-quantum</a>
+      <div class="group" role="group" aria-label="Premesse">
+        <span aria-hidden="true">Premesse</span>
+        <a href="lab.html?modulo=0">Fondamenti</a>
+        <a href="lab.html?modulo=fisica">Origini</a>
+      </div>
+      <div class="group" role="group" aria-label="Teoria">
+        <span aria-hidden="true">Teoria</span>
+        <a href="lab.html?modulo=algebra">Algebra</a>
+        <a href="lab.html?modulo=meccanica">Meccanica</a>
+      </div>
+      <div class="group" role="group" aria-label="Calcolo quantistico">
+        <span aria-hidden="true">Calcolo quantistico</span>
+        <a href="lab.html?modulo=1">Fenomeni</a>
+        <a href="lab.html?modulo=2">Matematica</a>
+        <a href="lab.html?modulo=3">Circuiti</a>
+        <a href="lab.html?modulo=4">Stringhe nascoste</a>
+        <a href="lab.html?modulo=5">Fourier e Shor</a>
+        <a href="lab.html?modulo=6">Grover</a>
+        <a href="lab.html?modulo=7">Protocolli</a>
+        <a href="lab.html?modulo=8">Post-quantum</a>
+      </div>
     </nav>
     <a class="tongue" id="tongue" href="en/" hreflang="en" lang="en" title="English">EN</a>
     <button type="button" id="theme" class="quiet">Tema chiaro</button>
@@ -55,15 +66,16 @@
         <h1>Ars <em>Computandi Quantica</em></h1>
         <p class="ask">Da dove vuoi cominciare?</p>
       </div>
-      <p class="lead">Un libro online sul calcolo quantistico, che ne espone i fondamenti, la storia e il rapporto con la teoria classica della computazione, unito a un laboratorio che esegue ogni circuito una porta alla volta e ne mostra le ampiezze, l’interferenza e l’entanglement. Non sono richieste conoscenze di fisica. I calcoli si svolgono nel browser, senza registrazione né installazioni.</p>
+      <p class="lead">Un libro online sul calcolo quantistico, che ne espone i fondamenti, la storia e il rapporto con la teoria classica della computazione, unito a un laboratorio che esegue ogni circuito una porta alla volta e ne mostra le ampiezze, l’interferenza e l’entanglement. Non sono richieste conoscenze di fisica né di algebra lineare: chi ne dispone può cominciare dal modulo 1. I calcoli si svolgono nel browser, senza registrazione né installazioni.</p>
     </div>
     <p id="english" class="again" lang="en" hidden><a class="button" href="en/" hreflang="en">This site is also available in English</a></p>
-    <ol id="scelta" class="choices">
+    <h2 class="part" id="scelta">Premesse</h2>
+    <ol class="choices">
       <li>
         <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="assets/images/symbols.svg#nastro"/></svg></span>
         <div>
           <p class="eyebrow">Modulo 0</p>
-          <h2><a href="lab.html?modulo=0">I fondamenti classici</a></h2>
+          <h3><a href="lab.html?modulo=0">I fondamenti classici</a></h3>
           <p class="use">Macchine, linguaggi, complessità, informazione.</p>
           <p>La teoria classica del calcolo da cui muove quella quantistica: la macchina di Turing e i suoi limiti, i circuiti e il costo dell’irreversibilità, le classi di complessità, l’entropia e il segreto.</p>
         </div>
@@ -73,17 +85,43 @@
         <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="assets/images/symbols.svg#moto"/></svg></span>
         <div>
           <p class="eyebrow">Origini</p>
-          <h2><a href="lab.html?modulo=fisica">Dalla meccanica classica alla meccanica quantistica</a></h2>
+          <h3><a href="lab.html?modulo=fisica">Dalla meccanica classica alla meccanica quantistica</a></h3>
           <p class="use">Stato, campo, probabilità, quanti, interpretazioni.</p>
           <p>Come la fisica classica è giunta a quella quantistica, dal 1687 al 1985: i problemi, gli esperimenti e le ipotesi di ogni passaggio, e le questioni epistemologiche che esso ha posto, alcune delle quali restano aperte.</p>
         </div>
         <figure id="spectrum"></figure>
       </li>
+    </ol>
+    <h2 class="part">Teoria</h2>
+    <ol class="choices">
+      <li>
+        <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="assets/images/symbols.svg#vettori"/></svg></span>
+        <div>
+          <p class="eyebrow">Algebra</p>
+          <h3><a href="lab.html?modulo=algebra">L’algebra della teoria quantistica</a></h3>
+          <p class="use">Numeri complessi, operatori, prodotto tensoriale, gruppi.</p>
+          <p>La matematica del libro, con le dimostrazioni e la storia delle idee: numeri complessi, spazi vettoriali, analisi di Fourier, teorema spettrale, prodotto tensoriale, matrici densità, gruppi e algebra lineare sui bit.</p>
+        </div>
+        <figure id="ellipse"></figure>
+      </li>
+      <li>
+        <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="assets/images/symbols.svg#atomo"/></svg></span>
+        <div>
+          <p class="eyebrow">Meccanica</p>
+          <h3><a href="lab.html?modulo=meccanica">Dalle onde ai livelli di energia</a></h3>
+          <p class="use">Equazione di Schrödinger, barriere, livelli, spin.</p>
+          <p>La meccanica quantistica derivata da quella classica: l’hamiltoniana, le onde, l’equazione di Schrödinger, l’indeterminazione, l’effetto tunnel, l’oscillatore, i postulati e lo spin, fino ai sistemi a due stati che realizzano un qubit.</p>
+        </div>
+        <figure id="well"></figure>
+      </li>
+    </ol>
+    <h2 class="part">Calcolo quantistico</h2>
+    <ol class="choices">
       <li>
         <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="assets/images/symbols.svg#fenditure"/></svg></span>
         <div>
           <p class="eyebrow">Modulo 1</p>
-          <h2><a href="lab.html?modulo=1">Dai fenomeni al qubit</a></h2>
+          <h3><a href="lab.html?modulo=1">Dai fenomeni al qubit</a></h3>
           <p class="use">Onde, cammini e ambiente.</p>
           <p>L’interferenza fra due cammini, la definizione di qubit, l’effetto dell’ambiente sulle sovrapposizioni e i dispositivi con cui un qubit viene realizzato.</p>
         </div>
@@ -93,7 +131,7 @@
         <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="assets/images/symbols.svg#matrice"/></svg></span>
         <div>
           <p class="eyebrow">Modulo 2</p>
-          <h2><a href="lab.html?modulo=2">Gli strumenti matematici</a></h2>
+          <h3><a href="lab.html?modulo=2">Gli strumenti matematici</a></h3>
           <p class="use">Vettori, matrici, prodotto tensoriale.</p>
           <p>Gli strumenti di algebra lineare necessari al resto del percorso, ciascuno verificato con un programma: vettori, matrici unitarie, autovalori, osservabili e prodotto tensoriale.</p>
         </div>
@@ -103,7 +141,7 @@
         <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="assets/images/symbols.svg#circuito"/></svg></span>
         <div>
           <p class="eyebrow">Modulo 3</p>
-          <h2><a href="lab.html?modulo=3">Dal qubit al programma</a></h2>
+          <h3><a href="lab.html?modulo=3">Dal qubit al programma</a></h3>
           <p class="use">Circuiti, reversibilità, Deutsch–Jozsa.</p>
           <p>La lettura e la scrittura di un circuito, la reversibilità richiesta a ogni calcolo quantistico e il primo problema risolto con una sola interrogazione.</p>
         </div>
@@ -113,7 +151,7 @@
         <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="assets/images/symbols.svg#nascosta"/></svg></span>
         <div>
           <p class="eyebrow">Modulo 4</p>
-          <h2><a href="lab.html?modulo=4">L’informazione nascosta in una funzione</a></h2>
+          <h3><a href="lab.html?modulo=4">L’informazione nascosta in una funzione</a></h3>
           <p class="use">Bernstein–Vazirani e Simon.</p>
           <p>La nozione di oracolo e due problemi nei quali una funzione dipende da una stringa ignota: il primo richiede una sola interrogazione, il secondo un sistema di equazioni.</p>
         </div>
@@ -123,7 +161,7 @@
         <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="assets/images/symbols.svg#onda"/></svg></span>
         <div>
           <p class="eyebrow">Modulo 5</p>
-          <h2><a href="lab.html?modulo=5">Dalla periodicità a Shor</a></h2>
+          <h3><a href="lab.html?modulo=5">Dalla periodicità a Shor</a></h3>
           <p class="use">Trasformata di Fourier, periodo, frazioni continue, RSA.</p>
           <p>Il circuito della trasformata di Fourier, la ricerca di un periodo, le frazioni continue che lo ricavano dalla lettura e la decifrazione di un messaggio RSA, con numeri abbastanza piccoli da seguire ogni passo.</p>
         </div>
@@ -133,7 +171,7 @@
         <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="assets/images/symbols.svg#ago"/></svg></span>
         <div>
           <p class="eyebrow">Modulo 6</p>
-          <h2><a href="lab.html?modulo=6">La ricerca quantistica</a></h2>
+          <h3><a href="lab.html?modulo=6">La ricerca quantistica</a></h3>
           <p class="use">Ricerca e amplificazione di ampiezza.</p>
           <p>Una ricerca che impiega un numero di interrogazioni proporzionale alla radice quadrata delle possibilità, la sua interpretazione geometrica, la dimostrazione che il vantaggio è il massimo e l’estensione a un algoritmo qualsiasi.</p>
         </div>
@@ -143,7 +181,7 @@
         <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="assets/images/symbols.svg#fotone"/></svg></span>
         <div>
           <p class="eyebrow">Modulo 7</p>
-          <h2><a href="lab.html?modulo=7">Comunicare e proteggere</a></h2>
+          <h3><a href="lab.html?modulo=7">Comunicare e proteggere</a></h3>
           <p class="use">BB84, codifica superdensa, teletrasporto, codici.</p>
           <p>La distribuzione delle chiavi e l’impossibilità di copiare, la codifica superdensa e il teletrasporto, i codici che proteggono un’informazione quantistica dagli errori.</p>
         </div>
@@ -153,14 +191,14 @@
         <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="assets/images/symbols.svg#reticolo"/></svg></span>
         <div>
           <p class="eyebrow">Modulo 8</p>
-          <h2><a href="lab.html?modulo=8">Resistere a un calcolatore quantistico</a></h2>
+          <h3><a href="lab.html?modulo=8">Resistere a un calcolatore quantistico</a></h3>
           <p class="use">Cifrari esposti, reticoli, equazioni con errori.</p>
           <p>Gli effetti degli algoritmi quantistici sui cifrari in uso, i problemi sui reticoli su cui poggiano i nuovi standard e un bilancio conclusivo sulla tesi di Church–Turing.</p>
         </div>
         <figure id="lattice"></figure>
       </li>
     </ol>
-    <p class="note samples">Accanto ai moduli da 0 a 7 è disegnato uno dei loro circuiti, nel quale il tempo scorre da sinistra a destra e ogni linea è un qubit; accanto al modulo 8, un reticolo.</p>
+    <p class="note samples">Accanto ai moduli da 0 a 7 è disegnato uno dei loro circuiti, nel quale il tempo scorre da sinistra a destra e ogni linea è un qubit; accanto al modulo 8, un reticolo. Le tre parti introduttive sono accompagnate dallo spettro di un corpo nero, da un’ellisse con i suoi autovettori e da una buca con i primi tre livelli.</p>
     <div class="pair">
       <section class="machine-path">
         <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="assets/images/symbols.svg#circuito"/></svg></span>
@@ -173,18 +211,18 @@
         <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="assets/images/symbols.svg#fenditure"/></svg></span>
         <div>
           <h2><a href="lab.html?modulo=1&amp;esperimento=fenditure">Esperimenti</a></h2>
-          <p>Due fenditure con un rivelatore, BB84 con un intercettatore, quattro codici di correzione, un reticolo e la cifratura con errori.</p>
+          <p>Due fenditure con un rivelatore, un elettrone contro una barriera, uno spin in risonanza, gli autovettori di una matrice, BB84 con un intercettatore, un reticolo e altri.</p>
         </div>
       </section>
       <section class="machine-path">
         <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="assets/images/symbols.svg#glossario"/></svg></span>
         <div>
           <h2><a href="glossario.html">Glossario e indici</a></h2>
-          <p>109 voci, ciascuna con una figura o un circuito, l’indice analitico e l’indice dei nomi, con i rinvii alle lezioni.</p>
+          <p>141 voci, ciascuna con una figura o un circuito, l’indice analitico e l’indice dei nomi, con i rinvii alle lezioni.</p>
         </div>
       </section>
     </div>
-    <p class="note">46 lezioni in nove moduli e una parte storica. I moduli da 1 a 7 seguono le slide del corso «Quantum e post-quantum computing» dell’Università degli Studi di Milano, di Marzio De Corato e Danilo Bruschi.</p>
+    <p class="note">68 lezioni in nove moduli e tre parti introduttive. I moduli da 1 a 7 seguono le slide del corso «Quantum e post-quantum computing» dell’Università degli Studi di Milano, di Marzio De Corato e Danilo Bruschi.</p>
   </main>
   <footer class="signature">
     <div>

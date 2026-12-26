@@ -65,6 +65,7 @@ Lingue (`i18n.mjs`, `texts-en.mjs`), elementi della pagina (`dom.mjs`), numeri s
 | `foundations/`, `phenomena/`, `mathematics/`, `circuits/`, `hidden/` | le figure dei moduli da 0 a 4, una per file |
 | `periods/`, `search/`, `protocols/`, `lattices/` | le figure dei moduli da 5 a 8 |
 | `transition/` | le figure della parte storica, raccolte per lezione |
+| `algebra/`, `mechanics/` | le figure delle parti Algebra e Meccanica, raccolte per argomento |
 | `concepts/` | le figure che compaiono soltanto nel glossario, raccolte per argomento |
 
 ### `glossary/`
@@ -82,7 +83,7 @@ page/          la pagina: main.mjs collega editor, esecuzione, passi, schede, co
 lessons/       lettura delle lezioni, percorso, raccolta di esempi, commenti riga per riga, verifica degli esercizi
 views/         una vista per file: risultati, ampiezze, interferenza, sfere, matrice, legami
 experiments/   un esperimento per file, caricato quando si apre
-modules.mjs    i nove moduli e la parte storica: identificatori, nomi, simboli, slide
+modules.mjs    i nove moduli e le tre parti introduttive, con le sezioni del menu: identificatori, nomi, simboli, slide
 ```
 
 ## Che cosa succede quando si esegue un programma

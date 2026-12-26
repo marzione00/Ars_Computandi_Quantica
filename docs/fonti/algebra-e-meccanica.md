@@ -2,7 +2,7 @@
 
 I libri servono a controllare definizioni, dimostrazioni, valori numerici e ordine degli argomenti. Testo, esempi, esercizi e figure delle lezioni sono originali, e i file dei libri non entrano nella repository. Le pagine sono quelle stampate.
 
-- **Lay**: D. C. Lay, S. R. Lay, J. J. McDonald, *Linear Algebra and Its Applications*, 5ª ed., 2016. Il dettaglio è in [mappa-lay.md](mappa-lay.md).
+- **Lay**: D. C. Lay, S. R. Lay, J. J. McDonald, *Linear Algebra and Its Applications*, 5ª ed., 2016. Il dettaglio è in [lay.md](lay.md).
 - **Zee**: A. Zee, *Group Theory in a Nutshell for Physicists*, 2016.
 - **Halliday**: D. Halliday, R. Resnick, J. Walker, *Fundamentals of Physics*, 12ª ed. estesa.
 - **Mermin**, **Wilde**, **Haroche e Raimond**: già citati nella pagina dei crediti.

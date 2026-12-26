@@ -28,7 +28,7 @@ $$\ket{\psi_k} = \frac{P_k\ket{\psi}}{\sqrt{p_k}}.$$
 
 **5. Evolution.** Between one measurement and the next the state of an isolated system is transformed according to a unitary operator, the solution of the equation $i\hbar\,d\ket{\psi}/dt = H\ket{\psi}$.
 
-**6. Composite systems.** The space of the states of a system formed by two parts is the tensor product of their spaces, which lesson 9 of Algebra will construct.
+**6. Composite systems.** The space of the states of a system formed by two parts is the tensor product of their spaces, constructed in lesson 9 of Algebra.
 
 The comparison with classical mechanics shows where the novelty falls.
 
@@ -96,7 +96,7 @@ Suppose that one knows only that the results of a measurement correspond to proj
 
 **Gleason’s theorem.** If the dimension of the space is at least 3, every rule that satisfies the two conditions has the form $f(P) = \sum_j w_j\bra{\psi_j}P\ket{\psi_j}$, where the numbers $w_j$ are positive and have sum 1.
 
-The sum with the weights $w_j$ describes an uncertain preparation, in which it is not known which of the states has been produced, and will be studied in lesson 10 of Algebra. For a complete preparation (2) remains. The proof is long and is omitted; the real case of dimension 3 makes it possible to grasp its meaning. A projector onto a line corresponds to a direction, a complete measurement to a triple of perpendicular directions, and the condition on the sum is Pythagoras’ theorem: the squares of the projections of a vector of length 1 on three perpendicular axes always have sum 1. The theorem states that there is no other way of obtaining the same result for all the triples.
+The sum with the weights $w_j$ describes an uncertain preparation, in which it is not known which of the states has been produced, and was studied in lesson 10 of Algebra. For a complete preparation (2) remains. The proof is long and is omitted; the real case of dimension 3 makes it possible to grasp its meaning. A projector onto a line corresponds to a direction, a complete measurement to a triple of perpendicular directions, and the condition on the sum is Pythagoras’ theorem: the squares of the projections of a vector of length 1 on three perpendicular axes always have sum 1. The theorem states that there is no other way of obtaining the same result for all the triples.
 
 ```figura nome=terna
 A fixed vector and a rotating triple of perpendicular axes. The three bars are the squares of the projections.

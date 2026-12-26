@@ -4,7 +4,7 @@ import { both, it } from '../../common/i18n.mjs';
 import { offline } from '../../common/offline.mjs';
 import { themeButton } from '../../common/theme-button.mjs';
 import { Study } from '../lessons/study.mjs';
-import { MODULES } from '../modules.mjs';
+import { MODULES, SECTIONS } from '../modules.mjs';
 import { Editor } from './editor.mjs';
 import { openExperiment } from './experiment.mjs';
 import { showGuide } from './guide.mjs';
@@ -29,10 +29,18 @@ function header() {
       one.name,
     );
   const menu = $('modules');
-  menu.append(...MODULES.map(link));
+  const group = ({ name, ids }) =>
+    el(
+      'div',
+      { class: 'group', role: 'group', 'aria-label': name },
+      el('span', { 'aria-hidden': 'true' }, name),
+      MODULES.filter(({ id }) => ids.includes(id)).map(link),
+    );
+  menu.append(...SECTIONS.map(group));
   // On a narrow screen the menu scrolls: the open module goes to its centre.
   const open = menu.querySelector('[aria-current]');
-  menu.scrollLeft = open.offsetLeft - menu.offsetLeft - (menu.clientWidth - open.offsetWidth) / 2;
+  const [frame, name] = [menu.getBoundingClientRect(), open.getBoundingClientRect()];
+  menu.scrollLeft += name.left - frame.left - (frame.width - name.width) / 2;
   themeButton($('theme'));
 }
 /** The address follows the open lesson, and so does the link to the same page in the other language. */

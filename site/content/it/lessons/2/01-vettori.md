@@ -7,7 +7,7 @@ fonti: W. Heisenberg, Über quantentheoretische Umdeutung, 1925 | E. Schrödinge
 ---
 La meccanica quantistica fu formulata due volte nell’arco di pochi mesi. Nel 1925 Werner Heisenberg, con Max Born e Pascual Jordan, rappresentò le grandezze fisiche mediante tabelle di numeri il cui prodotto dipende dall’ordine dei fattori, cioè matrici; nel 1926 Erwin Schrödinger descrisse gli stessi fenomeni con un’equazione per le onde. Le due teorie, tanto diverse nel linguaggio, davano risultati identici, e la spiegazione fu trovata nella struttura che hanno in comune: in entrambe gli stati sono vettori e le grandezze sono operatori lineari che agiscono su di essi. Paul Dirac ne trasse nel 1930 una formulazione unitaria, John von Neumann la rese rigorosa nel 1932, e la notazione che Dirac propose nel 1939 è quella tuttora in uso.
 
-Per il calcolo quantistico sono sufficienti spazi con un numero finito di dimensioni, e la matematica necessaria si riduce all’algebra lineare. Questo modulo la espone nella forma richiesta dal seguito del corso.
+Per il calcolo quantistico sono sufficienti spazi con un numero finito di dimensioni, e la matematica necessaria si riduce all’algebra lineare. Questo modulo la espone nella forma richiesta dal seguito del corso, e si può leggere senza altri preliminari. Le dimostrazioni complete, le dimensioni superiori a 2 e la storia delle nozioni si trovano nella parte dedicata all’Algebra, alla quale le lezioni rinviano; chi l’abbia già studiata troverà qui gli stessi strumenti applicati ai qubit e verificati con i programmi.
 
 ## Vettori colonna e vettori riga {#ket}
 
@@ -62,7 +62,7 @@ c = measure q;
 
 ## La distinguibilità {#distinguibilita}
 
-Il prodotto scalare ha un significato operativo. Due stati ortogonali possono essere distinti con certezza, perché esiste una misura che li ha entrambi fra i propri esiti. Se il prodotto scalare è diverso da zero nessuna misura riesce sempre: secondo un risultato ottenuto da Carl Helstrom negli anni Sessanta, la probabilità massima di riconoscere quale di due stati equiprobabili sia stato preparato è
+Il prodotto scalare ha un significato operativo. Due stati ortogonali possono essere distinti con certezza, perché esiste una misura che li ha entrambi fra i propri esiti. Se il prodotto scalare è diverso da zero nessuna misura riesce sempre: secondo un risultato ottenuto da Carl Helstrom negli anni Sessanta, che un esercizio della lezione 10 di Algebra dimostra, la probabilità massima di riconoscere quale di due stati equiprobabili sia stato preparato è
 
 $$P_{\text{max}} = \frac{1}{2}\left(1 + \sqrt{1 - |\braket{\phi}{\psi}|^2}\right).$$
 

@@ -33,13 +33,13 @@ None of the inclusions (1) has been proved to be proper. A consequence of import
 
 ## Physics enters the theory {#fisica}
 
-Beside the Church–Turing thesis a quantitative version of it has become established, according to which every physically realizable model of computation can be simulated by a probabilistic Turing machine with only a polynomial increase in time. While the original thesis concerns procedures, this second formulation contains a statement about the physical world, and can therefore be put to the test by a physical theory.
+Beside the Church–Turing thesis a quantitative version of it has become established, according to which every physically realisable model of computation can be simulated by a probabilistic Turing machine with only a polynomial increase in time. While the original thesis concerns procedures, this second formulation contains a statement about the physical world, and can therefore be put to the test by a physical theory.
 
 The difficulty was pointed out by Richard Feynman, who observed in 1982 that the classical simulation of a quantum system made of many parts seems to require resources that grow exponentially with their number, and drew from this the suggestion of entrusting the simulation to a device that itself obeyed the quantum laws. Three years later David Deutsch defined a quantum Turing machine, exhibited a universal one and proposed to read the Church–Turing thesis as a physical principle. The work that Ethan Bernstein and Umesh Vazirani presented in 1993, and that the next lesson will examine, finally subjected Deutsch’s model to the methods of complexity theory, defining the class BQP and proving its first relations with the traditional classes.
 
 ## The query model {#interrogazioni}
 
-Since an absolute separation of the classes is beyond the reach of known methods, the comparison is carried out in a simpler model, in which one counts only the number of times that a procedure consults a given function. The idea again goes back to Turing, who in the doctoral thesis published in 1939 considered machines authorized to turn to an **oracle**, that is, to a device capable of answering in a single step the questions of a certain kind, and whose operation one is not asked to explain.
+Since an absolute separation of the classes is beyond the reach of known methods, the comparison is carried out in a simpler model, in which one counts only the number of times that a procedure consults a given function. The idea again goes back to Turing, who in the doctoral thesis published in 1939 considered machines authorised to turn to an **oracle**, that is, to a device capable of answering in a single step the questions of a certain kind, and whose operation one is not asked to explain.
 
 Let $f$ then be a function that associates with every string of $n$ bits a string of $m$ bits, and suppose that all that is known is that it belongs to a given family. A classical procedure chooses an input $x_1$, obtains its value $f(x_1)$, chooses a second input on the basis of it, and so on. The **query complexity** of a problem is the least number of consultations that makes it possible to solve it for every function of the family, either with certainty or with a prescribed error probability.
 
@@ -94,7 +94,7 @@ where the exponent indicates that every machine of the class can consult the ora
 
 The results of this module must be read in the same light. Simon’s algorithm proves that there is an oracle relative to which BQP contains problems outside BPP, and therefore that no efficient classical simulation of quantum computers can treat the functions consulted as closed boxes. A simulation that exploits the inner structure of the circuits remains possible in principle, and the example of Bernstein and Vazirani will show that in some cases it actually exists.
 
-Within these limits the model offers two advantages that explain its success. It makes it possible in the first place to establish unconditional lower bounds, since the number of queries needed is proved with elementary combinatorial arguments; in the second place it indicates which structures a quantum computer can recognize, and it was precisely a structure found in this way, periodicity, that led Peter Shor from Simon’s algorithm to the factoring of integers, which will be the subject of module 5.
+Within these limits the model offers two advantages that explain its success. It makes it possible in the first place to establish unconditional lower bounds, since the number of queries needed is proved with elementary combinatorial arguments; in the second place it indicates which structures a quantum computer can recognise, and it was precisely a structure found in this way, periodicity, that led Peter Shor from Simon’s algorithm to the factoring of integers, which will be the subject of module 5.
 
 ## Exercise: An oracle for the disjunction {#disgiunzione}
 

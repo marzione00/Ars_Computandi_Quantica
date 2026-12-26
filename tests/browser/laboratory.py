@@ -11,12 +11,13 @@ VIEWS = ['amplitudes', 'interference', 'spheres', 'matrix', 'bonds']
 
 def entry(page, base):
     page.goto(base)
-    expect(page.locator('#scelta > li')).to_have_count(10)
-    expect(page.locator('#scelta figure > svg')).to_have_count(10)
-    page.click('#scelta li:nth-child(5) h2 a')
+    expect(page.locator('.choices > li')).to_have_count(12)
+    expect(page.locator('.choices figure > svg')).to_have_count(12)
+    expect(page.locator('.part')).to_have_text(['Premesse', 'Teoria', 'Calcolo quantistico'])
+    page.click('.choices a[href$="modulo=3"]')
     expect(page.locator('#title')).to_have_text('Dal qubit al programma')
     report(
-        'pagina di ingresso: nove moduli e la parte storica, un disegno per ciascuno, il collegamento apre il laboratorio'
+        'pagina di ingresso: nove moduli e le tre parti introduttive, un disegno per ciascuno, il collegamento apre il laboratorio'
     )
 
 
@@ -144,19 +145,34 @@ def exercises(page, base):
 
 
 def questions(page, base):
-    """The answer to a question appears when it is asked for, and goes away again."""
-    count = 0
-    for lesson in json.loads((SITE / 'content/it/lessons/fisica/indice.json').read_text()):
-        ready(page, f'{base}lab.html?modulo=fisica&lezione={lesson["file"][:-3]}')
-        for question in page.locator('.question').all():
-            answer = question.locator('[role=status]')
-            expect(answer).to_be_empty()
-            question.get_by_role('button', name='Mostra una risposta').click()
-            assert len(answer.inner_text().split()) > 60, lesson['file']
-            question.get_by_role('button', name='Nascondi la risposta').click()
-            expect(answer).to_be_empty()
-            count += 1
-    report(f'domande: {count} con una risposta commentata')
+    """The answer to a question, and the solution of a problem, appear when asked for, and go away again."""
+    for modules, show, hide, said in (
+        (
+            ['fisica'],
+            'Mostra una risposta',
+            'Nascondi la risposta',
+            'domande: {} con una risposta commentata',
+        ),
+        (
+            ['algebra', 'meccanica'],
+            'Mostra lo svolgimento',
+            'Nascondi lo svolgimento',
+            'esercizi teorici: {} con lo svolgimento',
+        ),
+    ):
+        count = 0
+        for module in modules:
+            for lesson in json.loads((SITE / f'content/it/lessons/{module}/indice.json').read_text()):
+                ready(page, f'{base}lab.html?modulo={module}&lezione={lesson["file"][:-3]}')
+                for question in page.locator('.question').all():
+                    answer = question.locator('[role=status]')
+                    expect(answer).to_be_empty()
+                    question.get_by_role('button', name=show).click()
+                    assert len(answer.inner_text().split()) > 60, lesson['file']
+                    question.get_by_role('button', name=hide).click()
+                    expect(answer).to_be_empty()
+                    count += 1
+        report(said.format(count))
 
 
 def experiments(page, base):

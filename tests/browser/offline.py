@@ -40,7 +40,7 @@ def main():
             )
             context.set_offline(True)
             for address, selector in (
-                ('', '#scelta figure > svg'),
+                ('', '.choices figure > svg'),
                 ('lab.html?modulo=6&lezione=02-rotazione', '.lesson-head h2'),
                 ('lab.html?modulo=8&esperimento=reticolo', '.experiment'),
                 ('en/lab.html?module=4', '.lesson-list'),

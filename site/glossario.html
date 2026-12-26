@@ -19,8 +19,8 @@
   <script src="assets/common/guard.js" integrity="sha384-6QuerTVsMJKXvNb6e+3UdRvF0+sxmsR5MUZ0dir5NWIRSVXd/u8xlvcEl/WrARDh"></script>
   <script src="assets/common/theme.js" integrity="sha384-1nfH/WyuoRvaSjlDT1fGQgypmnRkNr7MwjqCb/nhmkMZWTzXLtPQAvfLN6Jr3dBW"></script>
   <link rel="stylesheet" href="assets/common/fonts.css" integrity="sha384-lpte+PTY+Nt5Yv5vy5i+mTWIO5snPvXskX5ytbNUFxwbEVGTUvB8DbX6SncJs/L4">
-  <link rel="stylesheet" href="assets/common/theme.css" integrity="sha384-XbfD1pVop0GKLAYChxuM4wdQDs8cFhh1ELbaoC2ic9SNFQ74Pgz3XHiW+/Aw3gdV">
-  <link rel="stylesheet" href="assets/home/home.css" integrity="sha384-WCZ9Pyj24qMU7JnZ0hc6tTGVCmFzi5oknsRJMuzxSf27+KB+MdVVTrRucsxN0nmP">
+  <link rel="stylesheet" href="assets/common/theme.css" integrity="sha384-qdgHLXiRRJqx1plcEyjEas8jSLr+7ckRy36FjPOFGizCc47g+THdOjpi80tqquHE">
+  <link rel="stylesheet" href="assets/home/home.css" integrity="sha384-8ieJHpDsbyGKMPnWNGRAVEienqtK505KtimOCTmWa9NzDUKkbn90fc3zynKDbV3E">
   <link rel="stylesheet" href="assets/common/signature.css" integrity="sha384-guZVAOyggjtl2LFOGXcDCh9Mp18et0HDa8tk9fG6ED1epLk64dI9HRleKAD5qxK8">
   <link rel="stylesheet" href="assets/figures/figures.css" integrity="sha384-C4QWjd3w4+2/4RKWjWKR6ML6Nfc9fObd5NvhsZwsbc9tRX9gnMkzCzoOzjvFGgtP">
   <link rel="stylesheet" href="assets/lab/views/views.css" integrity="sha384-zLyfPqL2sGfervjBUgw3CFFm3Yw2ts2FXt4dYM2fQ1RD7xflLk8i+dAcVvO/N7rv">
@@ -36,16 +36,27 @@
       <span>Ars <strong>Computandi Quantica</strong></span>
     </a>
     <nav class="modules" aria-label="Moduli">
-      <a href="lab.html?modulo=0">Fondamenti</a>
-      <a href="lab.html?modulo=fisica">Origini</a>
-      <a href="lab.html?modulo=1">Fenomeni</a>
-      <a href="lab.html?modulo=2">Matematica</a>
-      <a href="lab.html?modulo=3">Circuiti</a>
-      <a href="lab.html?modulo=4">Stringhe nascoste</a>
-      <a href="lab.html?modulo=5">Fourier e Shor</a>
-      <a href="lab.html?modulo=6">Grover</a>
-      <a href="lab.html?modulo=7">Protocolli</a>
-      <a href="lab.html?modulo=8">Post-quantum</a>
+      <div class="group" role="group" aria-label="Premesse">
+        <span aria-hidden="true">Premesse</span>
+        <a href="lab.html?modulo=0">Fondamenti</a>
+        <a href="lab.html?modulo=fisica">Origini</a>
+      </div>
+      <div class="group" role="group" aria-label="Teoria">
+        <span aria-hidden="true">Teoria</span>
+        <a href="lab.html?modulo=algebra">Algebra</a>
+        <a href="lab.html?modulo=meccanica">Meccanica</a>
+      </div>
+      <div class="group" role="group" aria-label="Calcolo quantistico">
+        <span aria-hidden="true">Calcolo quantistico</span>
+        <a href="lab.html?modulo=1">Fenomeni</a>
+        <a href="lab.html?modulo=2">Matematica</a>
+        <a href="lab.html?modulo=3">Circuiti</a>
+        <a href="lab.html?modulo=4">Stringhe nascoste</a>
+        <a href="lab.html?modulo=5">Fourier e Shor</a>
+        <a href="lab.html?modulo=6">Grover</a>
+        <a href="lab.html?modulo=7">Protocolli</a>
+        <a href="lab.html?modulo=8">Post-quantum</a>
+      </div>
     </nav>
     <a class="tongue" id="tongue" href="en/glossary.html" hreflang="en" lang="en" title="English">EN</a>
     <button type="button" id="theme" class="quiet">Tema chiaro</button>

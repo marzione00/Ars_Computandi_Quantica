@@ -119,6 +119,19 @@
   display: grid;
   gap: 12px;
 }
+.part {
+  margin-top: 34px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line-2);
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  scroll-margin-top: 16px;
+}
+.part + .choices {
+  margin-top: 12px;
+}
 .choices li {
   position: relative;
   display: grid;
@@ -143,23 +156,23 @@
   width: 96px;
   height: 96px;
 }
-.choices h2 {
+.choices h3 {
   font-size: 1.6rem;
   margin-top: 2px;
 }
-.choices h2 a,
+.choices h3 a,
 .machine-path h2 a {
   color: var(--bright);
   text-decoration: none;
 }
 /* The whole row opens the module, the circuit included. */
-.choices h2 a::after,
+.choices h3 a::after,
 .machine-path h2 a::after {
   content: '';
   position: absolute;
   inset: 0;
 }
-.choices h2 a:focus-visible,
+.choices h3 a:focus-visible,
 .machine-path h2 a:focus-visible {
   outline: none;
 }
@@ -256,7 +269,7 @@
     width: 40px;
     height: 40px;
   }
-  .choices h2 {
+  .choices h3 {
     font-size: 1.3rem;
   }
   .choices p {

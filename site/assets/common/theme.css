@@ -274,10 +274,32 @@ textarea {
   gap: 2px;
   flex: 1 1 auto;
 }
+/* A section of the menu: its name, small, over its parts. */
+.modules .group {
+  display: flex;
+  position: relative;
+  gap: 2px;
+  padding-top: 13px;
+}
+.modules .group + .group {
+  margin-left: 10px;
+  padding-left: 10px;
+  border-left: 1px solid var(--line-2);
+}
+.modules .group > span {
+  position: absolute;
+  top: 1px;
+  margin-left: 9px;
+  font: 500 0.66rem/1.3 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--muted);
+}
 .modules a {
   display: flex;
   align-items: center;
-  min-height: 46px;
+  min-height: 40px;
   padding: 0 9px;
   font-size: 0.95rem;
   white-space: nowrap;
@@ -292,6 +314,9 @@ textarea {
   color: var(--accent);
   border-color: var(--accent);
   font-weight: 600;
+}
+.top .tongue {
+  margin-left: auto;
 }
 .top .quiet {
   margin-bottom: 6px;
@@ -338,7 +363,7 @@ textarea {
   }
 }
 /* The names of the modules on a line of their own, when they do not fit next to the title. */
-@media (max-width: 1290px) {
+@media (max-width: 1719.98px) {
   .modules {
     order: 3;
     flex: 1 0 100%;
@@ -350,19 +375,6 @@ textarea {
     min-height: 42px;
     padding: 0 11px;
     white-space: nowrap;
-  }
-}
-@media (min-width: 1291px) and (max-width: 1520px) {
-  .top {
-    gap: 4px 8px;
-    padding: 6px 12px 0;
-  }
-  .brand {
-    font-size: 1.05rem;
-  }
-  .modules a {
-    padding: 0 7px;
-    font-size: 0.89rem;
   }
 }
 /* The same page in the other language. */

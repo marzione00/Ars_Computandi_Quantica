@@ -38,7 +38,7 @@ The urn model, proposed in 1907 by Paul and Tatiana Ehrenfest. The draws are gen
 
 The Ehrenfests’ model reproduces the situation with elementary means. The rule treats the two directions of time in the same way, the return to the initial state is certain in principle, with forty balls it occurs on average once every $2^{40}$ draws, about a million million, and yet whoever observes the system sees an approach to equilibrium.
 
-The reply shifts the difficulty without eliminating it. Statistical reasoning, applied to the past, leads to the conclusion that yesterday too the entropy was in all probability greater than today, in conflict with what we remember. To obtain the observed asymmetry one must add a hypothesis on the initial conditions, namely that the universe was in the past in a state of very low entropy. The hypothesis is reasonable and independent of the laws of motion, as Boltzmann recognized in 1895 when he admitted that the equations of mechanics alone do not suffice to prove the decrease of $H$. What justifies it is still under discussion.
+The reply shifts the difficulty without eliminating it. Statistical reasoning, applied to the past, leads to the conclusion that yesterday too the entropy was in all probability greater than today, in conflict with what we remember. To obtain the observed asymmetry one must add a hypothesis on the initial conditions, namely that the universe was in the past in a state of very low entropy. The hypothesis is reasonable and independent of the laws of motion, as Boltzmann recognised in 1895 when he admitted that the equations of mechanics alone do not suffice to prove the decrease of $H$. What justifies it is still under discussion.
 
 ## The ensemble and ignorance {#ignoranza}
 
@@ -50,7 +50,7 @@ which has the same form as the one that Shannon would introduce in 1948 for mess
 
 The approach makes an ambiguity evident. If the density expresses the knowledge of an observer, the entropy varies from one person to another, and it seems strange that the work a machine can perform should depend on it. If it expresses a property of the system, one must say which, since the system occupies a single point of phase space. The two readings are called **epistemic** and **objective**, and classical physics could leave the choice in suspense because no prediction depended on it. Note however what they have in common: behind the distribution there is always a microstate, of which the distribution represents a partial knowledge. The question whether the quantum state too is a distribution of this kind, with a hidden microstate behind it, is the question of incompleteness raised by Einstein, and will be discussed in the eighth lesson.
 
-There is finally a point on which the theory came into conflict with experience. The theorem of **equipartition** assigns to every oscillator, in equilibrium at temperature $T$, the mean energy $kT$. The specific heats of gases were lower than predicted, as if a part of the internal motions of the molecules did not receive its share, and Maxwell recognized in this the greatest difficulty of the theory. Applied to the radiation of a cavity, which has infinitely many modes, the same theorem predicts an infinite energy. The next lesson will show how the first quantum came from this domain.
+There is finally a point on which the theory came into conflict with experience. The theorem of **equipartition** assigns to every oscillator, in equilibrium at temperature $T$, the mean energy $kT$. The specific heats of gases were lower than predicted, as if a part of the internal motions of the molecules did not receive its share, and Maxwell recognised in this the greatest difficulty of the theory. Applied to the radiation of a cavity, which has infinitely many modes, the same theorem predicts an infinite energy. The next lesson will show how the first quantum came from this domain.
 
 ## The demon and information {#diavoletto}
 
@@ -84,12 +84,12 @@ The example goes back to Gibbs, and Edwin Jaynes made of it an argument in favou
 
 ## Question: The direction of time {#tempo}
 
-A film shows a drop of ink that forms spontaneously in a glass of coloured water. Explain in what sense the film represents a possible process and why anyone recognizes it as projected backwards.
+A film shows a drop of ink that forms spontaneously in a glass of coloured water. Explain in what sense the film represents a possible process and why anyone recognises it as projected backwards.
 
 ```risposta
 The process respects the laws of motion: it is the reversed succession of a real process, and the reversal of the velocities turns solutions into solutions. No fundamental law forbids it.
 
-It is recognized as reversed because it would require an initial arrangement of the molecules of unattainable precision. Among the microstates compatible with uniformly coloured water, those that lead to the formation of a drop are so small a fraction that the wait would exceed the age of the universe.
+It is recognised as reversed because it would require an initial arrangement of the molecules of unattainable precision. Among the microstates compatible with uniformly coloured water, those that lead to the formation of a drop are so small a fraction that the wait would exceed the age of the universe.
 
 The explanation contains a hypothesis that should be declared. It is supposed that initial states are typical, and that this holds for initial states and does not hold for final ones. The asymmetry between past and future is thus introduced by this choice, and its justification concerns the history of the universe.
 ```

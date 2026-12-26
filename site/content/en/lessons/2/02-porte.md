@@ -5,7 +5,7 @@ simbolo: matrice
 slide: 354
 fonti: A. Cayley, A Memoir on the Theory of Matrices, 1858 | M. H. Stone, Linear Transformations in Hilbert Space, 1930 | M. H. Stone, On One-Parameter Unitary Groups in Hilbert Space, 1932 | J. von Neumann, Mathematische Grundlagen der Quantenmechanik, 1932 | Mermin, §§1.3, 1.6
 ---
-When Heisenberg presented his rules of multiplication in 1925, it was Born who recognized in them the product of matrices, a subject that Arthur Cayley had set in order in 1858 and that few physicists knew. Matrices later became the ordinary instrument for describing the transformations of states. This lesson establishes which matrices correspond to physically possible transformations and how they are composed.
+When Heisenberg presented his rules of multiplication in 1925, it was Born who recognised in them the product of matrices, a subject that Arthur Cayley had set in order in 1858 and that few physicists knew. Matrices later became the ordinary instrument for describing the transformations of states. This lesson establishes which matrices correspond to physically possible transformations and how they are composed.
 
 ## Linearity {#linearita}
 
@@ -19,17 +19,17 @@ The H gate applied to four states. Every column of the matrix is multiplied by t
 
 ## Unitarity {#unitarieta}
 
-An admissible transformation must preserve the normalization of all states. Let $U^\dagger$ denote the **adjoint** matrix, obtained by transposing and conjugating $U$; the bra of $U\ket{\psi}$ is then $\bra{\psi}U^\dagger$, and the condition becomes
+An admissible transformation must preserve the normalisation of all states. Let $U^\dagger$ denote the **adjoint** matrix, obtained by transposing and conjugating $U$; the bra of $U\ket{\psi}$ is then $\bra{\psi}U^\dagger$, and the condition becomes
 
 $$\bra{\psi} U^\dagger U \ket{\psi} = 1 \quad \text{for every}\; \ket{\psi}.$$
 
 It is equivalent to $U^\dagger U = I$. That the second condition implies the first is evident. For the converse set $M = U^\dagger U$: applying (2) to $\ket{0}$ and to $\ket{1}$ one finds that the diagonal elements of $M$ are 1; applying it to $(\ket{0} + \ket{1})/\sqrt{2}$ and to $(\ket{0} + i\ket{1})/\sqrt{2}$ one finds that the sum of the two off-diagonal elements and their difference are zero, and therefore that $M$ is the identity matrix. The argument extends without difficulty to higher dimensions.
 
-The matrices that satisfy $U^\dagger U = I$ are called **unitary**. Their columns are orthonormal vectors, the scalar products between states are preserved, and the inverse is the adjoint: every gate can therefore be undone. The original formulation of the theory reaches the same result by another route, since the solutions of Schrödinger’s equation for a system with constant energy $W$ are written
+The matrices that satisfy $U^\dagger U = I$ are called **unitary**. Their columns are orthonormal vectors, the inner products between states are preserved, and the inverse is the adjoint: every gate can therefore be undone. The original formulation of the theory reaches the same result by another route, since the solutions of Schrödinger’s equation for a system with constant energy $W$ are written
 
 $$\ket{\psi(t)} = e^{-i W t / \hbar}\ket{\psi(0)},$$
 
-and the exponential is a unitary operator. A theorem that Marshall Stone formulated in 1930 and proved in full in 1932 ensures that every unitary evolution continuous in time has this form. Building a gate thus means having a suitable energy available and letting it act for the correct duration, as happens with the pulses described in module 1.
+and the exponential is a unitary operator. A theorem that Marshall Stone formulated in 1930 and proved in full in 1932 ensures that every unitary evolution continuous in time has this form; lesson 8 of Algebra gives its proof in finite dimension. Building a gate thus means having a suitable energy available and letting it act for the correct duration, as happens with the pulses described in module 1.
 
 ## Composition {#comporre}
 

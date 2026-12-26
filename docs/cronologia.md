@@ -2,6 +2,14 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 1.8.0
+
+Due parti nuove fra «Origini» e il modulo 1, nelle due lingue. **Algebra**, dodici lezioni: numeri complessi, spazi vettoriali, proiezioni, analisi di Fourier, applicazioni lineari, spazi di funzioni, teorema spettrale, esponenziale, prodotto tensoriale, matrici densità, gruppi, algebra lineare sui bit. **Meccanica**, dieci lezioni: hamiltoniana, onde, ottica e meccanica, equazione di Schrödinger, indeterminazione, barriera, livelli di energia, oscillatore, postulati, spin. Settantuno figure animate, dodici esperimenti, sei esempi e 66 esercizi teorici con lo svolgimento, un blocco nuovo per il formato delle lezioni.
+
+Il menu e la pagina di ingresso sono divisi in tre sezioni: Premesse, Teoria, Calcolo quantistico. Il modulo 2 rinvia alle lezioni che dimostrano ciò che esso enuncia. Il glossario ha 32 voci nuove, e l’indice dei nomi comprende gli autori citati nelle due parti. Nell’indice dei nomi Reinhard Werner non viene più confuso con Werner Heisenberg.
+
+Le formule riconoscono altri simboli, e gli insiemi numerici compaiono con il carattere loro proprio. Le lezioni in inglese usano ovunque la grafia britannica in *-ise* e il termine *inner product*.
+
 ## 1.7.1
 
 Controllo delle fonti della parte storica. Corretta la definizione del principio di corrispondenza, nella lezione sui quanti, nell’ultima lezione e nel glossario: per Bohr esso collega ogni passaggio consentito a una componente del moto classico, e l’accordo per numeri quantici elevati ne è una conseguenza. Corretta la data del concorso vinto da Fresnel, annunciato nel 1817, e descritta con più precisione la relazione di Arago. Precisati la replica di Steane a Deutsch, il giudizio di Lakatos sui programmi regressivi, la data del manoscritto di Wiesner. Aggiunti il contributo di Ghirardi al teorema di non clonazione e la disuguaglianza di Greenberger e Yasin.

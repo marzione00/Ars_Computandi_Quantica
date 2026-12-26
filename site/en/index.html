@@ -19,12 +19,12 @@
   <script src="../assets/common/guard.js" integrity="sha384-6QuerTVsMJKXvNb6e+3UdRvF0+sxmsR5MUZ0dir5NWIRSVXd/u8xlvcEl/WrARDh"></script>
   <script src="../assets/common/theme.js" integrity="sha384-1nfH/WyuoRvaSjlDT1fGQgypmnRkNr7MwjqCb/nhmkMZWTzXLtPQAvfLN6Jr3dBW"></script>
   <link rel="stylesheet" href="../assets/common/fonts.css" integrity="sha384-lpte+PTY+Nt5Yv5vy5i+mTWIO5snPvXskX5ytbNUFxwbEVGTUvB8DbX6SncJs/L4">
-  <link rel="stylesheet" href="../assets/common/theme.css" integrity="sha384-XbfD1pVop0GKLAYChxuM4wdQDs8cFhh1ELbaoC2ic9SNFQ74Pgz3XHiW+/Aw3gdV">
-  <link rel="stylesheet" href="../assets/home/home.css" integrity="sha384-WCZ9Pyj24qMU7JnZ0hc6tTGVCmFzi5oknsRJMuzxSf27+KB+MdVVTrRucsxN0nmP">
+  <link rel="stylesheet" href="../assets/common/theme.css" integrity="sha384-qdgHLXiRRJqx1plcEyjEas8jSLr+7ckRy36FjPOFGizCc47g+THdOjpi80tqquHE">
+  <link rel="stylesheet" href="../assets/home/home.css" integrity="sha384-8ieJHpDsbyGKMPnWNGRAVEienqtK505KtimOCTmWa9NzDUKkbn90fc3zynKDbV3E">
   <link rel="stylesheet" href="../assets/lab/views/views.css" integrity="sha384-zLyfPqL2sGfervjBUgw3CFFm3Yw2ts2FXt4dYM2fQ1RD7xflLk8i+dAcVvO/N7rv">
-  <link rel="stylesheet" href="../assets/lab/experiments/experiments.css" integrity="sha384-Qc3TFDpdzdUnsqKZ0xWesUWyoIUT8ah98e40CJVpEWjd10x9Sk2lzFrT+iUrZfe+">
+  <link rel="stylesheet" href="../assets/lab/experiments/experiments.css" integrity="sha384-3r6SZkAdOoxCxTyaB+IahZ6yAh/OA4f0mhU6EUGTtm5Kw0l46p6RDFXGECgRmiD5">
   <link rel="stylesheet" href="../assets/common/signature.css" integrity="sha384-guZVAOyggjtl2LFOGXcDCh9Mp18et0HDa8tk9fG6ED1epLk64dI9HRleKAD5qxK8">
-  <script type="module" src="../assets/home/home.mjs" integrity="sha384-nxmInFg9msEynAFr2lb2RwOp66u3zt7xOBNmbDxXnTHehhFmQSH/1ModBzw8acu8"></script>
+  <script type="module" src="../assets/home/home.mjs" integrity="sha384-LqmsUtnC1dI8zUEtarx4ace8Ip8IB8JozITKIC2pehp2Ef/YcTPZL8b7VvFdi6se"></script>
   <script defer src="../assets/common/background.js" integrity="sha384-zL2G4HrGCJTETnnxLufbVHgtmgnlurR+OLeJl7WksUqdw3XbfYzbOU2SMWj3xjCV"></script>
 </head>
 <body>
@@ -35,16 +35,27 @@
       <span>Ars <strong>Computandi Quantica</strong></span>
     </a>
     <nav class="modules" aria-label="Modules">
-      <a href="lab.html?module=0">Foundations</a>
-      <a href="lab.html?module=fisica">Origins</a>
-      <a href="lab.html?module=1">Phenomena</a>
-      <a href="lab.html?module=2">Mathematics</a>
-      <a href="lab.html?module=3">Circuits</a>
-      <a href="lab.html?module=4">Hidden strings</a>
-      <a href="lab.html?module=5">Fourier and Shor</a>
-      <a href="lab.html?module=6">Grover</a>
-      <a href="lab.html?module=7">Protocols</a>
-      <a href="lab.html?module=8">Post-quantum</a>
+      <div class="group" role="group" aria-label="Premises">
+        <span aria-hidden="true">Premises</span>
+        <a href="lab.html?module=0">Foundations</a>
+        <a href="lab.html?module=fisica">Origins</a>
+      </div>
+      <div class="group" role="group" aria-label="Theory">
+        <span aria-hidden="true">Theory</span>
+        <a href="lab.html?module=algebra">Algebra</a>
+        <a href="lab.html?module=meccanica">Mechanics</a>
+      </div>
+      <div class="group" role="group" aria-label="Quantum computing">
+        <span aria-hidden="true">Quantum computing</span>
+        <a href="lab.html?module=1">Phenomena</a>
+        <a href="lab.html?module=2">Mathematics</a>
+        <a href="lab.html?module=3">Circuits</a>
+        <a href="lab.html?module=4">Hidden strings</a>
+        <a href="lab.html?module=5">Fourier and Shor</a>
+        <a href="lab.html?module=6">Grover</a>
+        <a href="lab.html?module=7">Protocols</a>
+        <a href="lab.html?module=8">Post-quantum</a>
+      </div>
     </nav>
     <a class="tongue" id="tongue" href="../" hreflang="it" lang="it" title="Italiano">IT</a>
     <button type="button" id="theme" class="quiet">Light theme</button>
@@ -55,14 +66,15 @@
         <h1>Ars <em>Computandi Quantica</em></h1>
         <p class="ask">Where do you want to start?</p>
       </div>
-      <p class="lead">An online book on quantum computing, which presents its foundations, its history and its relation to the classical theory of computation, joined to a laboratory that runs every circuit one gate at a time and shows its amplitudes, interference and entanglement. No knowledge of physics is required. The calculations take place in the browser, without registration or installation.</p>
+      <p class="lead">An online book on quantum computing, which presents its foundations, its history and its relation to the classical theory of computation, joined to a laboratory that runs every circuit one gate at a time and shows its amplitudes, interference and entanglement. No knowledge of physics or of linear algebra is required: readers who already have it can begin from module 1. The calculations take place in the browser, without registration or installation.</p>
     </div>
-    <ol id="scelta" class="choices">
+    <h2 class="part" id="scelta">Premises</h2>
+    <ol class="choices">
       <li>
         <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="../assets/images/symbols.svg#nastro"/></svg></span>
         <div>
           <p class="eyebrow">Module 0</p>
-          <h2><a href="lab.html?module=0">The classical foundations</a></h2>
+          <h3><a href="lab.html?module=0">The classical foundations</a></h3>
           <p class="use">Machines, languages, complexity, information.</p>
           <p>The classical theory of computation, from which the quantum one moves: the Turing machine and its limits, circuits and the cost of irreversibility, complexity classes, entropy and secrecy.</p>
         </div>
@@ -72,17 +84,43 @@
         <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="../assets/images/symbols.svg#moto"/></svg></span>
         <div>
           <p class="eyebrow">Origins</p>
-          <h2><a href="lab.html?module=fisica">From classical mechanics to quantum mechanics</a></h2>
+          <h3><a href="lab.html?module=fisica">From classical mechanics to quantum mechanics</a></h3>
           <p class="use">State, field, probability, quanta, interpretations.</p>
           <p>How classical physics arrived at quantum physics, from 1687 to 1985: the problems, the experiments and the hypotheses of every passage, and the epistemological questions that it raised, some of which remain open.</p>
         </div>
         <figure id="spectrum"></figure>
       </li>
+    </ol>
+    <h2 class="part">Theory</h2>
+    <ol class="choices">
+      <li>
+        <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="../assets/images/symbols.svg#vettori"/></svg></span>
+        <div>
+          <p class="eyebrow">Algebra</p>
+          <h3><a href="lab.html?module=algebra">The algebra of quantum theory</a></h3>
+          <p class="use">Complex numbers, operators, tensor product, groups.</p>
+          <p>The mathematics of the book, with the proofs and the history of the ideas: complex numbers, vector spaces, Fourier analysis, the spectral theorem, the tensor product, density matrices, groups and linear algebra on bits.</p>
+        </div>
+        <figure id="ellipse"></figure>
+      </li>
+      <li>
+        <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="../assets/images/symbols.svg#atomo"/></svg></span>
+        <div>
+          <p class="eyebrow">Mechanics</p>
+          <h3><a href="lab.html?module=meccanica">From waves to energy levels</a></h3>
+          <p class="use">Schrödinger’s equation, barriers, levels, spin.</p>
+          <p>Quantum mechanics derived from classical mechanics: the Hamiltonian, waves, Schrödinger’s equation, uncertainty, tunnelling, the oscillator, the postulates and spin, up to the two-state systems that realise a qubit.</p>
+        </div>
+        <figure id="well"></figure>
+      </li>
+    </ol>
+    <h2 class="part">Quantum computing</h2>
+    <ol class="choices">
       <li>
         <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="../assets/images/symbols.svg#fenditure"/></svg></span>
         <div>
           <p class="eyebrow">Module 1</p>
-          <h2><a href="lab.html?module=1">From phenomena to the qubit</a></h2>
+          <h3><a href="lab.html?module=1">From phenomena to the qubit</a></h3>
           <p class="use">Waves, paths and environment.</p>
           <p>The interference between two paths, the definition of qubit, the effect of the environment on superpositions and the devices with which a qubit is realised.</p>
         </div>
@@ -92,7 +130,7 @@
         <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="../assets/images/symbols.svg#matrice"/></svg></span>
         <div>
           <p class="eyebrow">Module 2</p>
-          <h2><a href="lab.html?module=2">The mathematical tools</a></h2>
+          <h3><a href="lab.html?module=2">The mathematical tools</a></h3>
           <p class="use">Vectors, matrices, tensor product.</p>
           <p>The tools of linear algebra necessary for the rest of the course, each verified with a program: vectors, unitary matrices, eigenvalues, observables and the tensor product.</p>
         </div>
@@ -102,7 +140,7 @@
         <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="../assets/images/symbols.svg#circuito"/></svg></span>
         <div>
           <p class="eyebrow">Module 3</p>
-          <h2><a href="lab.html?module=3">From the qubit to the program</a></h2>
+          <h3><a href="lab.html?module=3">From the qubit to the program</a></h3>
           <p class="use">Circuits, reversibility, Deutsch–Jozsa.</p>
           <p>The reading and writing of a circuit, the reversibility required of every quantum computation and the first problem solved with a single query.</p>
         </div>
@@ -112,7 +150,7 @@
         <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="../assets/images/symbols.svg#nascosta"/></svg></span>
         <div>
           <p class="eyebrow">Module 4</p>
-          <h2><a href="lab.html?module=4">Information hidden in a function</a></h2>
+          <h3><a href="lab.html?module=4">Information hidden in a function</a></h3>
           <p class="use">Bernstein–Vazirani and Simon.</p>
           <p>The notion of oracle and two problems in which a function depends on an unknown string: the first requires a single query, the second a system of equations.</p>
         </div>
@@ -122,7 +160,7 @@
         <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="../assets/images/symbols.svg#onda"/></svg></span>
         <div>
           <p class="eyebrow">Module 5</p>
-          <h2><a href="lab.html?module=5">From periodicity to Shor</a></h2>
+          <h3><a href="lab.html?module=5">From periodicity to Shor</a></h3>
           <p class="use">Fourier transform, period, continued fractions, RSA.</p>
           <p>The circuit of the Fourier transform, the search for a period, the continued fractions that derive it from the reading and the decryption of an RSA message, with numbers small enough to follow every step.</p>
         </div>
@@ -132,7 +170,7 @@
         <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="../assets/images/symbols.svg#ago"/></svg></span>
         <div>
           <p class="eyebrow">Module 6</p>
-          <h2><a href="lab.html?module=6">Quantum search</a></h2>
+          <h3><a href="lab.html?module=6">Quantum search</a></h3>
           <p class="use">Search and amplitude amplification.</p>
           <p>A search that employs a number of queries proportional to the square root of the possibilities, its geometric interpretation, the proof that the advantage is the greatest possible and the extension to any algorithm.</p>
         </div>
@@ -142,7 +180,7 @@
         <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="../assets/images/symbols.svg#fotone"/></svg></span>
         <div>
           <p class="eyebrow">Module 7</p>
-          <h2><a href="lab.html?module=7">Communicating and protecting</a></h2>
+          <h3><a href="lab.html?module=7">Communicating and protecting</a></h3>
           <p class="use">BB84, superdense coding, teleportation, codes.</p>
           <p>The distribution of keys and the impossibility of copying, dense coding and teleportation, the codes that protect quantum information from errors.</p>
         </div>
@@ -152,14 +190,14 @@
         <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="../assets/images/symbols.svg#reticolo"/></svg></span>
         <div>
           <p class="eyebrow">Module 8</p>
-          <h2><a href="lab.html?module=8">Resisting a quantum computer</a></h2>
+          <h3><a href="lab.html?module=8">Resisting a quantum computer</a></h3>
           <p class="use">Exposed ciphers, lattices, equations with errors.</p>
           <p>The effects of quantum algorithms on the ciphers in use, the problems on lattices on which the new standards rest and a concluding assessment of the Church–Turing thesis.</p>
         </div>
         <figure id="lattice"></figure>
       </li>
     </ol>
-    <p class="note samples">Modules 0 to 7 are accompanied by one of their circuits, in which time runs from left to right and each line is a qubit; module 8 by a lattice.</p>
+    <p class="note samples">Modules 0 to 7 are accompanied by one of their circuits, in which time runs from left to right and each line is a qubit; module 8 by a lattice. The three introductory parts are accompanied by the spectrum of a black body, by an ellipse with its eigenvectors and by a well with its first three levels.</p>
     <div class="pair">
       <section class="machine-path">
         <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="../assets/images/symbols.svg#circuito"/></svg></span>
@@ -172,18 +210,18 @@
         <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="../assets/images/symbols.svg#fenditure"/></svg></span>
         <div>
           <h2><a href="lab.html?module=1&amp;experiment=fenditure">Experiments</a></h2>
-          <p>Two slits with a detector, BB84 with an eavesdropper, four error-correcting codes, a lattice and encryption with errors.</p>
+          <p>Two slits with a detector, an electron against a barrier, a spin in resonance, the eigenvectors of a matrix, BB84 with an eavesdropper, a lattice and others.</p>
         </div>
       </section>
       <section class="machine-path">
         <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="../assets/images/symbols.svg#glossario"/></svg></span>
         <div>
           <h2><a href="glossary.html">Glossary and indexes</a></h2>
-          <p>109 entries, each with a figure or a circuit, the analytical index and the index of names, with references to the lessons.</p>
+          <p>141 entries, each with a figure or a circuit, the analytical index and the index of names, with references to the lessons.</p>
         </div>
       </section>
     </div>
-    <p class="note">46 lessons in nine modules and a historical part. Modules 1 to 7 follow the slides of the course “Quantum and post-quantum computing” of the University of Milan, by Marzio De Corato and Danilo Bruschi.</p>
+    <p class="note">68 lessons in nine modules and three introductory parts. Modules 1 to 7 follow the slides of the course “Quantum and post-quantum computing” of the University of Milan, by Marzio De Corato and Danilo Bruschi.</p>
   </main>
   <footer class="signature">
     <div>

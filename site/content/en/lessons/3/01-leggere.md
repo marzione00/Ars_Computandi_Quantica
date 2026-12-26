@@ -60,7 +60,7 @@ By pressing **Step** the operations are performed one at a time. At the first me
 
 ## Universal gates {#universalita}
 
-A set of gates is called **universal** when its combinations can realize, or approximate with arbitrary precision, any unitary transformation. In the classical case the NAND gate alone is sufficient. In 1995 Adriano Barenco and eight other authors proved that every unitary transformation on $n$ qubits decomposes exactly into gates on a single qubit and CNOT gates; a single interaction between pairs, together with the rotations of the single qubits, is therefore all that a device must offer.
+A set of gates is called **universal** when its combinations can realise, or approximate with arbitrary precision, any unitary transformation. In the classical case the NAND gate alone is sufficient. In 1995 Adriano Barenco and eight other authors proved that every unitary transformation on $n$ qubits decomposes exactly into gates on a single qubit and CNOT gates; a single interaction between pairs, together with the rotations of the single qubits, is therefore all that a device must offer.
 
 The rotations however form a continuous set, whereas a computer protected from errors has a finite number of gates. The result known as the Solovay–Kitaev theorem ensures that a finite set such as H, T and CNOT makes it possible to approximate every gate on one qubit within an error $\varepsilon$ with a number of operations of the order of
 
@@ -106,16 +106,16 @@ c = measure a;
 
 ## The classical counterpart {#classico}
 
-A quantum circuit contains the classical ones as a particular case, when the gates transform basis states into basis states. In this circumstance every step is a permutation of the $2^n$ configurations, and the computation is followed by storing $n$ bits. There is an intermediate family, formed by the circuits made of the gates H, S and CNOT alone, which produces strongly entangled states and can nevertheless be simulated in polynomial time by a classical computer, as Daniel Gottesman and Emanuel Knill proved at the end of the nineteen-nineties. Entanglement is therefore necessary for the quantum advantage, in the case of pure states, and insufficient to ensure it; at least one gate outside that family is needed, for example T, whose realization protected from errors is the most expensive operation of present designs.
+A quantum circuit contains the classical ones as a particular case, when the gates transform basis states into basis states. In this circumstance every step is a permutation of the $2^n$ configurations, and the computation is followed by storing $n$ bits. There is an intermediate family, formed by the circuits made of the gates H, S and CNOT alone, which produces strongly entangled states and can nevertheless be simulated in polynomial time by a classical computer, as Daniel Gottesman and Emanuel Knill proved at the end of the nineteen-nineties. Entanglement is therefore necessary for the quantum advantage, in the case of pure states, and insufficient to ensure it; at least one gate outside that family is needed, for example T, whose realisation protected from errors is the most expensive operation of present designs.
 
 ## Exercise: The swap with three CNOTs {#scambio}
 
-Realize the exchange of two qubits using only `cx` gates.
+Realise the exchange of two qubits using only `cx` gates.
 
 ```inizio
 qubit a;
 qubit b;
-// The gates that realize the exchange.
+// The gates that realise the exchange.
 
 ```
 ```soluzione confronta=trasformazione

@@ -29,7 +29,7 @@ Le matrici che soddisfano $U^\dagger U = I$ si dicono **unitarie**. Le loro colo
 
 $$\ket{\psi(t)} = e^{-i W t / \hbar}\ket{\psi(0)},$$
 
-e l’esponenziale è un operatore unitario. Un teorema che Marshall Stone formulò nel 1930 e dimostrò per esteso nel 1932 assicura che ogni evoluzione unitaria continua nel tempo possiede questa forma. Costruire una porta significa quindi disporre di un’energia adatta e farla agire per la durata corretta, come accade con gli impulsi descritti nel modulo 1.
+e l’esponenziale è un operatore unitario. Un teorema che Marshall Stone formulò nel 1930 e dimostrò per esteso nel 1932 assicura che ogni evoluzione unitaria continua nel tempo possiede questa forma; la lezione 8 di Algebra ne dà la dimostrazione in dimensione finita. Costruire una porta significa quindi disporre di un’energia adatta e farla agire per la durata corretta, come accade con gli impulsi descritti nel modulo 1.
 
 ## La composizione {#comporre}
 

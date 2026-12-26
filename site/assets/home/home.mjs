@@ -37,6 +37,54 @@ if (spectrum) {
   );
 }
 
+// Algebra: the unit circle, the ellipse of its images and the two eigenvectors, for a matrix with eigenvalues 1.4 and 0.5.
+const ellipse = $('ellipse');
+if (ellipse) {
+  const [AT, UNIT, TURN] = [[210, 66], 40, Math.PI / 7];
+  const [c, s] = [Math.cos(TURN), Math.sin(TURN)];
+  const point = (along, across) => {
+    const [x, y] = [along * c - across * s, along * s + across * c];
+    return `${(AT[0] + UNIT * x).toFixed(1)} ${(AT[1] - UNIT * y).toFixed(1)}`;
+  };
+  const closed = (a, b) =>
+    Array.from({ length: 72 }, (_, i) => {
+      const angle = (i * Math.PI) / 36;
+      return (i ? 'L' : 'M') + point(a * Math.cos(angle), b * Math.sin(angle));
+    }).join('') + 'Z';
+  const arrow = (along, across) => `M${AT.join(' ')}L${point(along, across)}`;
+  ellipse.append(
+    svg(
+      'svg',
+      { class: 'plot', viewBox: '0 0 420 132', 'aria-hidden': 'true' },
+      svg('path', { class: 'axis', d: 'M110 66H310M210 4V128' }),
+      svg('path', { class: 'curve faint', d: closed(1, 1) }),
+      svg('path', { class: 'curve other', d: closed(1.4, 0.5) }),
+      svg('path', { class: 'vector', d: arrow(1.4, 0) + arrow(0, 0.5) }),
+    ),
+  );
+}
+
+// Meccanica: a well with impassable walls, and the first three levels with their waves.
+const well = $('well');
+if (well) {
+  const [LEFT, WIDE, FLOOR, FIRST] = [110, 200, 124, 11];
+  const level = n => FLOOR - FIRST * n * n;
+  const wave = n =>
+    Array.from({ length: 81 }, (_, i) => {
+      const x = i / 80;
+      return `${i ? 'L' : 'M'}${(LEFT + WIDE * x).toFixed(1)} ${(level(n) - 9 * Math.sin(n * Math.PI * x)).toFixed(1)}`;
+    }).join('');
+  well.append(
+    svg(
+      'svg',
+      { class: 'plot', viewBox: '0 0 420 132', 'aria-hidden': 'true' },
+      svg('path', { class: 'axis', d: [1, 2, 3].map(n => `M${LEFT} ${level(n)}h${WIDE}`).join('') }),
+      svg('path', { class: 'curve other', d: `M${LEFT} 6V${FLOOR}h${WIDE}V6` }),
+      svg('path', { class: 'curve', d: [1, 2, 3].map(wave).join('') }),
+    ),
+  );
+}
+
 // The last module has no circuit: a small lattice with a target near one of its points.
 const lattice = $('lattice');
 if (lattice) {

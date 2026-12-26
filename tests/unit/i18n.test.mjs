@@ -112,7 +112,10 @@ test('nelle pagine in inglese non resta testo italiano', () => {
           .replace(/^(?:titolo|obiettivo|simbolo|slide|fonti): /, '')
           .replace(/^```.*/, '')
           .replace(/^(?:rinvii|vedi): .*| \{#[\w-]+\}$/g, '')
-          .replace(/<a class="tongue".*|“Quantum e post-quantum computing”|Università degli Studi/g, '')
+          .replace(
+            /<a class="tongue".*|“Quantum e post-quantum computing”|Università degli Studi|Rolando Somma|R\. D\. Somma|Calcolo geometrico secondo l’Ausdehnungslehre di/g,
+            '',
+          )
           .replace(/<[^>]*>/g, ' ');
         if (ITALIAN.test(text) || /[«»—]|[A-Za-z][àèìòù](?!\p{L})/u.test(text))
           left.push(`${name}:${i + 1} ${line.trim()}`);

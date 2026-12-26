@@ -19,8 +19,8 @@
   <script src="../assets/common/guard.js" integrity="sha384-6QuerTVsMJKXvNb6e+3UdRvF0+sxmsR5MUZ0dir5NWIRSVXd/u8xlvcEl/WrARDh"></script>
   <script src="../assets/common/theme.js" integrity="sha384-1nfH/WyuoRvaSjlDT1fGQgypmnRkNr7MwjqCb/nhmkMZWTzXLtPQAvfLN6Jr3dBW"></script>
   <link rel="stylesheet" href="../assets/common/fonts.css" integrity="sha384-lpte+PTY+Nt5Yv5vy5i+mTWIO5snPvXskX5ytbNUFxwbEVGTUvB8DbX6SncJs/L4">
-  <link rel="stylesheet" href="../assets/common/theme.css" integrity="sha384-XbfD1pVop0GKLAYChxuM4wdQDs8cFhh1ELbaoC2ic9SNFQ74Pgz3XHiW+/Aw3gdV">
-  <link rel="stylesheet" href="../assets/home/home.css" integrity="sha384-WCZ9Pyj24qMU7JnZ0hc6tTGVCmFzi5oknsRJMuzxSf27+KB+MdVVTrRucsxN0nmP">
+  <link rel="stylesheet" href="../assets/common/theme.css" integrity="sha384-qdgHLXiRRJqx1plcEyjEas8jSLr+7ckRy36FjPOFGizCc47g+THdOjpi80tqquHE">
+  <link rel="stylesheet" href="../assets/home/home.css" integrity="sha384-8ieJHpDsbyGKMPnWNGRAVEienqtK505KtimOCTmWa9NzDUKkbn90fc3zynKDbV3E">
   <link rel="stylesheet" href="../assets/common/signature.css" integrity="sha384-guZVAOyggjtl2LFOGXcDCh9Mp18et0HDa8tk9fG6ED1epLk64dI9HRleKAD5qxK8">
   <link rel="stylesheet" href="../assets/figures/figures.css" integrity="sha384-C4QWjd3w4+2/4RKWjWKR6ML6Nfc9fObd5NvhsZwsbc9tRX9gnMkzCzoOzjvFGgtP">
   <link rel="stylesheet" href="../assets/lab/views/views.css" integrity="sha384-zLyfPqL2sGfervjBUgw3CFFm3Yw2ts2FXt4dYM2fQ1RD7xflLk8i+dAcVvO/N7rv">
@@ -36,16 +36,27 @@
       <span>Ars <strong>Computandi Quantica</strong></span>
     </a>
     <nav class="modules" aria-label="Modules">
-      <a href="lab.html?module=0">Foundations</a>
-      <a href="lab.html?module=fisica">Origins</a>
-      <a href="lab.html?module=1">Phenomena</a>
-      <a href="lab.html?module=2">Mathematics</a>
-      <a href="lab.html?module=3">Circuits</a>
-      <a href="lab.html?module=4">Hidden strings</a>
-      <a href="lab.html?module=5">Fourier and Shor</a>
-      <a href="lab.html?module=6">Grover</a>
-      <a href="lab.html?module=7">Protocols</a>
-      <a href="lab.html?module=8">Post-quantum</a>
+      <div class="group" role="group" aria-label="Premises">
+        <span aria-hidden="true">Premises</span>
+        <a href="lab.html?module=0">Foundations</a>
+        <a href="lab.html?module=fisica">Origins</a>
+      </div>
+      <div class="group" role="group" aria-label="Theory">
+        <span aria-hidden="true">Theory</span>
+        <a href="lab.html?module=algebra">Algebra</a>
+        <a href="lab.html?module=meccanica">Mechanics</a>
+      </div>
+      <div class="group" role="group" aria-label="Quantum computing">
+        <span aria-hidden="true">Quantum computing</span>
+        <a href="lab.html?module=1">Phenomena</a>
+        <a href="lab.html?module=2">Mathematics</a>
+        <a href="lab.html?module=3">Circuits</a>
+        <a href="lab.html?module=4">Hidden strings</a>
+        <a href="lab.html?module=5">Fourier and Shor</a>
+        <a href="lab.html?module=6">Grover</a>
+        <a href="lab.html?module=7">Protocols</a>
+        <a href="lab.html?module=8">Post-quantum</a>
+      </div>
     </nav>
     <a class="tongue" id="tongue" href="../glossario.html" hreflang="it" lang="it" title="Italiano">IT</a>
     <button type="button" id="theme" class="quiet">Light theme</button>

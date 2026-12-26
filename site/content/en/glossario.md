@@ -22,7 +22,7 @@ The row of D is obtained by inverting the diagonal, and differs from every row o
 rinvii: 0/01-decisione#tesi | 4/01-oracoli#fisica | 8/04-conclusione#tesi
 vedi: macchina-di-turing | bqp
 
-Statement according to which the functions computable by an effective procedure are those computable by a Turing machine. It is not a theorem, because one of its two terms is an intuitive notion. Its extended version concerns the cost, and holds that every physically realizable model can be simulated with a polynomial increase in time: quantum computing leaves the first formulation intact and calls the second into question.
+Statement according to which the functions computable by an effective procedure are those computable by a Turing machine. It is not a theorem, because one of its two terms is an intuitive notion. Its extended version concerns the cost, and holds that every physically realisable model can be simulated with a polynomial increase in time: quantum computing leaves the first formulation intact and calls the second into question.
 
 ```figura nome=storia momento=4
 The stages in the history of computation, from the definition of computability to the post-quantum standards.
@@ -72,7 +72,7 @@ The question of problem A is translated, and the answer is given by the procedur
 rinvii: 0/03-circuiti#porte
 vedi: circuito | universale
 
-Network without cycles, made of gates that receive one or two bits and return one. With the gates AND, OR and NOT, or with NAND alone, any function from a fixed number of bits to one bit can be realized. Since a circuit deals with inputs of a single length, to an algorithm there corresponds a family of circuits, one for each length, which an efficient procedure must be able to construct.
+Network without cycles, made of gates that receive one or two bits and return one. With the gates AND, OR and NOT, or with NAND alone, any function from a fixed number of bits to one bit can be realised. Since a circuit deals with inputs of a single length, to an algorithm there corresponds a family of circuits, one for each length, which an efficient procedure must be able to construct.
 
 ```figura nome=sommatore momento=4
 The half adder: the XOR gate computes the units digit, the AND gate the carry.
@@ -182,7 +182,7 @@ The remainders of 3ˣ modulo 17: computing one is quick, going back to the expon
 ```
 
 ## Phase space {#spazio-fasi}
-rinvii: fisica/01-stato#fasi
+rinvii: fisica/01-stato#fasi | meccanica/01-stato#piano
 vedi: caos | meccanica-statistica
 
 The set of all the states of a classical system, each identified by the positions $q$ and the momenta $p$. For $N$ particles free to move in three dimensions it has $6N$ dimensions. Hamilton’s equations assign to every point the next one: a single trajectory passes through each, and the volume of a region carried by the motion remains constant. Every quantity of the system is a function of the point, and therefore has a definite value before being measured.
@@ -331,6 +331,326 @@ The passage of the state, as a consequence of a measurement, to the one correspo
 The collapse theories give up linear evolution.
 ```
 
+## Complex number {#numero-complesso}
+rinvii: algebra/01-complessi#definizione | algebra/01-complessi#piano | algebra/01-complessi#esponenziale
+vedi: fase | ampiezza
+
+Expression of the form $a + ib$, where $a$ and $b$ are real numbers and $i^2 = -1$. It is represented as an arrow in the plane, identified by the modulus, which is its length, and by the phase, the angle with the real axis. In multiplication the moduli are multiplied and the phases are added, so that a factor $e^{i\varphi}$ expresses a rotation. The amplitudes of quantum theory are numbers of this kind.
+
+```figura nome=giro momento=2
+The product of two complex numbers: a rotation followed by a change of scale.
+```
+
+## Vector space {#spazio-vettoriale}
+rinvii: algebra/02-spazi-basi#definizione | algebra/02-spazi-basi#dimensione | algebra/06-funzioni#lista
+vedi: base | sovrapposizione | hilbert
+
+Set of objects that can be added to one another and multiplied by a number, with the usual rules of calculation. The objects can be arrows, lists of numbers, polynomials, functions or strings of bits. The dimension is the number of the vectors of a basis, equal for all bases. The states of a quantum system form a complex vector space, and the possibility of adding them is superposition.
+
+```figura nome=dimensione momento=2
+The space spanned by one, two and three independent vectors.
+```
+
+## The Gram–Schmidt procedure {#gram-schmidt}
+rinvii: algebra/03-proiezioni#ortonormali | algebra/03-proiezioni#proiezione
+vedi: base | prodotto-scalare
+
+Construction that derives from independent vectors an orthonormal basis of the same space. One goes through the vectors one at a time, subtracts from each its projection on those already obtained and divides the remainder by its length. In approximate arithmetic the order in which the subtractions are carried out is important, because rounding errors can destroy orthogonality when the starting vectors are almost aligned.
+
+```figura nome=ortogonali momento=4
+Two vectors made perpendicular and of length 1.
+```
+
+## Determinant {#determinante}
+rinvii: algebra/05-applicazioni#determinante | algebra/07-autovalori#caratteristica
+vedi: autovettore | unitario
+
+Number associated with a square matrix, equal to the ratio between the area, or the volume, of the image of a figure and that of the figure itself. It is negative if the orientation is reversed, and it is zero when the transformation reduces the dimension and cannot be inverted. The determinant of a product is the product of the determinants. The eigenvalues of $A$ are the numbers for which $\det(A - \lambda I) = 0$.
+
+```figura nome=determinante momento=1
+A square and its image; with two columns exchanged the determinant changes sign.
+```
+
+## Commutator {#commutatore}
+rinvii: algebra/05-applicazioni#commutatore | algebra/05-applicazioni#limite | algebra/08-esponenziale#prodotti
+vedi: indeterminazione | pauli | hamiltoniana
+
+Difference $[A, B] = AB - BA$ between the products of two operators in the two orders. It is zero when the order is indifferent, and in that case the two operators, if Hermitian, possess a common basis of eigenvectors. For position and momentum it is $i\hbar$, a relation that no pair of finite matrices can satisfy. Its mean value determines the lower limit of the uncertainty relation.
+
+```figura nome=specchi momento=2
+Two reflections carried out in the two orders lead to different positions.
+```
+
+## Hilbert space {#hilbert}
+rinvii: algebra/06-funzioni#convergenza | algebra/06-funzioni#lista
+vedi: spazio-vettoriale | prodotto-scalare | delta
+
+Vector space endowed with an inner product and complete, in which, that is, every sequence whose terms approach one another indefinitely has a limit belonging to the space. Square-integrable functions are its most important example, and the states of a particle on a line belong to it. In finite dimension completeness is automatic, and the distinction with respect to a space with an inner product disappears.
+
+```figura nome=gradini momento=2
+The probability density on an increasing number of intervals.
+```
+
+## The Dirac delta {#delta}
+rinvii: algebra/06-funzioni#generalizzati
+vedi: hilbert | autovettore
+
+Rule that associates with every continuous function its value at a point. It can be imagined as the limit of a sequence of ever higher and narrower peaks with area 1, and no ordinary function reaches that limit. Paul Dirac introduced it to describe the states of definite position, and Laurent Schwartz gave it a rigorous place in the theory of distributions.
+
+```figura nome=picco momento=2
+Three peaks with area 1, ever narrower: the mean of the function tends to the value at the centre.
+```
+
+## The spectral theorem {#spettrale}
+rinvii: algebra/07-autovalori#teorema | algebra/07-autovalori#decomposizione | algebra/07-autovalori#funzioni
+vedi: autovettore | osservabile | esponenziale
+
+Theorem according to which every Hermitian operator on a space of finite dimension possesses an orthonormal basis of eigenvectors, with real eigenvalues. The operator is then written $A = \sum_k a_k P_k$, where the $P_k$ are the projectors onto the subspaces of the eigenvectors, and a function of $A$ is obtained by applying it to the eigenvalues. The theory of measurement and that of evolution depend on it; the general form, valid also in infinite dimension, is due to John von Neumann.
+
+```figura nome=invariante momento=2
+The proof: once an eigenvector is found, the perpendicular plane is transformed into itself.
+```
+
+## Exponential of an operator {#esponenziale}
+rinvii: algebra/08-esponenziale#serie | algebra/08-esponenziale#unitarie | algebra/08-esponenziale#rotazioni
+vedi: unitario | spettrale | trotter
+
+Operator $e^A$ defined by the sum of the powers of $A$ divided by the respective factorials. If $H$ is Hermitian, $e^{-iHt/\hbar}$ is unitary, and describes the evolution of an isolated system with energy $H$; the eigenvectors stay still and each acquires a phase proportional to its own eigenvalue. Stone’s theorem states the converse: every evolution that is unitary and continuous in time has this form.
+
+```figura nome=avvolgimento momento=2
+Three energies on a line and the corresponding phases on a circle.
+```
+
+## The Trotter formula {#trotter}
+rinvii: algebra/08-esponenziale#prodotti | algebra/08-esponenziale#classico
+vedi: esponenziale | commutatore
+
+Expression of the exponential of a sum by means of alternate steps, $e^{A+B} = \lim_{n \to \infty}(e^{A/n}e^{B/n})^n$. When the two operators do not commute the product of the two exponentials is different from that of the sum, and the error of $n$ steps decreases as $1/n$. The quantum simulation of a physical system is founded on it: the overall evolution is obtained by alternating simple evolutions, each of which can be carried out with few gates.
+
+```figura nome=passi momento=3
+The path of a state on the sphere, obtained with an increasing number of steps.
+```
+
+## The Schmidt decomposition {#schmidt}
+rinvii: algebra/09-tensori#schmidt | algebra/09-tensori#pochi_termini
+vedi: tensore | entanglement | traccia-parziale
+
+Expression of a state of two systems as a sum $\sum_k s_k\ket{u_k}\ket{v_k}$, in which the vectors of each system are orthonormal and the coefficients positive. The number of terms is called the Schmidt rank: it is 1 if and only if the state is a product, and measures how many numbers are needed to represent it. No unitary operation carried out separately on the two systems modifies the coefficients.
+
+```figura nome=schmidt momento=2
+The coefficients of a state of two qubits in rotating bases: at 31.7 degrees two of them remain.
+```
+
+## Matrix product state {#prodotto-matrici}
+rinvii: algebra/09-tensori#pochi_termini | algebra/09-tensori#classico
+vedi: schmidt | gottesman-knill | vantaggio
+
+Representation of a state of many qubits arranged in a row by means of a matrix for every place and for every value. If the Schmidt rank of every cut does not exceed $D$, the number of the data grows as $nD^2$ and not as $2^n$, and a classical computer can follow the evolution. The states with much entanglement require matrices of exponential order, and escape this method.
+
+```figura nome=catena momento=3
+Eight qubits in a row and the Schmidt rank of every cut.
+```
+
+## Partial trace {#traccia-parziale}
+rinvii: algebra/10-densita#parte | algebra/10-densita#evoluzione
+vedi: misto | schmidt | decoerenza
+
+Operation that derives from the density matrix of a composite system that of one of its parts. The matrix is divided into blocks, one for every pair of values of the part of interest, and each block is replaced by the sum of its diagonal elements. The result contains all the predictions on the measurements carried out on that part alone. If the overall state is entangled, the reduced matrix describes a mixed state.
+
+```figura nome=traccia momento=2
+The density matrix of two qubits divided into blocks and the reduced one of the first.
+```
+
+## Group {#gruppo}
+rinvii: algebra/11-gruppi#gruppi | algebra/11-gruppi#lagrange
+vedi: sottogruppo | carattere | periodo
+
+Set with an associative operation, a neutral element and an inverse for every element. Examples of it are the remainders modulo $N$ with addition, those without common divisors with $N$ with respect to the product, rotations and unitary operators. Lagrange’s theorem states that the number of the elements of a subgroup divides that of the group, because the cosets divide it into equal parts.
+
+```figura nome=orbita momento=3
+The invertible remainders modulo 21 and the cycles of multiplication by 2.
+```
+
+## Character of a group {#carattere}
+rinvii: algebra/11-gruppi#caratteri
+vedi: gruppo | fourier | sottogruppo
+
+Function that associates with every element of a commutative group a complex number of modulus 1, transforming the operation of the group into a multiplication. For the remainders modulo $N$ the characters are the waves $e^{2\pi ikx/N}$, for the strings of bits the signs $(-1)^{k \cdot x}$. The Fourier transform is the passage to the basis of the characters, and takes the superposition of a subgroup to the characters that are 1 on it.
+
+```figura nome=duale momento=3
+The superposed elements of a group and the probabilities of its characters.
+```
+
+## The Chinese remainder theorem {#teorema-cinese}
+rinvii: algebra/11-gruppi#cinese
+vedi: gruppo | rsa | shor
+
+If $p$ and $q$ are without common divisors, a number between 0 and $pq - 1$ is determined by its remainders by $p$ and by $q$, and every pair of remainders corresponds to a number. The calculations modulo $pq$ can therefore be carried out separately on the two moduli, with smaller numbers. The theorem makes the decryption of RSA fast and explains the four square roots of 1 from which Shor’s algorithm derives the factors.
+
+```figura nome=quadro momento=2
+The remainders modulo 21 in a table of three rows and seven columns.
+```
+
+## Linear code {#codice-lineare}
+rinvii: algebra/12-bit#codici | algebra/12-bit#ortogonalita
+vedi: equazioni-binarie | correzione | steane
+
+Subspace of the space of the strings of $n$ bits, whose elements are the admitted words. It is described by a generator matrix, whose rows span it, or by a check matrix $H$, whose rows are orthogonal to it: a string is a word when $Hx = 0$. The distance is the smallest number of positions in which two words differ, and a code with distance $d$ corrects every error on fewer than $d/2$ bits.
+
+```figura nome=intorni momento=2
+The three-bit repetition code: every single error stays close to the starting word.
+```
+
+## Hamiltonian {#hamiltoniana}
+rinvii: meccanica/01-stato#energia | meccanica/04-schroedinger#generale
+vedi: spazio-fasi | schroedinger | commutatore
+
+Energy of a system expressed by means of the positions and the momenta. In classical mechanics it is a function, and its derivatives give the law of motion; in quantum mechanics it is a Hermitian operator, which determines the evolution by means of Schrödinger’s equation and whose eigenvalues are the energy levels. To assign it is equivalent to specifying the system.
+
+```figura nome=paesaggio momento=2
+A potential energy with two minima and the corresponding trajectories in the phase plane.
+```
+
+## Liouville’s theorem {#liouville}
+rinvii: meccanica/01-stato#area | meccanica/05-indeterminazione#classico_nuvola
+vedi: spazio-fasi | hamiltoniana | reversibile
+
+Theorem according to which the motion of a Hamiltonian system preserves the area, or the volume, of every region of phase space, however much it deforms it. Distinct states therefore remain distinct, and the initial uncertainty, measured by the area, neither increases nor decreases. An irreversible logical operation, which makes different states coincide, is possible only if the lost information passes to the environment. The quantum counterpart is unitarity.
+
+```figura nome=area momento=3
+A set of states of a pendulum, whose area remains the same while its form changes.
+```
+
+## Normal mode {#modo}
+rinvii: meccanica/02-onde#stazionari | algebra/07-autovalori#perle | meccanica/07-buca#corda
+vedi: autovettore | fourier | stato-stazionario
+
+Motion of a system composed of connected parts in which all oscillate with the same frequency, so that the form is preserved and only its amplitude varies. The modes are the eigenvectors of the matrix that describes the restoring forces between the parts, and every motion is a superposition of them. Those of a string fixed at its ends are sinusoids, with frequencies that are multiples of the first.
+
+```figura nome=pizzico momento=2
+A plucked string: its form is at every instant a sum of modes.
+```
+
+## Group velocity {#velocita-gruppo}
+rinvii: meccanica/02-onde#gruppo | meccanica/02-onde#dispersione
+vedi: pacchetto | campo
+
+Velocity $d\omega/dk$ with which the profile of a group of waves with close wave numbers moves. It is in general different from the phase velocity $\omega/k$, with which a single crest moves: on deep water it is half of it, for a free electron twice. A de Broglie wave has a group velocity equal to that of the particle, and this coincidence made the hypothesis plausible.
+
+```figura nome=gruppo momento=1
+A group of waves on water and a crest that passes through it.
+```
+
+## Fermat’s principle {#fermat}
+rinvii: meccanica/03-ottica#fermat | meccanica/03-ottica#stazionario | meccanica/03-ottica#maupertuis
+vedi: interferenza | hamiltoniana
+
+Principle according to which light follows between two points a path whose time is stationary, usually least. The law of refraction descends from it. The explanation comes from the wave theory: light travels along all the paths, and only those close to the stationary time have concordant phases and add up. Maupertuis and Euler extended the idea to bodies, replacing time with action, and Feynman to quantum amplitudes.
+
+```figura nome=rifrazione momento=2
+Three paths of light from air to water, with the times taken.
+```
+
+## Schrödinger’s equation {#schroedinger}
+rinvii: meccanica/04-schroedinger#costruzione | meccanica/04-schroedinger#generale | fisica/06-matrici-onde#schroedinger
+vedi: hamiltoniana | stato-stazionario | esponenziale
+
+Law of evolution of the state of an isolated system, $i\hbar\,d\ket{\psi}/dt = H\ket{\psi}$, where $H$ is the energy operator. For a particle on a line it is a differential equation for the wave function. It is linear and of the first order in time, so that the initial state determines the following ones, and it conserves the sum of the probabilities because $H$ is Hermitian. Erwin Schrödinger published it in 1926.
+
+```figura nome=elica momento=2
+The wave function of a packet, drawn as a curve in space.
+```
+
+## Probability current {#corrente}
+rinvii: meccanica/04-schroedinger#probabilita | meccanica/06-barriera#gradino
+vedi: schroedinger | tunnel
+
+Quantity of probability that crosses a point in the unit of time, equal to $\frac{\hbar}{m}\text{Im}(\psi^*\psi')$. The probability contained in a region increases by what enters and decreases by what leaves: it moves continuously, without disappearing in one place to reappear in another. The ratios between the currents of the incident wave, of the reflected one and of the transmitted one give the probabilities of reflection and of transmission.
+
+```figura nome=corrente momento=1
+The probability density of a particle between two walls, with the current that moves it.
+```
+
+## Stationary state and energy levels {#stato-stazionario}
+rinvii: meccanica/04-schroedinger#stazionari | meccanica/07-buca#pareti | meccanica/07-buca#finita
+vedi: schroedinger | quanto | modello-bohr
+
+State with definite energy, an eigenvector of the Hamiltonian. In time only its global phase changes, and no probability varies. For a confined particle the conditions at the ends select discrete values of the energy, the levels, as they select the frequencies of a string; the radiation emitted in the passage from one level to another has a frequency equal to the difference divided by $h$.
+
+```figura nome=pareti momento=1
+The lowest level of an electron in a well with walls of finite height.
+```
+
+## Wave packet {#pacchetto}
+rinvii: meccanica/05-indeterminazione#libera | meccanica/02-onde#gruppo
+vedi: velocita-gruppo | indeterminazione | coerente
+
+Superposition of waves with close momenta, concentrated in a region of space. The centre moves with the group velocity, equal to that of a classical particle. In the absence of forces the width increases, the more rapidly the narrower the packet was, because its components have different velocities. For an electron the effect is immediate, for a grain of dust imperceptible.
+
+```figura nome=allargamento momento=3
+Two packets with the same velocity: the one initially narrower becomes the wider.
+```
+
+## Tunnelling {#tunnel}
+rinvii: meccanica/06-barriera#barriera | meccanica/06-barriera#forma | meccanica/07-buca#doppia
+vedi: corrente | stato-stazionario | superconduttori
+
+Passage of a particle through a region in which its energy is lower than the potential one, and into which a classical particle could not enter. The probability decreases exponentially with the thickness of the barrier and with the root of its height and of the mass. It explains α radioactivity, is the principle of the scanning tunnelling microscope and of solid-state memories, and connects the two localised states of a double well.
+
+```figura nome=urto momento=3
+A packet meets a barrier and divides into a reflected and a transmitted part.
+```
+
+## Harmonic oscillator {#oscillatore}
+rinvii: meccanica/08-oscillatore#operatori | meccanica/08-oscillatore#funzioni | meccanica/01-stato#oscillatore
+vedi: coerente | quanto | superconduttori
+
+System in which the restoring force is proportional to the displacement. The levels are equidistant, $E_n = \hbar\omega(n + \frac{1}{2})$, and are derived with two operators that add and subtract a quantum. The lowest level has an energy different from zero. It describes the vibrations of molecules, every mode of the electromagnetic field and superconducting circuits; the equidistance prevents it from being used directly as a qubit.
+
+```figura nome=livelli momento=3
+The first four levels and the respective wave functions.
+```
+
+## Coherent state {#coerente}
+rinvii: meccanica/08-oscillatore#moto
+vedi: oscillatore | pacchetto
+
+Eigenvector of the annihilation operator of the harmonic oscillator. It is a Gaussian packet that oscillates like a classical particle keeping its own form, and the number of quanta in it follows the Poisson distribution. Schrödinger found it in 1926; the name is due to Roy Glauber, who in 1963 made use of it to describe light. A classical signal applied to an oscillator always produces states of this kind.
+
+```figura nome=coerente momento=1
+Two packets in the same parabola: only the coherent one maintains its own width.
+```
+
+## Gleason’s theorem {#gleason}
+rinvii: meccanica/09-postulati#gleason
+vedi: born | contestualita
+
+Theorem of 1957 according to which Born’s rule is the only possible one, if one requires that a probability be assigned to every projector, that those of the results of a measurement have sum 1 and that the number assigned to a projector be the same in all the measurements in which it appears. It holds when the space has dimension at least 3; for a single qubit other rules exist.
+
+```figura nome=terna momento=2
+A fixed vector and a rotating triple of axes: the sum of the squares of the projections is always 1.
+```
+
+## Quantum Zeno effect {#zenone}
+rinvii: meccanica/09-postulati#zenone
+vedi: misura | problema-misura | decoerenza
+
+Slowing down of the evolution of a system produced by repeated measurements. For short times the probability of leaving the initial state grows with the square of the time; if every measurement brings the system back to the beginning, $n$ measurements in a fixed time reduce the overall probability in proportion to $1/n$. The phenomenon was observed in 1990 with beryllium ions. It does not require an observer: it is sufficient that the outcome be imprinted in another system.
+
+```figura nome=zenone momento=2
+The probability of remaining in the initial state, with an increasing number of measurements.
+```
+
+## Spin {#spin}
+rinvii: meccanica/10-spin#due_valori | meccanica/10-spin#precessione | meccanica/10-spin#due_giri
+vedi: pauli | bloch | rabi
+
+Angular momentum proper to a particle, independent of its motion in space. For the electron, the proton and the neutron every component can take two values only, $\pm\hbar/2$, and the operators are the Pauli matrices multiplied by $\hbar/2$. In a magnetic field the mean values precess like the axis of a spinning top; after a complete turn the state changes sign, and two are needed to return to the initial one.
+
+```figura nome=precessione momento=1
+A spin inclined with respect to the field, which is vertical: it describes a cone.
+```
+
 ## Probability amplitude {#ampiezza}
 rinvii: 1/01-cammini#regola | 1/02-qubit#ampiezze | 2/01-vettori#born
 vedi: born | interferenza | fase
@@ -355,7 +675,7 @@ With paths of equal length the particle always leaves on the same side.
 rinvii: 1/01-cammini#storia | 1/01-cammini#classico
 vedi: interferenza | decoerenza
 
-Experiment in which particles sent one at a time cross a wall with two openings and leave isolated marks on a screen, whose distribution shows bright and dark fringes. Every arrival is localized and unpredictable; the regularity belongs to the whole of the arrivals, and is described by the sum of the amplitudes relating to the two openings. A device that records the opening crossed erases the fringes.
+Experiment in which particles sent one at a time cross a wall with two openings and leave isolated marks on a screen, whose distribution shows bright and dark fringes. Every arrival is localised and unpredictable; the regularity belongs to the whole of the arrivals, and is described by the sum of the amplitudes relating to the two openings. A device that records the opening crossed erases the fringes.
 
 ```figura nome=frange momento=4
 The points of arrival and the distribution predicted by the theory.
@@ -372,7 +692,7 @@ A bit has two positions, a qubit any direction between two perpendicular axes.
 ```
 
 ## Superposition {#sovrapposizione}
-rinvii: 1/02-qubit#ampiezze | 1/02-qubit#classico | 4/01-oracoli#interrogazioni
+rinvii: 1/02-qubit#ampiezze | 1/02-qubit#classico | 4/01-oracoli#interrogazioni | algebra/02-spazi-basi#sovrapposizione
 vedi: qubit | hadamard | misura
 
 Linear combination of states, which is itself a possible state of the system. A superposition differs from ignorance of the value: a qubit in the state $(\ket{0} + \ket{1})/\sqrt{2}$ returns with certainty to $\ket{0}$ after a gate H, while a random bit remains random. The notion depends on the basis chosen, since the same state is an element of the basis formed by $\ket{+}$ and $\ket{-}$.
@@ -434,7 +754,7 @@ After the outcome 1 the state is |1⟩, and the previous amplitudes are lost.
 rinvii: 1/04-ambiente#registro | 1/04-ambiente#traccia | 1/04-ambiente#molte
 vedi: interferenza | coerenza | correzione
 
-Loss of interference produced by the interaction with an environment that records, even partially, the state of the system. The remaining contrast is the modulus of the scalar product between the states that the environment assumes in the two alternatives, and it decreases exponentially with the number of particles involved. A qubit that has completely lost its coherence behaves like a random bit: for this reason decoherence is the main source of error of the devices.
+Loss of interference produced by the interaction with an environment that records, even partially, the state of the system. The remaining contrast is the modulus of the inner product between the states that the environment assumes in the two alternatives, and it decreases exponentially with the number of particles involved. A qubit that has completely lost its coherence behaves like a random bit: for this reason decoherence is the main source of error of the devices.
 
 ```figura nome=ambiente momento=3
 A qubit meets eight particles one after the other; the column is the remaining contrast.
@@ -451,17 +771,17 @@ The probability of still finding 1 and the contrast of the interference, as time
 ```
 
 ## Rabi oscillations {#rabi}
-rinvii: 1/03-realizzazione#rabi
+rinvii: 1/03-realizzazione#rabi | meccanica/10-spin#risonanza
 vedi: qubit | bloch
 
-Periodic variation of the probability of finding a system in the upper level while a resonant radiation acts on it: $P(1) = \sin^2(\Omega t/2)$. The duration of the pulse determines the gate performed, the phase of the radiation the axis of the rotation. The method comes from the magnetic resonance developed by Isidor Rabi in the 1930s, and is common to almost all the realizations of qubits.
+Periodic variation of the probability of finding a system in the upper level while a resonant radiation acts on it: $P(1) = \sin^2(\Omega t/2)$. The duration of the pulse determines the gate performed, the phase of the radiation the axis of the rotation. The method comes from the magnetic resonance developed by Isidor Rabi in the 1930s, and is common to almost all the realisations of qubits.
 
 ```figura nome=impulso momento=3
 The probability of the upper level as a function of the duration of the pulse.
 ```
 
 ## Superconducting qubit {#superconduttori}
-rinvii: 1/03-realizzazione#superconduttori
+rinvii: 1/03-realizzazione#superconduttori | meccanica/08-oscillatore#circuito
 vedi: rabi | coerenza | ioni
 
 Circuit of superconducting metal whose two lowest energy levels represent 0 and 1. A Josephson junction, a thin insulating layer crossed by pairs of electrons, makes the distances between the levels different and allows two of them to be isolated. The working frequency, of a few gigahertz, demands temperatures of a few hundredths of a degree above absolute zero, which are obtained with a dilution refrigerator.
@@ -474,7 +794,7 @@ The stages of a dilution refrigerator; the processor occupies the coldest one.
 rinvii: 1/03-realizzazione#altre | 1/03-realizzazione#requisiti
 vedi: superconduttori | coerenza
 
-Realization of qubits by means of atoms deprived of an electron, suspended in a vacuum by electric fields and driven by lasers or microwaves. Two internal levels of each ion represent 0 and 1, and the common vibration of the row serves to couple two of them. The proposal, by Ignacio Cirac and Peter Zoller, dates from 1995. The qubits are identical to each other and keep their coherence for a long time, at the price of slower gates.
+Realisation of qubits by means of atoms deprived of an electron, suspended in a vacuum by electric fields and driven by lasers or microwaves. Two internal levels of each ion represent 0 and 1, and the common vibration of the row serves to couple two of them. The proposal, by Ignacio Cirac and Peter Zoller, dates from 1995. The qubits are identical to each other and keep their coherence for a long time, at the price of slower gates.
 
 ```figura nome=ioni momento=3
 Two laser pulses couple two ions through the common motion of the row.
@@ -484,14 +804,14 @@ Two laser pulses couple two ions through the common motion of the row.
 rinvii: 2/01-vettori#ket
 vedi: prodotto-scalare | base
 
-Notation introduced by Paul Dirac in 1939. The ket $\ket{\psi}$ is the column vector of the amplitudes of a state; the bra $\bra{\psi}$ is the row vector of the conjugate amplitudes. Placing them side by side gives the number $\braket{\phi}{\psi}$, while in the opposite order $\ket{\psi}\bra{\phi}$ is a matrix. The condition of normalization is written $\braket{\psi}{\psi} = 1$.
+Notation introduced by Paul Dirac in 1939. The ket $\ket{\psi}$ is the column vector of the amplitudes of a state; the bra $\bra{\psi}$ is the row vector of the conjugate amplitudes. Placing them side by side gives the number $\braket{\phi}{\psi}$, while in the opposite order $\ket{\psi}\bra{\phi}$ is a matrix. The condition of normalisation is written $\braket{\psi}{\psi} = 1$.
 
 ```figura nome=braket momento=4
 The bra and the ket of the same state: the sum of the products is 1.
 ```
 
 ## Basis {#base}
-rinvii: 2/01-vettori#ket | 2/01-vettori#base
+rinvii: 2/01-vettori#ket | 2/01-vettori#base | algebra/02-spazi-basi#cambio
 vedi: ket | misura | hadamard
 
 Set of vectors with which every state is written in only one way as a combination. It is orthonormal when the vectors have length 1 and are perpendicular to each other, and in that case a measurement corresponds to every basis. The computational basis is formed by $\ket{0}$ and $\ket{1}$, the Hadamard basis by $\ket{+}$ and $\ket{-}$. An outcome that is certain in one basis may be entirely random in another.
@@ -501,7 +821,7 @@ The same arrow, projected on the axes of two bases, gives different probabilitie
 ```
 
 ## Born’s rule {#born}
-rinvii: 2/01-vettori#born | 1/01-cammini#storia
+rinvii: 2/01-vettori#born | 1/01-cammini#storia | algebra/03-proiezioni#misura
 vedi: ampiezza | misura
 
 Rule that assigns the probabilities of the outcomes of a measurement: if the outcomes correspond to the orthonormal vectors $\ket{e_k}$, the outcome $k$ occurs with probability $|\braket{e_k}{\psi}|^2$. The probabilities add up to 1 by the theorem of Pythagoras, since the square of the length of a vector is the sum of the squares of its projections. Max Born formulated it in 1926, in a note added while correcting the proofs.
@@ -510,8 +830,8 @@ Rule that assigns the probabilities of the outcomes of a measurement: if the out
 The areas of the squares built on the projections are the probabilities of the two outcomes.
 ```
 
-## Scalar product and distinguishability {#prodotto-scalare}
-rinvii: 2/01-vettori#ket | 2/01-vettori#distinguibilita
+## Inner product and distinguishability {#prodotto-scalare}
+rinvii: 2/01-vettori#ket | 2/01-vettori#distinguibilita | algebra/03-proiezioni#prodotto
 vedi: ket | clonazione | bb84
 
 Complex number $\braket{\phi}{\psi}$ that measures how much two states resemble each other. When it is zero the states are orthogonal, and a measurement distinguishes them with certainty; when its modulus is 1 they coincide, up to a phase. In the intermediate cases no measurement always succeeds in recognising which of the two was prepared. This impossibility lies at the basis of quantum key distribution.
@@ -521,10 +841,10 @@ As the angle decreases the product grows, and the two states become harder to di
 ```
 
 ## Unitary operator {#unitario}
-rinvii: 2/02-porte#unitarieta | 2/02-porte#linearita | 2/02-porte#comporre
+rinvii: 2/02-porte#unitarieta | 2/02-porte#linearita | 2/02-porte#comporre | algebra/08-esponenziale#unitarie
 vedi: hadamard | circuito | reversibile
 
-Linear transformation $U$ that satisfies $U^\dagger U = I$, where $U^\dagger$ is obtained by transposing and conjugating the matrix. It preserves lengths and scalar products, and has its own adjoint as its inverse. Every evolution of an isolated quantum system is of this kind, and a quantum gate is a unitary operator on one or more qubits. The columns of the matrix are the images of the vectors of the basis.
+Linear transformation $U$ that satisfies $U^\dagger U = I$, where $U^\dagger$ is obtained by transposing and conjugating the matrix. It preserves lengths and inner products, and has its own adjoint as its inverse. Every evolution of an isolated quantum system is of this kind, and a quantum gate is a unitary operator on one or more qubits. The columns of the matrix are the images of the vectors of the basis.
 
 ```figura nome=prodotto momento=3
 The matrix of H applied to a state: each column is multiplied by the corresponding amplitude.
@@ -575,7 +895,7 @@ The gates X, Y and Z, each on a qubit prepared in |+⟩.
 ```
 
 ## Eigenvector and eigenvalue {#autovettore}
-rinvii: 2/03-osservabili#autovalori | 5/01-fourier#frequenza
+rinvii: 2/03-osservabili#autovalori | 5/01-fourier#frequenza | algebra/07-autovalori#hermitiane
 vedi: osservabile | stima-fase
 
 A non-zero vector is an eigenvector of an operator when the latter merely multiplies it by a number, the corresponding eigenvalue: $A\ket{a} = a\ket{a}$. The eigenvalues of an observable are the possible results of the measurement, and the eigenvectors the states in which the result is certain. The eigenvalues of a unitary operator have modulus 1, and are therefore determined by a phase, which the phase estimation algorithm makes it possible to read.
@@ -595,7 +915,7 @@ Magnets in succession, each of which measures one component of the spin.
 ```
 
 ## Compatible observables and uncertainty {#indeterminazione}
-rinvii: 2/03-osservabili#compatibili | 2/04-misura#indeterminazione | fisica/07-indeterminazione#significati
+rinvii: 2/03-osservabili#compatibili | 2/04-misura#indeterminazione | fisica/07-indeterminazione#significati | meccanica/05-indeterminazione#robertson
 vedi: osservabile | stabilizzatore
 
 Two observables are compatible when their operators commute, and they then have a common basis of eigenvectors. If they do not commute, their dispersions in the same state satisfy the inequality $\Delta A\,\Delta B \geq |\langle AB - BA \rangle|/2$, of which Heisenberg’s principle for position and velocity is a particular case. The components X and Z of a qubit are incompatible; the products $X \otimes X$ and $Z \otimes Z$ on two qubits commute, and can therefore be measured together.
@@ -630,7 +950,7 @@ The average of the results approaches the expected value as the number of measur
 ```
 
 ## Tensor product {#tensore}
-rinvii: 2/05-tensore#prodotto | 2/05-tensore#criterio
+rinvii: 2/05-tensore#prodotto | 2/05-tensore#criterio | algebra/09-tensori#costruzione
 vedi: entanglement | circuito
 
 Operation that combines the spaces of the states of several systems. If two independent qubits have amplitudes $(a_0, a_1)$ and $(b_0, b_1)$, the four amplitudes of the pair are the products $a_i b_j$. The space of $n$ qubits has $2^n$ dimensions, and the exponential growth of the number of amplitudes makes classical simulation difficult. The states that cannot be written as a product are entangled.
@@ -660,7 +980,7 @@ The four terms and their sum, which in the Bell pair exceeds the classical limit
 ```
 
 ## Mixed state and von Neumann entropy {#misto}
-rinvii: 7/02-superdensa#entropia | 1/04-ambiente#traccia | 2/05-tensore#criterio
+rinvii: 7/02-superdensa#entropia | 1/04-ambiente#traccia | 2/05-tensore#criterio | algebra/10-densita#incerte | algebra/10-densita#entropia
 vedi: bloch | entropia | entanglement
 
 Condition of a system to which a single state vector cannot be attributed, because it is entangled with others or because its preparation is uncertain. A qubit in a mixed state occupies a point inside the Bloch sphere. The von Neumann entropy measures its uncertainty: it is 0 on the surface, 1 bit at the centre. For a Bell pair the whole has zero entropy and each part 1 bit, a situation that is impossible in the classical theory.
@@ -723,7 +1043,7 @@ Between gates H the control and the target exchange their roles.
 rinvii: 0/03-circuiti#reversibile | 3/02-reversibile#ausiliari
 vedi: reversibile | cnot | ausiliario
 
-Gate on three qubits that inverts the third when the first two are 1: $(a, b, c) \mapsto (a, b, c \oplus ab)$. It is reversible, and with the third input fixed at 0 or at 1 it realizes the gates AND and NAND: every classical computation can therefore be performed with Toffoli gates alone and a few auxiliary bits. It thus makes it possible to transfer any classical procedure to a quantum computer, with a comparable number of gates.
+Gate on three qubits that inverts the third when the first two are 1: $(a, b, c) \mapsto (a, b, c \oplus ab)$. It is reversible, and with the third input fixed at 0 or at 1 it realises the gates AND and NAND: every classical computation can therefore be performed with Toffoli gates alone and a few auxiliary bits. It thus makes it possible to transfer any classical procedure to a quantum computer, with a comparable number of gates.
 
 ```circuito
 // Computes the conjunction of two bits on a third.
@@ -773,7 +1093,7 @@ Two gates S are equivalent to a Z, two gates T to an S.
 rinvii: 3/01-leggere#universalita | 0/03-circuiti#porte
 vedi: porta-di-fase | cnot | gottesman-knill
 
-Set of gates with which any unitary transformation can be realized, or approximated with the desired precision. The gates on one qubit and the CNOT are enough to obtain them all exactly; a finite set such as H, T and CNOT approximates them, and the Solovay–Kitaev theorem ensures that the number of gates grows only as a power of the logarithm of the precision. Universality concerns what can be built, and leaves the cost undetermined.
+Set of gates with which any unitary transformation can be realised, or approximated with the desired precision. The gates on one qubit and the CNOT are enough to obtain them all exactly; a finite set such as H, T and CNOT approximates them, and the Solovay–Kitaev theorem ensures that the number of gates grows only as a power of the logarithm of the precision. Universality concerns what can be built, and leaves the cost undetermined.
 
 ```circuito
 // A short succession of gates from the set H, T, CNOT.
@@ -896,7 +1216,7 @@ The classes P, BPP, BQP and PSPACE, from the narrowest to the widest.
 rinvii: 4/02-bernstein#circuito | 4/02-bernstein#problema | 4/02-bernstein#caso
 vedi: oracolo | hadamard | simon
 
-Algorithm that determines a string $s$ of $n$ bits hidden in a function $f(x) = s \cdot x$, querying it only once. A classical procedure needs $n$ queries, because each supplies at most one bit. The oracle writes in the signs of the amplitudes the scalar product between $s$ and the input, and a second series of gates H concentrates the state on the label $s$.
+Algorithm that determines a string $s$ of $n$ bits hidden in a function $f(x) = s \cdot x$, querying it only once. A classical procedure needs $n$ queries, because each supplies at most one bit. The oracle writes in the signs of the amplitudes the inner product between $s$ and the input, and a second series of gates H concentrates the state on the label $s$.
 
 ```figura nome=segni momento=2
 The signs of the eight amplitudes after the oracle, for the string 101.
@@ -913,7 +1233,7 @@ A classical procedure looks for two inputs with the same value, which reveal the
 ```
 
 ## Binary equations {#equazioni-binarie}
-rinvii: 4/03-simon#equazioni
+rinvii: 4/03-simon#equazioni | algebra/12-bit#eliminazione
 vedi: simon | lwe
 
 System of linear equations in which the coefficients and the unknowns are 0 or 1 and the sums are performed modulo 2. Each reading of Simon’s algorithm supplies one, of the form $s \cdot y = 0$, which halves the number of strings still possible when it is independent of the previous ones. With $n - 1$ independent equations a single non-zero string remains, which Gaussian elimination determines in polynomial time.
@@ -962,7 +1282,7 @@ The queries needed for Simon’s problem, up to constant factors.
 ```
 
 ## Discrete Fourier transform {#fourier}
-rinvii: 5/01-fourier#discreta | 5/01-fourier#quantistica
+rinvii: 5/01-fourier#discreta | 5/01-fourier#quantistica | algebra/04-fourier#finita
 vedi: qft | periodo
 
 Transformation that breaks down a succession of $Q$ numbers into its periodic components. Each element of the result is a sum of the data, each multiplied by a complex number of modulus 1 whose phase advances regularly. A succession that repeats with period $r$ has as its transform a series of peaks at a distance $Q/r$. The fast algorithm of Cooley and Tukey computes it with a number of operations proportional to $Q \log Q$.
@@ -1046,7 +1366,7 @@ The estimation of the phase of the gate T: the outcome 001 corresponds to 1/8 of
 ```
 
 ## Order of a number {#periodo}
-rinvii: 5/02-periodo#ordine | 5/02-periodo#leggere | 5/04-rsa#fattori
+rinvii: 5/02-periodo#ordine | 5/02-periodo#leggere | 5/04-rsa#fattori | algebra/11-gruppi#resti
 vedi: shor | frazione | rsa
 
 The smallest positive integer $r$ for which $a^r$ has remainder 1 in the division by $N$; it is the period of the function $a^x \bmod N$. It exists when $a$ and $N$ have no common divisors. Knowing the order generally makes it possible to factor $N$ and to decrypt an RSA message. The known classical procedures for determining it require a time greater than any polynomial in the number of digits.
@@ -1099,7 +1419,7 @@ The state turns in the plane generated by the solutions and by the other element
 rinvii: 6/01-quattro#operazioni | 6/01-quattro#diffusore
 vedi: grover | amplificazione
 
-Second operation of each iteration of Grover’s algorithm, which replaces every amplitude with its mirror image about the mean: $a_x \mapsto 2\bar{a} - a_x$. Since the oracle has made the amplitude of the solution negative, the reflection brings it to about three times the initial value when the elements are many. It is realized with gates H, a change of sign relating to the zero state and further gates H, and does not depend on the function queried.
+Second operation of each iteration of Grover’s algorithm, which replaces every amplitude with its mirror image about the mean: $a_x \mapsto 2\bar{a} - a_x$. Since the oracle has made the amplitude of the solution negative, the reflection brings it to about three times the initial value when the elements are many. It is realised with gates H, a change of sign relating to the zero state and further gates H, and does not depend on the function queried.
 
 ```figura nome=media momento=3
 Every amplitude is reflected about the mean, indicated by the red line.
@@ -1119,7 +1439,7 @@ The probability of success with one solution among 64 elements, for the two proc
 rinvii: 6/03-amplificazione#generale | 6/03-amplificazione#stima | 6/03-amplificazione#esatta
 vedi: grover | valore-atteso | stima-fase
 
-Generalization of Grover’s algorithm to any procedure that succeeds with probability $p$: about $1/\sqrt{p}$ coherent repetitions are enough, in place of the $1/p$ needed on average when one starts afresh each time. The procedure must be free of measurements, so that its inverse can be performed. Combined with phase estimation it makes it possible to evaluate $p$ with an error inversely proportional to the number of runs.
+Generalisation of Grover’s algorithm to any procedure that succeeds with probability $p$: about $1/\sqrt{p}$ coherent repetitions are enough, in place of the $1/p$ needed on average when one starts afresh each time. The procedure must be free of measurements, so that its inverse can be performed. Combined with phase estimation it makes it possible to evaluate $p$ with an error inversely proportional to the number of runs.
 
 ```figura nome=amplifica momento=2
 At each iteration the angle increases by twice the initial one.
@@ -1129,7 +1449,7 @@ At each iteration the angle increases by twice the initial one.
 rinvii: 7/01-bb84#clonazione | 3/02-reversibile#ausiliari
 vedi: prodotto-scalare | bb84 | teletrasporto
 
-Theorem according to which no operation can copy an unknown quantum state. A unitary transformation preserves scalar products, while a copy would square them: the two conditions are compatible only for equal or orthogonal states. A CNOT therefore duplicates the values 0 and 1, and applied to a superposition produces an entangled state. The theorem supports the security of quantum key distribution and complicates the correction of errors.
+Theorem according to which no operation can copy an unknown quantum state. A unitary transformation preserves inner products, while a copy would square them: the two conditions are compatible only for equal or orthogonal states. A CNOT therefore duplicates the values 0 and 1, and applied to a superposition produces an entangled state. The theorem supports the security of quantum key distribution and complicates the correction of errors.
 
 ```figura nome=copia momento=3
 The CNOT copies 0 and 1; from |+⟩ it obtains a Bell pair, different from two copies.
@@ -1238,7 +1558,7 @@ h e;
 // Gives 0 with probability 3/4.
 c = measure e;
 ---
-The comparison between |0⟩ and |+⟩, whose scalar product is 1/√2.
+The comparison between |0⟩ and |+⟩, whose inner product is 1/√2.
 ```
 
 ## Quantum error correction {#correzione}

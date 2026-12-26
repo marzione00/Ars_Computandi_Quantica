@@ -2,7 +2,7 @@
 
 Questa pagina descrive il formato dei file. Registro, impianto e notazione sono nella [Guida di stile](stile.md).
 
-Ogni lezione è un file Markdown nella cartella del suo modulo, `site/content/it/lessons/0/` fino a `8/`, oppure `fisica/` per la parte storica. Il numero all’inizio del nome dà l’ordine. Per aggiungerne una si crea il file, si traduce la copia inglese, si esegue `npm run refresh`, che riscrive `indice.json`, e si controlla con `npm test`: la verifica esegue ogni esempio, confronta il risultato con quello scritto nel testo, prova la soluzione di ogni esercizio e controlla che le risposte sbagliate vengano respinte.
+Ogni lezione è un file Markdown nella cartella del suo modulo, `site/content/it/lessons/0/` fino a `8/`, oppure `fisica/`, `algebra/` o `meccanica/` per le parti introduttive. Il numero all’inizio del nome dà l’ordine. Per aggiungerne una si crea il file, si traduce la copia inglese, si esegue `npm run refresh`, che riscrive `indice.json`, e si controlla con `npm test`: la verifica esegue ogni esempio, confronta il risultato con quello scritto nel testo, prova la soluzione di ogni esercizio e controlla che le risposte sbagliate vengano respinte.
 
 ## In due lingue
 
@@ -105,6 +105,20 @@ Per la prima la risposta dipende dall’interpretazione.
 ````
 
 La risposta discute la questione e indica dove un’altra posizione sia difendibile. I termini del glossario non vengono cercati nelle domande.
+
+## Esercizi teorici
+
+Un esercizio teorico si risolve con carta e penna. Il titolo comincia con `Problema:`, in inglese `Problem:`; dopo il testo un blocco `svolgimento` contiene la soluzione completa, che la pagina mostra a richiesta. Nello svolgimento le formule isolate non sono numerate, e quelle della lezione si richiamano come «la (3) della lezione».
+
+````
+## Problema: Il periodo e l’area {#periodo}
+
+Si dimostri che il periodo è $T = d\mathcal{A}/dE$.
+
+```svolgimento
+L’area è l’integrale di $p$ lungo la traiettoria.
+```
+````
 
 # Aggiungere esempi
 

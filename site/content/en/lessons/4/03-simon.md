@@ -5,7 +5,7 @@ simbolo: coppie
 slide: 60
 fonti: D. R. Simon, On the Power of Quantum Computation, 1994 and 1997 | P. W. Shor, The Early Days of Quantum Computation, 2022 | M. Kaplan and others, Breaking Symmetric Cryptosystems Using Quantum Period Finding, 2016 | Mermin, §2.5, app. G
 ---
-The problem studied by Daniel Simon arose from the intention of strengthening the separation obtained by Bernstein and Vazirani, and it occupies a particular place in the history of the discipline because it led directly to the factoring of integers. The article was rejected by a conference whose programme committee included Peter Shor, who recognized its importance and took up its structure to compute discrete logarithms and then to factor; the two works finally appeared together, in 1994, in the proceedings of the same conference. The interest of Simon’s algorithm therefore lies, beyond the result, in its general scheme: a superposition of inputs bound by a relation, a Fourier transform that extracts a constraint from it, a classical computation that combines the constraints collected.
+The problem studied by Daniel Simon arose from the intention of strengthening the separation obtained by Bernstein and Vazirani, and it occupies a particular place in the history of the discipline because it led directly to the factoring of integers. The article was rejected by a conference whose programme committee included Peter Shor, who recognised its importance and took up its structure to compute discrete logarithms and then to factor; the two works finally appeared together, in 1994, in the proceedings of the same conference. The interest of Simon’s algorithm therefore lies, beyond the result, in its general scheme: a superposition of inputs bound by a relation, a Fourier transform that extracts a constraint from it, a classical computation that combines the constraints collected.
 
 ## The problem {#problema}
 
@@ -42,7 +42,7 @@ The circuit uses a register `a` for the input and a register `b` for the value. 
 
 $$\frac{1}{\sqrt{2^n}} \sum_{x} \ket{x}\ket{f(x)}.$$
 
-Suppose that the register `b` is measured and the value $f(x_0)$ is obtained. Since the function takes it only at $x_0$ and at $x_0 \oplus s$, the register `a` is reduced to the normalized superposition of the two corresponding inputs,
+Suppose that the register `b` is measured and the value $f(x_0)$ is obtained. Since the function takes it only at $x_0$ and at $x_0 \oplus s$, the register `a` is reduced to the normalised superposition of the two corresponding inputs,
 
 $$\frac{\ket{x_0} + \ket{x_0 \oplus s}}{\sqrt{2}},$$
 
@@ -112,9 +112,9 @@ For $n = 3$ one obtains $4/3 + 2 = 10/3$ runs. The probability of still lacking 
 
 ## The meaning of the result {#significato}
 
-The algorithm uses an average number of queries proportional to $n$, while (2) imposes on every classical procedure, even a probabilistic one, a number of the order of $2^{n/2}$. Relative to the oracle that realizes $f$ the class BQP therefore contains problems outside BPP, and the distance between the two models, which in the construction of Bernstein and Vazirani exceeded every polynomial, becomes exponential. The lower bound is proved without additional assumptions, but it holds for functions accessible only through their answers, with the cautions set out in the first lesson of this module.
+The algorithm uses an average number of queries proportional to $n$, while (2) imposes on every classical procedure, even a probabilistic one, a number of the order of $2^{n/2}$. Relative to the oracle that realises $f$ the class BQP therefore contains problems outside BPP, and the distance between the two models, which in the construction of Bernstein and Vazirani exceeded every polynomial, becomes exponential. The lower bound is proved without additional assumptions, but it holds for functions accessible only through their answers, with the cautions set out in the first lesson of this module.
 
-The mathematical structure that makes the procedure possible is recognized by observing that the strings $0$ and $s$ form a subgroup of the group of strings with the XOR, and that $f$ is constant on the cosets of that subgroup, taking different values on different cosets. Under the name of **hidden subgroup problem** this formulation includes, with different groups, most of the quantum algorithms that offer an exponential advantage.
+The mathematical structure that makes the procedure possible is recognised by observing that the strings $0$ and $s$ form a subgroup of the group of strings with the XOR, and that $f$ is constant on the cosets of that subgroup, taking different values on different cosets. Under the name of **hidden subgroup problem** this formulation includes, with different groups, most of the quantum algorithms that offer an exponential advantage.
 
 | Problem | Group | Hidden subgroup |
 |---|---|---|

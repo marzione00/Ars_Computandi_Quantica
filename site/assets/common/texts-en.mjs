@@ -716,7 +716,7 @@ export default {
   'Un impulso laser diretto su un solo ione ne ruota lo stato: è una porta su un qubit.':
     'A laser pulse aimed at a single ion turns its state: it is a gate on one qubit.',
   'Due impulsi su ioni diversi ne accoppiano gli stati attraverso la vibrazione comune della fila, e realizzano una porta su due qubit.':
-    'Two pulses on different ions couple their states through the common vibration of the row, and realize a gate on two qubits.',
+    'Two pulses on different ions couple their states through the common vibration of the row, and realise a gate on two qubits.',
   // figures/concepts/vectors.mjs
   'Il bra di uno stato moltiplicato per il suo ket, componente per componente':
     'The bra of a state multiplied by its ket, component by component',
@@ -736,11 +736,11 @@ export default {
   'Nella base di |+⟩ e |−⟩ la stessa freccia dà {0} e {1}. Lo stato è rimasto fermo, ed è cambiata la domanda.':
     'In the basis of |+⟩ and |−⟩ the same arrow gives {0} and {1}. The state has stayed still, and the question has changed.',
   'Due stati nel piano delle ampiezze, il loro prodotto scalare e la possibilità di distinguerli':
-    'Two states in the plane of the amplitudes, their scalar product and the possibility of distinguishing them',
+    'Two states in the plane of the amplitudes, their inner product and the possibility of distinguishing them',
   prodotto: 'product',
   riconoscerli: 'recognising them',
   'I due stati sono perpendicolari: il prodotto scalare è 0, e una misura li distingue con certezza.':
-    'The two states are perpendicular: the scalar product is 0, and a measurement distinguishes them with certainty.',
+    'The two states are perpendicular: the inner product is 0, and a measurement distinguishes them with certainty.',
   'Con un angolo di 45° il prodotto è {0}, e la migliore misura riconosce lo stato preparato con probabilità {1}.':
     'With an angle of 45° the product is {0}, and the best measurement recognises the prepared state with probability {1}.',
   'Con un angolo di 10° il prodotto è {0}. La probabilità è {1}, vicina a quella di una risposta a caso.':
@@ -788,7 +788,7 @@ export default {
     'With a = {0} and b = {1} the XOR gate gives the digit {2} and the AND gate gives the carry {3}: the sum in base two is {4}{5}.',
   // figures/foundations/automaton.mjs
   'Un automa a tre stati che riconosce i multipli di 3 scritti in base due':
-    'An automaton with three states that recognizes the multiples of 3 written in base two',
+    'An automaton with three states that recognises the multiples of 3 written in base two',
   'Resto 0: accettazione': 'Remainder 0: accepting',
   'Parola letta': 'Word read',
   'L’automa parte dallo stato 0 e legge la parola 10010, cioè 18, una cifra alla volta.':
@@ -916,15 +916,15 @@ export default {
   // figures/foundations/terraces.mjs
   'I quattro livelli della gerarchia di Chomsky': 'The four levels of the Chomsky hierarchy',
   'Ogni livello contiene quelli superiori: una macchina più potente riconosce tutti i linguaggi delle macchine più semplici.':
-    'Every level contains those above it: a more powerful machine recognizes all the languages of the simpler ones.',
+    'Every level contains those above it: a more powerful machine recognises all the languages of the simpler ones.',
   Regolari: 'Regular',
   'Automa finito': 'Finite automaton',
   'I linguaggi regolari sono riconosciuti da un automa finito, la cui memoria si riduce allo stato in cui si trova.':
-    'The regular languages are recognized by a finite automaton, whose only memory is the state in which it is.',
+    'The regular languages are recognised by a finite automaton, whose only memory is the state in which it is.',
   'Liberi dal contesto': 'Context-free',
   'Automa a pila': 'Pushdown automaton',
   'Aggiungendo una pila si riconoscono i linguaggi liberi dal contesto, come quello delle parentesi bilanciate.':
-    'By adding a stack one recognizes the context-free languages, such as that of balanced brackets.',
+    'By adding a stack one recognises the context-free languages, such as that of balanced brackets.',
   'Dipendenti dal contesto': 'Context-sensitive',
   'Nastro limitato': 'Bounded tape',
   'I linguaggi dipendenti dal contesto richiedono un nastro di lunghezza proporzionale a quella dell’ingresso.':
@@ -932,7 +932,7 @@ export default {
   'Ricorsivamente enumerabili': 'Recursively enumerable',
   'Macchina di Turing': 'Turing machine',
   'Una macchina di Turing, con un nastro illimitato, riconosce i linguaggi ricorsivamente enumerabili. Oltre questo livello non si conosce alcun procedimento effettivo.':
-    'A Turing machine, with an unlimited tape, recognizes the recursively enumerable languages. Beyond this level no effective procedure is known.',
+    'A Turing machine, with an unlimited tape, recognises the recursively enumerable languages. Beyond this level no effective procedure is known.',
   'Le classi di complessità P, NP, PSPACE ed EXP': 'The complexity classes P, NP, PSPACE and EXP',
   'Le quattro classi sono contenute l’una nell’altra. È dimostrato che P è diversa da EXP, sicché almeno una delle inclusioni è propria, ma non si sa quale.':
     'The four classes are contained in one another. P is known to be different from EXP, so that at least one of the inclusions is proper; which one is unknown.',
@@ -1562,11 +1562,11 @@ export default {
   'Una sorgente molto debole invia una particella per volta verso una parete con due fenditure. Lo schermo registra il punto in cui ciascuna arriva.':
     'A very weak source sends one particle at a time towards a wall with two slits. The screen records the point at which each one arrives.',
   'Dopo {0} arrivi i punti sembrano disposti a caso. Ogni particella lascia una traccia localizzata e indivisa.':
-    'After {0} arrivals the points seem to be placed at random. Every particle leaves a localized and undivided trace.',
+    'After {0} arrivals the points seem to be placed at random. Every particle leaves a localised and undivided trace.',
   'Dopo {0} arrivi alcune zone risultano più popolate di altre.':
     'After {0} arrivals some areas are more populated than others.',
   'Dopo {0} arrivi si riconoscono le frange. La curva è la distribuzione prevista: descrive l’insieme degli arrivi, e il punto in cui cadrà la prossima particella rimane imprevedibile.':
-    'After {0} arrivals the fringes can be recognized. The curve is the expected distribution: it describes the arrivals as a whole, and the point where the next particle will fall remains unpredictable.',
+    'After {0} arrivals the fringes can be recognised. The curve is the expected distribution: it describes the arrivals as a whole, and the point where the next particle will fall remains unpredictable.',
   // figures/phenomena/interferometer.mjs
   'Un interferometro con due divisori, due specchi e due rivelatori':
     'An interferometer with two splitters, two mirrors and two detectors',
@@ -2375,6 +2375,17 @@ export default {
     'State, field, probability, quanta, interpretations.',
   'Come la fisica classica è giunta a quella quantistica, dal 1687 al 1985: i problemi, gli esperimenti e le ipotesi di ogni passaggio, e le questioni epistemologiche che esso ha posto, alcune delle quali restano aperte.':
     'How classical physics arrived at quantum physics, from 1687 to 1985: the problems, the experiments and the hypotheses of every passage, and the epistemological questions that it raised, some of which remain open.',
+  Algebra: 'Algebra',
+  'L’algebra della teoria quantistica': 'The algebra of quantum theory',
+  'Numeri complessi, operatori, prodotto tensoriale, gruppi.':
+    'Complex numbers, operators, tensor product, groups.',
+  'La matematica del libro, con le dimostrazioni e la storia delle idee: numeri complessi, spazi vettoriali, analisi di Fourier, teorema spettrale, prodotto tensoriale, matrici densità, gruppi e algebra lineare sui bit.':
+    'The mathematics of the book, with the proofs and the history of the ideas: complex numbers, vector spaces, Fourier analysis, the spectral theorem, the tensor product, density matrices, groups and linear algebra on bits.',
+  Meccanica: 'Mechanics',
+  'Dalle onde ai livelli di energia': 'From waves to energy levels',
+  'Equazione di Schrödinger, barriere, livelli, spin.': 'Schrödinger’s equation, barriers, levels, spin.',
+  'La meccanica quantistica derivata da quella classica: l’hamiltoniana, le onde, l’equazione di Schrödinger, l’indeterminazione, l’effetto tunnel, l’oscillatore, i postulati e lo spin, fino ai sistemi a due stati che realizzano un qubit.':
+    'Quantum mechanics derived from classical mechanics: the Hamiltonian, waves, Schrödinger’s equation, uncertainty, tunnelling, the oscillator, the postulates and spin, up to the two-state systems that realise a qubit.',
   Fenomeni: 'Phenomena',
   'Dai fenomeni al qubit': 'From phenomena to the qubit',
   'Onde, cammini e ambiente.': 'Waves, paths and environment.',
@@ -2414,6 +2425,9 @@ export default {
   'Cifrari esposti, reticoli, equazioni con errori.': 'Exposed ciphers, lattices, equations with errors.',
   'Gli effetti degli algoritmi quantistici sui cifrari in uso, i problemi sui reticoli su cui poggiano i nuovi standard e un bilancio conclusivo sulla tesi di Church–Turing.':
     'The effects of quantum algorithms on the ciphers in use, the problems on lattices on which the new standards rest and a concluding assessment of the Church–Turing thesis.',
+  Premesse: 'Premises',
+  Teoria: 'Theory',
+  'Calcolo quantistico': 'Quantum computing',
   'Modulo {0}': 'Module {0}',
   // lab/page/editor.mjs
   Programma: 'Program',

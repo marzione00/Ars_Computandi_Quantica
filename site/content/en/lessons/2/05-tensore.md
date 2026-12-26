@@ -1,6 +1,6 @@
 ---
 titolo: Tensor product and entanglement
-obiettivo: Describe several qubits and recognize the states that do not divide into parts.
+obiettivo: Describe several qubits and recognise the states that do not divide into parts.
 simbolo: legami
 slide: 449
 fonti: A. Einstein, B. Podolsky, N. Rosen, Can Quantum-Mechanical Description of Physical Reality Be Considered Complete?, 1935 | E. Schrödinger, Discussion of Probability Relations between Separated Systems, 1935 | J. S. Bell, On the Einstein Podolsky Rosen Paradox, 1964 | A. Aspect, J. Dalibard, G. Roger, Experimental Test of Bell’s Inequalities Using Time-Varying Analyzers, 1982 | Mermin, §1.5 | Haroche, Raimond, §2.4 | Wilde, §3.6
@@ -42,7 +42,7 @@ Arranging the four amplitudes in a table $\psi_{ij}$, with $i$ the value of the 
 
 $$\psi_{00}\,\psi_{11} - \psi_{01}\,\psi_{10} = a_0 b_0 a_1 b_1 - a_0 b_1 a_1 b_0 = 0.$$
 
-The converse also holds, because a $2 \times 2$ matrix with zero determinant has proportional rows. The states that do not satisfy the condition are called **entangled**, and the fundamental example is the Bell pair
+The converse also holds, because a $2 \times 2$ matrix with zero determinant has proportional rows; for systems of any dimension the criterion becomes the Schmidt decomposition, set out in lesson 9 of Algebra. The states that do not satisfy the condition are called **entangled**, and the fundamental example is the Bell pair
 
 $$\ket{\Phi^+} = \frac{\ket{00} + \ket{11}}{\sqrt{2}},$$
 
@@ -141,7 +141,7 @@ c = measure q;
 11 0.426777
 ```
 
-The experiments, conducted by Clauser, by Alain Aspect in 1982 and later with growing precision, have confirmed the quantum value and the violation of (4); the Nobel prize of 2022 recognized their importance. The correlations of entanglement therefore cannot be attributed to information shared in advance. Nor do they make it possible to transmit signals: the outcomes of each qubit, considered separately, are random whatever measurement is performed on the other.
+The experiments, conducted by Clauser, by Alain Aspect in 1982 and later with growing precision, have confirmed the quantum value and the violation of (4); the Nobel prize of 2022 recognised their importance. The correlations of entanglement therefore cannot be attributed to information shared in advance. Nor do they make it possible to transmit signals: the outcomes of each qubit, considered separately, are random whatever measurement is performed on the other.
 
 ## The classical counterpart {#classico}
 

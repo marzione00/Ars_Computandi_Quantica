@@ -105,7 +105,7 @@ The analogy thus shows that the question might prove ill posed, and does not pro
 The bright spot had been observed a century earlier by French astronomers, whose reports had been forgotten. Say whether this circumstance reduces the value of the evidence in favour of Fresnel.
 
 ```risposta
-The answer depends on the theory of confirmation that one adopts. Those who regard temporal novelty as decisive, that is, that the fact be unknown when the prediction is formulated, should recognize that the earlier observation takes value away from the evidence.
+The answer depends on the theory of confirmation that one adopts. Those who regard temporal novelty as decisive, that is, that the fact be unknown when the prediction is formulated, should recognise that the earlier observation takes value away from the evidence.
 
 A second conception regards as relevant the novelty of use: a fact confirms a theory if it was not employed to construct it. Fresnel had fixed his formulas by studying straight edges, and the spot followed from them as a consequence that he had not foreseen. The fact that others had seen it earlier does not change the logical relation between the formulas and the phenomenon.
 

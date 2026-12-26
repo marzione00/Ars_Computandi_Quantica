@@ -5,7 +5,7 @@ simbolo: oracolo
 slide: 94
 fonti: D. Deutsch, Quantum Theory, the Church–Turing Principle and the Universal Quantum Computer, 1985 | D. Deutsch, R. Jozsa, Rapid Solution of Problems by Quantum Computation, 1992 | R. Cleve, A. Ekert, C. Macchiavello, M. Mosca, Quantum Algorithms Revisited, 1998 | Mermin, §2.2
 ---
-In the article of 1985 that defined the universal quantum computer, David Deutsch wanted to show that the new machine could carry out at least one task in a way precluded to classical ones. The example he chose concerns a function of a single bit, has no practical use, and already contains the mechanism of the later algorithms: to place the function in a phase and make its values interfere. In the original version the procedure provided an answer only in half of the cases; the formulation in use today, which always succeeds, was published in 1998 by Richard Cleve, Artur Ekert, Chiara Macchiavello and Michele Mosca, who recognized a common structure in the various known algorithms.
+In the article of 1985 that defined the universal quantum computer, David Deutsch wanted to show that the new machine could carry out at least one task in a way precluded to classical ones. The example he chose concerns a function of a single bit, has no practical use, and already contains the mechanism of the later algorithms: to place the function in a phase and make its values interfere. In the original version the procedure provided an answer only in half of the cases; the formulation in use today, which always succeeds, was published in 1998 by Richard Cleve, Artur Ekert, Chiara Macchiavello and Michele Mosca, who recognised a common structure in the various known algorithms.
 
 ## Deutsch’s problem {#problema}
 
@@ -30,7 +30,7 @@ The amplitudes of the register for the four functions, after the oracle and befo
 ```
 
 ```esempio vista=interference
-// Recognizes that the function f(x) = 1 XOR x is balanced.
+// Recognises that the function f(x) = 1 XOR x is balanced.
 
 // The register contains the input of the function.
 qubit a;
@@ -59,7 +59,7 @@ c = measure a;
 
 The algorithm reveals the relation between the two values and leaves the values themselves unknown: for the function $f(x) = x$ and for its negation the outcome is identical, and the final states differ by an overall sign, which is unobservable. The information obtained is one bit, as much as a classical query would provide, but it concerns a different question.
 
-## The generalization to many inputs {#jozsa}
+## The generalisation to many inputs {#jozsa}
 
 In 1992 Deutsch and Richard Jozsa extended the problem to functions of $n$ bits, which are known in advance to be constant or balanced, that is, to take the value 1 on exactly half of the inputs. The circuit is the one already described, with $n$ qubits in the register. After the oracle the state is a sum of $2^n$ terms with signs $(-1)^{f(x)}$; the application of H to each qubit transforms every $\ket{x}$ into a combination in which $\ket{0 \ldots 0}$ always appears with the coefficient $1/\sqrt{2^n}$, and the amplitude of this outcome is
 
@@ -68,7 +68,7 @@ $$A_{0 \ldots 0} = \frac{1}{2^n}\sum_x (-1)^{f(x)}.$$
 It is the mean of the signs, and is $\pm 1$ for a constant function, 0 for a balanced one. If the measurement gives $0 \ldots 0$ the function is constant; any other outcome proves that it is balanced.
 
 ```esempio vista=amplitudes
-// Recognizes that the function f(x) = x2 XOR (x1 AND x0) is balanced.
+// Recognises that the function f(x) = x2 XOR (x1 AND x0) is balanced.
 
 // The register contains the three bits of the input.
 qubit[3] a;
@@ -152,7 +152,7 @@ h a;
 c = measure a;
 ```
 ```regola richiede="x\s+b\s*;[\s\S]*\bx\s+b\s*;"
-The oracle is still empty, and realizes the function that is always 0.
+The oracle is still empty, and realises the function that is always 0.
 ```
 ```suggerimento
 The value to be added does not depend on the register `a`, and the oracle has no controls.

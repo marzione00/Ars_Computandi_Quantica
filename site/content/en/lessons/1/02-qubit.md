@@ -5,7 +5,7 @@ simbolo: sfera
 slide: 169
 fonti: F. Bloch, Nuclear Induction, 1946 | R. P. Feynman, F. L. Vernon, R. W. Hellwarth, Geometrical Representation of the Schrödinger Equation for Solving Maser Problems, 1957 | A. S. Holevo, Bounds for the Quantity of Information Transmitted by a Quantum Communication Channel, 1973 | B. Schumacher, Quantum Coding, 1995 | Mermin, §§1.5, 1.8 | Haroche, Raimond, §§2.1, 3.3
 ---
-The previous lesson dealt with two paths; the description obtained applies without changes to any physical system that has two distinguishable states, such as the two polarizations of a photon, the two orientations of the spin of an electron or two energy levels of an atom. The observation that such systems are the natural unit of quantum information, as the bit is of classical information, became established in the nineteen-nineties, and in 1995 Benjamin Schumacher introduced the term **qubit** into the literature, proving for quantum states the analogue of Shannon’s first theorem.
+The previous lesson dealt with two paths; the description obtained applies without changes to any physical system that has two distinguishable states, such as the two polarisations of a photon, the two orientations of the spin of an electron or two energy levels of an atom. The observation that such systems are the natural unit of quantum information, as the bit is of classical information, became established in the nineteen-nineties, and in 1995 Benjamin Schumacher introduced the term **qubit** into the literature, proving for quantum states the analogue of Shannon’s first theorem.
 
 ## The amplitudes {#ampiezze}
 
@@ -13,7 +13,7 @@ The state of a qubit is a combination
 
 $$\ket{\psi} = \alpha\ket{0} + \beta\ket{1}, \quad |\alpha|^2 + |\beta|^2 = 1,$$
 
-in which $\alpha$ and $\beta$ are complex numbers. A reading returns 0 with probability $|\alpha|^2$ and 1 with probability $|\beta|^2$, according to Born’s rule, and the normalization condition expresses the certainty that one of the two outcomes is obtained. After the reading the qubit is in the state corresponding to the result, so that an immediate second reading confirms it. The operation is irreversible: from a single outcome it is impossible to go back to the amplitudes, which can only be estimated by preparing the same state many times.
+in which $\alpha$ and $\beta$ are complex numbers. A reading returns 0 with probability $|\alpha|^2$ and 1 with probability $|\beta|^2$, according to Born’s rule, and the normalisation condition expresses the certainty that one of the two outcomes is obtained. After the reading the qubit is in the state corresponding to the result, so that an immediate second reading confirms it. The operation is irreversible: from a single outcome it is impossible to go back to the amplitudes, which can only be estimated by preparing the same state many times.
 
 The following program prepares the state with amplitudes 3/5 and 4/5 by means of the RY gate, which rotates the state $\ket{0}$ into $\cos(\theta/2)\ket{0} + \sin(\theta/2)\ket{1}$.
 
@@ -36,7 +36,7 @@ c = measure q;
 
 ## The Bloch sphere {#sfera}
 
-Formula (1) contains four real numbers, but two of them are superfluous. The normalization removes one. Another is removed by observing that two states that differ by a common factor $e^{i\gamma}$ give the same probabilities in any measurement, since the factor disappears in the squared modulus; $\alpha$ can therefore be chosen real and non-negative. Two angles remain:
+Formula (1) contains four real numbers, but two of them are superfluous. The normalisation removes one. Another is removed by observing that two states that differ by a common factor $e^{i\gamma}$ give the same probabilities in any measurement, since the factor disappears in the squared modulus; $\alpha$ can therefore be chosen real and non-negative. Two angles remain:
 
 $$\ket{\psi} = \cos\frac{\theta}{2}\ket{0} + e^{i\varphi}\sin\frac{\theta}{2}\ket{1}, \quad 0 \leq \theta \leq \pi, \quad 0 \leq \varphi < 2\pi.$$
 
@@ -52,7 +52,7 @@ The state of a qubit on the Bloch sphere during the sequence of gates H, S, S, H
 
 ## States with the same probabilities {#equatore}
 
-All the points of the equator give 0 and 1 with probability 1/2, and a direct measurement is unable to distinguish them. The two states $\ket{+} = (\ket{0} + \ket{1})/\sqrt{2}$ and $\ket{-} = (\ket{0} - \ket{1})/\sqrt{2}$ nevertheless occupy opposite points, and a rotation that takes the equator to the poles makes them recognizable. The calculation is carried out with the H gate, for which
+All the points of the equator give 0 and 1 with probability 1/2, and a direct measurement is unable to distinguish them. The two states $\ket{+} = (\ket{0} + \ket{1})/\sqrt{2}$ and $\ket{-} = (\ket{0} - \ket{1})/\sqrt{2}$ nevertheless occupy opposite points, and a rotation that takes the equator to the poles makes them recognisable. The calculation is carried out with the H gate, for which
 
 $$H\ket{+} = \ket{0}, \quad H\ket{-} = \ket{1}.$$
 

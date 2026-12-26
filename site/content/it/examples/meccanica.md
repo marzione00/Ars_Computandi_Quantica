@@ -1,0 +1,91 @@
+---
+titolo: Meccanica
+obiettivo: Seguire con tre programmi il moto libero su una griglia, l’effetto delle osservazioni ripetute e il segno di uno spin dopo un giro.
+---
+## Il moto libero su quattro posizioni {#griglia}
+
+Una particella occupa la prima di quattro posizioni disposte in cerchio, rappresentate da due qubit. Per farla evolvere in assenza di forze si passa alla base delle quantità di moto con una trasformata di Fourier, si moltiplica ogni componente per una fase proporzionale al quadrato della quantità di moto e si ritorna alle posizioni, secondo il metodo della lezione 4. Le quattro quantità di moto sono 0, 1, −2 e −1, i loro quadrati 0, 1, 4 e 1. Per un tempo che assegna al quadrato 1 una fase di un quarto di giro il quadrato 4 riceve un giro intero, e la particella si trova con uguale probabilità nel punto di partenza e in quello opposto.
+
+```esempio vista=interference
+// Fa evolvere una particella libera su quattro posizioni disposte in cerchio.
+
+// Le due cifre indicano la posizione, da 0 a 3; la particella parte da 0.
+qubit[2] r;
+// Passa alla base delle quantità di moto: da una sola posizione tutte sono equiprobabili.
+h r;
+// Assegna la fase alle quantità di moto dispari, il cui quadrato è 1; le altre non ne ricevono.
+sdg r[0];
+// Comincia il ritorno alle posizioni con lo scambio delle cifre.
+swap r[1], r[0];
+// Elabora la cifra di valore 1.
+h r[0];
+// Aggiunge la fase che collega le due cifre.
+cp(-pi/2) r[1], r[0];
+// Elabora la cifra di valore 2.
+h r[1];
+```
+```uscita
+00 1/2
+10 1/2
+```
+
+## Osservare tre volte {#osservare}
+
+Un segnale porta un qubit da 0 a 1 con una rotazione di mezzo giro. Se la rotazione è interrotta da tre letture a intervalli uguali, ciascuna trova ancora 0 con probabilità $\cos^2 30°$, cioè 3/4, e la probabilità che tutte diano 0 è 27/64, circa 0,42, mentre senza le letture intermedie sarebbe nulla. È l’effetto Zenone della lezione 9, con $n = 3$.
+
+```esempio vista=results
+// Interrompe con tre letture una rotazione che porterebbe il qubit da 0 a 1.
+
+// Il qubit parte da 0.
+qubit q;
+// I tre bit conservano gli esiti, da sinistra a destra nell’ordine delle letture.
+bit[3] c;
+// Esegue il primo terzo della rotazione.
+ry(pi/3) q;
+// Legge il qubit, e ne riporta lo stato a 0 oppure a 1.
+c[2] = measure q;
+// Esegue il secondo terzo.
+ry(pi/3) q;
+// Legge una seconda volta.
+c[1] = measure q;
+// Esegue l’ultimo terzo.
+ry(pi/3) q;
+// Legge l’esito finale.
+c[0] = measure q;
+```
+```uscita
+000 27/64
+001 9/64
+010 3/64
+011 9/64
+100 3/64
+101 1/64
+110 3/64
+111 9/64
+```
+
+## Uno spin dopo un giro {#giro}
+
+Una rotazione di 360 gradi moltiplica per −1 lo stato di uno spin. Il segno è inosservabile finché riguarda l’intero stato, e lo si rivela facendo avvenire la rotazione in uno soltanto dei due cammini di un interferometro, qui rappresentati da un altro qubit. Senza rotazione l’uscita sarebbe 0 con certezza; dopo un giro è 1, e il fascio dell’esperimento della lezione 10 si spegne. Sostituendo nel programma `2 * pi` con `4 * pi` si torna a 0.
+
+```esempio vista=interference
+// Rivela con un interferometro il segno acquistato da uno spin dopo un giro completo.
+
+// Il qubit rappresenta il cammino del neutrone.
+qubit c;
+// Il qubit rappresenta il suo spin.
+qubit spin;
+// Il bit conserva l’uscita.
+bit m;
+// Divide il fascio nei due cammini.
+h c;
+// Fa compiere allo spin un giro completo, soltanto lungo il secondo cammino.
+ctrl @ rz(2 * pi) c, spin;
+// Riunisce i due cammini.
+h c;
+// Legge l’uscita, che senza rotazione sarebbe 0.
+m = measure c;
+```
+```uscita
+1 1
+```

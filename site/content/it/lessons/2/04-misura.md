@@ -65,7 +65,7 @@ La (4) governa il costo di molte applicazioni. In un calcolo il cui risultato si
 
 ## Il principio di indeterminazione {#indeterminazione}
 
-Nel 1927 Heisenberg osservò che la precisione con cui si può determinare la posizione di una particella limita quella con cui si può conoscere la sua velocità. La forma generale, dimostrata da Howard Robertson due anni dopo, riguarda due osservabili qualsiasi:
+Nel 1927 Heisenberg osservò che la precisione con cui si può determinare la posizione di una particella limita quella con cui si può conoscere la sua velocità. La forma generale, dimostrata da Howard Robertson due anni dopo e ricavata nella lezione 5 di Meccanica, riguarda due osservabili qualsiasi:
 
 $$\Delta A\, \Delta B \geq \frac{1}{2}\,|\langle AB - BA \rangle|.$$
 

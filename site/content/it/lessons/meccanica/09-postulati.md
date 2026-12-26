@@ -28,7 +28,7 @@ $$\ket{\psi_k} = \frac{P_k\ket{\psi}}{\sqrt{p_k}}.$$
 
 **5. Evoluzione.** Fra una misura e l’altra lo stato di un sistema isolato si trasforma secondo un operatore unitario, soluzione dell’equazione $i\hbar\,d\ket{\psi}/dt = H\ket{\psi}$.
 
-**6. Sistemi composti.** Lo spazio degli stati di un sistema formato da due parti è il prodotto tensoriale dei loro spazi, che la lezione 9 di Algebra costruirà.
+**6. Sistemi composti.** Lo spazio degli stati di un sistema formato da due parti è il prodotto tensoriale dei loro spazi, costruito nella lezione 9 di Algebra.
 
 Il confronto con la meccanica classica mostra dove cada la novità.
 
@@ -96,7 +96,7 @@ Si supponga di sapere soltanto che i risultati di una misura corrispondono a pro
 
 **Teorema di Gleason.** Se la dimensione dello spazio è almeno 3, ogni regola che soddisfi le due condizioni ha la forma $f(P) = \sum_j w_j\bra{\psi_j}P\ket{\psi_j}$, dove i numeri $w_j$ sono positivi e hanno somma 1.
 
-La somma con i pesi $w_j$ descrive una preparazione incerta, nella quale non si sa quale degli stati sia stato prodotto, e sarà studiata nella lezione 10 di Algebra. Per una preparazione completa resta la (2). La dimostrazione è lunga e viene omessa; il caso reale di dimensione 3 permette di coglierne il senso. Un proiettore su una retta corrisponde a una direzione, una misura completa a una terna di direzioni perpendicolari, e la condizione sulla somma è il teorema di Pitagora: i quadrati delle proiezioni di un vettore di lunghezza 1 su tre assi perpendicolari hanno sempre somma 1. Il teorema afferma che non vi è altro modo di ottenere lo stesso risultato per tutte le terne.
+La somma con i pesi $w_j$ descrive una preparazione incerta, nella quale non si sa quale degli stati sia stato prodotto, ed è stata studiata nella lezione 10 di Algebra. Per una preparazione completa resta la (2). La dimostrazione è lunga e viene omessa; il caso reale di dimensione 3 permette di coglierne il senso. Un proiettore su una retta corrisponde a una direzione, una misura completa a una terna di direzioni perpendicolari, e la condizione sulla somma è il teorema di Pitagora: i quadrati delle proiezioni di un vettore di lunghezza 1 su tre assi perpendicolari hanno sempre somma 1. Il teorema afferma che non vi è altro modo di ottenere lo stesso risultato per tutte le terne.
 
 ```figura nome=terna
 Un vettore fisso e una terna di assi perpendicolari che ruota. Le tre barre sono i quadrati delle proiezioni.

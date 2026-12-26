@@ -107,7 +107,7 @@ Whoever regards consistency as a necessary condition would reject the model at b
 
 For Lakatos the value of a programme is measured by its capacity to anticipate facts. In 1913 the model predicted Balmer’s constant and the spectrum of ionised helium, and deserved confidence; in 1924 the modifications followed the experiments instead of preceding them, and the confidence was to be withdrawn.
 
-Against Lakatos it may be objected that the distinction becomes sharp only when the story is over. A programme in difficulty can recover, and the criterion describes the past well without prescribing to the researcher when to change course. Lakatos recognized that even a degenerating programme can recover, and for this reason his criterion assesses the condition of a programme at a given moment without condemning it once and for all.
+Against Lakatos it may be objected that the distinction becomes sharp only when the story is over. A programme in difficulty can recover, and the criterion describes the past well without prescribing to the researcher when to change course. Lakatos recognised that even a degenerating programme can recover, and for this reason his criterion assesses the condition of a programme at a given moment without condemning it once and for all.
 ```
 
 ## Question: The jump {#salto}

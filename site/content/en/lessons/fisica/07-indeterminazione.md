@@ -12,7 +12,7 @@ In the article of March 1927 Heisenberg starts from a question about meaning: wh
 
 $$\Delta q\, \Delta p \sim h.$$
 
-Heisenberg connected (1) to the non-commutativity of matrices, and drew from it a conclusion on causality. In the statement that, once the present is known, the future can be computed, it is the premise that is false: the present cannot be known in all its elements. The reader will recognize the structure of Laplace’s argument, with an impediment that now derives from the laws.
+Heisenberg connected (1) to the non-commutativity of matrices, and drew from it a conclusion on causality. In the statement that, once the present is known, the future can be computed, it is the premise that is false: the present cannot be known in all its elements. The reader will recognise the structure of Laplace’s argument, with an impediment that now derives from the laws.
 
 Bohr raised objections while the article was in press, and Heisenberg acknowledged them in an addition to the proofs. The reasoning of the microscope attributed the uncertainty to the discontinuity of the impact; Bohr observed that an impact of known size could be subtracted, and that the ignorance depends on the aperture of the lens, that is, on the wave character of the light that forms the image. The ideal experiment thus requires both descriptions, the corpuscular and the wave one.
 
@@ -64,7 +64,7 @@ The contrast of the fringes and the distinguishability of the paths for three tr
 
 William Wootters and Wojciech Zurek gave a first quantitative version of it in 1979, and Daniel Greenberger and Allaine Yasin obtained in 1988 a related inequality, which concerns the possibility of predicting the path without any trace; the form (3) was obtained in 1995 by Gregg Jaeger, Abner Shimony and Lev Vaidman, and in 1996 by Berthold-Georg Englert. It turns a principle, stated in terms of all or nothing, into a law that admits intermediate degrees.
 
-The program verifies a case of it. The qubit `q` represents the path and the qubit `m` the trace. A controlled rotation takes `m` from $\ket{0}$ to a state that has with it scalar product 3/5; one expects $V = 3/5$ and $D = 4/5$.
+The program verifies a case of it. The qubit `q` represents the path and the qubit `m` the trace. A controlled rotation takes `m` from $\ket{0}$ to a state that has with it inner product 3/5; one expects $V = 3/5$ and $D = 4/5$.
 
 ```esempio vista=results
 // Records a partial trace of the path and observes how much of the interference remains.
