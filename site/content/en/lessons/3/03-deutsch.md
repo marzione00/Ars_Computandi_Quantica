@@ -34,7 +34,7 @@ The amplitudes of the register for the four functions, after the oracle and befo
 
 // The register contains the input of the function.
 qubit a;
-// The target of the oracle.
+// The qubit is the target of the oracle.
 qubit b;
 // The bit receives the answer.
 bit c;
@@ -72,7 +72,7 @@ It is the mean of the signs, and is $\pm 1$ for a constant function, 0 for a bal
 
 // The register contains the three bits of the input.
 qubit[3] a;
-// The target of the oracle.
+// The qubit is the target of the oracle.
 qubit b;
 // Three bits store the reading of the register.
 bit[3] c;

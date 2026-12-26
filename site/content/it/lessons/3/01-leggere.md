@@ -36,11 +36,11 @@ La preparazione di una coppia di Bell, rappresentata mediante le ampiezze dei qu
 ```esempio vista=amplitudes
 // Prepara una coppia di Bell e ne misura i due qubit.
 
-// Il primo qubit, disegnato in alto.
+// Il primo qubit occupa nel disegno la linea superiore.
 qubit a;
-// Il secondo qubit, disegnato in basso.
+// Il secondo qubit occupa la linea inferiore.
 qubit b;
-// Un bit classico per ciascun esito.
+// I due bit classici conservano gli esiti.
 bit[2] c;
 // Ripartisce l’ampiezza fra gli stati 00 e 10.
 h a;
@@ -81,9 +81,9 @@ Il bersaglio è rimasto immutato, il controllo ha subito l’effetto di una port
 ```esempio vista=spheres
 // Mostra che una CNOT può modificare il controllo e lasciare invariato il bersaglio.
 
-// Il qubit di controllo.
+// Il qubit svolge la funzione di controllo.
 qubit a;
-// Il qubit bersaglio.
+// Il qubit svolge la funzione di bersaglio.
 qubit b;
 // Il bit conserva l’esito della misura del controllo.
 bit c;

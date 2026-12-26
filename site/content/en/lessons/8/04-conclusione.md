@@ -44,7 +44,7 @@ The following program is a minimal version of that experiment. A short successio
 ```esempio vista=results
 // Samples the distribution of the outcomes of a small irregular circuit.
 
-// The four qubits of the circuit.
+// The register contains the four qubits of the circuit.
 qubit[4] q;
 // Four bits keep the outcomes.
 bit[4] c;

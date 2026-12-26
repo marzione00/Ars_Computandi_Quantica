@@ -36,11 +36,11 @@ The preparation of a Bell pair, represented by the amplitudes of the four basis 
 ```esempio vista=amplitudes
 // Prepares a Bell pair and measures its two qubits.
 
-// The first qubit, drawn at the top.
+// The first qubit occupies the upper line in the drawing.
 qubit a;
-// The second qubit, drawn at the bottom.
+// The second qubit occupies the lower line.
 qubit b;
-// A classical bit for each outcome.
+// The two classical bits keep the outcomes.
 bit[2] c;
 // Divides the amplitude between the states 00 and 10.
 h a;
@@ -81,9 +81,9 @@ The target has remained the same, the control has undergone the effect of a Z ga
 ```esempio vista=spheres
 // Shows that a CNOT can change the control and leave the target unchanged.
 
-// The control qubit.
+// The qubit acts as the control.
 qubit a;
-// The target qubit.
+// The qubit acts as the target.
 qubit b;
 // The bit stores the outcome of the measurement of the control.
 bit c;

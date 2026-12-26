@@ -41,7 +41,7 @@ The following circuit prepares the encoded state of $\ket{0}$, summing with equa
 ```esempio vista=amplitudes
 // Encodes the value 0 with the Steane code.
 
-// The seven qubits of the code; the datum enters from q[3].
+// The register contains the seven qubits of the code, and the datum enters from q[3].
 qubit[7] q;
 // Prepares the first of the three free combinations, relative to the check M0.
 h q[0];

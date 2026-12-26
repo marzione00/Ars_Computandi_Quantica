@@ -25,9 +25,9 @@ The program measures Z on one copy and X on another. The probabilities of the ou
 ```esempio vista=results
 // Measures Z and X on two copies of the state with amplitudes 3/5 and 4/5.
 
-// The two copies: q[1] for the measurement of Z, q[0] for that of X.
+// The register contains two copies of the state, q[1] for the measurement of Z and q[0] for that of X.
 qubit[2] q;
-// One bit for each outcome.
+// The two bits keep the outcomes.
 bit[2] c;
 // Prepares the same state in both qubits.
 ry(2 * arccos(0.6)) q;

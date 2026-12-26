@@ -53,17 +53,17 @@ The following program compares the last two. The gate H applied to `q[1]` twice 
 
 // q[1] follows the quantum rules, q[0] is read halfway through the computation.
 qubit[2] q;
-// One bit for each result.
+// The two bits keep the results.
 bit[2] c;
-// The first step of the quantum machine.
+// Performs the first step of the quantum machine.
 h q[1];
-// The second step, in which the paths interfere.
+// Performs the second step, in which the paths interfere.
 h q[1];
-// The first toss of the coin.
+// Performs the first toss of the coin.
 h q[0];
 // Reading the first toss removes the superposition.
 c[0] = measure q[0];
-// The second toss.
+// Performs the second toss.
 h q[0];
 // Reads the result of the quantum machine, which is always 0.
 c[1] = measure q[1];

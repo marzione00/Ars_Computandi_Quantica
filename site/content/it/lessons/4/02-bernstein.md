@@ -97,9 +97,9 @@ Il medesimo risultato si pu√≤ ottenere senza sommare le ampiezze, esaminando l‚Ä
 ```esempio vista=spheres
 // Verifica che le porte di Hadamard invertono i ruoli di controllo e bersaglio.
 
-// Il qubit che nella scrittura del programma ha il ruolo di controllo.
+// Il qubit ha, nella scrittura del programma, il ruolo di controllo.
 qubit a;
-// Il qubit che nella scrittura del programma ha il ruolo di bersaglio.
+// Il qubit ha, nella scrittura del programma, il ruolo di bersaglio.
 qubit b;
 // Porta b nello stato 1.
 x b;

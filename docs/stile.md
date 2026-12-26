@@ -1,6 +1,6 @@
 # Guida di stile
 
-Le lezioni compongono un libro di testo universitario, accompagnato da un laboratorio. Questa guida fissa il registro, l’impianto e le convenzioni; il formato dei file è descritto in [Scrivere le lezioni](scrivere-le-lezioni.md). Il modulo 4 ne è il campione.
+Le lezioni compongono un libro online di livello universitario, accompagnato da un laboratorio. Questa guida fissa il registro, l’impianto e le convenzioni; il formato dei file è descritto in [Scrivere le lezioni](scrivere-le-lezioni.md). Il modulo 4 ne è il campione.
 
 ## Registro
 

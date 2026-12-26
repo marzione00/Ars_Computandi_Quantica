@@ -1,6 +1,6 @@
 # Piano di revisione dei testi
 
-La revisione trasforma le lezioni in un libro di testo, secondo la [Guida di stile](stile.md). Tre fili percorrono ogni modulo: la teoria quantistica, la storia delle idee, il confronto con l’informatica teorica classica.
+La revisione trasforma le lezioni in un libro online, secondo la [Guida di stile](stile.md). Tre fili percorrono ogni modulo: la teoria quantistica, la storia delle idee, il confronto con l’informatica teorica classica.
 
 ## Modulo preliminare: i fondamenti classici
 

@@ -18,9 +18,9 @@ In generale $n$ qubit richiedono $2^n$ ampiezze. Anche una distribuzione di prob
 ```esempio vista=amplitudes
 // Prepara due qubit indipendenti e verifica che le ampiezze sono prodotti.
 
-// Il primo qubit, che corrisponde alla cifra di sinistra.
+// Il primo qubit corrisponde alla cifra di sinistra.
 qubit a;
-// Il secondo qubit, che corrisponde alla cifra di destra.
+// Il secondo qubit corrisponde alla cifra di destra.
 qubit b;
 // Assegna al primo le ampiezze 3/5 e 4/5.
 ry(2 * arccos(0.6)) a;
@@ -57,9 +57,9 @@ Il circuito che prepara la coppia di Bell si compone di una porta H e di una CNO
 ```esempio vista=bonds
 // Prepara una coppia di Bell.
 
-// Il primo qubit della coppia.
+// Il qubit è il primo della coppia.
 qubit a;
-// Il secondo qubit della coppia.
+// Il qubit è il secondo della coppia.
 qubit b;
 // Porta il primo qubit in una sovrapposizione: lo stato è ancora un prodotto.
 h a;
@@ -80,11 +80,11 @@ La concordanza degli esiti di una coppia di Bell potrebbe sembrare analoga a que
 ```esempio vista=interference
 // Misura una coppia di Bell nella base formata dagli stati più e meno.
 
-// Il primo qubit della coppia.
+// Il qubit è il primo della coppia.
 qubit a;
-// Il secondo qubit della coppia.
+// Il qubit è il secondo della coppia.
 qubit b;
-// Un bit per ciascun esito.
+// I due bit conservano gli esiti.
 bit[2] c;
 // Inizia la preparazione della coppia di Bell.
 h a;
@@ -121,9 +121,9 @@ Il programma calcola il primo dei quattro termini: gli esiti concordano con prob
 ```esempio vista=results
 // Misura la correlazione fra due direzioni che formano un angolo di 45 gradi.
 
-// I due qubit della coppia.
+// Il registro contiene i due qubit della coppia.
 qubit[2] q;
-// Un bit per ciascun esito.
+// I due bit conservano gli esiti.
 bit[2] c;
 // Inizia la preparazione della coppia di Bell.
 h q[1];

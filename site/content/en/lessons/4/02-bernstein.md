@@ -97,9 +97,9 @@ The same result can be obtained without adding the amplitudes, by examining the 
 ```esempio vista=spheres
 // Verifies that the Hadamard gates invert the roles of control and target.
 
-// The qubit that has the role of control in the text of the program.
+// The qubit has, in the writing of the program, the role of control.
 qubit a;
-// The qubit that has the role of target in the text of the program.
+// The qubit has, in the writing of the program, the role of target.
 qubit b;
 // Takes b to the state 1.
 x b;

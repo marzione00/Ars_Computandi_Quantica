@@ -39,11 +39,11 @@ La misura rivela dunque l’errore e tace sul dato. Nel programma seguente lo st
 ```esempio vista=amplitudes
 // Protegge uno stato con il codice a tre qubit e corregge un’inversione del qubit centrale.
 
-// I tre qubit su cui viene distribuito il dato.
+// Il registro contiene i tre qubit su cui viene distribuito il dato.
 qubit[3] q;
-// I due ausiliari che ricevono le parità.
+// I due ausiliari ricevono le parità.
 qubit[2] a;
-// I due bit della sindrome.
+// Due bit conservano la sindrome.
 bit[2] c;
 // Assegna al dato le ampiezze 3/5 e 4/5.
 ry(2 * arccos(0.6)) q[2];
@@ -89,11 +89,11 @@ Un errore reale è raramente un’inversione completa: più spesso il qubit subi
 ```esempio vista=amplitudes
 // Mostra che la misura della sindrome trasforma una piccola rotazione in un errore completo oppure la elimina.
 
-// I tre qubit su cui viene distribuito il dato.
+// Il registro contiene i tre qubit su cui viene distribuito il dato.
 qubit[3] q;
-// I due ausiliari che ricevono le parità.
+// I due ausiliari ricevono le parità.
 qubit[2] a;
-// I due bit della sindrome.
+// Due bit conservano la sindrome.
 bit[2] c;
 // Prepara il dato nello stato più.
 h q[2];

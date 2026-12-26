@@ -47,13 +47,13 @@ e diminuisce esponenzialmente con $m$. Il programma seguente realizza un passo d
 ```esempio vista=results
 // Estrae un’assegnazione casuale e verifica la formula (x2 OR x1) AND NOT x0.
 
-// Le tre variabili della formula.
+// Il registro contiene le tre variabili della formula.
 qubit[3] a;
-// Il valore della disgiunzione x2 OR x1.
+// Il qubit riceve il valore della disgiunzione x2 OR x1.
 qubit w;
-// Il valore della formula.
+// Il qubit riceve il valore della formula.
 qubit v;
-// Un bit per il risultato della verifica.
+// Il bit conserva il risultato della verifica.
 bit c;
 // Estrae a sorte il valore di ciascuna variabile.
 h a;

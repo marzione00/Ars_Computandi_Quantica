@@ -41,7 +41,7 @@ Il circuito seguente prepara lo stato codificato di $\ket{0}$, sommando con ugua
 ```esempio vista=amplitudes
 // Codifica il valore 0 con il codice di Steane.
 
-// I sette qubit del codice; il dato entra da q[3].
+// Il registro contiene i sette qubit del codice, e il dato entra da q[3].
 qubit[7] q;
 // Prepara la prima delle tre combinazioni libere, relativa al controllo M0.
 h q[0];

@@ -47,13 +47,13 @@ and decreases exponentially with $m$. The following program carries out one step
 ```esempio vista=results
 // Draws a random assignment and verifies the formula (x2 OR x1) AND NOT x0.
 
-// The three variables of the formula.
+// The register contains the three variables of the formula.
 qubit[3] a;
-// The value of the disjunction x2 OR x1.
+// The qubit receives the value of the disjunction x2 OR x1.
 qubit w;
-// The value of the formula.
+// The qubit receives the value of the formula.
 qubit v;
-// One bit for the result of the verification.
+// The bit keeps the result of the check.
 bit c;
 // Draws the value of each variable at random.
 h a;

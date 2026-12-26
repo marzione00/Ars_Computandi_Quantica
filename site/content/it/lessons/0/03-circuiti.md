@@ -45,13 +45,13 @@ Ponendo $c = 0$ se ne ricava l’AND, con $c = 1$ il NAND, e quindi ogni funzion
 ```esempio vista=matrix
 // Somma le cifre a = 1 e b = 1 con due porte reversibili.
 
-// Il primo addendo, che resta invariato.
+// Il qubit contiene il primo addendo, che resta invariato.
 qubit a;
-// Il secondo addendo, che riceverà la cifra della somma.
+// Il qubit contiene il secondo addendo, e riceverà la cifra della somma.
 qubit b;
-// Il riporto, che parte da 0.
+// Il qubit contiene il riporto, inizialmente uguale a 0.
 qubit r;
-// Tre bit per leggere a, la somma e il riporto.
+// Tre bit conservano il primo addendo, la somma e il riporto.
 bit[3] c;
 // Assegna al primo addendo il valore 1.
 x a;

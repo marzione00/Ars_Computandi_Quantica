@@ -29,11 +29,11 @@ Il protocollo per il messaggio 11. Dopo la scelta del messaggio un solo qubit at
 ```esempio vista=amplitudes
 // Trasmette il messaggio 11 mediante la codifica superdensa.
 
-// Il qubit posseduto da Alice.
+// Il qubit è in possesso di Alice.
 qubit a;
-// Il qubit posseduto da Bob.
+// Il qubit è in possesso di Bob.
 qubit b;
-// I due bit letti da Bob.
+// Due bit conservano la lettura di Bob.
 bit[2] c;
 // Comincia la preparazione della coppia condivisa.
 h a;
@@ -83,9 +83,9 @@ Essa vale 1 bit per una coppia priva di entanglement, in accordo con il teorema 
 ```esempio vista=bonds
 // Prepara una coppia di qubit debolmente entangled.
 
-// Il primo qubit della coppia.
+// Il qubit è il primo della coppia.
 qubit a;
-// Il secondo qubit della coppia.
+// Il qubit è il secondo della coppia.
 qubit b;
 // Assegna al primo qubit ampiezze molto diverse fra loro.
 ry(pi/5) a;

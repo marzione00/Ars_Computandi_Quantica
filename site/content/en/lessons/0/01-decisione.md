@@ -31,9 +31,9 @@ The same operations can be described by a circuit, which deals with numbers of a
 ```esempio vista=results
 // Computes the successor of the number 011.
 
-// The three digits of the number, from q[2], the most significant, to q[0].
+// The register contains the three digits of the number, from q[2], of greatest weight, to q[0].
 qubit[3] q;
-// Three bits to read the result.
+// Three bits keep the result.
 bit[3] c;
 // Writes the digit of weight 2.
 x q[1];

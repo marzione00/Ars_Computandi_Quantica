@@ -45,13 +45,13 @@ With $c = 0$ it yields the AND, with $c = 1$ the NAND, and therefore every Boole
 ```esempio vista=matrix
 // Adds the digits a = 1 and b = 1 with two reversible gates.
 
-// The first addend, which stays unchanged.
+// The qubit contains the first addend, which remains unchanged.
 qubit a;
-// The second addend, which will receive the digit of the sum.
+// The qubit contains the second addend, and will receive the digit of the sum.
 qubit b;
-// The carry, which starts from 0.
+// The qubit contains the carry, initially equal to 0.
 qubit r;
-// Three bits to read a, the sum and the carry.
+// Three bits keep the first addend, the sum and the carry.
 bit[3] c;
 // Gives the first addend the value 1.
 x a;

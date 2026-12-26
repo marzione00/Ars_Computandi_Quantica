@@ -55,11 +55,11 @@ Il programma seguente cifra il messaggio 10 con una chiave casuale. La distribuz
 ```esempio vista=results
 // Cifra il messaggio 10 con una chiave di due bit estratta a caso.
 
-// Il registro della chiave.
+// Il registro contiene la chiave.
 qubit[2] k;
-// Il registro del messaggio, che diventerà il cifrato.
+// Il registro contiene il messaggio, che diventerà il cifrato.
 qubit[2] m;
-// Due bit per il cifrato.
+// Due bit conservano il cifrato.
 bit[2] c;
 // Scrive il messaggio 10.
 x m[1];

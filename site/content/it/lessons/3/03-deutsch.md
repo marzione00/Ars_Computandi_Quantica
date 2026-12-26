@@ -34,7 +34,7 @@ Le ampiezze del registro per le quattro funzioni, dopo l’oracolo e prima della
 
 // Il registro contiene l’ingresso della funzione.
 qubit a;
-// Il bersaglio dell’oracolo.
+// Il qubit è il bersaglio dell’oracolo.
 qubit b;
 // Il bit riceve la risposta.
 bit c;
@@ -72,7 +72,7 @@ Essa è la media dei segni, e vale $\pm 1$ per una funzione costante, 0 per una 
 
 // Il registro contiene i tre bit dell’ingresso.
 qubit[3] a;
-// Il bersaglio dell’oracolo.
+// Il qubit è il bersaglio dell’oracolo.
 qubit b;
 // Tre bit conservano la lettura del registro.
 bit[3] c;

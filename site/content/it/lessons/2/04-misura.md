@@ -25,9 +25,9 @@ Il programma misura Z su una copia e X su un’altra. Le probabilità dell’esi
 ```esempio vista=results
 // Misura Z e X su due copie dello stato di ampiezze 3/5 e 4/5.
 
-// Le due copie: q[1] per la misura di Z, q[0] per quella di X.
+// Il registro contiene due copie dello stato, q[1] per la misura di Z e q[0] per quella di X.
 qubit[2] q;
-// Un bit per ciascun esito.
+// I due bit conservano gli esiti.
 bit[2] c;
 // Prepara lo stesso stato in entrambi i qubit.
 ry(2 * arccos(0.6)) q;

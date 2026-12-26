@@ -23,15 +23,15 @@ The measurement in the Bell basis is carried out as in dense coding, with a CNOT
 ```esempio vista=spheres
 // Transfers the state of amplitudes 3/5 and 4/5 from the qubit m to the qubit b.
 
-// The qubit that contains the state to be transferred.
+// The qubit contains the state to be transferred.
 qubit m;
-// The qubit of the pair held by Alice.
+// The qubit belongs to the pair and is held by Alice.
 qubit a;
-// The qubit of the pair held by Bob.
+// The qubit belongs to the pair and is held by Bob.
 qubit b;
-// The two bits communicated by Alice.
+// Two bits keep the communication of Alice.
 bit[2] c;
-// The bit of the final check.
+// The bit keeps the outcome of the final check.
 bit r;
 // Prepares the state to be transferred.
 ry(2 * arccos(0.6)) m;

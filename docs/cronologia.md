@@ -2,6 +2,10 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 1.4.2
+
+Il sito si presenta come un libro online unito a un laboratorio. Commenti delle dichiarazioni completati, nelle lezioni e nelle due lingue: ciascuno è ora una frase con il proprio verbo.
+
 ## 1.4.1
 
 Fonti dei moduli da 0 a 3 controllate. I rinvii a Mermin, Wilde e Haroche–Raimond, in tutti i moduli, sono stati confrontati con gli indici dei tre volumi; sette sono stati corretti o completati. Precisate nove notizie storiche: Gödel e Rosser, le due pubblicazioni di Church del 1936, il procedimento diagonale di Cantor, l’operazione di Sheffer e il precedente di Peirce, la formula di Planck, l’ipotesi di de Broglie, l’esperimento di Bologna del 1974, l’estensione della sfera di Bloch, il teorema di Stone.
@@ -12,7 +16,7 @@ Raccolta degli esempi riscritta, in italiano e in inglese: ogni programma è pre
 
 ## 1.3.0
 
-Moduli da 5 a 8 riscritti come libro di testo, in italiano e in inglese, con tre lezioni nuove: le frazioni continue, l’amplificazione di ampiezza e una lezione conclusiva sulla tesi di Church–Turing. Sedici nuove figure animate, fra cui il registro degli esponenti nell’algoritmo di Shor, le riflessioni di Grover, il teletrasporto, il codice di Steane, le basi di un reticolo. Il modulo 8 descrive lo stato delle norme e delle ricerche al dicembre 2026. Quattro esercizi nuovi. Formule: vettori in grassetto, barre alte quanto il contenuto. Nella pagina di ingresso, descrizioni dei moduli riscritte.
+Moduli da 5 a 8 riscritti secondo la guida di stile, in italiano e in inglese, con tre lezioni nuove: le frazioni continue, l’amplificazione di ampiezza e una lezione conclusiva sulla tesi di Church–Turing. Sedici nuove figure animate, fra cui il registro degli esponenti nell’algoritmo di Shor, le riflessioni di Grover, il teletrasporto, il codice di Steane, le basi di un reticolo. Il modulo 8 descrive lo stato delle norme e delle ricerche al dicembre 2026. Quattro esercizi nuovi. Formule: vettori in grassetto, barre alte quanto il contenuto. Nella pagina di ingresso, descrizioni dei moduli riscritte.
 
 ## 1.2.1
 
@@ -20,11 +24,11 @@ Le tabelle più larghe della colonna scorrono da sole, e la lezione resta ferma.
 
 ## 1.2.0
 
-Moduli 1, 2 e 3 riscritti come libro di testo, in italiano e in inglese, con tre lezioni nuove: la realizzazione fisica dei qubit, autovalori e osservabili, misure e valori medi. Tredici nuove figure animate, fra cui l’interferometro, la sfera di Bloch, il refrigeratore a diluizione, i magneti di Stern e Gerlach. Formule: parentesi alte quanto il contenuto, segni e numeri decimali corretti. Intestazione adattata a nove moduli.
+Moduli 1, 2 e 3 riscritti secondo la guida di stile, in italiano e in inglese, con tre lezioni nuove: la realizzazione fisica dei qubit, autovalori e osservabili, misure e valori medi. Tredici nuove figure animate, fra cui l’interferometro, la sfera di Bloch, il refrigeratore a diluizione, i magneti di Stern e Gerlach. Formule: parentesi alte quanto il contenuto, segni e numeri decimali corretti. Intestazione adattata a nove moduli.
 
 ## 1.1.0
 
-Comincia la revisione dei testi secondo la [Guida di stile](stile.md): prosa da libro di testo, storia delle idee, confronto con l’informatica teorica classica. Nuovo modulo 0, con cinque lezioni sui fondamenti classici; modulo 4 riscritto, con una lezione in più sugli oracoli. Sedici figure animate, che si seguono un momento alla volta. Modalità di lettura, formule numerate, stampa delle lezioni.
+Comincia la revisione dei testi secondo la [Guida di stile](stile.md): prosa accademica, storia delle idee, confronto con l’informatica teorica classica. Nuovo modulo 0, con cinque lezioni sui fondamenti classici; modulo 4 riscritto, con una lezione in più sugli oracoli. Sedici figure animate, che si seguono un momento alla volta. Modalità di lettura, formule numerate, stampa delle lezioni.
 
 ## 1.0.0
 

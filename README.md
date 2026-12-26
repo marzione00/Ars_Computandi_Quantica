@@ -1,10 +1,10 @@
-# Ars Computandi Quantica 1.4.1
+# Ars Computandi Quantica 1.4.2
 
 **Sito: <https://marzione00.github.io/Ars_Computandi_Quantica/>** · **In English: <https://marzione00.github.io/Ars_Computandi_Quantica/en/>**
 
-Laboratorio di calcolo quantistico e crittografia post-quantum nel browser, su computer, tablet e telefono. Chi lo usa scrive un circuito in OpenQASM 3 e lo segue una porta alla volta: ampiezze, interferenza, sfere di Bloch, matrici, legami fra i qubit. I calcoli avvengono sul dispositivo, senza account e senza installazioni. Il sito è in italiano e in inglese: pagine, lezioni, programmi e commenti.
+Libro online sul calcolo quantistico e sulla crittografia post-quantum, con un laboratorio nel browser, su computer, tablet e telefono. Chi lo usa scrive un circuito in OpenQASM 3 e lo segue una porta alla volta: ampiezze, interferenza, sfere di Bloch, matrici, legami fra i qubit. I calcoli avvengono sul dispositivo, senza account e senza installazioni. Il sito è in italiano e in inglese: pagine, lezioni, programmi e commenti.
 
-*Ars Computandi Quantica is a laboratory of quantum computing and post-quantum cryptography in the browser. The whole site is available in Italian and in English: pages, lessons, programs and comments. The documents of the project are in Italian.*
+*Ars Computandi Quantica is an online book on quantum computing and post-quantum cryptography, with a laboratory in the browser. The whole site is available in Italian and in English: pages, lessons, programs and comments. The documents of the project are in Italian.*
 
 | Modulo | Argomenti |
 |---|---|

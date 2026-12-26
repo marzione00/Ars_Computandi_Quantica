@@ -44,7 +44,7 @@ Il programma seguente è una versione minima di quell’esperimento. Una breve s
 ```esempio vista=results
 // Campiona la distribuzione degli esiti di un piccolo circuito irregolare.
 
-// I quattro qubit del circuito.
+// Il registro contiene i quattro qubit del circuito.
 qubit[4] q;
 // Quattro bit conservano gli esiti.
 bit[4] c;

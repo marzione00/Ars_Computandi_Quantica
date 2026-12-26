@@ -55,11 +55,11 @@ The following program encrypts the message 10 with a random key. The distributio
 ```esempio vista=results
 // Encrypts the message 10 with a key of two bits drawn at random.
 
-// The register of the key.
+// The register contains the key.
 qubit[2] k;
-// The register of the message, which will become the ciphertext.
+// The register contains the message, which will become the ciphertext.
 qubit[2] m;
-// Two bits for the ciphertext.
+// Two bits keep the ciphertext.
 bit[2] c;
 // Writes the message 10.
 x m[1];

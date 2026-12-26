@@ -39,11 +39,11 @@ The measurement thus reveals the error and is silent about the datum. In the fol
 ```esempio vista=amplitudes
 // Protects a state with the three-qubit code and corrects a flip of the central qubit.
 
-// The three qubits over which the datum is distributed.
+// The register contains the three qubits over which the datum is distributed.
 qubit[3] q;
-// The two ancillas that receive the parities.
+// The two ancillas receive the parities.
 qubit[2] a;
-// The two bits of the syndrome.
+// Two bits keep the syndrome.
 bit[2] c;
 // Assigns to the datum the amplitudes 3/5 and 4/5.
 ry(2 * arccos(0.6)) q[2];
@@ -89,11 +89,11 @@ A real error is seldom a complete flip: more often the qubit undergoes a small r
 ```esempio vista=amplitudes
 // Shows that the measurement of the syndrome turns a small rotation into a complete error or eliminates it.
 
-// The three qubits over which the datum is distributed.
+// The register contains the three qubits over which the datum is distributed.
 qubit[3] q;
-// The two ancillas that receive the parities.
+// The two ancillas receive the parities.
 qubit[2] a;
-// The two bits of the syndrome.
+// Two bits keep the syndrome.
 bit[2] c;
 // Prepares the datum in the state plus.
 h q[2];

@@ -18,9 +18,9 @@ In general $n$ qubits require $2^n$ amplitudes. A probability distribution on $n
 ```esempio vista=amplitudes
 // Prepares two independent qubits and verifies that the amplitudes are products.
 
-// The first qubit, which corresponds to the left digit.
+// The first qubit corresponds to the digit on the left.
 qubit a;
-// The second qubit, which corresponds to the right digit.
+// The second qubit corresponds to the digit on the right.
 qubit b;
 // Gives the first the amplitudes 3/5 and 4/5.
 ry(2 * arccos(0.6)) a;
@@ -57,9 +57,9 @@ The circuit that prepares the Bell pair is made of an H gate and a CNOT.
 ```esempio vista=bonds
 // Prepares a Bell pair.
 
-// The first qubit of the pair.
+// The qubit is the first of the pair.
 qubit a;
-// The second qubit of the pair.
+// The qubit is the second of the pair.
 qubit b;
 // Takes the first qubit to a superposition: the state is still a product.
 h a;
@@ -80,11 +80,11 @@ The agreement of the outcomes of a Bell pair might seem similar to that of two c
 ```esempio vista=interference
 // Measures a Bell pair in the basis formed by the states plus and minus.
 
-// The first qubit of the pair.
+// The qubit is the first of the pair.
 qubit a;
-// The second qubit of the pair.
+// The qubit is the second of the pair.
 qubit b;
-// One bit for each outcome.
+// The two bits keep the outcomes.
 bit[2] c;
 // Begins the preparation of the Bell pair.
 h a;
@@ -121,9 +121,9 @@ The program computes the first of the four terms: the outcomes agree with probab
 ```esempio vista=results
 // Measures the correlation between two directions that form an angle of 45 degrees.
 
-// The two qubits of the pair.
+// The register contains the two qubits of the pair.
 qubit[2] q;
-// One bit for each outcome.
+// The two bits keep the outcomes.
 bit[2] c;
 // Begins the preparation of the Bell pair.
 h q[1];

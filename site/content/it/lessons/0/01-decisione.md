@@ -31,9 +31,9 @@ Le stesse operazioni si possono descrivere con un circuito, che tratta numeri di
 ```esempio vista=results
 // Calcola il successore del numero 011.
 
-// Le tre cifre del numero, da q[2], di peso maggiore, a q[0].
+// Il registro contiene le tre cifre del numero, da q[2], di peso maggiore, a q[0].
 qubit[3] q;
-// Tre bit per leggere il risultato.
+// Tre bit conservano il risultato.
 bit[3] c;
 // Scrive la cifra di peso 2.
 x q[1];

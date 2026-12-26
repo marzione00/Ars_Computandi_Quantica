@@ -53,17 +53,17 @@ Il programma seguente mette a confronto le ultime due. La porta H applicata a `q
 
 // q[1] segue le regole quantistiche, q[0] viene letto a metà del calcolo.
 qubit[2] q;
-// Un bit per ciascun risultato.
+// I due bit conservano i risultati.
 bit[2] c;
-// Il primo passo della macchina quantistica.
+// Esegue il primo passo della macchina quantistica.
 h q[1];
-// Il secondo passo, nel quale i cammini interferiscono.
+// Esegue il secondo passo, nel quale i cammini interferiscono.
 h q[1];
-// Il primo lancio della moneta.
+// Esegue il primo lancio della moneta.
 h q[0];
 // La lettura del primo lancio elimina la sovrapposizione.
 c[0] = measure q[0];
-// Il secondo lancio.
+// Esegue il secondo lancio.
 h q[0];
 // Legge il risultato della macchina quantistica, che è sempre 0.
 c[1] = measure q[1];

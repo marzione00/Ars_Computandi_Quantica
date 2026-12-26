@@ -23,15 +23,15 @@ La misura nella base di Bell si realizza come nella codifica superdensa, con una
 ```esempio vista=spheres
 // Trasferisce lo stato di ampiezze 3/5 e 4/5 dal qubit m al qubit b.
 
-// Il qubit che contiene lo stato da trasferire.
+// Il qubit contiene lo stato da trasferire.
 qubit m;
-// Il qubit della coppia posseduto da Alice.
+// Il qubit appartiene alla coppia ed è in possesso di Alice.
 qubit a;
-// Il qubit della coppia posseduto da Bob.
+// Il qubit appartiene alla coppia ed è in possesso di Bob.
 qubit b;
-// I due bit comunicati da Alice.
+// Due bit conservano la comunicazione di Alice.
 bit[2] c;
-// Il bit del controllo finale.
+// Il bit conserva l’esito del controllo finale.
 bit r;
 // Prepara lo stato da trasferire.
 ry(2 * arccos(0.6)) m;

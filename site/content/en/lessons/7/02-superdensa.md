@@ -29,11 +29,11 @@ The protocol for the message 11. After the choice of the message a single qubit 
 ```esempio vista=amplitudes
 // Transmits the message 11 by means of dense coding.
 
-// The qubit held by Alice.
+// The qubit is held by Alice.
 qubit a;
-// The qubit held by Bob.
+// The qubit is held by Bob.
 qubit b;
-// The two bits read by Bob.
+// Two bits keep the reading of Bob.
 bit[2] c;
 // Begins the preparation of the shared pair.
 h a;
@@ -83,9 +83,9 @@ It is 1 bit for a pair without entanglement, in agreement with Holevo’s theore
 ```esempio vista=bonds
 // Prepares a pair of weakly entangled qubits.
 
-// The first qubit of the pair.
+// The qubit is the first of the pair.
 qubit a;
-// The second qubit of the pair.
+// The qubit is the second of the pair.
 qubit b;
 // Assigns to the first qubit amplitudes that are very different from each other.
 ry(pi/5) a;
