@@ -2,6 +2,10 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 1.2.1
+
+Le tabelle più larghe della colonna scorrono da sole, e la lezione resta ferma. Una prova percorre tutte le lezioni alla larghezza di un telefono.
+
 ## 1.2.0
 
 Moduli 1, 2 e 3 riscritti come libro di testo, in italiano e in inglese, con tre lezioni nuove: la realizzazione fisica dei qubit, autovalori e osservabili, misure e valori medi. Tredici nuove figure animate, fra cui l’interferometro, la sfera di Bloch, il refrigeratore a diluizione, i magneti di Stern e Gerlach. Formule: parentesi alte quanto il contenuto, segni e numeri decimali corretti. Intestazione adattata a nove moduli.

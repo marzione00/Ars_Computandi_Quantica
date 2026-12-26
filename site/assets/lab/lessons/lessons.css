@@ -115,6 +115,10 @@
   background: var(--cyan-bg);
   color: var(--soft);
 }
+/* A table wider than the column scrolls by itself. */
+.prose .wide {
+  overflow-x: auto;
+}
 .prose table {
   border-collapse: collapse;
   font-size: 0.96rem;

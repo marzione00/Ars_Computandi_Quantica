@@ -69,7 +69,7 @@ export function markup(source) {
       }
       if (node.localName === 'math' && to.className === 'formula') made.setAttribute('display', 'block');
       copy(node, made);
-      to.append(made);
+      to.append(node.localName === 'table' ? el('div', { class: 'wide', tabindex: '0' }, made) : made);
     }
   })(parsed.documentElement, out);
   return out;

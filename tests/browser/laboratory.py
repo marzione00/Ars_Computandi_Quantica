@@ -173,6 +173,13 @@ def phone(base):
             assert wide <= 0, (address, wide)
             for control in ('.modules a', '#theme', '#tongue'):
                 expect(page.locator(control).first).to_be_in_viewport()
+        for module in MODULES:
+            for lesson in json.loads((SITE / f'content/it/lessons/{module}/indice.json').read_text()):
+                ready(page, f'{base}lab.html?modulo={module}&lezione={lesson["file"][:-3]}')
+                wide = page.evaluate(
+                    "(p => p.scrollWidth - p.clientWidth)(document.querySelector('#panel-path'))"
+                )
+                assert wide <= 0, (lesson['file'], wide)
         ready(page, base + 'lab.html?modulo=3&lezione=01-leggere')
         for area in ('code', 'result', 'study'):
             page.click(f'.areas-bar [data-area={area}]')
@@ -180,7 +187,7 @@ def phone(base):
         page.locator('#panel-path .example').first.get_by_role('button', name='Al rallentatore').click()
         expect(page.locator('#result')).to_be_visible()
         assert not page.wrong, page.wrong
-    report('telefono: una parte alla volta, nessuno scorrimento laterale della pagina')
+    report('telefono: una parte alla volta, nessuno scorrimento laterale della pagina e delle lezioni')
 
 
 def main():
