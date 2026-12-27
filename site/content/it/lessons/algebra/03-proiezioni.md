@@ -4,7 +4,7 @@ obiettivo: Definire lunghezze e angoli in uno spazio complesso, trovare il vetto
 simbolo: misura
 fonti: A.-M. Legendre, Nouvelles méthodes pour la détermination des orbites des comètes, 1805 | C. F. Gauss, Theoria motus corporum coelestium, 1809 | A.-L. Cauchy, Cours d’analyse, 1821 | V. Bunjakovskij, Sur quelques inégalités concernant les intégrales, 1859 | E. Schmidt, Zur Theorie der linearen und nichtlinearen Integralgleichungen, 1907 | Å. Björck, Solving Linear Least Squares Problems by Gram-Schmidt Orthogonalization, 1967 | G. Salton, A. Wong, C. S. Yang, A Vector Space Model for Automatic Indexing, 1975 | S. M. Stigler, Gauss and the Invention of Least Squares, 1981 | S. J. Leon, Å. Björck, W. Gander, Gram-Schmidt Orthogonalization: 100 Years and More, 2013 | Lay, §§6.1–6.4, 6.7 | Zee, pp. 22–23
 ---
-Chi osserva la posizione di una cometa in molte notti ottiene più dati di quanti siano i parametri dell’orbita, e poiché ogni osservazione contiene un errore nessuna orbita li soddisfa tutti. Adrien-Marie Legendre propose nel 1805, nell’appendice di un’opera sulle comete, di scegliere i parametri che rendono minima la somma dei quadrati degli scarti. Carl Friedrich Gauss pubblicò lo stesso metodo nel 1809, sostenendo di servirsene dal 1795, e ne nacque una controversia sulla priorità che gli storici hanno esaminato fino a tempi recenti. Un secolo dopo Erhard Schmidt, allievo di Hilbert, parlò di lunghezza e di perpendicolarità per successioni infinite e per funzioni. In questo linguaggio il metodo di Legendre acquista un significato elementare: la soluzione è il piede della perpendicolare condotta da un punto a un piano.
+Chi osserva la posizione di una cometa in molte notti ottiene più dati di quanti siano i parametri dell’orbita, e poiché ogni osservazione contiene un errore nessuna orbita li soddisfa tutti. Adrien-Marie Legendre propose nel 1805, nell’appendice di un’opera sulle comete, di scegliere i parametri che rendono minima la somma dei quadrati degli scarti. Carl Friedrich Gauss pubblicò lo stesso metodo nel 1809, sostenendo di servirsene dal 1795, e ne nacque una controversia sulla priorità che gli storici hanno esaminato fino a tempi recenti. Un secolo dopo Erhard Schmidt, allievo di Hilbert, parlò di lunghezza e di perpendicolarità per successioni infinite e per funzioni. In questi termini il metodo di Legendre riceve un’interpretazione elementare: la soluzione è il piede della perpendicolare condotta da un punto a un piano.
 
 Lo stesso problema, posto per lo stato di un sistema quantistico, conduce alla regola che assegna le probabilità ai risultati di una misura. La lezione costruisce lo strumento comune, il prodotto scalare, e ne ricava le due applicazioni.
 
@@ -18,7 +18,7 @@ dove l’asterisco indica il coniugato. Con questa definizione $\braket{\psi}{\p
 
 $$\braket{\phi}{\psi} = \braket{\psi}{\phi}^*, \quad \bra{\phi}(a\ket{\psi} + b\ket{\chi}) = a\braket{\phi}{\psi} + b\braket{\phi}{\chi}, \quad \braket{\psi}{\psi} \geq 0,$$
 
-con l’uguaglianza a zero, nell’ultima, soltanto per il vettore nullo. Il prodotto è lineare nel secondo fattore. Nel primo, per effetto della coniugazione, uno scalare esce coniugato: il prodotto scalare di $a\ket{\phi}$ con $\ket{\psi}$ è $a^*\braket{\phi}{\psi}$.
+con l’uguaglianza a zero, nell’ultima, soltanto per il vettore nullo. Il prodotto è lineare nel secondo fattore, mentre nel primo, per effetto della coniugazione, uno scalare esce coniugato: il prodotto scalare di $a\ket{\phi}$ con $\ket{\psi}$ è $a^*\braket{\phi}{\psi}$.
 
 Il simbolo $\bra{\phi}$ indica la riga delle componenti coniugate, cosicché la (1) è il prodotto di una riga per una colonna. Due vettori si dicono **ortogonali** se il loro prodotto scalare è nullo. In tal caso, sviluppando il prodotto scalare di $\ket{\phi} + \ket{\psi}$ con sé stesso, i termini misti scompaiono e si ottiene il teorema di Pitagora:
 
@@ -28,7 +28,7 @@ Per funzioni definite su un intervallo la somma viene sostituita dall’integral
 
 ## La proiezione su una direzione {#proiezione}
 
-Sia $\ket{e}$ un vettore di lunghezza 1. Si cerca, fra i suoi multipli $c\ket{e}$, quello più vicino a un vettore assegnato $\ket{\psi}$. Si ponga $c_0 = \braket{e}{\psi}$ e si scriva
+Dato un vettore $\ket{e}$ di lunghezza 1, si cerca fra i suoi multipli $c\ket{e}$ quello più vicino a un vettore assegnato $\ket{\psi}$. Si ponga $c_0 = \braket{e}{\psi}$ e si scriva
 
 $$\ket{\psi} - c\ket{e} = \left(\ket{\psi} - c_0\ket{e}\right) + (c_0 - c)\ket{e}.$$
 
@@ -58,7 +58,7 @@ $$c_j = \braket{e_j}{\psi}, \quad \sum_{k=1}^{n} \ket{e_k}\bra{e_k} = I, \quad \
 
 La seconda uguaglianza, detta **relazione di completezza**, afferma che ogni vettore è la somma delle proprie proiezioni sulle direzioni della base. La terza estende il teorema di Pitagora a $n$ dimensioni, e nel caso delle serie di Fourier porta il nome di Marc-Antoine Parseval.
 
-Una base qualsiasi si trasforma in una ortonormale con un procedimento che prende il nome da Jørgen Pedersen Gram e da Schmidt, e del quale una versione si trova già in Laplace. Si divide il primo vettore per la sua lunghezza. Dal secondo si sottrae la proiezione sulla direzione così ottenuta, e si divide il resto per la sua lunghezza. In generale, dati $\ket{e_1}, \ldots, \ket{e_{k-1}}$, si calcola
+Una base qualsiasi si trasforma in una ortonormale con un procedimento che prende il nome da Jørgen Pedersen Gram e da Schmidt, e del quale una versione si trova già in Laplace. Si divide il primo vettore per la sua lunghezza; dal secondo si sottrae la proiezione sulla direzione così ottenuta, e si divide il resto per la sua lunghezza. In generale, dati $\ket{e_1}, \ldots, \ket{e_{k-1}}$, si calcola
 
 $$\ket{r_k} = \ket{b_k} - \sum_{j=1}^{k-1} \ket{e_j}\braket{e_j}{b_k}, \quad \ket{e_k} = \frac{\ket{r_k}}{\Vert r_k\Vert }.$$
 
@@ -76,7 +76,7 @@ Sia $W$ un sottospazio con base ortonormale $\ket{e_1}, \ldots, \ket{e_m}$, e si
 
 Per un vettore $\ket{w}$ di $W$ si ha infatti $\ket{\psi} - \ket{w} = (\ket{\psi} - P\ket{\psi}) + (P\ket{\psi} - \ket{w})$. Il primo addendo è ortogonale a tutti i vettori della base di $W$, e quindi al secondo addendo, che appartiene a $W$. Il quadrato della distanza è la somma dei quadrati delle due lunghezze, e il secondo termine si annulla soltanto per $\ket{w} = P\ket{\psi}$.
 
-Il metodo dei minimi quadrati ne è un’applicazione. Si vogliano accordare quattro misure $y = (1, 2, 2, 4)$, eseguite agli istanti $x = 0, 1, 2, 3$, con una legge $y = a + bx$. I valori previsti formano il vettore $a\mathbf{u} + b\mathbf{x}$, con $\mathbf{u} = (1, 1, 1, 1)$ e $\mathbf{x} = (0, 1, 2, 3)$, e al variare di $a$ e $b$ percorrono un piano nello spazio a quattro dimensioni. Il vettore delle misure è fuori dal piano. Quello più vicino si riconosce dal fatto che la differenza è ortogonale a $\mathbf{u}$ e a $\mathbf{x}$, condizioni che si scrivono
+Ne è un’applicazione il metodo dei minimi quadrati. Si vogliano accordare quattro misure $y = (1, 2, 2, 4)$, eseguite agli istanti $x = 0, 1, 2, 3$, con una legge $y = a + bx$. I valori previsti formano il vettore $a\mathbf{u} + b\mathbf{x}$, con $\mathbf{u} = (1, 1, 1, 1)$ e $\mathbf{x} = (0, 1, 2, 3)$, e al variare di $a$ e $b$ percorrono un piano nello spazio a quattro dimensioni. Il vettore delle misure è fuori dal piano, e il punto del piano che gli è più vicino si riconosce dal fatto che la differenza è ortogonale a $\mathbf{u}$ e a $\mathbf{x}$, condizioni che si scrivono
 
 $$4a + 6b = 9, \quad 6a + 14b = 18.$$
 
@@ -111,7 +111,7 @@ ry(-pi/6) q;
 1 1/2
 ```
 
-Due stati si possono distinguere con certezza soltanto se sono ortogonali. In tal caso esiste una base che li contiene entrambi, e la misura corrispondente dà sempre il risultato corretto. Se il prodotto scalare è diverso da zero, ogni direzione che escluda il primo stato attribuisce comunque una probabilità minore di 1 al riconoscimento del secondo. La crittografia quantistica del modulo 7 deriva da questa impossibilità la propria sicurezza.
+Due stati si possono distinguere con certezza soltanto se sono ortogonali, perché esiste allora una base che li contiene entrambi, e la misura corrispondente dà sempre il risultato corretto. Se il prodotto scalare è diverso da zero, ogni direzione che escluda il primo stato attribuisce comunque una probabilità minore di 1 al riconoscimento del secondo. La crittografia quantistica del modulo 7 deriva da questa impossibilità la propria sicurezza.
 
 ## Il corrispettivo classico {#classico}
 
@@ -119,7 +119,7 @@ L’idea di confrontare oggetti mediante l’angolo fra due vettori è comune ne
 
 Il confronto con il caso quantistico mette in evidenza una differenza di accesso. Un programma classico conosce tutte le componenti dei due vettori e calcola il prodotto scalare con $n$ moltiplicazioni. Un dispositivo quantistico possiede due copie fisiche degli stati, e ricava $|\braket{\phi}{\psi}|^2$ dalla frequenza di un risultato, con un errore che diminuisce come l’inverso della radice quadrata del numero delle prove. Il tempo di ciascuna prova può essere molto minore di $n$, a condizione che i due stati si sappiano preparare rapidamente, e per dati classici arbitrari questa condizione è in generale il passaggio più costoso.
 
-Il procedimento (8) fornisce infine un esempio di algoritmo corretto e numericamente fragile. Se i vettori di partenza sono quasi paralleli, il resto è la piccola differenza di due numeri simili, e gli arrotondamenti distruggono l’ortogonalità. Åke Björck analizzò nel 1967 una variante, nella quale ogni proiezione viene sottratta dal resto già aggiornato invece che dal vettore originario: algebricamente le due versioni coincidono, mentre nel calcolo approssimato la seconda è assai più accurata.
+Il procedimento (8) è corretto dal punto di vista algebrico, ma numericamente instabile: se i vettori di partenza sono quasi paralleli, il resto è la piccola differenza di due numeri simili, e gli arrotondamenti distruggono l’ortogonalità. Åke Björck analizzò nel 1967 una variante, nella quale ogni proiezione viene sottratta dal resto già aggiornato invece che dal vettore originario: algebricamente le due versioni coincidono, mentre nel calcolo approssimato la seconda è assai più accurata.
 
 ## Problema: Una base di vettori complessi {#base_complessa}
 

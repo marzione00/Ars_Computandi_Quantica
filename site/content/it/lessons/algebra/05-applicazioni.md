@@ -4,7 +4,7 @@ obiettivo: Descrivere una trasformazione lineare con una matrice, distinguere ci
 simbolo: circuito
 fonti: J. J. Sylvester, Additions to the Articles «On a New Class of Theorems», 1850 | A. Cayley, A Memoir on the Theory of Matrices, 1858 | M. Born, P. Jordan, Zur Quantenmechanik, 1925 | A. Wintner, The Unboundedness of Quantum-Mechanical Matrices, 1947 | H. Wielandt, Über die Unbeschränktheit der Operatoren der Quantenmechanik, 1949 | V. Strassen, Gaussian Elimination is Not Optimal, 1969 | N. J. Higham, Cayley, Sylvester, and Early Matrix Theory, 2008 | M. Shapiro, N. Preguiça, C. Baquero, M. Zawirski, Conflict-free Replicated Data Types, 2011 | Lay, §§1.8, 1.9, 2.1–2.4, 3.1–3.3, 5.4 | Zee, pp. 9–19, 25
 ---
-Il termine matrice fu introdotto da James Joseph Sylvester nel 1850 per indicare una tabella dalla quale si ricavano determinanti. Otto anni più tardi Arthur Cayley, che con Sylvester condivideva la professione legale e gli interessi matematici, trattò le tabelle come quantità autonome, da sommare e da moltiplicare, e ne ricavò la regola del prodotto dalla composizione di due sostituzioni lineari. Fin dalle prime pagine della memoria egli avvertì che due matrici, in generale, non si possono scambiare. La circostanza apparve per molti decenni una particolarità del calcolo. Nel 1925 essa divenne il fatto centrale di una teoria fisica, quando Max Born riconobbe nelle regole di Werner Heisenberg il prodotto di matrici, e nella dipendenza dall’ordine la condizione che sostituiva quelle di Bohr.
+Il termine matrice fu introdotto da James Joseph Sylvester nel 1850 per indicare una tabella dalla quale si ricavano determinanti. Otto anni più tardi Arthur Cayley, che con Sylvester condivideva la professione legale e gli interessi matematici, trattò le tabelle come quantità autonome, da sommare e da moltiplicare, e ne ricavò la regola del prodotto dalla composizione di due sostituzioni lineari. Fin dalle prime pagine della memoria egli avvertì che due matrici, in generale, non si possono scambiare, circostanza che per molti decenni apparve una particolarità del calcolo. Nel 1925 essa assunse un’importanza primaria in una teoria fisica, quando Max Born riconobbe nelle regole di Werner Heisenberg il prodotto di matrici, e nella dipendenza dall’ordine la condizione che sostituiva quelle di Bohr.
 
 La lezione espone la corrispondenza fra trasformazioni e matrici, e giunge al commutatore, la grandezza che misura la differenza fra i due ordini. Se ne trarrà, alla fine, che la relazione fra posizione e quantità di moto non può essere realizzata con matrici finite, e che occorre passare agli spazi di funzioni della lezione successiva.
 
@@ -14,13 +14,13 @@ Una funzione $A$, che associa a ogni vettore di uno spazio un vettore dello stes
 
 $$A(a\mathbf{u} + b\mathbf{w}) = a\,A\mathbf{u} + b\,A\mathbf{w}.$$
 
-Le rotazioni del piano attorno all’origine, le proiezioni, la derivazione di un polinomio sono lineari; una traslazione non lo è, dal momento che sposta il vettore nullo. La condizione è assai restrittiva. Se $\mathbf{e}_1, \ldots, \mathbf{e}_n$ è una base, i vettori $A\mathbf{e}_1, \ldots, A\mathbf{e}_n$ determinano l’intera trasformazione, perché l’immagine di ogni altro vettore ne è una combinazione con coefficienti noti. Scrivendo ciascuna immagine nella base si ottengono $n^2$ numeri,
+Le rotazioni del piano attorno all’origine, le proiezioni, la derivazione di un polinomio sono lineari; una traslazione non lo è, dal momento che sposta il vettore nullo. La condizione è assai restrittiva: se $\mathbf{e}_1, \ldots, \mathbf{e}_n$ è una base, i vettori $A\mathbf{e}_1, \ldots, A\mathbf{e}_n$ determinano l’intera trasformazione, perché l’immagine di ogni altro vettore ne è una combinazione con coefficienti noti. Scrivendo ciascuna immagine nella base si ottengono $n^2$ numeri,
 
 $$A\mathbf{e}_k = \sum_{j=1}^{n} A_{jk}\,\mathbf{e}_j,$$
 
 che si dispongono in una matrice, mettendo nella colonna $k$ le coordinate dell’immagine di $\mathbf{e}_k$. Se la base è ortonormale, moltiplicando per $\bra{e_j}$ si ricava $A_{jk} = \bra{e_j}A\ket{e_k}$, e per la relazione di completezza la trasformazione si ricompone nella forma $A = \sum_{jk} A_{jk}\ket{e_j}\bra{e_k}$.
 
-La derivazione offre un esempio meno consueto delle rotazioni. Nello spazio dei polinomi di grado non superiore a 2, con la base $1, x, x^2$, le derivate dei tre elementi sono $0$, $1$ e $2x$, e la matrice corrispondente è
+Un esempio diverso dalle rotazioni è la derivazione. Nello spazio dei polinomi di grado non superiore a 2, con la base $1, x, x^2$, le derivate dei tre elementi sono $0$, $1$ e $2x$, e la matrice corrispondente è
 
 $$D = \pmatrix{0 & 1 & 0 \\ 0 & 0 & 2 \\ 0 & 0 & 0}.$$
 
@@ -52,7 +52,7 @@ Poiché ogni figura si può suddividere in quadrati piccoli a piacere, tutte le 
 Il quadrato unitario e la sua immagine per tre matrici. L’area dell’immagine è il determinante.
 ```
 
-Quando il determinante si annulla l’immagine si riduce a un segmento. Vettori diversi hanno allora la stessa immagine, e la trasformazione non si può invertire. Nel caso contrario l’inversa esiste, ed è essa stessa lineare. La condizione $\det(A - \lambda I) = 0$, sulla quale si fonda la lezione 7, esprime appunto il fatto che $A - \lambda I$ annulla qualche vettore diverso da zero.
+Quando il determinante si annulla l’immagine si riduce a un segmento, vettori diversi hanno la stessa immagine, e la trasformazione non si può invertire; nel caso contrario l’inversa esiste, ed è essa stessa lineare. La condizione $\det(A - \lambda I) = 0$, sulla quale si fonda la lezione 7, esprime perciò il fatto che $A - \lambda I$ annulla qualche vettore diverso da zero.
 
 ## Ciò che dipende dalla base {#base}
 
@@ -60,7 +60,7 @@ Una stessa trasformazione è rappresentata da matrici diverse in basi diverse. S
 
 $$A' = B^{-1}AB.$$
 
-Due grandezze restano invariate. Il determinante lo è per la regola del prodotto, dato che $\det B^{-1}$ e $\det B$ sono inversi l’uno dell’altro. La seconda è la **traccia**, la somma degli elementi diagonali. Per due matrici qualsiasi si ha infatti
+Il cambiamento di base lascia invariato il determinante, per la regola del prodotto, dato che $\det B^{-1}$ e $\det B$ sono inversi l’uno dell’altro, e lascia invariata la **traccia**, la somma degli elementi diagonali. Per due matrici qualsiasi si ha infatti
 
 $$\text{Tr}(AB) = \sum_{j,k} A_{jk}B_{kj} = \sum_{k,j} B_{kj}A_{jk} = \text{Tr}(BA),$$
 
@@ -84,7 +84,7 @@ Quando è nullo le due trasformazioni si possono scambiare, e si dice che commut
 
 $$[A, B] = -[B, A], \quad [A, BC] = [A, B]\,C + B\,[A, C], \quad [A, [B, C]] + [B, [C, A]] + [C, [A, B]] = 0.$$
 
-Sono le stesse alle quali obbediscono le parentesi di Poisson, e questa coincidenza permise a Paul Dirac di trasportare i calcoli della meccanica classica in quella quantistica. Occorre soltanto conservare l’ordine dei fattori nella seconda regola, precauzione superflua per le funzioni.
+Le stesse regole valgono per le parentesi di Poisson, e questa coincidenza permise a Paul Dirac di trasportare i calcoli della meccanica classica in quella quantistica. Occorre soltanto conservare l’ordine dei fattori nella seconda regola, precauzione superflua per le funzioni.
 
 Il caso più semplice è fornito dalle tre **matrici di Pauli**, che descrivono le grandezze misurabili di un qubit:
 
@@ -96,7 +96,7 @@ $$[X, Y] = 2iZ, \quad [Y, Z] = 2iX, \quad [Z, X] = 2iY.$$
 
 Confrontando queste relazioni con quelle ricavate nella lezione 1 di Meccanica per le componenti del momento angolare si riconosce la medesima struttura, a meno del fattore $2i$. Un qubit possiede perciò l’algebra di un oggetto che ruota nello spazio a tre dimensioni, e la lezione 10 di Meccanica ne spiegherà la ragione.
 
-Le porte Z e H forniscono un esempio in cui l’ordine è decisivo. Entrambe sono riflessioni: la prima lascia invariata la direzione di $\ket{0}$, la seconda quella inclinata di 22,5°. La composizione di due riflessioni è una rotazione di un angolo doppio di quello compreso fra i due assi, percorso dal primo asse verso il secondo, e scambiandole si ruota nel verso opposto. A partire da $\ket{0}$ si raggiunge in un caso $\ket{+}$, nell’altro $\ket{-}$.
+Con le porte Z e H l’effetto dell’ordine si può riconoscere geometricamente, perché entrambe sono riflessioni: la prima lascia invariata la direzione di $\ket{0}$, la seconda quella inclinata di 22,5°. La composizione di due riflessioni è una rotazione di un angolo doppio di quello compreso fra i due assi, percorso dal primo asse verso il secondo, e scambiandole si ruota nel verso opposto. A partire da $\ket{0}$ si raggiunge in un caso $\ket{+}$, nell’altro $\ket{-}$.
 
 ```figura nome=specchi
 Due riflessioni applicate allo stesso vettore nei due ordini. Gli assi sono a 0° e a 22,5°.
@@ -140,9 +140,9 @@ Aurel Wintner nel 1947 e Helmut Wielandt nel 1949 dimostrarono un risultato più
 
 ## Il corrispettivo classico {#classico}
 
-Il prodotto di due matrici di ordine $n$ calcolato con la (4) richiede $n^3$ moltiplicazioni. Volker Strassen mostrò nel 1969 che due matrici di ordine 2 si possono moltiplicare con sette prodotti invece di otto, e che applicando il procedimento ai blocchi il costo diventa proporzionale a $n^{2{,}81}$; da allora l’esponente è stato ridotto più volte, e si ignora quale sia il minimo. L’associatività ha un’importanza pratica anche maggiore. Per applicare a un vettore il prodotto di molte matrici conviene procedere da destra a sinistra, con $n^2$ operazioni per ogni fattore, invece di moltiplicare fra loro le matrici. Un simulatore di circuiti quantistici sceglie appunto questa strada, e poiché ogni porta agisce su pochi qubit il costo per porta si riduce a un multiplo di $2^q$, dove $q$ è il numero dei qubit.
+Il prodotto di due matrici di ordine $n$ calcolato con la (4) richiede $n^3$ moltiplicazioni. Volker Strassen mostrò nel 1969 che due matrici di ordine 2 si possono moltiplicare con sette prodotti invece di otto, e che applicando il procedimento ai blocchi il costo diventa proporzionale a $n^{2{,}81}$; da allora l’esponente è stato ridotto più volte, e si ignora quale sia il minimo. L’associatività ha un’importanza pratica anche maggiore, perché per applicare a un vettore il prodotto di molte matrici conviene procedere da destra a sinistra, con $n^2$ operazioni per ogni fattore, invece di moltiplicare fra loro le matrici. Un simulatore di circuiti quantistici opera in questo modo, e poiché ogni porta agisce su pochi qubit il costo per porta si riduce a un multiplo di $2^q$, dove $q$ è il numero dei qubit.
 
-La commutatività è una risorsa nei sistemi distribuiti. Quando le copie di uno stesso documento ricevono modifiche da più persone, i messaggi possono arrivare in ordini diversi, e per ottenere lo stesso risultato occorre un accordo preventivo oppure la certezza che le operazioni si possano scambiare. Marc Shapiro e i suoi collaboratori definirono nel 2011 strutture di dati nelle quali tutte le modifiche simultanee commutano, e le copie convergono senza coordinamento. Nei circuiti quantistici vale un principio analogo: porte che commutano si possono eseguire nello stesso istante, o riordinare per ridurre la durata complessiva, e i compilatori ne fanno uso sistematico.
+La commutatività trova impiego anche nei sistemi distribuiti. Quando le copie di uno stesso documento ricevono modifiche da più persone, i messaggi possono arrivare in ordini diversi, e per ottenere lo stesso risultato occorre un accordo preventivo oppure la certezza che le operazioni si possano scambiare. Marc Shapiro e i suoi collaboratori definirono nel 2011 strutture di dati nelle quali tutte le modifiche simultanee commutano, e le copie convergono senza coordinamento. Nei circuiti quantistici vale un principio analogo: porte che commutano si possono eseguire nello stesso istante, o riordinare per ridurre la durata complessiva, e i compilatori ne fanno uso sistematico.
 
 ## Problema: Due riflessioni {#riflessioni}
 
@@ -165,7 +165,7 @@ Il commutatore si annulla quando $2(\beta - \alpha)$ è un multiplo di $\pi$, ci
 
 La matrice Z è $F_0$, e H è $F_{\pi/8}$, come si vede sostituendo $\cos(\pi/4) = \sin(\pi/4) = 1/\sqrt{2}$. La composizione HZ ruota quindi di 45°. Dopo $n$ applicazioni lo stato ha ruotato di $45n$ gradi rispetto a $\ket{0}$, e la probabilità di leggere 1 è $\sin^2(45°\,n)$: vale $1/2$, $1$, $1/2$, $0$ per $n = 1, 2, 3, 4$.
 
-L’algoritmo di Grover, nel modulo 6, si fonda sullo stesso fatto. Ogni iterazione è composta di due riflessioni, rispetto a due rette che formano un angolo piccolo, e il loro prodotto ruota lo stato di un angolo costante verso la soluzione.
+Sullo stesso fatto si fonda, nel modulo 6, l’algoritmo di Grover, nel quale ogni iterazione è composta di due riflessioni, rispetto a due rette che formano un angolo piccolo, il cui prodotto ruota lo stato di un angolo costante verso la soluzione.
 ```
 
 ## Problema: La base di Pauli {#base_pauli}
@@ -215,5 +215,5 @@ Se $\Vert A^{n-1}\Vert$ è diverso da zero si può dividere, e si ottiene $n|c| 
 
 Resta il caso in cui $A^{n-1}$ sia nulla per qualche $n$. Si prenda il più piccolo intero $k$ per il quale $A^k = 0$. La relazione dimostrata dà $kc\,A^{k-1} = [A^k, B] = 0$, e quindi $A^{k-1} = 0$, contro la scelta di $k$; per $k = 1$ si avrebbe $A = 0$, che è incompatibile con l’ipotesi.
 
-L’argomento non fa uso della dimensione. Per la posizione e la quantità di moto la conclusione è che almeno una delle due deve essere illimitata, e in effetti lo sono entrambe.
+L’argomento non fa uso della dimensione, e applicato alla posizione e alla quantità di moto porta a concludere che almeno una delle due deve essere illimitata; in effetti lo sono entrambe.
 ```

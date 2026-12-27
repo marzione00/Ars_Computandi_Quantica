@@ -4,13 +4,13 @@ obiettivo: Seguire l’analogia fra i raggi di luce e le traiettorie dei corpi, 
 simbolo: bivio
 fonti: C. Huygens, Traité de la lumière, 1690 | P. L. M. de Maupertuis, Accord de différentes loix de la nature qui avoient jusqu’ici paru incompatibles, 1744 | L. Euler, Methodus inveniendi lineas curvas maximi minimive proprietate gaudentes, 1744 | W. R. Hamilton, On a General Method of Expressing the Paths of Light, and of the Planets, by the Coefficients of a Characteristic Function, 1833 | L. de Broglie, Recherches sur la théorie des quanta, 1924 | E. Schrödinger, Quantisierung als Eigenwertproblem, Zweite Mitteilung, 1926 | R. P. Feynman, Space-Time Approach to Non-Relativistic Quantum Mechanics, 1948 | E. W. Dijkstra, A Note on Two Problems in Connexion with Graphs, 1959 | J. N. Tsitsiklis, Efficient Algorithms for Globally Optimal Trajectories, 1995 | C. Joas, C. Lehner, The Classical Roots of Wave Mechanics, 2009 | Halliday, Resnick, Walker, §§33.5, 33.6, 35.1 | Zee, §III.3
 ---
-Pierre de Fermat spiegò la rifrazione, in due scritti allegati a una lettera del primo gennaio 1662, supponendo che la luce scelga fra tutti i percorsi quello che richiede il tempo minore. Nel 1744 Pierre Louis Moreau de Maupertuis trasferì l’idea alla meccanica, sostituendo al tempo una grandezza che chiamò azione, e negli anni Trenta dell’Ottocento William Rowan Hamilton mostrò che le due teorie hanno la stessa forma matematica: le traiettorie dei corpi si comportano, rispetto a una certa funzione, come i raggi rispetto ai fronti di un’onda. L’analogia rimase per quasi un secolo priva di conseguenze fisiche. L’ottica dei raggi era nota come approssimazione di quella ondulatoria, e se la meccanica corrisponde alla prima si può chiedere quale teoria corrisponda alla seconda. Erwin Schrödinger pose la questione in questi termini nella sua seconda memoria del 1926.
+Pierre de Fermat spiegò la rifrazione, in due scritti allegati a una lettera del primo gennaio 1662, supponendo che la luce scelga fra tutti i percorsi quello che richiede il tempo minore. Nel 1744 Pierre Louis Moreau de Maupertuis trasferì l’idea alla meccanica, sostituendo al tempo una grandezza che chiamò azione, e negli anni Trenta dell’Ottocento William Rowan Hamilton mostrò che le due teorie hanno la stessa forma matematica: le traiettorie dei corpi si comportano, rispetto a una certa funzione, come i raggi rispetto ai fronti di un’onda. L’analogia rimase per quasi un secolo priva di conseguenze fisiche. Poiché l’ottica dei raggi era nota come approssimazione di quella ondulatoria, e la meccanica corrisponde alla prima, si poteva tuttavia chiedere quale teoria corrispondesse alla seconda. Erwin Schrödinger pose la questione in questi termini nella sua seconda memoria del 1926.
 
 La lezione ripercorre l’argomento, e ne ricava le due relazioni che permetteranno, nella prossima, di scrivere l’equazione d’onda di una particella.
 
 ## Il tempo minimo {#fermat}
 
-Un raggio passa dal punto $A$, situato nell’aria a un’altezza $d_1$ sopra la superficie dell’acqua, al punto $B$, immerso a una profondità $d_2$. La distanza orizzontale fra i due è $D$. In un mezzo di **indice di rifrazione** $n$ la luce ha velocità $c/n$, e se il raggio attraversa la superficie a distanza $x$ dalla verticale di $A$ il tempo impiegato è
+Un raggio passa dal punto $A$, situato nell’aria a un’altezza $d_1$ sopra la superficie dell’acqua, al punto $B$, immerso a una profondità $d_2$ e posto a una distanza orizzontale $D$ dal primo. In un mezzo di **indice di rifrazione** $n$ la luce ha velocità $c/n$, e se il raggio attraversa la superficie a distanza $x$ dalla verticale di $A$ il tempo impiegato è
 
 $$T(x) = \frac{n_1}{c}\sqrt{d_1^2 + x^2} + \frac{n_2}{c}\sqrt{d_2^2 + (D - x)^2}.$$
 
@@ -24,7 +24,7 @@ La derivata seconda di ciascun termine della (1) è positiva, e il punto trovato
 Percorsi fra un punto nell’aria e uno nell’acqua, con i tempi calcolati dalla (1). Le misure sono in metri.
 ```
 
-Il principio suscitò un’obiezione che Fermat dovette affrontare subito: esso sembra attribuire alla luce la conoscenza anticipata di tutti i percorsi. In numerosi casi, inoltre, il tempo del percorso reale è un massimo o un punto di flesso, e l’enunciato corretto richiede soltanto che il tempo sia **stazionario**, cioè che una piccola deviazione lo modifichi di una quantità del secondo ordine. La spiegazione di entrambi i fatti proviene dalla teoria ondulatoria.
+Il principio suscitò un’obiezione che Fermat dovette affrontare subito: esso sembra attribuire alla luce la conoscenza anticipata di tutti i percorsi. In numerosi casi, inoltre, il tempo del percorso reale è un massimo o un punto di flesso, e l’enunciato corretto richiede soltanto che il tempo sia **stazionario**, cioè che una piccola deviazione lo modifichi di una quantità del secondo ordine. Entrambi i fatti trovano spiegazione nella teoria ondulatoria.
 
 ## I fronti d’onda {#fronti}
 
@@ -50,7 +50,7 @@ Ogni addendo è una freccia di lunghezza 1, e la somma si ottiene disponendole u
 La somma (4) per 121 percorsi che attraversano la superficie in punti equidistanti. In ambra i percorsi vicini a quello di tempo minimo.
 ```
 
-Ogni percorso dà quindi il proprio contributo, e il raggio è la regione nella quale i contributi si rinforzano; l’ipotesi di una scelta anticipata diventa superflua. Quanto più breve è il periodo, tanto più sottile è la regione, e l’ottica geometrica ne è il limite. Richard Feynman estese il ragionamento agli elettroni in un lavoro del 1948, fondando una formulazione della meccanica quantistica nella quale l’ampiezza di un processo è la somma, su tutte le storie possibili, di frecce la cui fase è l’azione divisa per $\hbar$. La somma sui cammini di un circuito quantistico, che il modulo 1 introdurrà, ne è la versione discreta.
+Ogni percorso dà quindi il proprio contributo, e il raggio è la regione nella quale i contributi si rinforzano, sicché l’ipotesi di una scelta anticipata diventa superflua. La regione si assottiglia al diminuire del periodo, e l’ottica geometrica ne è il limite. Richard Feynman estese il ragionamento agli elettroni in un lavoro del 1948, fondando una formulazione della meccanica quantistica nella quale l’ampiezza di un processo è la somma, su tutte le storie possibili, di frecce la cui fase è l’azione divisa per $\hbar$. La somma sui cammini di un circuito quantistico, che il modulo 1 introdurrà, ne è la versione discreta.
 
 ## Dalla luce ai corpi {#maupertuis}
 
@@ -64,7 +64,7 @@ $$W = \int p\,ds = \int \sqrt{2m(E - V)}\,ds$$
 
 fra tutti i percorsi di energia assegnata che uniscono i due punti. È il principio di Maupertuis, al quale Leonhard Euler diede nello stesso 1744 una forma matematica rigorosa. L’analogia si estende ai mezzi nei quali $n$ varia con continuità: la traiettoria di un corpo soggetto a un’energia potenziale $V$ coincide con quella di un raggio in un mezzo il cui indice sia proporzionale a $\sqrt{E - V}$. L’ottica elettronica, sulla quale si fondano i microscopi elettronici, è un’applicazione letterale di questo enunciato.
 
-Un particolare impedisce tuttavia di identificare i due casi. Una particella attratta dal secondo mezzo vi acquista velocità, mentre la luce, piegandosi nello stesso senso, rallenta. La seconda lezione della parte storica ha riferito come Léon Foucault, misurando nel 1850 la velocità della luce nell’acqua, abbia tratto da questa differenza un argomento contro i corpuscoli di Newton.
+Fra i due casi vi è tuttavia una differenza che ne impedisce l’identificazione: una particella attratta dal secondo mezzo vi acquista velocità, mentre la luce, piegandosi nello stesso senso, rallenta. La seconda lezione della parte storica ha riferito come Léon Foucault, misurando nel 1850 la velocità della luce nell’acqua, abbia tratto da questa differenza un argomento contro i corpuscoli di Newton.
 
 ## La funzione caratteristica {#hamilton}
 
@@ -94,19 +94,19 @@ L’ultima riga suggerisce che le traiettorie siano i raggi di un’onda la cui 
 
 $$p = \hbar k, \quad E = \hbar\omega.$$
 
-Le due relazioni eliminano anche la difficoltà sulle velocità. La velocità di fase dell’onda è $\omega/k = E/p$, e diminuisce dove $p$ aumenta, come per la luce. La velocità di gruppo è invece
+Le due relazioni eliminano anche la difficoltà sulle velocità, giacché la velocità di fase dell’onda è $\omega/k = E/p$, e diminuisce dove $p$ aumenta, come per la luce. La velocità di gruppo è invece
 
 $$v_g = \frac{d\omega}{dk} = \frac{dE}{dp} = \frac{p}{m},$$
 
 ed è quella della particella. Le due teorie della rifrazione, che nel 1850 apparivano incompatibili, si riferiscono a due velocità diverse della stessa onda.
 
-Schrödinger, che conosceva la teoria di Hamilton da studi precedenti, ne fece il fondamento della seconda memoria sulla meccanica ondulatoria. Christian Joas e Christoph Lehner, che ne hanno esaminato i quaderni, ritengono che egli abbia compreso pienamente la portata dell’analogia soltanto durante la stesura di quel lavoro, dopo avere già trovato l’equazione per altra via. L’argomento non costituisce una dimostrazione. Esistono molte equazioni d’onda che hanno la (7) come limite per piccole lunghezze d’onda, e la scelta della più semplice fu confermata dal confronto con gli spettri atomici.
+Schrödinger, che conosceva la teoria di Hamilton da studi precedenti, ne fece il fondamento della seconda memoria sulla meccanica ondulatoria. Christian Joas e Christoph Lehner, che ne hanno esaminato i quaderni, ritengono che egli abbia compreso pienamente la portata dell’analogia soltanto durante la stesura di quel lavoro, dopo avere già trovato l’equazione per altra via. L’argomento non costituisce però una dimostrazione, perché esistono molte equazioni d’onda che hanno la (7) come limite per piccole lunghezze d’onda, e la scelta della più semplice fu confermata dal confronto con gli spettri atomici.
 
 Il limite è valido quando la lunghezza d’onda è piccola rispetto alle distanze su cui l’energia potenziale varia. Un elettrone di 100 elettronvolt ha una lunghezza d’onda di 0,12 nanometri: in un tubo a raggi catodici segue una traiettoria, in un cristallo, dove gli atomi distano qualche decimo di nanometro, produce figure di diffrazione. Una palla da tennis lanciata a trenta metri al secondo ha una lunghezza d’onda di circa $4 \cdot 10^{-34}$ metri, e nessun esperimento concepibile ne rivelerebbe la natura ondulatoria.
 
 ## Il corrispettivo classico {#classico}
 
-Trovare il percorso di costo minimo in una rete è un problema fondamentale dell’informatica. L’algoritmo pubblicato da Edsger Dijkstra nel 1959 procede come un fronte di Huygens. A partire dall’origine esso mantiene l’insieme dei nodi già raggiunti e, a ogni passo, vi aggiunge quello che può essere raggiunto nel tempo minore; il tempo di arrivo di ciascun nodo è così determinato una volta per tutte, e il percorso si ricostruisce risalendo all’indietro. L’elenco dei tempi di arrivo è la versione discreta della funzione $W$.
+Un problema analogo, la ricerca del percorso di costo minimo in una rete, è fra quelli classici dell’informatica, e l’algoritmo pubblicato da Edsger Dijkstra nel 1959 procede come un fronte di Huygens. A partire dall’origine esso mantiene l’insieme dei nodi già raggiunti e, a ogni passo, vi aggiunge quello che può essere raggiunto nel tempo minore; il tempo di arrivo di ciascun nodo è così determinato una volta per tutte, e il percorso si ricostruisce risalendo all’indietro. L’elenco dei tempi di arrivo è la versione discreta della funzione $W$.
 
 ```figura nome=arrivi
 I tempi di arrivo su una griglia nella quale la zona a destra è tre volte più lenta. Lo spostamento in diagonale è permesso.
@@ -114,7 +114,7 @@ I tempi di arrivo su una griglia nella quale la zona a destra è tre volte più 
 
 Su una griglia i percorsi sono costretti a seguire otto direzioni, e il risultato si avvicina soltanto in parte alla legge della rifrazione. John Tsitsiklis nel 1995, e poco dopo James Sethian, modificarono il procedimento in modo che risolva direttamente la (8), con lo stesso ordine dei calcoli; i metodi che ne derivano servono alla sismologia, alla robotica e alla fabbricazione dei circuiti.
 
-L’analogia chiarisce anche una differenza. Dijkstra esclude i percorsi sfavorevoli, perché il minimo di un insieme si trova eliminando candidati. Un’onda li percorre tutti, e quelli sfavorevoli scompaiono per interferenza. Il calcolo quantistico segue il secondo schema: un algoritmo dispone le fasi in modo che i contributi dei risultati errati si annullino, e la difficoltà consiste nel realizzare questa disposizione senza conoscere in anticipo la risposta.
+I due procedimenti differiscono però nel modo di trattare i percorsi sfavorevoli, che Dijkstra esclude, perché il minimo di un insieme si trova eliminando candidati, mentre in un’onda tutti i percorsi contribuiscono, e quelli sfavorevoli si annullano per interferenza. Il calcolo quantistico segue il secondo schema: un algoritmo dispone le fasi in modo che i contributi dei risultati errati si annullino, e la difficoltà consiste nel realizzare questa disposizione senza conoscere in anticipo la risposta.
 
 ## Problema: Un raggio nell’acqua {#raggio}
 
@@ -157,9 +157,9 @@ e la soluzione che vale zero nel punto più alto, di ascissa $x_0$, è
 
 $$y = y_0 - \frac{m^2g}{2P^2}\,(x - x_0)^2.$$
 
-La traiettoria è una parabola. Ponendo $P = mv_x$ si riconosce l’espressione consueta $g(x - x_0)^2/2v_x^2$.
+La traiettoria è una parabola, per la quale, ponendo $P = mv_x$, si riconosce l’espressione consueta $g(x - x_0)^2/2v_x^2$.
 
-Il tempo non compare in alcun passaggio, poiché il principio di Maupertuis determina la forma della traiettoria e tace sulla legge oraria. Un raggio di luce descriverebbe la stessa curva in un mezzo il cui indice diminuisse verso l’alto come $\sqrt{E - mgy}$; l’aria sopra una strada rovente, che ha l’indice minore in basso, curva i raggi nel verso opposto e produce i miraggi.
+Il tempo non compare in alcun passaggio, poiché il principio di Maupertuis determina la forma della traiettoria e lascia indeterminata la legge oraria. Un raggio di luce descriverebbe la stessa curva in un mezzo il cui indice diminuisse verso l’alto come $\sqrt{E - mgy}$; l’aria sopra una strada rovente, che ha l’indice minore in basso, curva i raggi nel verso opposto e produce i miraggi.
 ```
 
 ## Problema: Lo spessore di un raggio {#spessore}

@@ -12,7 +12,7 @@ Sia $W$ un circuito privo di misure che trasforma $\ket{0 \ldots 0}$ in uno stat
 
 $$\ket{\psi} = \sqrt{1 - p}\,\ket{A} + \sqrt{p}\,\ket{B},$$
 
-identica alla (1) della lezione precedente con $\sin\theta = \sqrt{p}$. La riflessione rispetto a $\ket{A}$ si ottiene come prima dall’oracolo. Quella rispetto a $\ket{\psi}$ si realizza applicando l’inverso di $W$, che riporta $\ket{\psi}$ in $\ket{0 \ldots 0}$, poi il cambio di segno relativo a questo stato, e infine $W$:
+identica alla (1) della lezione precedente con $\sin\theta = \sqrt{p}$. La riflessione rispetto a $\ket{A}$ si ottiene come prima dall’oracolo; quella rispetto a $\ket{\psi}$ si realizza applicando l’inverso di $W$, che riporta $\ket{\psi}$ in $\ket{0 \ldots 0}$, poi il cambio di segno relativo a questo stato, e di nuovo $W$:
 
 $$2\ket{\psi}\bra{\psi} - I = W\left(2\ket{0}\bra{0} - I\right)W^{-1}.$$
 
@@ -24,7 +24,7 @@ Si riprenda la formula del modulo 0, $(x_2 \vee x_1) \wedge \neg x_0$, soddisfat
 
 $$P_1 = p\,(3 - 4p)^2 = \frac{3}{8} \cdot \left(\frac{3}{2}\right)^2 = \frac{27}{32} \approx 0{,}844.$$
 
-Il programma mostra come una verifica classica diventi un oracolo. Il valore della disgiunzione viene calcolato su un ausiliario, impiegato per cambiare il segno e infine cancellato ripetendo le stesse operazioni nell’ordine opposto; senza questa cancellazione l’ausiliario resterebbe entangled con il registro e il diffusore non avrebbe effetto.
+Il programma mostra come una verifica classica diventi un oracolo: il valore della disgiunzione viene calcolato su un ausiliario, impiegato per cambiare il segno e poi cancellato ripetendo le stesse operazioni nell’ordine opposto, perché altrimenti l’ausiliario resterebbe entangled con il registro e il diffusore non avrebbe effetto.
 
 ```esempio vista=results
 // Cerca un’assegnazione che soddisfi la formula (x2 OR x1) AND NOT x0.
@@ -86,7 +86,7 @@ Le tre assegnazioni che soddisfano la formula, 010, 100 e 110, hanno ciascuna pr
 
 ## Il successo certo {#esatta}
 
-Se $p$ è nota, l’ultimo passo si può correggere in modo che l’angolo finale sia esattamente 90°, diminuendo opportunamente la probabilità di partenza oppure sostituendo ai cambi di segno fasi più piccole. L’algoritmo diventa allora esatto. In questo modo Brassard e Høyer resero deterministico l’algoritmo di Simon, e la stessa tecnica si applica a ogni algoritmo quantistico la cui probabilità di successo sia conosciuta.
+Se $p$ è nota, l’ultimo passo si può correggere in modo che l’angolo finale sia esattamente 90°, diminuendo opportunamente la probabilità di partenza oppure sostituendo ai cambi di segno fasi più piccole, e l’algoritmo diventa esatto. In questo modo Brassard e Høyer resero deterministico l’algoritmo di Simon, e la stessa tecnica si applica a ogni algoritmo quantistico la cui probabilità di successo sia conosciuta.
 
 ## La stima dell’ampiezza {#stima}
 
@@ -98,9 +98,9 @@ mentre con $T$ campioni indipendenti sarebbe $\sqrt{p(1-p)/T}$. Per ottenere una
 
 ## Il corrispettivo classico {#classico}
 
-L’amplificazione classica della probabilità, incontrata nel modulo 0, consiste nella ripetizione. Se un algoritmo riesce con probabilità $p$ e il successo è riconoscibile, occorrono in media $1/p$ esecuzioni; la versione quantistica ne richiede $1/\sqrt{p}$. La differenza ha un riflesso strutturale. Le esecuzioni classiche sono indipendenti, si possono interrompere e distribuire fra più macchine, mentre le iterazioni quantistiche devono susseguirsi nello stesso stato coerente, sicché la profondità del circuito cresce in proporzione al loro numero.
+L’amplificazione classica della probabilità, introdotta nel modulo 0, consiste nella ripetizione: se un algoritmo riesce con probabilità $p$ e il successo è riconoscibile, occorrono in media $1/p$ esecuzioni, contro le $1/\sqrt{p}$ della versione quantistica. Le esecuzioni classiche sono però indipendenti, si possono interrompere e distribuire fra più macchine, mentre le iterazioni quantistiche devono susseguirsi nello stesso stato coerente, sicché la profondità del circuito cresce in proporzione al loro numero.
 
-La generalità del metodo compensa la modestia del guadagno. Gli algoritmi classici per la soddisfacibilità, che esplorano un albero di scelte escludendo in anticipo i rami inutili, oppure partono da un’assegnazione casuale e la correggono a piccoli passi, hanno una probabilità di successo per singola esecuzione molto superiore a $2^{-n}$. L’amplificazione si applica a quegli stessi algoritmi, e ne dimezza l’esponente. Dal punto di vista pratico bisogna però tenere conto della lentezza delle porte protette dagli errori: un vantaggio soltanto quadratico viene assorbito dalla differenza di velocità fra i due tipi di calcolatore, a meno che il problema sia abbastanza grande da richiedere un tempo di calcolo molto lungo.
+Il guadagno è limitato, ma il metodo si applica in condizioni molto generali. Gli algoritmi classici per la soddisfacibilità, che esplorano un albero di scelte escludendo in anticipo i rami inutili, oppure partono da un’assegnazione casuale e la correggono a piccoli passi, hanno una probabilità di successo per singola esecuzione molto superiore a $2^{-n}$, e l’amplificazione, applicata a quegli stessi algoritmi, ne dimezza l’esponente. Dal punto di vista pratico bisogna però tenere conto della lentezza delle porte protette dagli errori: un vantaggio soltanto quadratico viene assorbito dalla differenza di velocità fra i due tipi di calcolatore, a meno che il problema sia abbastanza grande da richiedere un tempo di calcolo molto lungo.
 
 ## Esercizio: Un’altra formula {#altra_formula}
 

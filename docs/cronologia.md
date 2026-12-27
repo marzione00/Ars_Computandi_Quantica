@@ -2,6 +2,10 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 1.9.1
+
+Revisione della prosa in lezioni, esempi e glossario, nelle due lingue: circa 520 passi. I periodi brevi accostati sono riuniti in periodi articolati; le personificazioni, le metafore e le frasi che si limitano ad annunciare il contenuto seguente sono sostituite dall’enunciato corrispondente. Venticinque titoli di paragrafo indicano ora l’argomento trattato; gli indirizzi dei paragrafi non cambiano. Formule, dati, date e programmi sono quelli della versione precedente.
+
 ## 1.9.0
 
 Controllo delle fonti storiche nei moduli da 0 a 8 e nella parte «Origini». Corretti sette passi: Rutherford nel 1911 lasciò indeterminato il segno della carica centrale dell’atomo; il nome di meccanica statistica risale a una comunicazione di Gibbs del 1884, e il trattato è del 1902; Feynman espose la propria osservazione nel 1981 e la pubblicò l’anno seguente; Shor trovò l’algoritmo per la fattorizzazione nella settimana in cui espose in un seminario quello per i logaritmi discreti; lo scritto di Peirce del 1880 fu pubblicato nel 1933; il termine qubit nacque in una conversazione fra Schumacher e Wootters, e l’articolo che lo contiene fu consegnato nel 1993; il cifrario a blocco monouso era già stato descritto da Frank Miller nel 1882. Aggiornato il primato di fattorizzazione, che dal settembre 2026 riguarda un numero di 896 bit.

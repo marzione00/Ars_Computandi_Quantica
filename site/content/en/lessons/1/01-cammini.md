@@ -5,17 +5,17 @@ simbolo: fenditure
 slide: 96
 fonti: M. Planck, Zur Theorie des Gesetzes der Energieverteilung im Normalspectrum, 1900 | M. Born, Zur Quantenmechanik der Stoßvorgänge, 1926 | C. Davisson, L. H. Germer, Diffraction of Electrons by a Crystal of Nickel, 1927 | P. G. Merli, G. F. Missiroli, G. Pozzi, On the Statistical Aspect of Electron Interference Phenomena, 1976 | Mermin, §1.6 | Haroche, Raimond, §2.2
 ---
-Quantum computing uses a rule for combining possibilities that differs from that of the classical theory of probability, and the rule was imposed on physics by experiments before anyone imagined a use for it in computation. This lesson retraces its origin and applies it to the simplest case, that of a system that can follow two paths. All the algorithms of the course are, in the last analysis, an elaboration of it.
+Quantum computation combines possibilities according to a rule different from that of classical probability theory, which experiments imposed on physics long before anyone imagined using it in computation. This lesson retraces its origin and applies it to the simplest case, that of a system that can follow two paths, to which all the algorithms of the course will later be traced back.
 
 ## From quanta to waves of probability {#storia}
 
-In October 1900 Max Planck proposed a correct formula for the spectrum of the radiation emitted by a hot body, and in December he managed to deduce it by dividing the energy of the bodies that exchange light of frequency $\nu$ into elements of size $h\nu$, where $h$ is a constant of nature. What he meant by that division is discussed in the part on the origins, which reconstructs the whole story. Five years later Albert Einstein attributed a discrete structure to light itself, and explained the photoelectric effect in this way. Light, which throughout the nineteenth century had been described as a wave on the evidence of interference, now also presented itself as a collection of corpuscles.
+In October 1900 Max Planck proposed a correct formula for the spectrum of the radiation emitted by a hot body, and in December he managed to deduce it by dividing the energy of the bodies that exchange light of frequency $\nu$ into elements of size $h\nu$, where $h$ is a constant of nature. The meaning he attached to this division is discussed in the part on the origins. Five years later Albert Einstein assigned a discrete structure to light itself, and in this way explained the photoelectric effect. Light, which throughout the nineteenth century had been described as a wave on the evidence of interference, now also presented itself as a collection of corpuscles.
 
 Between 1923 and 1924 Louis de Broglie extended the ambiguity to matter, proposing to associate with every particle of momentum $p$ a wavelength
 
 $$\lambda = \frac{h}{p}.$$
 
-Confirmation came in 1927, when Clinton Davisson and Lester Germer observed that electrons reflected by a crystal of nickel are distributed along the directions expected for the diffraction of a wave. It remained to establish which quantity was oscillating. Erwin Schrödinger, who had written the equation of these waves in 1926, initially interpreted them as a material distribution of charge; in the same year Max Born, studying collisions, recognised that the intensity of the wave at a point determines the **probability** of finding the particle there. The wave was thus understood as an instrument for computing probabilities, and its value, a complex number, took the name of **probability amplitude**.
+Confirmation came in 1927, when Clinton Davisson and Lester Germer observed that electrons reflected by a crystal of nickel are distributed along the directions expected for the diffraction of a wave. Which quantity was oscillating, however, remained to be established. Erwin Schrödinger, who had written the equation of these waves in 1926, at first interpreted them as a material distribution of charge; in the same year Max Born, studying collisions, recognised that the intensity of the wave at a point determines the **probability** of finding the particle there. The wave was thus understood as an instrument for computing probabilities, and its value, a complex number, took the name of **probability amplitude**.
 
 A direct verification of this reading requires particles sent one at a time. In 1974 Pier Giorgio Merli, Gian Franco Missiroli and Giulio Pozzi recorded in Bologna, in an experiment published two years later, with an electron microscope, the arrival of single electrons that had crossed a device equivalent to two slits: each one left an isolated point, and the fringes formed by accumulation.
 
@@ -25,11 +25,11 @@ The arrivals of single particles on a screen placed behind two slits. The positi
 
 ## The rule of amplitudes {#regola}
 
-Consider an event that can occur in two ways. If the two ways are classical alternatives, with probabilities $p_1$ and $p_2$, the probability of the event is their sum. Quantum theory instead assigns to each way a complex amplitude $A_1$ or $A_2$, and when no element of the physical situation makes it possible to establish which of the two has occurred it prescribes that the amplitudes be added before the squared modulus is computed:
+Consider an event that can come about in two ways. If these are classical alternatives, with probabilities $p_1$ and $p_2$, the probability of the event is their sum. Quantum theory instead assigns to each way a complex amplitude $A_1$ or $A_2$, and when no element of the physical situation makes it possible to establish which of the two has occurred it prescribes that the amplitudes be added before the squared modulus is computed:
 
 $$P = |A_1 + A_2|^2 = |A_1|^2 + |A_2|^2 + 2\,|A_1|\,|A_2| \cos\varphi,$$
 
-where $\varphi$ is the difference between the arguments of the two complex numbers, called the **relative phase**. The first two terms reproduce the classical result. The third, the **interference term**, can be positive or negative, and in the latter case it makes the event less probable than it would be if one of the two ways were prevented.
+where $\varphi$ is the difference between the arguments of the two complex numbers, called the **relative phase**. The first two terms reproduce the classical result, while the third, the **interference term**, can be positive or negative, and in the latter case makes the event less probable than it would be if one of the two ways were blocked.
 
 ## An interferometer {#interferometro}
 
@@ -73,7 +73,7 @@ c = measure q;
 1 1
 ```
 
-The delay leaves the probability of each path unchanged, equal to 1/2 before and after its application, and yet it determines the exit. The information contained in the phase becomes observable only when the paths come together.
+The delay determines the output while leaving unchanged the probability of each path, equal to 1/2 before and after its application, since the information contained in the phase becomes observable only when the paths are reunited.
 
 With a delay of 90° the two contributions are perpendicular in the complex plane, the interference term vanishes and the exits become equally probable again.
 

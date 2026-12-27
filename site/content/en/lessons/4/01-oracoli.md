@@ -27,9 +27,9 @@ $$\mathrm{P} \subseteq \mathrm{BPP} \subseteq \mathrm{BQP} \subseteq \mathrm{PSP
 The classes of problems solvable with the three models of computation, arranged according to the inclusions that have been proved. The differences in width represent conjectures.
 ```
 
-The first is immediate, because a deterministic procedure is a probabilistic one that gives up the use of chance. The second follows from two facts already met: every classical computation can be made reversible with a moderate increase in resources, as seen in module 3, and the measurement of the state $H\ket{0}$ provides a random bit. The third is obtained by observing that the probability of an outcome comes from a sum over all the computational paths, whose terms, although exponential in number, can be computed and accumulated one at a time while reusing the same memory.
+The first is immediate, because a deterministic procedure is a particular case of a probabilistic procedure, in which no random choice is made. The second follows from the possibility of making every classical computation reversible with a limited increase in resources, proved in module 3, and from the fact that the measurement of the state $H\ket{0}$ provides a random bit. The third is obtained by observing that the probability of an outcome comes from a sum over all the computational paths, whose terms, although exponential in number, can be computed and accumulated one at a time while reusing the same memory.
 
-None of the inclusions (1) has been proved to be proper. A consequence of importance for the whole course follows: since BPP and BQP lie between P and PSPACE, a proof that a quantum computer is more powerful than a classical one would imply that P differs from PSPACE, and would therefore settle a question that the classical theory has left open for more than half a century.
+For none of the inclusions (1) is a proof known that it is strict, and the difficulty extends to the comparison between the two models of computation: since BPP and BQP lie between P and PSPACE, a proof that a quantum computer is more powerful than a classical one would imply that P is different from PSPACE, and would therefore settle a question that classical theory has left open for more than half a century.
 
 ## Physics enters the theory {#fisica}
 
@@ -92,9 +92,9 @@ $$\mathrm{P}^A = \mathrm{NP}^A, \quad \mathrm{P}^B \neq \mathrm{NP}^B,$$
 
 where the exponent indicates that every machine of the class can consult the oracle and NP is the class of the problems whose solutions are verified in polynomial time. The theorem shows that the relation between two classes can change with the oracle, and that an argument valid in the presence of any oracle is insufficient to decide whether P and NP coincide.
 
-The results of this module must be read in the same light. Simon’s algorithm proves that there is an oracle relative to which BQP contains problems outside BPP, and therefore that no efficient classical simulation of quantum computers can treat the functions consulted as closed boxes. A simulation that exploits the inner structure of the circuits remains possible in principle, and the example of Bernstein and Vazirani will show that in some cases it actually exists.
+The same caution applies to the results of this module. Simon’s algorithm proves that there exists an oracle relative to which BQP contains problems outside BPP, and therefore that no efficient classical simulation of quantum computers can treat the functions consulted as black boxes. A simulation that exploits the inner structure of the circuits remains possible in principle, and the example of Bernstein and Vazirani will show that in some cases it actually exists.
 
-Within these limits the model offers two advantages that explain its success. It makes it possible in the first place to establish unconditional lower bounds, since the number of queries needed is proved with elementary combinatorial arguments; in the second place it indicates which structures a quantum computer can recognise, and it was precisely a structure found in this way, periodicity, that led Peter Shor from Simon’s algorithm to the factoring of integers, which will be the subject of module 5.
+Within these limits the model retains a twofold interest. In the first place it makes it possible to establish unconditional lower bounds, since the number of queries required is proved by elementary combinatorial arguments; in the second place it indicates which structures a quantum computer is able to recognise, and periodicity, identified in this way, led Peter Shor from Simon’s algorithm to the factorisation of integers, which will be the subject of module 5.
 
 ## Exercise: An oracle for the disjunction {#disgiunzione}
 

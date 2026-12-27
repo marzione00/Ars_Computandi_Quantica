@@ -9,9 +9,9 @@ The algorithms of Simon and of Shor owe their effectiveness to a regularity of t
 
 ## The problem and its classical cost {#problema}
 
-Let $f$ be a function that associates a bit with each of $N$ elements, and let the **solutions** be the elements on which it is 1. Suppose that there is a single solution and that the function is accessible only through an oracle. A classical procedure examines the elements one after another, and since every negative answer excludes only the element queried, after $k$ queries the probability of having met the solution is $k/N$. On average $(N+1)/2$ of them are needed, and no strategy can do better.
+Let $f$ be a function that associates a bit with each of $N$ elements, and let the **solutions** be the elements on which it is 1. Suppose that there is a single solution and that the function is accessible only through an oracle. A classical procedure examines the elements one after another, and since every negative answer excludes only the element queried, after $k$ queries the probability of having met the solution is $k/N$; on average $(N+1)/2$ of them are needed, and no classical strategy can reduce their number.
 
-The image of a search in an archive, to which the title of the original article refers, can be misleading. The oracle is a circuit capable of recognising a solution when it is presented with one, for example of verifying whether a key decrypts a message correctly or whether an assignment satisfies a formula. For a list of data without rules the circuit would have to contain the list itself, and its construction would have a cost proportional to $N$, sufficient to cancel the benefit.
+The title of the original article refers to the search of a database, but the comparison must be understood with caution. The oracle is a circuit capable of recognising a solution when it is presented with one, for example of verifying whether a key correctly decrypts a message or whether an assignment satisfies a formula. For a list of data without rules the circuit would have to contain the list itself, and its construction would have a cost proportional to $N$, sufficient to cancel the benefit.
 
 ## The two operations {#operazioni}
 

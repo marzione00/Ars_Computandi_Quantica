@@ -135,7 +135,7 @@ The classes P, NP, PSPACE and EXP, each contained in the next.
 rinvii: 0/04-complessita#caso | 4/01-oracoli#calcolabilita
 vedi: nondeterminismo | bqp
 
-Class of the problems solvable in polynomial time by a machine that can draw random bits, with an error probability not greater than 1/3. The value of the threshold is conventional: by repeating the computation and adopting the most frequent answer the error decreases exponentially with the number of repetitions. BPP is the natural term of comparison for a quantum computer, which is itself subject to errors of this kind.
+Class of the problems solvable in polynomial time by a machine that can draw random bits, with an error probability not greater than 1/3. The value of the threshold is conventional: by repeating the computation and adopting the most frequent answer the error decreases exponentially with the number of repetitions. For a quantum computer, which is likewise subject to errors of this kind, BPP is the classical term of comparison.
 
 ```figura nome=maggioranza momento=3
 The probability that the majority is wrong, as a function of the number of repetitions.
@@ -175,7 +175,7 @@ The same ciphertext corresponds, with another key, to a different message.
 rinvii: 0/05-informazione#computazionale | 8/01-minaccia#famiglie
 vedi: pubblica | rsa | shor
 
-Function that is easy to compute and hard to invert. An example is exponentiation modulo a prime number, whose inverse is called the discrete logarithm and supports the key exchange of Diffie and Hellman. The existence of one-way functions is an unproved assumption, on which the whole of public-key cryptography rests; Shor’s algorithm refutes it for the discrete logarithm and for factoring.
+Function that is easy to compute and hard to invert. An example is exponentiation modulo a prime number, whose inverse is called the discrete logarithm and supports the key exchange of Diffie and Hellman. The existence of one-way functions is a hypothesis never proved, on which all public-key cryptography rests, and which fails for the discrete logarithm and for factorisation when the adversary has Shor’s algorithm available.
 
 ```figura nome=potenze momento=3
 The remainders of 3ˣ modulo 17: computing one is quick, going back to the exponent requires a search.
@@ -195,7 +195,7 @@ The closed trajectory of a pendulum that oscillates.
 rinvii: fisica/01-stato#previsione | fisica/01-stato#determinismo
 vedi: spazio-fasi | meccanica-statistica
 
-A theory is deterministic when its laws assign a single future to every state. The property concerns the equations, and must be distinguished from predictability, which depends on the precision with which the state is known. In a chaotic system the distance between two neighbouring states grows exponentially, and the duration of a forecast increases only with the logarithm of the initial precision. A system can therefore be deterministic and unpredictable.
+A theory is deterministic when its laws assign a single future to every state. The property concerns the equations, and must be distinguished from predictability, which depends on the precision with which the state is known. In a chaotic system the distance between two neighbouring states grows exponentially, and the duration of a prediction increases only with the logarithm of the initial precision, so that a deterministic system can be unpredictable.
 
 ```figura nome=previsione momento=3
 Two states with the first ten digits equal, after eight steps of a deterministic law.
@@ -235,7 +235,7 @@ The energy density according to Planck, to Wien and to equipartition.
 rinvii: fisica/04-corpo-nero#dicembre | fisica/05-quanti#luce | fisica/05-quanti#fotoelettrico
 vedi: corpo-nero | modello-bohr
 
-The quantity $h\nu$ in which an oscillator or a radiation of frequency $\nu$ exchanges energy, where $h$ is Planck’s constant. The finite element appears in 1900 as a means of counting; in 1905 Einstein attributed it to light itself, and deduced that the energy of the electrons freed from a metal is $h\nu - W$. The Compton effect also assigns to it a momentum, $h\nu/c$. The light quantum later took the name of photon.
+The quantity $h\nu$ in which an oscillator or a radiation of frequency $\nu$ exchanges energy, where $h$ is Planck’s constant. The finite element appears in 1900 as a means of counting; in 1905 Einstein attributed it to light itself, and deduced that the energy of the electrons freed from a metal is $h\nu - W$. The Compton effect also assigns to the quantum of light, which later took the name of photon, a momentum, $h\nu/c$.
 
 ```figura nome=fotoelettrico momento=3
 The energy of the electrons freed from two metals: the slope of the lines is Planck’s constant.
@@ -315,7 +315,7 @@ The trajectories of the particles after two slits.
 rinvii: fisica/09-interpretazioni#everett
 vedi: problema-misura | decoerenza
 
-An interpretation of 1957, also known as the many-worlds interpretation, which applies Schrödinger’s equation to every system, the observer included. After a measurement the state contains a term for every outcome, and in each of them the observer has recorded only one. Decoherence prevents the terms from interfering. The most discussed point is the meaning of probability when every outcome occurs. Deutsch found in it the motivation for defining the universal quantum computer.
+An interpretation of 1957, also known as the many-worlds interpretation, which applies Schrödinger’s equation to every system, the observer included. After a measurement the state contains a term for each outcome, in each of which the observer has recorded only one, and decoherence prevents the terms from interfering. The most discussed point is the meaning of probability when every outcome occurs. Deutsch found in it the motivation for defining the universal quantum computer.
 
 ```figura nome=rami momento=3
 The four terms that are formed after two measurements, with their weights.
@@ -535,7 +535,7 @@ A plucked string: its form is at every instant a sum of modes.
 rinvii: meccanica/02-onde#gruppo | meccanica/02-onde#dispersione
 vedi: pacchetto | campo
 
-Velocity $d\omega/dk$ with which the profile of a group of waves with close wave numbers moves. It is in general different from the phase velocity $\omega/k$, with which a single crest moves: on deep water it is half of it, for a free electron twice. A de Broglie wave has a group velocity equal to that of the particle, and this coincidence made the hypothesis plausible.
+Velocity $d\omega/dk$ with which the profile of a group of waves with neighbouring wavenumbers moves, in general different from the phase velocity $\omega/k$, with which a single crest moves: on deep water it is half of it, for a free electron twice. A de Broglie wave has a group velocity equal to that of the particle, and this coincidence made the hypothesis plausible.
 
 ```figura nome=gruppo momento=1
 A group of waves on water and a crest that passes through it.
@@ -545,7 +545,7 @@ A group of waves on water and a crest that passes through it.
 rinvii: meccanica/03-ottica#fermat | meccanica/03-ottica#stazionario | meccanica/03-ottica#maupertuis
 vedi: interferenza | hamiltoniana
 
-Principle according to which light follows between two points a path whose time is stationary, usually least. The law of refraction descends from it. The explanation comes from the wave theory: light travels along all the paths, and only those close to the stationary time have concordant phases and add up. Maupertuis and Euler extended the idea to bodies, replacing time with action, and Feynman to quantum amplitudes.
+Principle according to which light follows between two points a path whose time is stationary, usually a minimum, and from which the law of refraction is derived. The explanation comes from the wave theory: light travels along all the paths, and only those close to the stationary time have concordant phases and add up. Maupertuis and Euler extended the idea to bodies, replacing time with action, and Feynman to quantum amplitudes.
 
 ```figura nome=rifrazione momento=2
 Three paths of light from air to water, with the times taken.
@@ -635,7 +635,7 @@ A fixed vector and a rotating triple of axes: the sum of the squares of the proj
 rinvii: meccanica/09-postulati#zenone
 vedi: misura | problema-misura | decoerenza
 
-Slowing down of the evolution of a system produced by repeated measurements. For short times the probability of leaving the initial state grows with the square of the time; if every measurement brings the system back to the beginning, $n$ measurements in a fixed time reduce the overall probability in proportion to $1/n$. The phenomenon was observed in 1990 with beryllium ions. It does not require an observer: it is sufficient that the outcome be imprinted in another system.
+Slowing down of the evolution of a system produced by repeated measurements. For short times the probability of leaving the initial state grows with the square of the time; if every measurement brings the system back to the beginning, $n$ measurements in a fixed time reduce the overall probability in proportion to $1/n$. The phenomenon was observed in 1990 with beryllium ions. The effect does not require an observer, and it is sufficient that the outcome be recorded by another system.
 
 ```figura nome=zenone momento=2
 The probability of remaining in the initial state, with an increasing number of measurements.
@@ -744,7 +744,7 @@ A global phase turns the two arrows together, a relative phase turns only one of
 rinvii: 1/02-qubit#ampiezze | 2/03-osservabili#successione | 2/01-vettori#born
 vedi: born | osservabile | valore-atteso
 
-Operation that extracts a classical outcome from a quantum system. The probabilities are fixed by the state through Born’s rule, and after the measurement the system is in the state corresponding to the outcome, so that an immediate repetition confirms it. Measurement is the only irreversible operation of the circuit model. Applying a gate before the reading is equivalent to choosing another measurement.
+Operation that extracts a classical outcome from a quantum system. The probabilities are fixed by the state through Born’s rule, and after the measurement the system is in the state corresponding to the outcome, so that an immediate repetition confirms it. Measurement is the only irreversible operation of the circuit model, and applying a gate before the readout is equivalent to choosing a different one.
 
 ```figura nome=lettura momento=2
 After the outcome 1 the state is |1⟩, and the previous amplitudes are lost.
@@ -834,7 +834,7 @@ The areas of the squares built on the projections are the probabilities of the t
 rinvii: 2/01-vettori#ket | 2/01-vettori#distinguibilita | algebra/03-proiezioni#prodotto
 vedi: ket | clonazione | bb84
 
-Complex number $\braket{\phi}{\psi}$ that measures how much two states resemble each other. When it is zero the states are orthogonal, and a measurement distinguishes them with certainty; when its modulus is 1 they coincide, up to a phase. In the intermediate cases no measurement always succeeds in recognising which of the two was prepared. This impossibility lies at the basis of quantum key distribution.
+Complex number $\braket{\phi}{\psi}$ that measures how much two states resemble each other. When it is zero the states are orthogonal, and a measurement distinguishes them with certainty; when its modulus is 1 they coincide, up to a phase. In the intermediate cases no measurement always succeeds in recognising which of the two has been prepared, an impossibility on which quantum key distribution is founded.
 
 ```figura nome=distinguere momento=2
 As the angle decreases the product grows, and the two states become harder to distinguish.
@@ -943,7 +943,7 @@ The gates X and Z in two different orders: the results differ by the sign.
 rinvii: 2/04-misura#atteso | 2/04-misura#precisione
 vedi: osservabile | amplificazione
 
-Average of the results of an observable over a large number of copies of the same state: $\langle A \rangle = \bra{\psi}A\ket{\psi}$. It is in general different from each of the possible results. The error of the estimate decreases as the inverse of the square root of the number of measurements, so that one more decimal digit requires a hundred times as many. The three expected values of X, Y and Z are the coordinates of the state on the Bloch sphere.
+Average of the results of an observable over a large number of copies of the same state, $\langle A \rangle = \bra{\psi}A\ket{\psi}$, in general different from each of the possible results. The error of the estimate decreases as the inverse of the square root of the number of measurements, so that one more decimal digit requires a hundred times as many. The three expected values of X, Y and Z are the coordinates of the state on the Bloch sphere.
 
 ```figura nome=medie momento=3
 The average of the results approaches the expected value as the number of measurements grows.
@@ -973,7 +973,7 @@ The preparation of a Bell pair: after the CNOT only the terms 00 and 11 remain.
 rinvii: 2/05-tensore#bell | 2/05-tensore#classico
 vedi: entanglement | stati-di-bell
 
-Limit satisfied by every theory in which the results of the measurements are determined in advance by local information. In the version of Clauser, Horne, Shimony and Holt the sum of four average values cannot exceed 2, while a Bell pair reaches $2\sqrt{2}$. The experiments have confirmed the quantum value. Read as a game between two people who do not communicate, the inequality offers a quantum advantage proved without assumptions of complexity.
+Limit satisfied by every theory in which the results of the measurements are determined in advance by local information. In the version of Clauser, Horne, Shimony and Holt the sum of four average values cannot exceed 2, while a Bell pair reaches $2\sqrt{2}$. Experiments have confirmed the quantum value. In a game between two people who do not communicate the inequality corresponds to a quantum advantage proved without complexity assumptions.
 
 ```figura nome=disuguaglianza momento=2
 The four terms and their sum, which in the Bell pair exceeds the classical limit.
@@ -1120,7 +1120,7 @@ The gates H, T and CNOT, sufficient to approximate every transformation.
 rinvii: 3/01-leggere#universalita
 vedi: circuito | coerenza
 
-Two measures of the cost of a circuit. The size is the total number of gates; the depth is the number of steps needed when the gates that act on different qubits are performed together. The second is compared with the coherence time of the device. Two circuits with the same effect and the same size may have different depths, according to the order in which the gates are arranged.
+Two measures of the cost of a circuit. The size is the total number of the gates; the depth, to be compared with the coherence time of the device, is the number of the steps necessary when the gates acting on different qubits are executed together. Two circuits with the same effect and the same size may have different depths, according to the order in which the gates are arranged.
 
 ```circuito
 // Ties four qubits with three CNOTs in only two steps, after the gate H.
@@ -1295,7 +1295,7 @@ The phases of the amplitudes advance by the same quantity from one label to the 
 rinvii: 5/01-fourier#quantistica | 5/01-fourier#frequenza | 5/01-fourier#classico
 vedi: fourier | stima-fase | porta-di-fase
 
-Unitary operator, abbreviated as QFT, that applies the discrete Fourier transform to the amplitudes of a register. On $n$ qubits it requires about $n^2/2$ gates, while the classical transform operates on all the $2^n$ numbers. The comparison must be interpreted with caution, because the transformed amplitudes remain inaccessible: the QFT is useful when the state has a periodic structure, which a single reading reveals.
+Unitary operator, abbreviated as QFT, that applies the discrete Fourier transform to the amplitudes of a register. On $n$ qubits it requires about $n^2/2$ gates, while the classical transform operates on all the $2^n$ numbers. The transformed amplitudes, however, remain inaccessible, and the QFT is useful when the state has a periodic structure, which a single readout makes it possible to recognise.
 
 ```circuito
 // The Fourier transform on three qubits.
@@ -1534,7 +1534,7 @@ The measurement of the two inner qubits ties the outer ones together.
 rinvii: 7/01-bb84#clonazione | 2/01-vettori#distinguibilita
 vedi: prodotto-scalare | ausiliario
 
-Circuit that estimates the similarity of two unknown states without reading them. An auxiliary qubit in a superposition controls the exchange of the two registers; after a gate H, the probability of reading 0 is $(1 + |\braket{\phi}{\psi}|^2)/2$. Equal states always give 0, orthogonal states 0 and 1 with equal frequency. A single run supplies one bit, and the estimate therefore requires many copies. A complete program is among the examples of module 4.
+Circuit that estimates the similarity of two unknown states without reading them. An auxiliary qubit in a superposition controls the exchange of the two registers; after a gate H, the probability of reading 0 is $(1 + |\braket{\phi}{\psi}|^2)/2$. Equal states always give 0, orthogonal states 0 and 1 with equal frequency, but since a single run provides one bit the estimate requires many copies. A complete program is among the examples of module 4.
 
 ```circuito
 // Compares the state |0⟩ with the state |+⟩.
@@ -1565,7 +1565,7 @@ The comparison between |0⟩ and |+⟩, whose inner product is 1/√2.
 rinvii: 7/04-sindrome#codice | 7/04-sindrome#continuo | 7/05-codici#errori
 vedi: sindrome | stabilizzatore | soglia
 
-Set of techniques that protect a state by distributing it over several physical qubits. The no-cloning theorem rules out copying it; it is therefore encoded in an entangled state, and quantities are measured that reveal the error without revealing the data. The measurement moreover reduces a continuous error, such as a small rotation, to one case of a finite set. The first codes were found by Peter Shor and by Andrew Steane between 1995 and 1996.
+Set of techniques that protect a state by distributing it over several physical qubits. Since the no-cloning theorem rules out copying it, it is encoded in an entangled state, and quantities are measured that identify the error without providing information about the data. The measurement moreover reduces a continuous error, such as a small rotation, to one case of a finite set. The first codes were found by Peter Shor and by Andrew Steane between 1995 and 1996.
 
 ```circuito
 // Encodes a qubit in the three-qubit code.

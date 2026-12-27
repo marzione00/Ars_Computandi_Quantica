@@ -4,7 +4,7 @@ obiettivo: Reconstruct the period from an approximate reading.
 simbolo: quoziente
 fonti: Euclid, Elements, book VII | G. H. Hardy, E. M. Wright, An Introduction to the Theory of Numbers, 1938 | P. W. Shor, Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer, 1997 | Mermin, §3.7, app. K
 ---
-In the previous lesson the period divided exactly the number $Q$ of the exponents, and the reading was an integer multiple of $Q/r$. In general $r$ is unknown and $Q$ is a power of two, so that the coincidence is exceptional. The outcomes then gather around the values $kQ/r$, which are not integers, and the period must be derived from an approximation. The problem of finding a simple fraction close to a given number was solved by Greek mathematics, with a procedure that can be read in Euclid’s *Elements*, and its modern theory goes back to Euler and Lagrange.
+In the previous lesson the period divided the number $Q$ of the exponents exactly, and the readout was an integer multiple of $Q/r$. This coincidence is exceptional, because $Q$ is a power of two and $r$ is an unknown integer, in general not of this form. The outcomes then gather around the values $kQ/r$, which are not integers, and the period must be derived from an approximation. The problem of finding a simple fraction close to a given number was solved by Greek mathematics, with a procedure that can be read in Euclid’s *Elements*, and its modern theory goes back to Euler and Lagrange.
 
 ## An approximate reading {#approssimata}
 

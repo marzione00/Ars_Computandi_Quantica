@@ -5,7 +5,7 @@ simbolo: reversibile
 slide: 59
 fonti: C. H. Bennett, Logical Reversibility of Computation, 1973 | E. Fredkin, T. Toffoli, Conservative Logic, 1982 | C. H. Bennett, Time/Space Trade-Offs for Reversible Computation, 1989 | Mermin, §§2.1, 2.3
 ---
-Gli algoritmi quantistici contengono quasi sempre un calcolo classico, eseguito su una sovrapposizione di ingressi: la valutazione di una funzione, un’operazione aritmetica, la verifica di una condizione. Poiché le porte quantistiche sono invertibili, quel calcolo deve essere riformulato in modo reversibile. Gli strumenti necessari erano già disponibili quando il calcolo quantistico nacque, grazie alle ricerche sul costo energetico dell’informazione esposte nel modulo 0; Feynman li conosceva, e ne fece il punto di partenza del proprio modello.
+Gli algoritmi quantistici contengono quasi sempre un calcolo classico, eseguito su una sovrapposizione di ingressi: la valutazione di una funzione, un’operazione aritmetica, la verifica di una condizione. Poiché le porte quantistiche sono invertibili, quel calcolo deve essere riformulato in modo reversibile, con strumenti che erano già disponibili quando il calcolo quantistico nacque, grazie alle ricerche sul costo energetico dell’informazione esposte nel modulo 0; Feynman li conosceva, e ne fece la base del proprio modello.
 
 ## La forma generale {#forma}
 
@@ -34,7 +34,7 @@ ccx a[1], a[0], b;
 111 1/4
 ```
 
-Lo stato risultante associa a ciascun ingresso il valore corrispondente. Una misura ne estrae una sola coppia, e il modulo 4 discuterà quali conclusioni se ne possano trarre.
+Lo stato risultante associa a ciascun ingresso il valore corrispondente, ma una misura ne estrae una sola coppia; il modulo 4 discuterà quali conclusioni se ne possano trarre.
 
 ## I qubit ausiliari {#ausiliari}
 
@@ -42,9 +42,9 @@ Con la porta di Toffoli e l’inversione si costruisce qualunque funzione boolea
 
 $$\ket{x}\ket{0}\ket{y} \mapsto \ket{x}\ket{g(x)}\ket{y \oplus f(x)},$$
 
-dove $g(x)$ rappresenta l’insieme dei valori intermedi. In un calcolo classico essi verrebbero trascurati. Su una sovrapposizione di ingressi il registro ausiliario si comporta invece come l’ambiente del modulo 1: conserva una traccia di $x$, è entangled con gli altri registri, e impedisce ai termini di interferire.
+dove $g(x)$ rappresenta l’insieme dei valori intermedi. In un calcolo classico essi verrebbero trascurati, mentre su una sovrapposizione di ingressi il registro ausiliario si comporta come l’ambiente del modulo 1, in quanto conserva una traccia di $x$, è entangled con gli altri registri e impedisce ai termini di interferire.
 
-Il procedimento di Bennett risolve la difficoltà in tre fasi. Si esegue il calcolo $C$, si copia il risultato su un registro a parte mediante porte CNOT, si applicano le inverse delle porte di $C$ nell’ordine opposto. Al termine il registro ausiliario è tornato a zero, ed è separato dagli altri.
+Il procedimento di Bennett risolve la difficoltà in tre fasi: si esegue il calcolo $C$, si copia il risultato su un registro a parte mediante porte CNOT, e si applicano infine le inverse delle porte di $C$ nell’ordine opposto, dopo di che il registro ausiliario è tornato a zero ed è separato dagli altri.
 
 ```figura nome=pulizia
 Il procedimento di Bennett. Il blocco C calcola il risultato insieme ai valori intermedi, una CNOT lo copia, il blocco inverso riporta a zero gli ausiliari.
@@ -99,11 +99,11 @@ $$2T + m,$$
 
 a cui si aggiungono i qubit ausiliari. Il tempo raddoppia, e la memoria cresce in proporzione al numero dei passi. Nel 1989 Bennett mostrò che la seconda conseguenza si può mitigare: suddividendo il calcolo in tratti, e cancellando i risultati parziali non appena sono serviti a produrre i successivi, un procedimento di tempo $T$ e memoria $S$ diventa reversibile con memoria dell’ordine di $S \log T$ e tempo $T^{1 + \varepsilon}$, con $\varepsilon$ piccolo a piacere.
 
-Il risultato ha per il calcolo quantistico un significato teorico preciso. Ogni funzione calcolabile in modo efficiente da un circuito classico è calcolabile in modo efficiente da un circuito quantistico, e l’inclusione della classe P nella classe BQP ne è una conseguenza. Sul piano pratico, invece, l’aritmetica reversibile è la parte più onerosa di molti algoritmi: nel calcolo di Shor quasi tutte le porte appartengono all’elevamento a potenza modulare.
+Ne segue che ogni funzione calcolabile in modo efficiente da un circuito classico lo è anche da un circuito quantistico, e che la classe P è contenuta nella classe BQP. L’aritmetica reversibile rimane tuttavia la parte più onerosa di molti algoritmi: nel calcolo di Shor quasi tutte le porte appartengono all’elevamento a potenza modulare.
 
 ## Il corrispettivo classico {#classico}
 
-La liberazione degli ausiliari non ha equivalente nella programmazione ordinaria, dove la memoria non più utile viene semplicemente sovrascritta. Sovrascrivere significa cancellare, un’operazione irreversibile che cede informazione all’ambiente. Per un calcolo classico la conseguenza è un consumo minimo di energia, trascurabile nei dispositivi odierni; per un calcolo quantistico è la perdita dell’interferenza, e con essa del vantaggio. Una stessa proprietà fisica, che nel primo caso limita il rendimento, nel secondo decide della correttezza del risultato.
+La liberazione degli ausiliari non ha equivalente nella programmazione ordinaria, dove la memoria non più utile viene sovrascritta. La sovrascrittura è una cancellazione, ossia un’operazione irreversibile che cede informazione all’ambiente. In un calcolo classico ne deriva un consumo minimo di energia, trascurabile nei dispositivi odierni, mentre in un calcolo quantistico viene meno l’interferenza, dalla quale dipende la correttezza del risultato.
 
 ## Esercizio: Una disgiunzione reversibile {#or}
 

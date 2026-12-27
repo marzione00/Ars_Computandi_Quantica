@@ -4,7 +4,7 @@ obiettivo: Costruire lo spazio di un sistema composto, dimostrare la decomposizi
 simbolo: legami
 fonti: G. Zehfuss, Über eine gewisse Determinante, 1858 | E. Beltrami, Sulle funzioni bilineari, 1873 | C. Jordan, Mémoire sur les formes bilinéaires, 1874 | E. Schmidt, Zur Theorie der linearen und nichtlinearen Integralgleichungen, 1907 | J. von Neumann, Mathematische Grundlagen der Quantenmechanik, 1932 | E. Schrödinger, Discussion of Probability Relations between Separated Systems, 1935 | C. Eckart, G. Young, The Approximation of One Matrix by Another of Lower Rank, 1936 | H. V. Henderson, F. Pukelsheim, S. R. Searle, On the History of the Kronecker Product, 1983 | G. W. Stewart, On the Early History of the Singular Value Decomposition, 1993 | D. Loss, D. P. DiVincenzo, Quantum Computation with Quantum Dots, 1998 | R. Jozsa, N. Linden, On the Role of Entanglement in Quantum Computational Speed-Up, 2003 | G. Vidal, Efficient Classical Simulation of Slightly Entangled Quantum Computations, 2003 | J. R. Petta e altri, Coherent Manipulation of Coupled Electron Spins in Semiconductor Quantum Dots, 2005 | Lay, §§2.4, 7.4 | Zee, pp. 29, 98–99 | Wilde, §§3.5–3.8
 ---
-Due sistemi classici si descrivono con una coppia di stati, e per $n$ sistemi la descrizione è un elenco di $n$ elementi. Nella teoria quantistica la regola è diversa: gli stati di un sistema composto formano uno spazio la cui dimensione è il prodotto delle dimensioni, e in esso le coppie sono casi particolari. La costruzione algebrica è più antica della sua applicazione. Georg Zehfuss studiò nel 1858 i determinanti delle matrici che oggi si chiamano prodotti di Kronecker, un’attribuzione nata più tardi dalle lezioni berlinesi di Leopold Kronecker e giudicata impropria dagli storici.
+Due sistemi classici si descrivono con una coppia di stati, e per $n$ sistemi la descrizione è un elenco di $n$ elementi. Nella teoria quantistica la regola è diversa: gli stati di un sistema composto formano uno spazio la cui dimensione è il prodotto delle dimensioni, e in esso le coppie sono casi particolari. La costruzione algebrica precede di molto la sua applicazione alla fisica. Georg Zehfuss studiò nel 1858 i determinanti delle matrici che oggi si chiamano prodotti di Kronecker, un’attribuzione nata più tardi dalle lezioni berlinesi di Leopold Kronecker e giudicata impropria dagli storici.
 
 Anche il risultato principale della lezione precede la meccanica quantistica. Eugenio Beltrami nel 1873 e Camille Jordan nel 1874 dimostrarono che ogni matrice si riduce a una forma diagonale scegliendo separatamente una base per le righe e una per le colonne, ed Erhard Schmidt estese il teorema alle funzioni nel 1907. John von Neumann lo applicò ai sistemi composti nel 1932, e su di esso Erwin Schrödinger fondò nel 1935 l’analisi del fenomeno al quale diede il nome di **entanglement**.
 
@@ -48,9 +48,9 @@ $$\ket{\Psi} = \sum_{j,k} C_{jk}\,\ket{jk},$$
 
 e i suoi coefficienti formano una matrice con $m$ righe e $n$ colonne. Lo stato è un prodotto se e soltanto se $C_{jk} = \phi_j\psi_k$, cioè se tutte le righe sono proporzionali fra loro. Per due qubit la condizione equivale a $\det C = 0$. Gli stati che non la soddisfano si dicono **entangled**, e sono la regola: scegliendo a caso quattro ampiezze il determinante è quasi certamente diverso da zero.
 
-Il conto dei parametri lo conferma. Uno stato di un qubit, a meno della fase comune, è individuato da due numeri reali, e il prodotto di $n$ stati ne richiede $2n$. Uno stato generico di $n$ qubit ha $2^n$ ampiezze complesse, cioè $2^{n+1}$ numeri reali, dai quali se ne tolgono due per la normalizzazione e per la fase. Con dieci qubit i prodotti dipendono da 20 parametri, gli stati generici da 2046.
+Lo si può confermare contando i parametri. Uno stato di un qubit, a meno della fase comune, è individuato da due numeri reali, e il prodotto di $n$ stati ne richiede $2n$. Uno stato generico di $n$ qubit ha $2^n$ ampiezze complesse, cioè $2^{n+1}$ numeri reali, dai quali se ne tolgono due per la normalizzazione e per la fase. Con dieci qubit i prodotti dipendono da 20 parametri, gli stati generici da 2046.
 
-Le probabilità nella base di partenza non bastano a riconoscerli. I due stati
+Le probabilità nella base di partenza sono insufficienti a riconoscerli, come si vede dall’esempio seguente. I due stati
 
 $$\frac{\ket{00} + \ket{01} + \ket{10} + \ket{11}}{2}, \quad \frac{\ket{00} + \ket{01} + \ket{10} - \ket{11}}{2}$$
 
@@ -66,7 +66,7 @@ La matrice $CC^\dagger$ è hermitiana, e per il teorema spettrale ha una base or
 
 Una doppia somma con $mn$ termini si è ridotta a una somma semplice, che ne contiene al più quanti sono gli stati della parte più piccola. I numeri $s_k$ non dipendono da alcuna scelta, e nessuna operazione unitaria eseguita separatamente sulle due parti li può modificare. Il numero $r$ dei termini, detto **rango di Schmidt**, vale 1 per i prodotti e soltanto per essi.
 
-La decomposizione indica anche quali misure siano correlate perfettamente. Chi misura il primo sistema nella base dei vettori $\ket{u_k}$ trova il risultato $k$ con probabilità $s_k^2$, e dopo quella lettura il secondo sistema si trova con certezza nello stato $\ket{w_k}$.
+Dalla decomposizione si ricava anche quali misure siano correlate perfettamente, perché chi misura il primo sistema nella base dei vettori $\ket{u_k}$ trova il risultato $k$ con probabilità $s_k^2$, e dopo quella lettura il secondo sistema si trova con certezza nello stato $\ket{w_k}$.
 
 Si consideri lo stato con tre ampiezze uguali,
 
@@ -104,7 +104,7 @@ ry(arctan(2)) b;
 
 Per tre o più sistemi una decomposizione di questo genere in generale manca. Lo stato $(\ket{000} + \ket{111})/\sqrt{2}$ la possiede; quello che contiene con ampiezze uguali $\ket{001}$, $\ket{010}$ e $\ket{100}$ ne è privo, e i due rappresentano tipi diversi di entanglement.
 
-## Pochi termini {#pochi_termini}
+## L’approssimazione con pochi termini {#pochi_termini}
 
 La decomposizione risolve anche un problema di approssimazione, come trovò Schmidt per le funzioni e come Carl Eckart e Gale Young dimostrarono per le matrici nel 1936. Se si vuole sostituire $C$ con una matrice che abbia soltanto $q$ termini, la scelta migliore consiste nel conservare i $q$ valori $s_k$ più grandi, e l’errore quadratico è la somma dei quadrati di quelli trascurati. L’esperimento applica il risultato a un’immagine, considerata come la matrice dei coefficienti di uno stato: le righe corrispondono al primo sistema, le colonne al secondo.
 
@@ -115,7 +115,7 @@ Un’immagine composta di bande orizzontali e verticali si riproduce con pochi t
 
 ## Il corrispettivo classico {#classico}
 
-La stessa idea stabilisce quando un computer quantistico si possa simulare. Si dispongano $n$ qubit in fila. A ogni taglio della fila corrisponde una decomposizione di Schmidt, con un certo rango. Se nessun rango supera $\chi$, applicando la (7) un taglio dopo l’altro ogni ampiezza si scrive come prodotto di matrici di ordine $\chi$, una per qubit, scelta secondo il valore della cifra, e i numeri necessari sono al più $2n\chi^2$ in luogo di $2^n$.
+Il medesimo principio permette di stabilire quando un calcolatore quantistico si possa simulare. Si dispongano $n$ qubit in fila, in modo che a ogni taglio della fila corrisponda una decomposizione di Schmidt, con un certo rango. Se nessun rango supera $\chi$, applicando la (7) un taglio dopo l’altro ogni ampiezza si scrive come prodotto di matrici di ordine $\chi$, una per qubit, scelta secondo il valore della cifra, e i numeri necessari sono al più $2n\chi^2$ in luogo di $2^n$.
 
 ```figura nome=catena
 Otto qubit in fila. L’altezza di ogni colonna è proporzionale al logaritmo del rango di Schmidt del taglio, indicato dal numero.
@@ -123,7 +123,7 @@ Otto qubit in fila. L’altezza di ogni colonna è proporzionale al logaritmo de
 
 Con 50 qubit e $\chi = 16$ bastano 25 600 numeri, mentre uno stato generico ne richiede più di un milione di miliardi. Guifré Vidal dimostrò nel 2003 che anche l’applicazione di una porta si esegue con un numero di operazioni che cresce come una potenza di $\chi$, e che un calcolo quantistico con stati puri può superare esponenzialmente quello classico soltanto se l’entanglement aumenta con le dimensioni del problema. Richard Jozsa e Noah Linden giunsero nello stesso periodo a una conclusione affine.
 
-La condizione è necessaria, e si sa che non è sufficiente. I circuiti composti di porte H, S e CNOT producono stati con il massimo rango possibile, e per il teorema di Gottesman e Knill si simulano ugualmente, con un metodo diverso. Il rango di Schmidt misura il costo di una rappresentazione particolare, quella per prodotti di matrici, e per la simulazione in generale fornisce soltanto un limite superiore.
+La condizione è necessaria ma insufficiente, giacché i circuiti composti di porte H, S e CNOT producono stati con il massimo rango possibile, e per il teorema di Gottesman e Knill si simulano ugualmente, con un metodo diverso. Il rango di Schmidt misura il costo di una rappresentazione particolare, quella per prodotti di matrici, e per la simulazione in generale fornisce soltanto un limite superiore.
 
 ## Problema: Riconoscere un prodotto {#riconoscere}
 
@@ -140,7 +140,7 @@ $$\det C = \frac{2 \cdot (-1) - 2 \cdot 4}{25} = -\frac{2}{5}.$$
 
 I quadrati dei coefficienti hanno somma 1 e prodotto $4/25$, e sono quindi le soluzioni di $x^2 - x + 4/25 = 0$, cioè $4/5$ e $1/5$. I coefficienti sono $2/\sqrt{5}$ e $1/\sqrt{5}$, circa 0,894 e 0,447.
 
-Il metodo vale per ogni stato di due qubit: basta il determinante, e le basi non servono. Il prodotto $s_1s_2$ è massimo quando i due numeri sono uguali, e vale allora 1/2. Per questo il valore assoluto del determinante non può superare 1/2.
+Il metodo vale per ogni stato di due qubit, e richiede il solo determinante, senza le basi. Il prodotto $s_1s_2$ è massimo quando i due numeri sono uguali, e vale allora 1/2, che è pertanto anche il massimo valore assoluto del determinante.
 ```
 
 ## Problema: Due spin che interagiscono {#scambio}

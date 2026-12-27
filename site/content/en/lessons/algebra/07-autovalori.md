@@ -38,9 +38,9 @@ The solutions are $2 - \sqrt{2}$, $2$ and $2 + \sqrt{2}$, and by substituting th
 
 $$\mathbf{v}_1 = \frac{1}{2}\pmatrix{1 \\ \sqrt{2} \\ 1}, \quad \mathbf{v}_2 = \frac{1}{\sqrt{2}}\pmatrix{1 \\ 0 \\ -1}, \quad \mathbf{v}_3 = \frac{1}{2}\pmatrix{1 \\ -\sqrt{2} \\ 1}.$$
 
-The corresponding frequencies are about 0.765, 1.414 and 1.848 times $\omega_0$. Two checks are always available: the sum of the eigenvalues is equal to the **trace**, that is to the sum of the diagonal elements, and their product is equal to the determinant. For the matrix $K$ one obtains 6 and 4, as it must be.
+The corresponding frequencies are about 0.765, 1.414 and 1.848 times $\omega_0$, and their correctness can be verified in two ways. The sum of the eigenvalues is equal to the **trace**, that is, to the sum of the diagonal elements, and their product is equal to the determinant. For the matrix $K$ one obtains 6 and 4, as it must be.
 
-The determinant of $A - \lambda I$ is a polynomial of degree $n$, if $n$ is the order of the matrix, and by the fundamental theorem of algebra it possesses at least one complex root. Every matrix therefore has at least one eigenvector. Beyond this, without further hypotheses, nothing is guaranteed. The matrix that rotates the vectors of the plane by an angle $\theta$ leaves no real direction at rest, and its eigenvalues are the complex numbers $e^{\pm i\theta}$. The matrix
+The determinant of $A - \lambda I$ is a polynomial of degree $n$, if $n$ is the order of the matrix, and by the fundamental theorem of algebra it has at least one complex root, so that every matrix has at least one eigenvector. Without further hypotheses the existence of others is not guaranteed. The matrix that rotates the vectors of the plane by an angle $\theta$ leaves no real direction at rest, and its eigenvalues are the complex numbers $e^{\pm i\theta}$. The matrix
 
 $$S = \pmatrix{1 & 1 \\ 0 & 1}$$
 
@@ -48,11 +48,11 @@ has the single eigenvalue 1, and the only eigenvector, up to a factor, is the fi
 
 A first sufficient condition concerns the eigenvalues. Eigenvectors belonging to different eigenvalues are always linearly independent: if a combination of them were zero, one could choose the one with the smallest number of terms, apply the matrix to it and subtract the combination itself multiplied by one of the eigenvalues, obtaining a zero combination shorter still. A matrix with $n$ distinct eigenvalues therefore possesses a basis of eigenvectors, which can be oblique. When some eigenvalue is repeated the condition no longer suffices, and it remains to be established what property of a matrix ensures that the eigenvectors are sufficient in number.
 
-## Real values, orthogonal vectors {#hermitiane}
+## Hermitian matrices {#hermitiane}
 
 The property sought is the equality between the matrix and its own adjoint, $A^\dagger = A$, which defines the **Hermitian** matrices and, when the elements are real, the symmetric matrices such as $K$. It makes it possible to move the matrix from one factor to the other of an inner product, since $\bra{\phi}A\ket{\psi}$ is then the conjugate of $\bra{\psi}A\ket{\phi}$ for every pair of vectors. Two consequences follow.
 
-The eigenvalues are real. If $A\ket{v} = \lambda\ket{v}$ and the vector has length 1, one has $\lambda = \bra{v}A\ket{v}$, and a number that coincides with its own conjugate is real. Eigenvectors belonging to different eigenvalues are moreover orthogonal. Suppose that $A\ket{v} = \lambda\ket{v}$ and $A\ket{w} = \mu\ket{w}$, and compute $\bra{w}A\ket{v}$ by making the matrix act first on the vector on the right and then on the one on the left:
+In the first place the eigenvalues are real: if $A\ket{v} = \lambda\ket{v}$ and the vector has length 1, one has $\lambda = \bra{v}A\ket{v}$, and a number that coincides with its own conjugate is real. Eigenvectors belonging to different eigenvalues are moreover orthogonal. Suppose that $A\ket{v} = \lambda\ket{v}$ and $A\ket{w} = \mu\ket{w}$, and compute $\bra{w}A\ket{v}$ by making the matrix act first on the vector on the right and then on the one on the left:
 
 $$\lambda\braket{w}{v} = \bra{w}A\ket{v} = \mu\braket{w}{v}.$$
 
@@ -68,7 +68,7 @@ The symmetric matrix with elements 5/4, 3/4, 3/4, 5/4, whose eigenvalues are 2 a
 
 **Spectral theorem.** For every Hermitian matrix of order $n$ there exists an orthonormal basis formed by its eigenvectors.
 
-The proof proceeds by induction on the order. For $n = 1$ there is nothing to prove. Suppose the statement true for the order $n - 1$, and let $A$ be Hermitian of order $n$. It possesses at least one eigenvector $\ket{v_1}$, which can be taken of length 1, with a real eigenvalue $\lambda_1$. Consider the set $W$ of the vectors orthogonal to $\ket{v_1}$, which has dimension $n - 1$. If $\ket{w}$ belongs to $W$, $A\ket{w}$ belongs to it too, since
+The proof proceeds by induction on the order, starting from the case $n = 1$, in which there is nothing to prove. Suppose the statement true for order $n - 1$, and let $A$ be Hermitian of order $n$. It possesses at least one eigenvector $\ket{v_1}$, which can be taken of length 1, with a real eigenvalue $\lambda_1$. Consider the set $W$ of the vectors orthogonal to $\ket{v_1}$, which has dimension $n - 1$. If $\ket{w}$ belongs to $W$, $A\ket{w}$ belongs to it too, since
 
 $$\bra{v_1}A\ket{w} = \lambda_1\braket{v_1}{w} = 0.$$
 
@@ -90,9 +90,9 @@ To verify them it is enough to apply the two sides to each vector of the basis, 
 
 $$A = V D V^\dagger,$$
 
-where $D$ is the diagonal matrix of the eigenvalues and $V$ has the eigenvectors as columns, and is therefore unitary. Read from right to left, (10) describes three successive operations: $V^\dagger$ provides the components in the basis of the eigenvectors, $D$ multiplies each by its own eigenvalue, $V$ returns to the starting basis. Two consequences are drawn from it. A matrix with an orthonormal basis of eigenvectors and real eigenvalues coincides with its own adjoint, since $(VDV^\dagger)^\dagger = VDV^\dagger$, and the theorem can therefore be inverted. The determinant of $A - \lambda I$ is moreover equal to that of $D - \lambda I$, that is to the product of the factors $\lambda_k - \lambda$: every eigenvalue is a root of the characteristic equation as many times as there are independent eigenvectors that correspond to it.
+where $D$ is the diagonal matrix of the eigenvalues and $V$ has the eigenvectors as columns, and is therefore unitary. Read from right to left (10) describes three successive operations: $V^\dagger$ gives the components in the basis of the eigenvectors, $D$ multiplies each by its own eigenvalue, $V$ returns to the initial basis. A matrix with an orthonormal basis of eigenvectors and real eigenvalues coincides with its own adjoint, since $(VDV^\dagger)^\dagger = VDV^\dagger$, and the theorem can therefore be inverted. The determinant of $A - \lambda I$ is moreover equal to that of $D - \lambda I$, that is to the product of the factors $\lambda_k - \lambda$: every eigenvalue is a root of the characteristic equation as many times as there are independent eigenvectors that correspond to it.
 
-On a qubit the decomposition becomes a circuit. The matrix
+On a qubit the decomposition can be realised by a circuit. The matrix
 
 $$A = \frac{1}{5}\pmatrix{3 & 4 \\ 4 & -3}$$
 
@@ -121,13 +121,13 @@ Since projections on different directions annihilate each other, when $A$ is squ
 
 $$f(A) = \sum_{k=1}^{n} f(\lambda_k)\ket{v_k}\bra{v_k}.$$
 
-The problem of the beads is thus solved. If the string is released from rest in the position $\mathbf{u}(0)$, the solution of (2) is $\mathbf{u}(t) = \cos(\omega_0 t\sqrt{K})\,\mathbf{u}(0)$, as is checked by differentiating twice each term of the sum. Suppose that only the first bead is displaced, by a length equal to 1. The components of $\mathbf{u}(0) = (1, 0, 0)$ on the three eigenvectors are $1/2$, $1/\sqrt{2}$ and $1/2$, and the three displacements turn out to be
+With this definition the motion of the beads is obtained in explicit form: if the string is released from rest in the position $\mathbf{u}(0)$, the solution of (2) is $\mathbf{u}(t) = \cos(\omega_0 t\sqrt{K})\,\mathbf{u}(0)$, as is checked by differentiating each term of the sum twice. Suppose that only the first bead is displaced, by a length equal to 1. The components of $\mathbf{u}(0) = (1, 0, 0)$ on the three eigenvectors are $1/2$, $1/\sqrt{2}$ and $1/2$, and the three displacements turn out to be
 
 $$u_{1,3} = \frac{\cos\omega_1 t + \cos\omega_3 t}{4} \pm \frac{\cos\omega_2 t}{2}, \quad u_2 = \frac{\cos\omega_1 t - \cos\omega_3 t}{2\sqrt{2}},$$
 
 where the upper sign refers to the first bead and the lower one to the third. The motion appears irregular, and the ratio between the frequencies gives the reason: $\omega_2/\omega_1$ is equal to $\sqrt{2 + \sqrt{2}}$, an irrational number, and the initial configuration never presents itself again exactly. In lesson 8 the same rule, applied to the exponential, will provide the evolution of every isolated quantum system.
 
-## From three beads to many {#molte}
+## The case of many beads {#molte}
 
 With $N$ beads the matrix $K$ still has 2 on the diagonal and $-1$ beside it, and the eigenvectors are found without passing through the characteristic equation. The identity
 
@@ -137,7 +137,7 @@ shows that the vector with components $v_j = \sin(j\theta)$ satisfies $K\mathbf{
 
 $$\lambda_k = 4\sin^2\frac{k\pi}{2(N+1)}, \quad k = 1, \ldots, N,$$
 
-all different, and the eigenvectors are therefore orthogonal. For $N = 3$ one finds the preceding values again. As $N$ grows the components are arranged along a sinusoid ever more densely filled with points, and the chain approaches the continuous string.
+all different, so that the eigenvectors are orthogonal, and for $N = 3$ the previous values are found again. As $N$ grows the components are arranged along a sinusoid ever denser with points, and the chain approaches the continuous string.
 
 The experiment makes it possible to modify a symmetric matrix of the plane and to seek its eigenvectors by rotating a vector.
 
@@ -150,7 +150,7 @@ The evolution of a probabilistic machine is governed by a stochastic matrix, who
 
 $$P = \pmatrix{0.9 & 0.2 \\ 0.1 & 0.8}$$
 
-has eigenvalues 1 and 0.7. The eigenvector belonging to the first is the stationary distribution $(2/3, 1/3)$; starting from the value 0 the distribution after $n$ steps differs from it by the vector $(1/3, -1/3)$ multiplied by $0.7^n$, and the memory of the initial state is lost with a rapidity fixed by the second eigenvalue. A stochastic matrix usually lacks symmetry, and the spectral theorem does not apply to it: the eigenvalue 1 always exists, while a basis of eigenvectors can be lacking, and when it exists it is not in general orthogonal.
+has eigenvalues 1 and 0.7, the first of which has as its eigenvector the stationary distribution $(2/3, 1/3)$; starting from the value 0 the distribution after $n$ steps differs from it by the vector $(1/3, -1/3)$ multiplied by $0.7^n$, and the memory of the initial state is lost at a rate fixed by the second eigenvalue. A stochastic matrix usually lacks symmetry, and the spectral theorem does not apply to it: the eigenvalue 1 always exists, while a basis of eigenvectors can be lacking, and when it exists it is not in general orthogonal.
 
 ```figura nome=equilibrio
 The probability of the two values of the bit after a growing number of steps, starting from the value 0.
@@ -207,7 +207,7 @@ The difference required is $0.7^n/3 < 1/1000$, that is $0.7^n < 3/1000$. Passing
 
 $$n > \frac{\ln(1000/3)}{\ln(1/0.7)} = \frac{5.809}{0.3567} \approx 16.3.$$
 
-17 steps are needed. The result depends only on the logarithm of the precision: for a millionth another nineteen are enough.
+Thus 17 steps are needed, a number that depends only on the logarithm of the precision: for one millionth nineteen more are enough.
 ```
 
 ## Problem: Matrices that commute {#commutano}

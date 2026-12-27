@@ -4,7 +4,7 @@ obiettivo: Definire i numeri complessi, interpretarne il prodotto come una rotaz
 simbolo: rotazione
 fonti: R. Bombelli, L’Algebra, 1572 | L. Euler, Introductio in analysin infinitorum, 1748 | C. Wessel, Om Directionens analytiske Betegning, 1799 | J.-R. Argand, Essai sur une manière de représenter les quantités imaginaires dans les constructions géométriques, 1806 | W. R. Hamilton, Theory of Conjugate Functions, or Algebraic Couples, 1837 | C. P. Steinmetz, Complex Quantities and Their Use in Electrical Engineering, 1893 | E. Bernstein, U. Vazirani, Quantum Complexity Theory, 1997 | D. Aharonov, A Simple Proof that Toffoli and Hadamard are Quantum Universal, 2003 | M.-O. Renou e altri, Quantum Theory Based on Real Numbers Can Be Experimentally Falsified, 2021 | M.-C. Chen e altri, Ruling Out Real-Valued Standard Formalism of Quantum Theory, 2022 | Lay, app. B, §5.5
 ---
-I numeri complessi entrarono nella matematica attraverso le equazioni di terzo grado, in un caso nel quale il risultato cercato era un numero ordinario. La formula risolutiva pubblicata da Gerolamo Cardano nel 1545 richiede talvolta di estrarre la radice quadrata di un numero negativo, sebbene l’equazione abbia soluzioni reali, e nel 1572 Rafael Bombelli mostrò che si può proseguire il calcolo, a condizione di stabilire regole per operare con quelle radici. Per oltre due secoli esse furono considerate un artificio. L’interpretazione geometrica, trovata da Caspar Wessel nel 1797 e, indipendentemente, da Jean-Robert Argand nel 1806, fu accolta soltanto dopo che Carl Friedrich Gauss la ebbe esposta nel 1831; due anni più tardi William Rowan Hamilton propose di definire i numeri complessi come coppie di numeri reali, eliminando ogni riferimento a quantità impossibili.
+I numeri complessi entrarono nella matematica attraverso le equazioni di terzo grado, in un caso nel quale il risultato cercato era un numero ordinario. La formula risolutiva pubblicata da Gerolamo Cardano nel 1545 richiede talvolta di estrarre la radice quadrata di un numero negativo, sebbene l’equazione abbia soluzioni reali, e nel 1572 Rafael Bombelli mostrò che si può proseguire il calcolo, a condizione di stabilire regole per operare con quelle radici, le quali furono tuttavia considerate per oltre due secoli un artificio. L’interpretazione geometrica, trovata da Caspar Wessel nel 1797 e, indipendentemente, da Jean-Robert Argand nel 1806, fu accolta soltanto dopo che Carl Friedrich Gauss la ebbe esposta nel 1831; due anni più tardi William Rowan Hamilton propose di definire i numeri complessi come coppie di numeri reali, eliminando ogni riferimento a quantità impossibili.
 
 In meccanica quantistica le ampiezze sono numeri complessi, e il lettore ne ha già incontrato l’effetto nelle figure di interferenza della parte storica. Questa lezione ne espone l’algebra, ne ricava il legame con le oscillazioni e discute, nella parte finale, se la teoria potrebbe farne a meno.
 
@@ -48,7 +48,7 @@ Moltiplicando due numeri scritti in questa forma, con moduli $r$ e $s$ e fasi $\
 
 $$zw = rs\,\left[(\cos\theta\cos\varphi - \sin\theta\sin\varphi) + i\,(\sin\theta\cos\varphi + \cos\theta\sin\varphi)\right],$$
 
-e le due parentesi sono le espressioni del coseno e del seno di $\theta + \varphi$. I moduli si moltiplicano e le fasi si sommano. La moltiplicazione per un numero di modulo 1 ruota quindi ogni freccia di un angolo fissato senza modificarne la lunghezza, e in particolare $i$ corrisponde a un quarto di giro. La relazione $i^2 = -1$ esprime il fatto che due quarti di giro consecutivi rovesciano la freccia.
+e le due parentesi sono le espressioni del coseno e del seno di $\theta + \varphi$, sicché in un prodotto i moduli si moltiplicano e le fasi si sommano. La moltiplicazione per un numero di modulo 1 ruota quindi ogni freccia di un angolo fissato senza modificarne la lunghezza, e in particolare $i$ corrisponde a un quarto di giro. La relazione $i^2 = -1$ esprime il fatto che due quarti di giro consecutivi rovesciano la freccia.
 
 ```figura nome=giro
 Il prodotto di due numeri complessi. Il primo ha modulo 0,9 e fase 35°, il secondo modulo 1,2 e fase 70°.
@@ -56,7 +56,7 @@ Il prodotto di due numeri complessi. Il primo ha modulo 0,9 e fase 35°, il seco
 
 ## L’esponenziale {#esponenziale}
 
-La somma delle fasi in un prodotto ricorda la somma degli esponenti nel prodotto di due potenze, e la somiglianza ha una ragione precisa. Si consideri la funzione $f(\theta) = \cos\theta + i\sin\theta$. Derivando si ottiene
+La somma delle fasi in un prodotto ricorda la somma degli esponenti nel prodotto di due potenze, e la somiglianza ha una ragione precisa, che si riconosce considerando la funzione $f(\theta) = \cos\theta + i\sin\theta$. Derivando si ottiene
 
 $$f'(\theta) = -\sin\theta + i\cos\theta = i f(\theta), \quad f(0) = 1.$$
 
@@ -90,7 +90,7 @@ L’equazione $z^n = 1$ ha esattamente $n$ soluzioni complesse. Il modulo di $z$
 
 $$1,\; \omega,\; \omega^2,\; \ldots,\; \omega^{n-1},$$
 
-e occupano i vertici di un poligono regolare. Esse possiedono una proprietà dalla quale dipendono la trasformata di Fourier e quasi tutti gli algoritmi del modulo 5. Per ogni intero $k$ che non sia un multiplo di $n$ si ha
+e occupano i vertici di un poligono regolare. Dalla proprietà seguente dipendono la trasformata di Fourier e quasi tutti gli algoritmi del modulo 5. Per ogni intero $k$ che non sia un multiplo di $n$ si ha
 
 $$\sum_{j=0}^{n-1} \omega^{jk} = 0,$$
 
@@ -131,7 +131,7 @@ Una prima risposta è che si possono sempre eliminare raddoppiando le componenti
 
 $$a + ib \mapsto \pmatrix{a & -b \\ b & a},$$
 
-che agisce sul piano come la moltiplicazione per quel numero. Una matrice unitaria di ordine $n$ diventa in questo modo una matrice ortogonale di ordine $2n$, e un circuito su $n$ qubit con ampiezze complesse si riproduce con ampiezze reali aggiungendo un solo qubit, nel quale vengono registrate le parti reale e immaginaria. Il risultato si ricava dal lavoro di Ethan Bernstein e Umesh Vazirani del 1997. La potenza del calcolo quantistico è dunque indipendente dalla presenza dei numeri complessi, mentre dipende dal fatto che le ampiezze possano avere segno negativo.
+che agisce sul piano come la moltiplicazione per quel numero. Una matrice unitaria di ordine $n$ diventa in questo modo una matrice ortogonale di ordine $2n$, e un circuito su $n$ qubit con ampiezze complesse si riproduce con ampiezze reali aggiungendo un solo qubit, nel quale vengono registrate le parti reale e immaginaria. Il risultato si ricava dal lavoro di Ethan Bernstein e Umesh Vazirani del 1997. I numeri complessi non sono dunque indispensabili al calcolo quantistico, i cui vantaggi dipendono dalla possibilità che le ampiezze abbiano segno negativo.
 
 Nel 2021 Marc-Olivier Renou e i suoi collaboratori hanno posto la questione in una forma più precisa. Si supponga che gli spazi degli stati siano reali e che due sistemi preparati indipendentemente si compongano, come nella teoria ordinaria, mediante il prodotto tensoriale. Esiste allora un esperimento con due sorgenti indipendenti e tre osservatori per il quale la teoria reale prevede correlazioni inferiori a quelle della teoria complessa, qualunque sia la dimensione degli spazi. Due gruppi hanno eseguito la prova nel 2022 e hanno trovato valori incompatibili con la teoria reale. Il risultato non contraddice il precedente, perché il qubit aggiuntivo del circuito reale è condiviso da tutte le parti, e un elemento condiviso è precisamente ciò che l’ipotesi di indipendenza delle sorgenti esclude. La conclusione riguarda pertanto una teoria reale con una determinata regola di composizione, e chi volesse conservare i numeri reali dovrebbe modificare quella regola.
 
@@ -139,7 +139,7 @@ Nel 2021 Marc-Olivier Renou e i suoi collaboratori hanno posto la questione in u
 
 Un calcolatore classico rappresenta un numero complesso con due numeri reali in virgola mobile, e la (4) richiede quattro prodotti e due somme. I prodotti si possono ridurre a tre, calcolando $ac$, $bd$ e $(a + b)(c + d)$: la parte reale è la differenza dei primi due, e quella immaginaria si ottiene sottraendoli entrambi dal terzo. L’idea di scambiare una moltiplicazione con alcune somme è la stessa che nel 1960 condusse Anatolij Karacuba a moltiplicare due interi di $n$ cifre con un numero di operazioni proporzionale a $n^{1{,}585}$, invece che a $n^2$.
 
-La rappresentazione è approssimata. Moltiplicando ripetutamente per lo stesso $e^{i\theta}$ arrotondato, il modulo si allontana da 1, e i programmi che simulano un registro quantistico devono controllare che la somma delle probabilità resti uguale a 1 entro la precisione voluta. Un dispositivo quantistico incontra una difficoltà analoga in forma diversa: le fasi sono grandezze continue, ogni porta le realizza con un piccolo errore, e gli errori si accumulano. La correzione, esposta nel modulo 7, è possibile perché la misura di controllo riduce un errore continuo a un insieme finito di casi.
+Trattandosi di una rappresentazione approssimata, quando si moltiplica ripetutamente per lo stesso $e^{i\theta}$ arrotondato il modulo si allontana da 1, e i programmi che simulano un registro quantistico devono controllare che la somma delle probabilità resti uguale a 1 entro la precisione voluta. Un dispositivo quantistico incontra una difficoltà analoga in forma diversa: le fasi sono grandezze continue, ogni porta le realizza con un piccolo errore, e gli errori si accumulano. La correzione, esposta nel modulo 7, è possibile perché la misura di controllo riduce un errore continuo a un insieme finito di casi.
 
 ## Problema: Le tre soluzioni di Bombelli {#tre_soluzioni}
 
@@ -184,7 +184,7 @@ Per $N = 2$, essendo $\sin\varphi = 2\sin(\varphi/2)\cos(\varphi/2)$, si riottie
 
 Quando $\varphi$ è un multiplo di $2\pi$ tutti gli addendi valgono 1 e $I = N^2$, il valore massimo, poiché il modulo di una somma non supera la somma dei moduli. L’intensità si annulla quando $N\varphi$ è un multiplo di $2\pi$ e $\varphi$ non lo è: gli addendi sono allora le radici $N$-esime dell’unità, eventualmente ripetute, e la loro somma è zero. Fra due massimi principali vi sono quindi $N - 1$ zeri.
 
-Il primo zero si trova a $\varphi = 2\pi/N$. Il massimo diventa più stretto al crescere di $N$, mentre la sua altezza cresce come $N^2$. La trasformata di Fourier quantistica si comporta nello stesso modo, e la stima della fase deve a questo fatto la propria precisione.
+Il primo zero si trova a $\varphi = 2\pi/N$, cosicché il massimo diventa più stretto al crescere di $N$, mentre la sua altezza cresce come $N^2$. La trasformata di Fourier quantistica si comporta nello stesso modo, e la stima della fase deve a questo fatto la propria precisione.
 ```
 
 ## Problema: Eliminare i numeri complessi {#eliminare}

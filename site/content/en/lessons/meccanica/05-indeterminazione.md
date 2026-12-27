@@ -6,7 +6,7 @@ fonti: E. H. Kennard, Zur Quantenmechanik einfacher Bewegungstypen, 1927 | C. G.
 ---
 The seventh lesson of the historical part distinguished the meanings that were attributed to Heisenberg’s relation, and reported without proof Earle Kennard’s inequality. In the article of 1927 in which it appears, the author was studying a more concrete problem: how the wave of a particle that is free, or subject to simple forces, evolves in time. In the same year Charles Galton Darwin, grandson of the naturalist, devoted a long memoir to free motion. Both found that the centre of the wave moves like a classical particle and that its width increases without limit.
 
-The calculation here precedes the principle. It will be seen that the widening and the inequality have the same origin, and that the properly quantum part of the phenomenon is different from the one that usually strikes the attention.
+The calculation is carried out before the principle is stated, and will show that the spreading and the inequality have the same origin, and that the properly quantum part of the phenomenon is different from the one usually emphasised.
 
 ## Free evolution {#libera}
 
@@ -40,13 +40,13 @@ $$\Delta x(t)^2 = \Delta x(0)^2 + \frac{\Delta p^2}{m^2}\,t^2.$$
 
 Consider now a cloud of classical particles, with initial positions and velocities drawn at random, and independent, from two distributions with deviations $\Delta x(0)$ and $\Delta p/m$. Each moves uniformly, and the position at time $t$ is the sum of two independent quantities; the variance of the sum is the sum of the variances, that is (4). The widening of a Gaussian wave is identical to that of a cloud whose elements have different velocities.
 
-The correspondence extends to the entire phase plane. Eugene Wigner associated in 1932 with every quantum state a function $W(x, p)$ that has as marginal distributions $|\psi(x)|^2$ and $|\hat{\psi}(p)|^2$. For a Gaussian state it is a Gaussian in two variables, positive, and during free motion it is carried by the classical flow: every point moves horizontally in proportion to its own momentum. The area is preserved, as Liouville’s theorem establishes.
+The correspondence extends to the entire phase plane. Eugene Wigner associated in 1932 with every quantum state a function $W(x, p)$ that has as marginal distributions $|\psi(x)|^2$ and $|\hat{\psi}(p)|^2$. For a Gaussian state it is a Gaussian in two variables, positive, and during the free motion it is transported by the classical flow: every point moves horizontally in proportion to its own momentum, and the area is conserved, as Liouville’s theorem establishes.
 
 ```figura nome=nuvola
 The region of the phase plane occupied by a packet during free motion. The two segments are the widths in position and in momentum.
 ```
 
-The difference between the two theories must be sought elsewhere. A classical cloud can occupy an area as small as one pleases, and in principle a single point; the quantum one has a minimum area, of the order of $\hbar$. For states other than Gaussian ones, moreover, the Wigner function takes negative values, and no cloud of particles can represent it. Robin Hudson proved in 1974 that among the states described by a wave function the Gaussians are the only exceptions.
+The two theories differ instead in the area that a state can occupy. A classical cloud can be narrowed at will, and in principle reduced to a single point, while the quantum one has a minimum area, of the order of $\hbar$. For states other than Gaussian ones, moreover, the Wigner function takes negative values, and no cloud of particles can represent it. Robin Hudson proved in 1974 that among the states described by a wave function the Gaussians are the only exceptions.
 
 ## The general inequality {#robertson}
 
@@ -68,7 +68,7 @@ $$\Delta x\,\Delta p \geq \frac{\hbar}{2}.$$
 
 Equality holds for Gaussians, as had been found for waves. In free motion it occurs only at the initial instant: afterwards $\Delta x$ grows, $\Delta p$ remains constant and the product increases.
 
-The proof makes clear what (6) states. The two quantities $\Delta A$ and $\Delta B$ are properties of the same state, and are determined on two separate groups of copies, by measuring $A$ on the first and $B$ on the second. No measurement disturbs another, and the precision of the instruments does not intervene. The relations that concern disturbance are different theorems, with which the historical part has dealt.
+From the proof one derives the exact meaning of (6). The two quantities $\Delta A$ and $\Delta B$ are properties of the same state, and are determined on two separate groups of copies, by measuring $A$ on the first and $B$ on the second. No measurement disturbs another, and the precision of the instruments does not intervene. The relations that concern disturbance are different theorems, with which the historical part has dealt.
 
 ## A slit {#fenditura}
 
@@ -82,7 +82,7 @@ Since the momentum is $h/\lambda$, its transverse component in that direction is
 The intensity diffracted by a slit 8, 4 and 2 wavelengths wide. Every curve is referred to its own maximum.
 ```
 
-One detail deserves attention. For a slit with sharp edges the standard deviation of the momentum is infinite, because the transform of a function with jumps decreases too slowly, and (7) is satisfied without saying anything useful. The half-width of the central maximum is a different measure of the dispersion, closer to what is observed. The choice of the measure is therefore not indifferent, and has suggested alternative forms of the relation.
+For a slit with sharp edges, however, the standard deviation of the momentum is infinite, because the transform of a function with jumps decreases too slowly, and (7) is satisfied without providing any useful information. The half-width of the central maximum is a different measure of the dispersion, closer to what is observed. The choice of the measure is therefore not indifferent, and has suggested alternative forms of the relation.
 
 ## Uncertainty for qubits {#qubit}
 
@@ -92,7 +92,7 @@ Hans Maassen and Jos Uffink proposed in 1988 a relation free from this defect, i
 
 $$H(A) + H(B) \geq -2\log_2 \max_{j,k} |\braket{a_j}{b_k}|.$$
 
-For the bases of $Z$ and of $X$ all the inner products have modulus $1/\sqrt{2}$, and the right-hand side is one bit, whatever the state. Whoever knows with certainty the result in one basis is completely ignorant of that in the other. The two uncertainties can also be shared out. The state that forms the same angle, 22.5°, with $\ket{0}$ and with $\ket{+}$ gives in the two bases the more probable result with frequency $\cos^2 22.5°$, about 0.854, and the sum of the entropies is 1.20 bits.
+For the bases of $Z$ and of $X$ all the inner products have modulus $1/\sqrt{2}$, and the right-hand side is one bit, whatever the state. Whoever knows the result in one basis with certainty is therefore completely ignorant of the result in the other, but the two uncertainties can also be shared out. The state that forms the same angle, 22.5°, with $\ket{0}$ and with $\ket{+}$ gives in the two bases the more probable result with frequency $\cos^2 22.5°$, about 0.854, and the sum of the entropies is 1.20 bits.
 
 ```esempio vista=results
 // Measures two copies of the same state in two incompatible bases.
@@ -115,7 +115,7 @@ h b;
 11 0.0214466094
 ```
 
-Each of the two results is 0 with probability 0.854, and the first value of the table is its square. The proof of the security of quantum cryptography, in module 7, is founded on inequalities of this kind, since the information that an intruder obtains in one basis is paid for with an uncertainty in the other.
+Each of the two results is 0 with probability 0.854, and the first value of the table is its square. The proof of the security of quantum cryptography, in module 7, is based on inequalities of this type, since to every piece of information that an intruder obtains in one basis there corresponds an uncertainty in the other.
 
 The experiment follows a free packet and allows its initial width and its momentum to be chosen.
 
@@ -171,7 +171,7 @@ As $r$ decreases the second term favours the approach, and the first, which grow
 
 $$r = \frac{4\pi\varepsilon_0\hbar^2}{me^2} = 0.0529 \text{ nanometres}, \quad E = -\frac{\hbar^2}{2mr^2} = -13.6 \text{ electronvolts}.$$
 
-The two values coincide with the Bohr radius and with the energy of the ground state. The numerical coincidence depends on having chosen exactly $\hbar/r$ as the deviation of the momentum, and only the order of magnitude is significant. The physical content is instead independent of the choice: a classical electron could lose energy without limit by approaching the nucleus, while here the energy possesses a minimum, and matter has a size determined by $\hbar$.
+The two values coincide with the Bohr radius and with the energy of the ground state, but the numerical coincidence depends on having chosen exactly $\hbar/r$ as the spread of the momentum, and only the order of magnitude is significant. The physical content is instead independent of the choice: a classical electron could lose energy without limit by approaching the nucleus, while here the energy possesses a minimum, and matter has a size determined by $\hbar$.
 ```
 
 ## Problem: Sequences with few elements {#pochi}

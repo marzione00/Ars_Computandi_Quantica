@@ -31,7 +31,7 @@ The circuit is derived by observing that the sum (2) is a product. Writing $y = 
 
 $$\frac{1}{\sqrt{Q}} \bigotimes_{k} \left( \ket{0} + e^{2\pi i\, x 2^k / 2^n} \ket{1} \right).$$
 
-The phase of the qubit relative to $k$ depends only on the last $n - k$ digits of $x$, since the others contribute whole turns. For the qubit with $k = n - 1$ the single digit $x_0$ counts, and the phase is 0 or $\pi$: it is produced by a gate H applied to the qubit that contains $x_0$. For each of the others a gate H supplies the contribution of the most significant digit, and some **controlled phases** add those of the following digits, with angles $\pi/2$, $\pi/4$ and so on. The digits come out in reverse order, and the final swaps rearrange them.
+The phase of the qubit relative to $k$ depends only on the last $n - k$ digits of $x$, since the others contribute whole turns. For the qubit with $k = n - 1$ the single digit $x_0$ counts, and the phase is 0 or $\pi$: it is produced by a gate H applied to the qubit that contains $x_0$. For each of the others a gate H supplies the contribution of the most significant digit, and some **controlled phases** add those of the following digits, with angles $\pi/2$, $\pi/4$ and so on. The digits come out in the reverse order, and the final swaps restore the correct one.
 
 ```esempio vista=amplitudes
 // Applies the Fourier transform on two qubits to the input 01.
@@ -62,7 +62,7 @@ The circuit contains $n$ gates H and $n(n-1)/2$ controlled phases. In 1994 Don C
 
 ## The measurement of a phase {#frequenza}
 
-The inverse transform goes the opposite way, and recognises a state whose phases grow regularly. If the amplitudes of a register have phase $2\pi\phi y$, with $\phi = m/2^n$ and $m$ an integer, the state coincides with the right-hand side of (2) for $x = m$, and the inverse QFT takes it back to $\ket{m}$. A single reading then gives the exact value of $\phi$.
+The inverse transform recognises a state whose phases increase regularly. If the amplitudes of a register have phase $2\pi\phi y$, with $\phi = m/2^n$ and $m$ an integer, the state coincides with the right-hand side of (2) for $x = m$, and the inverse QFT brings it back to $\ket{m}$, so that a single readout gives the exact value of $\phi$.
 
 On this observation rests the algorithm of **phase estimation**, which Alexei Kitaev formulated in 1995 and which brings most of the algorithms of this module under a single scheme. The eigenvalues of a unitary operator are numbers of the form $e^{2\pi i \phi}$; if an eigenvector is available and the powers of the operator are applied under the control of a register, the phase kickback deposits in the register precisely the phases required, and the inverse transform extracts $\phi$ from them. The following program is limited to the last part: the phases are prepared directly, with an advance of 3/8 of a turn.
 
@@ -110,7 +110,7 @@ If $\phi$ is not an exact multiple of $2^{-n}$ the reading gives with high proba
 
 ## The classical counterpart {#classico}
 
-The comparison between $n^2$ quantum gates and $n 2^n$ classical operations suggests an exponential advantage, which must however be interpreted with caution. The fast transform returns the list of the $2^n$ coefficients; the quantum one keeps them in the amplitudes, and a measurement reveals a single index, drawn with a probability equal to the square of the modulus. The input is an obstacle as well, because loading $2^n$ arbitrary data into the amplitudes of a register requires in general a number of gates of the same order. The QFT therefore does not replace the fast transform in the processing of signals. It is useful when the input is produced by a short circuit and the problem is solved by knowing the position of the maxima, and the search for a period satisfies both conditions.
+The comparison between $n^2$ quantum gates and $n 2^n$ classical operations seems to indicate an exponential advantage, which must however be interpreted with caution, because the fast transform returns the list of the $2^n$ coefficients, while the quantum one keeps them in the amplitudes, from which a measurement extracts only one index, with probability equal to the squared modulus. The input too is an obstacle, since loading $2^n$ arbitrary data into the amplitudes of a register requires in general a number of gates of the same order. For signal processing the fast transform therefore remains irreplaceable, and the QFT is useful when the input is produced by a short circuit and the problem is solved by knowing the position of the maxima, two conditions that the search for a period satisfies.
 
 ## Exercise: The transform of zero {#qft_zero}
 

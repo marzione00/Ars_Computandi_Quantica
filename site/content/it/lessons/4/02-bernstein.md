@@ -120,7 +120,7 @@ h b;
 
 Nel circuito di Bernstein e Vazirani le due serie di porte di Hadamard racchiudono l’oracolo, le cui porte `cx` agiscono quindi, nel verso opposto a quello scritto, dal bersaglio `b` verso i qubit del registro. Poiché `b` si trova in $\ket{1}$, ognuna di esse inverte il qubit corrispondente a un coefficiente uguale a 1, e la stringa risulta copiata nel registro.
 
-Questa lettura rivela un’altra proprietà del circuito, che si può controllare nella scheda **Legami**: in nessun momento i qubit sono entangled, perché lo stato (4) è il prodotto di $n$ stati singoli. Un calcolatore classico che conoscesse la composizione dell’oracolo potrebbe dunque simulare il procedimento senza difficoltà, e il vantaggio quantistico sussiste soltanto nel conteggio delle interrogazioni, in accordo con quanto si è osservato sul significato degli oracoli.
+Dalla stessa lettura si ricava un’altra proprietà del circuito, che si può controllare nella scheda **Legami**: in nessun momento i qubit sono entangled, perché lo stato (4) è il prodotto di $n$ stati singoli. Un calcolatore classico che conoscesse la composizione dell’oracolo potrebbe dunque simulare il procedimento senza difficoltà, e il vantaggio quantistico sussiste soltanto nel conteggio delle interrogazioni, in accordo con quanto si è osservato sul significato degli oracoli.
 
 ## Il corrispettivo classico {#classico}
 
@@ -130,7 +130,7 @@ Il confronto con l’algoritmo classico che esegue la stessa trasformata chiaris
 
 La ricostruzione di una funzione lineare è inoltre un problema centrale della crittografia e della teoria dell’apprendimento. Nel 1989 Oded Goldreich e Leonid Levin dimostrarono che la stringa $s$ si può ricavare con un numero polinomiale di interrogazioni classiche anche quando le risposte sono corrette in misura di poco superiore alla metà dei casi, e ne dedussero come ottenere, da una funzione unidirezionale, un bit imprevedibile. La situazione cambia radicalmente quando gli ingressi sono estratti a caso anziché scelti: con risposte affette da errore non si conosce alcun procedimento efficiente, e la versione dello stesso problema con numeri modulo $q$ al posto dei bit è il fondamento della crittografia sui reticoli studiata nel modulo 8.
 
-Resta da precisare la portata del risultato originario. Un rapporto fra $n$ interrogazioni e una sola è una separazione modesta, che Bernstein e Vazirani amplificarono componendo il problema con sé stesso, in modo che la stringa trovata a ciascun livello servisse a formulare la domanda del livello successivo. Con $\ell$ livelli il costo classico diventa dell’ordine di $n^{\ell}$, quello quantistico dell’ordine di $2^{\ell}$, e per $\ell = \log_2 n$ il primo supera ogni polinomio mentre il secondo è uguale a $n$. La separazione divenne esponenziale con il lavoro di Daniel Simon, al quale è dedicata la prossima lezione.
+Il risultato originario era più ampio. Un rapporto fra $n$ interrogazioni e una sola costituisce infatti una separazione modesta, che Bernstein e Vazirani amplificarono componendo il problema con sé stesso, in modo che la stringa trovata a ciascun livello servisse a formulare la domanda del livello successivo. Con $\ell$ livelli il costo classico diventa dell’ordine di $n^{\ell}$, quello quantistico dell’ordine di $2^{\ell}$, e per $\ell = \log_2 n$ il primo supera ogni polinomio mentre il secondo è uguale a $n$. La separazione divenne esponenziale con il lavoro di Daniel Simon, al quale è dedicata la prossima lezione.
 
 ## Esercizio: Un’altra stringa {#stringa}
 

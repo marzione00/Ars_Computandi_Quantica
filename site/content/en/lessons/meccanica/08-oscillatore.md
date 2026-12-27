@@ -4,7 +4,7 @@ obiettivo: Derive the levels of the oscillator by an algebraic procedure, compar
 simbolo: orologio
 fonti: M. Planck, Eine neue Strahlungshypothese, 1911 | R. S. Mulliken, The Band Spectrum of Boron Monoxide, 1924 | W. Heisenberg, Über quantentheoretische Umdeutung kinematischer und mechanischer Beziehungen, 1925 | E. Schrödinger, Quantisierung als Eigenwertproblem, Zweite Mitteilung, 1926 | E. Schrödinger, Der stetige Übergang von der Mikro- zur Makromechanik, 1926 | M. Born, P. Jordan, Elementare Quantenmechanik, 1930 | P. A. M. Dirac, The Principles of Quantum Mechanics, 1930 | R. J. Glauber, Coherent and Incoherent States of the Radiation Field, 1963 | J. M. Martinis, M. H. Devoret, J. Clarke, Energy-Level Quantization in the Zero-Voltage State of a Current-Biased Josephson Junction, 1985 | J. Koch and others, Charge-Insensitive Qubit Design Derived from the Cooper Pair Box, 2007 | H. Kragh, Preludes to Dark Energy: Zero-Point Energy and Vacuum Speculations, 2011 | M. Rushka, J. K. Freericks, A Completely Algebraic Solution of the Simple Harmonic Oscillator, 2020 | R. Babbush, D. W. Berry, R. Kothari, R. D. Somma, N. Wiebe, Exponential Quantum Speedup in Simulating Coupled Classical Oscillators, 2023 | Halliday, Resnick, Walker, §§15.1–15.6, 31.1 | Zee, §IV.2 | Haroche, Raimond, §3.1
 ---
-The oscillator accompanies quantum theory from the very beginning. Max Planck subdivided its energy into elements in 1900, to derive the formula of radiation, and in 1911, modifying his own reasoning, he found that an oscillator keeps on average half an element even at absolute zero. The hypothesis seemed to many hardly credible, until in 1924 Robert Mulliken observed that the spectra of equal molecules, composed of different isotopes, agree with one another only if the levels of the vibration are counted starting from one half. The following year Werner Heisenberg obtained the values $(n + \frac{1}{2})h\nu$ in the article from which matrix mechanics was born, and in 1926 Erwin Schrödinger found them again with his own equation.
+The oscillator had a role in the quantum theory from its origin, since Max Planck divided its energy into elements in 1900, in order to derive the radiation formula, and in 1911, modifying his argument, found that an oscillator retains on average half an element even at absolute zero. The hypothesis seemed to many hardly credible, until in 1924 Robert Mulliken observed that the spectra of equal molecules, composed of different isotopes, agree with one another only if the levels of the vibration are counted starting from one half. The following year Werner Heisenberg obtained the values $(n + \frac{1}{2})h\nu$ in the article from which matrix mechanics was born, and in 1926 Erwin Schrödinger found them again with his own equation.
 
 There are therefore two ways, and this lesson follows the first, in the algebraic form that Max Born and Pascual Jordan, and shortly afterwards Paul Dirac, set out in their treatises of 1930. It avoids solving a differential equation of the second order and makes it apparent that the levels depend only on the commutator of position and momentum. The interest for quantum computing is direct: a superconducting circuit is an oscillator, and the condition that makes it possible to turn it into a qubit is understood starting from its levels.
 
@@ -28,11 +28,11 @@ Let $\ket{n}$ be an eigenvector of $N$, of length 1, with eigenvalue $n$. The nu
 
 $$a\ket{n} = \sqrt{n}\,\ket{n - 1}, \quad a^\dagger\ket{n} = \sqrt{n + 1}\,\ket{n + 1}.$$
 
-Applying $a$ several times one descends by one unit at a time, and would arrive at negative values, which are excluded. The descent must therefore meet a vector that $a$ annihilates, and this happens only if $n$ is an integer. The ascent has no end. The levels are
+Applying $a$ repeatedly one descends by one unit at a time, and would arrive at negative values, which are excluded. The descent must therefore meet a vector that $a$ annihilates, and this happens only if $n$ is an integer, while the ascent has no end. The levels are
 
 $$E_n = \hbar\omega\left(n + \frac{1}{2}\right), \quad n = 0, 1, 2, \ldots$$
 
-The operator $a$ subtracts a quantum of energy, $a^\dagger$ adds one, and $N$ counts the quanta. They are called the **annihilation**, **creation** and **number** operators. Their matrices have infinitely many rows, as the theorem of lesson 5 of Algebra requires: in finite dimension the first of (3) would be impossible.
+The operator $a$ removes a quantum of energy, $a^\dagger$ adds one, and $N$ counts the quanta, whence the names of **annihilation**, **creation** and **number** operators. Their matrices have infinitely many rows, as the theorem of lesson 5 of Algebra requires: in finite dimension the first of (3) would be impossible.
 
 ## The wave functions {#funzioni}
 
@@ -50,7 +50,7 @@ The levels are equidistant, unlike those of the well, which move apart. The dist
 
 ## The motion {#moto}
 
-In a stationary state nothing oscillates. Hendrik Lorentz pointed out to Schrödinger, in the spring of 1926, that his functions showed no movement similar to the classical one, and the answer was a packet that moves in the parabola keeping its own form. It is constructed by asking that $a$ behave like the complex number whose place it has taken. For every complex $\alpha$ seek a vector such that
+In a stationary state nothing oscillates. In the spring of 1926 Hendrik Lorentz pointed out to Schrödinger that his functions presented no motion similar to the classical one, and the answer was a packet that moves in the parabola while keeping its shape. It is constructed by asking that $a$ behave like the complex number whose place it has taken. For every complex $\alpha$ seek a vector such that
 
 $$a\ket{\alpha} = \alpha\ket{\alpha}, \quad \ket{\alpha} = e^{-|\alpha|^2/2}\sum_{n = 0}^{\infty} \frac{\alpha^n}{\sqrt{n!}}\,\ket{n}.$$
 
@@ -66,7 +66,7 @@ The state remains coherent, and its parameter rotates like the classical variabl
 Two packets in the same parabola. The blue one has the width of the lowest level, the amber one is initially twice as narrow.
 ```
 
-Schrödinger hoped that packets of this kind would represent particles in every circumstance. The result depends instead on the equidistance of the levels, by which all the relative phases return to their initial value after a period, and in most systems a packet disperses. For the same reason the oscillator is an exact clock. The program represents its first four levels with two binary digits, prepares a uniform superposition, lets a quarter of a period pass and reads it again with the Fourier transform.
+Schrödinger hoped that packets of this kind would represent particles in every circumstance. The result depends instead on the equidistance of the levels, by which all the relative phases return to their initial value after a period, and in most systems a packet disperses. The same property makes the oscillator an exact clock, as can be verified with a program that represents its first four levels with two binary digits, prepares a uniform superposition, lets a quarter of a period pass and reads it back with the Fourier transform.
 
 ```esempio vista=amplitudes
 // Uses four levels of an oscillator as a clock.
@@ -92,20 +92,20 @@ h n[1];
 01 1
 ```
 
-The result is the time elapsed, in quarters of a period. The four states corresponding to the four quarters are orthogonal, and one reading distinguishes them with certainty.
+The result is the elapsed time, in quarters of a period, since the four states corresponding to the four quarters are orthogonal, and a reading distinguishes them with certainty.
 
 The experiment allows the displacement and the width of a packet to be chosen, and shows the distribution of the number of quanta.
 
 ```esperimento nome=parabola
 ```
 
-## An imperfect oscillator {#circuito}
+## The anharmonic oscillator and the transmon {#circuito}
 
 In a circuit composed of a capacitor and an inductor the energy is $Q^2/2C + \Phi^2/2L$, where $Q$ is the charge and $\Phi$ the magnetic flux. It is (1) with other names, and the angular frequency is $1/\sqrt{LC}$. At 5 gigahertz a quantum is 20.7 microelectronvolts, the thermal energy corresponding to 0.24 kelvin; when the circuit is cooled to 20 millikelvin the mean number of quanta falls to $6 \cdot 10^{-6}$, and the circuit is in the lowest state.
 
 To use it as a qubit one must be limited to the first two levels, and equidistance prevents this. A signal oscillating at the angular frequency $\omega$ is equivalent to an external force, which adds to $a$ a number dependent on time. The state then remains an eigenvector of $a$: starting from $\ket{0}$ the signal produces a coherent state, distributed over many levels, and at no instant the state $\ket{1}$.
 
-The remedy consists in making the distances different. A Josephson junction replaces the energy of the inductor, proportional to the square of a variable $\varphi$, with the expression $-E_J\cos\varphi$. For small oscillations the difference is a correction, computed in the second exercise, and
+This drawback is remedied by making the distances different. A Josephson junction replaces the energy of the inductor, proportional to the square of a variable $\varphi$, with the expression $-E_J\cos\varphi$. For small oscillations the difference is a correction, computed in the second exercise, and
 
 $$E_n - E_{n-1} \approx \sqrt{8E_JE_C} - nE_C,$$
 
@@ -166,7 +166,7 @@ The difference between the value for $n$ and that for $n - 1$ is $-nE_C$, and on
 
 With $E_J/h = 14$ and $E_C/h = 0.25$ gigahertz one has $\sqrt{8 \cdot 14 \cdot 0.25} = 5.29$, and the first two jumps are 5.04 and 4.79. Computing numerically the eigenvalues of the complete Hamiltonian one finds 5.03 and 4.74: the approximation is good for the first, and slightly underestimates the difference between the two.
 
-The formula reveals a compromise. When $E_J$ is increased the circuit becomes less sensitive to extraneous charges, which are the principal cause of error when the two values are close, and the relative difference between the jumps, $E_C/\hbar\omega$, decreases as $\sqrt{E_C/8E_J}$. Koch and his collaborators observed that the first effect is exponential and the second follows a power, and that there exists therefore a wide interval of convenient values.
+The choice of the values requires a compromise. As $E_J$ increases the circuit becomes less sensitive to stray charges, which are the principal cause of error when the two values are close, but the relative difference between the jumps, $E_C/\hbar\omega$, decreases as $\sqrt{E_C/8E_J}$. Koch and his collaborators observed that the first effect is exponential and the second follows a power, and that there exists therefore a wide interval of convenient values.
 ```
 
 ## Problem: An oscillator at an assigned temperature {#termico}

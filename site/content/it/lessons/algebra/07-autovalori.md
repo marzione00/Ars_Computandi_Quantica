@@ -38,9 +38,9 @@ Le soluzioni sono $2 - \sqrt{2}$, $2$ e $2 + \sqrt{2}$, e sostituendole una alla
 
 $$\mathbf{v}_1 = \frac{1}{2}\pmatrix{1 \\ \sqrt{2} \\ 1}, \quad \mathbf{v}_2 = \frac{1}{\sqrt{2}}\pmatrix{1 \\ 0 \\ -1}, \quad \mathbf{v}_3 = \frac{1}{2}\pmatrix{1 \\ -\sqrt{2} \\ 1}.$$
 
-Le frequenze corrispondenti valgono circa 0,765, 1,414 e 1,848 volte $\omega_0$. Due controlli sono sempre disponibili: la somma degli autovalori è uguale alla **traccia**, cioè alla somma degli elementi diagonali, e il loro prodotto è uguale al determinante. Per la matrice $K$ si ottengono 6 e 4, come deve essere.
+Le frequenze corrispondenti valgono circa 0,765, 1,414 e 1,848 volte $\omega_0$, e la loro correttezza si può verificare in due modi. La somma degli autovalori è uguale alla **traccia**, cioè alla somma degli elementi diagonali, e il loro prodotto è uguale al determinante. Per la matrice $K$ si ottengono 6 e 4, come deve essere.
 
-Il determinante di $A - \lambda I$ è un polinomio di grado $n$, se $n$ è l’ordine della matrice, e per il teorema fondamentale dell’algebra possiede almeno una radice complessa. Ogni matrice ha quindi almeno un autovettore. Oltre a questo, senza ulteriori ipotesi, nulla è garantito. La matrice che ruota i vettori del piano di un angolo $\theta$ non lascia ferma alcuna direzione reale, e i suoi autovalori sono i numeri complessi $e^{\pm i\theta}$. La matrice
+Il determinante di $A - \lambda I$ è un polinomio di grado $n$, se $n$ è l’ordine della matrice, e per il teorema fondamentale dell’algebra possiede almeno una radice complessa, sicché ogni matrice ha almeno un autovettore. Senza ulteriori ipotesi l’esistenza di altri non è garantita. La matrice che ruota i vettori del piano di un angolo $\theta$ non lascia ferma alcuna direzione reale, e i suoi autovalori sono i numeri complessi $e^{\pm i\theta}$. La matrice
 
 $$S = \pmatrix{1 & 1 \\ 0 & 1}$$
 
@@ -48,11 +48,11 @@ ha il solo autovalore 1, e il solo autovettore, a meno di un fattore, è il prim
 
 Una prima condizione sufficiente riguarda gli autovalori. Autovettori relativi ad autovalori diversi sono sempre linearmente indipendenti: se una loro combinazione fosse nulla, si potrebbe scegliere quella con il minor numero di termini, applicarle la matrice e sottrarne la combinazione stessa moltiplicata per uno degli autovalori, ottenendo una combinazione nulla ancora più breve. Una matrice con $n$ autovalori distinti possiede quindi una base di autovettori, che può essere obliqua. Quando qualche autovalore si ripete la condizione non basta più, e resta da stabilire quale proprietà di una matrice assicuri che gli autovettori siano in numero sufficiente.
 
-## Valori reali, vettori ortogonali {#hermitiane}
+## Le matrici hermitiane {#hermitiane}
 
 La proprietà cercata è l’uguaglianza fra la matrice e la propria aggiunta, $A^\dagger = A$, che definisce le matrici **hermitiane** e, quando gli elementi sono reali, le matrici simmetriche come $K$. Essa permette di spostare la matrice da un fattore all’altro di un prodotto scalare, poiché $\bra{\phi}A\ket{\psi}$ è allora il coniugato di $\bra{\psi}A\ket{\phi}$ per ogni coppia di vettori. Ne discendono due conseguenze.
 
-Gli autovalori sono reali. Se $A\ket{v} = \lambda\ket{v}$ e il vettore ha lunghezza 1, si ha $\lambda = \bra{v}A\ket{v}$, e un numero che coincide con il proprio coniugato è reale. Autovettori relativi ad autovalori diversi sono inoltre ortogonali. Si supponga che $A\ket{v} = \lambda\ket{v}$ e $A\ket{w} = \mu\ket{w}$, e si calcoli $\bra{w}A\ket{v}$ facendo agire la matrice prima sul vettore di destra e poi su quello di sinistra:
+Gli autovalori sono anzitutto reali: se $A\ket{v} = \lambda\ket{v}$ e il vettore ha lunghezza 1, si ha $\lambda = \bra{v}A\ket{v}$, e un numero che coincide con il proprio coniugato è reale. Autovettori relativi ad autovalori diversi sono inoltre ortogonali. Si supponga che $A\ket{v} = \lambda\ket{v}$ e $A\ket{w} = \mu\ket{w}$, e si calcoli $\bra{w}A\ket{v}$ facendo agire la matrice prima sul vettore di destra e poi su quello di sinistra:
 
 $$\lambda\braket{w}{v} = \bra{w}A\ket{v} = \mu\braket{w}{v}.$$
 
@@ -68,7 +68,7 @@ La matrice simmetrica con elementi 5/4, 3/4, 3/4, 5/4, i cui autovalori sono 2 e
 
 **Teorema spettrale.** Per ogni matrice hermitiana di ordine $n$ esiste una base ortonormale formata da suoi autovettori.
 
-La dimostrazione procede per induzione sull’ordine. Per $n = 1$ non vi è nulla da provare. Si supponga l’enunciato vero per l’ordine $n - 1$, e sia $A$ hermitiana di ordine $n$. Essa possiede almeno un autovettore $\ket{v_1}$, che si può prendere di lunghezza 1, con un autovalore $\lambda_1$ reale. Si consideri l’insieme $W$ dei vettori ortogonali a $\ket{v_1}$, che ha dimensione $n - 1$. Se $\ket{w}$ appartiene a $W$, anche $A\ket{w}$ vi appartiene, giacché
+La dimostrazione procede per induzione sull’ordine, a partire dal caso $n = 1$, nel quale non vi è nulla da provare. Si supponga l’enunciato vero per l’ordine $n - 1$, e sia $A$ hermitiana di ordine $n$. Essa possiede almeno un autovettore $\ket{v_1}$, che si può prendere di lunghezza 1, con un autovalore $\lambda_1$ reale. Si consideri l’insieme $W$ dei vettori ortogonali a $\ket{v_1}$, che ha dimensione $n - 1$. Se $\ket{w}$ appartiene a $W$, anche $A\ket{w}$ vi appartiene, giacché
 
 $$\bra{v_1}A\ket{w} = \lambda_1\braket{v_1}{w} = 0.$$
 
@@ -90,9 +90,9 @@ Per verificarle basta applicare i due membri a ciascun vettore della base, sul q
 
 $$A = V D V^\dagger,$$
 
-dove $D$ è la matrice diagonale degli autovalori e $V$ ha per colonne gli autovettori, ed è quindi unitaria. Letta da destra a sinistra la (10) descrive tre operazioni successive: $V^\dagger$ fornisce le componenti nella base degli autovettori, $D$ moltiplica ciascuna per il proprio autovalore, $V$ torna alla base di partenza. Se ne traggono due conseguenze. Una matrice con una base ortonormale di autovettori e autovalori reali coincide con la propria aggiunta, poiché $(VDV^\dagger)^\dagger = VDV^\dagger$, e il teorema si può dunque invertire. Il determinante di $A - \lambda I$ è inoltre uguale a quello di $D - \lambda I$, cioè al prodotto dei fattori $\lambda_k - \lambda$: ogni autovalore è radice dell’equazione caratteristica tante volte quanti sono gli autovettori indipendenti che gli corrispondono.
+dove $D$ è la matrice diagonale degli autovalori e $V$ ha per colonne gli autovettori, ed è quindi unitaria. Letta da destra a sinistra la (10) descrive tre operazioni successive: $V^\dagger$ fornisce le componenti nella base degli autovettori, $D$ moltiplica ciascuna per il proprio autovalore, $V$ torna alla base di partenza. Una matrice con una base ortonormale di autovettori e autovalori reali coincide con la propria aggiunta, poiché $(VDV^\dagger)^\dagger = VDV^\dagger$, e il teorema si può dunque invertire. Il determinante di $A - \lambda I$ è inoltre uguale a quello di $D - \lambda I$, cioè al prodotto dei fattori $\lambda_k - \lambda$: ogni autovalore è radice dell’equazione caratteristica tante volte quanti sono gli autovettori indipendenti che gli corrispondono.
 
-Su un qubit la decomposizione diventa un circuito. La matrice
+Su un qubit la decomposizione si può realizzare con un circuito. La matrice
 
 $$A = \frac{1}{5}\pmatrix{3 & 4 \\ 4 & -3}$$
 
@@ -121,13 +121,13 @@ Poiché le proiezioni su direzioni diverse si annullano a vicenda, elevando $A$ 
 
 $$f(A) = \sum_{k=1}^{n} f(\lambda_k)\ket{v_k}\bra{v_k}.$$
 
-Il problema delle perline è così risolto. Se il filo viene lasciato andare da fermo nella posizione $\mathbf{u}(0)$, la soluzione della (2) è $\mathbf{u}(t) = \cos(\omega_0 t\sqrt{K})\,\mathbf{u}(0)$, come si controlla derivando due volte ciascun termine della somma. Si supponga di spostare soltanto la prima perlina, di una lunghezza uguale a 1. Le componenti di $\mathbf{u}(0) = (1, 0, 0)$ sui tre autovettori sono $1/2$, $1/\sqrt{2}$ e $1/2$, e i tre spostamenti risultano
+Con questa definizione il moto delle perline si ottiene in forma esplicita: se il filo viene lasciato andare da fermo nella posizione $\mathbf{u}(0)$, la soluzione della (2) è $\mathbf{u}(t) = \cos(\omega_0 t\sqrt{K})\,\mathbf{u}(0)$, come si controlla derivando due volte ciascun termine della somma. Si supponga di spostare soltanto la prima perlina, di una lunghezza uguale a 1. Le componenti di $\mathbf{u}(0) = (1, 0, 0)$ sui tre autovettori sono $1/2$, $1/\sqrt{2}$ e $1/2$, e i tre spostamenti risultano
 
 $$u_{1,3} = \frac{\cos\omega_1 t + \cos\omega_3 t}{4} \pm \frac{\cos\omega_2 t}{2}, \quad u_2 = \frac{\cos\omega_1 t - \cos\omega_3 t}{2\sqrt{2}},$$
 
 dove il segno superiore si riferisce alla prima perlina e quello inferiore alla terza. Il moto appare irregolare, e il rapporto fra le frequenze ne dà la ragione: $\omega_2/\omega_1$ è uguale a $\sqrt{2 + \sqrt{2}}$, un numero irrazionale, e la configurazione iniziale non si ripresenta mai esattamente. Nella lezione 8 la stessa regola, applicata all’esponenziale, fornirà l’evoluzione di ogni sistema quantistico isolato.
 
-## Da tre perline a molte {#molte}
+## Il caso di molte perline {#molte}
 
 Con $N$ perline la matrice $K$ ha ancora 2 sulla diagonale e $-1$ accanto, e gli autovettori si trovano senza passare dall’equazione caratteristica. L’identità
 
@@ -137,7 +137,7 @@ mostra che il vettore di componenti $v_j = \sin(j\theta)$ soddisfa $K\mathbf{v} 
 
 $$\lambda_k = 4\sin^2\frac{k\pi}{2(N+1)}, \quad k = 1, \ldots, N,$$
 
-tutti diversi, e gli autovettori sono perciò ortogonali. Per $N = 3$ si ritrovano i valori precedenti. Al crescere di $N$ le componenti si dispongono lungo una sinusoide sempre più fitta di punti, e la catena si avvicina alla corda continua.
+tutti diversi, cosicché gli autovettori sono ortogonali, e per $N = 3$ si ritrovano i valori precedenti. Al crescere di $N$ le componenti si dispongono lungo una sinusoide sempre più fitta di punti, e la catena si avvicina alla corda continua.
 
 L’esperimento permette di modificare una matrice simmetrica del piano e di cercarne gli autovettori ruotando un vettore.
 
@@ -150,7 +150,7 @@ L’evoluzione di una macchina probabilistica è governata da una matrice stocas
 
 $$P = \pmatrix{0{,}9 & 0{,}2 \\ 0{,}1 & 0{,}8}$$
 
-ha autovalori 1 e 0,7. L’autovettore relativo al primo è la distribuzione stazionaria $(2/3, 1/3)$; partendo dal valore 0 la distribuzione dopo $n$ passi ne differisce per il vettore $(1/3, -1/3)$ moltiplicato per $0{,}7^n$, e la memoria dello stato iniziale si perde con una rapidità fissata dal secondo autovalore. Una matrice stocastica è di solito priva di simmetria, e il teorema spettrale non le si applica: l’autovalore 1 esiste sempre, mentre una base di autovettori può mancare, e quando esiste non è in generale ortogonale.
+ha autovalori 1 e 0,7, il primo dei quali ha per autovettore la distribuzione stazionaria $(2/3, 1/3)$; partendo dal valore 0 la distribuzione dopo $n$ passi ne differisce per il vettore $(1/3, -1/3)$ moltiplicato per $0{,}7^n$, e la memoria dello stato iniziale si perde con una rapidità fissata dal secondo autovalore. Una matrice stocastica è di solito priva di simmetria, e il teorema spettrale non le si applica: l’autovalore 1 esiste sempre, mentre una base di autovettori può mancare, e quando esiste non è in generale ortogonale.
 
 ```figura nome=equilibrio
 La probabilità dei due valori del bit dopo un numero crescente di passi, a partire dal valore 0.
@@ -207,7 +207,7 @@ La differenza richiesta è $0{,}7^n/3 < 1/1000$, cioè $0{,}7^n < 3/1000$. Passa
 
 $$n > \frac{\ln(1000/3)}{\ln(1/0{,}7)} = \frac{5{,}809}{0{,}3567} \approx 16{,}3.$$
 
-Occorrono 17 passi. Il risultato dipende soltanto dal logaritmo della precisione: per un milionesimo ne bastano altri diciannove.
+Occorrono dunque 17 passi, un numero che dipende soltanto dal logaritmo della precisione: per un milionesimo ne bastano altri diciannove.
 ```
 
 ## Problema: Matrici che commutano {#commutano}

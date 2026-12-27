@@ -4,9 +4,9 @@ obiettivo: Studiare il moto di uno spin in un campo magnetico, dalla precessione
 simbolo: magnete
 fonti: G. E. Uhlenbeck, S. Goudsmit, Ersetzung der Hypothese vom unmechanischen Zwang, 1925 | L. H. Thomas, The Motion of the Spinning Electron, 1926 | W. Pauli, Zur Quantenmechanik des magnetischen Elektrons, 1927 | I. I. Rabi, Space Quantization in a Gyrating Magnetic Field, 1937 | I. I. Rabi, J. R. Zacharias, S. Millman, P. Kusch, A New Method of Measuring Nuclear Magnetic Moment, 1938 | F. Bloch, Nuclear Induction, 1946 | N. F. Ramsey, A New Molecular Beam Resonance Method, 1949 | R. P. Feynman, F. L. Vernon, R. W. Hellwarth, Geometrical Representation of the Schrödinger Equation for Solving Maser Problems, 1957 | H. Rauch e altri, Verification of Coherent Spinor Rotation of Fermions, 1975 | S. A. Werner, R. Colella, A. W. Overhauser, C. F. Eagen, Observation of the Phase Shift of a Neutron Due to Precession in a Magnetic Field, 1975 | S. L. Braunstein e altri, Separability of Very Noisy Mixed States and Implications for NMR Quantum Computing, 1999 | Halliday, Resnick, Walker, §§11.9, 28.7, 28.8, 40.2, 40.3 | Zee, pp. 244–260 | Haroche, Raimond, §3.3
 ---
-Nel 1925 gli spettri degli atomi richiedevano per ogni elettrone un numero quantico in più, capace di due soli valori, del quale mancava un’interpretazione. Ralph Kronig pensò a una rotazione dell’elettrone su sé stesso, e Wolfgang Pauli lo dissuase. In ottobre George Uhlenbeck e Samuel Goudsmit pubblicarono la medesima idea: l’elettrone possiede un momento angolare proprio, uguale a $\hbar/2$, e si comporta come un piccolo magnete. Una discrepanza di un fattore 2 fu eliminata da Llewellyn Thomas nei primi mesi del 1926, e Pauli, vinto dall’argomento, diede nel 1927 la teoria che si usa ancora. L’immagine di una sfera che gira è stata abbandonata, e il nome inglese *spin* è rimasto.
+Nel 1925 gli spettri degli atomi richiedevano per ogni elettrone un numero quantico in più, capace di due soli valori, del quale mancava un’interpretazione. Ralph Kronig pensò a una rotazione dell’elettrone su sé stesso, e Wolfgang Pauli lo dissuase. In ottobre George Uhlenbeck e Samuel Goudsmit pubblicarono la medesima idea: l’elettrone possiede un momento angolare proprio, uguale a $\hbar/2$, e si comporta come un piccolo magnete. Una discrepanza di un fattore 2 fu eliminata da Llewellyn Thomas nei primi mesi del 1926, e Pauli, convinto dall’argomento, diede nel 1927 la teoria che si usa ancora, nella quale la rappresentazione di una sfera che gira è abbandonata e ne rimane soltanto il nome inglese, *spin*.
 
-Per il calcolo quantistico lo spin è il caso esemplare. È il sistema più semplice possibile, con due soli stati distinguibili, e il modo di comandarlo, trovato da Isidor Rabi negli anni Trenta, è quello con cui si comandano oggi i qubit di ogni tipo.
+Per il calcolo quantistico lo spin è il caso di riferimento, essendo il sistema più semplice possibile, con due soli stati distinguibili, e il modo di comandarlo, trovato da Isidor Rabi negli anni Trenta, è quello con cui si comandano oggi i qubit di ogni tipo.
 
 ## Un giroscopio magnetico {#giroscopio}
 
@@ -42,11 +42,11 @@ Uno spin inclinato di 60 gradi rispetto al campo, che è verticale. L’ombra su
 
 La componente lungo il campo è costante, e una sua misura dà sempre le stesse probabilità, 3/4 e 1/4 nella figura. Le componenti orizzontali oscillano, e in una bobina posta accanto a un gran numero di spin inducono una tensione. Felix Bloch e, indipendentemente, Edward Purcell riferirono nel 1946 di avere osservato il segnale dei nuclei, e la tecnica ha dato origine agli apparecchi per la risonanza magnetica. In un campo di 3 tesla, tipico di quelli ospedalieri, i protoni dell’acqua precedono a 128 megahertz.
 
-## Due giri per tornare {#due_giri}
+## Il periodo di due giri {#due_giri}
 
-Quando $\omega_0t = 2\pi$ il vettore dei valori medi ha compiuto un giro, e la (4) dà $U = -I$. Lo stato ha cambiato segno, e soltanto dopo due giri è quello di partenza. Una fase comune è inosservabile, e per rivelarla occorre confrontare lo spin che ha ruotato con uno che non lo ha fatto.
+Quando $\omega_0t = 2\pi$ il vettore dei valori medi ha compiuto un giro, e la (4) dà $U = -I$. Lo stato ha cambiato segno, e soltanto dopo due giri è quello di partenza. Poiché una fase comune è inosservabile, per rilevarla occorre confrontare lo spin che ha ruotato con uno che non lo ha fatto.
 
-L’interferometro del modulo 1 lo consente. Nel 1975 due gruppi, quello viennese di Helmut Rauch e quello americano di Samuel Werner, divisero un fascio di neutroni in un cristallo di silicio, fecero attraversare a una delle due parti un campo magnetico e le riunirono. L’intensità all’uscita è proporzionale a
+Il confronto si può eseguire con l’interferometro del modulo 1. Nel 1975 due gruppi, quello viennese di Helmut Rauch e quello americano di Samuel Werner, divisero un fascio di neutroni in un cristallo di silicio, fecero attraversare a una delle due parti un campo magnetico e le riunirono. L’intensità all’uscita è proporzionale a
 
 $$I(\theta) = \frac{1}{2}\left(1 + \cos\frac{\theta}{2}\right),$$
 
@@ -96,7 +96,7 @@ e le sue probabilità evolvono come quelle di uno spin in un campo $\boldsymbol{
 | Transmon, lezione 8 | nessun quanto e un quanto | differenza dei livelli | segnale a microonde |
 | Interferometro, modulo 1 | primo e secondo cammino | differenza di lunghezza | specchio semiriflettente |
 
-Norman Ramsey trovò nel 1949 che due segnali brevi, separati da un’attesa, sono preferibili a uno lungo. Il primo porta lo spin sull’orizzonte, l’attesa $T$ lascia crescere l’angolo $\delta T$, il secondo lo converte in una probabilità, $P_1 = \cos^2(\delta T/2)$. Il programma ne simula uno con $\delta T = 2\pi/3$.
+Norman Ramsey trovò nel 1949 che due segnali brevi, separati da un’attesa, sono preferibili a uno lungo: il primo porta lo spin sull’orizzonte, l’attesa $T$ lascia crescere l’angolo $\delta T$, il secondo lo converte in una probabilità, $P_1 = \cos^2(\delta T/2)$. Il programma ne simula uno con $\delta T = 2\pi/3$.
 
 ```esempio vista=spheres
 // Confronta la frequenza di un segnale con quella di uno spin, secondo il metodo di Ramsey.
@@ -115,7 +115,7 @@ rx(pi/2) spin;
 1 1/4
 ```
 
-La precisione dipende soltanto dall’attesa. Gli orologi che dal 1967 definiscono il secondo contano 9 192 631 770 oscillazioni fra due livelli dell’atomo di cesio, e mantengono il segnale in accordo con l’atomo mediante questo procedimento.
+La precisione dipende soltanto dalla durata dell’attesa, e con questo procedimento mantengono il segnale in accordo con l’atomo gli orologi che dal 1967 definiscono il secondo, contando 9 192 631 770 oscillazioni fra due livelli dell’atomo di cesio.
 
 ## Il corrispettivo classico {#classico}
 
@@ -138,7 +138,7 @@ La prima uguaglianza mostra che $S_+\ket{m}$, se non è nullo, è autovettore di
 
 Le lunghezze non possono essere negative, e quindi la salita deve terminare. Sia $j$ il valore più alto: per esso $\lambda = j(j + 1)$. Anche la discesa deve terminare, in un valore $m'$ per il quale $\lambda = m'(m' - 1)$. L’equazione $m'(m' - 1) = j(j + 1)$ ha le soluzioni $m' = -j$ e $m' = j + 1$, e la seconda è esclusa. Dal valore più alto al più basso si scende di un’unità per volta, e la distanza $2j$ è un numero intero.
 
-Il ragionamento è quello usato per l’oscillatore, con la differenza che la scala termina da entrambe le parti. I valori semiinteri non corrispondono a un moto nello spazio. Una funzione d’onda che dipenda da un angolo deve tornare a sé stessa dopo un giro, il che impone un $m$ intero, mentre uno stato con $j = 1/2$ cambia segno.
+Il ragionamento è quello usato per l’oscillatore, con la differenza che la scala termina da entrambe le parti. I valori semiinteri sono privi di corrispondenza con un moto nello spazio, perché una funzione d’onda che dipenda da un angolo deve tornare a sé stessa dopo un giro, il che impone un $m$ intero, mentre uno stato con $j = 1/2$ cambia segno.
 ```
 
 ## Problema: La precisione di un orologio {#orologio}
@@ -148,11 +148,11 @@ Un segnale di intensità $\Omega$ e durata $\pi/\Omega$ rovescia uno spin alla r
 ```svolgimento
 Con $t = \pi/\Omega$ il seno della (8) si annulla quando $\sqrt{\Omega^2 + \delta^2}\,\pi/2\Omega = \pi$, cioè per $\delta^2 = 3\Omega^2$. In funzione della durata, $\delta = \sqrt{3}\,\pi/t$.
 
-Con il metodo di Ramsey $P_1 = \cos^2(\delta T/2)$, che si annulla per $\delta = \pi/T$. A parità di tempo complessivo la prima frangia è più stretta di un fattore 1,73. Il vantaggio maggiore è però un altro. Durante un segnale lungo ogni variazione dell’intensità o del campo lungo il percorso altera il risultato, mentre nell’attesa agisce soltanto la differenza di frequenza, e l’angolo finale dipende dalla sua media.
+Con il metodo di Ramsey $P_1 = \cos^2(\delta T/2)$, che si annulla per $\delta = \pi/T$. A parità di tempo complessivo la prima frangia è più stretta di un fattore 1,73. Il vantaggio maggiore consiste però nella stabilità, giacché durante un segnale lungo ogni variazione dell’intensità o del campo lungo il percorso altera il risultato, mentre nell’attesa agisce soltanto la differenza di frequenza, e l’angolo finale dipende dalla sua media.
 
 In frequenza, $\delta = 2\pi\,\Delta\nu$, e la distanza fra il massimo e il primo zero è $\Delta\nu = 1/2T$. Con $T = 0{,}5$ secondi è un hertz, su un segnale di 9,19 gigahertz: la larghezza relativa è circa $10^{-10}$. Il centro della frangia si determina con una precisione molto maggiore della sua larghezza ripetendo la misura, con un errore che diminuisce come l’inverso della radice del numero delle ripetizioni.
 
-Il guadagno si può spingere oltre con spin entangled. Se $N$ spin sono preparati in modo che le loro fasi si sommino, l’angolo cresce come $N\delta T$, e la frangia si restringe di $N$ volte invece che di $\sqrt{N}$. La stima della fase, nel modulo 5, sfrutta lo stesso principio, aumentando il tempo di attesa di un qubit in luogo del loro numero.
+La precisione aumenta ancora se gli spin sono entangled: quando $N$ di essi sono preparati in modo che le loro fasi si sommino, l’angolo cresce come $N\delta T$, e la frangia si restringe di $N$ volte invece che di $\sqrt{N}$. La stima della fase, nel modulo 5, sfrutta lo stesso principio, aumentando il tempo di attesa di un qubit in luogo del loro numero.
 ```
 
 ## Problema: Un giro per i neutroni {#neutroni}

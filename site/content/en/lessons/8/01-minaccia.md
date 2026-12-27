@@ -8,11 +8,11 @@ The security of digital communications has rested, since the end of the seventie
 
 ## Public keys and secret keys {#famiglie}
 
-A protected connection uses two families of tools. **Public-key cryptography** allows two parties who have never met to agree on a key, and anyone to verify a signature. **Symmetric cryptography** encrypts the data proper with the key thus established.
+A protected connection uses two families of tools: **public-key cryptography**, which allows two parties who have never met to agree on a key, and anyone to verify a signature, and **symmetric cryptography**, which encrypts the actual data with the key thus established.
 
-The tools of the first family most widespread at present, RSA, the Diffie–Hellman exchange and elliptic curves, can be reduced to the search for a period in a commutative group, and Shor’s algorithm solves them in polynomial time. Lengthening the keys does not constitute a defence: if the cost of the attack grows as $n^3$, doubling the length multiplies it only by eight, while legitimate use becomes slower as well.
+The tools of the first family most widespread at present, RSA, the Diffie–Hellman exchange and elliptic curves, can be reduced to the search for a period in a commutative group, and Shor’s algorithm solves them in polynomial time. Lengthening the keys offers no remedy, since, if the cost of the attack grows as $n^3$, doubling the length multiplies it only by eight, while legitimate use also becomes slower.
 
-For the second family the situation is different. A cipher such as AES is designed to be without regularities, and the general attack is the search for the key. Grover’s algorithm reduces the number of trials from $2^n$ to about
+The tools of the second family are less exposed, because a cipher like AES is designed to be free of regularities, and the general attack is the search for the key. Grover’s algorithm reduces the number of trials from $2^n$ to about
 
 $$\frac{\pi}{4}\, 2^{n/2},$$
 
@@ -50,11 +50,11 @@ c = measure k;
 10 1
 ```
 
-For keys of 128 bits too the danger is remote. The attack would require about $2^{64}$ **consecutive** iterations, each of which comprises two complete executions of AES on qubits protected from errors, and by Zalka’s theorem presented in module 6 the division among many machines is not very effective. NIST considers symmetric keys of at least 128 bits adequate.
+Even for 128-bit keys the danger is remote, since the attack would require about $2^{64}$ **consecutive** iterations, each of which comprises two complete executions of AES on error-protected qubits, and by Zalka’s theorem presented in module 6 the division among many machines is of little effect; NIST indeed considers symmetric keys of at least 128 bits adequate.
 
 ## The time available {#prima}
 
-A machine capable of running Shor’s algorithm on real keys does not exist, and nobody is able to predict with confidence when it will be built. A message intercepted today can however be stored and decrypted later, and the threat therefore concerns the present as well. Michele Mosca expressed the condition with an inequality. Let $x$ be the number of years for which a datum must remain secret, $y$ the time needed to replace the systems, $z$ the time left before the machine is built: part of the data will be exposed when
+A machine capable of running Shor’s algorithm on real keys does not exist, and nobody is able to predict with confidence when it will be built. A message intercepted today can however be stored and decrypted later, and the threat therefore concerns the present as well. The condition was expressed by Michele Mosca as an inequality. Let $x$ be the number of years for which a piece of data must remain secret, $y$ the time needed to replace the systems, $z$ the time remaining until the machine is built: some of the data will be exposed when
 
 $$x + y > z.$$
 
@@ -88,7 +88,7 @@ The report IR 8547, in the final version of October 2026, deprecates the use of 
 
 ## The classical counterpart {#classico}
 
-Modern cryptography deduces the security of a cipher from a hypothesis, by means of a reduction: one proves that whoever broke the cipher would be able to solve a problem held to be difficult. The method is that of the theory of NP-completeness, with two differences. The difficulty must hold for almost all the instances generated at random, where the theory of NP considers the worst case; moreover the initial problem has never been proved difficult, since a proof would imply that P is different from NP. Confidence derives from prolonged examination by many scholars, and is by its nature provisional. For this reason the standards are founded on different families of problems, and many systems combine a new method and a traditional one, so that security remains as long as at least one of the two holds.
+Modern cryptography deduces the security of a cipher from an assumption, by means of a reduction: it is proved that whoever broke the cipher would be able to solve a problem believed to be hard. With respect to the theory of NP-completeness, from which the method derives, the differences are two: the hardness must hold for almost all the instances generated at random, rather than in the worst case alone, and the underlying problem has never been proved hard, since a proof would imply that P is different from NP. Confidence derives from prolonged examination by many scholars, and is by its nature provisional. For this reason the standards are founded on different families of problems, and many systems combine a new method and a traditional one, so that security remains as long as at least one of the two holds.
 
 ## Exercise: Another key {#chiave_01}
 

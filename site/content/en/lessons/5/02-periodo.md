@@ -23,7 +23,7 @@ The circuit employs a register `a` for the exponent, with $Q = 2^t$ possible val
 
 $$\frac{1}{\sqrt{Q}} \sum_{x=0}^{Q-1} \ket{x}\ket{a^x \bmod N}.$$
 
-Suppose that the register `b` is read. The exponents compatible with the remainder observed form the progression $x_0, x_0 + r, x_0 + 2r, \ldots$, and the register `a` is reduced to their superposition. A direct reading would give one of them at random, and since $x_0$ varies at every run $r$ could not be derived from it. The Fourier transform eliminates the dependence on $x_0$: a translation of the sequence multiplies the coefficients by a phase and leaves their moduli unchanged.
+Suppose that the register `b` is read: the exponents compatible with the remainder observed form the progression $x_0, x_0 + r, x_0 + 2r, \ldots$, and the register `a` is reduced to their superposition. A direct reading would give one of them at random, and since $x_0$ varies at every run $r$ could not be derived from it. The Fourier transform eliminates the dependence on $x_0$: a translation of the sequence multiplies the coefficients by a phase and leaves their moduli unchanged.
 
 If $r$ divides $Q$, the terms of the progression are $Q/r$ and the amplitude of the outcome $y$ is proportional to
 
@@ -120,7 +120,7 @@ Every reading $y$ gives the fraction $y/Q = k/r$, which reduced to its lowest te
 
 The value found is checked at once, by verifying (1). If the check fails the run is repeated, and the denominators obtained in different trials are combined by means of the least common multiple. The probability that $k$ and $r$ have no common divisors decreases very slowly with $r$, so that a few repetitions are sufficient even for very large numbers.
 
-The example is favourable in two respects, since the period divides $Q$ and the multiplication is a simple shift. The first will be abandoned in the next lesson. As for the second, for a generic modulus a complete arithmetic circuit is needed, which with the elementary methods employs a number of gates of the order of $n^3$ for numbers of $n$ bits, and which accounts for almost the whole cost of the algorithm.
+The example is favourable in two respects, since the period divides $Q$ and the multiplication is a simple shift. The first condition will be dropped in the next lesson; as for the second, a generic modulus requires a complete arithmetic circuit, which with elementary methods uses a number of gates of the order of $n^3$ for numbers of $n$ bits, and which makes up almost the entire cost of the algorithm.
 
 ## The classical counterpart {#classico}
 

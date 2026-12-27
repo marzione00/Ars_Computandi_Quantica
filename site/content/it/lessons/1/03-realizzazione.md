@@ -24,9 +24,9 @@ Il metodo con cui si realizzano le porte è comune a quasi tutti i dispositivi, 
 
 $$P(1) = \sin^2\frac{\Omega t}{2}.$$
 
-La durata dell’impulso determina la porta. Per $\Omega t = \pi$ si ottiene l’inversione completa del qubit, equivalente alla porta X; per $\Omega t = \pi/2$ una sovrapposizione con ampiezze di uguale modulo. La fase della radiazione stabilisce la direzione dell’asse di rotazione, e la composizione di impulsi diversi produce qualunque porta su un qubit.
+La durata dell’impulso determina la porta: per $\Omega t = \pi$ si ottiene l’inversione completa del qubit, equivalente alla porta X, e per $\Omega t = \pi/2$ una sovrapposizione con ampiezze di uguale modulo. La fase della radiazione stabilisce la direzione dell’asse di rotazione, e la composizione di impulsi diversi produce qualunque porta su un qubit.
 
-La precisione richiesta è elevata. Il programma seguente rappresenta un impulso di inversione troppo lungo del 5%, e mostra che il qubit resta nello stato iniziale con probabilità $\cos^2(1{,}05\,\pi/2) \approx 0{,}006$. Errori di questa entità, ripetuti per migliaia di porte, renderebbero il risultato inservibile, e motivano i codici di correzione del modulo 7.
+Quanta precisione sia richiesta si può valutare con il programma seguente, che rappresenta un impulso di inversione troppo lungo del 5% e mostra che il qubit resta nello stato iniziale con probabilità $\cos^2(1{,}05\,\pi/2) \approx 0{,}006$. Errori di questa entità, ripetuti per migliaia di porte, renderebbero il risultato inservibile, e motivano i codici di correzione del modulo 7.
 
 ```esempio vista=spheres
 // Applica un impulso di inversione troppo lungo del 5 per cento.
@@ -49,11 +49,11 @@ c = measure q;
 
 In un metallo superconduttore la corrente circola senza resistenza, e un circuito composto da un condensatore e da un induttore possiede livelli di energia discreti, come un atomo. I livelli di un circuito lineare sono però equidistanti, e la radiazione che promuove il primo al secondo promuoverebbe anche il secondo al terzo. L’effetto previsto nel 1962 da Brian Josephson, il passaggio di coppie di elettroni attraverso un sottile strato isolante, fornisce l’elemento non lineare che rende diverse le distanze fra i livelli e permette di isolarne due. Negli anni Ottanta John Clarke, Michel Devoret e John Martinis dimostrarono che un circuito visibile a occhio nudo segue in queste condizioni le leggi quantistiche, risultato premiato con il Nobel nel 2025, e nel 1999 Yasunobu Nakamura e i suoi collaboratori osservarono le oscillazioni (1) in un dispositivo di questo tipo.
 
-La frequenza di lavoro, circa 5 gigahertz, impone temperature molto basse: a temperatura ambiente la radiazione termica produrrebbe continuamente transizioni fra i due livelli. Il numero medio di fotoni termici alla frequenza $\nu$, secondo la legge di Planck, è
+La frequenza di lavoro, circa 5 gigahertz, richiede temperature molto basse, poiché a temperatura ambiente la radiazione termica produrrebbe continuamente transizioni fra i due livelli. Il numero medio di fotoni termici alla frequenza $\nu$, secondo la legge di Planck, è
 
 $$\bar{n} = \frac{1}{e^{h\nu / kT} - 1},$$
 
-e scende sotto un milionesimo a 15 millikelvin. Il processore occupa per questa ragione il piano più freddo di un refrigeratore a diluizione.
+e scende sotto un milionesimo a 15 millikelvin, ragione per la quale il processore è collocato sul piano più freddo di un refrigeratore a diluizione.
 
 ```figura nome=criostato
 I piani di un refrigeratore a diluizione. Le temperature sono indicative, e variano da un apparecchio all’altro.
@@ -69,13 +69,13 @@ I piani di un refrigeratore a diluizione. Le temperature sono indicative, e vari
 | Fotoni | polarizzazione o cammino | elementi ottici | trasmissione a distanza | interazione debole fra fotoni, perdite |
 | Spin in semiconduttori | orientazione dello spin di un elettrone | campi elettrici e magnetici | dimensioni ridotte | uniformità dei dispositivi |
 
-La varietà delle soluzioni indica che nessuna tecnologia si è finora imposta. Il modello a circuiti adottato in questo corso è comune a tutte, benché ciascuna disponga di un proprio insieme di porte elementari nel quale il programma deve essere tradotto.
+La varietà delle soluzioni indica che nessuna tecnologia ha finora prevalso, e il modello a circuiti adottato in questo corso è comune a tutte, benché ciascuna disponga di un proprio insieme di porte elementari nel quale il programma deve essere tradotto.
 
 ## Il corrispettivo classico {#classico}
 
 Un bit di un calcolatore elettronico è rappresentato da una grandezza macroscopica, la carica o la tensione di un nodo, alla quale contribuisce un gran numero di elettroni. Ogni porta riceve in ingresso un segnale imperfetto e ne restituisce uno ripristinato, riportandolo al valore nominale più vicino, e gli errori non si accumulano. John von Neumann, nelle lezioni tenute nel 1952, dimostrò inoltre che un calcolo affidabile si può ottenere da componenti che sbagliano con una probabilità sufficientemente piccola, replicando i segnali e decidendo a maggioranza.
 
-Nessuno dei due rimedi si trasferisce direttamente ai qubit. Il ripristino richiede di conoscere il segnale, e leggere un qubit ne distrugge la sovrapposizione; la replica è vietata dal teorema che verrà dimostrato nel modulo 7, secondo il quale uno stato quantistico ignoto non può essere copiato. La scoperta, avvenuta fra il 1995 e il 1997, che la correzione degli errori è nondimeno possibile anche per gli stati quantistici, purché la probabilità di errore di ciascuna porta sia inferiore a una soglia, ha trasformato la costruzione di un calcolatore quantistico in un problema di ingegneria.
+Nessuno dei due rimedi si trasferisce direttamente ai qubit, perché il ripristino richiede di conoscere il segnale, e la lettura di un qubit ne distrugge la sovrapposizione, mentre la replica è vietata dal teorema che verrà dimostrato nel modulo 7, secondo il quale uno stato quantistico ignoto non può essere copiato. La scoperta, avvenuta fra il 1995 e il 1997, che la correzione degli errori è nondimeno possibile anche per gli stati quantistici, purché la probabilità di errore di ciascuna porta sia inferiore a una soglia, ha trasformato la costruzione di un calcolatore quantistico in un problema di ingegneria.
 
 ## Esercizio: Un impulso parziale {#impulso}
 

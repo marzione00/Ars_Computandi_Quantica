@@ -4,7 +4,7 @@ obiettivo: Define complex numbers, interpret their product as a rotation and exp
 simbolo: rotazione
 fonti: R. Bombelli, L’Algebra, 1572 | L. Euler, Introductio in analysin infinitorum, 1748 | C. Wessel, Om Directionens analytiske Betegning, 1799 | J.-R. Argand, Essai sur une manière de représenter les quantités imaginaires dans les constructions géométriques, 1806 | W. R. Hamilton, Theory of Conjugate Functions, or Algebraic Couples, 1837 | C. P. Steinmetz, Complex Quantities and Their Use in Electrical Engineering, 1893 | E. Bernstein, U. Vazirani, Quantum Complexity Theory, 1997 | D. Aharonov, A Simple Proof that Toffoli and Hadamard are Quantum Universal, 2003 | M.-O. Renou and others, Quantum Theory Based on Real Numbers Can Be Experimentally Falsified, 2021 | M.-C. Chen and others, Ruling Out Real-Valued Standard Formalism of Quantum Theory, 2022 | Lay, app. B, §5.5
 ---
-Complex numbers entered mathematics through equations of the third degree, in a case in which the result sought was an ordinary number. The formula published by Gerolamo Cardano in 1545 sometimes requires the square root of a negative number to be extracted, although the equation has real solutions, and in 1572 Rafael Bombelli showed that the calculation can be continued, provided that rules are established for operating with those roots. For more than two centuries they were regarded as an artifice. The geometric interpretation, found by Caspar Wessel in 1797 and independently by Jean-Robert Argand in 1806, was accepted only after Carl Friedrich Gauss had set it out in 1831; two years later William Rowan Hamilton proposed to define complex numbers as pairs of real numbers, eliminating every reference to impossible quantities.
+Complex numbers entered mathematics through equations of the third degree, in a case in which the result sought was an ordinary number. The solution formula published by Gerolamo Cardano in 1545 sometimes requires the square root of a negative number to be extracted, although the equation has real solutions, and in 1572 Rafael Bombelli showed that the calculation can be carried on, provided that rules are established for operating with those roots, which were nevertheless regarded for more than two centuries as an artifice. The geometric interpretation, found by Caspar Wessel in 1797 and independently by Jean-Robert Argand in 1806, was accepted only after Carl Friedrich Gauss had set it out in 1831; two years later William Rowan Hamilton proposed to define complex numbers as pairs of real numbers, eliminating every reference to impossible quantities.
 
 In quantum mechanics amplitudes are complex numbers, and the reader has already met their effect in the interference patterns of the historical part. This lesson sets out their algebra, derives from it the connection with oscillations and discusses, in the final part, whether the theory could do without them.
 
@@ -48,7 +48,7 @@ Multiplying two numbers written in this form, with moduli $r$ and $s$ and phases
 
 $$zw = rs\,\left[(\cos\theta\cos\varphi - \sin\theta\sin\varphi) + i\,(\sin\theta\cos\varphi + \cos\theta\sin\varphi)\right],$$
 
-and the two brackets are the expressions of the cosine and of the sine of $\theta + \varphi$. The moduli are multiplied and the phases are added. Multiplication by a number of modulus 1 therefore turns every arrow by a fixed angle without changing its length, and in particular $i$ corresponds to a quarter turn. The relation $i^2 = -1$ expresses the fact that two consecutive quarter turns reverse the arrow.
+and the two brackets are the expressions of the cosine and the sine of $\theta + \varphi$, so that in a product the moduli are multiplied and the phases are added. Multiplication by a number of modulus 1 therefore rotates every arrow by a fixed angle without changing its length, and in particular $i$ corresponds to a quarter turn. The relation $i^2 = -1$ expresses the fact that two consecutive quarter turns reverse the arrow.
 
 ```figura nome=giro
 The product of two complex numbers. The first has modulus 0.9 and phase 35°, the second modulus 1.2 and phase 70°.
@@ -56,7 +56,7 @@ The product of two complex numbers. The first has modulus 0.9 and phase 35°, th
 
 ## The exponential {#esponenziale}
 
-The sum of the phases in a product recalls the sum of the exponents in the product of two powers, and the resemblance has a precise reason. Consider the function $f(\theta) = \cos\theta + i\sin\theta$. Differentiating, one obtains
+The addition of the phases in a product recalls the addition of the exponents in the product of two powers, and the similarity has a precise reason, which is recognised by considering the function $f(\theta) = \cos\theta + i\sin\theta$. Differentiating one obtains
 
 $$f'(\theta) = -\sin\theta + i\cos\theta = i f(\theta), \quad f(0) = 1.$$
 
@@ -90,7 +90,7 @@ The equation $z^n = 1$ has exactly $n$ complex solutions. The modulus of $z$ mus
 
 $$1,\; \omega,\; \omega^2,\; \ldots,\; \omega^{n-1},$$
 
-and occupy the vertices of a regular polygon. They possess a property on which the Fourier transform and almost all the algorithms of module 5 depend. For every integer $k$ that is not a multiple of $n$
+and occupy the vertices of a regular polygon. On the following property depend the Fourier transform and almost all the algorithms of module 5. For every integer $k$ that is not a multiple of $n$
 
 $$\sum_{j=0}^{n-1} \omega^{jk} = 0,$$
 
@@ -131,7 +131,7 @@ A first answer is that they can always be eliminated by doubling the components.
 
 $$a + ib \mapsto \pmatrix{a & -b \\ b & a},$$
 
-which acts on the plane like the multiplication by that number. A unitary matrix of order $n$ becomes in this way an orthogonal matrix of order $2n$, and a circuit on $n$ qubits with complex amplitudes is reproduced with real amplitudes by adding a single qubit, in which the real and the imaginary part are recorded. The result is derived from the work of Ethan Bernstein and Umesh Vazirani of 1997. The power of quantum computing is therefore independent of the presence of complex numbers, whereas it depends on the fact that amplitudes can have a negative sign.
+which acts on the plane like the multiplication by that number. A unitary matrix of order $n$ becomes in this way an orthogonal matrix of order $2n$, and a circuit on $n$ qubits with complex amplitudes is reproduced with real amplitudes by adding a single qubit, in which the real and the imaginary part are recorded. The result is derived from the work of Ethan Bernstein and Umesh Vazirani of 1997. Complex numbers are therefore not indispensable to quantum computation, whose advantages depend on the possibility that the amplitudes have a negative sign.
 
 In 2021 Marc-Olivier Renou and his collaborators posed the question in a more precise form. Suppose that the spaces of states are real and that two systems prepared independently are composed, as in the ordinary theory, by means of the tensor product. There then exists an experiment with two independent sources and three observers for which the real theory predicts correlations smaller than those of the complex theory, whatever the dimension of the spaces. Two groups carried out the test in 2022 and found values incompatible with the real theory. The result does not contradict the previous one, because the additional qubit of the real circuit is shared by all the parties, and a shared element is precisely what the hypothesis of independence of the sources excludes. The conclusion therefore concerns a real theory with a given rule of composition, and whoever wished to keep real numbers would have to modify that rule.
 
@@ -139,7 +139,7 @@ In 2021 Marc-Olivier Renou and his collaborators posed the question in a more pr
 
 A classical computer represents a complex number with two real numbers in floating point, and rule (4) requires four products and two sums. The products can be reduced to three, by computing $ac$, $bd$ and $(a + b)(c + d)$: the real part is the difference of the first two, and the imaginary one is obtained by subtracting both from the third. The idea of exchanging a multiplication for a few sums is the same that in 1960 led Anatoly Karatsuba to multiply two integers of $n$ digits with a number of operations proportional to $n^{1.585}$, instead of $n^2$.
 
-The representation is approximate. Multiplying repeatedly by the same rounded $e^{i\theta}$, the modulus moves away from 1, and the programs that simulate a quantum register must check that the sum of the probabilities remains equal to 1 within the desired precision. A quantum device meets an analogous difficulty in a different form: phases are continuous quantities, every gate realises them with a small error, and the errors accumulate. Correction, set out in module 7, is possible because the check measurement reduces a continuous error to a finite set of cases.
+Since the representation is approximate, when one multiplies repeatedly by the same rounded $e^{i\theta}$ the modulus drifts away from 1, and the programs that simulate a quantum register must check that the sum of the probabilities remains equal to 1 within the desired precision. A quantum device meets an analogous difficulty in a different form: phases are continuous quantities, every gate realises them with a small error, and the errors accumulate. Correction, set out in module 7, is possible because the check measurement reduces a continuous error to a finite set of cases.
 
 ## Problem: Bombelli’s three solutions {#tre_soluzioni}
 
@@ -184,7 +184,7 @@ For $N = 2$, since $\sin\varphi = 2\sin(\varphi/2)\cos(\varphi/2)$, one obtains 
 
 When $\varphi$ is a multiple of $2\pi$ all the addends are 1 and $I = N^2$, the greatest value, since the modulus of a sum does not exceed the sum of the moduli. The intensity vanishes when $N\varphi$ is a multiple of $2\pi$ and $\varphi$ is not: the addends are then the $N$-th roots of unity, possibly repeated, and their sum is zero. Between two principal maxima there are therefore $N - 1$ zeros.
 
-The first zero is found at $\varphi = 2\pi/N$. The maximum becomes narrower as $N$ grows, while its height grows as $N^2$. The quantum Fourier transform behaves in the same way, and phase estimation owes its precision to this fact.
+The first zero is found at $\varphi = 2\pi/N$, so that the maximum becomes narrower as $N$ grows, while its height grows as $N^2$. The quantum Fourier transform behaves in the same way, and phase estimation owes its precision to this fact.
 ```
 
 ## Problem: Eliminating complex numbers {#eliminare}

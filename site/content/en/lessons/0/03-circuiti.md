@@ -20,7 +20,7 @@ $$2^{2^n},$$
 
 whereas the circuits that can be composed with $g$ gates are at most of the order of $(c\,g)^{2g}$, where $c$ is a constant; for them to suffice to represent all the functions, $g$ must be at least of the order of $2^n / n$. The argument proves that difficult functions abound without indicating any, and the search for an explicit function that requires very large circuits remains one of the most important open problems of the discipline.
 
-One difference from the Turing machine must be stressed: a circuit deals with inputs of a single length, so that an algorithm corresponds to a family of circuits, one for each $n$, and the family is required to be **uniform**, that is, there must be an efficient procedure capable of building each of its elements. The same condition will be imposed on quantum circuits.
+Unlike a Turing machine, a circuit handles inputs of one length only, so that an algorithm corresponds to a family of circuits, one for each $n$, and the family is required to be **uniform**, that is, there must exist an efficient procedure capable of constructing each of its elements; the same condition will be imposed on quantum circuits.
 
 ## The physical cost of information {#landauer}
 
@@ -72,7 +72,7 @@ c[0] = measure r;
 101 1
 ```
 
-Reversibility, born as a question of energy saving, proved to be the condition that makes quantum computing possible, because the evolution of an isolated quantum system is described by unitary operators, which are invertible. The Toffoli and CNOT gates belong in fact to both worlds: they act as classical gates on the basis states and extend by linearity to their superpositions. Module 3 will start again from this point.
+Reversibility, born as a question of energy saving, proved to be the condition that makes quantum computing possible, because the evolution of an isolated quantum system is described by unitary operators, which are invertible. The Toffoli and CNOT gates therefore admit a twofold reading, in that they act as classical gates on the basis states and extend by linearity to their superpositions; module 3 will take them as its starting point.
 
 ## Exercise: The full adder {#completo}
 

@@ -4,7 +4,7 @@ obiettivo: Estendere lunghezza, base e operatore alle funzioni di una variabile 
 simbolo: spettro
 fonti: F. Riesz, Sur les systèmes orthogonaux de fonctions, 1907 | E. Fischer, Sur la convergence en moyenne, 1907 | E. Schmidt, Über die Auflösung linearer Gleichungen mit unendlich vielen Unbekannten, 1908 | P. A. M. Dirac, The Physical Interpretation of the Quantum Dynamics, 1927 | J. von Neumann, Mathematische Begründung der Quantenmechanik, 1927 | J. von Neumann, Mathematische Grundlagen der Quantenmechanik, 1932 | L. Schwartz, Théorie des distributions, 1950 | R. Bellman, Dynamic Programming, 1957 | F. Kronz, T. Lupher, Quantum Theory and Mathematical Rigor, Stanford Encyclopedia of Philosophy | Lay, §§4.1, 6.7
 ---
-All’inizio del Novecento la teoria delle equazioni integrali aveva condotto David Hilbert a operare con successioni infinite di numeri, soggette alla condizione che la somma dei quadrati sia finita. Nel 1907 Frigyes Riesz ed Ernst Fischer, indipendentemente l’uno dall’altro, dimostrarono che ognuna di queste successioni è l’elenco dei coefficienti di Fourier di una funzione, e l’anno seguente Erhard Schmidt ne trattò l’insieme come uno spazio, con lunghezze e angoli. Le due descrizioni, la successione e la funzione, risultarono equivalenti. Vent’anni dopo John von Neumann vide in quel risultato la ragione per la quale la meccanica delle matrici di Heisenberg e quella ondulatoria di Schrödinger fornivano le stesse previsioni: la prima opera sulle successioni, la seconda sulle funzioni, e si tratta dello stesso spazio, che da allora porta il nome di Hilbert.
+All’inizio del Novecento la teoria delle equazioni integrali aveva condotto David Hilbert a operare con successioni infinite di numeri, soggette alla condizione che la somma dei quadrati sia finita. Nel 1907 Frigyes Riesz ed Ernst Fischer, indipendentemente l’uno dall’altro, dimostrarono che ognuna di queste successioni è l’elenco dei coefficienti di Fourier di una funzione, sicché le due descrizioni sono equivalenti, e l’anno seguente Erhard Schmidt ne trattò l’insieme come uno spazio, con lunghezze e angoli. Vent’anni dopo John von Neumann vide in quel risultato la ragione per la quale la meccanica delle matrici di Heisenberg e quella ondulatoria di Schrödinger fornivano le stesse previsioni: la prima opera sulle successioni, la seconda sulle funzioni, e si tratta dello stesso spazio, che da allora porta il nome di Hilbert.
 
 Lo stato di una particella che può trovarsi in qualunque punto di una retta richiede uno spazio di questo tipo. La lezione ne presenta le proprietà necessarie, e indica con precisione i punti in cui l’analogia con i vettori di dimensione finita si interrompe.
 
@@ -22,9 +22,9 @@ $$\braket{\phi}{\psi} = \int \phi(x)^*\,\psi(x)\,dx.$$
 Lo stesso stato descritto da 8, 16 e 64 ampiezze. L’altezza di ogni colonna è la probabilità divisa per la larghezza dell’intervallo.
 ```
 
-Lo spazio $L^2$ è formato dalle funzioni per le quali l’integrale di $|\psi|^2$ è finito. La disuguaglianza di Cauchy assicura che la somma di due di esse appartenga ancora allo spazio, e che il loro prodotto scalare esista. Vi è una sola differenza formale rispetto alle liste. Una funzione diversa da zero in un punto isolato ha lunghezza nulla, e affinché valga la condizione che soltanto il vettore nullo abbia lunghezza zero si conviene di considerare uguali due funzioni che differiscano in un insieme privo di lunghezza. La fisica non ne risente, perché nessuna misura determina la densità di probabilità in un solo punto.
+Lo spazio $L^2$ è formato dalle funzioni per le quali l’integrale di $|\psi|^2$ è finito. La disuguaglianza di Cauchy assicura che la somma di due di esse appartenga ancora allo spazio, e che il loro prodotto scalare esista. Rispetto alle liste vi è una sola differenza formale: una funzione diversa da zero in un punto isolato ha lunghezza nulla, e affinché valga la condizione che soltanto il vettore nullo abbia lunghezza zero si conviene di considerare uguali due funzioni che differiscano in un insieme privo di lunghezza. La fisica non ne risente, perché nessuna misura determina la densità di probabilità in un solo punto.
 
-Dalla (1) si comprende anche che cosa rappresenti la dimensione. Per ogni $N$ lo spazio delle liste ha dimensione $N$, e il passaggio al limite la rende infinita, sebbene la particella resti una sola. Con $n$ qubit si dispone di $N = 2^n$ intervalli, e dieci qubit bastano a descrivere una posizione con una precisione di un millesimo del segmento.
+La (1) chiarisce anche il significato della dimensione, che per ogni $N$ è uguale a $N$ e che il passaggio al limite rende infinita, sebbene la particella resti una sola. Con $n$ qubit si dispone di $N = 2^n$ intervalli, e dieci qubit bastano a descrivere una posizione con una precisione di un millesimo del segmento.
 
 ## La convergenza e la completezza {#convergenza}
 
@@ -58,9 +58,9 @@ Il commutatore si calcola applicandolo a una funzione, come per i polinomi della
 
 $$[X, P]\,\psi = -i\hbar\left(x\,\frac{d\psi}{dx} - \frac{d(x\psi)}{dx}\right) = i\hbar\,\psi.$$
 
-La relazione di Born e Jordan è dunque soddisfatta. Il teorema di Wintner e Wielandt richiede che almeno uno dei due operatori sia illimitato, e in effetti $x\psi(x)$ può avere lunghezza infinita anche quando $\psi$ ha lunghezza 1. La funzione $1/\sqrt{\pi(1 + x^2)}$ ne è un esempio: descrive uno stato ammissibile, nel quale la posizione ha una distribuzione di probabilità ben definita e un valore quadratico medio infinito. Un operatore di questo tipo è definito soltanto su una parte dello spazio, e ogni enunciato che lo riguardi deve specificare su quale.
+La relazione di Born e Jordan è dunque soddisfatta. Ne deriva, per il teorema di Wintner e Wielandt, che almeno uno dei due operatori deve essere illimitato, e in effetti $x\psi(x)$ può avere lunghezza infinita anche quando $\psi$ ha lunghezza 1. La funzione $1/\sqrt{\pi(1 + x^2)}$ ne è un esempio: descrive uno stato ammissibile, nel quale la posizione ha una distribuzione di probabilità ben definita e un valore quadratico medio infinito. Un operatore di questo tipo è definito soltanto su una parte dello spazio, e ogni enunciato che lo riguardi deve specificare su quale.
 
-## Autovettori che non sono vettori {#generalizzati}
+## Autovettori generalizzati {#generalizzati}
 
 Le onde $e^{ikx}$ soddisfano $P\psi = \hbar k\psi$ per ogni valore reale di $k$. L’integrale di $|e^{ikx}|^2$ sulla retta è però infinito, e nessuna di esse appartiene a $L^2$. Per la posizione la situazione è ancora più singolare: un autovettore di $X$ con autovalore $x_0$ dovrebbe annullarsi in tutti i punti tranne $x_0$, e avrebbe quindi lunghezza zero.
 
@@ -68,7 +68,7 @@ Dirac trattò i due casi introducendo un simbolo $\delta(x - x_0)$, definito dal
 
 $$\int \delta(x - x_0)\,f(x)\,dx = f(x_0).$$
 
-Nessuna funzione possiede questa proprietà. Von Neumann la giudicò contraddittoria, e costruì la propria versione della teoria in modo da farne a meno. Laurent Schwartz, fra il 1945 e il 1950, diede al simbolo un significato rigoroso considerandolo una regola che associa un numero a ogni funzione regolare. Per i calcoli è sufficiente un’interpretazione più elementare. Si prenda una funzione positiva con integrale uguale a 1, concentrata in un intervallo di larghezza $\varepsilon$ intorno a $x_0$: il suo integrale con una funzione continua $f$ è una media dei valori di $f$ in quell’intervallo, e tende a $f(x_0)$ quando $\varepsilon$ tende a zero. La (8) riassume il risultato del passaggio al limite, da eseguire alla fine del calcolo.
+Nessuna funzione possiede questa proprietà, e von Neumann, che la giudicò contraddittoria, costruì la propria versione della teoria in modo da farne a meno. Laurent Schwartz, fra il 1945 e il 1950, diede al simbolo un significato rigoroso considerandolo una regola che associa un numero a ogni funzione regolare. Per i calcoli è sufficiente un’interpretazione più elementare. Si prenda una funzione positiva con integrale uguale a 1, concentrata in un intervallo di larghezza $\varepsilon$ intorno a $x_0$: il suo integrale con una funzione continua $f$ è una media dei valori di $f$ in quell’intervallo, e tende a $f(x_0)$ quando $\varepsilon$ tende a zero. La (8) riassume il risultato del passaggio al limite, da eseguire alla fine del calcolo.
 
 ```figura nome=picco
 Tre funzioni gaussiane con area uguale a 1 e larghezza decrescente. In ambra, in una scala diversa, la funzione della quale calcolano la media, il cui valore nel punto centrale è 1/2.
@@ -90,7 +90,7 @@ La probabilità di trovare la particella fra $x_1$ e $x_2$ è il quadrato della 
 
 $$\bra{\psi}\Pi\ket{\psi} = \int_{x_1}^{x_2} |\psi(x)|^2\,dx.$$
 
-Dopo un rivelatore che abbia segnalato la presenza nell’intervallo lo stato è $\Pi\ket{\psi}$, diviso per la propria lunghezza. La funzione presenta allora due salti, e la sua trasformata, come quella di ogni funzione con salti, decresce lentamente: localizzare la particella ne ha allargato la distribuzione delle quantità di moto.
+Dopo un rivelatore che abbia segnalato la presenza nell’intervallo lo stato è $\Pi\ket{\psi}$, diviso per la propria lunghezza. La funzione presenta allora due salti, e la sua trasformata, come quella di ogni funzione con salti, decresce lentamente, sicché la localizzazione della particella ne ha allargato la distribuzione delle quantità di moto.
 
 ```figura nome=intervallo
 Una funzione d’onda, la probabilità di un intervallo e lo stato dopo che la particella vi è stata rivelata.
@@ -138,7 +138,7 @@ Il commutatore delle matrici corrispondenti a $X$ e a $P$ su questo registro ha 
 
 Un calcolatore classico tratta una funzione sostituendo allo spazio infinito un sottospazio di dimensione finita e cercando in esso l’elemento migliore. Il teorema della lezione 3 garantisce che la proiezione è la scelta ottima rispetto alla distanza (3). Il metodo che Boris Galërkin pubblicò nel 1915, preceduto da un procedimento affine di Ivan Bubnov, applica l’idea alle equazioni differenziali richiedendo che l’errore sia ortogonale al sottospazio; il metodo degli elementi finiti, con il quale si progettano ponti e automobili, ne è lo sviluppo.
 
-L’ostacolo compare quando le variabili sono molte. Con cento intervalli per coordinata una funzione di una variabile richiede 100 numeri, una di tre variabili un milione, una di sei variabili mille miliardi. Richard Bellman chiamò questa crescita maledizione della dimensione. La funzione d’onda di $m$ elettroni dipende da $3m$ coordinate, e la chimica quantistica classica può trattarla soltanto cercando approssimazioni di forma particolare. Un registro quantistico impiega $3mn$ qubit per la stessa griglia con $2^n$ intervalli, un numero che cresce in proporzione a $m$. Restano le difficoltà già ricordate a proposito della trasformata: preparare lo stato iniziale, e ricavare da un numero limitato di letture la grandezza che interessa.
+La difficoltà sorge quando le variabili sono molte, perché con cento intervalli per coordinata una funzione di una variabile richiede 100 numeri, una di tre variabili un milione, una di sei variabili mille miliardi, una crescita che Richard Bellman chiamò maledizione della dimensione. La funzione d’onda di $m$ elettroni dipende da $3m$ coordinate, e la chimica quantistica classica può trattarla soltanto cercando approssimazioni di forma particolare. Un registro quantistico impiega $3mn$ qubit per la stessa griglia con $2^n$ intervalli, un numero che cresce in proporzione a $m$. Restano le difficoltà già ricordate a proposito della trasformata: preparare lo stato iniziale, e ricavare da un numero limitato di letture la grandezza che interessa.
 
 ## Problema: Quali potenze appartengono allo spazio {#potenze}
 
@@ -155,7 +155,7 @@ $$\int_{-\infty}^{\infty} \frac{dx}{\pi(1 + x^2)} = \frac{1}{\pi}\left[\text{arc
 
 Il quadrato della lunghezza di $x\psi$ è invece l’integrale di $x^2/\pi(1 + x^2)$, il cui integrando tende a $1/\pi$ all’infinito, e diverge.
 
-Lo stato descritto da $\psi$ è legittimo. Se si misurasse la posizione di molte particelle preparate in questo modo, la frequenza con cui essa cade in un intervallo sarebbe quella prevista, e la media dei quadrati dei valori trovati crescerebbe senza stabilizzarsi all’aumentare del numero delle prove.
+Lo stato descritto da $\psi$ è ammissibile: se si misurasse la posizione di molte particelle preparate in questo modo, la frequenza con cui essa cade in un intervallo sarebbe quella prevista, e la media dei quadrati dei valori trovati crescerebbe senza stabilizzarsi all’aumentare del numero delle prove.
 ```
 
 ## Problema: La quantità di moto in una scatola {#scatola_p}
@@ -173,7 +173,7 @@ $$p_n = \frac{\hbar\,(2\pi n + \theta)}{L}, \quad n = 0, \pm 1, \pm 2, \ldots$$
 
 Gli autovalori sono reali, gli autovettori normalizzati con $|A|^2 = 1/L$ sono ortogonali fra loro. A valori diversi di $\theta$ corrispondono spettri diversi, sebbene la formula dell’operatore sia la stessa. Una particella che si muova su un anello attraversato da un flusso magnetico realizza queste condizioni, con $\theta$ proporzionale al flusso.
 
-Nel secondo caso le soluzioni dell’equazione sono ancora esponenziali, il cui modulo è costante. Se si annullano in un estremo si annullano dovunque, e nessun vettore diverso da zero soddisfa l’equazione. Il termine agli estremi è nullo, eppure manca una base di autovettori.
+Nel secondo caso le soluzioni dell’equazione sono ancora esponenziali, il cui modulo è costante. Se si annullano in un estremo si annullano dovunque, sicché nessun vettore diverso da zero soddisfa l’equazione, e una base di autovettori manca benché il termine agli estremi sia nullo.
 
 Una particella fra due pareti ha dunque livelli di energia determinati, che la lezione 7 di Meccanica calcolerà, e in nessuno di essi la quantità di moto ha un valore definito. In dimensione finita ogni matrice hermitiana possiede una base di autovettori; in dimensione infinita occorre una condizione più forte, detta **autoaggiunzione**, che la prima delle due scelte soddisfa e la seconda no.
 ```

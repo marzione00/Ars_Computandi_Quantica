@@ -6,7 +6,7 @@ fonti: P. de Fermat, letter to B. Frénicle de Bessy, 1640 | L. Euler, Theoremat
 ---
 In 1640 Pierre de Fermat communicated in a letter, declaring that he possessed the proof and omitting it, a property of powers divided by a prime number. Leonhard Euler presented a proof of it in 1736 and in 1763 extended the result to composite divisors. Carl Friedrich Gauss gave these studies a systematic form in the *Disquisitiones arithmeticae* of 1801, where he introduced the sign of congruence that is still in use. For more than a century and a half the subject was regarded as devoid of applications; since 1977 the RSA cipher has been founded on it, and since 1994 the quantum algorithm that makes the cipher insecure.
 
-The notion that gathers the particular cases was formed slowly. Joseph-Louis Lagrange studied in 1770 the permutations of the roots of an equation, Évariste Galois made them the centre of his own theory, and Arthur Cayley attempted in 1854 an abstract definition, which remained for a long time on the margins of research. Today a **group** is one of the simplest structures of algebra. This lesson introduces it through remainders, and shows that two quantum algorithms apparently different perform the same operation on different groups.
+The general definition that comprises these particular cases became established slowly. Joseph-Louis Lagrange studied in 1770 the permutations of the roots of an equation, Évariste Galois made them the principal object of his theory, and Arthur Cayley attempted in 1854 an abstract definition, which long remained at the margins of research, whereas today a **group** is one of the simplest structures of algebra. This lesson introduces it through remainders, and shows that two quantum algorithms apparently different perform the same operation on different groups.
 
 ## Remainders {#resti}
 
@@ -16,13 +16,13 @@ $$a \equiv b \pmod{N} \quad \text{if} \quad N \text{ divides } a - b.$$
 
 Every integer is congruent to one and only one remainder between 0 and $N - 1$. If $a \equiv a'$ and $b \equiv b'$, the differences $(a + b) - (a' + b')$ and $ab - a'b' = a(b - b') + b'(a - a')$ are multiples of $N$, and hence sums and products are computed directly on the remainders. The set of remainders with these operations is denoted by $\mathbb{Z}_N$.
 
-Division requires caution. From $3 \cdot 1 \equiv 3 \cdot 8 \pmod{21}$ one cannot deduce that 1 and 8 are congruent. A remainder $a$ has an inverse if there exists $b$ with $ab \equiv 1$, that is if there exist integers such that $ab + kN = 1$. A common divisor of $a$ and $N$ would divide 1, so that the condition $\gcd(a, N) = 1$ is necessary. It is also sufficient, because Euclid’s algorithm, followed backwards, writes the greatest common divisor as a combination of the two numbers. For $a = 5$ and $N = 21$ one has $21 = 4 \cdot 5 + 1$, therefore $5 \cdot (-4) \equiv 1$, and the inverse of 5 is 17.
+Division is subject to a condition, since from $3 \cdot 1 \equiv 3 \cdot 8 \pmod{21}$ one cannot deduce that 1 and 8 are congruent. A remainder $a$ has an inverse if there exists $b$ with $ab \equiv 1$, that is if there exist integers such that $ab + kN = 1$. A common divisor of $a$ and $N$ would divide 1, so that the condition $\gcd(a, N) = 1$ is necessary. It is also sufficient, because Euclid’s algorithm, followed backwards, writes the greatest common divisor as a combination of the two numbers. For $a = 5$ and $N = 21$ one has $21 = 4 \cdot 5 + 1$, therefore $5 \cdot (-4) \equiv 1$, and the inverse of 5 is 17.
 
 Gabriel Lamé proved in 1844 that the number of divisions is at most five times that of the decimal digits of the smaller number. For integers of 600 digits 3000 are enough, and the calculation of the inverse is immediate.
 
 ## Groups {#gruppi}
 
-A group is a set with an operation that satisfies four conditions: the result belongs to the set, the operation is associative, there exists a neutral element, every element has an inverse. If moreover the order of the factors is indifferent the group is called **commutative**. The examples already met are numerous. The remainders $\mathbb{Z}_N$ with the sum form a group of $N$ elements. The invertible remainders with the product form another, denoted by $\mathbb{Z}_N^*$, and the number $\phi(N)$ of its elements is called Euler’s function. The strings of $n$ bits with the XOR are a group of $2^n$ elements, in which each is its own inverse. The unitary matrices of order $N$ are an infinite group, and for $N > 1$ a non-commutative one.
+A group is a set with an operation that satisfies four conditions: the result belongs to the set, the operation is associative, there exists a neutral element, every element has an inverse. If moreover the order of the factors is indifferent the group is called **commutative**. Among the examples already met are the remainders $\mathbb{Z}_N$ with addition, which form a group of $N$ elements. The invertible remainders with the product form another, denoted by $\mathbb{Z}_N^*$, and the number $\phi(N)$ of its elements is called Euler’s function. The strings of $n$ bits with the XOR are a group of $2^n$ elements, in which each is its own inverse. The unitary matrices of order $N$ are an infinite group, and for $N > 1$ a non-commutative one.
 
 A **subgroup** is a part of the group that in its turn forms a group with the same operation. In a finite group the powers of an element $a$ repeat, and since one can divide by $a$ the first repetition is the neutral element. If $r$ is the smallest positive exponent with $a^r = 1$, called the **order** of $a$, the powers $1, a, \ldots, a^{r-1}$ are distinct and constitute a subgroup of $r$ elements.
 
@@ -61,15 +61,15 @@ The name recalls a problem of the Chinese mathematician Sun Zi, who asked for a 
 The 21 remainders arranged according to the remainders by 3 and by 7. In amber the four square roots of 1.
 ```
 
-The two roots in which the signs are different, 8 and 13 in the case of 21, reveal the factors: $8 - 1$ is a multiple of 7 and $8 + 1$ of 3, and two greatest common divisors extract them. Shor’s algorithm produces one of these roots as $a^{r/2}$, after having found the order $r$. The third exercise proves that the random choice of $a$ succeeds at least one time in two.
+From the two roots in which the signs differ, 8 and 13 in the case of 21, the factors are obtained: $8 - 1$ is a multiple of 7 and $8 + 1$ of 3, and two greatest common divisors extract them. Shor’s algorithm produces one of these roots as $a^{r/2}$, after having found the order $r$. The third exercise proves that the random choice of $a$ succeeds at least one time in two.
 
 ## Characters {#caratteri}
 
-It remains to be seen how a quantum computer finds a subgroup. A **character** of a commutative group $G$ is a function with values on the unit circle that transforms the operation into a product, $\chi(x + y) = \chi(x)\chi(y)$. For the two principal groups the characters are
+To find a subgroup with a quantum computer one needs the notion of **character**, which for a commutative group $G$ is a function with values on the unit circle that turns the operation into a product, $\chi(x + y) = \chi(x)\chi(y)$. For the two principal groups the characters are
 
 $$\chi_k(x) = e^{2\pi ikx/N} \quad \text{on } \mathbb{Z}_N, \quad \chi_k(x) = (-1)^{k \cdot x} \quad \text{on strings of bits},$$
 
-and there are as many of them as there are elements. Everything follows from a single property. For every subgroup $H$
+and are as many as the elements. The property from which the subsequent results are derived is the following: for every subgroup $H$
 
 $$\sum_{x \in H} \chi(x) = |H| \text{ if } \chi = 1 \text{ on } H, \quad 0 \text{ otherwise}.$$
 
@@ -79,7 +79,7 @@ Now prepare a state that is the superposition of the elements of a coset $c + H$
 
 $$\frac{1}{\sqrt{|G|\,|H|}} \sum_{x \in H} \chi(c + x) = \frac{\chi(c)}{\sqrt{|G|\,|H|}} \sum_{x \in H} \chi(x).$$
 
-The coset appears only in the phase $\chi(c)$, and disappears from the probabilities. One observes with equal frequency the characters that are 1 on $H$, and no other. A few readings are enough to identify $H$.
+The coset appears only in the phase $\chi(c)$, and disappears from the probabilities. The characters that equal 1 on $H$, and no others, are therefore observed with equal frequency, so that a few readings are enough to identify $H$.
 
 ```figura nome=duale
 The group of the remainders modulo 8. In blue the superposed elements, in amber the probabilities after the Fourier transform.
@@ -169,9 +169,9 @@ By the Chinese theorem choosing $a$ is equivalent to choosing at random and inde
 
 If $\alpha < \beta$, the order $r$ is even, and $r/2$ is a multiple of $r_p$ and not of $r_q$. Then $a^{r/2}$ is 1 modulo $p$; modulo $q$ it is a square root of 1 different from 1, therefore $-1$. The choice is favourable, and the same happens if $\alpha > \beta$. If instead $\alpha = \beta$ the choice is unfavourable: when the two exponents are zero $r$ is odd, when they are positive $r/2$ is a multiple neither of $r_p$ nor of $r_q$, and $a^{r/2}$ is $-1$ in both components.
 
-It remains to estimate the probability that $\alpha = \beta$. Let $g$ be an element whose powers give the whole of $\mathbb{Z}_p^*$, and let $2^s$ be the greatest power of 2 that divides $p - 1$. The element $g^x$ has $\alpha = s$ if and only if $x$ is odd, which happens for half of the exponents. The value $\alpha = s$ therefore has probability 1/2, and all the others together have the remaining probability. No value of $\alpha$ has probability greater than 1/2, and whatever $\beta$ may be
+It remains to estimate the probability that $\alpha = \beta$. To this end let $g$ be an element whose powers give the whole of $\mathbb{Z}_p^*$, and let $2^s$ be the greatest power of 2 that divides $p - 1$. The element $g^x$ has $\alpha = s$ if and only if $x$ is odd, which happens for half of the exponents. The value $\alpha = s$ therefore has probability 1/2, and all the others together have the remaining probability. No value of $\alpha$ has probability greater than 1/2, and whatever $\beta$ may be
 
 $$P(\alpha = \beta) \leq \frac{1}{2}.$$
 
-The limit is reached: modulo 21 the favourable choices are 6 out of 12. Modulo 15 they are 6 out of 8.
+The limit is attained modulo 21, where the favourable choices are 6 out of 12, while modulo 15 they are 6 out of 8.
 ```

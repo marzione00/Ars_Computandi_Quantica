@@ -5,7 +5,7 @@ simbolo: reversibile
 slide: 59
 fonti: C. H. Bennett, Logical Reversibility of Computation, 1973 | E. Fredkin, T. Toffoli, Conservative Logic, 1982 | C. H. Bennett, Time/Space Trade-Offs for Reversible Computation, 1989 | Mermin, §§2.1, 2.3
 ---
-Quantum algorithms almost always contain a classical computation, performed on a superposition of inputs: the evaluation of a function, an arithmetical operation, the verification of a condition. Since quantum gates are invertible, that computation must be reformulated in a reversible way. The necessary tools were already available when quantum computing was born, thanks to the research on the energy cost of information set out in module 0; Feynman knew them, and made them the starting point of his own model.
+Quantum algorithms almost always contain a classical computation, performed on a superposition of inputs: the evaluation of a function, an arithmetical operation, the verification of a condition. Since quantum gates are invertible, that computation must be reformulated in a reversible way, with tools that were already available when quantum computation was born, thanks to the research on the energy cost of information described in module 0; Feynman knew them, and made them the basis of his own model.
 
 ## The general form {#forma}
 
@@ -34,7 +34,7 @@ ccx a[1], a[0], b;
 111 1/4
 ```
 
-The resulting state associates the corresponding value with every input. A measurement draws a single pair from it, and module 4 will discuss which conclusions can be drawn.
+The resulting state associates with each input the corresponding value, but a measurement extracts from it only one pair; module 4 will discuss what conclusions can be drawn from this.
 
 ## Auxiliary qubits {#ausiliari}
 
@@ -42,9 +42,9 @@ With the Toffoli gate and the flip one can build any Boolean function, provided 
 
 $$\ket{x}\ket{0}\ket{y} \mapsto \ket{x}\ket{g(x)}\ket{y \oplus f(x)},$$
 
-where $g(x)$ represents the set of the intermediate values. In a classical computation they would be disregarded. On a superposition of inputs the auxiliary register behaves instead like the environment of module 1: it keeps a trace of $x$, it is entangled with the other registers, and it prevents the terms from interfering.
+where $g(x)$ represents the set of the intermediate values. In a classical computation they would be disregarded, whereas on a superposition of inputs the auxiliary register behaves like the environment of module 1, in that it keeps a trace of $x$, is entangled with the other registers and prevents the terms from interfering.
 
-Bennett’s procedure resolves the difficulty in three phases. The computation $C$ is performed, the result is copied to a separate register by means of CNOT gates, and the inverses of the gates of $C$ are applied in the opposite order. At the end the auxiliary register has returned to zero, and is separate from the others.
+Bennett’s procedure resolves the difficulty in three stages: the computation $C$ is carried out, the result is copied to a separate register by means of CNOT gates, and finally the inverses of the gates of $C$ are applied in the opposite order, after which the auxiliary register has returned to zero and is separate from the others.
 
 ```figura nome=pulizia
 Bennett’s procedure. The block C computes the result together with the intermediate values, a CNOT copies it, the inverse block brings the auxiliary qubits back to zero.
@@ -99,11 +99,11 @@ $$2T + m,$$
 
 to which the auxiliary qubits are added. The time doubles, and the memory grows in proportion to the number of steps. In 1989 Bennett showed that the second consequence can be mitigated: by dividing the computation into stretches, and erasing the partial results as soon as they have served to produce the next ones, a procedure of time $T$ and memory $S$ becomes reversible with memory of the order of $S \log T$ and time $T^{1 + \varepsilon}$, with $\varepsilon$ as small as desired.
 
-The result has a precise theoretical meaning for quantum computing. Every function that a classical circuit computes efficiently is computed efficiently by a quantum circuit, and the inclusion of the class P in the class BQP is a consequence of it. On the practical level, instead, reversible arithmetic is the most onerous part of many algorithms: in Shor’s computation almost all the gates belong to modular exponentiation.
+It follows that every function efficiently computable by a classical circuit is also efficiently computable by a quantum circuit, and that the class P is contained in the class BQP. Reversible arithmetic nevertheless remains the most expensive part of many algorithms: in Shor’s computation almost all the gates belong to modular exponentiation.
 
 ## The classical counterpart {#classico}
 
-The freeing of the auxiliary qubits has no equivalent in ordinary programming, where memory that is no longer useful is simply overwritten. To overwrite means to erase, an irreversible operation that gives information to the environment. For a classical computation the consequence is a minimum consumption of energy, negligible in today’s devices; for a quantum computation it is the loss of interference, and with it of the advantage. One and the same physical property, which in the first case limits the efficiency, in the second decides the correctness of the result.
+The release of the auxiliary qubits has no equivalent in ordinary programming, where memory that is no longer useful is overwritten. Overwriting is an erasure, that is, an irreversible operation that yields information to the environment. In a classical computation this entails a minimal consumption of energy, negligible in present-day devices, whereas in a quantum computation it destroys the interference on which the correctness of the result depends.
 
 ## Exercise: A reversible disjunction {#or}
 

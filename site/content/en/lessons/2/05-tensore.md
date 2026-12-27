@@ -42,7 +42,7 @@ Arranging the four amplitudes in a table $\psi_{ij}$, with $i$ the value of the 
 
 $$\psi_{00}\,\psi_{11} - \psi_{01}\,\psi_{10} = a_0 b_0 a_1 b_1 - a_0 b_1 a_1 b_0 = 0.$$
 
-The converse also holds, because a $2 \times 2$ matrix with zero determinant has proportional rows; for systems of any dimension the criterion becomes the Schmidt decomposition, set out in lesson 9 of Algebra. The states that do not satisfy the condition are called **entangled**, and the fundamental example is the Bell pair
+The converse also holds, because a $2 \times 2$ matrix with zero determinant has proportional rows; for systems of any dimension the criterion becomes the Schmidt decomposition, set out in lesson 9 of Algebra. The states that do not satisfy the condition are called **entangled**, and the reference case for the whole course is the Bell pair
 
 $$\ket{\Phi^+} = \frac{\ket{00} + \ket{11}}{\sqrt{2}},$$
 
@@ -71,7 +71,7 @@ cx a, b;
 11 1/2
 ```
 
-The tab **Bonds** measures the entropy of each qubit, which after the CNOT is 1 bit, the maximum, while that of the pair is zero. In the classical theory the entropy of a whole cannot be smaller than that of one of its parts; here one knows the overall state perfectly and ignores completely that of the components.
+The tab **Bonds** measures the entropy of each qubit, which after the CNOT is 1 bit, the maximum, while that of the pair is zero. In classical theory the entropy of a whole cannot be lower than that of one of its parts, whereas in this case complete knowledge of the overall state goes together with the greatest uncertainty about the state of the components.
 
 ## Correlations in different bases {#correlazione}
 
@@ -145,7 +145,7 @@ The experiments, conducted by Clauser, by Alain Aspect in 1982 and later with gr
 
 ## The classical counterpart {#classico}
 
-Formula (4) admits a reading in terms of computer science, as a limit to the performance of two players who cooperate without communicating. A referee sends to each of them a random bit, $x$ and $y$, and the two win if the answers $a$ and $b$ satisfy $a \oplus b = x \wedge y$. Every classical strategy wins in at most three cases out of four, and the result is obtained by always answering 0; by sharing a Bell pair and choosing the measurements just described one reaches the probability $\cos^2(\pi/8) \approx 0.854$. The game is one of the few cases in which a quantum advantage is proved without complexity assumptions, and it is used to certify cryptographic devices and generators of random numbers whose inner working is unknown.
+Formula (4) admits a reading in terms of computer science, as a limit to the performance of two players who cooperate without communicating. A referee sends to each of them a random bit, $x$ and $y$, and the two win if the answers $a$ and $b$ satisfy $a \oplus b = x \wedge y$. Every classical strategy wins in at most three cases out of four, and the result is obtained by always answering 0; by sharing a Bell pair and choosing the measurements just described one reaches the probability $\cos^2(\pi/8) \approx 0.854$. It is one of the few cases in which a quantum advantage is proved without complexity assumptions, and it is used to certify cryptographic devices and random-number generators whose internal operation is unknown.
 
 ## Exercise: The other parity {#parita}
 

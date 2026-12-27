@@ -4,7 +4,7 @@ obiettivo: Gather the hypotheses of the theory into six statements, distinguish 
 simbolo: misura
 fonti: M. Born, Zur Quantenmechanik der Stoßvorgänge, 1926 | P. A. M. Dirac, The Principles of Quantum Mechanics, 1930 | J. von Neumann, Mathematische Grundlagen der Quantenmechanik, 1932 | M. A. Naimark, Spectral Functions of a Symmetric Operator, 1940 | G. Lüders, Über die Zustandsänderung durch den Meßprozeß, 1951 | A. M. Gleason, Measures on the Closed Subspaces of a Hilbert Space, 1957 | B. Misra, E. C. G. Sudarshan, The Zeno’s Paradox in Quantum Theory, 1977 | I. D. Ivanovic, How to Differentiate between Non-Orthogonal States, 1987 | W. M. Itano, D. J. Heinzen, J. J. Bollinger, D. J. Wineland, Quantum Zeno Effect, 1990 | D. S. Abrams, S. Lloyd, Nonlinear Quantum Mechanics Implies Polynomial-Time Solution for NP-Complete and #P Problems, 1998 | S. Aaronson, Is Quantum Mechanics an Island in Theoryspace?, 2004 | S. Aaronson, Quantum Computing, Postselection, and Probabilistic Polynomial-Time, 2005 | Haroche, Raimond, §2.1
 ---
-The preceding lessons introduced the hypotheses of the theory one at a time, when a problem required them. Paul Dirac in 1930 and John von Neumann in 1932 collected them into a system, the first with the intention of providing physicists with a unified language, the second with that of giving them an unexceptionable mathematical form. The exposition that follows is the one customary today, which accepts a correction of 1951 and is limited to systems with a finite number of distinguishable states.
+The preceding lessons have introduced the hypotheses of the theory one at a time, when a problem required them. They were gathered into a system by Paul Dirac in 1930 and John von Neumann in 1932, the former with the intention of providing physicists with a unified formalism, the latter with that of giving it an impeccable mathematical form. The exposition that follows is the one customary today, which accepts a correction of 1951 and is limited to systems with a finite number of distinguishable states.
 
 The historical part discussed what these statements mean and whether they describe reality or our knowledge. Here their structure is examined: which are independent, which follow from the others, and why an apparently modest modification would have extreme consequences, among which some that directly concern the theory of computation.
 
@@ -43,15 +43,15 @@ The comparison with classical mechanics shows where the novelty falls.
 
 Statements 1, 2, 5 and 6 have an almost literal classical counterpart. The third and the fourth introduce chance and irreversibility, and both concern measurement.
 
-## Projecting without destroying {#luders}
+## Lüders’ rule {#luders}
 
-The fourth statement, in the form reported, is due to Gerhart Lüders. Von Neumann had proposed a different one, which coincides with (3) when every eigenvalue has a single eigenvector. If the eigenvectors are more than one, he held that the apparatus chose a basis of the subspace and reduced the state to one of its elements. Lüders observed that in this way the measurement of a constant quantity, which provides no information, would nevertheless alter the state, and that the correct prescription consists in projecting onto the entire subspace.
+The fourth statement, in the form given, is due to Gerhart Lüders, and replaces the different one of von Neumann, which coincides with (3) when every eigenvalue has a single eigenvector. If the eigenvectors are more than one, von Neumann held that the apparatus chose a basis of the subspace and reduced the state to one of its elements. Lüders observed that in this way the measurement of a constant quantity, which provides no information, would nevertheless alter the state, and that the correct prescription consists in projecting onto the entire subspace.
 
 ```figura nome=sottospazio
 The measurement of a quantity with two values in a space of dimension 3. One value corresponds to a plane, the other to the vertical line.
 ```
 
-The difference is decisive for computation. Consider two qubits, each in the state $\ket{+}$, and ask only whether their values are equal or different. The quantity has two values, to each of which there corresponds a subspace of dimension 2. If it turns out that they are equal the state becomes $(\ket{00} + \ket{11})/\sqrt{2}$, still a superposition, and the answer does not say what the common value is.
+For computation the difference has practical consequences. Consider two qubits, each in the state $\ket{+}$, and ask only whether their values are equal or different. The quantity has two values, to each of which there corresponds a subspace of dimension 2. If it turns out that they are equal the state becomes $(\ket{00} + \ket{11})/\sqrt{2}$, still a superposition, and the answer does not say what the common value is.
 
 The program carries out this measurement with the help of a third qubit, and then verifies with two H gates that the superposition has remained.
 
@@ -102,9 +102,9 @@ The sum with the weights $w_j$ describes an uncertain preparation, in which it i
 A fixed vector and a rotating triple of perpendicular axes. The three bars are the squares of the projections.
 ```
 
-In dimension 2 the statement is false. Every direction has a single perpendicular, every projector appears in a single complete measurement, and the second condition is without content: the probabilities can be fixed at will on a quarter of a circle and completed elsewhere. The theorem therefore shows how much weight is carried by the hypothesis that a probability is independent of the other questions asked together with it, the same that in the historical part was called independence of the context.
+In dimension 2 the statement is false, because every direction has a single perpendicular, every projector appears in a single complete measurement, and the second condition is empty of content: the probabilities can be fixed at will on a quarter of the circumference and completed elsewhere. The theorem therefore shows how much weight is carried by the hypothesis that a probability is independent of the other questions asked together with it, the same that in the historical part was called independence of the context.
 
-## Looking often {#zenone}
+## The Zeno effect {#zenone}
 
 The fourth and the fifth statement describe two ways of evolving, and their alternation produces measurable effects. A system that starts from $\ket{0}$ and that in the absence of observations passes into $\ket{1}$ after the time $T$ is still in $\ket{0}$, at time $t$, with probability $\cos^2(\pi t/2T)$. If in the meantime $n$ measurements are carried out at equal intervals, the last at time $T$, each finds the system in $\ket{0}$ with probability $\cos^2(\pi/2n)$ and in that case brings it back to the initial state. The probability that all give 0 is
 
@@ -128,9 +128,9 @@ and final states proportional to $M_k\ket{\psi}$. Conversely, every family of op
 
 ## The classical counterpart {#classico}
 
-A probabilistic machine admits a parallel description. The state is a distribution, that is a vector with non-negative components of sum 1; the evolution is a stochastic matrix; the reading produces a value with the assigned probability, and the following state is the conditional distribution; two machines are described by the product of the distributions. Of the six statements it is in substance the first that changes, since what is preserved is the sum of the components and not that of their squares.
+With the same statements, suitably modified, a probabilistic machine is described. The state is a distribution, that is, a vector with non-negative components of sum 1; the evolution is a stochastic matrix; the reading produces a value with the assigned probability, and the subsequent state is the conditional distribution; two machines are described by the product of the distributions. Of the six statements it is in substance the first that changes, since what is preserved is the sum of the components and not that of their squares.
 
-Scott Aaronson asked in 2004 what would happen with other exponents. If one requires that the sum of the powers $p$ of the moduli be preserved, with $p$ different from 1 and from 2, the only linear transformations admitted permute the components and change their phase. The theory that results contains no interference, and the third exercise proves this in one case. The other modifications have a price too. Daniel Abrams and Seth Lloyd showed in 1998 that a non-linear evolution, however weak, would in almost all cases make it possible to solve NP-complete problems in polynomial time. Aaronson proved that the same would happen, for a still wider class, if (2) contained an exponent different from 2, or if the result of a measurement could be chosen instead of being entrusted to chance.
+Scott Aaronson asked in 2004 what would happen with other exponents. If one requires that the sum of the powers $p$ of the moduli be preserved, with $p$ different from 1 and from 2, the only linear transformations admitted permute the components and change their phase. The theory that results contains no interference, and the third exercise proves this in one case. Other modifications too would have consequences difficult to accept: Daniel Abrams and Seth Lloyd showed in 1998 that a non-linear evolution, however weak, would in almost all cases make it possible to solve NP-complete problems in polynomial time. Aaronson proved that the same would happen, for a still wider class, if (2) contained an exponent different from 2, or if the result of a measurement could be chosen instead of being entrusted to chance.
 
 These results do not prove that the postulates are true, a task that belongs to experiment. They show that the class BQP, introduced in module 4, is linked to their exact form, and that whoever proposes to correct them must accept machines much more powerful than those which are today held possible.
 
@@ -169,7 +169,7 @@ $$p_0 = \frac{1}{2}\left(1 + \cos^n\frac{\pi}{n}\right).$$
 
 For $n = 1$ it is zero, for $n = 2$ it is 1/2, for $n = 16$ it is 0.866, and it tends to 1 as in the preceding case. The difference with respect to (4) is small when $n$ is large, because two passages are much less probable than none.
 
-The calculation makes clear what produces the effect. Nobody reads the intermediate outcomes, and yet the evolution is slowed down: it is sufficient that the result be imprinted in another system. Lesson 4 of module 1 will call this process decoherence.
+Although nobody reads the intermediate outcomes, the evolution is slowed down, because it is sufficient that the result be recorded by another system, a process that lesson 4 of module 1 will call decoherence.
 ```
 
 ## Problem: Preserving another sum {#altra_somma}

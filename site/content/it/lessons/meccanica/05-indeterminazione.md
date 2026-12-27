@@ -6,7 +6,7 @@ fonti: E. H. Kennard, Zur Quantenmechanik einfacher Bewegungstypen, 1927 | C. G.
 ---
 La settima lezione della parte storica ha distinto i significati che furono attribuiti alla relazione di Heisenberg, e ha riportato senza dimostrazione la disuguaglianza di Earle Kennard. Nell’articolo del 1927 in cui essa compare, l’autore studiava un problema più concreto: come evolva nel tempo l’onda di una particella libera, o soggetta a forze semplici. Nello stesso anno Charles Galton Darwin, nipote del naturalista, dedicò al moto libero una lunga memoria. Entrambi trovarono che il centro dell’onda si muove come una particella classica e che la sua larghezza aumenta senza limite.
 
-Il calcolo precede qui il principio. Si vedrà che l’allargamento e la disuguaglianza hanno la stessa origine, e che la parte propriamente quantistica del fenomeno è diversa da quella che di solito colpisce l’attenzione.
+Il calcolo viene svolto prima di enunciare il principio, e mostrerà che l’allargamento e la disuguaglianza hanno la stessa origine, e che la parte propriamente quantistica del fenomeno è diversa da quella che di solito viene sottolineata.
 
 ## L’evoluzione libera {#libera}
 
@@ -40,13 +40,13 @@ $$\Delta x(t)^2 = \Delta x(0)^2 + \frac{\Delta p^2}{m^2}\,t^2.$$
 
 Si consideri ora una nuvola di particelle classiche, con posizioni e velocità iniziali estratte a caso, e indipendenti, da due distribuzioni con scarti $\Delta x(0)$ e $\Delta p/m$. Ciascuna si muove di moto uniforme, e la posizione al tempo $t$ è la somma di due quantità indipendenti; la varianza della somma è la somma delle varianze, vale a dire la (4). L’allargamento di un’onda gaussiana è identico a quello di una nuvola i cui elementi abbiano velocità diverse.
 
-La corrispondenza si estende all’intero piano delle fasi. Eugene Wigner associò nel 1932 a ogni stato quantistico una funzione $W(x, p)$ che ha come distribuzioni marginali $|\psi(x)|^2$ e $|\hat{\psi}(p)|^2$. Per uno stato gaussiano essa è una gaussiana in due variabili, positiva, e durante il moto libero viene trasportata dal flusso classico: ogni punto si sposta orizzontalmente in proporzione alla propria quantità di moto. L’area si conserva, come stabilisce il teorema di Liouville.
+La corrispondenza si estende all’intero piano delle fasi. Eugene Wigner associò nel 1932 a ogni stato quantistico una funzione $W(x, p)$ che ha come distribuzioni marginali $|\psi(x)|^2$ e $|\hat{\psi}(p)|^2$. Per uno stato gaussiano essa è una gaussiana in due variabili, positiva, e durante il moto libero viene trasportata dal flusso classico: ogni punto si sposta orizzontalmente in proporzione alla propria quantità di moto, e l’area si conserva, come stabilisce il teorema di Liouville.
 
 ```figura nome=nuvola
 La regione del piano delle fasi occupata da un pacchetto durante il moto libero. I due segmenti sono le larghezze in posizione e in quantità di moto.
 ```
 
-La differenza fra le due teorie va cercata altrove. Una nuvola classica può occupare un’area piccola a piacere, e in linea di principio un solo punto; quella quantistica ha un’area minima, dell’ordine di $\hbar$. Per stati diversi dai gaussiani, inoltre, la funzione di Wigner assume valori negativi, e nessuna nuvola di particelle la può rappresentare. Robin Hudson dimostrò nel 1974 che fra gli stati descritti da una funzione d’onda le gaussiane sono le sole eccezioni.
+Le due teorie differiscono invece per l’area che uno stato può occupare. Una nuvola classica può essere ristretta a piacere, e in linea di principio ridotta a un solo punto, mentre quella quantistica ha un’area minima, dell’ordine di $\hbar$. Per stati diversi dai gaussiani, inoltre, la funzione di Wigner assume valori negativi, e nessuna nuvola di particelle la può rappresentare. Robin Hudson dimostrò nel 1974 che fra gli stati descritti da una funzione d’onda le gaussiane sono le sole eccezioni.
 
 ## La disuguaglianza generale {#robertson}
 
@@ -68,7 +68,7 @@ $$\Delta x\,\Delta p \geq \frac{\hbar}{2}.$$
 
 L’uguaglianza vale per le gaussiane, come era stato trovato per le onde. Nel moto libero essa si verifica soltanto all’istante iniziale: in seguito $\Delta x$ cresce, $\Delta p$ resta costante e il prodotto aumenta.
 
-La dimostrazione chiarisce che cosa la (6) affermi. Le due grandezze $\Delta A$ e $\Delta B$ sono proprietà dello stesso stato, e si determinano su due gruppi separati di copie, misurando $A$ sul primo e $B$ sul secondo. Nessuna misura ne disturba un’altra, e la precisione degli strumenti non interviene. Le relazioni che riguardano il disturbo sono teoremi differenti, dei quali ha trattato la parte storica.
+Dalla dimostrazione si ricava il significato esatto della (6). Le due grandezze $\Delta A$ e $\Delta B$ sono proprietà dello stesso stato, e si determinano su due gruppi separati di copie, misurando $A$ sul primo e $B$ sul secondo. Nessuna misura ne disturba un’altra, e la precisione degli strumenti non interviene. Le relazioni che riguardano il disturbo sono teoremi differenti, dei quali ha trattato la parte storica.
 
 ## Una fenditura {#fenditura}
 
@@ -82,7 +82,7 @@ Poiché la quantità di moto è $h/\lambda$, la sua componente trasversale in qu
 L’intensità diffratta da una fenditura larga 8, 4 e 2 lunghezze d’onda. Ogni curva è riferita al proprio massimo.
 ```
 
-Un particolare merita attenzione. Per una fenditura con bordi netti lo scarto quadratico medio della quantità di moto è infinito, perché la trasformata di una funzione con salti decresce troppo lentamente, e la (7) è soddisfatta senza dire nulla di utile. La semilarghezza del massimo centrale è una misura diversa della dispersione, più vicina a ciò che si osserva. La scelta della misura non è dunque indifferente, e ha suggerito forme alternative della relazione.
+Per una fenditura con bordi netti lo scarto quadratico medio della quantità di moto è tuttavia infinito, perché la trasformata di una funzione con salti decresce troppo lentamente, e la (7) è soddisfatta senza fornire alcuna informazione utile. La semilarghezza del massimo centrale è una misura diversa della dispersione, più vicina a ciò che si osserva. La scelta della misura non è dunque indifferente, e ha suggerito forme alternative della relazione.
 
 ## Indeterminazione per i qubit {#qubit}
 
@@ -92,7 +92,7 @@ Hans Maassen e Jos Uffink proposero nel 1988 una relazione priva di questo difet
 
 $$H(A) + H(B) \geq -2\log_2 \max_{j,k} |\braket{a_j}{b_k}|.$$
 
-Per le basi di $Z$ e di $X$ tutti i prodotti scalari hanno modulo $1/\sqrt{2}$, e il secondo membro è un bit, qualunque sia lo stato. Chi conosce con certezza il risultato in una base ignora completamente quello nell’altra. Si possono anche distribuire le due incertezze. Lo stato che forma con $\ket{0}$ e con $\ket{+}$ lo stesso angolo, 22,5°, dà nelle due basi il risultato più probabile con frequenza $\cos^2 22{,}5°$, circa 0,854, e la somma delle entropie è 1,20 bit.
+Per le basi di $Z$ e di $X$ tutti i prodotti scalari hanno modulo $1/\sqrt{2}$, e il secondo membro è un bit, qualunque sia lo stato. Chi conosce con certezza il risultato in una base ignora dunque completamente quello nell’altra, ma si possono anche distribuire le due incertezze. Lo stato che forma con $\ket{0}$ e con $\ket{+}$ lo stesso angolo, 22,5°, dà nelle due basi il risultato più probabile con frequenza $\cos^2 22{,}5°$, circa 0,854, e la somma delle entropie è 1,20 bit.
 
 ```esempio vista=results
 // Misura due copie dello stesso stato in due basi incompatibili.
@@ -115,7 +115,7 @@ h b;
 11 0.0214466094
 ```
 
-Ciascuno dei due risultati è 0 con probabilità 0,854, e il primo valore della tabella ne è il quadrato. La dimostrazione della sicurezza della crittografia quantistica, nel modulo 7, si fonda su disuguaglianze di questo tipo, poiché l’informazione che un intruso ottiene in una base si paga con un’incertezza nell’altra.
+Ciascuno dei due risultati è 0 con probabilità 0,854, e il primo valore della tabella ne è il quadrato. La dimostrazione della sicurezza della crittografia quantistica, nel modulo 7, si fonda su disuguaglianze di questo tipo, poiché a ogni informazione che un intruso ottiene in una base corrisponde un’incertezza nell’altra.
 
 L’esperimento segue un pacchetto libero e permette di sceglierne la larghezza iniziale e la quantità di moto.
 
@@ -171,7 +171,7 @@ Al diminuire di $r$ il secondo termine favorisce l’avvicinamento, e il primo, 
 
 $$r = \frac{4\pi\varepsilon_0\hbar^2}{me^2} = 0{,}0529 \text{ nanometri}, \quad E = -\frac{\hbar^2}{2mr^2} = -13{,}6 \text{ elettronvolt}.$$
 
-I due valori coincidono con il raggio di Bohr e con l’energia dello stato fondamentale. La coincidenza numerica dipende dall’avere scelto esattamente $\hbar/r$ come scarto della quantità di moto, e soltanto l’ordine di grandezza è significativo. Il contenuto fisico è invece indipendente dalla scelta: un elettrone classico potrebbe perdere energia senza limite avvicinandosi al nucleo, mentre qui l’energia possiede un minimo, e la materia ha una dimensione determinata da $\hbar$.
+I due valori coincidono con il raggio di Bohr e con l’energia dello stato fondamentale, ma la coincidenza numerica dipende dall’avere scelto esattamente $\hbar/r$ come scarto della quantità di moto, e soltanto l’ordine di grandezza è significativo. Il contenuto fisico è invece indipendente dalla scelta: un elettrone classico potrebbe perdere energia senza limite avvicinandosi al nucleo, mentre qui l’energia possiede un minimo, e la materia ha una dimensione determinata da $\hbar$.
 ```
 
 ## Problema: Successioni con pochi elementi {#pochi}

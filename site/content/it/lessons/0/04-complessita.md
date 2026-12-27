@@ -20,19 +20,19 @@ Tre leggi di crescita, disegnate in proporzione. Fino a ingressi molto piccoli l
 
 ## Trovare e verificare {#np}
 
-Per molti problemi di grande interesse si conoscono soltanto algoritmi di costo esponenziale, eppure una soluzione, una volta proposta, si controlla rapidamente. La **soddisfacibilità** ne è il modello: data una formula booleana, stabilire se esista un’assegnazione delle variabili che la renda vera. Le assegnazioni sono $2^n$, ma il controllo di una sola richiede la semplice valutazione della formula. La classe **NP** raccoglie i problemi di decisione che possiedono questa proprietà: un linguaggio $L$ vi appartiene se esiste un algoritmo polinomiale $V$ tale che
+Per molti problemi di grande interesse si conoscono soltanto algoritmi di costo esponenziale, benché una soluzione, una volta proposta, si possa controllare rapidamente. La **soddisfacibilità** ne è il modello: data una formula booleana, stabilire se esista un’assegnazione delle variabili che la renda vera. Le assegnazioni sono $2^n$, ma il controllo di una sola richiede la semplice valutazione della formula. La classe **NP** raccoglie i problemi di decisione che possiedono questa proprietà: un linguaggio $L$ vi appartiene se esiste un algoritmo polinomiale $V$ tale che
 
 $$x \in L \quad \Leftrightarrow \quad \text{esiste}\; w,\; |w| \leq |x|^k,\; \text{per cui}\; V(x, w) = 1,$$
 
 dove la stringa $w$, detta certificato, ha lunghezza polinomiale. Ogni problema di P appartiene a NP, perché il verificatore può ignorare il certificato; se valga anche l’inclusione opposta è la questione **P = NP**, tuttora aperta.
 
-Nel 1971 Stephen Cook dimostrò che la soddisfacibilità è rappresentativa dell’intera classe: ogni problema di NP si può trasformare in tempo polinomiale in un problema di soddisfacibilità, sicché un algoritmo efficiente per questo solo problema ne fornirebbe uno per tutti gli altri. Problemi con tale proprietà si dicono **NP-completi**. Leonid Levin giunse a un risultato analogo in Unione Sovietica, e nel 1972 Richard Karp mostrò che ventuno problemi classici della combinatoria e dell’ottimizzazione sono NP-completi, rivelando una parentela insospettata fra questioni studiate fino ad allora separatamente.
+Nel 1971 Stephen Cook dimostrò che la soddisfacibilità è rappresentativa dell’intera classe: ogni problema di NP si può trasformare in tempo polinomiale in un problema di soddisfacibilità, sicché un algoritmo efficiente per questo solo problema ne fornirebbe uno per tutti gli altri. Problemi con tale proprietà si dicono **NP-completi**. Leonid Levin giunse a un risultato analogo in Unione Sovietica, e nel 1972 Richard Karp mostrò che sono NP-completi ventuno problemi classici della combinatoria e dell’ottimizzazione, studiati fino ad allora separatamente e risultati equivalenti, a meno di una trasformazione polinomiale.
 
 ```figura nome=classi
 Le classi P, NP, PSPACE ed EXP. L’ultima contiene certamente problemi estranei alla prima, ma non si sa quale delle tre inclusioni sia propria.
 ```
 
-Il calcolo quantistico va situato con cautela in questo quadro. La fattorizzazione degli interi, che l’algoritmo di Shor esegue in tempo polinomiale, appartiene a NP, ma vi sono buone ragioni per ritenere che non sia NP-completa; per i problemi NP-completi non si conosce alcun algoritmo quantistico efficiente, e l’algoritmo di Grover offre un miglioramento soltanto quadratico rispetto all’esame di tutti i certificati.
+La posizione del calcolo quantistico rispetto a queste classi è conosciuta soltanto in parte. La fattorizzazione degli interi, che l’algoritmo di Shor esegue in tempo polinomiale, appartiene a NP, ma vi sono buone ragioni per ritenere che non sia NP-completa; per i problemi NP-completi non si conosce alcun algoritmo quantistico efficiente, e l’algoritmo di Grover offre un miglioramento soltanto quadratico rispetto all’esame di tutti i certificati.
 
 ## Il caso come risorsa {#caso}
 

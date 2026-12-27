@@ -12,7 +12,7 @@ If the measurement of the observable $A$ gives the value $a_k$ with probability 
 
 $$\langle A \rangle = \sum_k a_k\, |\braket{a_k}{\psi}|^2 = \bra{\psi} A \ket{\psi},$$
 
-where the last equality is obtained by substituting the spectral decomposition of the previous lesson. The expected value is thus computed without knowing the eigenvectors. It is in general different from all the values that a single measurement can give.
+where the last equality is obtained by substituting the spectral decomposition of the previous lesson. The expectation value, which is thus calculated without knowing the eigenvectors, is in general different from all the values that a single measurement can give.
 
 For the state $\ket{\psi} = (3\ket{0} + 4\ket{1})/5$ one finds
 
@@ -61,7 +61,7 @@ One more decimal digit requires a hundred times as many measurements.
 The mean of the results of a measurement of Z on the state with amplitudes 3/5 and 4/5. The horizontal scale is logarithmic, and the results are simulated.
 ```
 
-Formula (4) governs the cost of many applications. In a computation whose result is an expected value, such as the energy of a molecule, the whole circuit is repeated until the statistical uncertainty is acceptable. In the algorithms of the following modules the amplitudes are arranged so that only one outcome, or a few, are very probable, and the repetitions needed are few.
+On (4) depends the cost of many applications, since in a calculation whose result is an expectation value, such as the energy of a molecule, the whole circuit is repeated until the statistical uncertainty is acceptable. In the algorithms of the following modules the amplitudes are arranged so that only one outcome, or a few, are very probable, and the repetitions needed are few.
 
 ## The uncertainty principle {#indeterminazione}
 
@@ -75,7 +75,7 @@ For Z and X the difference between the two products is $2iY$, and the right-hand
 
 The estimate of a mean by means of random samples is a classical procedure, known as the **Monte Carlo method** since Nicholas Metropolis and Stanislaw Ulam described it in 1949, on the basis of the work done with von Neumann at Los Alamos. The error follows the same law $1/\sqrt{N}$, and a quantum computer used only as a generator of samples offers no benefit in this: its contribution consists in the access to distributions that a classical machine would produce with great effort.
 
-There is however a quantum procedure that improves the trend of the error. If the circuit that prepares the state can also be run in reverse, the technique of amplitude amplification, set out in module 6, makes it possible to estimate an expected value with an error proportional to $1/N$, where $N$ is the number of runs of the circuit. The advantage is quadratic, like that of Grover’s algorithm, and has the same origin.
+The behaviour of the error can nevertheless be improved by a quantum procedure. If the circuit that prepares the state can also be run in reverse, the technique of amplitude amplification, presented in module 6, makes it possible to estimate an expectation value with an error proportional to $1/N$, where $N$ is the number of runs of the circuit. The advantage is quadratic, like that of Grover’s algorithm, and has the same origin.
 
 ## Exercise: A given expected value {#mezzo}
 

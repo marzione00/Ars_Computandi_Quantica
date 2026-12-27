@@ -36,7 +36,7 @@ c = measure q;
 
 ## La sfera di Bloch {#sfera}
 
-La (1) contiene quattro numeri reali, ma due di essi sono superflui. La normalizzazione ne elimina uno. Un altro si elimina osservando che due stati che differiscono per un fattore comune $e^{i\gamma}$ danno le stesse probabilità in qualunque misura, poiché il fattore scompare nel quadrato del modulo; si può quindi scegliere $\alpha$ reale e non negativo. Rimangono due angoli:
+La (1) contiene quattro numeri reali, ma due di essi sono superflui. La normalizzazione ne elimina uno; l’altro si elimina osservando che due stati che differiscono per un fattore comune $e^{i\gamma}$ danno le stesse probabilità in qualunque misura, poiché il fattore scompare nel quadrato del modulo, e che si può quindi scegliere $\alpha$ reale e non negativo. Lo stato risulta così determinato da due angoli:
 
 $$\ket{\psi} = \cos\frac{\theta}{2}\ket{0} + e^{i\varphi}\sin\frac{\theta}{2}\ket{1}, \quad 0 \leq \theta \leq \pi, \quad 0 \leq \varphi < 2\pi.$$
 
@@ -90,7 +90,7 @@ L’informazione ottenibile da un qubit dipende dunque dalla misura prescelta, e
 
 L’analogo classico della (1) è un bit casuale, descritto dalle probabilità $p$ e $1 - p$. Il suo insieme di stati è un segmento, i cui estremi sono i due valori certi; il segmento si ritrova nella sfera come diametro verticale, e ogni punto interno di quest’ultima rappresenta un qubit di cui si possiede una conoscenza incompleta. Lo spazio degli stati certi, che per il bit si riduce a due punti, è per il qubit una superficie continua.
 
-La continuità potrebbe suggerire che un qubit contenga una quantità illimitata di informazione, dato che l’angolo $\varphi$ ha infinite cifre. Un teorema dimostrato da Alexander Holevo nel 1973 lo esclude: l’informazione che si può ricavare con qualunque misura da $n$ qubit, preparati in stati scelti dal mittente, è al massimo di $n$ bit. Le ampiezze determinano il calcolo e rimangono in gran parte inaccessibili, e questa asimmetria fra la ricchezza della descrizione e la povertà della lettura è la difficoltà principale nella progettazione degli algoritmi quantistici.
+La continuità potrebbe suggerire che un qubit contenga una quantità illimitata di informazione, dato che l’angolo $\varphi$ ha infinite cifre. Un teorema dimostrato da Alexander Holevo nel 1973 lo esclude: l’informazione che si può ricavare con qualunque misura da $n$ qubit, preparati in stati scelti dal mittente, è al massimo di $n$ bit. Le ampiezze determinano il calcolo e rimangono in gran parte inaccessibili alla lettura; la progettazione degli algoritmi quantistici consiste perciò soprattutto nel disporle in modo che i pochi bit ricavabili contengano la risposta cercata.
 
 ## Esercizio: Un punto dell’equatore {#equatore_i}
 

@@ -4,7 +4,7 @@ obiettivo: Compute the reflection and the transmission of a particle that meets 
 simbolo: bivio
 fonti: H. Geiger, J. M. Nuttall, The Ranges of the α Particles from Various Radioactive Substances and a Relation between Range and Period of Transformation, 1911 | F. Hund, Zur Deutung der Molekelspektren, 1927 | L. Nordheim, Zur Theorie der thermischen Emission und der Reflexion von Elektronen an Metallen, 1928 | R. H. Fowler, L. Nordheim, Electron Emission in Intense Electric Fields, 1928 | G. Gamow, Zur Quantentheorie des Atomkernes, 1928 | R. W. Gurney, E. U. Condon, Quantum Mechanics and Radioactive Disintegration, 1929 | D. Kahng, S. M. Sze, A Floating Gate and Its Application to Memory Devices, 1967 | G. Binnig, H. Rohrer, C. Gerber, E. Weibel, Tunneling through a Controllable Vacuum Gap, 1982 | T. Kadowaki, H. Nishimori, Quantum Annealing in the Transverse Ising Model, 1998 | E. Merzbacher, The Early History of Quantum Tunneling, 2002 | S. V. Isakov and others, Understanding Quantum Tunneling through Quantum Monte Carlo Simulations, 2016 | L. D. Landau, E. M. Lifshitz, Quantum Mechanics, §25 | Halliday, Resnick, Walker, §§38.8, 38.9
 ---
-In 1911 Hans Geiger and John Nuttall found a relation between the lifetime of radioactive substances and the distance travelled in air by the α particles that they emit: the more energetic the particle, the shorter the life of the nucleus. The dependence was surprisingly steep, since to energies between 4 and 9 megaelectronvolts there correspond times that range from thousands of millions of years to a fraction of a microsecond. It remained moreover obscure how the particle could get out, since its energy was lower than that necessary to surmount the electric repulsion that surrounds the nucleus.
+In 1911 Hans Geiger and John Nuttall found a relation between the lifetime of radioactive substances and the distance travelled in air by the α particles that they emit: the more energetic the particle, the shorter the life of the nucleus. The dependence is very steep, since to energies between 4 and 9 megaelectronvolts there correspond times ranging from thousands of millions of years to a fraction of a microsecond. It remained moreover obscure how the particle could get out, since its energy was lower than that necessary to surmount the electric repulsion that surrounds the nucleus.
 
 The explanation came in 1928, from George Gamow and, independently, from Ronald Gurney and Edward Condon. They applied Schrödinger’s equation to a particle enclosed by a barrier, and found that the wave continues even where the classical particle cannot arrive. Friedrich Hund had already met the phenomenon the year before while studying molecules, and Lothar Nordheim had computed the reflection of electrons at the surface of a metal. The lesson proceeds in the same order: first a single jump of the potential, then a barrier, finally the consequences that are drawn from it for devices and for computation.
 
@@ -28,7 +28,7 @@ $$R = \left(\frac{k_1 - k_2}{k_1 + k_2}\right)^2, \quad T = \frac{4k_1k_2}{(k_1 
 
 The square of $t$ by itself is not a probability, and can exceed 1: beyond the step the particle is slower, stays there longer, and the density increases in proportion.
 
-A classical particle with sufficient energy would always pass. Here a part of the wave turns back, 2.9% if the energy is twice the step, and the same happens when the step leads downwards: if the kinetic energy becomes nine times greater, $k_2 = 3k_1$ and the reflection is 25%. Formula (4) also presents a difficulty, because it depends only on the ratio between $E$ and $V_0$; the constant $\hbar$ cancels out, and the classical limit seems lost.
+Whereas a classical particle with sufficient energy would always pass, a part of the wave turns back, 2.9% if the energy is twice the step, and the same happens when the step is downwards: if the kinetic energy becomes nine times greater, $k_2 = 3k_1$ and the reflection is 25%. Formula (4) also presents a difficulty, because it depends only on the ratio between $E$ and $V_0$; the constant $\hbar$ cancels out, and the classical limit seems lost.
 
 The cause is the hypothesis of an instantaneous jump, which is steeper than any wavelength. If the potential rises gradually, according to the law $V(x) = V_0/(1 + e^{-x/a})$, the equation is still solved exactly, with a calculation that is found in the treatise of Landau and Lifshitz, and the reflection becomes
 
@@ -50,7 +50,7 @@ The probability density of an electron of 1 electronvolt that comes from the lef
 
 ## The barrier {#barriera}
 
-Let now $V = V_0$ only between $0$ and $b$, and zero elsewhere. A procedure is convenient that holds for any succession of stretches with constant potential. In each of them the equation is linear and of the second order, and the pair formed by $\varphi$ and $\varphi'$ at the beginning determines that at the end. For a stretch of length $b$ in which $E < V_0$ one finds
+Let now $V = V_0$ only between $0$ and $b$, and zero elsewhere. To obtain a procedure that holds for any sequence of stretches with constant potential, observe that in each of them the equation is linear and of the second order, and that the pair formed by $\varphi$ and $\varphi'$ at the beginning determines the pair at the end. For a stretch of length $b$ in which $E < V_0$ one finds
 
 $$\pmatrix{\varphi(b) \\ \varphi'(b)} = M\pmatrix{\varphi(0) \\ \varphi'(0)}, \quad M = \pmatrix{\cosh\kappa b & \frac{1}{\kappa}\sinh\kappa b \\ \kappa\sinh\kappa b & \cosh\kappa b}.$$
 
@@ -60,7 +60,7 @@ On the left of the barrier the pair is $1 + r$ and $ik(1 - r)$, on the right $t$
 
 $$T = \left[1 + \frac{V_0^2\,\sinh^2\kappa b}{4E(V_0 - E)}\right]^{-1}.$$
 
-The probability is positive for every thickness. A particle with insufficient energy to surmount the barrier can therefore be found on the other side, with the same energy as before, and the phenomenon has received the name of **tunnelling**. When $\kappa b$ is large the hyperbolic sine is equal to half of $e^{\kappa b}$, and
+The probability is positive for every thickness, so that a particle with energy insufficient to surmount the barrier can be found on the other side, with the same energy as before, a phenomenon that has received the name of **tunnelling**. When $\kappa b$ is large the hyperbolic sine is equal to half of $e^{\kappa b}$, and
 
 $$T \approx \frac{16E(V_0 - E)}{V_0^2}\,e^{-2\kappa b}.$$
 
@@ -81,13 +81,13 @@ Above the barrier the transmission is usually smaller than 1, as for the step. I
 
 ## Barriers of any form {#forma}
 
-A barrier of variable height can be subdivided into thin stretches. In each the dominant factor is the exponential, the exponents add up, and
+A barrier of variable height can be divided into thin stretches, in each of which the dominant factor is the exponential; the exponents add up, and
 
 $$T \approx \exp\left(-2\int_{x_1}^{x_2} \frac{\sqrt{2m(V(x) - E)}}{\hbar}\,dx\right),$$
 
 where $x_1$ and $x_2$ delimit the forbidden region. The factor that precedes the exponential is neglected, and the formula is reliable when the exponent is large. With it Gamow derived the law of Geiger and Nuttall, according to the calculation carried out in the second exercise.
 
-The sensitivity to distance provides an instrument of measurement. Between a metal tip and a surface, separated by a thin vacuum, electrons pass by tunnelling, and the barrier is the energy necessary to extract them from the metal, between 4 and 5 electronvolts. With 4.5 electronvolts $\kappa$ is 10.9 nm⁻¹, and every tenth of a nanometre, less than the diameter of an atom, divides the current by 8.8. Gerd Binnig, Heinrich Rohrer, Christoph Gerber and Edmund Weibel observed the exponential dependence in 1981, regulating the distance with a precision of two hundredths of a nanometre, and on it they constructed the scanning tunnelling microscope.
+So rapid a dependence on distance lends itself to measurement. Between a metal tip and a surface, separated by a thin vacuum, electrons pass by tunnelling, and the barrier is the energy needed to extract them from the metal, between 4 and 5 electronvolts. With 4.5 electronvolts $\kappa$ is 10.9 nm⁻¹, and every tenth of a nanometre, less than the diameter of an atom, divides the current by 8.8. Gerd Binnig, Heinrich Rohrer, Christoph Gerber and Edmund Weibel observed the exponential dependence in 1981, regulating the distance with a precision of two hundredths of a nanometre, and on it they constructed the scanning tunnelling microscope.
 
 ```figura nome=punta
 A tip above a row of atoms. The bars are proportional to the current, computed with a barrier of 4.5 electronvolts.
@@ -99,7 +99,7 @@ The barrier acts on two states, the particle on the left and the one on the righ
 
 $$S = \pmatrix{r & t \\ t & r}, \quad |r|^2 + |t|^2 = 1, \quad r^*t + t^*r = 0.$$
 
-The two conditions express unitarity. The second imposes that the ratio between $t$ and $r$ be imaginary, and hence, up to a common phase and to the sense of the rotation,
+The two conditions express unitarity, and the second requires that the ratio of $t$ to $r$ be imaginary, and therefore, up to a common phase and to the direction of the rotation,
 
 $$S = \pmatrix{\cos\frac{\theta}{2} & -i\sin\frac{\theta}{2} \\ -i\sin\frac{\theta}{2} & \cos\frac{\theta}{2}}, \quad T = \sin^2\frac{\theta}{2}.$$
 
@@ -150,7 +150,7 @@ Adding and subtracting,
 
 $$\frac{1}{t} = C + \frac{i}{2}\left(\frac{\kappa}{k} - \frac{k}{\kappa}\right)S_h, \quad \frac{r}{t} = -\frac{i}{2}\left(\frac{\kappa}{k} + \frac{k}{\kappa}\right)S_h.$$
 
-The second ratio is imaginary, as required. Its squared modulus is $R/T$, and since $1/T = 1 + R/T$ one finds (8) of the lesson again, with
+The second ratio is imaginary, as required, and its squared modulus is $R/T$; since $1/T = 1 + R/T$ one finds again (8) of the lesson, with
 
 $$\frac{1}{4}\left(\frac{\kappa}{k} + \frac{k}{\kappa}\right)^2 = \frac{(\kappa^2 + k^2)^2}{4k^2\kappa^2} = \frac{V_0^2}{4E(V_0 - E)}.$$
 
@@ -199,5 +199,5 @@ The exponent is $\frac{4}{3} \cdot 9.02 \cdot 3.1/1.2 = 31$, and the exponential
 
 If every electron struck the wall $10^{15}$ times per second, the mean wait would be a few hundredths of a second in the second case and $10^{48}$ seconds in the first. A difference of voltage that a circuit easily provides thus separates writing from keeping. The relation between current and electric field was found by Ralph Fowler and Lothar Nordheim in 1928, studying the electrons extracted from metals, and Dawon Kahng and Simon Sze described in 1967 the first memory founded on this principle.
 
-The numbers are indicative. In the insulator the electron behaves as if it had a smaller mass, which increases the probabilities, and in practice the lifetime of the data is limited by the defects of the material, which offer intermediate passages. It remains true that a device employed to keep classical information depends, at every writing, on a phenomenon without a classical explanation.
+The values obtained are of an indicative nature, because in the insulator the electron behaves as if it had a smaller mass, which increases the probabilities, and in practice the lifetime of the data is limited by the defects of the material, which offer intermediate passages. It remains true that a device employed to keep classical information depends, at every writing, on a phenomenon without a classical explanation.
 ```

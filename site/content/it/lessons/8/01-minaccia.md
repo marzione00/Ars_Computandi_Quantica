@@ -8,11 +8,11 @@ La sicurezza delle comunicazioni digitali poggia, dalla fine degli anni Settanta
 
 ## Chiavi pubbliche e chiavi segrete {#famiglie}
 
-Un collegamento protetto utilizza due famiglie di strumenti. La **crittografia a chiave pubblica** permette a due interlocutori che non si sono mai incontrati di concordare una chiave, e a chiunque di verificare una firma. La **crittografia simmetrica** cifra i dati veri e propri con la chiave così stabilita.
+Un collegamento protetto utilizza due famiglie di strumenti: la **crittografia a chiave pubblica**, che permette a due interlocutori che non si sono mai incontrati di concordare una chiave, e a chiunque di verificare una firma, e la **crittografia simmetrica**, che cifra i dati veri e propri con la chiave così stabilita.
 
-Gli strumenti della prima famiglia attualmente più diffusi, RSA, lo scambio di Diffie e Hellman e le curve ellittiche, si riconducono alla ricerca di un periodo in un gruppo commutativo, e l’algoritmo di Shor li risolve in un tempo polinomiale. Allungare le chiavi non costituisce una difesa: se il costo dell’attacco cresce come $n^3$, raddoppiando la lunghezza lo si moltiplica soltanto per otto, mentre anche l’uso legittimo diventa più lento.
+Gli strumenti della prima famiglia attualmente più diffusi, RSA, lo scambio di Diffie e Hellman e le curve ellittiche, si riconducono alla ricerca di un periodo in un gruppo commutativo, e l’algoritmo di Shor li risolve in un tempo polinomiale. L’allungamento delle chiavi non offre un rimedio, poiché, se il costo dell’attacco cresce come $n^3$, raddoppiando la lunghezza lo si moltiplica soltanto per otto, mentre anche l’uso legittimo diventa più lento.
 
-Per la seconda famiglia la situazione è differente. Un cifrario come AES è progettato per essere privo di regolarità, e l’attacco generale è la ricerca della chiave. L’algoritmo di Grover riduce il numero delle prove da $2^n$ a circa
+Gli strumenti della seconda famiglia sono meno esposti, perché un cifrario come AES è progettato per essere privo di regolarità, e l’attacco generale è la ricerca della chiave. L’algoritmo di Grover riduce il numero delle prove da $2^n$ a circa
 
 $$\frac{\pi}{4}\, 2^{n/2},$$
 
@@ -50,11 +50,11 @@ c = measure k;
 10 1
 ```
 
-Anche per le chiavi di 128 bit il pericolo è remoto. L’attacco richiederebbe circa $2^{64}$ iterazioni **consecutive**, ciascuna delle quali comprende due esecuzioni complete di AES su qubit protetti dagli errori, e per il teorema di Zalka esposto nel modulo 6 la suddivisione fra molte macchine è poco efficace. Il NIST considera adeguate le chiavi simmetriche di almeno 128 bit.
+Anche per le chiavi di 128 bit il pericolo è remoto, giacché l’attacco richiederebbe circa $2^{64}$ iterazioni **consecutive**, ciascuna delle quali comprende due esecuzioni complete di AES su qubit protetti dagli errori, e per il teorema di Zalka esposto nel modulo 6 la suddivisione fra molte macchine è poco efficace; il NIST considera infatti adeguate le chiavi simmetriche di almeno 128 bit.
 
 ## Il tempo disponibile {#prima}
 
-Una macchina capace di eseguire l’algoritmo di Shor su chiavi reali non esiste, e nessuno è in grado di prevedere con sicurezza quando verrà costruita. Un messaggio intercettato oggi può però essere conservato e decifrato in seguito, e la minaccia riguarda quindi anche il presente. Michele Mosca ha espresso la condizione con una disuguaglianza. Sia $x$ il numero degli anni per i quali un dato deve rimanere segreto, $y$ il tempo necessario a sostituire i sistemi, $z$ quello che manca alla costruzione della macchina: una parte dei dati verrà esposta quando
+Una macchina capace di eseguire l’algoritmo di Shor su chiavi reali non esiste, e nessuno è in grado di prevedere con sicurezza quando verrà costruita. Un messaggio intercettato oggi può però essere conservato e decifrato in seguito, e la minaccia riguarda quindi anche il presente. La condizione è stata espressa da Michele Mosca con una disuguaglianza. Sia $x$ il numero degli anni per i quali un dato deve rimanere segreto, $y$ il tempo necessario a sostituire i sistemi, $z$ quello che manca alla costruzione della macchina: una parte dei dati verrà esposta quando
 
 $$x + y > z.$$
 
@@ -88,7 +88,7 @@ Il rapporto IR 8547, nella versione definitiva dell’ottobre 2026, sconsiglia l
 
 ## Il corrispettivo classico {#classico}
 
-La crittografia moderna deduce la sicurezza di un cifrario da un’ipotesi, mediante una riduzione: si dimostra che chi violasse il cifrario saprebbe risolvere un problema ritenuto difficile. Il metodo è quello della teoria dell’NP-completezza, con due differenze. La difficoltà deve sussistere per quasi tutti gli esempi generati a caso, e non soltanto nel caso peggiore; inoltre il problema di partenza non è mai stato dimostrato difficile, poiché una dimostrazione implicherebbe che P è diversa da NP. La fiducia deriva dall’esame prolungato da parte di molti studiosi, ed è per sua natura provvisoria. Per questa ragione gli standard si fondano su famiglie diverse di problemi, e molti sistemi combinano un metodo nuovo e uno tradizionale, in modo che la sicurezza rimanga finché almeno uno dei due resiste.
+La crittografia moderna deduce la sicurezza di un cifrario da un’ipotesi, mediante una riduzione: si dimostra che chi violasse il cifrario saprebbe risolvere un problema ritenuto difficile. Rispetto alla teoria dell’NP-completezza, dalla quale il metodo proviene, le differenze sono due: la difficoltà deve sussistere per quasi tutti gli esempi generati a caso, anziché nel solo caso peggiore, e il problema di partenza non è mai stato dimostrato difficile, poiché una dimostrazione implicherebbe che P è diversa da NP. La fiducia deriva dall’esame prolungato da parte di molti studiosi, ed è per sua natura provvisoria. Per questa ragione gli standard si fondano su famiglie diverse di problemi, e molti sistemi combinano un metodo nuovo e uno tradizionale, in modo che la sicurezza rimanga finché almeno uno dei due resiste.
 
 ## Esercizio: Un’altra chiave {#chiave_01}
 

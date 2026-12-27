@@ -14,7 +14,7 @@ $$b_i = \mathbf{a}_i \cdot \mathbf{s} + e_i \pmod{q},$$
 
 con errori $e_i$ piccoli rispetto a $q$ ed estratti a caso. Si chiede $\mathbf{s}$.
 
-Senza errori bastano $n$ equazioni indipendenti. Con gli errori l’eliminazione fallisce, poiché combinando le equazioni con coefficienti arbitrari modulo $q$ li moltiplica e li somma, finché ricoprono tutti i valori possibili. Geometricamente i vettori $(\mathbf{a}_1 \cdot \mathbf{s}, \mathbf{a}_2 \cdot \mathbf{s}, \ldots)$ formano un reticolo, e il vettore dei $b_i$ è un punto vicino a uno di essi: ritrovare $\mathbf{s}$ equivale a trovare il punto del reticolo più vicino. Regev dimostrò che un algoritmo efficiente per esempi casuali fornirebbe un algoritmo **quantistico** efficiente per il caso peggiore di un problema approssimato sui reticoli, e per questo risultato ricevette nel 2018 il premio Gödel.
+Senza errori bastano $n$ equazioni indipendenti. In presenza di errori l’eliminazione fallisce, poiché la combinazione delle equazioni con coefficienti arbitrari modulo $q$ li moltiplica e li somma, finché ricoprono tutti i valori possibili. Geometricamente i vettori $(\mathbf{a}_1 \cdot \mathbf{s}, \mathbf{a}_2 \cdot \mathbf{s}, \ldots)$ formano un reticolo, e il vettore dei $b_i$ è un punto vicino a uno di essi: ritrovare $\mathbf{s}$ equivale a trovare il punto del reticolo più vicino. Regev dimostrò che un algoritmo efficiente per esempi casuali fornirebbe un algoritmo **quantistico** efficiente per il caso peggiore di un problema approssimato sui reticoli, e per questo risultato ricevette nel 2018 il premio Gödel.
 
 ## La cifratura di un bit {#cifrare}
 
@@ -39,7 +39,7 @@ I parametri di un cifrario sono il risultato di un compromesso: errori troppo pi
 
 ## Una versione con numeri di un bit {#parita}
 
-Per $q = 2$ il prodotto scalare $\mathbf{a} \cdot \mathbf{s}$ è quello del problema di Bernstein e Vazirani, e la (1) descrive l’osservazione di una funzione lineare con risposte talvolta errate. Il confronto è istruttivo. Quando si può interrogare la funzione su una sovrapposizione, il segreto si trova con una sola interrogazione; un risultato del 2015 mostra che ciò rimane possibile, con poche ripetizioni, anche se le risposte sono affette da errore. Il programma seguente impiega un solo **campione quantistico**, cioè lo stato $\sum_x \ket{x}\ket{s \cdot x}$, e ricava $s = 101$ con probabilità 1/2, riconoscendo dal valore dell’ultimo qubit quando il risultato è valido.
+Per $q = 2$ il prodotto scalare $\mathbf{a} \cdot \mathbf{s}$ è quello del problema di Bernstein e Vazirani, e la (1) descrive l’osservazione di una funzione lineare con risposte talvolta errate. Le due situazioni differiscono per il tipo di accesso: quando si può interrogare la funzione su una sovrapposizione, il segreto si trova con una sola interrogazione, e un risultato del 2015 mostra che ciò rimane possibile, con poche ripetizioni, anche se le risposte sono affette da errore. Il programma seguente impiega un solo **campione quantistico**, cioè lo stato $\sum_x \ket{x}\ket{s \cdot x}$, e ricava $s = 101$ con probabilità 1/2, riconoscendo dal valore dell’ultimo qubit quando il risultato è valido.
 
 ```esempio vista=interference
 // Ricava il segreto 101 da un campione quantistico della funzione s · x.
@@ -84,7 +84,7 @@ Il compito di ML-KEM è l’**incapsulamento** di una chiave. Bob pubblica una c
 | ML-KEM-768 | 768 | 1184 byte | 1088 byte |
 | ML-KEM-1024 | 1024 | 1568 byte | 1568 byte |
 
-Una chiave pubblica su una curva ellittica di uso comune occupa 32 byte. Il costo della sostituzione risiede quindi nelle dimensioni, mentre i tempi di calcolo sono paragonabili o inferiori. ML-KEM stabilisce una chiave senza accertare l’identità dell’interlocutore, per la quale occorre una firma come ML-DSA: segretezza e autenticità restano due esigenze separate, come si era visto a proposito di BB84.
+Una chiave pubblica su una curva ellittica di uso comune occupa 32 byte. Il costo della sostituzione risiede quindi nelle dimensioni, mentre i tempi di calcolo sono paragonabili o inferiori. ML-KEM stabilisce una chiave senza accertare l’identità dell’interlocutore, per la quale occorre una firma come ML-DSA, e la segretezza va perciò garantita separatamente dall’autenticità, come si era visto a proposito di BB84.
 
 ## Il corrispettivo classico {#classico}
 

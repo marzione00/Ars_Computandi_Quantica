@@ -20,19 +20,19 @@ Three laws of growth, drawn in proportion. For very small inputs the differences
 
 ## Finding and verifying {#np}
 
-For many problems of great interest only algorithms of exponential cost are known, and yet a solution, once proposed, can be checked quickly. **Satisfiability** is the model: given a Boolean formula, establish whether there is an assignment of the variables that makes it true. The assignments are $2^n$, but checking one of them only requires evaluating the formula. The class **NP** collects the decision problems that have this property: a language $L$ belongs to it if there is a polynomial algorithm $V$ such that
+For many problems of great interest only algorithms of exponential cost are known, although a solution, once proposed, can be checked quickly. **Satisfiability** is the model: given a Boolean formula, establish whether there is an assignment of the variables that makes it true. The assignments are $2^n$, but checking one of them only requires evaluating the formula. The class **NP** collects the decision problems that have this property: a language $L$ belongs to it if there is a polynomial algorithm $V$ such that
 
 $$x \in L \quad \Leftrightarrow \quad \text{there is}\; w,\; |w| \leq |x|^k,\; \text{with}\; V(x, w) = 1,$$
 
-where the string $w$, called a certificate, has polynomial length. Every problem in P belongs to NP, because the verifier may ignore the certificate; whether the opposite inclusion also holds is the question **P = NP**, which is still open.
+where the string $w$, called a certificate, has polynomial length. Every problem in P belongs to NP, because the verifier can ignore the certificate; whether the opposite inclusion also holds is the question **P = NP**, which is still open.
 
-In 1971 Stephen Cook proved that satisfiability represents the whole class: every problem in NP can be transformed in polynomial time into a problem of satisfiability, so that an efficient algorithm for this problem alone would provide one for all the others. Problems with this property are called **NP-complete**. Leonid Levin reached a similar result in the Soviet Union, and in 1972 Richard Karp showed that twenty-one classical problems of combinatorics and optimisation are NP-complete, revealing an unsuspected kinship between questions that had until then been studied separately.
+In 1971 Stephen Cook proved that satisfiability represents the whole class: every problem in NP can be transformed in polynomial time into a problem of satisfiability, so that an efficient algorithm for this problem alone would provide one for all the others. Problems with this property are called **NP-complete**. Leonid Levin reached a similar result in the Soviet Union, and in 1972 Richard Karp showed that twenty-one classical problems of combinatorics and optimisation are NP-complete, problems studied separately until then and found to be equivalent up to a polynomial transformation.
 
 ```figura nome=classi
 The classes P, NP, PSPACE and EXP. The last one certainly contains problems outside the first, but it is not known which of the three inclusions is proper.
 ```
 
-Quantum computing must be placed with caution in this picture. The factoring of integers, which Shor’s algorithm carries out in polynomial time, belongs to NP, but there are good reasons to believe that it is not NP-complete; for NP-complete problems no efficient quantum algorithm is known, and Grover’s algorithm offers only a quadratic improvement over the examination of all the certificates.
+The position of quantum computation with respect to these classes is known only in part. The factoring of integers, which Shor’s algorithm carries out in polynomial time, belongs to NP, but there are good reasons to believe that it is not NP-complete; for NP-complete problems no efficient quantum algorithm is known, and Grover’s algorithm offers only a quadratic improvement over the examination of all the certificates.
 
 ## Chance as a resource {#caso}
 

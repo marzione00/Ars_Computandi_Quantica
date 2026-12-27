@@ -4,7 +4,7 @@ obiettivo: Calcolare la riflessione e la trasmissione di una particella che inco
 simbolo: bivio
 fonti: H. Geiger, J. M. Nuttall, The Ranges of the α Particles from Various Radioactive Substances and a Relation between Range and Period of Transformation, 1911 | F. Hund, Zur Deutung der Molekelspektren, 1927 | L. Nordheim, Zur Theorie der thermischen Emission und der Reflexion von Elektronen an Metallen, 1928 | R. H. Fowler, L. Nordheim, Electron Emission in Intense Electric Fields, 1928 | G. Gamow, Zur Quantentheorie des Atomkernes, 1928 | R. W. Gurney, E. U. Condon, Quantum Mechanics and Radioactive Disintegration, 1929 | D. Kahng, S. M. Sze, A Floating Gate and Its Application to Memory Devices, 1967 | G. Binnig, H. Rohrer, C. Gerber, E. Weibel, Tunneling through a Controllable Vacuum Gap, 1982 | T. Kadowaki, H. Nishimori, Quantum Annealing in the Transverse Ising Model, 1998 | E. Merzbacher, The Early History of Quantum Tunneling, 2002 | S. V. Isakov e altri, Understanding Quantum Tunneling through Quantum Monte Carlo Simulations, 2016 | L. D. Landau, E. M. Lifshitz, Quantum Mechanics, §25 | Halliday, Resnick, Walker, §§38.8, 38.9
 ---
-Nel 1911 Hans Geiger e John Nuttall trovarono una relazione fra la durata delle sostanze radioattive e la distanza percorsa nell’aria dalle particelle α che esse emettono: quanto più energica è la particella, tanto più breve è la vita del nucleo. La dipendenza era sorprendentemente ripida, poiché a energie comprese fra 4 e 9 megaelettronvolt corrispondono tempi che vanno da miliardi di anni a una frazione di microsecondo. Restava inoltre oscuro come la particella potesse uscire, giacché la sua energia era inferiore a quella necessaria per superare la repulsione elettrica che circonda il nucleo.
+Nel 1911 Hans Geiger e John Nuttall trovarono una relazione fra la durata delle sostanze radioattive e la distanza percorsa nell’aria dalle particelle α che esse emettono: quanto più energica è la particella, tanto più breve è la vita del nucleo. La dipendenza è assai ripida, poiché a energie comprese fra 4 e 9 megaelettronvolt corrispondono tempi che vanno da miliardi di anni a una frazione di microsecondo. Restava inoltre oscuro come la particella potesse uscire, giacché la sua energia era inferiore a quella necessaria per superare la repulsione elettrica che circonda il nucleo.
 
 La spiegazione giunse nel 1928, da George Gamow e, indipendentemente, da Ronald Gurney ed Edward Condon. Essi applicarono l’equazione di Schrödinger a una particella racchiusa da una barriera, e trovarono che l’onda prosegue anche dove la particella classica non può arrivare. Friedrich Hund aveva già incontrato il fenomeno l’anno prima studiando le molecole, e Lothar Nordheim aveva calcolato la riflessione degli elettroni sulla superficie di un metallo. La lezione procede nello stesso ordine: dapprima un solo salto del potenziale, poi una barriera, infine le conseguenze che se ne traggono per i dispositivi e per il calcolo.
 
@@ -28,7 +28,7 @@ $$R = \left(\frac{k_1 - k_2}{k_1 + k_2}\right)^2, \quad T = \frac{4k_1k_2}{(k_1 
 
 Il quadrato di $t$ da solo non è una probabilità, e può superare 1: al di là del gradino la particella è più lenta, vi si trattiene più a lungo, e la densità aumenta in proporzione.
 
-Una particella classica con energia sufficiente passerebbe sempre. Qui una parte dell’onda torna indietro, il 2,9% se l’energia è doppia del gradino, e lo stesso accade quando il gradino è in discesa: se l’energia cinetica diventa nove volte maggiore, $k_2 = 3k_1$ e la riflessione è del 25%. La (4) presenta anche una difficoltà, perché dipende soltanto dal rapporto fra $E$ e $V_0$; la costante $\hbar$ si semplifica, e il limite classico sembra perduto.
+Mentre una particella classica con energia sufficiente passerebbe sempre, una parte dell’onda torna indietro, il 2,9% se l’energia è doppia del gradino, e lo stesso accade quando il gradino è in discesa: se l’energia cinetica diventa nove volte maggiore, $k_2 = 3k_1$ e la riflessione è del 25%. La (4) presenta anche una difficoltà, perché dipende soltanto dal rapporto fra $E$ e $V_0$; la costante $\hbar$ si semplifica, e il limite classico sembra perduto.
 
 La causa è l’ipotesi di un salto istantaneo, che è più ripido di qualunque lunghezza d’onda. Se il potenziale sale gradualmente, secondo la legge $V(x) = V_0/(1 + e^{-x/a})$, l’equazione si risolve ancora in modo esatto, con un calcolo che si trova nel trattato di Landau e Lifshitz, e la riflessione diventa
 
@@ -50,7 +50,7 @@ La densità di probabilità di un elettrone di 1 elettronvolt che proviene da si
 
 ## La barriera {#barriera}
 
-Sia ora $V = V_0$ soltanto fra $0$ e $b$, e nullo altrove. Conviene un procedimento che valga per qualunque successione di tratti con potenziale costante. In ciascuno di essi l’equazione è lineare e del secondo ordine, e la coppia formata da $\varphi$ e $\varphi'$ all’inizio determina quella alla fine. Per un tratto di lunghezza $b$ in cui $E < V_0$ si trova
+Sia ora $V = V_0$ soltanto fra $0$ e $b$, e nullo altrove. Per ottenere un procedimento che valga per qualunque successione di tratti con potenziale costante si osservi che in ciascuno di essi l’equazione è lineare e del secondo ordine, e che la coppia formata da $\varphi$ e $\varphi'$ all’inizio determina quella alla fine. Per un tratto di lunghezza $b$ in cui $E < V_0$ si trova
 
 $$\pmatrix{\varphi(b) \\ \varphi'(b)} = M\pmatrix{\varphi(0) \\ \varphi'(0)}, \quad M = \pmatrix{\cosh\kappa b & \frac{1}{\kappa}\sinh\kappa b \\ \kappa\sinh\kappa b & \cosh\kappa b}.$$
 
@@ -60,7 +60,7 @@ A sinistra della barriera la coppia è $1 + r$ e $ik(1 - r)$, a destra $t$ e $ik
 
 $$T = \left[1 + \frac{V_0^2\,\sinh^2\kappa b}{4E(V_0 - E)}\right]^{-1}.$$
 
-La probabilità è positiva per ogni spessore. Una particella con energia insufficiente a superare la barriera può dunque trovarsi dall’altra parte, con la stessa energia di prima, e il fenomeno ha ricevuto il nome di **effetto tunnel**. Quando $\kappa b$ è grande il seno iperbolico è uguale alla metà di $e^{\kappa b}$, e
+La probabilità è positiva per ogni spessore, sicché una particella con energia insufficiente a superare la barriera può trovarsi dall’altra parte, con la stessa energia di prima, fenomeno che ha ricevuto il nome di **effetto tunnel**. Quando $\kappa b$ è grande il seno iperbolico è uguale alla metà di $e^{\kappa b}$, e
 
 $$T \approx \frac{16E(V_0 - E)}{V_0^2}\,e^{-2\kappa b}.$$
 
@@ -81,13 +81,13 @@ Al di sopra della barriera la trasmissione è di solito minore di 1, come per il
 
 ## Barriere di forma qualsiasi {#forma}
 
-Una barriera di altezza variabile si può suddividere in tratti sottili. In ognuno il fattore dominante è l’esponenziale, gli esponenti si sommano, e
+Una barriera di altezza variabile si può suddividere in tratti sottili, in ognuno dei quali il fattore dominante è l’esponenziale; gli esponenti si sommano, e
 
 $$T \approx \exp\left(-2\int_{x_1}^{x_2} \frac{\sqrt{2m(V(x) - E)}}{\hbar}\,dx\right),$$
 
 dove $x_1$ e $x_2$ delimitano la regione vietata. Il fattore che precede l’esponenziale viene trascurato, e la formula è attendibile quando l’esponente è grande. Con essa Gamow ricavò la legge di Geiger e Nuttall, secondo il calcolo svolto nel secondo esercizio.
 
-La sensibilità alla distanza fornisce uno strumento di misura. Fra una punta metallica e una superficie, separate da un vuoto sottile, gli elettroni passano per effetto tunnel, e la barriera è l’energia necessaria a estrarli dal metallo, fra 4 e 5 elettronvolt. Con 4,5 elettronvolt $\kappa$ vale 10,9 nm⁻¹, e ogni decimo di nanometro, meno del diametro di un atomo, divide la corrente per 8,8. Gerd Binnig, Heinrich Rohrer, Christoph Gerber ed Edmund Weibel osservarono la dipendenza esponenziale nel 1981, regolando la distanza con una precisione di due centesimi di nanometro, e su di essa costruirono il microscopio a effetto tunnel.
+Una dipendenza tanto rapida dalla distanza si presta alla misura. Fra una punta metallica e una superficie, separate da un vuoto sottile, gli elettroni passano per effetto tunnel, e la barriera è l’energia necessaria a estrarli dal metallo, fra 4 e 5 elettronvolt. Con 4,5 elettronvolt $\kappa$ vale 10,9 nm⁻¹, e ogni decimo di nanometro, meno del diametro di un atomo, divide la corrente per 8,8. Gerd Binnig, Heinrich Rohrer, Christoph Gerber ed Edmund Weibel osservarono la dipendenza esponenziale nel 1981, regolando la distanza con una precisione di due centesimi di nanometro, e su di essa costruirono il microscopio a effetto tunnel.
 
 ```figura nome=punta
 Una punta al di sopra di una fila di atomi. Le barre sono proporzionali alla corrente, calcolata con una barriera di 4,5 elettronvolt.
@@ -99,7 +99,7 @@ La barriera agisce su due stati, la particella a sinistra e quella a destra. Se 
 
 $$S = \pmatrix{r & t \\ t & r}, \quad |r|^2 + |t|^2 = 1, \quad r^*t + t^*r = 0.$$
 
-Le due condizioni esprimono l’unitarietà. La seconda impone che il rapporto fra $t$ e $r$ sia immaginario, e quindi, a meno di una fase comune e del verso della rotazione,
+Le due condizioni esprimono l’unitarietà, e la seconda impone che il rapporto fra $t$ e $r$ sia immaginario, e quindi, a meno di una fase comune e del verso della rotazione,
 
 $$S = \pmatrix{\cos\frac{\theta}{2} & -i\sin\frac{\theta}{2} \\ -i\sin\frac{\theta}{2} & \cos\frac{\theta}{2}}, \quad T = \sin^2\frac{\theta}{2}.$$
 
@@ -150,7 +150,7 @@ Sommando e sottraendo,
 
 $$\frac{1}{t} = C + \frac{i}{2}\left(\frac{\kappa}{k} - \frac{k}{\kappa}\right)S_h, \quad \frac{r}{t} = -\frac{i}{2}\left(\frac{\kappa}{k} + \frac{k}{\kappa}\right)S_h.$$
 
-Il secondo rapporto è immaginario, come richiesto. Il suo modulo quadrato è $R/T$, e poiché $1/T = 1 + R/T$ si ritrova la (8) della lezione, con
+Il secondo rapporto è immaginario, come richiesto, e il suo modulo quadrato è $R/T$; poiché $1/T = 1 + R/T$ si ritrova la (8) della lezione, con
 
 $$\frac{1}{4}\left(\frac{\kappa}{k} + \frac{k}{\kappa}\right)^2 = \frac{(\kappa^2 + k^2)^2}{4k^2\kappa^2} = \frac{V_0^2}{4E(V_0 - E)}.$$
 
@@ -199,5 +199,5 @@ L’esponente è $\frac{4}{3} \cdot 9{,}02 \cdot 3{,}1/1{,}2 = 31$, e l’espone
 
 Se ogni elettrone urtasse la parete $10^{15}$ volte al secondo, l’attesa media sarebbe di qualche centesimo di secondo nel secondo caso e di $10^{48}$ secondi nel primo. Una differenza di tensione che un circuito fornisce facilmente separa così la scrittura dalla conservazione. La relazione fra corrente e campo elettrico fu trovata da Ralph Fowler e Lothar Nordheim nel 1928, studiando gli elettroni estratti dai metalli, e Dawon Kahng e Simon Sze descrissero nel 1967 la prima memoria fondata su questo principio.
 
-I numeri sono indicativi. Nell’isolante l’elettrone si comporta come se avesse una massa minore, il che aumenta le probabilità, e nella pratica la durata dei dati è limitata dai difetti del materiale, che offrono passaggi intermedi. Resta vero che un dispositivo impiegato per conservare informazione classica dipende, a ogni scrittura, da un fenomeno privo di spiegazione classica.
+I valori ottenuti hanno carattere indicativo, perché nell’isolante l’elettrone si comporta come se avesse una massa minore, il che aumenta le probabilità, e nella pratica la durata dei dati è limitata dai difetti del materiale, che offrono passaggi intermedi. Resta vero che un dispositivo impiegato per conservare informazione classica dipende, a ogni scrittura, da un fenomeno privo di spiegazione classica.
 ```

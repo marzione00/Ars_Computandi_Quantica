@@ -39,7 +39,7 @@ c[0] = measure q;
 
 ## Una traccia registrata e poi cancellata {#cancellatore}
 
-La registrazione completa del cammino elimina le frange. La lezione sulla complementarità mostra che la causa è l’esistenza della traccia, e l’esempio esamina che cosa accada se questa viene letta in una base che non rivela il cammino. L’uscita dell’interferometro, considerata da sola, rimane casuale; suddividendo le esecuzioni secondo l’esito della traccia si ritrovano due gruppi, in ciascuno dei quali l’uscita è certa. L’interferenza era dunque presente nelle correlazioni, e la si recupera confrontando i due elenchi di esiti.
+La registrazione completa del cammino elimina le frange, e la lezione sulla complementarità dimostra che a eliminarle è l’esistenza della traccia. L’esempio esamina che cosa accada se questa viene letta in una base che non fornisce informazioni sul cammino. L’uscita dell’interferometro, considerata da sola, rimane casuale; suddividendo le esecuzioni secondo l’esito della traccia si ritrovano due gruppi, in ciascuno dei quali l’uscita è certa. L’interferenza era dunque presente nelle correlazioni, e la si recupera confrontando i due elenchi di esiti.
 
 ```esempio vista=results
 // Registra il cammino e legge la traccia in una base che non lo rivela.

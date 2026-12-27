@@ -13,7 +13,7 @@ Siano $M$ le soluzioni fra $N$ elementi. Si indichi con $\ket{B}$ la sovrapposiz
 
 $$\ket{u} = \cos\theta \ket{A} + \sin\theta \ket{B}, \quad \sin\theta = \sqrt{\frac{M}{N}}.$$
 
-L’oracolo cambia segno alla componente lungo $\ket{B}$, ed è quindi, nel piano dei due vettori, la riflessione rispetto a $\ket{A}$. Il diffusore è la riflessione rispetto a $\ket{u}$. La composizione di due riflessioni del piano è una rotazione di un angolo doppio di quello compreso fra i due assi: ogni iterazione ruota dunque lo stato di $2\theta$ verso $\ket{B}$, senza mai farlo uscire dal piano. Dopo $k$ iterazioni l’angolo con $\ket{A}$ è $(2k+1)\theta$, e la probabilità di leggere una soluzione
+L’oracolo cambia segno alla componente lungo $\ket{B}$, ed è quindi, nel piano dei due vettori, la riflessione rispetto a $\ket{A}$, mentre il diffusore è la riflessione rispetto a $\ket{u}$. La composizione di due riflessioni del piano è una rotazione di un angolo doppio di quello compreso fra i due assi, sicché ogni iterazione ruota lo stato di $2\theta$ verso $\ket{B}$ e lo mantiene nel piano. Dopo $k$ iterazioni l’angolo con $\ket{A}$ è $(2k+1)\theta$, e la probabilità di leggere una soluzione
 
 $$P_k = \sin^2\left((2k+1)\,\theta\right).$$
 
@@ -98,7 +98,7 @@ La probabilità di successo con una soluzione fra 64 elementi, per l’algoritmo
 
 ## L’impossibilità di fare meglio {#limite}
 
-Il vantaggio quadratico è il massimo ottenibile. La dimostrazione, dovuta a Charles Bennett, Ethan Bernstein, Gilles Brassard e Umesh Vazirani, precede l’algoritmo stesso, e si può riassumere nel modo seguente.
+Il vantaggio quadratico è il massimo ottenibile, come dimostrarono Charles Bennett, Ethan Bernstein, Gilles Brassard e Umesh Vazirani prima ancora che l’algoritmo fosse trovato, con un argomento che si può riassumere nel modo seguente.
 
 Si consideri un algoritmo qualsiasi che esegua $T$ interrogazioni, e lo si applichi dapprima a un oracolo privo di soluzioni. Alla $t$-esima interrogazione il registro d’ingresso contiene l’elemento $y$ con un’ampiezza di modulo $\alpha_{y,t}$. Se ora si modifica l’oracolo affinché $y$ sia una soluzione, lo stato finale cambia al più di
 
@@ -114,7 +114,7 @@ e dunque $T$ deve essere almeno dell’ordine di $\sqrt{N}$. Nel 1999 Christof Z
 
 Il teorema ha una conseguenza sul rapporto fra calcolo quantistico e NP-completezza. Ogni problema di NP si può affrontare come una ricerca fra i certificati, e se si trascura la struttura della verifica l’algoritmo di Grover ne riduce il costo da $2^n$ a $2^{n/2}$, che rimane esponenziale. La limitazione vale per i procedimenti che trattano la verifica come una scatola chiusa, e in termini di oracoli stabilisce che esiste un oracolo rispetto al quale NP non è contenuta in BQP. Un eventuale algoritmo quantistico efficiente per la soddisfacibilità dovrebbe pertanto sfruttare la forma delle formule, e nessuno sa se ciò sia possibile.
 
-Il confronto con gli algoritmi classici richiede inoltre un’avvertenza. Per molti problemi NP-completi si conoscono procedimenti che, pur esponenziali, sono di gran lunga più rapidi dell’esame di tutti i certificati; il vantaggio di Grover va misurato rispetto a questi ultimi, e si conserva soltanto quando lo si combina con essi, secondo il metodo esposto nella prossima lezione.
+Il confronto con gli algoritmi classici va inoltre condotto rispetto ai migliori fra essi. Per molti problemi NP-completi si conoscono procedimenti che, pur esponenziali, sono di gran lunga più rapidi dell’esame di tutti i certificati; il vantaggio di Grover va misurato rispetto a questi ultimi, e si conserva soltanto quando lo si combina con essi, secondo il metodo esposto nella prossima lezione.
 
 ## Esercizio: Due soluzioni fra otto {#due_su_otto}
 

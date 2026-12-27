@@ -13,7 +13,7 @@ Let $M$ be the number of solutions among $N$ elements. Let $\ket{B}$ denote the 
 
 $$\ket{u} = \cos\theta \ket{A} + \sin\theta \ket{B}, \quad \sin\theta = \sqrt{\frac{M}{N}}.$$
 
-The oracle changes the sign of the component along $\ket{B}$, and is therefore, in the plane of the two vectors, the reflection about $\ket{A}$. The diffuser is the reflection about $\ket{u}$. The composition of two reflections of the plane is a rotation by twice the angle between the two axes: every iteration thus rotates the state by $2\theta$ towards $\ket{B}$, without ever taking it out of the plane. After $k$ iterations the angle with $\ket{A}$ is $(2k+1)\theta$, and the probability of reading a solution
+The oracle changes the sign of the component along $\ket{B}$, and is therefore, in the plane of the two vectors, the reflection about $\ket{A}$, while the diffuser is the reflection about $\ket{u}$. The composition of two reflections of the plane is a rotation by twice the angle between the two axes, so that each iteration rotates the state by $2\theta$ towards $\ket{B}$ and keeps it in the plane. After $k$ iterations the angle with $\ket{A}$ is $(2k+1)\theta$, and the probability of reading a solution
 
 $$P_k = \sin^2\left((2k+1)\,\theta\right).$$
 
@@ -98,7 +98,7 @@ The probability of success with one solution among 64 elements, for Grover’s a
 
 ## The impossibility of doing better {#limite}
 
-The quadratic advantage is the greatest attainable. The proof, due to Charles Bennett, Ethan Bernstein, Gilles Brassard and Umesh Vazirani, precedes the algorithm itself, and can be summarised as follows.
+The quadratic advantage is the greatest obtainable, as Charles Bennett, Ethan Bernstein, Gilles Brassard and Umesh Vazirani proved even before the algorithm was found, with an argument that can be summarised as follows.
 
 Consider any algorithm that makes $T$ queries, and apply it first to an oracle without solutions. At the $t$-th query the input register contains the element $y$ with an amplitude of modulus $\alpha_{y,t}$. If the oracle is now modified so that $y$ is a solution, the final state changes at most by
 
@@ -114,7 +114,7 @@ and therefore $T$ must be at least of the order of $\sqrt{N}$. In 1999 Christof 
 
 The theorem has a consequence for the relation between quantum computing and NP-completeness. Every problem in NP can be tackled as a search among the certificates, and if the structure of the verification is neglected Grover’s algorithm reduces its cost from $2^n$ to $2^{n/2}$, which remains exponential. The limitation holds for the procedures that treat the verification as a closed box, and in terms of oracles it establishes that there is an oracle relative to which NP is not contained in BQP. An efficient quantum algorithm for satisfiability, if there were one, would therefore have to exploit the form of the formulas, and nobody knows whether this is possible.
 
-The comparison with classical algorithms also calls for a warning. For many NP-complete problems procedures are known which, although exponential, are much faster than the examination of all the certificates; Grover’s advantage must be measured against these, and it is preserved only when it is combined with them, according to the method presented in the next lesson.
+The comparison with classical algorithms must moreover be made with the best among them. For many NP-complete problems procedures are known which, though exponential, are by far faster than the examination of all the certificates; Grover’s advantage must be measured against these, and is retained only when it is combined with them, by the method presented in the next lesson.
 
 ## Exercise: Two solutions among eight {#due_su_otto}
 

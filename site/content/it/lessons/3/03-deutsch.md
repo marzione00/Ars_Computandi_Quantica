@@ -9,9 +9,9 @@ Nell’articolo del 1985 che definiva il calcolatore quantistico universale, Dav
 
 ## Il problema di Deutsch {#problema}
 
-Le funzioni da un bit a un bit sono quattro. Due sono **costanti**, $f(x) = 0$ e $f(x) = 1$, e due **bilanciate**, $f(x) = x$ e $f(x) = 1 \oplus x$. La funzione è accessibile soltanto attraverso un oracolo, cioè un dispositivo che ne calcola i valori e del quale si ignora la costruzione, e si chiede se sia costante oppure bilanciata, ossia di determinare il bit $f(0) \oplus f(1)$.
+Delle quattro funzioni da un bit a un bit due sono **costanti**, $f(x) = 0$ e $f(x) = 1$, e due **bilanciate**, $f(x) = x$ e $f(x) = 1 \oplus x$. La funzione è accessibile soltanto attraverso un oracolo, cioè un dispositivo che ne calcola i valori e del quale si ignora la costruzione, e si chiede se sia costante oppure bilanciata, ossia di determinare il bit $f(0) \oplus f(1)$.
 
-Un procedimento classico deve interrogare l’oracolo due volte. Dopo una sola risposta, per esempio $f(0) = 0$, rimangono possibili sia una funzione costante sia una bilanciata, e nessuna elaborazione di quel valore permette di decidere.
+Un procedimento classico deve interrogare l’oracolo due volte, poiché dopo una sola risposta, per esempio $f(0) = 0$, rimangono possibili sia una funzione costante sia una bilanciata, e nessuna elaborazione di quel valore permette di decidere.
 
 ## La soluzione quantistica {#deutsch}
 
@@ -57,7 +57,7 @@ c = measure a;
 1 1
 ```
 
-L’algoritmo rivela la relazione fra i due valori e lascia ignoti i valori stessi: per la funzione $f(x) = x$ e per la sua negazione l’esito è identico, e gli stati finali differiscono per un segno complessivo, inosservabile. L’informazione ricavata è di un bit, quanta ne fornirebbe un’interrogazione classica, ma riguarda una domanda differente.
+L’algoritmo stabilisce la relazione fra i due valori e lascia ignoti i valori stessi: per la funzione $f(x) = x$ e per la sua negazione l’esito è identico, e gli stati finali differiscono per un segno complessivo, inosservabile. Si ricava un solo bit di informazione, quanto ne fornirebbe un’interrogazione classica, relativo però a entrambi i valori della funzione.
 
 ## La generalizzazione a molti ingressi {#jozsa}
 
@@ -104,13 +104,13 @@ La funzione dell’esempio vale 1 su quattro degli otto ingressi, e l’esito 00
 
 Un procedimento deterministico che debba rispondere con certezza può essere costretto a eseguire $2^{n-1} + 1$ interrogazioni: finché ha esaminato al più metà degli ingressi, ottenendo sempre lo stesso valore, entrambe le possibilità restano aperte. Rispetto a questo termine di paragone il vantaggio dell’algoritmo quantistico è esponenziale.
 
-Il quadro muta se si ammette una piccola probabilità di errore. Un procedimento probabilistico interroga la funzione su $k$ ingressi casuali e dichiara che è costante se le risposte sono tutte uguali. Esso sbaglia soltanto quando la funzione è bilanciata, con probabilità
+Il vantaggio si riduce a un numero costante di interrogazioni se si ammette una piccola probabilità di errore. Un procedimento probabilistico interroga la funzione su $k$ ingressi casuali e dichiara che è costante se le risposte sono tutte uguali, sicché sbaglia soltanto quando la funzione è bilanciata, con probabilità
 
 $$P_{\text{errore}} = 2 \cdot \frac{1}{2^k} = \frac{1}{2^{k-1}},$$
 
-indipendente da $n$. Undici interrogazioni riducono l’errore a meno di uno su mille. Il problema appartiene dunque alla classe BPP, e la separazione dimostrata da Deutsch e Jozsa riguarda i soli procedimenti esatti.
+indipendente da $n$, e undici interrogazioni sono sufficienti a ridurre l’errore a meno di uno su mille. Il problema appartiene dunque alla classe BPP, e la separazione dimostrata da Deutsch e Jozsa riguarda i soli procedimenti esatti.
 
-La vicenda è istruttiva sotto il profilo storico. La ricerca di un problema nel quale il vantaggio resistesse anche al confronto con gli algoritmi probabilistici condusse nel giro di due anni ai lavori di Bernstein e Vazirani, di Simon e di Shor, che sono l’argomento dei prossimi due moduli.
+Questa constatazione orientò le ricerche successive: la richiesta di un problema nel quale il vantaggio resistesse anche al confronto con gli algoritmi probabilistici condusse nel giro di due anni ai lavori di Bernstein e Vazirani, di Simon e di Shor, che sono l’argomento dei prossimi due moduli.
 
 ## Esercizio: Una funzione costante {#costante}
 

@@ -6,7 +6,7 @@ fonti: J. Fourier, Théorie analytique de la chaleur, 1822 | P. G. L. Dirichlet,
 ---
 Towards the middle of the eighteenth century Daniel Bernoulli maintained that every motion of a stretched string is a superposition of sinusoidal oscillations, whose frequencies are multiples of the fundamental one. Jean le Rond d’Alembert and Leonhard Euler objected that a sum of functions so regular could not have reproduced an arbitrary form, and Joseph-Louis Lagrange shared their opinion. The question was reopened when Joseph Fourier, studying the propagation of heat, presented to the Institut de France in December 1807 a memoir in which he represented arbitrary distributions of temperature by trigonometric series. Lagrange opposed the publication, and the complete work appeared only in 1822. A satisfactory proof, with the necessary hypotheses, was given in 1829 by Peter Gustav Lejeune Dirichlet.
 
-With the instruments of the three preceding lessons the problem is formulated in a few words. Sinusoids are an orthogonal basis of a space of functions, and the coefficients of the series are the coordinates in that basis, computed by means of projections. It remains to explain why precisely this basis should be preferable to every other, and the answer will be found in the behaviour of waves with respect to translations.
+With the instruments of the three preceding lessons the problem is formulated in a few words. Sinusoids are an orthogonal basis of a space of functions, and the coefficients of the series are the coordinates in that basis, computed by means of projections. It remains to explain why this basis is preferable to every other, and the reason will be identified in the behaviour of waves with respect to translations.
 
 ## Sinusoids as a basis {#base}
 
@@ -18,7 +18,7 @@ The integral of $\cos(k\pi x/L)$ is zero if $k$ is an integer different from zer
 
 $$b_n = \frac{2}{L}\int_0^L f(x)\,\sin\frac{n\pi x}{L}\,dx.$$
 
-The coefficient is the coordinate of the projection of $f$ on the direction of the sinusoid. Even when one limits oneself to the first $N$ terms, (2) keeps a precise meaning, since by the theorem of lesson 3 the partial sum is, among all the combinations of the first $N$ sinusoids, the one that makes the integral of the square of the difference smallest. As $N$ increases the coefficients already computed do not change.
+The coefficient is the coordinate of the projection of $f$ on the direction of the sinusoid. Even when one stops at the first $N$ terms (2) retains a precise meaning, since by the theorem of lesson 3 the partial sum is, among all the combinations of the first $N$ sinusoids, the one that makes the integral of the square of the difference smallest, and increasing $N$ leaves unchanged the coefficients already calculated.
 
 That sinusoids suffice to represent every function is instead a theorem to be proved. Dirichlet showed that for a function composed of a finite number of monotonic and continuous stretches the series converges at every point of continuity to the value of the function, and at the points where it jumps to the mean of the two values. The proof, which requires the study of an oscillating integral, is found in the treatises on analysis; the case of a finite number of points, sufficient for classical and quantum computers, will be proved shortly.
 
@@ -56,9 +56,9 @@ $$(Te_y)_x = \frac{1}{\sqrt{N}}\,e^{2\pi i (x-1)y/N} = e^{-2\pi i y/N}\,e_y(x).$
 
 The form of the wave remains the same, and the whole effect of the shift consists in the multiplication by a number of modulus 1. The waves are therefore the eigenvectors of $T$, according to the definition that lesson 7 will study in general, and the eigenvalues are all different. The property singles them out: every basis of eigenvectors of $T$ coincides with (4), up to factors and to the order.
 
-The consequences are two. If a physical law is the same at all points of space, the operation $A$ that expresses it commutes with translations, $AT = TA$. Then $Ae_y$ is again an eigenvector of $T$ with the same eigenvalue, and is therefore a multiple of $e_y$. In the basis of waves every operation of this kind is diagonal, and a system of $N$ coupled equations separates into $N$ independent equations. This is the reason why the same basis serves for heat, for vibrations, for light and for electrons.
+There follows in the first place a property of physical laws. If one of them is the same at all points of space, the operation $A$ that expresses it commutes with translations, $AT = TA$; then $Ae_y$ is still an eigenvector of $T$ with the same eigenvalue, and is therefore a multiple of $e_y$. In the basis of waves every operation of this kind is diagonal, and a system of $N$ coupled equations separates into $N$ independent equations. This is the reason why the same basis serves for heat, for vibrations, for light and for electrons.
 
-The second consequence concerns quantum computing. From (6) one derives that, shifting a sequence by $s$ places, the coordinate $\hat{f}_y$ is multiplied by $e^{-2\pi i ys/N}$, and its modulus remains unchanged. The probabilities read after a transform depend only on the form of the sequence, whatever the point from which it begins. Shor’s algorithm is founded on this property, because it produces a periodic sequence with a random starting point and has to obtain its period.
+In the second place one obtains a result useful to quantum computation: from (6) it follows that, when a sequence is shifted by $s$ places, the coordinate $\hat{f}_y$ is multiplied by $e^{-2\pi i ys/N}$, and its modulus remains unchanged. The probabilities read after a transform depend only on the form of the sequence, whatever the point from which it begins. Shor’s algorithm is founded on this property, because it produces a periodic sequence with a random starting point and has to obtain its period.
 
 ```figura nome=traslazione
 A sequence of eight values and, in front, its coordinates in the basis of waves: the columns are the moduli, the hands the phases.
@@ -97,7 +97,7 @@ $$\hat{f}(k) = \frac{1}{\sqrt{2\pi}}\int e^{-ikx}f(x)\,dx, \quad f(x) = \frac{1}
 
 where the integrals extend over the whole line. The conservation of length is transferred to the integrals of $|f|^2$ and $|\hat{f}|^2$, and differentiating the second of (7) one sees that to the derivative of $f$ there corresponds the multiplication of $\hat{f}$ by $ik$. Differential equations with constant coefficients become algebraic, as had happened for oscillations in time.
 
-The most important example is the Gaussian function. With the constants chosen so that the integrals of the squares are 1, one has
+An example that will often be used is the Gaussian function. With the constants chosen so that the integrals of the squares equal 1, one has
 
 $$f(x) = \frac{1}{(2\pi\sigma^2)^{1/4}}\,e^{-x^2/4\sigma^2}, \quad \hat{f}(k) = \left(\frac{2\sigma^2}{\pi}\right)^{1/4} e^{-\sigma^2k^2}.$$
 
@@ -105,7 +105,7 @@ The transform is again a Gaussian. As width take the standard deviation computed
 
 $$\Delta x\,\Delta k \geq \frac{1}{2},$$
 
-proved in the last exercise. It is a theorem on functions, valid for sounds and for radio signals as for electrons. A very short sound has no definite pitch, and quantum mechanics adds to this only the interpretation of the wave number as momentum, divided by $\hbar$.
+proved in the last exercise, which is a theorem about functions, valid for sounds and for radio signals as for electrons. A very short sound has no definite pitch, and quantum mechanics adds to this only the interpretation of the wave number as momentum, divided by $\hbar$.
 
 ```figura nome=larghezze
 A Gaussian waveform and its transform, for three values of the width.
@@ -124,7 +124,7 @@ A computer receives a function through the values that it takes at points separa
 Two sinusoids that take the same values at the same ten points.
 ```
 
-The ambiguity disappears if it is known in advance that the function contains only wave numbers between $-\pi/a$ and $\pi/a$, an interval exactly $2\pi/a$ long. In this case the values at the points determine the function everywhere. The **sampling theorem** has a composite history: Edmund Whittaker obtained it in 1915 in a study on interpolation, Harry Nyquist found in 1928 its counterpart for telegraph signals, Vladimir Kotelnikov stated it in 1933 for radio communications, and Claude Shannon, who made it well known in 1949, already regarded it as common property among engineers. Compact discs record 44 100 values per second, and can thus reproduce frequencies up to 22 050 hertz, a little beyond the limit of hearing.
+The ambiguity disappears if it is known in advance that the function contains only wavenumbers between $-\pi/a$ and $\pi/a$, an interval of length exactly $2\pi/a$, since in this case the values at the points determine the function everywhere. The **sampling theorem** has a composite history: Edmund Whittaker obtained it in 1915 in a study on interpolation, Harry Nyquist found in 1928 its counterpart for telegraph signals, Vladimir Kotelnikov stated it in 1933 for radio communications, and Claude Shannon, who made it well known in 1949, already regarded it as common property among engineers. Compact discs record 44 100 values per second, and can thus reproduce frequencies up to 22 050 hertz, a little beyond the limit of hearing.
 
 The theorem also establishes how many independent numbers a signal of duration $D$ composed of frequencies lower than $F$ contains: approximately $2FD$. A continuous function is thus reduced to a vector of finite dimension, and the precision is limited only by what is neglected outside the two intervals.
 
@@ -134,7 +134,7 @@ Formula (5) requires $N^2$ products if it is computed directly, and a number pro
 
 The compression of images exploits a different aspect. In 1974 Nasir Ahmed, T. Natarajan and K. R. Rao proposed a variant of the transform that uses only cosines, and the JPEG standard of 1992 applies it to squares of eight points by eight. Common images vary slowly, and in that basis most of the coordinates are almost zero; by rounding them one loses details that are hardly visible and reduces many times over the numbers to be recorded.
 
-Quantum computing employs the transform for a third purpose. The circuit of module 5 performs (5) on $2^n$ amplitudes with about $n^2/2$ gates, and yet the coordinates cannot be read: a measurement extracts a single one of them, with probability equal to the squared modulus. The gain is achieved when a few coordinates carry almost all the probability, as happens for a periodic sequence, and the position of any one of them is enough to solve the problem.
+The purpose of the transform in quantum computation is different again. The circuit of module 5 performs (5) on $2^n$ amplitudes with about $n^2/2$ gates, and yet the coordinates cannot be read: a measurement extracts only one of them, with probability equal to the squared modulus. The gain is achieved when a few coordinates carry almost all the probability, as happens for a periodic sequence, and the position of any one of them is enough to solve the problem.
 
 ## Problem: A plucked string {#pizzicata}
 

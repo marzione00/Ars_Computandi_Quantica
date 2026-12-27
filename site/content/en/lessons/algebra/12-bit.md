@@ -4,17 +4,17 @@ obiettivo: Transfer systems, bases and orthogonality to bits, and recognise in t
 simbolo: codici
 fonti: G. Boole, An Investigation of the Laws of Thought, 1854 | C. E. Shannon, A Symbolic Analysis of Relay and Switching Circuits, 1938 | R. W. Hamming, Error Detecting and Error Correcting Codes, 1950 | E. R. Berlekamp, R. J. McEliece, H. C. A. van Tilborg, On the Inherent Intractability of Certain Coding Problems, 1978 | D. Gottesman, The Heisenberg Representation of Quantum Computers, 1998 | A. Blum, A. Kalai, H. Wasserman, Noise-Tolerant Learning, the Parity Problem, and the Statistical Query Model, 2003 | K. N. Patel, I. L. Markov, J. P. Hayes, Efficient Synthesis of Linear Reversible Circuits, 2003 | S. Aaronson, D. Gottesman, Improved Simulation of Stabilizer Circuits, 2004 | J. F. Grcar, How Ordinary Elimination Became Gaussian Elimination, 2011 | Lay, §§1.1, 1.2, 1.5, 4.2, 4.6 | Mermin, §§2.5, 5.6
 ---
-The method of elimination by which systems of equations are solved is much older than the name that it bears. A Chinese text compiled about two thousand years ago applies it to problems with three, four and five unknowns; in Europe it was described by Isaac Newton, and Gauss, who perfected its notation for his own astronomical calculations, regarded it as a common procedure. In all these cases the coefficients are ordinary numbers. The algebra of the values 0 and 1 alone was born by another way, with George Boole’s laws of thought, in 1854, and found a technical use in Claude Shannon’s thesis on relay circuits, presented in 1937.
+The method of elimination by which systems of equations are solved is much older than the name that it bears. A Chinese text compiled about two thousand years ago applies it to problems with three, four and five unknowns; in Europe it was described by Isaac Newton, and Gauss, who perfected its notation for his own astronomical calculations, regarded it as a common procedure, always applied to coefficients that are ordinary numbers. The algebra of the values 0 and 1 alone was born by another way, with George Boole’s laws of thought, in 1854, and found a technical use in Claude Shannon’s thesis on relay circuits, presented in 1937.
 
-The meeting of the two traditions is due in large part to the theory of codes, inaugurated by Richard Hamming in 1950. A linear code is the space of the solutions of a system of equations on bits, and errors are located by a product of matrices. The same instruments conclude Simon’s algorithm, describe the circuits of CNOT gates and make it possible to simulate a notable class of quantum circuits. The lesson sets them out, and indicates the point at which the ease of linear algebra breaks off.
+The meeting of the two traditions is due in large part to the theory of codes, inaugurated by Richard Hamming in 1950. A linear code is the space of the solutions of a system of equations on bits, and errors are located by a product of matrices. With the same tools Simon’s algorithm is concluded, the circuits of CNOT gates are described and a broad class of quantum circuits is simulated. The lesson sets them out, and indicates the point at which the ease of linear algebra breaks off.
 
-## Two numbers only {#campo}
+## The field with two elements {#campo}
 
 With the operations modulo 2 the set $\{0, 1\}$ has a sum, the XOR, and a product, the AND operation. The only element different from zero is its own inverse, so that all the rules of arithmetic hold, division included: it is a **field**, denoted by $\mathbb{F}_2$. The peculiarity is that $1 + 1 = 0$, and subtracting is equivalent to adding.
 
 The definitions of lesson 2 apply without changes. The strings of $n$ bits form a vector space of dimension $n$, with the XOR as sum. A set of strings is a subspace if it contains the sum of every pair of its elements. If a basis of it has $k$ vectors, every element is written in one way only as the sum of some of them, and choosing which is equivalent to choosing $k$ bits. A subspace of dimension $k$ therefore contains exactly $2^k$ elements.
 
-Finiteness brings two advantages. Dimensions are computed by counting, and rounding, which in calculations with real numbers makes the distinction between dependent and almost dependent vectors uncertain, is absent.
+Two advantages derive from the finiteness of the space: dimensions are calculated by counting, and roundings, which in calculations with real numbers make the distinction between dependent and almost dependent vectors uncertain, are absent.
 
 ## Elimination {#eliminazione}
 
@@ -26,7 +26,7 @@ $$\pmatrix{1 & 1 & 0 & 1 \\ 1 & 0 & 1 & 1 \\ 0 & 1 & 1 & 1 \\ 1 & 0 & 1 & 0}x = 
 The equations (1), one per row; the last column, set apart, contains the constant terms. In amber the coefficients chosen to eliminate the others.
 ```
 
-The last row vanishes, and the independent equations are three. Their number $r$ is called the **rank**. The unknowns without a chosen coefficient, here the third, can be fixed at will, and the system has $2^{n-r}$ solutions: 1101 and 0011. If a zero row had its constant term equal to 1 there would be none.
+The last row vanishes, and the independent equations are three, a number $r$ that is called the **rank** of the system. The unknowns without a chosen coefficient, here the third, can be fixed at will, and the system has $2^{n-r}$ solutions: 1101 and 0011. If a zero row had its constant term equal to 1 there would be none.
 
 With $n$ equations the procedure requires at most $n^3$ operations on bits, and since a processor adds 64 bits at a time a system with a thousand unknowns is solved with some fifteen million instructions.
 
@@ -89,7 +89,7 @@ A **linear code** is a subspace $C$ of $\mathbb{F}_2^n$, defined by the equation
 
 $$H(x + e) = He,$$
 
-the **syndrome**, which depends on the error and ignores the message. The Hamming code with $n = 7$ has as columns of the matrix $H$ the numbers from 1 to 7 written in base two: an error in position $j$ produces as syndrome the column $j$, that is, the position itself.
+the **syndrome**, which depends only on the error and is the same for every message. The Hamming code with $n = 7$ has as columns of the matrix $H$ the numbers from 1 to 7 written in base two: an error in position $j$ produces as syndrome the column $j$, that is, the position itself.
 
 The capacity to correct depends on the **distance**, the smallest number of positions in which two words differ. If the distance is 3, the strings obtained from different words by altering a single bit are all distinct, and every single error is corrected by returning to the nearest word.
 
@@ -111,9 +111,9 @@ Ketan Patel, Igor Markov and John Hayes found in 2003 a method that reaches this
 
 ## The classical counterpart {#classico}
 
-Many quantum circuits are reduced entirely to this algebra. The gates H, S and CNOT transform every product of the matrices $X$, $Y$ and $Z$ into another product of the same kind, and a product on $n$ qubits is described by $2n$ bits and a sign. The state can be followed by updating $n$ rows of bits, and the theorem of Gottesman and Knill concludes from this that these circuits are simulated efficiently, however entangled the states may be. Scott Aaronson and Daniel Gottesman specified in 2004 that simulating them is equivalent to simulating classical circuits of NOT and CNOT gates, a class believed to be weaker than ordinary computation. A quantum advantage requires at least one gate outside the set, such as T.
+To this algebra a part of the quantum circuits is entirely reduced. The H, S and CNOT gates transform every product of the matrices $X$, $Y$ and $Z$ into another product of the same type, and a product on $n$ qubits is described by $2n$ bits and a sign. The state can be followed by updating $n$ rows of bits, and the theorem of Gottesman and Knill concludes from this that these circuits are simulated efficiently, however entangled the states may be. Scott Aaronson and Daniel Gottesman specified in 2004 that simulating them is equivalent to simulating classical circuits of NOT and CNOT gates, a class believed to be weaker than ordinary computation. A quantum advantage requires at least one gate outside the set, such as T.
 
-The ease of linear algebra is fragile. Modify the problem by asking for the solution that violates the smallest number of equations, or, given a code, for the error with fewest bits that produces an assigned syndrome. Elwyn Berlekamp, Robert McEliece and Henk van Tilborg proved in 1978 that the corresponding decision is an NP-complete problem. If the equations are random and each has a small constant probability of being wrong, the best known method for finding the $n$ unknowns, due to Avrim Blum, Adam Kalai and Hal Wasserman, requires a time of the order of $2^{cn/\log n}$.
+An apparently slight modification of the problem makes it intractable: let the solution be sought that violates the smallest number of equations, or, given a code, the error with the fewest bits that produces an assigned syndrome. Elwyn Berlekamp, Robert McEliece and Henk van Tilborg proved in 1978 that the corresponding decision is an NP-complete problem. If the equations are random and each has a small constant probability of being wrong, the best known method for finding the $n$ unknowns, due to Avrim Blum, Adam Kalai and Hal Wasserman, requires a time of the order of $2^{cn/\log n}$.
 
 ```esperimento nome=disturbo
 ```
@@ -171,7 +171,7 @@ $$x_1 + x_2,\ x_2,\ x_3 \quad \to \quad x_1 + x_2,\ x_2 + x_3,\ x_3,$$
 
 and the third gate adds to the third bit the value $x_1 + x_2$ contained in the first.
 
-For two bits the possible gates are two, one for each direction. By carrying out the same one twice one returns to the identity, and hence the useful successions alternate the directions. A single gate leaves one of the two bits unchanged. Two gates take $x_1, x_2$ to $x_1 + x_2, x_1$ or to $x_2, x_1 + x_2$, and in both cases one of the two bits is a sum. The exchange therefore requires at least three gates, and three are sufficient:
+For two bits the possible gates are two, one for each direction. Performing the same one twice returns to the identity, and the useful sequences therefore alternate the directions, but a single gate leaves one of the two bits unchanged. Two gates take $x_1, x_2$ to $x_1 + x_2, x_1$ or to $x_2, x_1 + x_2$, and in both cases one of the two bits is a sum. The exchange therefore requires at least three gates, and three are sufficient:
 
 $$x_1 + x_2,\ x_2 \quad \to \quad x_1 + x_2,\ x_1 \quad \to \quad x_2,\ x_1.$$
 

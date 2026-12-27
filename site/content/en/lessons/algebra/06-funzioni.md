@@ -4,7 +4,7 @@ obiettivo: Extend length, basis and operator to functions of a continuous variab
 simbolo: spettro
 fonti: F. Riesz, Sur les systèmes orthogonaux de fonctions, 1907 | E. Fischer, Sur la convergence en moyenne, 1907 | E. Schmidt, Über die Auflösung linearer Gleichungen mit unendlich vielen Unbekannten, 1908 | P. A. M. Dirac, The Physical Interpretation of the Quantum Dynamics, 1927 | J. von Neumann, Mathematische Begründung der Quantenmechanik, 1927 | J. von Neumann, Mathematische Grundlagen der Quantenmechanik, 1932 | L. Schwartz, Théorie des distributions, 1950 | R. Bellman, Dynamic Programming, 1957 | F. Kronz, T. Lupher, Quantum Theory and Mathematical Rigor, Stanford Encyclopedia of Philosophy | Lay, §§4.1, 6.7
 ---
-At the beginning of the twentieth century the theory of integral equations had led David Hilbert to operate with infinite sequences of numbers, subject to the condition that the sum of the squares be finite. In 1907 Frigyes Riesz and Ernst Fischer, independently of each other, proved that each of these sequences is the list of the Fourier coefficients of a function, and the following year Erhard Schmidt treated the whole of them as a space, with lengths and angles. The two descriptions, the sequence and the function, turned out to be equivalent. Twenty years later John von Neumann saw in that result the reason why Heisenberg’s matrix mechanics and Schrödinger’s wave mechanics gave the same predictions: the first operates on the sequences, the second on the functions, and it is a matter of the same space, which since then has borne the name of Hilbert.
+At the beginning of the twentieth century the theory of integral equations had led David Hilbert to operate with infinite sequences of numbers, subject to the condition that the sum of the squares be finite. In 1907 Frigyes Riesz and Ernst Fischer, independently of each other, proved that each of these sequences is the list of the Fourier coefficients of a function, so that the two descriptions are equivalent, and the following year Erhard Schmidt treated the set of them as a space, with lengths and angles. Twenty years later John von Neumann saw in that result the reason why Heisenberg’s matrix mechanics and Schrödinger’s wave mechanics gave the same predictions: the first operates on the sequences, the second on the functions, and it is a matter of the same space, which since then has borne the name of Hilbert.
 
 The state of a particle that can be at any point of a line requires a space of this kind. The lesson presents its necessary properties, and indicates with precision the points at which the analogy with vectors of finite dimension breaks off.
 
@@ -22,9 +22,9 @@ $$\braket{\phi}{\psi} = \int \phi(x)^*\,\psi(x)\,dx.$$
 The same state described by 8, 16 and 64 amplitudes. The height of every column is the probability divided by the width of the interval.
 ```
 
-The space $L^2$ is formed by the functions for which the integral of $|\psi|^2$ is finite. Cauchy’s inequality ensures that the sum of two of them still belongs to the space, and that their inner product exists. There is a single formal difference with respect to lists. A function different from zero at an isolated point has zero length, and in order that the condition should hold that only the zero vector has length zero one agrees to regard as equal two functions that differ on a set without length. Physics is not affected by this, because no measurement determines the probability density at a single point.
+The space $L^2$ is formed by the functions for which the integral of $|\psi|^2$ is finite. Cauchy’s inequality ensures that the sum of two of them still belongs to the space, and that their inner product exists. With respect to lists there is a single formal difference: a function that is non-zero at an isolated point has zero length, and in order that the condition may hold that only the zero vector has length zero, it is agreed to regard as equal two functions that differ on a set having no length. Physics is not affected by this, because no measurement determines the probability density at a single point.
 
-From (1) one also understands what dimension represents. For every $N$ the space of lists has dimension $N$, and the passage to the limit makes it infinite, although the particle remains a single one. With $n$ qubits one has $N = 2^n$ intervals, and ten qubits suffice to describe a position with a precision of a thousandth of the segment.
+Formula (1) also clarifies the meaning of the dimension, which for every $N$ is equal to $N$ and which the passage to the limit makes infinite, although the particle remains a single one. With $n$ qubits one has $N = 2^n$ intervals, and ten qubits suffice to describe a position with a precision of a thousandth of the segment.
 
 ## Convergence and completeness {#convergenza}
 
@@ -58,9 +58,9 @@ The commutator is computed by applying it to a function, as for the polynomials 
 
 $$[X, P]\,\psi = -i\hbar\left(x\,\frac{d\psi}{dx} - \frac{d(x\psi)}{dx}\right) = i\hbar\,\psi.$$
 
-The relation of Born and Jordan is therefore satisfied. The theorem of Wintner and Wielandt requires that at least one of the two operators be unbounded, and in fact $x\psi(x)$ can have infinite length even when $\psi$ has length 1. The function $1/\sqrt{\pi(1 + x^2)}$ is an example of this: it describes an admissible state, in which the position has a well-defined probability distribution and an infinite mean square value. An operator of this kind is defined only on a part of the space, and every statement that concerns it must specify on which.
+The relation of Born and Jordan is therefore satisfied. It follows, by the theorem of Wintner and Wielandt, that at least one of the two operators must be unbounded, and in fact $x\psi(x)$ can have infinite length even when $\psi$ has length 1. The function $1/\sqrt{\pi(1 + x^2)}$ is an example of this: it describes an admissible state, in which the position has a well-defined probability distribution and an infinite mean square value. An operator of this kind is defined only on a part of the space, and every statement that concerns it must specify on which.
 
-## Eigenvectors that are not vectors {#generalizzati}
+## Generalised eigenvectors {#generalizzati}
 
 The waves $e^{ikx}$ satisfy $P\psi = \hbar k\psi$ for every real value of $k$. The integral of $|e^{ikx}|^2$ over the line is however infinite, and none of them belongs to $L^2$. For the position the situation is even more singular: an eigenvector of $X$ with eigenvalue $x_0$ would have to vanish at all points except $x_0$, and would therefore have zero length.
 
@@ -68,7 +68,7 @@ Dirac treated the two cases by introducing a symbol $\delta(x - x_0)$, defined b
 
 $$\int \delta(x - x_0)\,f(x)\,dx = f(x_0).$$
 
-No function possesses this property. Von Neumann judged it contradictory, and constructed his own version of the theory so as to do without it. Laurent Schwartz, between 1945 and 1950, gave the symbol a rigorous meaning by considering it a rule that associates a number with every regular function. For calculations a more elementary interpretation is sufficient. Take a positive function with integral equal to 1, concentrated in an interval of width $\varepsilon$ around $x_0$: its integral with a continuous function $f$ is a mean of the values of $f$ in that interval, and tends to $f(x_0)$ when $\varepsilon$ tends to zero. Formula (8) summarises the result of the passage to the limit, to be carried out at the end of the calculation.
+No function has this property, and von Neumann, who judged it contradictory, built his own version of the theory so as to do without it. Laurent Schwartz, between 1945 and 1950, gave the symbol a rigorous meaning by considering it a rule that associates a number with every regular function. For calculations a more elementary interpretation is sufficient. Take a positive function with integral equal to 1, concentrated in an interval of width $\varepsilon$ around $x_0$: its integral with a continuous function $f$ is a mean of the values of $f$ in that interval, and tends to $f(x_0)$ when $\varepsilon$ tends to zero. Formula (8) summarises the result of the passage to the limit, to be carried out at the end of the calculation.
 
 ```figura nome=picco
 Three Gaussian functions with area equal to 1 and decreasing width. In amber, on a different scale, the function whose mean they compute, and whose value at the central point is 1/2.
@@ -90,7 +90,7 @@ The probability of finding the particle between $x_1$ and $x_2$ is the square of
 
 $$\bra{\psi}\Pi\ket{\psi} = \int_{x_1}^{x_2} |\psi(x)|^2\,dx.$$
 
-After a detector has signalled the presence in the interval the state is $\Pi\ket{\psi}$, divided by its own length. The function then has two jumps, and its transform, like that of every function with jumps, decreases slowly: localising the particle has widened its distribution of momenta.
+After a detector that has signalled the presence in the interval the state is $\Pi\ket{\psi}$, divided by its own length. The function then has two jumps, and its transform, like that of every function with jumps, decreases slowly, so that localising the particle has broadened its distribution of momenta.
 
 ```figura nome=intervallo
 A wave function, the probability of an interval and the state after the particle has been detected there.
@@ -138,7 +138,7 @@ The commutator of the matrices corresponding to $X$ and to $P$ on this register 
 
 A classical computer treats a function by replacing the infinite space with a subspace of finite dimension and seeking the best element in it. The theorem of lesson 3 guarantees that the projection is the optimal choice with respect to the distance (3). The method that Boris Galerkin published in 1915, preceded by a kindred procedure of Ivan Bubnov, applies the idea to differential equations by requiring that the error be orthogonal to the subspace; the finite element method, with which bridges and cars are designed, is its development.
 
-The obstacle appears when the variables are many. With a hundred intervals per coordinate a function of one variable requires 100 numbers, one of three variables a million, one of six variables a million million. Richard Bellman called this growth the curse of dimensionality. The wave function of $m$ electrons depends on $3m$ coordinates, and classical quantum chemistry can treat it only by seeking approximations of a particular form. A quantum register employs $3mn$ qubits for the same grid with $2^n$ intervals, a number that grows in proportion to $m$. There remain the difficulties already recalled with regard to the transform: preparing the initial state, and obtaining from a limited number of readings the quantity of interest.
+The difficulty arises when the variables are many, because with a hundred intervals per coordinate a function of one variable requires 100 numbers, one of three variables a million, one of six variables a million million, a growth that Richard Bellman called the curse of dimensionality. The wave function of $m$ electrons depends on $3m$ coordinates, and classical quantum chemistry can treat it only by seeking approximations of a particular form. A quantum register employs $3mn$ qubits for the same grid with $2^n$ intervals, a number that grows in proportion to $m$. There remain the difficulties already recalled with regard to the transform: preparing the initial state, and obtaining from a limited number of readings the quantity of interest.
 
 ## Problem: Which powers belong to the space {#potenze}
 
@@ -155,7 +155,7 @@ $$\int_{-\infty}^{\infty} \frac{dx}{\pi(1 + x^2)} = \frac{1}{\pi}\left[\text{arc
 
 The square of the length of $x\psi$ is instead the integral of $x^2/\pi(1 + x^2)$, whose integrand tends to $1/\pi$ at infinity, and it diverges.
 
-The state described by $\psi$ is legitimate. If the position of many particles prepared in this way were measured, the frequency with which it falls in an interval would be the predicted one, and the mean of the squares of the values found would grow without settling as the number of trials increased.
+The state described by $\psi$ is admissible: if the position of many particles prepared in this way were measured, the frequency with which it falls in an interval would be the predicted one, and the mean of the squares of the values found would grow without settling as the number of trials increases.
 ```
 
 ## Problem: Momentum in a box {#scatola_p}
@@ -173,7 +173,7 @@ $$p_n = \frac{\hbar\,(2\pi n + \theta)}{L}, \quad n = 0, \pm 1, \pm 2, \ldots$$
 
 The eigenvalues are real, and the eigenvectors normalised with $|A|^2 = 1/L$ are orthogonal to one another. To different values of $\theta$ there correspond different spectra, although the formula of the operator is the same. A particle that moves on a ring crossed by a magnetic flux realises these conditions, with $\theta$ proportional to the flux.
 
-In the second case the solutions of the equation are still exponentials, whose modulus is constant. If they vanish at one end they vanish everywhere, and no vector different from zero satisfies the equation. The term at the ends is zero, and yet a basis of eigenvectors is lacking.
+In the second case the solutions of the equation are still exponentials, whose modulus is constant. If they vanish at one end they vanish everywhere, so that no non-zero vector satisfies the equation, and a basis of eigenvectors is lacking although the boundary term is zero.
 
 A particle between two walls therefore has definite levels of energy, which lesson 7 of Mechanics will compute, and in none of them does the momentum have a definite value. In finite dimension every Hermitian matrix possesses a basis of eigenvectors; in infinite dimension a stronger condition is needed, called **self-adjointness**, which the first of the two choices satisfies and the second does not.
 ```

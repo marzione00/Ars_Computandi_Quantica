@@ -12,7 +12,7 @@ Let $W$ be a circuit without measurements that transforms $\ket{0 \ldots 0}$ int
 
 $$\ket{\psi} = \sqrt{1 - p}\,\ket{A} + \sqrt{p}\,\ket{B},$$
 
-identical to (1) of the previous lesson with $\sin\theta = \sqrt{p}$. The reflection about $\ket{A}$ is obtained as before from the oracle. The one about $\ket{\psi}$ is carried out by applying the inverse of $W$, which takes $\ket{\psi}$ back to $\ket{0 \ldots 0}$, then the change of sign relative to this state, and finally $W$:
+identical to (1) of the previous lesson with $\sin\theta = \sqrt{p}$. The reflection about $\ket{A}$ is obtained as before from the oracle; the one about $\ket{\psi}$ is realised by applying the inverse of $W$, which brings $\ket{\psi}$ back to $\ket{0 \ldots 0}$, then the change of sign relating to this state, and again $W$:
 
 $$2\ket{\psi}\bra{\psi} - I = W\left(2\ket{0}\bra{0} - I\right)W^{-1}.$$
 
@@ -24,7 +24,7 @@ Take again the formula of module 0, $(x_2 \vee x_1) \wedge \neg x_0$, satisfied 
 
 $$P_1 = p\,(3 - 4p)^2 = \frac{3}{8} \cdot \left(\frac{3}{2}\right)^2 = \frac{27}{32} \approx 0.844.$$
 
-The program shows how a classical verification becomes an oracle. The value of the disjunction is calculated on an ancilla, used to change the sign and finally erased by repeating the same operations in the opposite order; without this erasure the ancilla would remain entangled with the register and the diffuser would have no effect.
+The program shows how a classical check becomes an oracle: the value of the disjunction is computed on an auxiliary qubit, used to change the sign and then erased by repeating the same operations in the opposite order, because otherwise the auxiliary would remain entangled with the register and the diffuser would have no effect.
 
 ```esempio vista=results
 // Looks for an assignment that satisfies the formula (x2 OR x1) AND NOT x0.
@@ -86,7 +86,7 @@ The three assignments that satisfy the formula, 010, 100 and 110, each have prob
 
 ## Certain success {#esatta}
 
-If $p$ is known, the last step can be corrected so that the final angle is exactly 90°, by suitably decreasing the initial probability or by replacing the changes of sign with smaller phases. The algorithm then becomes exact. In this way Brassard and Høyer made Simon’s algorithm deterministic, and the same technique applies to every quantum algorithm whose probability of success is known.
+If $p$ is known, the last step can be corrected so that the final angle is exactly 90°, by suitably decreasing the initial probability or by replacing the changes of sign with smaller phases, and the algorithm becomes exact. In this way Brassard and Høyer made Simon’s algorithm deterministic, and the same technique applies to every quantum algorithm whose probability of success is known.
 
 ## The estimation of the amplitude {#stima}
 
@@ -98,9 +98,9 @@ while with $T$ independent samples it would be $\sqrt{p(1-p)/T}$. To obtain one 
 
 ## The classical counterpart {#classico}
 
-The classical amplification of probability, met in module 0, consists in repetition. If an algorithm succeeds with probability $p$ and the success can be recognised, on average $1/p$ runs are needed; the quantum version requires $1/\sqrt{p}$. The difference has a structural reflection. The classical runs are independent, and can be interrupted and distributed among several machines, while the quantum iterations must follow one another in the same coherent state, so that the depth of the circuit grows in proportion to their number.
+The classical amplification of probability, introduced in module 0, consists in repetition: if an algorithm succeeds with probability $p$ and success can be recognised, $1/p$ runs are needed on average, against the $1/\sqrt{p}$ of the quantum version. The classical runs, however, are independent, and can be interrupted and distributed among several machines, while the quantum iterations must follow one another in the same coherent state, so that the depth of the circuit grows in proportion to their number.
 
-The generality of the method makes up for the modesty of the gain. The classical algorithms for satisfiability, which explore a tree of choices excluding the useless branches in advance, or start from a random assignment and correct it in small steps, have a probability of success per run much higher than $2^{-n}$. Amplification applies to those same algorithms, and halves their exponent. From the practical point of view the slowness of the gates protected from errors must however be taken into account: an advantage that is only quadratic is absorbed by the difference in speed between the two kinds of computer, unless the problem is large enough to require a very long computing time.
+The gain is limited, but the method applies under very general conditions. The classical algorithms for satisfiability, which explore a tree of choices excluding the useless branches in advance, or which start from a random assignment and correct it in small steps, have a probability of success per single run far greater than $2^{-n}$, and amplification, applied to those same algorithms, halves its exponent. From the practical point of view the slowness of the gates protected from errors must however be taken into account: an advantage that is only quadratic is absorbed by the difference in speed between the two kinds of computer, unless the problem is large enough to require a very long computing time.
 
 ## Exercise: Another formula {#altra_formula}
 

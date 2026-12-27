@@ -26,7 +26,7 @@ h q;
 
 ## Una decomposizione di Schmidt {#schmidt}
 
-Uno stato di due qubit si può sempre scrivere con due termini, scegliendo per ciascun qubit una base adatta. Il programma parte dallo stato $\frac{\sqrt{3}}{2}\ket{00} + \frac{1}{2}\ket{11}$, che ha già questa forma, lo nasconde ruotando i due qubit di angoli diversi, e lo ritrova con le rotazioni inverse. I coefficienti non sono cambiati, poiché nessuna operazione unitaria eseguita separatamente sui due qubit li può modificare.
+Uno stato di due qubit si può sempre scrivere con due termini, scegliendo per ciascun qubit una base adatta. Il programma parte dallo stato $\frac{\sqrt{3}}{2}\ket{00} + \frac{1}{2}\ket{11}$, che ha già questa forma, la rende irriconoscibile ruotando i due qubit di angoli diversi, e la ripristina con le rotazioni inverse. I coefficienti non sono cambiati, poiché nessuna operazione unitaria eseguita separatamente sui due qubit li può modificare.
 
 ```esempio vista=bonds
 // Nasconde una decomposizione di Schmidt con due rotazioni locali e la ritrova.

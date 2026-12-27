@@ -31,7 +31,7 @@ Il circuito si ricava osservando che la somma (2) è un prodotto. Scrivendo $y =
 
 $$\frac{1}{\sqrt{Q}} \bigotimes_{k} \left( \ket{0} + e^{2\pi i\, x 2^k / 2^n} \ket{1} \right).$$
 
-La fase del qubit relativo a $k$ dipende soltanto dalle ultime $n - k$ cifre di $x$, poiché le altre contribuiscono con giri interi. Per il qubit con $k = n - 1$ conta la sola cifra $x_0$, e la fase è 0 oppure $\pi$: la produce una porta H applicata al qubit che contiene $x_0$. Per ciascuno degli altri una porta H fornisce il contributo della cifra più significativa, e alcune **fasi controllate** aggiungono quelli delle cifre seguenti, con angoli $\pi/2$, $\pi/4$ e così via. Le cifre risultano nell’ordine inverso, e gli scambi finali le riordinano.
+La fase del qubit relativo a $k$ dipende soltanto dalle ultime $n - k$ cifre di $x$, poiché le altre contribuiscono con giri interi. Per il qubit con $k = n - 1$ conta la sola cifra $x_0$, e la fase è 0 oppure $\pi$: la produce una porta H applicata al qubit che contiene $x_0$. Per ciascuno degli altri una porta H fornisce il contributo della cifra più significativa, e alcune **fasi controllate** aggiungono quelli delle cifre seguenti, con angoli $\pi/2$, $\pi/4$ e così via. Le cifre risultano nell’ordine inverso, e gli scambi finali ripristinano quello corretto.
 
 ```esempio vista=amplitudes
 // Applica la trasformata di Fourier su due qubit all’ingresso 01.
@@ -62,7 +62,7 @@ Il circuito contiene $n$ porte H e $n(n-1)/2$ fasi controllate. Nel 1994 Don Cop
 
 ## La misura di una fase {#frequenza}
 
-La trasformata inversa compie il percorso opposto, e riconosce uno stato le cui fasi crescono con regolarità. Se le ampiezze di un registro hanno fase $2\pi\phi y$, con $\phi = m/2^n$ e $m$ intero, lo stato coincide con il secondo membro della (2) per $x = m$, e la QFT inversa lo riporta in $\ket{m}$. Una sola lettura fornisce allora il valore esatto di $\phi$.
+La trasformata inversa riconosce uno stato le cui fasi crescono con regolarità. Se le ampiezze di un registro hanno fase $2\pi\phi y$, con $\phi = m/2^n$ e $m$ intero, lo stato coincide con il secondo membro della (2) per $x = m$, e la QFT inversa lo riporta in $\ket{m}$, sicché una sola lettura fornisce il valore esatto di $\phi$.
 
 Su questa osservazione si fonda l’algoritmo di **stima della fase**, che Alexei Kitaev formulò nel 1995 e che riconduce a uno schema unico gran parte degli algoritmi di questo modulo. Gli autovalori di un operatore unitario sono numeri della forma $e^{2\pi i \phi}$; se si dispone di un autovettore e si applicano le potenze dell’operatore controllate da un registro, il ritorno di fase deposita nel registro proprio le fasi richieste, e la trasformata inversa ne estrae $\phi$. Il programma seguente si limita all’ultima parte: le fasi vengono preparate direttamente, con un avanzamento di 3/8 di giro.
 
@@ -110,7 +110,7 @@ Se $\phi$ non è un multiplo esatto di $2^{-n}$ la lettura fornisce con probabil
 
 ## Il corrispettivo classico {#classico}
 
-Il confronto fra $n^2$ porte quantistiche e $n 2^n$ operazioni classiche suggerisce un vantaggio esponenziale, che va però interpretato con cautela. La trasformata rapida restituisce l’elenco dei $2^n$ coefficienti; quella quantistica li conserva nelle ampiezze, e una misura ne rivela soltanto un indice, estratto con probabilità uguale al quadrato del modulo. Anche l’ingresso costituisce un ostacolo, perché il caricamento di $2^n$ dati arbitrari nelle ampiezze di un registro richiede in generale un numero di porte dello stesso ordine. La QFT non sostituisce quindi la trasformata rapida nell’elaborazione dei segnali. Essa è utile quando l’ingresso è prodotto da un circuito breve e il problema si risolve conoscendo la posizione dei massimi, e la ricerca di un periodo soddisfa entrambe le condizioni.
+Il confronto fra $n^2$ porte quantistiche e $n 2^n$ operazioni classiche sembra indicare un vantaggio esponenziale, che va però interpretato con cautela, perché la trasformata rapida restituisce l’elenco dei $2^n$ coefficienti, mentre quella quantistica li conserva nelle ampiezze, dalle quali una misura estrae soltanto un indice, con probabilità uguale al quadrato del modulo. Anche l’ingresso costituisce un ostacolo, giacché il caricamento di $2^n$ dati arbitrari nelle ampiezze di un registro richiede in generale un numero di porte dello stesso ordine. Per l’elaborazione dei segnali la trasformata rapida resta quindi insostituibile, e la QFT è utile quando l’ingresso è prodotto da un circuito breve e il problema si risolve conoscendo la posizione dei massimi, due condizioni che la ricerca di un periodo soddisfa.
 
 ## Esercizio: La trasformata dello zero {#qft_zero}
 

@@ -4,7 +4,7 @@ obiettivo: Ricavare i livelli dell’oscillatore con un procedimento algebrico, 
 simbolo: orologio
 fonti: M. Planck, Eine neue Strahlungshypothese, 1911 | R. S. Mulliken, The Band Spectrum of Boron Monoxide, 1924 | W. Heisenberg, Über quantentheoretische Umdeutung kinematischer und mechanischer Beziehungen, 1925 | E. Schrödinger, Quantisierung als Eigenwertproblem, Zweite Mitteilung, 1926 | E. Schrödinger, Der stetige Übergang von der Mikro- zur Makromechanik, 1926 | M. Born, P. Jordan, Elementare Quantenmechanik, 1930 | P. A. M. Dirac, The Principles of Quantum Mechanics, 1930 | R. J. Glauber, Coherent and Incoherent States of the Radiation Field, 1963 | J. M. Martinis, M. H. Devoret, J. Clarke, Energy-Level Quantization in the Zero-Voltage State of a Current-Biased Josephson Junction, 1985 | J. Koch e altri, Charge-Insensitive Qubit Design Derived from the Cooper Pair Box, 2007 | H. Kragh, Preludes to Dark Energy: Zero-Point Energy and Vacuum Speculations, 2011 | M. Rushka, J. K. Freericks, A Completely Algebraic Solution of the Simple Harmonic Oscillator, 2020 | R. Babbush, D. W. Berry, R. Kothari, R. D. Somma, N. Wiebe, Exponential Quantum Speedup in Simulating Coupled Classical Oscillators, 2023 | Halliday, Resnick, Walker, §§15.1–15.6, 31.1 | Zee, §IV.2 | Haroche, Raimond, §3.1
 ---
-L’oscillatore accompagna la teoria dei quanti fin dal principio. Max Planck ne suddivise l’energia in elementi nel 1900, per ricavare la formula della radiazione, e nel 1911, modificando il proprio ragionamento, trovò che un oscillatore conserva in media mezzo elemento anche allo zero assoluto. L’ipotesi parve a molti poco credibile, finché nel 1924 Robert Mulliken osservò che gli spettri di molecole uguali, composte di isotopi diversi, si accordano fra loro soltanto se i livelli della vibrazione sono contati a partire da un mezzo. L’anno successivo Werner Heisenberg ottenne i valori $(n + \frac{1}{2})h\nu$ nell’articolo da cui nacque la meccanica delle matrici, e nel 1926 Erwin Schrödinger li ritrovò con la propria equazione.
+L’oscillatore ebbe un ruolo nella teoria dei quanti fin dall’origine, poiché Max Planck ne suddivise l’energia in elementi nel 1900, per ricavare la formula della radiazione, e nel 1911, modificando il proprio ragionamento, trovò che un oscillatore conserva in media mezzo elemento anche allo zero assoluto. L’ipotesi parve a molti poco credibile, finché nel 1924 Robert Mulliken osservò che gli spettri di molecole uguali, composte di isotopi diversi, si accordano fra loro soltanto se i livelli della vibrazione sono contati a partire da un mezzo. L’anno successivo Werner Heisenberg ottenne i valori $(n + \frac{1}{2})h\nu$ nell’articolo da cui nacque la meccanica delle matrici, e nel 1926 Erwin Schrödinger li ritrovò con la propria equazione.
 
 Vi sono dunque due strade, e questa lezione segue la prima, nella forma algebrica che Max Born e Pascual Jordan, e poco dopo Paul Dirac, esposero nei loro trattati del 1930. Essa evita di risolvere un’equazione differenziale del secondo ordine e fa vedere che i livelli dipendono soltanto dal commutatore di posizione e quantità di moto. L’interesse per il calcolo quantistico è diretto: un circuito superconduttore è un oscillatore, e la condizione che permette di farne un qubit si comprende a partire dai suoi livelli.
 
@@ -28,11 +28,11 @@ Sia $\ket{n}$ un autovettore di $N$, di lunghezza 1, con autovalore $n$. Il nume
 
 $$a\ket{n} = \sqrt{n}\,\ket{n - 1}, \quad a^\dagger\ket{n} = \sqrt{n + 1}\,\ket{n + 1}.$$
 
-Applicando più volte $a$ si scende di un’unità per volta, e si arriverebbe a valori negativi, che sono esclusi. La discesa deve perciò incontrare un vettore che $a$ annulla, e questo accade soltanto se $n$ è un numero intero. La salita non ha termine. I livelli sono
+Applicando più volte $a$ si scende di un’unità per volta, e si arriverebbe a valori negativi, che sono esclusi. La discesa deve perciò incontrare un vettore che $a$ annulla, e questo accade soltanto se $n$ è un numero intero, mentre la salita non ha termine. I livelli sono
 
 $$E_n = \hbar\omega\left(n + \frac{1}{2}\right), \quad n = 0, 1, 2, \ldots$$
 
-L’operatore $a$ sottrae un quanto di energia, $a^\dagger$ lo aggiunge, e $N$ conta i quanti. Vengono chiamati operatori di **distruzione**, di **creazione** e **numero**. Le loro matrici hanno infinite righe, come richiede il teorema della lezione 5 di Algebra: in dimensione finita la prima delle (3) sarebbe impossibile.
+L’operatore $a$ sottrae un quanto di energia, $a^\dagger$ lo aggiunge, e $N$ conta i quanti, donde i nomi di operatori di **distruzione**, di **creazione** e **numero**. Le loro matrici hanno infinite righe, come richiede il teorema della lezione 5 di Algebra: in dimensione finita la prima delle (3) sarebbe impossibile.
 
 ## Le funzioni d’onda {#funzioni}
 
@@ -50,7 +50,7 @@ I livelli sono equidistanti, diversamente da quelli della buca, che si allontana
 
 ## Il moto {#moto}
 
-In uno stato stazionario nulla oscilla. Hendrik Lorentz fece notare a Schrödinger, nella primavera del 1926, che le sue funzioni non mostravano alcun movimento simile a quello classico, e la risposta fu un pacchetto che si muove nella parabola conservando la propria forma. Esso si costruisce chiedendo che $a$ si comporti come il numero complesso di cui ha preso il posto. Per ogni $\alpha$ complesso si cerchi un vettore tale che
+In uno stato stazionario nulla oscilla. Hendrik Lorentz fece notare a Schrödinger, nella primavera del 1926, che le sue funzioni non presentavano alcun movimento simile a quello classico, e la risposta fu un pacchetto che si muove nella parabola conservando la propria forma. Esso si costruisce chiedendo che $a$ si comporti come il numero complesso di cui ha preso il posto. Per ogni $\alpha$ complesso si cerchi un vettore tale che
 
 $$a\ket{\alpha} = \alpha\ket{\alpha}, \quad \ket{\alpha} = e^{-|\alpha|^2/2}\sum_{n = 0}^{\infty} \frac{\alpha^n}{\sqrt{n!}}\,\ket{n}.$$
 
@@ -66,7 +66,7 @@ Lo stato resta coerente, e il suo parametro ruota come la variabile classica. La
 Due pacchetti nella stessa parabola. Quello in blu ha la larghezza del livello inferiore, quello in ambra è inizialmente due volte più stretto.
 ```
 
-Schrödinger sperava che pacchetti di questo genere rappresentassero le particelle in ogni circostanza. Il risultato dipende invece dall’equidistanza dei livelli, per la quale tutte le fasi relative tornano al valore iniziale dopo un periodo, e nella maggior parte dei sistemi un pacchetto si disperde. Per la stessa ragione l’oscillatore è un orologio esatto. Il programma ne rappresenta i primi quattro livelli con due cifre binarie, prepara una sovrapposizione uniforme, lascia passare un quarto di periodo e lo rilegge con la trasformata di Fourier.
+Schrödinger sperava che pacchetti di questo genere rappresentassero le particelle in ogni circostanza. Il risultato dipende invece dall’equidistanza dei livelli, per la quale tutte le fasi relative tornano al valore iniziale dopo un periodo, e nella maggior parte dei sistemi un pacchetto si disperde. La stessa proprietà fa dell’oscillatore un orologio esatto, come si può verificare con un programma che ne rappresenta i primi quattro livelli con due cifre binarie, prepara una sovrapposizione uniforme, lascia passare un quarto di periodo e lo rilegge con la trasformata di Fourier.
 
 ```esempio vista=amplitudes
 // Usa quattro livelli di un oscillatore come orologio.
@@ -92,20 +92,20 @@ h n[1];
 01 1
 ```
 
-Il risultato è il tempo trascorso, in quarti di periodo. I quattro stati corrispondenti ai quattro quarti sono ortogonali, e una lettura li distingue con certezza.
+Il risultato è il tempo trascorso, in quarti di periodo, poiché i quattro stati corrispondenti ai quattro quarti sono ortogonali, e una lettura li distingue con certezza.
 
 L’esperimento permette di scegliere lo spostamento e la larghezza di un pacchetto, e mostra la distribuzione del numero dei quanti.
 
 ```esperimento nome=parabola
 ```
 
-## Un oscillatore imperfetto {#circuito}
+## L’oscillatore anarmonico e il transmon {#circuito}
 
 In un circuito composto di un condensatore e di un induttore l’energia è $Q^2/2C + \Phi^2/2L$, dove $Q$ è la carica e $\Phi$ il flusso magnetico. È la (1) con altri nomi, e la pulsazione è $1/\sqrt{LC}$. A 5 gigahertz un quanto vale 20,7 microelettronvolt, l’energia termica corrispondente a 0,24 kelvin; raffreddando il circuito a 20 millikelvin il numero medio dei quanti scende a $6 \cdot 10^{-6}$, e il circuito si trova nello stato inferiore.
 
 Per usarlo come qubit occorre limitarsi ai primi due livelli, e l’equidistanza lo impedisce. Un segnale oscillante alla pulsazione $\omega$ equivale a una forza esterna, che aggiunge ad $a$ un numero dipendente dal tempo. Lo stato resta allora un autovettore di $a$: a partire da $\ket{0}$ il segnale produce uno stato coerente, distribuito su molti livelli, e in nessun istante lo stato $\ket{1}$.
 
-Il rimedio consiste nel rendere diverse le distanze. Una giunzione Josephson sostituisce all’energia dell’induttore, proporzionale al quadrato di una variabile $\varphi$, l’espressione $-E_J\cos\varphi$. Per oscillazioni piccole la differenza è una correzione, calcolata nel secondo esercizio, e
+A questo inconveniente si rimedia rendendo diverse le distanze. Una giunzione Josephson sostituisce all’energia dell’induttore, proporzionale al quadrato di una variabile $\varphi$, l’espressione $-E_J\cos\varphi$. Per oscillazioni piccole la differenza è una correzione, calcolata nel secondo esercizio, e
 
 $$E_n - E_{n-1} \approx \sqrt{8E_JE_C} - nE_C,$$
 
@@ -166,7 +166,7 @@ La differenza fra il valore per $n$ e quello per $n - 1$ è $-nE_C$, e si ottien
 
 Con $E_J/h = 14$ e $E_C/h = 0{,}25$ gigahertz si ha $\sqrt{8 \cdot 14 \cdot 0{,}25} = 5{,}29$, e i primi due salti sono 5,04 e 4,79. Calcolando numericamente gli autovalori dell’hamiltoniana completa si trovano 5,03 e 4,74: l’approssimazione è buona per il primo, e sottostima leggermente la differenza fra i due.
 
-La formula rivela un compromesso. Aumentando $E_J$ il circuito diventa meno sensibile alle cariche estranee, che sono la causa principale di errore quando i due valori sono vicini, e la differenza relativa fra i salti, $E_C/\hbar\omega$, diminuisce come $\sqrt{E_C/8E_J}$. Koch e i suoi collaboratori osservarono che il primo effetto è esponenziale e il secondo segue una potenza, e che esiste perciò un ampio intervallo di valori convenienti.
+La scelta dei valori richiede un compromesso. Aumentando $E_J$ il circuito diventa meno sensibile alle cariche estranee, che sono la causa principale di errore quando i due valori sono vicini, ma la differenza relativa fra i salti, $E_C/\hbar\omega$, diminuisce come $\sqrt{E_C/8E_J}$. Koch e i suoi collaboratori osservarono che il primo effetto è esponenziale e il secondo segue una potenza, e che esiste perciò un ampio intervallo di valori convenienti.
 ```
 
 ## Problema: Un oscillatore a temperatura assegnata {#termico}

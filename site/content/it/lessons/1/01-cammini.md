@@ -5,17 +5,17 @@ simbolo: fenditure
 slide: 96
 fonti: M. Planck, Zur Theorie des Gesetzes der Energieverteilung im Normalspectrum, 1900 | M. Born, Zur Quantenmechanik der Stoßvorgänge, 1926 | C. Davisson, L. H. Germer, Diffraction of Electrons by a Crystal of Nickel, 1927 | P. G. Merli, G. F. Missiroli, G. Pozzi, On the Statistical Aspect of Electron Interference Phenomena, 1976 | Mermin, §1.6 | Haroche, Raimond, §2.2
 ---
-Il calcolo quantistico utilizza una regola per combinare le possibilità diversa da quella della teoria classica delle probabilità, e la regola fu imposta alla fisica dagli esperimenti prima che se ne immaginasse un impiego nel calcolo. Questa lezione ne ripercorre l’origine e la applica al caso più semplice, quello di un sistema che può seguire due cammini. Tutti gli algoritmi del corso ne sono, in ultima analisi, un’elaborazione.
+Il calcolo quantistico combina le possibilità secondo una regola diversa da quella della teoria classica delle probabilità, che gli esperimenti imposero alla fisica molto prima che se ne immaginasse un impiego nel calcolo. Questa lezione ne ripercorre l’origine e la applica al caso più semplice, quello di un sistema che può seguire due cammini, al quale si ricondurranno in seguito tutti gli algoritmi del corso.
 
 ## Dai quanti alle onde di probabilità {#storia}
 
-Nell’ottobre del 1900 Max Planck propose una formula corretta per lo spettro della radiazione emessa da un corpo caldo, e in dicembre riuscì a dedurla dividendo l’energia dei corpi che scambiano luce di frequenza $\nu$ in elementi di grandezza $h\nu$, dove $h$ è una costante di natura. Che cosa egli intendesse per tale divisione è discusso nella parte sulle origini, che ricostruisce l’intera vicenda. Cinque anni più tardi Albert Einstein attribuì una struttura discreta alla luce stessa, e spiegò in questo modo l’effetto fotoelettrico. La luce, che per tutto l’Ottocento era stata descritta come un’onda in base alle prove fornite dall’interferenza, si presentava ora anche come un insieme di corpuscoli.
+Nell’ottobre del 1900 Max Planck propose una formula corretta per lo spettro della radiazione emessa da un corpo caldo, e in dicembre riuscì a dedurla dividendo l’energia dei corpi che scambiano luce di frequenza $\nu$ in elementi di grandezza $h\nu$, dove $h$ è una costante di natura. Il significato che egli attribuiva a tale divisione è discusso nella parte sulle origini. Cinque anni più tardi Albert Einstein assegnò una struttura discreta alla luce stessa, e spiegò in questo modo l’effetto fotoelettrico. La luce, che per tutto l’Ottocento era stata descritta come un’onda in base alle prove fornite dall’interferenza, si presentava ora anche come un insieme di corpuscoli.
 
 Fra il 1923 e il 1924 Louis de Broglie estese l’ambiguità alla materia, proponendo di associare a ogni particella di quantità di moto $p$ una lunghezza d’onda
 
 $$\lambda = \frac{h}{p}.$$
 
-La conferma giunse nel 1927, quando Clinton Davisson e Lester Germer osservarono che gli elettroni riflessi da un cristallo di nichel si distribuiscono secondo le direzioni previste per la diffrazione di un’onda. Rimaneva da stabilire quale grandezza oscillasse. Erwin Schrödinger, che nel 1926 aveva scritto l’equazione di queste onde, le interpretò inizialmente come una distribuzione materiale di carica; nello stesso anno Max Born, studiando gli urti, riconobbe che l’intensità dell’onda in un punto determina la **probabilità** di trovarvi la particella. L’onda fu così intesa come uno strumento per calcolare probabilità, e il suo valore, un numero complesso, prese il nome di **ampiezza di probabilità**.
+La conferma giunse nel 1927, quando Clinton Davisson e Lester Germer osservarono che gli elettroni riflessi da un cristallo di nichel si distribuiscono secondo le direzioni previste per la diffrazione di un’onda. Quale grandezza oscillasse rimaneva tuttavia da stabilire. Erwin Schrödinger, che nel 1926 aveva scritto l’equazione di queste onde, le interpretò inizialmente come una distribuzione materiale di carica; nello stesso anno Max Born, studiando gli urti, riconobbe che l’intensità dell’onda in un punto determina la **probabilità** di trovarvi la particella. L’onda fu così intesa come uno strumento per calcolare probabilità, e il suo valore, un numero complesso, prese il nome di **ampiezza di probabilità**.
 
 Una verifica diretta di questa lettura richiede particelle inviate una alla volta. Nel 1974 Pier Giorgio Merli, Gian Franco Missiroli e Giulio Pozzi registrarono a Bologna, in un esperimento pubblicato due anni dopo, con un microscopio elettronico, l’arrivo di singoli elettroni che avevano attraversato un dispositivo equivalente a due fenditure: ciascuno lasciava un punto isolato, e le frange si formavano per accumulo.
 
@@ -25,11 +25,11 @@ Gli arrivi di singole particelle su uno schermo posto dietro due fenditure. Le p
 
 ## La regola delle ampiezze {#regola}
 
-Si consideri un evento che può realizzarsi in due modi. Se i due modi sono alternative classiche, di probabilità $p_1$ e $p_2$, la probabilità dell’evento è la loro somma. La teoria quantistica assegna invece a ciascun modo un’ampiezza complessa $A_1$ o $A_2$, e quando nessun elemento della situazione fisica permette di stabilire quale dei due si sia realizzato prescrive di sommare le ampiezze prima di calcolare il quadrato del modulo:
+Si consideri un evento che può realizzarsi in due modi. Se questi sono alternative classiche, di probabilità $p_1$ e $p_2$, la probabilità dell’evento è la loro somma. La teoria quantistica assegna invece a ciascun modo un’ampiezza complessa $A_1$ o $A_2$, e quando nessun elemento della situazione fisica permette di stabilire quale dei due si sia realizzato prescrive di sommare le ampiezze prima di calcolare il quadrato del modulo:
 
 $$P = |A_1 + A_2|^2 = |A_1|^2 + |A_2|^2 + 2\,|A_1|\,|A_2| \cos\varphi,$$
 
-dove $\varphi$ è la differenza fra gli argomenti dei due numeri complessi, detta **fase relativa**. I primi due termini riproducono il risultato classico. Il terzo, il **termine di interferenza**, può essere positivo o negativo, e nel secondo caso rende l’evento meno probabile di quanto sarebbe se uno dei due modi venisse impedito.
+dove $\varphi$ è la differenza fra gli argomenti dei due numeri complessi, detta **fase relativa**. I primi due termini riproducono il risultato classico, mentre il terzo, il **termine di interferenza**, può essere positivo o negativo, e nel secondo caso rende l’evento meno probabile di quanto sarebbe se uno dei due modi venisse impedito.
 
 ## Un interferometro {#interferometro}
 
@@ -73,7 +73,7 @@ c = measure q;
 1 1
 ```
 
-Il ritardo lascia invariata la probabilità di ciascun cammino, uguale a 1/2 prima e dopo la sua applicazione, eppure determina l’uscita. L’informazione contenuta nella fase diventa osservabile soltanto quando i cammini si ricongiungono.
+Il ritardo determina l’uscita pur lasciando invariata la probabilità di ciascun cammino, uguale a 1/2 prima e dopo la sua applicazione, giacché l’informazione contenuta nella fase diventa osservabile soltanto quando i cammini si ricongiungono.
 
 Con un ritardo di 90° i due contributi sono perpendicolari nel piano complesso, il termine di interferenza si annulla e le uscite tornano equiprobabili.
 

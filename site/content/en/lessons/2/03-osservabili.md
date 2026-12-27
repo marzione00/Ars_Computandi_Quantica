@@ -16,9 +16,9 @@ The eigenvalues are found by solving the equation $\det(A - aI) = 0$. For the ma
 
 ## Hermitian operators {#hermitiani}
 
-To physical quantities, called **observables**, correspond the operators equal to their own adjoint, $A^\dagger = A$, which take the name of Hermitian. Two properties justify their use.
+To physical quantities, called **observables**, correspond the operators equal to their own adjoint, $A^\dagger = A$, which are called Hermitian and whose use is justified by two properties.
 
-The first is that their eigenvalues are real, as the result of a measurement must be. If $A\ket{a} = a\ket{a}$ with $\ket{a}$ normalised, then $a = \bra{a}A\ket{a}$, and the conjugate of this number is $\bra{a}A^\dagger\ket{a} = \bra{a}A\ket{a} = a$. The second is that eigenvectors belonging to different eigenvalues are orthogonal: computing $\bra{b}A\ket{a}$ by letting $A$ act towards the right and then towards the left one obtains $a\braket{b}{a} = b\braket{b}{a}$, and if $a \neq b$ the inner product must vanish. The spectral theorem, proved in lesson 7 of Algebra, completes the picture, ensuring that the eigenvectors of a Hermitian operator form an orthonormal basis and that the operator can be written
+The first is that their eigenvalues are real, as the result of a measurement must be. If $A\ket{a} = a\ket{a}$ with $\ket{a}$ normalised, then $a = \bra{a}A\ket{a}$, and the conjugate of this number is $\bra{a}A^\dagger\ket{a} = \bra{a}A\ket{a} = a$. The second is that eigenvectors belonging to different eigenvalues are orthogonal: computing $\bra{b}A\ket{a}$ by letting $A$ act towards the right and then towards the left one obtains $a\braket{b}{a} = b\braket{b}{a}$, and if $a \neq b$ the inner product must vanish. The spectral theorem, proved in lesson 7 of Algebra, further ensures that the eigenvectors of a Hermitian operator form an orthonormal basis and that the operator can be written
 
 $$A = \sum_k a_k \ket{a_k}\bra{a_k}.$$
 
@@ -75,7 +75,7 @@ and the components of the spin are therefore incompatible. There are on the othe
 
 ## The classical counterpart {#classico}
 
-Eigenvalues and eigenvectors are important in the theory of probabilistic machines too. A distribution $p$ that remains unchanged under the action of a stochastic matrix, $Sp = p$, is an eigenvector with eigenvalue 1, and for the Markov chains whose states communicate with one another without periodicity it is unique and is reached whatever the initial distribution is. The second eigenvalue in order of magnitude establishes how fast the convergence is. On these facts rest the algorithms that explore very large sets by means of random walks and the ranking of web pages introduced by Google.
+Eigenvalues and eigenvectors also appear in the theory of probabilistic machines. A distribution $p$ that remains unchanged under the action of a stochastic matrix, $Sp = p$, is an eigenvector with eigenvalue 1, and for Markov chains whose states communicate with one another without periodicity it is unique and is reached whatever the initial distribution, at a rate set by the second eigenvalue in order of magnitude. On these facts rest the algorithms that explore very large sets by means of random walks and the ranking of web pages introduced by Google.
 
 Unitary matrices have eigenvalues of modulus 1, no component is damped, and an isolated quantum system does not converge towards an equilibrium. Its eigenvalues are phases, and determining them is the purpose of the phase estimation algorithm, which in module 5 will be the core of factoring.
 

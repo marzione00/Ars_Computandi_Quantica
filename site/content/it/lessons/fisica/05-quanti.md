@@ -8,7 +8,7 @@ Fra il 1905 e il 1925 la fisica operò senza una teoria unitaria. Le regole quan
 
 ## L’argomento di Einstein {#luce}
 
-Nel marzo del 1905 Einstein completò un articolo nel quale proponeva che la luce sia composta di quanti indipendenti. L’esposizione dei manuali fa derivare l’ipotesi dall’effetto fotoelettrico, che nell’originale compare fra le applicazioni. Il ragionamento muove dall’entropia. Alle frequenze alte vale la legge di Wien, e da essa Einstein ricavò come varia l’entropia di una radiazione di frequenza $\nu$ ed energia $E$ quando il volume che la contiene passa da $V_0$ a $V$:
+Nel marzo del 1905 Einstein completò un articolo nel quale proponeva che la luce sia composta di quanti indipendenti. L’esposizione dei manuali fa derivare l’ipotesi dall’effetto fotoelettrico, che nell’originale compare fra le applicazioni. Il ragionamento muove invece dall’entropia: alle frequenze alte vale la legge di Wien, e da essa Einstein ricavò come varia l’entropia di una radiazione di frequenza $\nu$ ed energia $E$ quando il volume che la contiene passa da $V_0$ a $V$:
 
 $$S - S_0 = k \ln \left(\frac{V}{V_0}\right)^{E/h\nu}.$$
 
@@ -16,7 +16,7 @@ In un gas di $n$ molecole indipendenti la stessa variazione è $k \ln (V/V_0)^n$
 
 Il titolo dichiara che si tratta di un punto di vista *euristico*. Einstein sapeva che i fenomeni di interferenza richiedono la teoria ondulatoria, e presentava l’ipotesi come una guida alla scoperta, valida per l’emissione e l’assorbimento, della quale mancava la conciliazione con il resto. Nel 1909 egli calcolò le fluttuazioni dell’energia di una cavità, e vi trovò la somma di due termini, uno proprio delle particelle e uno proprio delle onde. Ne concluse che la teoria futura avrebbe dovuto fondere le due descrizioni.
 
-## L’effetto fotoelettrico e la prudenza di Millikan {#fotoelettrico}
+## L’effetto fotoelettrico {#fotoelettrico}
 
 La luce che colpisce un metallo ne libera elettroni. Se ogni elettrone riceve l’energia di un solo quanto, e ne spende una quantità $W$ caratteristica del metallo per uscirne, l’energia massima con cui si allontana è
 
@@ -26,15 +26,15 @@ $$E_{max} = h\nu - W.$$
 L’energia massima degli elettroni liberati dal sodio e dallo zinco. L’energia di uscita dei due metalli, 2,3 e 4,3 elettronvolt, è arrotondata.
 ```
 
-La (2) era una previsione, dato che nel 1905 si conoscevano soltanto l’esistenza di una soglia e l’indipendenza dell’energia dall’intensità. La verifica richiese un decennio. Robert Millikan, che considerava l’ipotesi insostenibile perché contraria ai fatti accertati dell’interferenza, costruì un apparecchio nel quale la superficie del metallo veniva raschiata nel vuoto, e nel 1916 confermò la relazione lineare, ricavandone per $h$ il valore $6{,}57 \cdot 10^{-27}$ erg·s. Nello stesso articolo egli definì temeraria l’ipotesi dei quanti di luce e dichiarò che l’equazione, per quanto esatta, era priva di una teoria soddisfacente. Il premio Nobel attribuito a Einstein per il 1921 cita la scoperta della legge dell’effetto fotoelettrico, e tace sui quanti.
+La (2) era una previsione, dato che nel 1905 si conoscevano soltanto l’esistenza di una soglia e l’indipendenza dell’energia dall’intensità. La verifica richiese un decennio, e fu opera di Robert Millikan, il quale, benché considerasse l’ipotesi insostenibile perché contraria ai fatti accertati dell’interferenza, costruì un apparecchio nel quale la superficie del metallo veniva raschiata nel vuoto, e nel 1916 confermò la relazione lineare, ricavandone per $h$ il valore $6{,}57 \cdot 10^{-27}$ erg·s. Nello stesso articolo egli definì temeraria l’ipotesi dei quanti di luce e dichiarò che l’equazione, per quanto esatta, era priva di una teoria soddisfacente. Anche la motivazione del premio Nobel attribuito a Einstein per il 1921 cita la scoperta della legge dell’effetto fotoelettrico, e omette ogni riferimento ai quanti.
 
-L’atteggiamento di Millikan è talvolta raccontato come un caso di ostinazione. Dal punto di vista logico esso era corretto: la conferma di una conseguenza non dimostra la premessa, e una premessa in contrasto con un secolo di ottica meritava cautela. Quasi tutti i fisici ne condividevano il giudizio, Planck e Bohr compresi. L’episodio documenta la distinzione fra una legge, che collega grandezze misurabili, e l’interpretazione da cui essa è stata ricavata.
+L’atteggiamento di Millikan, talvolta raccontato come un caso di ostinazione, era corretto dal punto di vista logico: la conferma di una conseguenza non dimostra la premessa, e una premessa in contrasto con un secolo di ottica meritava cautela. Quasi tutti i fisici ne condividevano il giudizio, Planck e Bohr compresi. L’episodio documenta la distinzione fra una legge, che collega grandezze misurabili, e l’interpretazione da cui essa è stata ricavata.
 
 ## L’atomo di Bohr {#bohr}
 
 Nel 1909 Hans Geiger ed Ernest Marsden osservarono che alcune particelle α, dirette contro una lamina d’oro, tornavano indietro. Ernest Rutherford ne dedusse nel 1911 che al centro dell’atomo una carica elettrica intensa è concentrata in un volume piccolissimo, e ne lasciò indeterminato il segno, dal quale le sue conclusioni non dipendevano. Il modello assunse negli anni immediatamente successivi la forma divenuta abituale, con un nucleo positivo che contiene quasi tutta la massa e gli elettroni disposti attorno a esso, ed era in conflitto con l’elettromagnetismo. Una carica in moto su un’orbita irradia energia, e l’elettrone sarebbe dovuto cadere sul nucleo in un tempo dell’ordine di $10^{-11}$ secondi.
 
-Un secondo insieme di dati attendeva da tempo una spiegazione. Gli atomi emettono luce soltanto a certe frequenze, e nel 1885 Johann Balmer, insegnante a Basilea, aveva racchiuso le righe visibili dell’idrogeno in una formula che si può scrivere
+Anche gli spettri atomici erano da tempo privi di spiegazione. Gli atomi emettono luce soltanto a certe frequenze, e nel 1885 Johann Balmer, insegnante a Basilea, aveva espresso le righe visibili dell’idrogeno con una formula che si può scrivere
 
 $$\nu = R c \left(\frac{1}{2^2} - \frac{1}{n^2}\right), \quad n = 3, 4, 5, \ldots$$
 
@@ -48,17 +48,17 @@ con $m$ ed $e$ massa e carica dell’elettrone. La costante di Balmer risulta es
 Le differenze di energia fra i livelli sono in proporzione. La lunghezza d’onda è calcolata dalla (4).
 ```
 
-La seconda ipotesi rompeva con la tradizione in modo più grave della prima. Nella fisica classica la frequenza della luce emessa è quella con cui la carica si muove; per Bohr essa dipende dallo stato di partenza e da quello di arrivo, e il passaggio fra i due rimane privo di descrizione. Rutherford gli obiettò che l’elettrone sembrava dover conoscere in anticipo dove si sarebbe fermato. Il modello assegnava una causa allo spettro nel suo insieme, e rinunciava ad assegnarne una al singolo evento.
+La seconda ipotesi rompeva con la tradizione in modo più grave della prima. Nella fisica classica la frequenza della luce emessa è quella con cui la carica si muove; per Bohr essa dipende dallo stato di partenza e da quello di arrivo, e il passaggio fra i due rimane privo di descrizione. Rutherford gli obiettò che l’elettrone sembrava dover conoscere in anticipo dove si sarebbe fermato. Il modello spiegava dunque lo spettro nel suo insieme, ma non assegnava alcuna causa al singolo evento.
 
-## Una teoria incoerente e il suo successo {#programma}
+## L’incoerenza del modello di Bohr {#programma}
 
 Bohr impiegava l’elettromagnetismo per calcolare l’attrazione del nucleo, e lo sospendeva quando prevedeva l’irraggiamento. La guida nella scelta gli fu fornita da un confronto con il moto classico, che si comincia a intravedere per i numeri $n$ elevati. La frequenza del passaggio da $n$ a $n-1$ e quella del moto orbitale, che per valori piccoli di $n$ sono diverse, si avvicinano al crescere di $n$: il loro rapporto vale 3 per $n = 2$, circa 1,17 per $n = 10$ e 1,015 per $n = 100$. Nel 1920 Bohr chiamò **principio di corrispondenza** un enunciato più forte: a ogni passaggio consentito fra due stati corrisponde una componente armonica del moto classico, anche quando i numeri $n$ sono piccoli. Se ne ricava quali passaggi siano possibili, e si può stimare l’intensità delle righe. L’accordo per $n$ elevato era ai suoi occhi una conseguenza, ed egli respinse la lettura, divenuta poi abituale nei manuali, che riduce il principio al limite classico della teoria.
 
-Il filosofo Imre Lakatos ha discusso questo caso nel 1970. Una teoria contraddittoria, giudicata secondo la logica, dovrebbe essere respinta; Lakatos propose di valutare le teorie in successione, come tappe di un **programma di ricerca** dotato di un nucleo di ipotesi protette e di una cintura di assunzioni modificabili. Un programma è progressivo se le sue modifiche conducono a previsioni nuove, e parte di queste viene confermata. Il modello di Bohr lo fu in misura notevole. Alcune righe attribuite all’idrogeno furono riassegnate da Bohr all’elio privo di un elettrone, e l’esperimento gli diede ragione; allo spettroscopista Alfred Fowler, che aveva rilevato una discrepanza di quattro parti su diecimila, egli rispose considerando il moto del nucleo, e l’accordo si ristabilì. L’incoerenza era tollerata come un problema da risolvere, e il programma procedeva senza attendere la soluzione.
+Il caso è stato discusso nel 1970 dal filosofo Imre Lakatos. Una teoria contraddittoria, giudicata secondo la logica, dovrebbe essere respinta; Lakatos propose invece di valutare le teorie in successione, come tappe di un **programma di ricerca** dotato di un nucleo di ipotesi protette e di una cintura di assunzioni modificabili. Un programma è progressivo se le sue modifiche conducono a previsioni nuove, e parte di queste viene confermata, condizione che il modello di Bohr soddisfaceva pienamente. Alcune righe attribuite all’idrogeno furono riassegnate da Bohr all’elio privo di un elettrone, e l’esperimento gli diede ragione; allo spettroscopista Alfred Fowler, che aveva rilevato una discrepanza di quattro parti su diecimila, egli rispose considerando il moto del nucleo, e l’accordo si ristabilì. L’incoerenza era tollerata come un problema da risolvere, e il programma procedeva senza attendere la soluzione.
 
-A partire dal 1922 il bilancio mutò. L’atomo di elio, l’azione dei campi magnetici sulle righe e la molecola di idrogeno ionizzata resistevano a ogni adattamento, e le nuove regole venivano introdotte caso per caso. Nella terminologia di Lakatos il programma era divenuto regressivo. Il giudizio era condiviso da molti dei protagonisti, e spiega la disponibilità ad accogliere una riforma radicale nel 1925.
+A partire dal 1922 le difficoltà prevalsero sui successi. L’atomo di elio, l’azione dei campi magnetici sulle righe e la molecola di idrogeno ionizzata resistevano a ogni adattamento, le nuove regole venivano introdotte caso per caso, e il programma era divenuto, nella terminologia di Lakatos, regressivo. Molti fra coloro che vi lavoravano erano della stessa opinione, il che spiega la disponibilità ad accogliere una riforma radicale nel 1925.
 
-## La prova di Compton e l’ultima resistenza {#compton}
+## L’effetto Compton e la conservazione dell’energia {#compton}
 
 Nel 1923 Arthur Compton trovò che i raggi X diffusi dalla materia aumentano la propria lunghezza d’onda, e spiegò il fenomeno come l’urto fra un quanto e un elettrone quasi libero. Al quanto spetta, oltre all’energia $h\nu$, la quantità di moto $h\nu/c$. Imponendo la conservazione di entrambe, l’aumento per una deviazione di angolo $\theta$ è
 
@@ -68,30 +68,30 @@ $$\Delta\lambda = \frac{h}{m c}\,(1 - \cos\theta).$$
 L’aumento della lunghezza d’onda in funzione dell’angolo, calcolato dalla (5). Il fattore h/mc vale 2,43 picometri.
 ```
 
-Bohr era disposto a rinunciare alla conservazione dell’energia piuttosto che alla continuità della luce. In un articolo del 1924, scritto con Hendrik Kramers e John Slater, propose che le leggi di conservazione valgano soltanto in media su molti eventi, e che l’emissione di un elettrone di rinculo e quella del raggio diffuso siano fatti indipendenti, ciascuno con la propria probabilità. L’ipotesi aveva il pregio di essere controllabile. Walther Bothe e Hans Geiger collegarono due contatori in modo da registrare gli eventi simultanei, e nell’aprile del 1925 riferirono che i due fatti coincidono molto più spesso di quanto il caso consenta. Compton e Alfred Simon giunsero alla stessa conclusione fotografando le tracce. Bohr riconobbe la sconfitta della teoria, e la conservazione dell’energia nei singoli processi non fu più messa in dubbio.
+Bohr era disposto a rinunciare alla conservazione dell’energia piuttosto che alla continuità della luce. In un articolo del 1924, scritto con Hendrik Kramers e John Slater, propose che le leggi di conservazione valgano soltanto in media su molti eventi, e che l’emissione di un elettrone di rinculo e quella del raggio diffuso siano fatti indipendenti, ciascuno con la propria probabilità. L’ipotesi si poteva controllare, e il controllo fu eseguito da Walther Bothe e Hans Geiger, i quali collegarono due contatori in modo da registrare gli eventi simultanei e riferirono, nell’aprile del 1925, che i due fatti coincidono molto più spesso di quanto il caso consenta; Compton e Alfred Simon giunsero alla stessa conclusione fotografando le tracce. Bohr riconobbe che la teoria era confutata, e la conservazione dell’energia nei singoli processi non fu più messa in dubbio.
 
-L’episodio merita attenzione per ciò che ne sopravvisse. L’idea di un’onda che determina soltanto probabilità ricomparve l’anno seguente, in forma diversa, nell’interpretazione di Born, e la tecnica delle coincidenze è quella con cui oggi si verificano le correlazioni fra fotoni entangled.
+Due elementi della teoria abbandonata furono tuttavia conservati: l’idea di un’onda che determina soltanto probabilità ricomparve l’anno seguente, in forma diversa, nell’interpretazione di Born, e la tecnica delle coincidenze è quella con cui oggi si verificano le correlazioni fra fotoni entangled.
 
 ## L’onda della materia {#materia}
 
-Louis de Broglie rovesciò nel 1923 la direzione dell’analogia. Se alla luce, descritta da un’onda, vanno attribuite energia e quantità di moto come a una particella, alla particella potrebbe spettare un’onda, di lunghezza
+Nel 1923 Louis de Broglie applicò l’analogia in senso inverso. Se alla luce, descritta da un’onda, vanno attribuite energia e quantità di moto come a una particella, alla particella potrebbe spettare un’onda, di lunghezza
 
 $$\lambda = \frac{h}{p}.$$
 
-La condizione di Bohr acquistava un significato. Un’onda che si richiude su sé stessa lungo un’orbita di raggio $r$ si conserva soltanto se la circonferenza contiene un numero intero di lunghezze d’onda, $2\pi r = n\lambda$; sostituendo la (6) si trova che il momento angolare $rp$ è uguale a $nh/2\pi$. Il numero intero, imposto da Bohr come postulato, risultava dalla stessa ragione per cui una corda fissata agli estremi emette soltanto certe note. De Broglie osservava inoltre che le leggi dell’ottica dei raggi e quelle della meccanica, che Hamilton aveva scritto nella medesima forma, sarebbero due casi limite di una teoria ondulatoria. La tesi, discussa nel novembre del 1924, fu inviata da Paul Langevin a Einstein, il cui giudizio favorevole ne assicurò la diffusione. La conferma sperimentale giunse nel 1927 ed è riferita nel modulo 1.
+La condizione di Bohr riceveva così una giustificazione, perché un’onda che si richiude su sé stessa lungo un’orbita di raggio $r$ si conserva soltanto se la circonferenza contiene un numero intero di lunghezze d’onda, $2\pi r = n\lambda$; sostituendo la (6) si trova che il momento angolare $rp$ è uguale a $nh/2\pi$. Il numero intero, imposto da Bohr come postulato, risultava dalla stessa ragione per cui una corda fissata agli estremi emette soltanto certe note. De Broglie osservava inoltre che le leggi dell’ottica dei raggi e quelle della meccanica, che Hamilton aveva scritto nella medesima forma, sarebbero due casi limite di una teoria ondulatoria. La tesi, discussa nel novembre del 1924, fu inviata da Paul Langevin a Einstein, il cui giudizio favorevole ne assicurò la diffusione. La conferma sperimentale giunse nel 1927 ed è riferita nel modulo 1.
 
 ## Il corrispettivo classico {#classico}
 
 Un circuito digitale opera su tensioni continue e le interpreta come 0 e 1. La discretezza vi è introdotta dal progettista, che stabilisce due intervalli separati da una zona proibita e costruisce porte capaci di riportare ogni tensione al centro del proprio intervallo. Il ripristino dissipa energia, ed è il motivo per cui un segnale digitale attraversa miliardi di porte senza degradarsi, mentre uno analogico accumula errori.
 
-Nell’atomo la discretezza è una conseguenza della legge, e i livelli sono gli stessi in tutti gli atomi della stessa specie. Da ciò dipende la definizione del secondo adottata nel 1967, che conta 9 192 631 770 oscillazioni della radiazione corrispondente a un passaggio fra due livelli del cesio: nessun oggetto fabbricato possiede una riproducibilità paragonabile. Un qubit sembra riunire i vantaggi dei due casi, poiché i suoi livelli di base sono discreti. Il confronto ha però un limite preciso. Discreti sono gli esiti della misura e le energie, mentre le ampiezze di una sovrapposizione variano con continuità, e un piccolo errore su di esse non viene corretto da alcuna soglia. La correzione degli errori quantistici, esposta nel modulo 7, ristabilisce la discretezza misurando soltanto i controlli di parità, e assolve per lo stato quantistico la funzione che la zona proibita svolge per il bit.
+Nell’atomo la discretezza è una conseguenza della legge, e i livelli sono gli stessi in tutti gli atomi della stessa specie. Da ciò dipende la definizione del secondo adottata nel 1967, che conta 9 192 631 770 oscillazioni della radiazione corrispondente a un passaggio fra due livelli del cesio: nessun oggetto fabbricato possiede una riproducibilità paragonabile. Un qubit sembra riunire i vantaggi dei due casi, poiché i suoi livelli di base sono discreti; discreti sono però soltanto gli esiti della misura e le energie, mentre le ampiezze di una sovrapposizione variano con continuità, e un piccolo errore su di esse non viene corretto da alcuna soglia. La correzione degli errori quantistici, esposta nel modulo 7, ristabilisce la discretezza misurando soltanto i controlli di parità, e assolve per lo stato quantistico la funzione che la zona proibita svolge per il bit.
 
 ## Domanda: Il giudizio di Millikan {#millikan}
 
 Millikan verificò l’equazione di Einstein e ne respinse l’ipotesi. Si dica se la sua posizione fosse coerente, e che cosa avrebbe dovuto indurlo a modificarla.
 
 ```risposta
-La posizione era coerente. Un’equazione può essere vera anche quando il ragionamento da cui proviene è falso, e la formula di Planck ne costituiva un precedente recente. L’ipotesi dei quanti era inoltre in conflitto con l’interferenza, che nessuno era in grado di spiegare con particelle indipendenti.
+La posizione era coerente, dal momento che un’equazione può essere vera anche quando il ragionamento da cui proviene è falso, e la formula di Planck ne costituiva un precedente recente. L’ipotesi dei quanti era inoltre in conflitto con l’interferenza, che nessuno era in grado di spiegare con particelle indipendenti.
 
 A modificarla poteva contribuire una prova che mostrasse un aspetto del quanto diverso dall’energia, e indipendente dalla materia che la riceve. L’effetto Compton la fornì, poiché attribuisce al quanto una quantità di moto e ne segue l’urto nei singoli eventi. L’esperimento di Bothe e Geiger escluse l’ultima alternativa coerente.
 
@@ -115,7 +115,7 @@ Contro Lakatos si può obiettare che la distinzione diventa netta soltanto a vic
 Rutherford osservò che nel modello di Bohr l’elettrone deve sapere a quale livello arriverà per emettere la frequenza corretta. Si spieghi la difficoltà e si indichi che cosa la meccanica quantistica successiva abbia cambiato.
 
 ```risposta
-La frequenza dipende dalla differenza fra energia iniziale e finale. Se l’emissione cominciasse mentre l’elettrone lascia il primo livello, la frequenza sarebbe determinata da un fatto ancora futuro. L’obiezione presuppone un processo distribuito nel tempo, con un inizio e una fine, e Bohr rispondeva rinunciando a descriverlo.
+La frequenza dipende dalla differenza fra energia iniziale e finale. Se l’emissione cominciasse mentre l’elettrone lascia il primo livello, la frequenza sarebbe determinata da un fatto ancora futuro. L’obiezione presuppone un processo distribuito nel tempo, con un inizio e una fine, del quale Bohr dichiarava impossibile la descrizione.
 
 Nella teoria successiva l’atomo e il campo formano un unico sistema, il cui stato evolve con continuità in una sovrapposizione di due termini: atomo eccitato e assenza di luce, atomo nel livello inferiore e luce emessa. La frequenza risulta dall’intera evoluzione, e ha un’indeterminazione legata alla durata del processo.
 

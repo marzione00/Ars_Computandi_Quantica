@@ -42,7 +42,7 @@ Disponendo le quattro ampiezze in una tabella $\psi_{ij}$, con $i$ valore del pr
 
 $$\psi_{00}\,\psi_{11} - \psi_{01}\,\psi_{10} = a_0 b_0 a_1 b_1 - a_0 b_1 a_1 b_0 = 0.$$
 
-Vale anche il viceversa, perché una matrice $2 \times 2$ con determinante nullo ha righe proporzionali; per sistemi di dimensione qualsiasi il criterio diventa la decomposizione di Schmidt, esposta nella lezione 9 di Algebra. Gli stati che non soddisfano la condizione si dicono **entangled**, e l’esempio fondamentale è la coppia di Bell
+Vale anche il viceversa, perché una matrice $2 \times 2$ con determinante nullo ha righe proporzionali; per sistemi di dimensione qualsiasi il criterio diventa la decomposizione di Schmidt, esposta nella lezione 9 di Algebra. Gli stati che non soddisfano la condizione si dicono **entangled**, e il caso di riferimento per tutto il corso è la coppia di Bell
 
 $$\ket{\Phi^+} = \frac{\ket{00} + \ket{11}}{\sqrt{2}},$$
 
@@ -71,7 +71,7 @@ cx a, b;
 11 1/2
 ```
 
-La scheda **Legami** misura l’entropia di ciascun qubit, che dopo la CNOT vale 1 bit, il massimo, mentre quella della coppia è nulla. Nella teoria classica l’entropia di un insieme non può essere inferiore a quella di una sua parte; qui si conosce perfettamente lo stato complessivo e si ignora del tutto quello dei componenti.
+La scheda **Legami** misura l’entropia di ciascun qubit, che dopo la CNOT vale 1 bit, il massimo, mentre quella della coppia è nulla. Nella teoria classica l’entropia di un insieme non può essere inferiore a quella di una sua parte, mentre in questo caso una conoscenza completa dello stato complessivo si accompagna alla massima incertezza sullo stato dei componenti.
 
 ## Correlazioni in basi diverse {#correlazione}
 
@@ -145,7 +145,7 @@ Gli esperimenti, condotti da Clauser, da Alain Aspect nel 1982 e in seguito con 
 
 ## Il corrispettivo classico {#classico}
 
-La (4) ammette una lettura informatica, come limite alle prestazioni di due giocatori che cooperano senza comunicare. Un arbitro invia a ciascuno un bit casuale, $x$ e $y$, e i due vincono se le risposte $a$ e $b$ soddisfano $a \oplus b = x \wedge y$. Ogni strategia classica vince al più in tre casi su quattro, e il risultato si ottiene rispondendo sempre 0; condividendo una coppia di Bell e scegliendo le misure appena descritte si raggiunge la probabilità $\cos^2(\pi/8) \approx 0{,}854$. Il gioco è uno dei pochi casi in cui un vantaggio quantistico è dimostrato senza ipotesi di complessità, ed è utilizzato per certificare dispositivi crittografici e generatori di numeri casuali di cui non si conosce il funzionamento interno.
+La (4) ammette una lettura informatica, come limite alle prestazioni di due giocatori che cooperano senza comunicare. Un arbitro invia a ciascuno un bit casuale, $x$ e $y$, e i due vincono se le risposte $a$ e $b$ soddisfano $a \oplus b = x \wedge y$. Ogni strategia classica vince al più in tre casi su quattro, e il risultato si ottiene rispondendo sempre 0; condividendo una coppia di Bell e scegliendo le misure appena descritte si raggiunge la probabilità $\cos^2(\pi/8) \approx 0{,}854$. È uno dei pochi casi in cui un vantaggio quantistico è dimostrato senza ipotesi di complessità, e se ne fa uso per certificare dispositivi crittografici e generatori di numeri casuali di cui non si conosce il funzionamento interno.
 
 ## Esercizio: L’altra parità {#parita}
 

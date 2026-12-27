@@ -4,17 +4,17 @@ obiettivo: Trasferire ai bit sistemi, basi e ortogonalità, e riconoscervi lo st
 simbolo: codici
 fonti: G. Boole, An Investigation of the Laws of Thought, 1854 | C. E. Shannon, A Symbolic Analysis of Relay and Switching Circuits, 1938 | R. W. Hamming, Error Detecting and Error Correcting Codes, 1950 | E. R. Berlekamp, R. J. McEliece, H. C. A. van Tilborg, On the Inherent Intractability of Certain Coding Problems, 1978 | D. Gottesman, The Heisenberg Representation of Quantum Computers, 1998 | A. Blum, A. Kalai, H. Wasserman, Noise-Tolerant Learning, the Parity Problem, and the Statistical Query Model, 2003 | K. N. Patel, I. L. Markov, J. P. Hayes, Efficient Synthesis of Linear Reversible Circuits, 2003 | S. Aaronson, D. Gottesman, Improved Simulation of Stabilizer Circuits, 2004 | J. F. Grcar, How Ordinary Elimination Became Gaussian Elimination, 2011 | Lay, §§1.1, 1.2, 1.5, 4.2, 4.6 | Mermin, §§2.5, 5.6
 ---
-Il metodo di eliminazione con cui si risolvono i sistemi di equazioni è molto più antico del nome che porta. Un testo cinese compilato circa duemila anni fa lo applica a problemi con tre, quattro e cinque incognite; in Europa lo descrisse Isaac Newton, e Gauss, che ne perfezionò la notazione per i propri calcoli astronomici, lo considerava un procedimento comune. In tutti questi casi i coefficienti sono numeri ordinari. L’algebra dei soli valori 0 e 1 nacque per altra via, con le leggi del pensiero di George Boole, nel 1854, e trovò un impiego tecnico nella tesi di Claude Shannon sui circuiti a relè, presentata nel 1937.
+Il metodo di eliminazione con cui si risolvono i sistemi di equazioni è molto più antico del nome che porta. Un testo cinese compilato circa duemila anni fa lo applica a problemi con tre, quattro e cinque incognite; in Europa lo descrisse Isaac Newton, e Gauss, che ne perfezionò la notazione per i propri calcoli astronomici, lo considerava un procedimento comune, sempre applicato a coefficienti che sono numeri ordinari. L’algebra dei soli valori 0 e 1 nacque per altra via, con le leggi del pensiero di George Boole, nel 1854, e trovò un impiego tecnico nella tesi di Claude Shannon sui circuiti a relè, presentata nel 1937.
 
-L’incontro fra le due tradizioni si deve in larga parte alla teoria dei codici, inaugurata da Richard Hamming nel 1950. Un codice lineare è lo spazio delle soluzioni di un sistema di equazioni sui bit, e gli errori si individuano con un prodotto di matrici. Gli stessi strumenti concludono l’algoritmo di Simon, descrivono i circuiti di porte CNOT e permettono di simulare una classe notevole di circuiti quantistici. La lezione li espone, e indica il punto in cui la facilità dell’algebra lineare si interrompe.
+L’incontro fra le due tradizioni si deve in larga parte alla teoria dei codici, inaugurata da Richard Hamming nel 1950. Un codice lineare è lo spazio delle soluzioni di un sistema di equazioni sui bit, e gli errori si individuano con un prodotto di matrici. Con gli stessi strumenti si conclude l’algoritmo di Simon, si descrivono i circuiti di porte CNOT e si simula un’ampia classe di circuiti quantistici. La lezione li espone, e indica il punto in cui la facilità dell’algebra lineare si interrompe.
 
-## Due numeri soltanto {#campo}
+## Il campo con due elementi {#campo}
 
 Con le operazioni modulo 2 l’insieme $\{0, 1\}$ ha una somma, lo XOR, e un prodotto, l’operazione AND. L’unico elemento diverso da zero è inverso di sé stesso, sicché valgono tutte le regole dell’aritmetica, compresa la divisione: si tratta di un **campo**, indicato con $\mathbb{F}_2$. La particolarità è che $1 + 1 = 0$, e sottrarre equivale a sommare.
 
 Le definizioni della lezione 2 si applicano senza modifiche. Le stringhe di $n$ bit formano uno spazio vettoriale di dimensione $n$, con lo XOR come somma. Un insieme di stringhe è un sottospazio se contiene la somma di ogni coppia dei suoi elementi. Se una sua base ha $k$ vettori, ogni elemento si scrive in un solo modo come somma di alcuni di essi, e scegliere quali equivale a scegliere $k$ bit. Un sottospazio di dimensione $k$ contiene quindi esattamente $2^k$ elementi.
 
-La finitezza porta due vantaggi. Le dimensioni si calcolano contando, e gli arrotondamenti, che nei calcoli con i numeri reali rendono incerta la distinzione fra vettori dipendenti e quasi dipendenti, sono assenti.
+Dalla finitezza dello spazio derivano due vantaggi: le dimensioni si calcolano contando, e gli arrotondamenti, che nei calcoli con i numeri reali rendono incerta la distinzione fra vettori dipendenti e quasi dipendenti, sono assenti.
 
 ## L’eliminazione {#eliminazione}
 
@@ -26,7 +26,7 @@ $$\pmatrix{1 & 1 & 0 & 1 \\ 1 & 0 & 1 & 1 \\ 0 & 1 & 1 & 1 \\ 1 & 0 & 1 & 0}x = 
 Le equazioni (1), una per riga; l’ultima colonna, separata, contiene i termini noti. In ambra i coefficienti scelti per eliminare gli altri.
 ```
 
-L’ultima riga si annulla, e le equazioni indipendenti sono tre. Il loro numero $r$ si chiama **rango**. Le incognite prive di un coefficiente scelto, qui la terza, si possono fissare ad arbitrio, e il sistema ha $2^{n-r}$ soluzioni: 1101 e 0011. Se una riga nulla avesse il termine noto uguale a 1 non ve ne sarebbe alcuna.
+L’ultima riga si annulla, e le equazioni indipendenti sono tre, numero $r$ che si chiama **rango** del sistema. Le incognite prive di un coefficiente scelto, qui la terza, si possono fissare ad arbitrio, e il sistema ha $2^{n-r}$ soluzioni: 1101 e 0011. Se una riga nulla avesse il termine noto uguale a 1 non ve ne sarebbe alcuna.
 
 Con $n$ equazioni il procedimento richiede al più $n^3$ operazioni sui bit, e poiché un processore somma 64 bit alla volta un sistema con mille incognite si risolve con una quindicina di milioni di istruzioni.
 
@@ -89,7 +89,7 @@ Un **codice lineare** è un sottospazio $C$ di $\mathbb{F}_2^n$, definito dalle 
 
 $$H(x + e) = He,$$
 
-la **sindrome**, che dipende dall’errore e ignora il messaggio. Il codice di Hamming con $n = 7$ ha per colonne della matrice $H$ i numeri da 1 a 7 scritti in base due: un errore in posizione $j$ produce come sindrome la colonna $j$, cioè la posizione stessa.
+la **sindrome**, che dipende soltanto dall’errore ed è la stessa per ogni messaggio. Il codice di Hamming con $n = 7$ ha per colonne della matrice $H$ i numeri da 1 a 7 scritti in base due: un errore in posizione $j$ produce come sindrome la colonna $j$, cioè la posizione stessa.
 
 La capacità di correggere dipende dalla **distanza**, il minimo numero di posizioni in cui due parole differiscono. Se la distanza è 3, le stringhe che si ottengono da parole diverse alterando un solo bit sono tutte distinte, e ogni errore singolo si corregge ritornando alla parola più vicina.
 
@@ -111,9 +111,9 @@ Ketan Patel, Igor Markov e John Hayes trovarono nel 2003 un metodo che raggiunge
 
 ## Il corrispettivo classico {#classico}
 
-Molti circuiti quantistici si riducono interamente a questa algebra. Le porte H, S e CNOT trasformano ogni prodotto delle matrici $X$, $Y$ e $Z$ in un altro prodotto dello stesso tipo, e un prodotto su $n$ qubit si descrive con $2n$ bit e un segno. Lo stato si può seguire aggiornando $n$ righe di bit, e il teorema di Gottesman e Knill ne conclude che questi circuiti si simulano in modo efficiente, per quanto entangled siano gli stati. Scott Aaronson e Daniel Gottesman precisarono nel 2004 che simularli equivale a simulare circuiti classici di porte NOT e CNOT, una classe che si ritiene più debole del calcolo ordinario. Un vantaggio quantistico richiede almeno una porta estranea all’insieme, come T.
+A questa algebra si riduce per intero una parte dei circuiti quantistici. Le porte H, S e CNOT trasformano ogni prodotto delle matrici $X$, $Y$ e $Z$ in un altro prodotto dello stesso tipo, e un prodotto su $n$ qubit si descrive con $2n$ bit e un segno. Lo stato si può seguire aggiornando $n$ righe di bit, e il teorema di Gottesman e Knill ne conclude che questi circuiti si simulano in modo efficiente, per quanto entangled siano gli stati. Scott Aaronson e Daniel Gottesman precisarono nel 2004 che simularli equivale a simulare circuiti classici di porte NOT e CNOT, una classe che si ritiene più debole del calcolo ordinario. Un vantaggio quantistico richiede almeno una porta estranea all’insieme, come T.
 
-La facilità dell’algebra lineare è fragile. Si modifichi il problema chiedendo la soluzione che viola il minor numero di equazioni, oppure, dato un codice, l’errore con meno bit che produca una sindrome assegnata. Elwyn Berlekamp, Robert McEliece e Henk van Tilborg dimostrarono nel 1978 che la decisione corrispondente è un problema NP-completo. Se le equazioni sono casuali e ciascuna ha una piccola probabilità costante di essere errata, il miglior metodo noto per ritrovare le $n$ incognite, dovuto ad Avrim Blum, Adam Kalai e Hal Wasserman, richiede un tempo dell’ordine di $2^{cn/\log n}$.
+Una modifica in apparenza lieve del problema lo rende intrattabile: si chieda la soluzione che viola il minor numero di equazioni, oppure, dato un codice, l’errore con meno bit che produca una sindrome assegnata. Elwyn Berlekamp, Robert McEliece e Henk van Tilborg dimostrarono nel 1978 che la decisione corrispondente è un problema NP-completo. Se le equazioni sono casuali e ciascuna ha una piccola probabilità costante di essere errata, il miglior metodo noto per ritrovare le $n$ incognite, dovuto ad Avrim Blum, Adam Kalai e Hal Wasserman, richiede un tempo dell’ordine di $2^{cn/\log n}$.
 
 ```esperimento nome=disturbo
 ```
@@ -171,7 +171,7 @@ $$x_1 + x_2,\ x_2,\ x_3 \quad \to \quad x_1 + x_2,\ x_2 + x_3,\ x_3,$$
 
 e la terza porta somma al terzo bit il valore $x_1 + x_2$ contenuto nel primo.
 
-Per due bit le porte possibili sono due, una per ciascun verso. Eseguendo due volte la stessa si torna all’identità, e quindi le successioni utili alternano i versi. Una porta sola lascia invariato uno dei due bit. Due porte portano $x_1, x_2$ in $x_1 + x_2, x_1$ oppure in $x_2, x_1 + x_2$, e in entrambi i casi uno dei due bit è una somma. Lo scambio richiede dunque almeno tre porte, e tre sono sufficienti:
+Per due bit le porte possibili sono due, una per ciascun verso. Eseguendo due volte la stessa si torna all’identità, e quindi le successioni utili alternano i versi, ma una porta sola lascia invariato uno dei due bit. Due porte portano $x_1, x_2$ in $x_1 + x_2, x_1$ oppure in $x_2, x_1 + x_2$, e in entrambi i casi uno dei due bit è una somma. Lo scambio richiede dunque almeno tre porte, e tre sono sufficienti:
 
 $$x_1 + x_2,\ x_2 \quad \to \quad x_1 + x_2,\ x_1 \quad \to \quad x_2,\ x_1.$$
 

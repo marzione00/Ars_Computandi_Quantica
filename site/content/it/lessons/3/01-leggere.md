@@ -5,7 +5,7 @@ simbolo: circuito
 slide: 3
 fonti: R. P. Feynman, Quantum Mechanical Computers, 1985 | D. Deutsch, Quantum Computational Networks, 1989 | A. C.-C. Yao, Quantum Circuit Complexity, 1993 | A. Barenco e altri, Elementary Gates for Quantum Computation, 1995 | Mermin, §§1.7, 6.1
 ---
-La prima definizione completa di un calcolatore quantistico, quella data da David Deutsch nel 1985, aveva la forma di una macchina di Turing. Nello stesso anno Richard Feynman rappresentò il calcolo mediante una successione di porte reversibili, con un disegno a linee orizzontali prossimo a quello attuale, e nel 1989 Deutsch definì in modo sistematico le reti quantistiche. Nel 1993 Andrew Yao dimostrò che i due modelli si simulano a vicenda con un aumento polinomiale delle risorse, a condizione che le reti siano costruite da un procedimento efficiente. Da allora il **modello a circuiti** è il linguaggio ordinario della disciplina, come le reti logiche di Shannon lo sono per l’elettronica digitale.
+La prima definizione completa di un calcolatore quantistico, quella data da David Deutsch nel 1985, aveva la forma di una macchina di Turing. Nello stesso anno Richard Feynman rappresentò il calcolo mediante una successione di porte reversibili, con un disegno a linee orizzontali prossimo a quello attuale, e nel 1989 Deutsch definì in modo sistematico le reti quantistiche. Nel 1993 Andrew Yao dimostrò che i due modelli si simulano a vicenda con un aumento polinomiale delle risorse, a condizione che le reti siano costruite da un procedimento efficiente, e da allora il **modello a circuiti** è la descrizione ordinaria del calcolo quantistico, come le reti logiche di Shannon lo sono per l’elettronica digitale.
 
 ## La lettura di un circuito {#lettura}
 
@@ -60,7 +60,7 @@ Premendo **Passo** si eseguono le operazioni una alla volta. Alla prima misura i
 
 ## Porte universali {#universalita}
 
-Un insieme di porte si dice **universale** quando le sue combinazioni possono realizzare, o approssimare con precisione arbitraria, qualunque trasformazione unitaria. Nel caso classico la sola porta NAND è sufficiente. Nel 1995 Adriano Barenco e altri otto autori dimostrarono che ogni trasformazione unitaria su $n$ qubit si scompone esattamente in porte su un solo qubit e porte CNOT; una sola interazione fra coppie, unita alle rotazioni dei singoli qubit, è dunque tutto ciò che un dispositivo deve offrire.
+Un insieme di porte si dice **universale** quando le sue combinazioni possono realizzare, o approssimare con precisione arbitraria, qualunque trasformazione unitaria. Nel caso classico è sufficiente la sola porta NAND; in quello quantistico Adriano Barenco e altri otto autori dimostrarono nel 1995 che ogni trasformazione unitaria su $n$ qubit si scompone esattamente in porte su un solo qubit e porte CNOT, sicché a un dispositivo si richiede una sola interazione fra coppie, unita alle rotazioni dei singoli qubit.
 
 Le rotazioni formano però un insieme continuo, mentre un calcolatore protetto dagli errori dispone di un numero finito di porte. Il risultato noto come teorema di Solovay–Kitaev assicura che un insieme finito come H, T e CNOT permette di approssimare ogni porta su un qubit entro un errore $\varepsilon$ con un numero di operazioni dell’ordine di
 
@@ -72,11 +72,11 @@ Il costo di un circuito si misura con il numero delle porte, detto **dimensione*
 
 ## La CNOT e il ritorno di fase {#versi}
 
-Sugli stati di base la porta CNOT lascia invariato il controllo e modifica il bersaglio. Sulle sovrapposizioni la distinzione dei ruoli viene meno. Se il bersaglio si trova nello stato $\ket{-}$, l’inversione lo moltiplica per $-1$, e poiché essa avviene soltanto nel termine in cui il controllo vale 1 si ottiene
+Sugli stati di base la porta CNOT lascia invariato il controllo e modifica il bersaglio. Sulle sovrapposizioni la distinzione dei ruoli viene meno, come si riconosce ponendo il bersaglio nello stato $\ket{-}$: l’inversione lo moltiplica per $-1$, e poiché essa avviene soltanto nel termine in cui il controllo vale 1 si ottiene
 
 $$(\alpha\ket{0} + \beta\ket{1})\ket{-} \mapsto (\alpha\ket{0} - \beta\ket{1})\ket{-}.$$
 
-Il bersaglio è rimasto immutato, il controllo ha subito l’effetto di una porta Z. Il fenomeno prende il nome di **ritorno di fase**, e costituisce il meccanismo comune degli algoritmi esposti nei moduli seguenti.
+Il bersaglio è rimasto immutato, mentre il controllo ha subito l’effetto di una porta Z. Il fenomeno, detto **ritorno di fase**, è il meccanismo comune degli algoritmi esposti nei moduli seguenti.
 
 ```esempio vista=spheres
 // Mostra che una CNOT può modificare il controllo e lasciare invariato il bersaglio.

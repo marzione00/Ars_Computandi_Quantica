@@ -9,7 +9,7 @@ When Heisenberg presented his rules of multiplication in 1925, it was Born who r
 
 ## Linearity {#linearita}
 
-The evolution of a quantum state is **linear**: if a transformation $U$ takes $\ket{\psi_1}$ to $U\ket{\psi_1}$ and $\ket{\psi_2}$ to $U\ket{\psi_2}$, it takes every combination of the two to the same combination of the results. It is therefore sufficient to know its effect on the vectors of the basis. Placing $U\ket{0}$ and $U\ket{1}$ as columns one obtains the matrix of the transformation, and the action on any state is the product of the matrix and the vector. For the H gate, which transforms $\ket{0}$ into $\ket{+}$ and $\ket{1}$ into $\ket{-}$, the result is
+The evolution of a quantum state is **linear**: if a transformation $U$ takes $\ket{\psi_1}$ to $U\ket{\psi_1}$ and $\ket{\psi_2}$ to $U\ket{\psi_2}$, it takes every combination of the two to the same combination of the results. It is therefore sufficient to know its effect on the vectors of the basis: by arranging $U\ket{0}$ and $U\ket{1}$ as columns one obtains the matrix of the transformation, and the action on any state is the product of the matrix and the vector. For the H gate, which transforms $\ket{0}$ into $\ket{+}$ and $\ket{1}$ into $\ket{-}$, the result is
 
 $$H = \frac{1}{\sqrt{2}} \pmatrix{1 & 1 \\ 1 & -1}.$$
 
@@ -19,13 +19,13 @@ The H gate applied to four states. Every column of the matrix is multiplied by t
 
 ## Unitarity {#unitarieta}
 
-An admissible transformation must preserve the normalisation of all states. Let $U^\dagger$ denote the **adjoint** matrix, obtained by transposing and conjugating $U$; the bra of $U\ket{\psi}$ is then $\bra{\psi}U^\dagger$, and the condition becomes
+An admissible transformation must preserve the normalisation of all states. To express the requirement let $U^\dagger$ denote the **adjoint** matrix, obtained by transposing and conjugating $U$; the bra of $U\ket{\psi}$ is then $\bra{\psi}U^\dagger$, and the condition becomes
 
 $$\bra{\psi} U^\dagger U \ket{\psi} = 1 \quad \text{for every}\; \ket{\psi}.$$
 
-It is equivalent to $U^\dagger U = I$. That the second condition implies the first is evident. For the converse set $M = U^\dagger U$: applying (2) to $\ket{0}$ and to $\ket{1}$ one finds that the diagonal elements of $M$ are 1; applying it to $(\ket{0} + \ket{1})/\sqrt{2}$ and to $(\ket{0} + i\ket{1})/\sqrt{2}$ one finds that the sum of the two off-diagonal elements and their difference are zero, and therefore that $M$ is the identity matrix. The argument extends without difficulty to higher dimensions.
+It is equivalent to $U^\dagger U = I$. That this equality is sufficient is evident; to prove that it is necessary, set $M = U^\dagger U$: applying (2) to $\ket{0}$ and to $\ket{1}$ one finds that the diagonal elements of $M$ equal 1; applying it to $(\ket{0} + \ket{1})/\sqrt{2}$ and to $(\ket{0} + i\ket{1})/\sqrt{2}$ one finds that the sum of the two off-diagonal elements and their difference are zero, and hence that $M$ is the identity matrix. The argument extends to higher dimensions by considering the pairs of vectors of the basis.
 
-The matrices that satisfy $U^\dagger U = I$ are called **unitary**. Their columns are orthonormal vectors, the inner products between states are preserved, and the inverse is the adjoint: every gate can therefore be undone. The original formulation of the theory reaches the same result by another route, since the solutions of Schrödinger’s equation for a system with constant energy $W$ are written
+The matrices that satisfy $U^\dagger U = I$ are called **unitary**, and have three equivalent properties: their columns are orthonormal vectors, the inner products between states are preserved, and the inverse is the adjoint, so that every gate can be undone. The original formulation of the theory reaches the same result by another route, since the solutions of Schrödinger’s equation for a system with constant energy $W$ are written
 
 $$\ket{\psi(t)} = e^{-i W t / \hbar}\ket{\psi(0)},$$
 
@@ -35,7 +35,7 @@ and the exponential is a unitary operator. A theorem that Marshall Stone formula
 
 Applying first $U$ and then $V$ to a state one obtains $V(U\ket{\psi}) = (VU)\ket{\psi}$. In the product the factor furthest to the right acts first, while in a circuit time flows from left to right: the two orders of writing are opposite.
 
-An identity that recurs throughout the course concerns the sequence H, Z, H. Multiplying the matrices one finds
+A sequence that recurs in the course is H, Z, H, whose effect is found by multiplying the matrices:
 
 $$H Z H = \frac{1}{2}\pmatrix{1 & 1 \\ 1 & -1}\pmatrix{1 & 0 \\ 0 & -1}\pmatrix{1 & 1 \\ 1 & -1} = \pmatrix{0 & 1 \\ 1 & 0} = X.$$
 
@@ -57,7 +57,7 @@ h q;
 1 1
 ```
 
-The product of matrices is not commutative, and the order of the gates is in general essential. In the following program two qubits receive the same two gates in opposite order, and a final reading in the basis of $\ket{+}$ and $\ket{-}$ reveals that the states obtained are orthogonal.
+The product of matrices is not commutative, and the result depends in general on the order of the gates. In the following program two qubits receive the same two gates in opposite order, and a final readout in the basis of $\ket{+}$ and $\ket{-}$ makes it possible to recognise that the states obtained are orthogonal.
 
 ```esempio vista=spheres
 // Applies the same two gates in opposite order to two qubits.
@@ -93,7 +93,7 @@ c[0] = measure b;
 
 The elementary transformation of a probabilistic machine is a stochastic matrix, with non-negative elements and columns of sum 1. The comparison with unitary matrices can be conducted on two levels.
 
-The first concerns invertibility. A stochastic matrix that describes a genuine random choice has no stochastic inverse, because no procedure can give certainty back to a bit that has been made random; the only matrices belonging to both families are the permutations, that is, the reversible deterministic computations. The second concerns the root of a transformation. The flip of a bit, represented by the matrix X, is not the square of any stochastic matrix: no classical procedure, applied twice, produces it. It is instead the square of the unitary matrix
+The first concerns invertibility: a stochastic matrix that describes a random choice has no stochastic inverse, because no procedure can restore certainty to a bit that has been made random, and the only matrices belonging to both families are the permutations, that is, the reversible deterministic computations. The second concerns the root of a transformation. The inversion of a bit, represented by the matrix X, is not the square of any stochastic matrix, so that no classical procedure, applied twice, produces it, whereas it is the square of the unitary matrix
 
 $$\sqrt{X} = \frac{1}{2}\pmatrix{1 + i & 1 - i \\ 1 - i & 1 + i},$$
 

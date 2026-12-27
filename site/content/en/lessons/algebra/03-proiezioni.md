@@ -4,7 +4,7 @@ obiettivo: Define lengths and angles in a complex space, find the vector of a su
 simbolo: misura
 fonti: A.-M. Legendre, Nouvelles méthodes pour la détermination des orbites des comètes, 1805 | C. F. Gauss, Theoria motus corporum coelestium, 1809 | A.-L. Cauchy, Cours d’analyse, 1821 | V. Bunjakovskij, Sur quelques inégalités concernant les intégrales, 1859 | E. Schmidt, Zur Theorie der linearen und nichtlinearen Integralgleichungen, 1907 | Å. Björck, Solving Linear Least Squares Problems by Gram-Schmidt Orthogonalization, 1967 | G. Salton, A. Wong, C. S. Yang, A Vector Space Model for Automatic Indexing, 1975 | S. M. Stigler, Gauss and the Invention of Least Squares, 1981 | S. J. Leon, Å. Björck, W. Gander, Gram-Schmidt Orthogonalization: 100 Years and More, 2013 | Lay, §§6.1–6.4, 6.7 | Zee, pp. 22–23
 ---
-Whoever observes the position of a comet on many nights obtains more data than there are parameters of the orbit, and since every observation contains an error no orbit satisfies them all. Adrien-Marie Legendre proposed in 1805, in the appendix of a work on comets, to choose the parameters that make the sum of the squares of the deviations smallest. Carl Friedrich Gauss published the same method in 1809, maintaining that he had been using it since 1795, and there arose a controversy over priority that historians have examined until recent times. A century later Erhard Schmidt, a pupil of Hilbert, spoke of length and of perpendicularity for infinite sequences and for functions. In this language Legendre’s method acquires an elementary meaning: the solution is the foot of the perpendicular drawn from a point to a plane.
+Whoever observes the position of a comet on many nights obtains more data than there are parameters of the orbit, and since every observation contains an error no orbit satisfies them all. Adrien-Marie Legendre proposed in 1805, in the appendix of a work on comets, to choose the parameters that make the sum of the squares of the deviations smallest. Carl Friedrich Gauss published the same method in 1809, maintaining that he had been using it since 1795, and there arose a controversy over priority that historians have examined until recent times. A century later Erhard Schmidt, a pupil of Hilbert, spoke of length and of perpendicularity for infinite sequences and for functions. In these terms Legendre’s method receives an elementary interpretation: the solution is the foot of the perpendicular drawn from a point to a plane.
 
 The same problem, posed for the state of a quantum system, leads to the rule that assigns the probabilities to the results of a measurement. The lesson constructs the common instrument, the inner product, and derives from it the two applications.
 
@@ -18,7 +18,7 @@ where the asterisk denotes the conjugate. With this definition $\braket{\psi}{\p
 
 $$\braket{\phi}{\psi} = \braket{\psi}{\phi}^*, \quad \bra{\phi}(a\ket{\psi} + b\ket{\chi}) = a\braket{\phi}{\psi} + b\braket{\phi}{\chi}, \quad \braket{\psi}{\psi} \geq 0,$$
 
-with equality to zero, in the last, only for the zero vector. The product is linear in the second factor. In the first, as an effect of the conjugation, a scalar comes out conjugated: the inner product of $a\ket{\phi}$ with $\ket{\psi}$ is $a^*\braket{\phi}{\psi}$.
+with equality to zero, in the last, only for the zero vector. The product is linear in the second factor, while in the first, as an effect of the conjugation, a scalar comes out conjugated: the inner product of $a\ket{\phi}$ with $\ket{\psi}$ is $a^*\braket{\phi}{\psi}$.
 
 The symbol $\bra{\phi}$ denotes the row of the conjugated components, so that (1) is the product of a row by a column. Two vectors are called **orthogonal** if their inner product is zero. In that case, expanding the inner product of $\ket{\phi} + \ket{\psi}$ with itself, the mixed terms disappear and one obtains Pythagoras’ theorem:
 
@@ -28,7 +28,7 @@ For functions defined on an interval the sum is replaced by the integral of $f(x
 
 ## The projection on a direction {#proiezione}
 
-Let $\ket{e}$ be a vector of length 1. One seeks, among its multiples $c\ket{e}$, the one nearest to an assigned vector $\ket{\psi}$. Set $c_0 = \braket{e}{\psi}$ and write
+Given a vector $\ket{e}$ of length 1, one seeks among its multiples $c\ket{e}$ the one closest to an assigned vector $\ket{\psi}$. Set $c_0 = \braket{e}{\psi}$ and write
 
 $$\ket{\psi} - c\ket{e} = \left(\ket{\psi} - c_0\ket{e}\right) + (c_0 - c)\ket{e}.$$
 
@@ -58,7 +58,7 @@ $$c_j = \braket{e_j}{\psi}, \quad \sum_{k=1}^{n} \ket{e_k}\bra{e_k} = I, \quad \
 
 The second equality, called the **completeness relation**, states that every vector is the sum of its own projections on the directions of the basis. The third extends Pythagoras’ theorem to $n$ dimensions, and in the case of Fourier series bears the name of Marc-Antoine Parseval.
 
-A basis of any kind is transformed into an orthonormal one by a procedure that takes its name from Jørgen Pedersen Gram and from Schmidt, and of which a version is already found in Laplace. One divides the first vector by its length. From the second one subtracts the projection on the direction thus obtained, and divides the remainder by its length. In general, given $\ket{e_1}, \ldots, \ket{e_{k-1}}$, one computes
+A basis of any kind is transformed into an orthonormal one by a procedure that takes its name from Jørgen Pedersen Gram and from Schmidt, and of which a version is already found in Laplace. The first vector is divided by its length; from the second one subtracts the projection onto the direction thus obtained, and divides the remainder by its length. In general, given $\ket{e_1}, \ldots, \ket{e_{k-1}}$, one computes
 
 $$\ket{r_k} = \ket{b_k} - \sum_{j=1}^{k-1} \ket{e_j}\braket{e_j}{b_k}, \quad \ket{e_k} = \frac{\ket{r_k}}{\Vert r_k\Vert }.$$
 
@@ -76,7 +76,7 @@ Let $W$ be a subspace with orthonormal basis $\ket{e_1}, \ldots, \ket{e_m}$, and
 
 For a vector $\ket{w}$ of $W$ one has in fact $\ket{\psi} - \ket{w} = (\ket{\psi} - P\ket{\psi}) + (P\ket{\psi} - \ket{w})$. The first addend is orthogonal to all the vectors of the basis of $W$, and hence to the second addend, which belongs to $W$. The square of the distance is the sum of the squares of the two lengths, and the second term vanishes only for $\ket{w} = P\ket{\psi}$.
 
-The method of least squares is an application of this. Suppose that four measurements $y = (1, 2, 2, 4)$, carried out at the instants $x = 0, 1, 2, 3$, are to be fitted by a law $y = a + bx$. The predicted values form the vector $a\mathbf{u} + b\mathbf{x}$, with $\mathbf{u} = (1, 1, 1, 1)$ and $\mathbf{x} = (0, 1, 2, 3)$, and as $a$ and $b$ vary they cover a plane in four-dimensional space. The vector of the measurements is outside the plane. The nearest one is recognised by the fact that the difference is orthogonal to $\mathbf{u}$ and to $\mathbf{x}$, conditions that are written
+The method of least squares is an application of this. Suppose that four measurements $y = (1, 2, 2, 4)$, taken at the times $x = 0, 1, 2, 3$, are to be fitted to a law $y = a + bx$. The predicted values form the vector $a\mathbf{u} + b\mathbf{x}$, with $\mathbf{u} = (1, 1, 1, 1)$ and $\mathbf{x} = (0, 1, 2, 3)$, and as $a$ and $b$ vary they cover a plane in four-dimensional space. The vector of the measurements is outside the plane, and the point of the plane closest to it is recognised by the fact that the difference is orthogonal to $\mathbf{u}$ and to $\mathbf{x}$, conditions that are written
 
 $$4a + 6b = 9, \quad 6a + 14b = 18.$$
 
@@ -111,7 +111,7 @@ ry(-pi/6) q;
 1 1/2
 ```
 
-Two states can be distinguished with certainty only if they are orthogonal. In that case there exists a basis that contains them both, and the corresponding measurement always gives the correct result. If the inner product is different from zero, every direction that excludes the first state assigns in any case a probability smaller than 1 to the recognition of the second. The quantum cryptography of module 7 derives its security from this impossibility.
+Two states can be distinguished with certainty only if they are orthogonal, because there then exists a basis that contains both of them, and the corresponding measurement always gives the correct result. If the inner product is different from zero, every direction that excludes the first state assigns in any case a probability smaller than 1 to the recognition of the second. The quantum cryptography of module 7 derives its security from this impossibility.
 
 ## The classical counterpart {#classico}
 
@@ -119,7 +119,7 @@ The idea of comparing objects by means of the angle between two vectors is commo
 
 The comparison with the quantum case brings out a difference of access. A classical program knows all the components of the two vectors and computes the inner product with $n$ multiplications. A quantum device possesses two physical copies of the states, and obtains $|\braket{\phi}{\psi}|^2$ from the frequency of a result, with an error that decreases as the inverse of the square root of the number of trials. The time of each trial can be much smaller than $n$, on condition that one knows how to prepare the two states rapidly, and for arbitrary classical data this condition is in general the most expensive step.
 
-Procedure (8) finally provides an example of an algorithm that is correct and numerically fragile. If the starting vectors are almost parallel, the remainder is the small difference of two similar numbers, and rounding destroys the orthogonality. Åke Björck analysed in 1967 a variant, in which every projection is subtracted from the remainder already updated instead of from the original vector: algebraically the two versions coincide, while in approximate calculation the second is far more accurate.
+Procedure (8) is correct from the algebraic point of view, but numerically unstable: if the initial vectors are almost parallel, the remainder is the small difference of two similar numbers, and rounding destroys the orthogonality. In 1967 Åke Björck analysed a variant, in which each projection is subtracted from the remainder already updated instead of from the original vector: algebraically the two versions coincide, while in approximate calculation the second is far more accurate.
 
 ## Problem: A basis of complex vectors {#base_complessa}
 

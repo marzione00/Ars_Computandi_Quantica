@@ -34,19 +34,19 @@ A parte le costanti è la (2). L’energia è necessariamente positiva: moltipli
 
 $$\varphi_n(x) = \sqrt{\frac{2}{L}}\,\sin\frac{n\pi x}{L}, \quad E_n = \frac{\pi^2\hbar^2}{2mL^2}\,n^2.$$
 
-Le forme coincidono con quelle della corda. La differenza riguarda la scala dei valori, perché le frequenze della corda crescono come $n$ e le energie della particella come $n^2$. Essa proviene dalla dipendenza dal tempo, che nell’equazione della corda è del secondo ordine e in quella di Schrödinger del primo: l’autovalore dell’operazione spaziale, uguale a $(n\pi/L)^2$ in entrambi i casi, è proporzionale al quadrato della frequenza nella prima e alla frequenza nella seconda. È diverso anche ciò che oscilla, uno spostamento misurabile per la corda e un’ampiezza di probabilità per la particella.
+Le forme coincidono con quelle della corda, mentre è diversa la scala dei valori, perché le frequenze della corda crescono come $n$ e le energie della particella come $n^2$. La differenza proviene dalla dipendenza dal tempo, che nell’equazione della corda è del secondo ordine e in quella di Schrödinger del primo: l’autovalore dell’operazione spaziale, uguale a $(n\pi/L)^2$ in entrambi i casi, è proporzionale al quadrato della frequenza nella prima e alla frequenza nella seconda. È diverso anche ciò che oscilla, uno spostamento misurabile per la corda e un’ampiezza di probabilità per la particella.
 
 ```figura nome=scale
 Le prime quattro frequenze della corda e le prime quattro energie della particella, riferite al valore più basso.
 ```
 
-Il livello inferiore ha un’energia diversa da zero. Una particella ferma avrebbe una quantità di moto determinata esattamente, e ciò è incompatibile con il fatto che la sua posizione sia nota a meno di $L$, come richiede la relazione di indeterminazione della lezione 5.
+Che il livello inferiore abbia un’energia diversa da zero è una conseguenza della relazione di indeterminazione della lezione 5, poiché una particella ferma avrebbe una quantità di moto determinata esattamente, e ciò è incompatibile con il fatto che la sua posizione sia nota a meno di $L$.
 
 I valori numerici spiegano perché la discretezza sfugga all’esperienza comune. Per un elettrone in una buca larga un nanometro $E_1$ vale 0,376 elettronvolt, e il passaggio dal secondo livello al primo libera 1,13 elettronvolt, che corrispondono a una radiazione infrarossa di 1,1 micrometri. Un granello di un microgrammo, che si muova alla velocità di un millimetro al secondo in una scatola larga un millimetro, si trova invece a un livello con $n$ dell’ordine di $3 \cdot 10^{18}$, e la distanza relativa dal successivo, circa $2/n$, è fuori della portata di ogni strumento.
 
-Una buca di questo tipo si può costruire. Nel 1974 Raymond Dingle, William Wiegmann e Charles Henry, dei Bell Laboratories, racchiusero uno strato sottilissimo di arseniuro di gallio fra due strati di un composto nel quale gli elettroni hanno un’energia maggiore, e nello spettro di assorbimento della luce distinsero fino a otto transizioni fra livelli confinati.
+Buche di questo tipo si possono costruire, come dimostrarono nel 1974 Raymond Dingle, William Wiegmann e Charles Henry, dei Bell Laboratories, i quali racchiusero uno strato sottilissimo di arseniuro di gallio fra due strati di un composto nel quale gli elettroni hanno un’energia maggiore, e nello spettro di assorbimento della luce distinsero fino a otto transizioni fra livelli confinati.
 
-## La stessa matrice {#griglia}
+## Il calcolo numerico dei livelli {#griglia}
 
 Il legame con la lezione di Algebra diventa esplicito quando si calcolano i livelli con un programma. Si divida la buca in $N + 1$ intervalli di lunghezza $a = L/(N+1)$, e sia $\varphi_j$ il valore della funzione nel punto $x_j = ja$. La derivata seconda si approssima confrontando il valore centrale con i due vicini,
 
@@ -73,7 +73,7 @@ Tre perline riproducono quindi il primo livello con un errore del 5%, e raddoppi
 
 ## Il moto dentro la buca {#moto}
 
-In uno stato di energia definita la densità di probabilità $|\varphi_n(x)|^2$ è costante nel tempo, e nessuna misura di posizione rivela un movimento. Il movimento compare nelle sovrapposizioni. Si prepari la particella in quella, con pesi uguali, dei primi due livelli. La densità al tempo $t$ è
+In uno stato di energia definita la densità di probabilità $|\varphi_n(x)|^2$ è costante nel tempo, e nessuna misura di posizione rileva un movimento, che si manifesta soltanto nelle sovrapposizioni. Si prepari la particella in quella, con pesi uguali, dei primi due livelli. La densità al tempo $t$ è
 
 $$|\psi(x, t)|^2 = \frac{\varphi_1^2 + \varphi_2^2}{2} + \varphi_1\varphi_2\,\cos\frac{(E_2 - E_1)\,t}{\hbar},$$
 
@@ -87,7 +87,7 @@ Poiché le energie sono multipli interi di $E_1$, dopo il tempo $h/E_1$ ogni fat
 
 ## Una buca di profondità finita {#finita}
 
-Nei sistemi reali le pareti hanno un’altezza finita. Il potenziale sia nullo per $|x| < a$, con $a = L/2$, e uguale a $V_0$ altrove, e si cerchino gli stati con energia minore di $V_0$. All’interno la soluzione è ancora una sinusoide, di numero d’onda $k$; all’esterno, come nella barriera della lezione 6, è un’esponenziale decrescente con costante $\kappa$, dove
+Nei sistemi reali le pareti hanno un’altezza finita. Per descriverle si assuma che il potenziale sia nullo per $|x| < a$, con $a = L/2$, e uguale a $V_0$ altrove, e si cerchino gli stati con energia minore di $V_0$. All’interno la soluzione è ancora una sinusoide, di numero d’onda $k$; all’esterno, come nella barriera della lezione 6, è un’esponenziale decrescente con costante $\kappa$, dove
 
 $$k = \frac{\sqrt{2mE}}{\hbar}, \quad \kappa = \frac{\sqrt{2m(V_0 - E)}}{\hbar}.$$
 
@@ -99,9 +99,9 @@ le condizioni per i due tipi di stato sono
 
 $$z\,\tan z = \sqrt{z_0^2 - z^2}, \quad -\frac{z}{\tan z} = \sqrt{z_0^2 - z^2}.$$
 
-Il parametro $z_0$ riassume larghezza, profondità e massa. Il primo membro della condizione pari cresce da zero all’infinito mentre $z$ va da 0 a $\pi/2$, il secondo membro decresce da $z_0$, e un punto d’incontro esiste sempre: una buca simmetrica, per quanto poco profonda, possiede almeno un livello. Un livello ulteriore si aggiunge ogni volta che $z_0$ supera un multiplo di $\pi/2$.
+Nel parametro $z_0$ sono riunite larghezza, profondità e massa. Il primo membro della condizione pari cresce da zero all’infinito mentre $z$ va da 0 a $\pi/2$, il secondo membro decresce da $z_0$, e un punto d’incontro esiste sempre, sicché una buca simmetrica, per quanto poco profonda, possiede almeno un livello. Un livello ulteriore si aggiunge ogni volta che $z_0$ supera un multiplo di $\pi/2$.
 
-Per un elettrone in una buca larga un nanometro e profonda un elettronvolt $z_0$ vale 2,56, e i livelli sono due, con energie di 0,191 e 0,703 elettronvolt. Fra pareti invalicabili il primo sarebbe a 0,376. La riduzione ha una causa evidente nella forma della funzione, che non è più costretta ad annullarsi sulle pareti e prosegue oltre di esse per una distanza dell’ordine di $1/\kappa$, qui di 0,22 nanometri. Nel livello inferiore la probabilità di trovare l’elettrone fuori della buca, dove la sua energia è minore di quella potenziale e una particella classica non può entrare, è del 5,8%.
+Per un elettrone in una buca larga un nanometro e profonda un elettronvolt $z_0$ vale 2,56, e i livelli sono due, con energie di 0,191 e 0,703 elettronvolt, mentre fra pareti invalicabili il primo sarebbe a 0,376. La riduzione ha una causa evidente nella forma della funzione, che non è più costretta ad annullarsi sulle pareti e prosegue oltre di esse per una distanza dell’ordine di $1/\kappa$, qui di 0,22 nanometri. Nel livello inferiore la probabilità di trovare l’elettrone fuori della buca, dove la sua energia è minore di quella potenziale e una particella classica non può entrare, è del 5,8%.
 
 ```figura nome=pareti
 Il livello inferiore di un elettrone in una buca larga un nanometro, per tre profondità. Le altezze delle pareti sono in scala fra loro, l’ampiezza dell’onda è arbitraria.
@@ -118,7 +118,7 @@ Si pongano due buche uguali alla precedente l’una accanto all’altra, separat
 | 1,5 nm | 0,186 meV | 11,1 ps |
 | 2,0 nm | 0,0186 meV | 111 ps |
 
-Ogni mezzo nanometro aggiunto divide la distanza per dieci. Il fattore è $e^{\kappa b}$ con $b$ uguale a mezzo nanometro, e l’esponenziale è la stessa che governa l’effetto tunnel.
+Ogni mezzo nanometro aggiunto divide la distanza per dieci, un fattore uguale a $e^{\kappa b}$ con $b$ di mezzo nanometro, e dato quindi dalla stessa esponenziale che governa l’effetto tunnel.
 
 Finché le energie in gioco sono piccole rispetto alla distanza dai livelli superiori, lo stato della particella resta una combinazione dei due inferiori. Conviene allora adottare come base le loro somma e differenza,
 
@@ -138,7 +138,7 @@ Trascorso il tempo $h/(2\Delta)$, riportato nell’ultima colonna della tabella,
 I due stati inferiori di una doppia buca, con la barriera di mezzo nanometro, e il moto della loro sovrapposizione.
 ```
 
-Friedrich Hund descrisse questo meccanismo nel 1927, in uno studio sugli spettri delle molecole che contiene la prima applicazione dell’effetto tunnel. L’esempio più noto è l’ammoniaca, nella quale l’atomo di azoto può stare dall’una o dall’altra parte del piano dei tre atomi di idrogeno. La distanza fra i due livelli corrisponde a una frequenza prossima a 24 gigahertz, misurata da Claud Cleeton e Neal Williams nel 1934, e a un tempo di passaggio di 21 picosecondi; su questa coppia di livelli funzionò nel 1954 il primo maser. Nel 2003 Toshiaki Hayashi e i suoi collaboratori realizzarono la doppia buca con due punti quantici, piccole regioni di un semiconduttore nelle quali si può confinare un elettrone, e ne comandarono il passaggio con impulsi di tensione. I due stati localizzati svolgevano la funzione di 0 e 1.
+Friedrich Hund descrisse questo meccanismo nel 1927, in uno studio sugli spettri delle molecole che contiene la prima applicazione dell’effetto tunnel. L’esempio più noto è l’ammoniaca, nella quale l’atomo di azoto può stare dall’una o dall’altra parte del piano dei tre atomi di idrogeno. La distanza fra i due livelli corrisponde a una frequenza prossima a 24 gigahertz, misurata da Claud Cleeton e Neal Williams nel 1934, e a un tempo di passaggio di 21 picosecondi; su questa coppia di livelli funzionò nel 1954 il primo maser. Nel 2003 Toshiaki Hayashi e i suoi collaboratori realizzarono la doppia buca con due punti quantici, piccole regioni di un semiconduttore nelle quali si può confinare un elettrone, e ne comandarono il passaggio con impulsi di tensione, assegnando ai due stati localizzati la funzione di 0 e 1.
 
 La sola differenza rispetto a un qubit del laboratorio è il nome degli stati. L’evoluzione generata dalla (13) è, a meno di una fase comune, una rotazione attorno all’asse X di un angolo $\Delta t/\hbar$, che il programma riproduce per un terzo del tempo di passaggio.
 
@@ -168,9 +168,9 @@ Nel caso classico la particella è a contatto con un ambiente caldo, e può supe
 
 $$p(t) = \frac{1 - e^{-2\gamma t}}{2}.$$
 
-I due andamenti differiscono fin dall’inizio. Per tempi brevi la probabilità classica cresce come $\gamma t$ e quella quantistica come $(\Delta t/2\hbar)^2$; in seguito la prima si assesta sul valore 1/2, che equivale alla perdita del bit, mentre la seconda raggiunge 1 e torna a zero. Nel linguaggio degli autovalori, la matrice stocastica che descrive il caso classico ha autovalori 1 e $e^{-2\gamma t}$, il secondo dei quali tende a zero, e quella unitaria ha due autovalori di modulo 1. Una memoria richiede che $1/\gamma$ sia di anni, e perciò barriere alte; un qubit richiede che $\Delta$ sia regolabile dall’esterno e che il contatto con l’ambiente sia trascurabile per il tempo del calcolo, due esigenze il cui contrasto sarà esaminato nel modulo 1.
+Per tempi brevi la probabilità classica cresce come $\gamma t$ e quella quantistica come $(\Delta t/2\hbar)^2$; in seguito la prima si assesta sul valore 1/2, che equivale alla perdita del bit, mentre la seconda raggiunge 1 e torna a zero. Nel linguaggio degli autovalori, la matrice stocastica che descrive il caso classico ha autovalori 1 e $e^{-2\gamma t}$, il secondo dei quali tende a zero, e quella unitaria ha due autovalori di modulo 1. Una memoria richiede che $1/\gamma$ sia di anni, e perciò barriere alte; un qubit richiede che $\Delta$ sia regolabile dall’esterno e che il contatto con l’ambiente sia trascurabile per il tempo del calcolo, due esigenze il cui contrasto sarà esaminato nel modulo 1.
 
-Il procedimento numerico della lezione mostra infine quando la simulazione classica diventi onerosa. Per una particella su $N$ punti la matrice ha pochi elementi diversi da zero, e i livelli si calcolano rapidamente. Per $q$ particelle la funzione d’onda dipende da $q$ coordinate, i punti della griglia diventano $N^q$, e con cento punti e dieci particelle sono già $10^{20}$. Di questa difficoltà si servì Richard Feynman nel 1981 per proporre un calcolatore che fosse esso stesso un sistema quantistico.
+Il procedimento numerico della lezione permette anche di riconoscere quando la simulazione classica diventi onerosa. Per una particella su $N$ punti la matrice ha pochi elementi diversi da zero, e i livelli si calcolano rapidamente. Per $q$ particelle la funzione d’onda dipende da $q$ coordinate, i punti della griglia diventano $N^q$, e con cento punti e dieci particelle sono già $10^{20}$. Di questa difficoltà si servì Richard Feynman nel 1981 per proporre un calcolatore che fosse esso stesso un sistema quantistico.
 
 ## Problema: Un terzo della buca {#terzo}
 
@@ -243,5 +243,5 @@ $$P_d(t) = \frac{\Delta^2}{\varepsilon^2 + \Delta^2}\,\sin^2\frac{\Omega t}{2\hb
 
 e il suo massimo è $\Delta^2/(\varepsilon^2 + \Delta^2)$. Con $\varepsilon = 0$ si ritrova la (14) della lezione. Con $\varepsilon = \Delta$ il massimo è $1/2$; con $\varepsilon = 10\Delta$ è $1/101$, meno dell’1%, e la particella resta in pratica dove si trova.
 
-La formula indica il modo di comandare il passaggio. Per la barriera di un nanometro $\Delta$ vale 1,86 millielettronvolt, e una differenza di 18,6 millielettronvolt fra le due buche, ottenibile con un campo elettrico, basta a bloccarlo; annullandola per il tempo $h/(2\Delta)$ si trasferisce la particella. L’esperimento del 2003 si svolse secondo questo schema, e la stessa espressione ricomparirà nella lezione 10 per uno spin in un campo magnetico rotante.
+Se ne ricava il modo di comandare il passaggio. Per la barriera di un nanometro $\Delta$ vale 1,86 millielettronvolt, e una differenza di 18,6 millielettronvolt fra le due buche, ottenibile con un campo elettrico, basta a bloccarlo; annullandola per il tempo $h/(2\Delta)$ si trasferisce la particella. L’esperimento del 2003 si svolse secondo questo schema, e la stessa espressione ricomparirà nella lezione 10 per uno spin in un campo magnetico rotante.
 ```

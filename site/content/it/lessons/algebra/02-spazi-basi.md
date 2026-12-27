@@ -4,7 +4,7 @@ obiettivo: Riconoscere la struttura comune a frecce, onde e stati quantistici, d
 simbolo: vettori
 fonti: H. Grassmann, Die lineale Ausdehnungslehre, 1844 | G. Peano, Calcolo geometrico secondo l’Ausdehnungslehre di H. Grassmann, 1888 | P. A. M. Dirac, A New Notation for Quantum Mechanics, 1939 | I. S. Reed, G. Solomon, Polynomial Codes over Certain Finite Fields, 1960 | A. Shamir, How to Share a Secret, 1979 | J.-L. Dorier, A General Outline of the Genesis of Vector Space Theory, 1995 | Lay, §§1.3, 1.7, 4.1, 4.3–4.7 | Zee, pp. 29–31 | Mermin, app. A
 ---
-Due onde che attraversano lo stesso tratto di corda si sommano, e la loro somma è ancora un’onda possibile. Lo stesso accade per le forze applicate a un corpo, per le soluzioni di molte equazioni differenziali e per gli stati di un sistema quantistico. Hermann Grassmann, insegnante a Stettino, riconobbe nel 1844 che questi casi hanno in comune una sola struttura, e ne sviluppò la teoria senza limitare a tre il numero delle dimensioni. L’opera, scritta in una forma inconsueta, ebbe pochi lettori. Giuseppe Peano, che ne pubblicò nel 1888 una rielaborazione, vi inserì in un capitolo finale le condizioni che definiscono i sistemi lineari, quasi identiche a quelle che oggi introducono ogni corso di algebra; anche la sua definizione rimase a lungo senza seguito, e divenne di uso comune soltanto fra il 1920 e il 1930.
+Due onde che attraversano lo stesso tratto di corda si sommano, e la loro somma è ancora un’onda possibile. Lo stesso accade per le forze applicate a un corpo, per le soluzioni di molte equazioni differenziali e per gli stati di un sistema quantistico. Hermann Grassmann, insegnante a Stettino, riconobbe nel 1844 che questi casi hanno in comune una sola struttura, e ne sviluppò la teoria senza limitare a tre il numero delle dimensioni, in un’opera che la forma inconsueta privò quasi del tutto di lettori. Giuseppe Peano, che ne pubblicò nel 1888 una rielaborazione, vi inserì in un capitolo finale le condizioni che definiscono i sistemi lineari, quasi identiche a quelle che oggi introducono ogni corso di algebra; anche la sua definizione rimase a lungo senza seguito, e divenne di uso comune soltanto fra il 1920 e il 1930.
 
 La lezione presenta la definizione, dimostra che ogni spazio di questo tipo ha una dimensione determinata e studia il cambiamento di base. Quest’ultimo è l’operazione con cui, nelle lezioni seguenti, un problema difficile verrà ricondotto a uno facile.
 
@@ -24,14 +24,14 @@ Uno **spazio vettoriale** è un insieme $V$ di elementi, chiamati **vettori**, p
 
 $$c(\mathbf{u} + \mathbf{w}) = c\mathbf{u} + c\mathbf{w}, \quad (c + d)\mathbf{u} = c\mathbf{u} + d\mathbf{u}, \quad (cd)\mathbf{u} = c(d\mathbf{u}), \quad 1\mathbf{u} = \mathbf{u}.$$
 
-I numeri per i quali si moltiplica, detti **scalari**, sono in questo libro i numeri complessi, salvo diversa indicazione. La definizione tace sulla natura degli elementi, e la sua utilità deriva da questa astensione, poiché ogni conseguenza ricavata dalle sole condizioni enunciate vale in tutti i casi che le soddisfano. I principali sono i seguenti.
+I numeri per i quali si moltiplica, detti **scalari**, sono in questo libro i numeri complessi, salvo diversa indicazione. La definizione non precisa quale sia la natura degli elementi, e per questa ragione ogni conseguenza ricavata dalle sole condizioni enunciate vale in tutti i casi che le soddisfano, i principali dei quali sono i seguenti.
 
 - Le liste di $n$ numeri complessi, sommate componente per componente. Lo spazio si indica con $\mathbb{C}^n$, e i suoi elementi si scrivono come colonne.
 - Le funzioni a valori complessi definite su uno stesso insieme, con la somma e il prodotto calcolati punto per punto. Una lista di $n$ numeri è una funzione definita sugli interi da 1 a $n$.
 - I polinomi di grado non superiore a un intero fissato.
 - Le soluzioni di un’equazione lineare e omogenea.
 
-Un caso escluso è altrettanto istruttivo. Le distribuzioni di probabilità su $n$ risultati sono liste di $n$ numeri, e tuttavia non formano uno spazio vettoriale, giacché la somma di due distribuzioni ha per totale 2 e l’opposto di una distribuzione ha componenti negative. Esse occupano una parte limitata di uno spazio, entro la quale sono permesse soltanto le medie pesate. Gli stati quantistici hanno invece l’intero spazio a disposizione, con la sola condizione che la somma dei quadrati dei moduli sia 1.
+Un insieme che non soddisfa la definizione è quello delle distribuzioni di probabilità su $n$ risultati, le quali, pur essendo liste di $n$ numeri, non formano uno spazio vettoriale, giacché la somma di due distribuzioni ha per totale 2 e l’opposto di una distribuzione ha componenti negative. Esse occupano una parte limitata di uno spazio, entro la quale sono permesse soltanto le medie pesate. Gli stati quantistici hanno invece l’intero spazio a disposizione, con la sola condizione che la somma dei quadrati dei moduli sia 1.
 
 Seguendo la notazione introdotta da Paul Dirac nel 1939, un vettore di stato si scrive $\ket{\psi}$, dove il segno racchiuso nel simbolo è soltanto un nome. Le lezioni di Algebra useranno il carattere grassetto per i vettori qualsiasi e il simbolo di Dirac per gli stati.
 
@@ -104,11 +104,11 @@ h q;
 1 1/50
 ```
 
-Lo stato è quasi certo in una base e incerto nell’altra. La dispersione dei risultati non è perciò una proprietà del solo vettore, e riguarda il rapporto fra il vettore e la base nella quale lo si interroga.
+Lo stato è quasi certo in una base e incerto nell’altra, dal che si deduce che la dispersione dei risultati non è una proprietà del solo vettore, e riguarda il rapporto fra il vettore e la base nella quale si esegue la misura.
 
 ## Una base adatta al problema {#adatta}
 
-La scelta della base decide la difficoltà di un calcolo. Un polinomio di secondo grado $q(x) = a_0 + a_1x + a_2x^2$ è descritto dai tre coefficienti, che sono le sue coordinate nella base $1, x, x^2$. Esso è determinato altrettanto bene dai valori che assume in tre punti distinti $x_1$, $x_2$ e $x_3$. Per ciascun punto si costruisca infatti il polinomio che vale 1 in quel punto e 0 negli altri due; per il primo è
+Dalla scelta della base può dipendere la difficoltà di un calcolo. Un polinomio di secondo grado $q(x) = a_0 + a_1x + a_2x^2$ è descritto dai tre coefficienti, che sono le sue coordinate nella base $1, x, x^2$, ma è determinato altrettanto bene dai valori che assume in tre punti distinti $x_1$, $x_2$ e $x_3$. Per ciascun punto si costruisca infatti il polinomio che vale 1 in quel punto e 0 negli altri due; per il primo è
 
 $$\ell_1(x) = \frac{(x - x_2)(x - x_3)}{(x_1 - x_2)(x_1 - x_3)},$$
 
@@ -118,13 +118,13 @@ e gli altri si ottengono scambiando gli indici. I tre polinomi sono indipendenti
 Una parabola come somma dei tre polinomi della (8), ciascuno moltiplicato per il valore da assumere nel proprio punto.
 ```
 
-Le due descrizioni hanno pregi complementari. Moltiplicare due polinomi dati mediante i coefficienti richiede tutti i prodotti fra un coefficiente del primo e uno del secondo, circa $d^2$ operazioni per polinomi di grado $d$; se sono dati i valori negli stessi punti, basta moltiplicare i valori corrispondenti. La lezione 4 mostrerà che, con una scelta opportuna dei punti, anche il passaggio da una base all’altra è rapido.
+Ciascuna descrizione è conveniente per operazioni diverse. Moltiplicare due polinomi dati mediante i coefficienti richiede tutti i prodotti fra un coefficiente del primo e uno del secondo, circa $d^2$ operazioni per polinomi di grado $d$, mentre, se sono dati i valori negli stessi punti, basta moltiplicare i valori corrispondenti. La lezione 4 mostrerà che, con una scelta opportuna dei punti, anche il passaggio da una base all’altra è rapido.
 
 ## Il corrispettivo classico {#classico}
 
 L’equivalenza fra coefficienti e valori ha due applicazioni che appartengono all’informatica classica. Nel 1960 Irving Reed e Gustave Solomon proposero di trasmettere un messaggio di $k$ simboli come i valori, in $n$ punti, del polinomio che ha quei simboli per coefficienti. Poiché $k$ valori qualsiasi determinano il polinomio, il messaggio si ricostruisce anche se ne vanno perduti $n - k$. I codici che ne derivano proteggono i dischi ottici e i codici a barre bidimensionali. Nel 1979 Adi Shamir usò la stessa proprietà per dividere un segreto fra $n$ persone in modo che $k$ di esse, comunque scelte, possano ricostruirlo e $k - 1$ non ne ricavino alcuna informazione. In entrambi i casi i numeri complessi sono sostituiti dai resti della divisione per un numero primo, che si possono sommare, moltiplicare e dividere con le stesse regole, e i teoremi di questa lezione restano validi senza modifiche.
 
-La nozione di dimensione permette infine di precisare un confronto. Lo stato di $n$ bit probabilistici indipendenti è descritto da $n$ numeri, e quello di $n$ bit con correlazioni arbitrarie da $2^n - 1$. Per i qubit la dimensione dello spazio è ugualmente $2^n$. La crescita esponenziale del numero dei coefficienti è dunque comune alle due teorie. Le distingue il comportamento dei coefficienti, positivi in un caso e liberi di annullarsi a vicenda nell’altro.
+La nozione di dimensione permette di precisare in che cosa le due teorie si somiglino e in che cosa differiscano. Lo stato di $n$ bit probabilistici indipendenti è descritto da $n$ numeri, quello di $n$ bit con correlazioni arbitrarie da $2^n - 1$, e per i qubit la dimensione dello spazio è ugualmente $2^n$. La crescita esponenziale del numero dei coefficienti è dunque comune; a distinguere i due casi è il loro segno, sempre positivo per le probabilità, mentre le ampiezze possono annullarsi a vicenda.
 
 ## Problema: Tre vettori e due aritmetiche {#tre_vettori}
 
@@ -141,7 +141,7 @@ Dalle ultime due si ha $a = c = -b$, e dalla prima $a = 1/2$. Le coordinate sono
 
 Modulo 2 la condizione $-2a = 0$ è sempre soddisfatta, perché $2a = a + a = 0$. La combinazione con $a = b = c = 1$ è nulla, come si vede direttamente: in ogni posizione compaiono due 1, la cui somma è zero. I tre vettori sono dipendenti e generano uno spazio di dimensione 2, che contiene le quattro stringhe con un numero pari di 1. Il vettore $(1, 0, 0)$ ne resta escluso, e non ha coordinate.
 
-L’indipendenza dipende quindi anche dall’insieme degli scalari. Il controllo di parità dei codici correttori, trattati nel modulo 7, si fonda proprio su sottospazi di questo tipo.
+L’indipendenza dipende quindi anche dall’insieme degli scalari, circostanza della quale si serve il controllo di parità dei codici correttori, trattati nel modulo 7, che si fonda su sottospazi di questo tipo.
 ```
 
 ## Problema: Una formula per i numeri di Fibonacci {#fibonacci}
@@ -155,7 +155,7 @@ Una progressione geometrica $s_n = r^n$, con $r$ diverso da zero, soddisfa la re
 
 $$r^2 = r + 1, \quad r = \frac{1 \pm \sqrt{5}}{2}.$$
 
-Si indichino le due radici con $\varphi \approx 1{,}618$ e $\eta \approx -0{,}618$. Le successioni $\varphi^n$ ed $\eta^n$ sono indipendenti, perché i loro primi due termini sono $1, \varphi$ e $1, \eta$, e nessuna è multipla dell’altra. Essendo due, formano una base.
+Si indichino le due radici con $\varphi \approx 1{,}618$ e $\eta \approx -0{,}618$. Le successioni $\varphi^n$ ed $\eta^n$ sono indipendenti, perché i loro primi due termini sono $1, \varphi$ e $1, \eta$, e nessuna è multipla dell’altra; essendo due, formano una base.
 
 La successione di Fibonacci si scrive dunque $s_n = a\varphi^n + b\eta^n$. Per $n = 0$ si ha $a + b = 0$, e per $n = 1$ si ha $a(\varphi - \eta) = 1$; poiché $\varphi - \eta = \sqrt{5}$,
 
@@ -177,7 +177,7 @@ $$\ell_1(0) = \frac{(-2)(-3)}{(-1)(-2)} = 3, \quad \ell_2(0) = \frac{(-1)(-3)}{(
 
 Se ne ricava $s = 30 - 18 + 6 = 18$, il cui resto nella divisione per 13 è 5. Il polinomio usato per costruire l’esercizio è $5 + 3x + 2x^2$, e assume in effetti i valori 10, 19 e 32, con resti 10, 6 e 6.
 
-Si supponga ora che siano note soltanto le prime due coppie. Per ciascuno dei tredici valori possibili di $s$ esiste uno e un solo polinomio di grado non superiore a 2 che assume il valore $s$ in 0, 10 in 1 e 6 in 2, giacché tre valori in tre punti distinti sono le coordinate in una base. Tutti i segreti sono dunque compatibili con i dati, ciascuno in un solo modo. Se i due coefficienti diversi dal termine noto sono stati scelti a caso con uguale probabilità, i tredici segreti restano equiprobabili come lo erano prima di conoscere le due coppie.
+Si supponga ora che siano note soltanto le prime due coppie. Tre valori in tre punti distinti sono le coordinate di un polinomio in una base, sicché per ciascuno dei tredici valori possibili di $s$ esiste uno e un solo polinomio di grado non superiore a 2 che assume il valore $s$ in 0, 10 in 1 e 6 in 2. Tutti i segreti sono dunque compatibili con i dati, ciascuno in un solo modo. Se i due coefficienti diversi dal termine noto sono stati scelti a caso con uguale probabilità, i tredici segreti restano equiprobabili come lo erano prima di conoscere le due coppie.
 
-Il ragionamento richiede che si possa dividere per ogni resto diverso da zero, il che è vero perché 13 è un numero primo. La lezione 11 ne darà la dimostrazione.
+Il ragionamento richiede che si possa dividere per ogni resto diverso da zero, il che è vero perché 13 è un numero primo, come la lezione 11 dimostrerà.
 ```

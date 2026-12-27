@@ -4,7 +4,7 @@ obiettivo: Describe a linear transformation by a matrix, distinguish what depend
 simbolo: circuito
 fonti: J. J. Sylvester, Additions to the Articles “On a New Class of Theorems”, 1850 | A. Cayley, A Memoir on the Theory of Matrices, 1858 | M. Born, P. Jordan, Zur Quantenmechanik, 1925 | A. Wintner, The Unboundedness of Quantum-Mechanical Matrices, 1947 | H. Wielandt, Über die Unbeschränktheit der Operatoren der Quantenmechanik, 1949 | V. Strassen, Gaussian Elimination is Not Optimal, 1969 | N. J. Higham, Cayley, Sylvester, and Early Matrix Theory, 2008 | M. Shapiro, N. Preguiça, C. Baquero, M. Zawirski, Conflict-free Replicated Data Types, 2011 | Lay, §§1.8, 1.9, 2.1–2.4, 3.1–3.3, 5.4 | Zee, pp. 9–19, 25
 ---
-The term matrix was introduced by James Joseph Sylvester in 1850 to denote a table from which determinants are obtained. Eight years later Arthur Cayley, who shared with Sylvester the legal profession and mathematical interests, treated tables as autonomous quantities, to be added and multiplied, and derived the rule of the product from the composition of two linear substitutions. From the first pages of the memoir he warned that two matrices, in general, cannot be exchanged. The circumstance appeared for many decades a peculiarity of the calculus. In 1925 it became the central fact of a physical theory, when Max Born recognised the product of matrices in Werner Heisenberg’s rules, and in the dependence on order the condition that replaced those of Bohr.
+The term matrix was introduced by James Joseph Sylvester in 1850 to denote a table from which determinants are obtained. Eight years later Arthur Cayley, who shared with Sylvester the legal profession and mathematical interests, treated tables as autonomous quantities, to be added and multiplied, and derived the rule of the product from the composition of two linear substitutions. From the first pages of the memoir he warned that two matrices, in general, cannot be interchanged, a circumstance that for many decades appeared to be a peculiarity of the calculus. In 1925 it assumed primary importance in a physical theory, when Max Born recognised in Werner Heisenberg’s rules the product of matrices, and in the dependence on order the condition that replaced those of Bohr.
 
 The lesson sets out the correspondence between transformations and matrices, and arrives at the commutator, the quantity that measures the difference between the two orders. It will be concluded, at the end, that the relation between position and momentum cannot be realised with finite matrices, and that one must pass to the spaces of functions of the next lesson.
 
@@ -14,13 +14,13 @@ A function $A$, which associates with every vector of a space a vector of the sa
 
 $$A(a\mathbf{u} + b\mathbf{w}) = a\,A\mathbf{u} + b\,A\mathbf{w}.$$
 
-The rotations of the plane about the origin, projections, the differentiation of a polynomial are linear; a translation is not, given that it moves the zero vector. The condition is very restrictive. If $\mathbf{e}_1, \ldots, \mathbf{e}_n$ is a basis, the vectors $A\mathbf{e}_1, \ldots, A\mathbf{e}_n$ determine the entire transformation, because the image of every other vector is a combination of them with known coefficients. Writing each image in the basis one obtains $n^2$ numbers,
+The rotations of the plane about the origin, projections, the differentiation of a polynomial are linear; a translation is not, given that it moves the zero vector. The condition is very restrictive: if $\mathbf{e}_1, \ldots, \mathbf{e}_n$ is a basis, the vectors $A\mathbf{e}_1, \ldots, A\mathbf{e}_n$ determine the entire transformation, because the image of every other vector is a combination of them with known coefficients. Writing each image in the basis one obtains $n^2$ numbers,
 
 $$A\mathbf{e}_k = \sum_{j=1}^{n} A_{jk}\,\mathbf{e}_j,$$
 
 which are arranged in a matrix, putting in column $k$ the coordinates of the image of $\mathbf{e}_k$. If the basis is orthonormal, multiplying by $\bra{e_j}$ one derives $A_{jk} = \bra{e_j}A\ket{e_k}$, and by the completeness relation the transformation is recomposed in the form $A = \sum_{jk} A_{jk}\ket{e_j}\bra{e_k}$.
 
-Differentiation offers an example less usual than rotations. In the space of the polynomials of degree not greater than 2, with the basis $1, x, x^2$, the derivatives of the three elements are $0$, $1$ and $2x$, and the corresponding matrix is
+An example different from the rotations is differentiation. In the space of the polynomials of degree not greater than 2, with the basis $1, x, x^2$, the derivatives of the three elements are $0$, $1$ and $2x$, and the corresponding matrix is
 
 $$D = \pmatrix{0 & 1 & 0 \\ 0 & 0 & 2 \\ 0 & 0 & 0}.$$
 
@@ -52,7 +52,7 @@ Since every figure can be subdivided into squares as small as one pleases, all a
 The unit square and its image for three matrices. The area of the image is the determinant.
 ```
 
-When the determinant vanishes the image is reduced to a segment. Different vectors then have the same image, and the transformation cannot be inverted. In the contrary case the inverse exists, and is itself linear. The condition $\det(A - \lambda I) = 0$, on which lesson 7 is founded, expresses precisely the fact that $A - \lambda I$ annihilates some vector different from zero.
+When the determinant vanishes the image is reduced to a segment, different vectors have the same image, and the transformation cannot be inverted; in the contrary case the inverse exists, and is itself linear. The condition $\det(A - \lambda I) = 0$, on which lesson 7 is based, therefore expresses the fact that $A - \lambda I$ annihilates some non-zero vector.
 
 ## What depends on the basis {#base}
 
@@ -60,7 +60,7 @@ One and the same transformation is represented by different matrices in differen
 
 $$A' = B^{-1}AB.$$
 
-Two quantities remain unchanged. The determinant does so by the rule of the product, given that $\det B^{-1}$ and $\det B$ are inverse to each other. The second is the **trace**, the sum of the diagonal elements. For any two matrices one has in fact
+The change of basis leaves the determinant unchanged, by the product rule, given that $\det B^{-1}$ and $\det B$ are inverses of each other, and leaves unchanged the **trace**, the sum of the diagonal elements. For any two matrices one has indeed
 
 $$\text{Tr}(AB) = \sum_{j,k} A_{jk}B_{kj} = \sum_{k,j} B_{kj}A_{jk} = \text{Tr}(BA),$$
 
@@ -84,7 +84,7 @@ When it is zero the two transformations can be exchanged, and are said to commut
 
 $$[A, B] = -[B, A], \quad [A, BC] = [A, B]\,C + B\,[A, C], \quad [A, [B, C]] + [B, [C, A]] + [C, [A, B]] = 0.$$
 
-They are the same rules that Poisson brackets obey, and this coincidence allowed Paul Dirac to carry the calculations of classical mechanics over into quantum mechanics. One need only preserve the order of the factors in the second rule, a precaution that is superfluous for functions.
+The same rules hold for Poisson brackets, and this coincidence allowed Paul Dirac to carry the calculations of classical mechanics over into quantum mechanics. One need only preserve the order of the factors in the second rule, a precaution that is superfluous for functions.
 
 The simplest case is provided by the three **Pauli matrices**, which describe the measurable quantities of a qubit:
 
@@ -96,7 +96,7 @@ $$[X, Y] = 2iZ, \quad [Y, Z] = 2iX, \quad [Z, X] = 2iY.$$
 
 Comparing these relations with those derived in lesson 1 of Mechanics for the components of the angular momentum one recognises the same structure, up to the factor $2i$. A qubit therefore possesses the algebra of an object that rotates in three-dimensional space, and lesson 10 of Mechanics will explain the reason.
 
-The gates Z and H provide an example in which the order is decisive. Both are reflections: the first leaves the direction of $\ket{0}$ unchanged, the second that inclined by 22.5°. The composition of two reflections is a rotation by twice the angle between the two axes, from the first axis towards the second, and by exchanging them one rotates in the opposite sense. Starting from $\ket{0}$ one reaches in one case $\ket{+}$, in the other $\ket{-}$.
+With the Z and H gates the effect of the order can be recognised geometrically, because both are reflections: the first leaves the direction of $\ket{0}$ unchanged, the second the one inclined by 22.5°. The composition of two reflections is a rotation by twice the angle between the two axes, from the first axis towards the second, and by exchanging them one rotates in the opposite sense. Starting from $\ket{0}$ one reaches in one case $\ket{+}$, in the other $\ket{-}$.
 
 ```figura nome=specchi
 Two reflections applied to the same vector in the two orders. The axes are at 0° and at 22.5°.
@@ -140,9 +140,9 @@ Aurel Wintner in 1947 and Helmut Wielandt in 1949 proved a stronger result. In i
 
 ## The classical counterpart {#classico}
 
-The product of two matrices of order $n$ computed with (4) requires $n^3$ multiplications. Volker Strassen showed in 1969 that two matrices of order 2 can be multiplied with seven products instead of eight, and that by applying the procedure to blocks the cost becomes proportional to $n^{2.81}$; since then the exponent has been reduced several times, and what the minimum may be is unknown. Associativity has an even greater practical importance. To apply to a vector the product of many matrices it is convenient to proceed from right to left, with $n^2$ operations for each factor, instead of multiplying the matrices together. A simulator of quantum circuits chooses precisely this way, and since every gate acts on few qubits the cost per gate is reduced to a multiple of $2^q$, where $q$ is the number of qubits.
+The product of two matrices of order $n$ computed with (4) requires $n^3$ multiplications. Volker Strassen showed in 1969 that two matrices of order 2 can be multiplied with seven products instead of eight, and that by applying the procedure to blocks the cost becomes proportional to $n^{2.81}$; since then the exponent has been reduced several times, and what the minimum may be is unknown. Associativity has an even greater practical importance, because to apply the product of many matrices to a vector it is advantageous to proceed from right to left, with $n^2$ operations for each factor, instead of multiplying the matrices together. A simulator of quantum circuits operates in this way, and since each gate acts on few qubits the cost per gate is reduced to a multiple of $2^q$, where $q$ is the number of the qubits.
 
-Commutativity is a resource in distributed systems. When the copies of one and the same document receive modifications from several persons, the messages can arrive in different orders, and to obtain the same result one needs either a prior agreement or the certainty that the operations can be exchanged. Marc Shapiro and his collaborators defined in 2011 data structures in which all simultaneous modifications commute, and the copies converge without coordination. In quantum circuits an analogous principle holds: gates that commute can be carried out at the same instant, or rearranged to reduce the overall duration, and compilers make systematic use of this.
+Commutativity also finds a use in distributed systems. When the copies of one and the same document receive changes from several people, the messages may arrive in different orders, and to obtain the same result one needs either a prior agreement or the certainty that the operations can be interchanged. Marc Shapiro and his collaborators defined in 2011 data structures in which all simultaneous modifications commute, and the copies converge without coordination. In quantum circuits an analogous principle holds: gates that commute can be carried out at the same instant, or rearranged to reduce the overall duration, and compilers make systematic use of this.
 
 ## Problem: Two reflections {#riflessioni}
 
@@ -165,7 +165,7 @@ The commutator vanishes when $2(\beta - \alpha)$ is a multiple of $\pi$, that is
 
 The matrix Z is $F_0$, and H is $F_{\pi/8}$, as is seen by substituting $\cos(\pi/4) = \sin(\pi/4) = 1/\sqrt{2}$. The composition HZ therefore rotates by 45°. After $n$ applications the state has rotated by $45n$ degrees with respect to $\ket{0}$, and the probability of reading 1 is $\sin^2(45°\,n)$: it is $1/2$, $1$, $1/2$, $0$ for $n = 1, 2, 3, 4$.
 
-Grover’s algorithm, in module 6, is founded on the same fact. Every iteration is composed of two reflections, with respect to two lines that form a small angle, and their product rotates the state by a constant angle towards the solution.
+On the same fact is based, in module 6, Grover’s algorithm, in which each iteration is composed of two reflections, about two lines forming a small angle, whose product rotates the state by a constant angle towards the solution.
 ```
 
 ## Problem: The Pauli basis {#base_pauli}
@@ -215,5 +215,5 @@ If $\Vert A^{n-1}\Vert$ is different from zero one can divide, and obtains $n|c|
 
 There remains the case in which $A^{n-1}$ is zero for some $n$. Take the smallest integer $k$ for which $A^k = 0$. The relation proved gives $kc\,A^{k-1} = [A^k, B] = 0$, and hence $A^{k-1} = 0$, against the choice of $k$; for $k = 1$ one would have $A = 0$, which is incompatible with the hypothesis.
 
-The argument makes no use of the dimension. For position and momentum the conclusion is that at least one of the two must be unbounded, and in fact both are.
+The argument makes no use of the dimension, and applied to position and momentum it leads to the conclusion that at least one of the two must be unbounded; in fact both of them are.
 ```

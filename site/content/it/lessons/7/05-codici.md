@@ -5,7 +5,7 @@ simbolo: codici
 slide: 76
 fonti: P. W. Shor, Scheme for Reducing Decoherence in Quantum Computer Memory, 1995 | A. M. Steane, Error Correcting Codes in Quantum Theory, 1996 | R. Laflamme, C. Miquel, J. P. Paz, W. H. Zurek, Perfect Quantum Error Correcting Code, 1996 | D. Gottesman, Stabilizer Codes and Quantum Error Correction, 1997 | Google Quantum AI, Quantum Error Correction below the Surface Code Threshold, 2024 | Mermin, §§5.5–5.7, app. N
 ---
-Il codice a tre qubit corregge una sola specie di errore. Fra il 1995 e il 1997 una rapida successione di lavori condusse a codici capaci di proteggere un qubit da qualunque alterazione di un singolo componente, e a una teoria generale che li comprende. Shor aprì la serie con nove qubit, Andrew Steane ne impiegò sette, il gruppo di Raymond Laflamme e quello di Bennett trovarono indipendentemente il codice minimo, che ne richiede cinque; Daniel Gottesman ne diede infine la descrizione unificata, il formalismo degli stabilizzatori, che questa lezione utilizza.
+Il codice a tre qubit corregge una sola specie di errore. Fra il 1995 e il 1997 una rapida successione di lavori condusse a codici capaci di proteggere un qubit da qualunque alterazione di un singolo componente, e a una teoria generale che li comprende. La serie comincia con i nove qubit del codice di Shor e prosegue con i sette di quello di Andrew Steane e con il codice minimo, di cinque qubit, trovato indipendentemente dal gruppo di Raymond Laflamme e da quello di Bennett; la descrizione unificata si deve a Daniel Gottesman, ed è il formalismo degli stabilizzatori, che questa lezione utilizza.
 
 ## Una base per gli errori {#errori}
 
@@ -19,7 +19,7 @@ $$M E \ket{\psi} = -E M \ket{\psi} = -E \ket{\psi},$$
 
 e la misura di $M$ rivela l’errore. I prodotti di Z rilevano le inversioni, i prodotti di X i cambi di segno.
 
-Il numero dei qubit necessari è soggetto a un limite. Con $n$ qubit gli errori singoli sono $3n$; se ciascuno di essi, e l’assenza di errori, conduce il dato in un proprio sottospazio di dimensione 2, deve essere
+Quanti qubit siano necessari si può stimare contando gli errori possibili. Con $n$ qubit gli errori singoli sono $3n$; se ciascuno di essi, e l’assenza di errori, conduce il dato in un proprio sottospazio di dimensione 2, deve essere
 
 $$2\,(1 + 3n) \leq 2^n.$$
 
@@ -85,7 +85,7 @@ cx q[0], q[6];
 
 Le otto parole contengono un numero pari di 1; lo stato codificato di $\ket{1}$ comprende le otto parole complementari.
 
-La simmetria del codice ha una conseguenza importante per il calcolo. Le porte X, Z, H e CNOT sul dato codificato si realizzano applicando la stessa porta a ciascun qubit fisico, posizione per posizione. Un guasto durante l’operazione danneggia allora un solo qubit per blocco e rimane correggibile. Un teorema dimostrato da Bryan Eastin ed Emanuel Knill nel 2009 esclude tuttavia che un codice possa ottenere in questo modo un insieme universale di porte, e le rimanenti richiedono procedimenti più costosi, come quello fondato sul teletrasporto.
+Dalla simmetria del codice segue che le porte X, Z, H e CNOT sul dato codificato si realizzano applicando la stessa porta a ciascun qubit fisico, posizione per posizione, e che un guasto durante l’operazione danneggia di conseguenza un solo qubit per blocco e rimane correggibile. Un teorema dimostrato da Bryan Eastin ed Emanuel Knill nel 2009 esclude tuttavia che un codice possa ottenere in questo modo un insieme universale di porte, e le rimanenti richiedono procedimenti più costosi, come quello fondato sul teletrasporto.
 
 ## Il codice di Shor e la degenerazione {#shor}
 
@@ -100,7 +100,7 @@ Il codice a nove qubit combina i due codici a ripetizione: tre blocchi di tre qu
 
 ## Dai codici ai dispositivi {#superficie}
 
-I codici della tabella richiedono controlli fra qubit lontani. Nel **codice di superficie**, derivato dalle ricerche di Alexei Kitaev, i qubit sono disposti su una griglia e ogni controllo ne coinvolge al più quattro vicini; la soglia è prossima all’1% di errore per operazione, assai più alta che nei codici precedenti. Il suo costo è elevato: per una distanza $d$, che permette di correggere $(d-1)/2$ errori, un qubit logico occupa $2d^2 - 1$ qubit fisici.
+I codici della tabella richiedono controlli fra qubit lontani, difficoltà che non si presenta nel **codice di superficie**, derivato dalle ricerche di Alexei Kitaev, dove i qubit sono disposti su una griglia e ogni controllo ne coinvolge al più quattro vicini; la soglia è prossima all’1% di errore per operazione, assai più alta che nei codici precedenti. Il suo costo è elevato: per una distanza $d$, che permette di correggere $(d-1)/2$ errori, un qubit logico occupa $2d^2 - 1$ qubit fisici.
 
 Nel 2024 il gruppo di ricerca di Google ha mostrato su un processore a superconduttori che, passando da distanza 5 a distanza 7, l’errore logico si riduce di un fattore superiore a 2, fino a circa 0,14% per ciclo di correzione. L’esperimento, condotto con un solo qubit logico conservato in memoria, dimostra il funzionamento al di sotto della soglia; il calcolo su un gran numero di qubit logici, con errori di un milionesimo o meno, è l’obiettivo ancora da raggiungere.
 

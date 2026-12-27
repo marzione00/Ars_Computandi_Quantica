@@ -6,7 +6,7 @@ fonti: J. le Rond d’Alembert, Recherches sur la courbe que forme une corde ten
 ---
 Lo stato di una particella è composto di due numeri, quello di una corda che vibra dell’intera forma della corda e della velocità di ogni suo punto. Nel 1747 Jean le Rond d’Alembert scrisse l’equazione che ne governa il moto e la risolse sommando due onde che viaggiano in versi opposti; pochi anni dopo Daniel Bernoulli ne diede una seconda soluzione, come sovrapposizione di oscillazioni stazionarie. La controversia sulla generalità della seconda, ricordata nella lezione 4 di Algebra, si chiuse con il riconoscimento che le due descrizioni sono equivalenti.
 
-Entrambe sopravvivono nella meccanica quantistica. I modi stazionari diventano gli stati di energia definita, e i gruppi di onde che viaggiano rappresentano particelle in movimento. La questione di quale sia la velocità di un gruppo, che gli studiosi dell’ottica affrontarono nell’Ottocento, si rivelò decisiva quando Louis de Broglie associò un’onda all’elettrone.
+Entrambe le descrizioni si conservano nella meccanica quantistica, dove i modi stazionari diventano gli stati di energia definita, e i gruppi di onde che viaggiano rappresentano particelle in movimento. Quale sia la velocità di un gruppo, questione che gli studiosi dell’ottica avevano affrontato nell’Ottocento, divenne perciò un problema di primo piano quando Louis de Broglie associò un’onda all’elettrone.
 
 ## Dalle perline alla corda {#corda}
 
@@ -22,7 +22,7 @@ La stessa equazione descrive il suono in un tubo e il campo elettromagnetico nel
 
 ## Onde viaggianti {#viaggianti}
 
-Una forma qualsiasi $f$ che si sposti rigidamente verso destra con velocità $v$ è descritta da $u(x, t) = f(x - vt)$. Derivando due volte rispetto al tempo si ottiene $v^2f''$, e rispetto alla posizione $f''$: la (2) è soddisfatta. Lo stesso vale per una forma che si muova verso sinistra. La soluzione di d’Alembert è la somma delle due,
+Una forma qualsiasi $f$ che si sposti rigidamente verso destra con velocità $v$ è descritta da $u(x, t) = f(x - vt)$. Derivando due volte rispetto al tempo si ottiene $v^2f''$, e rispetto alla posizione $f''$: la (2) è soddisfatta, e lo stesso vale per una forma che si muova verso sinistra. La soluzione di d’Alembert è la somma delle due,
 
 $$u(x, t) = f(x - vt) + g(x + vt),$$
 
@@ -66,7 +66,7 @@ L’energia complessiva è la somma delle energie dei singoli modi, ciascuna cos
 
 ## La dispersione {#dispersione}
 
-Nell’equazione (2) ogni onda sinusoidale viaggia con la stessa velocità. Il risultato è una proprietà dell’approssimazione continua. Cercando nella (1) una soluzione della forma $e^{i(kja - \omega t)}$ e indicando con $\omega_0$ la quantità $\sqrt{\tau/ma}$, si ottiene la **relazione di dispersione**
+Che nell’equazione (2) ogni onda sinusoidale viaggi con la stessa velocità è una conseguenza dell’approssimazione continua. Cercando nella (1) una soluzione della forma $e^{i(kja - \omega t)}$ e indicando con $\omega_0$ la quantità $\sqrt{\tau/ma}$, si ottiene la **relazione di dispersione**
 
 $$\omega(k) = 2\omega_0\left|\sin\frac{ka}{2}\right|.$$
 
@@ -74,7 +74,7 @@ Per lunghezze d’onda molto maggiori di $a$ il seno si confonde con il proprio 
 
 ## La velocità di un gruppo {#gruppo}
 
-La cresta di un’onda sinusoidale si sposta con la **velocità di fase** $\omega/k$. Un’onda di questo tipo è però estesa a tutto lo spazio e identica in ogni punto, e non può trasportare un segnale né rappresentare un oggetto localizzato. Per formarne uno occorre sovrapporre onde con numeri d’onda diversi. Il caso più semplice è la somma di due onde uguali con numeri d’onda $k \pm \kappa$ e pulsazioni $\omega \pm \epsilon$:
+La cresta di un’onda sinusoidale si sposta con la **velocità di fase** $\omega/k$. Un’onda di questo tipo è però estesa a tutto lo spazio e identica in ogni punto, e non può trasportare un segnale né rappresentare un oggetto localizzato, per il quale occorre sovrapporre onde con numeri d’onda diversi. Il caso più semplice è la somma di due onde uguali con numeri d’onda $k \pm \kappa$ e pulsazioni $\omega \pm \epsilon$:
 
 $$\cos[(k + \kappa)x - (\omega + \epsilon)t] + \cos[(k - \kappa)x - (\omega - \epsilon)t] = 2\cos(\kappa x - \epsilon t)\,\cos(kx - \omega t).$$
 
@@ -88,7 +88,7 @@ la **velocità di gruppo**. Per giustificarla si scriva il gruppo come un integr
 Un gruppo di onde sull’acqua profonda, dove la velocità di gruppo è la metà di quella di fase. La sfera segue una cresta.
 ```
 
-La storia del concetto mostra quanto un risultato possa restare inosservato. Hamilton trattò la propagazione di un gruppo in un mezzo dispersivo nel 1839, e ne pubblicò soltanto brevi riassunti, che rimasero senza seguito. George Gabriel Stokes assegnò la questione come tema d’esame a Cambridge nel 1876, Lord Rayleigh ne sviluppò la teoria a partire dal 1877, e il lavoro di Hamilton tornò alla luce nel 1914, quando Thomas Havelock lo segnalò in una monografia.
+Il concetto fu scoperto più volte. Hamilton trattò la propagazione di un gruppo in un mezzo dispersivo nel 1839, e ne pubblicò soltanto brevi riassunti, che rimasero senza seguito. George Gabriel Stokes assegnò la questione come tema d’esame a Cambridge nel 1876, Lord Rayleigh ne sviluppò la teoria a partire dal 1877, e il lavoro di Hamilton tornò alla luce nel 1914, quando Thomas Havelock lo segnalò in una monografia.
 
 Per una particella libera la relazione $\omega = \hbar k^2/2m$ fornisce una velocità di gruppo $\hbar k/m$, doppia di quella di fase. Poiché la quantità di moto è $\hbar k$, la velocità di gruppo coincide con quella della particella classica, e l’altra è priva di significato diretto. Il risultato è una delle ragioni per le quali l’idea di de Broglie apparve plausibile.
 
@@ -96,7 +96,7 @@ Per una particella libera la relazione $\omega = \hbar k^2/2m$ fornisce una velo
 
 Le due soluzioni dell’equazione delle onde corrispondono a due programmi. Quello fondato sui modi calcola i coefficienti con una trasformata di Fourier, li moltiplica per i coseni e torna alla forma, con un numero di operazioni proporzionale a $N\log N$ per qualunque istante. Quello fondato sulla (3) tratta la corda come una memoria circolare di $2N$ celle, il cui contenuto scorre di un posto a ogni passo e cambia segno agli estremi: un passo richiede soltanto di spostare un indice. Nel 1983 Kevin Karplus e Alex Strong pubblicarono un metodo di sintesi del suono che si riduce a questo schema, con l’aggiunta della media fra celle vicine che simula lo smorzamento, e che poteva essere eseguito in tempo reale dai microprocessori dell’epoca.
 
-Un terzo programma sostituisce le derivate con differenze, e calcola il valore in un punto al tempo successivo dai valori nel punto stesso e nei due adiacenti. Richard Courant, Kurt Friedrichs e Hans Lewy dimostrarono nel 1928 che un procedimento siffatto può convergere soltanto se in un passo di durata $h$ l’onda percorre una distanza non superiore a quella fra due punti, $vh \leq a$. La ragione è di natura informativa: il valore esatto dipende dai dati contenuti in un intervallo di ampiezza $2vt$, e un programma che consulti un intervallo minore ignora una parte dei dati necessari. Una limitazione simile vale per un circuito quantistico composto di porte fra qubit adiacenti, nel quale dopo $d$ strati una misura può dipendere soltanto dai qubit che distano al più $d$ posti.
+Un terzo programma sostituisce le derivate con differenze, e calcola il valore in un punto al tempo successivo dai valori nel punto stesso e nei due adiacenti. Richard Courant, Kurt Friedrichs e Hans Lewy dimostrarono nel 1928 che un procedimento siffatto può convergere soltanto se in un passo di durata $h$ l’onda percorre una distanza non superiore a quella fra due punti, $vh \leq a$. La ragione è che il valore esatto dipende dai dati contenuti in un intervallo di ampiezza $2vt$, sicché un programma che consulti un intervallo minore trascura una parte dei dati necessari. Una limitazione simile vale per un circuito quantistico composto di porte fra qubit adiacenti, nel quale dopo $d$ strati una misura può dipendere soltanto dai qubit che distano al più $d$ posti.
 
 ## Problema: Due corde annodate {#giunzione}
 
@@ -107,7 +107,7 @@ La pulsazione $\omega$ è la stessa nelle due corde, perché il nodo si muove co
 
 $$u = e^{ik_1x} + r\,e^{-ik_1x} \text{ per } x < 0, \quad u = t\,e^{ik_2x} \text{ per } x > 0.$$
 
-Nel nodo lo spostamento è lo stesso dalle due parti. Anche la derivata deve essere continua: la forza trasversale è la tensione moltiplicata per la pendenza, e una differenza finita, agendo su un nodo privo di massa, produrrebbe un’accelerazione infinita. Le due condizioni sono
+Nel nodo lo spostamento è lo stesso dalle due parti, e anche la derivata deve essere continua: la forza trasversale è la tensione moltiplicata per la pendenza, e una differenza finita, agendo su un nodo privo di massa, produrrebbe un’accelerazione infinita. Le due condizioni sono
 
 $$1 + r = t, \quad k_1(1 - r) = k_2t,$$
 
@@ -121,7 +121,7 @@ $$k_1r^2 + k_2t^2 = \frac{k_1(k_1 - k_2)^2 + 4k_1^2k_2}{(k_1 + k_2)^2} = \frac{k
 
 che è l’energia incidente.
 
-Se la seconda corda è molto più pesante, $k_2$ cresce e $r$ tende a $-1$: il nodo si comporta come un estremo fisso. Se le corde sono uguali la riflessione scompare. Le stesse due condizioni, continuità della funzione e della derivata, si imporranno alla funzione d’onda di un elettrone che incontra un gradino di potenziale, e daranno le stesse formule.
+Se la seconda corda è molto più pesante, $k_2$ cresce e $r$ tende a $-1$, e il nodo si comporta come un estremo fisso; se le corde sono uguali la riflessione scompare. Le stesse due condizioni, continuità della funzione e della derivata, si imporranno alla funzione d’onda di un elettrone che incontra un gradino di potenziale, e daranno le stesse formule.
 ```
 
 ## Problema: Fase e gruppo in tre mezzi {#mezzi}
@@ -137,7 +137,7 @@ Per la catena la velocità di fase è $2\omega_0\sin(ka/2)/k$, e quella di grupp
 | $\pi/2$ | $0{,}900\,v$ | $0{,}707\,v$ |
 | $\pi$ | $0{,}637\,v$ | $0$ |
 
-Per $ka = \pi$ perline vicine oscillano in versi opposti. L’onda è stazionaria, e un gruppo formato intorno a questo numero d’onda resta fermo.
+Per $ka = \pi$ perline vicine oscillano in versi opposti, l’onda è stazionaria, e un gruppo formato intorno a questo numero d’onda resta fermo.
 
 Per l’acqua profonda $\omega = \sqrt{gk}$, e
 

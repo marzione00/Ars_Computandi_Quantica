@@ -4,7 +4,7 @@ obiettivo: Measure information and establish when a cipher is unbreakable.
 simbolo: chiave
 fonti: C. E. Shannon, A Mathematical Theory of Communication, 1948 | C. E. Shannon, Communication Theory of Secrecy Systems, 1949 | W. Diffie, M. E. Hellman, New Directions in Cryptography, 1976 | Wilde, §§2.1, 2.2, 10.1
 ---
-Complexity theory measures the cost of a computation and disregards the content of the data on which it operates. A second quantity, information, received a mathematical definition in 1948, when Claude Shannon, a researcher at Bell Laboratories, published a work on the technical problem of transmitting messages over noisy lines. His approach deliberately gave up meaning: a message is an element chosen from a set of possibilities, and what counts is how many alternatives there were and how probable each of them was.
+Complexity theory measures the cost of a computation and disregards the content of the data on which it operates. A second quantity, information, received a mathematical definition in 1948, when Claude Shannon, a researcher at Bell Laboratories, published a work on the technical problem of transmitting messages over noisy lines. His approach deliberately disregarded meaning: a message appears in it as an element chosen from a set of possibilities, and the measure of information depends only on the number of the alternatives and on their probability.
 
 ## Shannon’s entropy {#entropia}
 
@@ -18,11 +18,11 @@ measured in bits. Between two alternatives the entropy reaches its maximum, 1 bi
 The entropy of a coin as a function of the probability of heads. The height of the column is the number of bits needed, on average, to record a toss.
 ```
 
-The choice of this function is justified by the role it plays in the theorems. Shannon’s first theorem establishes that a long sequence of $N$ independent symbols can be encoded with a number of bits as close as desired to $N H(X)$, and that no code can go below that value without losing information. Entropy is therefore the limit of compression. John von Neumann had introduced its analogue for quantum states as early as 1927, and modules 2 and 7 will make use of it.
+The choice of this function is justified by the role it plays in the theorems. Shannon’s first theorem states that a long sequence of $N$ independent symbols can be encoded with a number of bits as close as desired to $N H(X)$, and that no code can go below this value without losing information, so that entropy represents the limit of compression. John von Neumann had introduced its analogue for quantum states as early as 1927, and modules 2 and 7 will make use of it.
 
 ## Transmission through a channel {#canale}
 
-The second problem concerns noise. The most obvious remedy consists in repeating every bit, and its cost is equally evident: by tripling the message the error probability per bit goes from $p$ to
+The second problem concerns noise. The most obvious remedy, the repetition of each bit, carries a high cost: when the message is tripled the probability of error per bit passes from $p$ to
 
 $$p' = 3p^2(1 - p) + p^3,$$
 
@@ -32,7 +32,7 @@ which is smaller than $p$ when $p < 1/2$, while the rate of transmission is redu
 The scheme of a communication according to Shannon, with a repetition code that corrects one error.
 ```
 
-Shannon proved the contrary. Every channel is associated with a **capacity** $C$, equal to the greatest amount of information that the output provides about the input, and at any rate below $C$ there are codes whose error probability is as small as desired. For a channel that flips each bit with probability $p$ it is
+Shannon proved instead that with every channel there is associated a **capacity** $C$, equal to the maximum of the information that the output provides about the input, and that at any rate below $C$ there exist codes whose probability of error is arbitrarily small. For a channel that flips each bit with probability $p$ it is
 
 $$C = 1 + p \log_2 p + (1 - p) \log_2 (1 - p).$$
 
@@ -81,9 +81,9 @@ Shannon also proved that perfect secrecy demands a key at least as long as the m
 
 ## Computational secrecy {#computazionale}
 
-The solution adopted in today’s communications gives up perfect secrecy. In 1976 Whitfield Diffie and Martin Hellman showed that two people can agree on a key over a line that is being intercepted, provided that a **one-way function** exists, easy to compute and hard to invert; the following year Ronald Rivest, Adi Shamir and Leonard Adleman built the RSA system on related principles. In both cases security depends on the cost of the best known algorithms, and therefore on complexity assumptions that nobody has proved.
+Present-day communications have abandoned perfect secrecy in favour of a secrecy founded on the cost of computation. In 1976 Whitfield Diffie and Martin Hellman showed that two people can agree on a key over an intercepted line, provided that there exists a **one-way function**, easy to compute and hard to invert; the following year Ronald Rivest, Adi Shamir and Leonard Adleman built the RSA system on related principles. In both cases security depends on the cost of the best known algorithms, and therefore on complexity assumptions that nobody has proved.
 
-At this point the paths followed so far come together. Shor’s algorithm invalidates the assumptions on which Diffie–Hellman and RSA rest; quantum key distribution, in module 7, faces with physical means the problem that Vernam’s cipher left unsolved; post-quantum cryptography, in module 8, keeps the computational approach and replaces its hard problems.
+The later modules take up the question from three sides. Shor’s algorithm invalidates the assumptions on which Diffie–Hellman and RSA rest; quantum key distribution, in module 7, addresses by physical means the problem that the Vernam cipher left unsolved; post-quantum cryptography, in module 8, keeps the computational approach and replaces its hard problems.
 
 ## Exercise: Decryption {#decifrare}
 

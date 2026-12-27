@@ -8,13 +8,13 @@ La macchina di Turing descrive tutto ciò che è calcolabile, e per questa ragio
 
 ## Problemi e linguaggi {#linguaggi}
 
-Per confrontare macchine diverse conviene considerare problemi la cui risposta sia affermativa o negativa. Fissato un alfabeto $\Sigma$, si indica con $\Sigma^*$ l’insieme delle parole finite che se ne possono formare; un problema di decisione si identifica allora con il **linguaggio** $L \subseteq \Sigma^*$ delle parole per le quali la risposta è affermativa, e risolverlo significa riconoscere se una parola assegnata vi appartenga. I multipli di 3 scritti in base due, le espressioni con parentesi bilanciate e i programmi che terminano sono, in questo senso, tre linguaggi.
+Il confronto fra macchine diverse si svolge su problemi la cui risposta sia affermativa o negativa. Fissato un alfabeto $\Sigma$, si indica con $\Sigma^*$ l’insieme delle parole finite che se ne possono formare; un problema di decisione si identifica allora con il **linguaggio** $L \subseteq \Sigma^*$ delle parole per le quali la risposta è affermativa, e risolverlo significa riconoscere se una parola assegnata vi appartenga. I multipli di 3 scritti in base due, le espressioni con parentesi bilanciate e i programmi che terminano sono, in questo senso, tre linguaggi.
 
 ## Gli automi finiti {#automi}
 
 La macchina più semplice è priva di nastro ausiliario: legge la parola da sinistra a destra, un simbolo alla volta, e conserva come unica memoria lo stato in cui si trova. Un **automa finito** è determinato da un insieme finito $Q$ di stati, da una funzione di transizione $\delta : Q \times \Sigma \to Q$, da uno stato iniziale e da un insieme di stati accettanti; la parola appartiene al linguaggio se la lettura si conclude in uno di questi ultimi.
 
-Il riconoscimento dei multipli di 3 ne offre un esempio. Aggiungere una cifra $b$ in fondo a un numero binario $m$ lo trasforma in $2m + b$, e il resto della divisione per 3 si aggiorna secondo la regola
+Ne è un esempio il riconoscimento dei multipli di 3, che si fonda su una proprietà della scrittura binaria: aggiungere una cifra $b$ in fondo a un numero $m$ lo trasforma in $2m + b$, e il resto della divisione per 3 si aggiorna secondo la regola
 
 $$r' = (2r + b) \bmod 3,$$
 
@@ -24,17 +24,17 @@ che dipende soltanto dal resto precedente e dalla cifra letta. Tre stati, uno pe
 L’automa che calcola il resto della divisione per 3. La freccia percorsa a ogni passo è determinata dallo stato e dalla cifra letta.
 ```
 
-La limitatezza della memoria ha conseguenze dimostrabili. Si consideri il linguaggio delle parole formate da $k$ zeri seguiti da $k$ uni. Un automa con $N$ stati che legga $N + 1$ zeri attraversa due volte lo stesso stato, dopo averne letti $i$ e dopo averne letti $j$, con $i \neq j$; da quel momento si comporta nello stesso modo nei due casi, e se accetta la parola con $i$ zeri e $i$ uni accetta necessariamente anche quella con $j$ zeri e $i$ uni, che non appartiene al linguaggio. Nessun automa finito può quindi riconoscerlo, perché per farlo dovrebbe contare senza limite.
+Dalla limitatezza della memoria segue che alcuni linguaggi, anche di struttura elementare, sono inaccessibili a ogni automa finito. Ne fornisce la dimostrazione il linguaggio delle parole formate da $k$ zeri seguiti da $k$ uni. Un automa con $N$ stati che legga $N + 1$ zeri attraversa due volte lo stesso stato, dopo averne letti $i$ e dopo averne letti $j$, con $i \neq j$; da quel momento si comporta nello stesso modo nei due casi, e se accetta la parola con $i$ zeri e $i$ uni accetta necessariamente anche quella con $j$ zeri e $i$ uni, che non appartiene al linguaggio. Nessun automa finito può quindi riconoscerlo, perché per farlo dovrebbe contare senza limite.
 
 ## La gerarchia di Chomsky {#gerarchia}
 
-Aggiungendo memoria si ottengono macchine progressivamente più potenti. Una pila, dalla quale si può leggere soltanto l’ultimo simbolo depositato, permette di riconoscere i linguaggi liberi dal contesto, che descrivono la struttura annidata delle espressioni aritmetiche e dei programmi; un nastro di lunghezza proporzionale all’ingresso conduce ai linguaggi dipendenti dal contesto; un nastro illimitato, infine, alla macchina di Turing. Le inclusioni fra i quattro livelli sono tutte proprie.
+L’aggiunta di memoria amplia progressivamente la classe dei linguaggi riconosciuti. Una pila, dalla quale si può leggere soltanto l’ultimo simbolo depositato, consente di trattare i linguaggi liberi dal contesto, che descrivono la struttura annidata delle espressioni aritmetiche e dei programmi; un nastro di lunghezza proporzionale all’ingresso conduce ai linguaggi dipendenti dal contesto, e un nastro illimitato alla macchina di Turing. Le inclusioni fra i quattro livelli sono tutte proprie.
 
 ```figura nome=linguaggi
 I quattro livelli della gerarchia di Chomsky, con il tipo di memoria che ciascuno richiede.
 ```
 
-Al di sopra della macchina di Turing la gerarchia si arresta, nel senso che gli arricchimenti proposti ne lasciano invariata la potenza. Più nastri, un nastro bidimensionale, una memoria ad accesso diretto come quella dei calcolatori reali definiscono le stesse funzioni calcolabili, e si simulano a vicenda con un aumento polinomiale del tempo.
+Al di sopra della macchina di Turing la gerarchia si arresta, perché gli arricchimenti proposti non estendono la classe delle funzioni calcolabili: più nastri, un nastro bidimensionale o una memoria ad accesso diretto, come quella dei calcolatori reali, definiscono modelli che si simulano a vicenda con un aumento polinomiale del tempo.
 
 ## Scelta e caso {#nondeterminismo}
 

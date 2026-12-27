@@ -36,7 +36,7 @@ c = measure q;
 
 ## The Bloch sphere {#sfera}
 
-Formula (1) contains four real numbers, but two of them are superfluous. The normalisation removes one. Another is removed by observing that two states that differ by a common factor $e^{i\gamma}$ give the same probabilities in any measurement, since the factor disappears in the squared modulus; $\alpha$ can therefore be chosen real and non-negative. Two angles remain:
+Formula (1) contains four real numbers, but two of them are superfluous. Normalisation eliminates one of them; the other is eliminated by observing that two states differing by a common factor $e^{i\gamma}$ give the same probabilities in any measurement, since the factor disappears in the squared modulus, and that $\alpha$ can therefore be chosen real and non-negative. The state is thus determined by two angles:
 
 $$\ket{\psi} = \cos\frac{\theta}{2}\ket{0} + e^{i\varphi}\sin\frac{\theta}{2}\ket{1}, \quad 0 \leq \theta \leq \pi, \quad 0 \leq \varphi < 2\pi.$$
 
@@ -90,7 +90,7 @@ The information that can be obtained from a qubit therefore depends on the measu
 
 The classical analogue of (1) is a random bit, described by the probabilities $p$ and $1 - p$. Its set of states is a segment, whose ends are the two certain values; the segment is found again in the sphere as the vertical diameter, and every inner point of the sphere represents a qubit of which one has incomplete knowledge. The space of the certain states, which for the bit reduces to two points, is a continuous surface for the qubit.
 
-Continuity might suggest that a qubit contains an unlimited amount of information, since the angle $\varphi$ has infinitely many digits. A theorem proved by Alexander Holevo in 1973 excludes it: the information that any measurement can extract from $n$ qubits, prepared in states chosen by the sender, is at most $n$ bits. The amplitudes determine the computation and remain for the most part inaccessible, and this asymmetry between the richness of the description and the poverty of the reading is the main difficulty in the design of quantum algorithms.
+Continuity might suggest that a qubit contains an unlimited amount of information, since the angle $\varphi$ has infinitely many digits. A theorem proved by Alexander Holevo in 1973 excludes it: the information that any measurement can extract from $n$ qubits, prepared in states chosen by the sender, is at most $n$ bits. The amplitudes determine the computation and remain largely inaccessible to readout; the design of quantum algorithms therefore consists above all in arranging them so that the few bits that can be obtained contain the answer sought.
 
 ## Exercise: A point of the equator {#equatore_i}
 

@@ -66,7 +66,7 @@ c[0] = measure q;
 
 ## Uno spin dopo un giro {#giro}
 
-Una rotazione di 360 gradi moltiplica per −1 lo stato di uno spin. Il segno è inosservabile finché riguarda l’intero stato, e lo si rivela facendo avvenire la rotazione in uno soltanto dei due cammini di un interferometro, qui rappresentati da un altro qubit. Senza rotazione l’uscita sarebbe 0 con certezza; dopo un giro è 1, e il fascio dell’esperimento della lezione 10 si spegne. Sostituendo nel programma `2 * pi` con `4 * pi` si torna a 0.
+Una rotazione di 360 gradi moltiplica per −1 lo stato di uno spin. Il segno è inosservabile finché riguarda l’intero stato, e lo si rileva facendo avvenire la rotazione in uno soltanto dei due cammini di un interferometro, qui rappresentati da un altro qubit. Senza rotazione l’uscita sarebbe 0 con certezza; dopo un giro è 1, e il fascio dell’esperimento della lezione 10 si spegne. Sostituendo nel programma `2 * pi` con `4 * pi` si torna a 0.
 
 ```esempio vista=interference
 // Rivela con un interferometro il segno acquistato da uno spin dopo un giro completo.

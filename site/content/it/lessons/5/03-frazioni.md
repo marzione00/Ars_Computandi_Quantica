@@ -4,7 +4,7 @@ obiettivo: Ricostruire il periodo da una lettura approssimata.
 simbolo: quoziente
 fonti: Euclide, Elementi, libro VII | G. H. Hardy, E. M. Wright, An Introduction to the Theory of Numbers, 1938 | P. W. Shor, Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer, 1997 | Mermin, §3.7, app. K
 ---
-Nella lezione precedente il periodo divideva esattamente il numero $Q$ degli esponenti, e la lettura era un multiplo intero di $Q/r$. In generale $r$ è ignoto e $Q$ è una potenza di due, sicché la coincidenza è eccezionale. Gli esiti si addensano allora attorno ai valori $kQ/r$, che non sono interi, e il periodo deve essere ricavato da un’approssimazione. Il problema di trovare una frazione semplice vicina a un numero assegnato fu risolto dalla matematica greca, con un procedimento che si legge negli *Elementi* di Euclide, e la sua teoria moderna risale a Eulero e a Lagrange.
+Nella lezione precedente il periodo divideva esattamente il numero $Q$ degli esponenti, e la lettura era un multiplo intero di $Q/r$. Tale coincidenza è eccezionale, perché $Q$ è una potenza di due e $r$ è un intero ignoto, in generale privo di questa forma. Gli esiti si addensano allora attorno ai valori $kQ/r$, che non sono interi, e il periodo deve essere ricavato da un’approssimazione. Il problema di trovare una frazione semplice vicina a un numero assegnato fu risolto dalla matematica greca, con un procedimento che si legge negli *Elementi* di Euclide, e la sua teoria moderna risale a Eulero e a Lagrange.
 
 ## Una lettura approssimata {#approssimata}
 

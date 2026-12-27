@@ -6,7 +6,7 @@ fonti: S.-D. Poisson, Mémoire sur la variation des constantes arbitraires dans 
 ---
 La prima lezione della parte storica ha definito lo stato di un sistema classico come la coppia formata dalla posizione e dalla quantità di moto, e ha enunciato le equazioni con le quali William Rowan Hamilton, fra il 1834 e il 1835, fece discendere il moto da una sola funzione. Occorre ora ricavarle e imparare a servirsene, perché la meccanica quantistica fu costruita sul loro modello: l’equazione di Schrödinger contiene la stessa funzione di Hamilton, trasformata in un operatore, e la regola con cui Paul Dirac tradusse una teoria nell’altra, nel 1925, riguarda un’operazione introdotta da Siméon-Denis Poisson nel 1809 per calcolare le orbite dei pianeti.
 
-L’esposizione si limita per lo più a una sola coordinata. In questo caso lo stato è un punto del piano, il moto è una curva, e tutte le proprietà che interessano si possono disegnare.
+L’esposizione si limita per lo più a una sola coordinata, caso nel quale lo stato è un punto del piano, il moto è una curva, e tutte le proprietà che interessano si possono disegnare.
 
 ## Dall’energia al moto {#energia}
 
@@ -22,9 +22,9 @@ La sua derivata rispetto a $p$ è $p/m$, e quella rispetto a $x$ è $dV/dx$. La 
 
 $$\frac{dx}{dt} = \frac{\partial H}{\partial p}, \quad \frac{dp}{dt} = -\frac{\partial H}{\partial x},$$
 
-che vale anche quando $H$ è una funzione più complicata della (2), come accade per una particella in un campo magnetico o per coordinate diverse da quelle cartesiane. La funzione $H$ si chiama **hamiltoniana**. Essa riassume l’intera legge del moto, e assegnarla equivale a specificare il sistema.
+che vale anche quando $H$ è una funzione più complicata della (2), come accade per una particella in un campo magnetico o per coordinate diverse da quelle cartesiane. La funzione $H$, che si chiama **hamiltoniana**, riassume l’intera legge del moto, e assegnarla equivale a specificare il sistema.
 
-La conservazione dell’energia ne è una conseguenza immediata. Lungo il moto la derivata di $H$ rispetto al tempo è
+Ne segue immediatamente la conservazione dell’energia, perché lungo il moto la derivata di $H$ rispetto al tempo è
 
 $$\frac{dH}{dt} = \frac{\partial H}{\partial x}\frac{dx}{dt} + \frac{\partial H}{\partial p}\frac{dp}{dt} = \frac{\partial H}{\partial x}\frac{\partial H}{\partial p} - \frac{\partial H}{\partial p}\frac{\partial H}{\partial x} = 0.$$
 
@@ -38,7 +38,7 @@ $$V(x) = \frac{x^4}{4} - \frac{x^2}{2},$$
 
 in unità nelle quali la massa vale 1. I minimi si trovano in $x = \pm 1$, dove $V = -1/4$, e il massimo intermedio nell’origine, dove $V = 0$. A ogni valore $E$ dell’energia corrisponde la quantità di moto $p = \pm\sqrt{2(E - V(x))}$, che esiste soltanto dove $V(x) \leq E$. Nei punti in cui $V(x) = E$ la particella si arresta e torna indietro.
 
-Per $E$ negativo la condizione è soddisfatta in due intervalli distinti, e la linea di livello è composta di due curve chiuse. La particella rimane indefinitamente nella metà in cui si trova, poiché per passare nell’altra dovrebbe attraversare una regione nella quale la sua energia cinetica sarebbe negativa. Per $E$ positivo la curva è una sola e abbraccia entrambi i minimi. Il valore $E = 0$ separa i due comportamenti.
+Per $E$ negativo la condizione è soddisfatta in due intervalli distinti, e la linea di livello è composta di due curve chiuse. La particella rimane indefinitamente nella metà in cui si trova, poiché per passare nell’altra dovrebbe attraversare una regione nella quale la sua energia cinetica sarebbe negativa. Per $E$ positivo la curva è una sola e abbraccia entrambi i minimi, sicché il valore $E = 0$ separa i due comportamenti.
 
 ```figura nome=paesaggio
 Un’energia potenziale con due minimi e il piano delle fasi corrispondente. La sfera e il cubo rappresentano lo stesso stato.
@@ -78,13 +78,13 @@ dove, per due funzioni qualsiasi, si è posto
 
 $$\{A, B\} = \frac{\partial A}{\partial x}\frac{\partial B}{\partial p} - \frac{\partial A}{\partial p}\frac{\partial B}{\partial x}.$$
 
-L’espressione si chiama **parentesi di Poisson**. È lineare in ciascun fattore, cambia segno scambiandoli, e soddisfa la regola della derivata di un prodotto, $\{A, BC\} = \{A, B\}C + B\{A, C\}$. Dalla definizione segue inoltre
+L’espressione, che si chiama **parentesi di Poisson**, è lineare in ciascun fattore, cambia segno scambiandoli, e soddisfa la regola della derivata di un prodotto, $\{A, BC\} = \{A, B\}C + B\{A, C\}$. Dalla definizione segue inoltre
 
 $$\{x, p\} = 1.$$
 
 Le equazioni (3) sono i casi particolari della (9) in cui $A$ è la posizione oppure la quantità di moto. Una grandezza si conserva se la sua parentesi con $H$ è nulla, e poiché $\{A, H\} = -\{H, A\}$ la relazione è simmetrica: se $A$ si conserva quando il moto è generato da $H$, allora $H$ rimane invariata nella trasformazione generata da $A$. Prendendo per $A$ la quantità di moto, che genera le traslazioni, si ha un caso del legame fra simmetrie e leggi di conservazione stabilito in generale da Emmy Noether nel 1918.
 
-L’algebra delle parentesi permette di calcolare senza derivate. Con le sole regole enunciate e con la (11) si trova, per esempio, $\{x, p^2\} = 2p$, e quindi $\{x, H\} = p/m$ per la (2). In meccanica quantistica la posizione e la quantità di moto cessano di essere funzioni e diventano operatori, per i quali l’ordine dei fattori è rilevante. La differenza $AB - BA$ obbedisce alle stesse regole algebriche, e la proposta di Dirac consiste nel porla uguale a $i\hbar$ volte l’operatore che corrisponde alla parentesi. La (11) diventa così $xp - px = i\hbar$, la relazione dalla quale discende l’indeterminazione.
+Le proprietà algebriche delle parentesi permettono di calcolarle senza ricorrere alle derivate: con le sole regole enunciate e con la (11) si trova, per esempio, $\{x, p^2\} = 2p$, e quindi $\{x, H\} = p/m$ per la (2). In meccanica quantistica la posizione e la quantità di moto cessano di essere funzioni e diventano operatori, per i quali l’ordine dei fattori è rilevante. La differenza $AB - BA$ soddisfa le stesse regole algebriche, e la proposta di Dirac consiste nel porla uguale a $i\hbar$ volte l’operatore che corrisponde alla parentesi. La (11) diventa così $xp - px = i\hbar$, la relazione dalla quale discende l’indeterminazione.
 
 ## La conservazione delle aree {#area}
 
@@ -98,7 +98,7 @@ perché l’ordine delle due derivate si può scambiare. L’area della regione 
 Un insieme di stati di un pendolo trasportato dal moto. L’area racchiusa è calcolata a ogni istante sul contorno.
 ```
 
-Il teorema porta il nome di Joseph Liouville, il quale nel 1838 dimostrò una proprietà generale di certi sistemi di equazioni differenziali senza menzionare la meccanica; David Nolte ha ricostruito il percorso tortuoso attraverso il quale l’attribuzione si impose. La sua portata riguarda l’informazione. Due insiemi di stati disgiunti restano disgiunti e conservano la propria area, sicché la conoscenza imperfetta dello stato iniziale, misurata dall’area entro la quale esso è compreso, né aumenta né diminuisce. Il corrispettivo quantistico è l’unitarietà dell’evoluzione, che conserva i prodotti scalari e quindi la distinguibilità degli stati.
+Il teorema porta il nome di Joseph Liouville, il quale nel 1838 dimostrò una proprietà generale di certi sistemi di equazioni differenziali senza menzionare la meccanica; David Nolte ha ricostruito il percorso tortuoso attraverso il quale l’attribuzione si impose. Il risultato si può interpretare in termini di informazione, poiché due insiemi di stati disgiunti restano disgiunti e conservano la propria area, sicché la conoscenza imperfetta dello stato iniziale, misurata dall’area entro la quale esso è compreso, né aumenta né diminuisce. Il corrispettivo quantistico è l’unitarietà dell’evoluzione, che conserva i prodotti scalari e quindi la distinguibilità degli stati.
 
 ## Che cosa si conserva della teoria {#passaggio}
 
@@ -106,9 +106,9 @@ Il passaggio alla meccanica quantistica lascia intatta una parte della struttura
 
 ## Il corrispettivo classico {#classico}
 
-Un calcolatore che realizzi una porta AND manda quattro ingressi in due uscite, e fa quindi coincidere stati distinti. Un sistema hamiltoniano isolato non lo può fare. La contraddizione apparente si risolve ampliando il sistema, dato che gli stati in eccesso vengono distribuiti sulle molecole dell’ambiente sotto forma di calore. Edward Fredkin e Tommaso Toffoli mostrarono nel 1982 che l’ampliamento può essere controllato: ogni funzione si calcola con porte reversibili, che conservano gli ingressi in uscite supplementari, e un insieme di sfere elastiche che si urtino fra pareti opportune è un sistema hamiltoniano in grado di eseguirle. Il modello è puramente teorico, perché ogni imprecisione nella posizione delle sfere si amplifica negli urti. Le stesse porte sono quelle di cui il modulo 3 si servirà per scrivere una funzione classica come circuito quantistico.
+Un calcolatore che realizzi una porta AND manda quattro ingressi in due uscite, e fa quindi coincidere stati distinti, cosa che un sistema hamiltoniano isolato non può fare. La contraddizione apparente si risolve ampliando il sistema, dato che gli stati in eccesso vengono distribuiti sulle molecole dell’ambiente sotto forma di calore. Edward Fredkin e Tommaso Toffoli mostrarono nel 1982 che l’ampliamento può essere controllato: ogni funzione si calcola con porte reversibili, che conservano gli ingressi in uscite supplementari, e un insieme di sfere elastiche che si urtino fra pareti opportune è un sistema hamiltoniano in grado di eseguirle. Il modello è puramente teorico, perché ogni imprecisione nella posizione delle sfere si amplifica negli urti. Le stesse porte sono quelle di cui il modulo 3 si servirà per scrivere una funzione classica come circuito quantistico.
 
-La conservazione delle aree ha conseguenze pratiche nella simulazione. Un programma avanza a passi finiti, e ogni passo è una trasformazione approssimata del piano. Se essa dilata le aree, anche di pochissimo, l’energia di un oscillatore cresce esponenzialmente con il numero dei passi. Se le conserva esattamente, l’energia oscilla intorno al valore corretto per tempi lunghissimi. I metodi del secondo tipo si dicono **simplettici**. Il più diffuso è legato ai nomi di Carl Størmer, che lo usò nel 1907 per il moto di particelle cariche nel campo magnetico terrestre, e di Loup Verlet, che lo applicò nel 1967 ai fluidi; il secondo esercizio ne esamina la versione più semplice. Una considerazione analoga guida la simulazione quantistica, nella quale ogni passo approssimato è realizzato da porte, ed è perciò esattamente unitario.
+Dalla conservazione delle aree dipende anche la qualità delle simulazioni numeriche. Un programma avanza a passi finiti, e ogni passo è una trasformazione approssimata del piano: se essa dilata le aree, anche di pochissimo, l’energia di un oscillatore cresce esponenzialmente con il numero dei passi, mentre, se le conserva esattamente, l’energia oscilla intorno al valore corretto per tempi lunghissimi. I metodi del secondo tipo si dicono **simplettici**. Il più diffuso è legato ai nomi di Carl Størmer, che lo usò nel 1907 per il moto di particelle cariche nel campo magnetico terrestre, e di Loup Verlet, che lo applicò nel 1967 ai fluidi; il secondo esercizio ne esamina la versione più semplice. Una considerazione analoga guida la simulazione quantistica, nella quale ogni passo approssimato è realizzato da porte, ed è perciò esattamente unitario.
 
 ## Problema: Il periodo e l’area {#periodo}
 
@@ -149,7 +149,7 @@ Nel primo programma si ha
 
 $$x'^2 + p'^2 = (x + hp)^2 + (p - hx)^2 = (1 + h^2)(x^2 + p^2).$$
 
-L’energia viene moltiplicata a ogni passo per $1 + h^2 = 1{,}01$, e dopo mille passi per $1{,}01^{1000} \approx 21\,000$. La matrice del passo ha determinante $1 + h^2$, e le aree aumentano nella stessa proporzione. Ridurre $h$ rallenta la crescita senza eliminarla.
+L’energia viene moltiplicata a ogni passo per $1 + h^2 = 1{,}01$, e dopo mille passi per $1{,}01^{1000} \approx 21\,000$. La matrice del passo ha determinante $1 + h^2$, e le aree aumentano nella stessa proporzione, sicché una riduzione di $h$ rallenta la crescita senza eliminarla.
 
 Il secondo programma applica la matrice
 

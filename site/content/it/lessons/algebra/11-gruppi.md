@@ -6,7 +6,7 @@ fonti: P. de Fermat, lettera a B. Frénicle de Bessy, 1640 | L. Euler, Theoremat
 ---
 Nel 1640 Pierre de Fermat comunicò in una lettera, dichiarando di possederne la dimostrazione e omettendola, una proprietà delle potenze divise per un numero primo. Leonhard Euler ne presentò una prova nel 1736 e nel 1763 estese il risultato ai divisori composti. Carl Friedrich Gauss diede a questi studi una forma sistematica nelle *Disquisitiones arithmeticae* del 1801, dove introdusse il segno di congruenza che si usa ancora. Per oltre un secolo e mezzo l’argomento fu considerato privo di applicazioni; dal 1977 su di esso si fonda il cifrario RSA, e dal 1994 l’algoritmo quantistico che lo rende insicuro.
 
-La nozione che riunisce i casi particolari si formò lentamente. Joseph-Louis Lagrange studiò nel 1770 le permutazioni delle radici di un’equazione, Évariste Galois ne fece il centro della propria teoria, e Arthur Cayley tentò nel 1854 una definizione astratta, che rimase a lungo ai margini della ricerca. Oggi un **gruppo** è una delle strutture più semplici dell’algebra. Questa lezione la introduce attraverso i resti, e mostra che due algoritmi quantistici in apparenza diversi eseguono la medesima operazione su gruppi differenti.
+La definizione generale che comprende questi casi particolari si affermò lentamente. Joseph-Louis Lagrange studiò nel 1770 le permutazioni delle radici di un’equazione, Évariste Galois ne fece l’oggetto principale della propria teoria, e Arthur Cayley tentò nel 1854 una definizione astratta, che rimase a lungo ai margini della ricerca, mentre oggi un **gruppo** è una delle strutture più semplici dell’algebra. Questa lezione introduce la nozione attraverso i resti, e mostra che due algoritmi quantistici in apparenza diversi eseguono la medesima operazione su gruppi differenti.
 
 ## I resti {#resti}
 
@@ -16,13 +16,13 @@ $$a \equiv b \pmod{N} \quad \text{se} \quad N \text{ divide } a - b.$$
 
 Ogni intero è congruo a uno e un solo resto fra 0 e $N - 1$. Se $a \equiv a'$ e $b \equiv b'$, le differenze $(a + b) - (a' + b')$ e $ab - a'b' = a(b - b') + b'(a - a')$ sono multipli di $N$, e quindi somme e prodotti si calcolano direttamente sui resti. L’insieme dei resti con queste operazioni si indica con $\mathbb{Z}_N$.
 
-La divisione richiede cautela. Dalla $3 \cdot 1 \equiv 3 \cdot 8 \pmod{21}$ non si può dedurre che 1 e 8 siano congrui. Un resto $a$ ha un inverso se esiste $b$ con $ab \equiv 1$, cioè se esistono interi tali che $ab + kN = 1$. Un divisore comune di $a$ e $N$ dividerebbe 1, sicché la condizione $\gcd(a, N) = 1$ è necessaria. È anche sufficiente, perché l’algoritmo di Euclide, percorso a ritroso, scrive il massimo comune divisore come combinazione dei due numeri. Per $a = 5$ e $N = 21$ si ha $21 = 4 \cdot 5 + 1$, dunque $5 \cdot (-4) \equiv 1$, e l’inverso di 5 è 17.
+La divisione è soggetta a una condizione, poiché dalla $3 \cdot 1 \equiv 3 \cdot 8 \pmod{21}$ non si può dedurre che 1 e 8 siano congrui. Un resto $a$ ha un inverso se esiste $b$ con $ab \equiv 1$, cioè se esistono interi tali che $ab + kN = 1$. Un divisore comune di $a$ e $N$ dividerebbe 1, sicché la condizione $\gcd(a, N) = 1$ è necessaria. È anche sufficiente, perché l’algoritmo di Euclide, percorso a ritroso, scrive il massimo comune divisore come combinazione dei due numeri. Per $a = 5$ e $N = 21$ si ha $21 = 4 \cdot 5 + 1$, dunque $5 \cdot (-4) \equiv 1$, e l’inverso di 5 è 17.
 
 Gabriel Lamé dimostrò nel 1844 che il numero delle divisioni è al più cinque volte quello delle cifre decimali del numero minore. Per interi di 600 cifre ne bastano 3000, e il calcolo dell’inverso è immediato.
 
 ## I gruppi {#gruppi}
 
-Un gruppo è un insieme con un’operazione che soddisfa quattro condizioni: il risultato appartiene all’insieme, l’operazione è associativa, esiste un elemento neutro, ogni elemento ha un inverso. Se inoltre l’ordine dei fattori è indifferente il gruppo si dice **commutativo**. Gli esempi già incontrati sono numerosi. I resti $\mathbb{Z}_N$ con la somma formano un gruppo di $N$ elementi. I resti invertibili con il prodotto ne formano un altro, indicato con $\mathbb{Z}_N^*$, e il numero $\phi(N)$ dei suoi elementi si chiama funzione di Eulero. Le stringhe di $n$ bit con lo XOR sono un gruppo di $2^n$ elementi, nel quale ciascuno è l’inverso di sé stesso. Le matrici unitarie di ordine $N$ sono un gruppo infinito, e per $N > 1$ non commutativo.
+Un gruppo è un insieme con un’operazione che soddisfa quattro condizioni: il risultato appartiene all’insieme, l’operazione è associativa, esiste un elemento neutro, ogni elemento ha un inverso. Se inoltre l’ordine dei fattori è indifferente il gruppo si dice **commutativo**. Fra gli esempi già incontrati vi sono i resti $\mathbb{Z}_N$ con la somma, che formano un gruppo di $N$ elementi. I resti invertibili con il prodotto ne formano un altro, indicato con $\mathbb{Z}_N^*$, e il numero $\phi(N)$ dei suoi elementi si chiama funzione di Eulero. Le stringhe di $n$ bit con lo XOR sono un gruppo di $2^n$ elementi, nel quale ciascuno è l’inverso di sé stesso. Le matrici unitarie di ordine $N$ sono un gruppo infinito, e per $N > 1$ non commutativo.
 
 Un **sottogruppo** è una parte del gruppo che forma a sua volta un gruppo con la stessa operazione. In un gruppo finito le potenze di un elemento $a$ si ripetono, e poiché si può dividere per $a$ la prima ripetizione è l’elemento neutro. Se $r$ è il più piccolo esponente positivo con $a^r = 1$, detto **ordine** di $a$, le potenze $1, a, \ldots, a^{r-1}$ sono distinte e costituiscono un sottogruppo di $r$ elementi.
 
@@ -61,15 +61,15 @@ Il nome ricorda un problema del matematico cinese Sun Zi, che chiedeva un numero
 I 21 resti disposti secondo i resti per 3 e per 7. In ambra le quattro radici quadrate di 1.
 ```
 
-Le due radici in cui i segni sono diversi, 8 e 13 nel caso di 21, rivelano i fattori: $8 - 1$ è un multiplo di 7 e $8 + 1$ di 3, e due massimi comuni divisori li estraggono. L’algoritmo di Shor produce una di queste radici come $a^{r/2}$, dopo avere trovato l’ordine $r$. Il terzo esercizio dimostra che la scelta casuale di $a$ riesce almeno una volta su due.
+Dalle due radici in cui i segni sono diversi, 8 e 13 nel caso di 21, si ricavano i fattori: $8 - 1$ è un multiplo di 7 e $8 + 1$ di 3, e due massimi comuni divisori li estraggono. L’algoritmo di Shor produce una di queste radici come $a^{r/2}$, dopo avere trovato l’ordine $r$. Il terzo esercizio dimostra che la scelta casuale di $a$ riesce almeno una volta su due.
 
 ## I caratteri {#caratteri}
 
-Resta da vedere come un computer quantistico trovi un sottogruppo. Un **carattere** di un gruppo commutativo $G$ è una funzione a valori sulla circonferenza unitaria che trasforma l’operazione in un prodotto, $\chi(x + y) = \chi(x)\chi(y)$. Per i due gruppi principali i caratteri sono
+Per trovare un sottogruppo con un calcolatore quantistico occorre la nozione di **carattere**, che per un gruppo commutativo $G$ è una funzione a valori sulla circonferenza unitaria la quale trasforma l’operazione in un prodotto, $\chi(x + y) = \chi(x)\chi(y)$. Per i due gruppi principali i caratteri sono
 
 $$\chi_k(x) = e^{2\pi ikx/N} \quad \text{su } \mathbb{Z}_N, \quad \chi_k(x) = (-1)^{k \cdot x} \quad \text{sulle stringhe di bit},$$
 
-e sono tanti quanti gli elementi. Tutto discende da una sola proprietà. Per ogni sottogruppo $H$
+e sono tanti quanti gli elementi. La proprietà dalla quale si ricavano i risultati successivi è la seguente: per ogni sottogruppo $H$
 
 $$\sum_{x \in H} \chi(x) = |H| \text{ se } \chi = 1 \text{ su } H, \quad 0 \text{ altrimenti}.$$
 
@@ -79,7 +79,7 @@ Si prepari ora uno stato che sia la sovrapposizione degli elementi di una classe
 
 $$\frac{1}{\sqrt{|G|\,|H|}} \sum_{x \in H} \chi(c + x) = \frac{\chi(c)}{\sqrt{|G|\,|H|}} \sum_{x \in H} \chi(x).$$
 
-La classe compare soltanto nella fase $\chi(c)$, e scompare dalle probabilità. Si osservano con uguale frequenza i caratteri che valgono 1 su $H$, e nessun altro. Alcune letture bastano a individuare $H$.
+La classe compare soltanto nella fase $\chi(c)$, e scompare dalle probabilità. Si osservano perciò con uguale frequenza i caratteri che valgono 1 su $H$, e nessun altro, sicché alcune letture bastano a individuare $H$.
 
 ```figura nome=duale
 Il gruppo dei resti modulo 8. In blu gli elementi sovrapposti, in ambra le probabilità dopo la trasformata di Fourier.
@@ -169,9 +169,9 @@ Per il teorema cinese scegliere $a$ equivale a scegliere a caso e indipendenteme
 
 Se $\alpha < \beta$, l’ordine $r$ è pari, e $r/2$ è un multiplo di $r_p$ ma non di $r_q$. Allora $a^{r/2}$ vale 1 modulo $p$; modulo $q$ è una radice quadrata di 1 diversa da 1, dunque $-1$. La scelta è favorevole, e lo stesso accade se $\alpha > \beta$. Se invece $\alpha = \beta$ la scelta è sfavorevole: quando i due esponenti sono nulli $r$ è dispari, quando sono positivi $r/2$ non è un multiplo né di $r_p$ né di $r_q$, e $a^{r/2}$ vale $-1$ in entrambe le componenti.
 
-Rimane da stimare la probabilità che $\alpha = \beta$. Sia $g$ un elemento le cui potenze danno tutto $\mathbb{Z}_p^*$, e sia $2^s$ la massima potenza di 2 che divide $p - 1$. L’elemento $g^x$ ha $\alpha = s$ se e soltanto se $x$ è dispari, il che avviene per metà degli esponenti. Il valore $\alpha = s$ ha dunque probabilità 1/2, e tutti gli altri insieme hanno la probabilità restante. Nessun valore di $\alpha$ ha probabilità superiore a 1/2, e qualunque sia $\beta$
+Rimane da stimare la probabilità che $\alpha = \beta$. A questo scopo sia $g$ un elemento le cui potenze danno tutto $\mathbb{Z}_p^*$, e sia $2^s$ la massima potenza di 2 che divide $p - 1$. L’elemento $g^x$ ha $\alpha = s$ se e soltanto se $x$ è dispari, il che avviene per metà degli esponenti. Il valore $\alpha = s$ ha dunque probabilità 1/2, e tutti gli altri insieme hanno la probabilità restante. Nessun valore di $\alpha$ ha probabilità superiore a 1/2, e qualunque sia $\beta$
 
 $$P(\alpha = \beta) \leq \frac{1}{2}.$$
 
-Il limite viene raggiunto: modulo 21 le scelte favorevoli sono 6 su 12. Modulo 15 sono 6 su 8.
+Il limite viene raggiunto modulo 21, dove le scelte favorevoli sono 6 su 12, mentre modulo 15 sono 6 su 8.
 ```

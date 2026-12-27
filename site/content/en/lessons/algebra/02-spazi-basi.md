@@ -4,7 +4,7 @@ obiettivo: Recognise the structure common to arrows, waves and quantum states, d
 simbolo: vettori
 fonti: H. Grassmann, Die lineale Ausdehnungslehre, 1844 | G. Peano, Calcolo geometrico secondo l’Ausdehnungslehre di H. Grassmann, 1888 | P. A. M. Dirac, A New Notation for Quantum Mechanics, 1939 | I. S. Reed, G. Solomon, Polynomial Codes over Certain Finite Fields, 1960 | A. Shamir, How to Share a Secret, 1979 | J.-L. Dorier, A General Outline of the Genesis of Vector Space Theory, 1995 | Lay, §§1.3, 1.7, 4.1, 4.3–4.7 | Zee, pp. 29–31 | Mermin, app. A
 ---
-Two waves that cross the same stretch of a string are added, and their sum is again a possible wave. The same happens for the forces applied to a body, for the solutions of many differential equations and for the states of a quantum system. Hermann Grassmann, a teacher in Stettin, recognised in 1844 that these cases have a single structure in common, and developed its theory without limiting the number of dimensions to three. The work, written in an unusual form, had few readers. Giuseppe Peano, who published a reworking of it in 1888, inserted in a final chapter the conditions that define linear systems, almost identical to those that today introduce every course of algebra; his definition too remained for a long time without a following, and came into common use only between 1920 and 1930.
+Two waves that cross the same stretch of a string are added, and their sum is again a possible wave. The same happens for the forces applied to a body, for the solutions of many differential equations and for the states of a quantum system. Hermann Grassmann, a teacher in Stettin, recognised in 1844 that these cases have a single structure in common, and developed its theory without limiting the number of dimensions to three, in a work whose unusual form deprived it almost entirely of readers. Giuseppe Peano, who published a reworking of it in 1888, inserted in a final chapter the conditions that define linear systems, almost identical to those that today introduce every course of algebra; his definition too remained for a long time without a following, and came into common use only between 1920 and 1930.
 
 The lesson presents the definition, proves that every space of this kind has a definite dimension and studies the change of basis. The latter is the operation with which, in the following lessons, a difficult problem will be brought back to an easy one.
 
@@ -24,14 +24,14 @@ A **vector space** is a set $V$ of elements, called **vectors**, for which the s
 
 $$c(\mathbf{u} + \mathbf{w}) = c\mathbf{u} + c\mathbf{w}, \quad (c + d)\mathbf{u} = c\mathbf{u} + d\mathbf{u}, \quad (cd)\mathbf{u} = c(d\mathbf{u}), \quad 1\mathbf{u} = \mathbf{u}.$$
 
-The numbers by which one multiplies, called **scalars**, are in this book the complex numbers, unless otherwise stated. The definition is silent on the nature of the elements, and its usefulness derives from this abstention, since every consequence drawn from the stated conditions alone holds in all the cases that satisfy them. The principal ones are the following.
+The numbers by which one multiplies, called **scalars**, are in this book the complex numbers, unless otherwise stated. The definition does not specify the nature of the elements, and for this reason every consequence derived from the stated conditions alone holds in all the cases that satisfy them, the principal of which are the following.
 
 - The lists of $n$ complex numbers, added component by component. The space is denoted by $\mathbb{C}^n$, and its elements are written as columns.
 - The complex-valued functions defined on one and the same set, with the sum and the product computed point by point. A list of $n$ numbers is a function defined on the integers from 1 to $n$.
 - The polynomials of degree not greater than a fixed integer.
 - The solutions of a linear and homogeneous equation.
 
-An excluded case is equally instructive. Probability distributions over $n$ results are lists of $n$ numbers, and yet they do not form a vector space, since the sum of two distributions has a total of 2 and the opposite of a distribution has negative components. They occupy a limited part of a space, within which only weighted means are allowed. Quantum states have instead the whole space at their disposal, with the sole condition that the sum of the squared moduli be 1.
+A set that does not satisfy the definition is that of the probability distributions on $n$ outcomes, which, although they are lists of $n$ numbers, do not form a vector space, since the sum of two distributions has total 2 and the opposite of a distribution has negative components. They occupy a limited part of a space, within which only weighted averages are permitted. Quantum states have instead the whole space at their disposal, with the sole condition that the sum of the squared moduli be 1.
 
 Following the notation introduced by Paul Dirac in 1939, a state vector is written $\ket{\psi}$, where the sign enclosed in the symbol is only a name. The Algebra lessons will use bold type for vectors of any kind and Dirac’s symbol for states.
 
@@ -104,11 +104,11 @@ h q;
 1 1/50
 ```
 
-The state is almost certain in one basis and uncertain in the other. The dispersion of the results is therefore not a property of the vector alone, and concerns the relation between the vector and the basis in which it is interrogated.
+The state is almost certain in one basis and uncertain in the other, from which it follows that the dispersion of the results is not a property of the vector alone, and concerns the relation between the vector and the basis in which the measurement is performed.
 
 ## A basis suited to the problem {#adatta}
 
-The choice of the basis decides the difficulty of a calculation. A polynomial of the second degree $q(x) = a_0 + a_1x + a_2x^2$ is described by the three coefficients, which are its coordinates in the basis $1, x, x^2$. It is determined equally well by the values that it takes at three distinct points $x_1$, $x_2$ and $x_3$. For each point construct the polynomial that is 1 at that point and 0 at the other two; for the first it is
+The difficulty of a calculation may depend on the choice of the basis. A polynomial of the second degree $q(x) = a_0 + a_1x + a_2x^2$ is described by its three coefficients, which are its coordinates in the basis $1, x, x^2$, but it is determined equally well by the values it takes at three distinct points $x_1$, $x_2$ and $x_3$. For each point construct the polynomial that is 1 at that point and 0 at the other two; for the first it is
 
 $$\ell_1(x) = \frac{(x - x_2)(x - x_3)}{(x_1 - x_2)(x_1 - x_3)},$$
 
@@ -118,13 +118,13 @@ and the others are obtained by exchanging the indices. The three polynomials are
 A parabola as the sum of the three polynomials of (8), each multiplied by the value to be taken at its own point.
 ```
 
-The two descriptions have complementary merits. Multiplying two given polynomials by means of the coefficients requires all the products between a coefficient of the first and one of the second, about $d^2$ operations for polynomials of degree $d$; if the values at the same points are given, one need only multiply the corresponding values. Lesson 4 will show that, with a suitable choice of the points, the passage from one basis to the other is rapid as well.
+Each description is convenient for different operations. Multiplying two polynomials given by their coefficients requires all the products of a coefficient of the first and one of the second, about $d^2$ operations for polynomials of degree $d$, while, if the values at the same points are given, it is enough to multiply the corresponding values. Lesson 4 will show that, with a suitable choice of the points, the passage from one basis to the other is rapid as well.
 
 ## The classical counterpart {#classico}
 
 The equivalence between coefficients and values has two applications that belong to classical computer science. In 1960 Irving Reed and Gustave Solomon proposed to transmit a message of $k$ symbols as the values, at $n$ points, of the polynomial that has those symbols as coefficients. Since any $k$ values determine the polynomial, the message is reconstructed even if $n - k$ of them are lost. The codes derived from it protect optical discs and two-dimensional bar codes. In 1979 Adi Shamir used the same property to divide a secret among $n$ persons in such a way that $k$ of them, however chosen, can reconstruct it and $k - 1$ obtain no information about it. In both cases complex numbers are replaced by the remainders of the division by a prime number, which can be added, multiplied and divided with the same rules, and the theorems of this lesson remain valid without changes.
 
-The notion of dimension finally makes it possible to state a comparison precisely. The state of $n$ independent probabilistic bits is described by $n$ numbers, and that of $n$ bits with arbitrary correlations by $2^n - 1$. For qubits the dimension of the space is likewise $2^n$. The exponential growth of the number of coefficients is therefore common to the two theories. What distinguishes them is the behaviour of the coefficients, positive in one case and free to cancel each other in the other.
+The notion of dimension makes it possible to specify in what the two theories resemble each other and in what they differ. The state of $n$ independent probabilistic bits is described by $n$ numbers, that of $n$ bits with arbitrary correlations by $2^n - 1$, and for qubits the dimension of the space is likewise $2^n$. The exponential growth of the number of coefficients is therefore common to both; what distinguishes the two cases is their sign, always positive for probabilities, whereas amplitudes can cancel one another.
 
 ## Problem: Three vectors and two arithmetics {#tre_vettori}
 
@@ -141,7 +141,7 @@ From the last two one has $a = c = -b$, and from the first $a = 1/2$. The coordi
 
 Modulo 2 the condition $-2a = 0$ is always satisfied, because $2a = a + a = 0$. The combination with $a = b = c = 1$ is zero, as is seen directly: in every position there appear two 1s, whose sum is zero. The three vectors are dependent and span a space of dimension 2, which contains the four strings with an even number of 1s. The vector $(1, 0, 0)$ is left out of it, and has no coordinates.
 
-Independence therefore depends also on the set of scalars. The parity check of the correcting codes, treated in module 7, is founded precisely on subspaces of this kind.
+Independence therefore also depends on the set of the scalars, a circumstance used by the parity check of the error-correcting codes treated in module 7, which is based on subspaces of this type.
 ```
 
 ## Problem: A formula for the Fibonacci numbers {#fibonacci}
@@ -155,7 +155,7 @@ A geometric progression $s_n = r^n$, with $r$ different from zero, satisfies the
 
 $$r^2 = r + 1, \quad r = \frac{1 \pm \sqrt{5}}{2}.$$
 
-Denote the two roots by $\varphi \approx 1.618$ and $\eta \approx -0.618$. The sequences $\varphi^n$ and $\eta^n$ are independent, because their first two terms are $1, \varphi$ and $1, \eta$, and neither is a multiple of the other. Being two, they form a basis.
+Denote the two roots by $\varphi \approx 1.618$ and $\eta \approx -0.618$. The sequences $\varphi^n$ and $\eta^n$ are independent, because their first two terms are $1, \varphi$ and $1, \eta$, and neither is a multiple of the other; being two, they form a basis.
 
 The Fibonacci sequence is therefore written $s_n = a\varphi^n + b\eta^n$. For $n = 0$ one has $a + b = 0$, and for $n = 1$ one has $a(\varphi - \eta) = 1$; since $\varphi - \eta = \sqrt{5}$,
 
@@ -177,7 +177,7 @@ $$\ell_1(0) = \frac{(-2)(-3)}{(-1)(-2)} = 3, \quad \ell_2(0) = \frac{(-1)(-3)}{(
 
 One derives $s = 30 - 18 + 6 = 18$, whose remainder in the division by 13 is 5. The polynomial used to construct the exercise is $5 + 3x + 2x^2$, and does take the values 10, 19 and 32, with remainders 10, 6 and 6.
 
-Suppose now that only the first two pairs are known. For each of the thirteen possible values of $s$ there exists one and only one polynomial of degree not greater than 2 that takes the value $s$ at 0, 10 at 1 and 6 at 2, since three values at three distinct points are the coordinates in a basis. All the secrets are therefore compatible with the data, each in one way only. If the two coefficients other than the constant term were chosen at random with equal probability, the thirteen secrets remain equally probable as they were before the two pairs were known.
+Suppose now that only the first two pairs are known. Three values at three distinct points are the coordinates of a polynomial in a basis, so that for each of the thirteen possible values of $s$ there exists one and only one polynomial of degree not greater than 2 that takes the value $s$ at 0, 10 at 1 and 6 at 2. All the secrets are therefore compatible with the data, each in one way only. If the two coefficients other than the constant term were chosen at random with equal probability, the thirteen secrets remain equally probable as they were before the two pairs were known.
 
-The reasoning requires that one can divide by every remainder different from zero, which is true because 13 is a prime number. Lesson 11 will give the proof.
+The argument requires that one be able to divide by every remainder other than zero, which is true because 13 is a prime number, as lesson 11 will prove.
 ```

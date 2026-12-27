@@ -40,11 +40,11 @@ c = measure q;
 1 1/2
 ```
 
-L’ambiente non viene mai letto, e l’interferenza scompare ugualmente. A eliminarla è sufficiente che l’informazione sul cammino esista in un altro sistema, qualunque uso se ne faccia.
+L’interferenza scompare benché l’ambiente non venga mai letto: a eliminarla è sufficiente che l’informazione sul cammino esista in un altro sistema, qualunque uso se ne faccia.
 
 ## La sovrapposizione degli stati dell’ambiente {#traccia}
 
-In generale la registrazione è parziale. Se l’ambiente passa nello stato $\ket{e_0}$ quando la particella segue il cammino 0 e in $\ket{e_1}$ quando segue il cammino 1, lo stato prima dell’ultima porta H è
+In generale la registrazione è parziale. Se l’ambiente passa nello stato $\ket{e_0}$ quando la particella segue il cammino 0 e in $\ket{e_1}$ quando segue il cammino 1, senza che i due stati siano necessariamente ortogonali, lo stato prima dell’ultima porta H è
 
 $$\frac{\ket{0}\ket{e_0} + \ket{1}\ket{e_1}}{\sqrt{2}},$$
 
@@ -52,7 +52,7 @@ e all’uscita 0 corrisponde il vettore $(\ket{e_0} + \ket{e_1})/2$, il cui quad
 
 $$P(0) = \frac{1 + \mathrm{Re}\braket{e_0}{e_1}}{2}.$$
 
-Il prodotto scalare $\braket{e_0}{e_1}$ vale 1 quando l’ambiente ignora il cammino e 0 quando lo distingue con certezza. Il suo modulo è il **contrasto** delle frange, e misura quanto dell’interferenza sia sopravvissuto. Nel programma seguente l’ambiente ruota di 90° sulla sfera di Bloch, e il contrasto si riduce a $\cos 45° \approx 0{,}707$.
+Il prodotto scalare $\braket{e_0}{e_1}$ vale 1 quando lo stato dell’ambiente è lo stesso per i due cammini e 0 quando permette di distinguerli con certezza. Il suo modulo è il **contrasto** delle frange, e misura la parte di interferenza che rimane osservabile. Nel programma seguente l’ambiente ruota di 90° sulla sfera di Bloch, e il contrasto si riduce a $\cos 45° \approx 0{,}707$.
 
 ```esempio vista=spheres
 // L’ambiente registra il cammino in modo parziale.
@@ -81,7 +81,7 @@ Nella scheda **Sfere** la freccia della particella si accorcia dopo l’interazi
 
 ## Molte particelle {#molte}
 
-Un ambiente reale comprende fotoni, vibrazioni del materiale, campi elettrici fluttuanti. Se ciascuna di $N$ particelle registra il cammino in modo indipendente, i loro stati si moltiplicano e con essi i prodotti scalari:
+Un ambiente reale comprende fotoni, vibrazioni del materiale e campi elettrici fluttuanti, e i loro effetti si compongono: se ciascuna di $N$ particelle registra il cammino in modo indipendente, i loro stati si moltiplicano e con essi i prodotti scalari:
 
 $$v = \prod_{k=1}^{N} |\braket{e_0^{(k)}}{e_1^{(k)}}|.$$
 
@@ -91,13 +91,13 @@ Anche quando ogni fattore è vicino a 1 il prodotto decresce esponenzialmente. S
 Un qubit che incontra una dopo l’altra otto particelle, ciascuna con sovrapposizione 0,75 fra i propri stati. La colonna rappresenta il contrasto residuo.
 ```
 
-La (4) spiega perché le sovrapposizioni macroscopiche siano inosservabili. Un granello di polvere è colpito in ogni istante da un numero enorme di molecole e di fotoni, e due sue posizioni distinte vengono registrate in un tempo brevissimo. Va precisato che la decoerenza rende inosservabile l’interferenza fra le alternative, e lascia aperta la questione di quale fra esse si presenti nel singolo caso, sulla quale le interpretazioni della teoria divergono.
+Dalla (4) si comprende perché le sovrapposizioni macroscopiche siano inosservabili: un granello di polvere è colpito in ogni istante da un numero enorme di molecole e di fotoni, e due sue posizioni distinte vengono registrate in un tempo brevissimo. Va precisato che la decoerenza rende inosservabile l’interferenza fra le alternative, e lascia aperta la questione di quale fra esse si presenti nel singolo caso, sulla quale le interpretazioni della teoria divergono.
 
 ## Il corrispettivo classico {#classico}
 
 Il rumore classico inverte un bit con una certa probabilità, e agisce su uno degli stati di base. La decoerenza descritta in questa lezione lascia invariate le probabilità di 0 e di 1, e distrugge soltanto la loro relazione di fase: un qubit che l’abbia subita interamente si comporta come un bit casuale, e un calcolatore quantistico i cui qubit perdano la coerenza a ogni passo si riduce a una macchina probabilistica. La differenza fra i due modelli di calcolo, che nella teoria della complessità separa la classe BQP dalla classe BPP, ha dunque nella coerenza la propria risorsa fisica.
 
-Un’altra differenza riguarda la reversibilità. L’interazione (1) è una trasformazione unitaria, e in linea di principio si può invertire riportando l’ambiente allo stato iniziale, come mostra l’esercizio seguente. In pratica ciò è possibile quando l’ambiente è costituito da pochi qubit sotto controllo, ed è quanto si fa alla fine di un calcolo per liberare i qubit ausiliari, come si vedrà nel modulo 3.
+Il rumore classico e la decoerenza differiscono anche quanto alla reversibilità. L’interazione (1) è una trasformazione unitaria, che in linea di principio si può invertire riportando l’ambiente allo stato iniziale, come mostra l’esercizio seguente. In pratica ciò è possibile quando l’ambiente è costituito da pochi qubit sotto controllo, ed è quanto si fa alla fine di un calcolo per liberare i qubit ausiliari, come si vedrà nel modulo 3.
 
 ## Esercizio: Cancellare la traccia {#cancellare}
 

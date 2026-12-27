@@ -72,7 +72,7 @@ nulla per uno stato della superficie e uguale a 1 bit al centro. Per la coppia d
 
 $$S(A|B) = S(AB) - S(B)$$
 
-vale quindi $-1$. Nella teoria classica essa misura l’incertezza su $A$ che rimane quando si conosce $B$, e non può essere negativa; un valore negativo è il segno che la correlazione supera ogni correlazione classica.
+vale quindi $-1$. Nella teoria classica essa misura l’incertezza su $A$ che rimane quando si conosce $B$, e non può essere negativa; un valore negativo indica che la correlazione supera quelle possibili fra sistemi classici.
 
 Con una coppia generica la capacità del protocollo, cioè il massimo numero di bit trasmissibili in media per ogni qubit inviato, è
 

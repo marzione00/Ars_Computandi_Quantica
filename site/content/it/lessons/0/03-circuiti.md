@@ -20,7 +20,7 @@ $$2^{2^n},$$
 
 mentre i circuiti che si possono comporre con $g$ porte sono al più dell’ordine di $(c\,g)^{2g}$, dove $c$ è una costante; affinché bastino a rappresentare tutte le funzioni, $g$ deve essere almeno dell’ordine di $2^n / n$. L’argomento prova che le funzioni difficili abbondano senza indicarne alcuna, e la ricerca di una funzione esplicita che richieda circuiti molto estesi rimane uno dei problemi aperti più importanti della disciplina.
 
-Una differenza rispetto alla macchina di Turing va sottolineata: un circuito tratta ingressi di una sola lunghezza, sicché un algoritmo corrisponde a una famiglia di circuiti, uno per ogni $n$, e si richiede che la famiglia sia **uniforme**, cioè che esista un procedimento efficiente capace di costruirne ogni elemento. La medesima condizione verrà imposta ai circuiti quantistici.
+A differenza di una macchina di Turing, un circuito tratta ingressi di una sola lunghezza, sicché un algoritmo corrisponde a una famiglia di circuiti, uno per ogni $n$, e si richiede che la famiglia sia **uniforme**, cioè che esista un procedimento efficiente capace di costruirne ogni elemento; la medesima condizione verrà imposta ai circuiti quantistici.
 
 ## Il costo fisico dell’informazione {#landauer}
 
@@ -72,7 +72,7 @@ c[0] = measure r;
 101 1
 ```
 
-La reversibilità, nata come questione di economia energetica, si rivelò la condizione che rende possibile il calcolo quantistico, perché l’evoluzione di un sistema quantistico isolato è descritta da operatori unitari, e quindi invertibili. Le porte di Toffoli e CNOT appartengono infatti a entrambi i mondi: agiscono come porte classiche sugli stati di base e si estendono per linearità alle loro sovrapposizioni. Il modulo 3 riprenderà da questo punto.
+La reversibilità, nata come questione di economia energetica, si rivelò la condizione che rende possibile il calcolo quantistico, perché l’evoluzione di un sistema quantistico isolato è descritta da operatori unitari, e quindi invertibili. Le porte di Toffoli e CNOT ammettono perciò una duplice lettura, in quanto agiscono come porte classiche sugli stati di base e si estendono per linearità alle loro sovrapposizioni; il modulo 3 ne farà il proprio punto di partenza.
 
 ## Esercizio: Il sommatore completo {#completo}
 

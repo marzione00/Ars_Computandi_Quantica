@@ -8,13 +8,13 @@ The Turing machine describes everything that is computable, and for this reason 
 
 ## Problems and languages {#linguaggi}
 
-To compare different machines it is convenient to consider problems whose answer is either yes or no. Given an alphabet $\Sigma$, the set of the finite words that can be formed with it is denoted by $\Sigma^*$; a decision problem is then identified with the **language** $L \subseteq \Sigma^*$ of the words for which the answer is yes, and to solve it means to recognise whether a given word belongs to it. The multiples of 3 written in base two, the expressions with balanced brackets and the programs that halt are, in this sense, three languages.
+Different machines are compared on problems whose answer is either affirmative or negative. Given an alphabet $\Sigma$, the set of the finite words that can be formed with it is denoted by $\Sigma^*$; a decision problem is then identified with the **language** $L \subseteq \Sigma^*$ of the words for which the answer is yes, and to solve it means to recognise whether a given word belongs to it. The multiples of 3 written in base two, the expressions with balanced brackets and the programs that halt are, in this sense, three languages.
 
 ## Finite automata {#automi}
 
 The simplest machine has no auxiliary tape: it reads the word from left to right, one symbol at a time, and its only memory is the state in which it finds itself. A **finite automaton** is determined by a finite set $Q$ of states, by a transition function $\delta : Q \times \Sigma \to Q$, by an initial state and by a set of accepting states; the word belongs to the language if the reading ends in one of the latter.
 
-The recognition of the multiples of 3 offers an example. Adding a digit $b$ at the end of a binary number $m$ turns it into $2m + b$, and the remainder of the division by 3 is updated according to the rule
+An example is the recognition of the multiples of 3, which rests on a property of binary notation: appending a digit $b$ to a number $m$ turns it into $2m + b$, and the remainder of the division by 3 is updated according to the rule
 
 $$r' = (2r + b) \bmod 3,$$
 
@@ -24,17 +24,17 @@ which depends only on the previous remainder and on the digit read. Three states
 The automaton that computes the remainder of the division by 3. The arrow followed at each step is determined by the state and by the digit read.
 ```
 
-The limitation of memory has consequences that can be proved. Consider the language of the words formed by $k$ zeros followed by $k$ ones. An automaton with $N$ states that reads $N + 1$ zeros passes twice through the same state, after reading $i$ of them and after reading $j$, with $i \neq j$; from then on it behaves in the same way in the two cases, and if it accepts the word with $i$ zeros and $i$ ones it necessarily also accepts the one with $j$ zeros and $i$ ones, which does not belong to the language. No finite automaton can therefore recognise it, because it would have to count without limit.
+Because the memory is limited, some languages, even of elementary structure, are beyond the reach of every finite automaton. The proof is provided by the language of the words formed by $k$ zeros followed by $k$ ones. An automaton with $N$ states that reads $N + 1$ zeros passes twice through the same state, after reading $i$ of them and after reading $j$, with $i \neq j$; from then on it behaves in the same way in the two cases, and if it accepts the word with $i$ zeros and $i$ ones it necessarily also accepts the one with $j$ zeros and $i$ ones, which does not belong to the language. No finite automaton can therefore recognise it, because it would have to count without limit.
 
 ## The Chomsky hierarchy {#gerarchia}
 
-By adding memory one obtains progressively more powerful machines. A stack, from which only the last symbol stored can be read, makes it possible to recognise the context-free languages, which describe the nested structure of arithmetical expressions and of programs; a tape whose length is proportional to the input leads to the context-sensitive languages; an unlimited tape, finally, leads to the Turing machine. The inclusions between the four levels are all proper.
+Adding memory progressively enlarges the class of the languages that can be recognised. A stack, from which only the last symbol deposited can be read, makes it possible to treat the context-free languages, which describe the nested structure of arithmetical expressions and of programs; a tape of length proportional to the input leads to the context-sensitive languages, and an unlimited tape to the Turing machine. The inclusions between the four levels are all proper.
 
 ```figura nome=linguaggi
 The four levels of the Chomsky hierarchy, with the kind of memory that each requires.
 ```
 
-Above the Turing machine the hierarchy stops, in the sense that the enrichments that have been proposed leave its power unchanged. Several tapes, a two-dimensional tape, a random-access memory like that of real computers define the same computable functions, and simulate one another with a polynomial increase in time.
+Above the Turing machine the hierarchy stops, because the enrichments that have been proposed do not extend the class of the computable functions: several tapes, a two-dimensional tape or a random-access memory, like that of real computers, define models that simulate one another with a polynomial increase in time.
 
 ## Choice and chance {#nondeterminismo}
 

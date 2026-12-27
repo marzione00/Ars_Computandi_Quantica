@@ -4,9 +4,9 @@ obiettivo: Study the motion of a spin in a magnetic field, from precession to re
 simbolo: magnete
 fonti: G. E. Uhlenbeck, S. Goudsmit, Ersetzung der Hypothese vom unmechanischen Zwang, 1925 | L. H. Thomas, The Motion of the Spinning Electron, 1926 | W. Pauli, Zur Quantenmechanik des magnetischen Elektrons, 1927 | I. I. Rabi, Space Quantization in a Gyrating Magnetic Field, 1937 | I. I. Rabi, J. R. Zacharias, S. Millman, P. Kusch, A New Method of Measuring Nuclear Magnetic Moment, 1938 | F. Bloch, Nuclear Induction, 1946 | N. F. Ramsey, A New Molecular Beam Resonance Method, 1949 | R. P. Feynman, F. L. Vernon, R. W. Hellwarth, Geometrical Representation of the Schrödinger Equation for Solving Maser Problems, 1957 | H. Rauch and others, Verification of Coherent Spinor Rotation of Fermions, 1975 | S. A. Werner, R. Colella, A. W. Overhauser, C. F. Eagen, Observation of the Phase Shift of a Neutron Due to Precession in a Magnetic Field, 1975 | S. L. Braunstein and others, Separability of Very Noisy Mixed States and Implications for NMR Quantum Computing, 1999 | Halliday, Resnick, Walker, §§11.9, 28.7, 28.8, 40.2, 40.3 | Zee, pp. 244–260 | Haroche, Raimond, §3.3
 ---
-In 1925 the spectra of atoms required for every electron one more quantum number, capable of two values only, which lacked an interpretation. Ralph Kronig thought of a rotation of the electron about itself, and Wolfgang Pauli dissuaded him. In October George Uhlenbeck and Samuel Goudsmit published the same idea: the electron possesses an angular momentum of its own, equal to $\hbar/2$, and behaves like a small magnet. A discrepancy by a factor of 2 was eliminated by Llewellyn Thomas in the first months of 1926, and Pauli, won over by the argument, gave in 1927 the theory that is still used. The image of a turning sphere has been abandoned, and the name *spin* has remained.
+In 1925 the spectra of atoms required for every electron one more quantum number, capable of two values only, which lacked an interpretation. Ralph Kronig thought of a rotation of the electron about itself, and Wolfgang Pauli dissuaded him. In October George Uhlenbeck and Samuel Goudsmit published the same idea: the electron has an angular momentum of its own, equal to $\hbar/2$, and behaves like a small magnet. A discrepancy of a factor 2 was eliminated by Llewellyn Thomas in the first months of 1926, and Pauli, convinced by the argument, gave in 1927 the theory that is still used, in which the representation of a rotating sphere is abandoned and only the name *spin* remains of it.
 
-For quantum computing spin is the exemplary case. It is the simplest possible system, with only two distinguishable states, and the way of controlling it, found by Isidor Rabi in the 1930s, is the one by which qubits of every kind are controlled today.
+For quantum computation the spin is the reference case, being the simplest possible system, with only two distinguishable states, and the way of controlling it, found by Isidor Rabi in the 1930s, is the one by which qubits of every type are controlled today.
 
 ## A magnetic gyroscope {#giroscopio}
 
@@ -42,11 +42,11 @@ A spin inclined by 60 degrees with respect to the field, which is vertical. The 
 
 The component along the field is constant, and a measurement of it always gives the same probabilities, 3/4 and 1/4 in the figure. The horizontal components oscillate, and in a coil placed beside a great number of spins they induce a voltage. Felix Bloch and, independently, Edward Purcell reported in 1946 that they had observed the signal of nuclei, and the technique gave rise to the apparatus for magnetic resonance. In a field of 3 teslas, typical of the hospital ones, the protons of water precess at 128 megahertz.
 
-## Two turns to return {#due_giri}
+## The period of two turns {#due_giri}
 
-When $\omega_0t = 2\pi$ the vector of the mean values has completed a turn, and (4) gives $U = -I$. The state has changed sign, and only after two turns is it the starting one. A common phase is unobservable, and to reveal it one must compare the spin that has rotated with one that has not.
+When $\omega_0t = 2\pi$ the vector of the mean values has completed a turn, and (4) gives $U = -I$. The state has changed sign, and only after two turns is it the starting one. Since a common phase is unobservable, to detect it one must compare the spin that has rotated with one that has not.
 
-The interferometer of module 1 makes this possible. In 1975 two groups, that of Helmut Rauch in Vienna and that of Samuel Werner in America, divided a beam of neutrons in a silicon crystal, made one of the two parts pass through a magnetic field and brought them together again. The intensity at the exit is proportional to
+The comparison can be carried out with the interferometer of module 1. In 1975 two groups, that of Helmut Rauch in Vienna and that of Samuel Werner in America, divided a beam of neutrons in a silicon crystal, made one of the two parts cross a magnetic field and reunited them. The intensity at the exit is proportional to
 
 $$I(\theta) = \frac{1}{2}\left(1 + \cos\frac{\theta}{2}\right),$$
 
@@ -96,7 +96,7 @@ and its probabilities evolve like those of a spin in a field $\boldsymbol{\omega
 | Transmon, lesson 8 | no quantum and one quantum | difference of the levels | microwave signal |
 | Interferometer, module 1 | first and second path | difference of length | beam splitter |
 
-Norman Ramsey found in 1949 that two short signals, separated by a wait, are preferable to a long one. The first takes the spin to the horizon, the wait $T$ lets the angle $\delta T$ grow, the second converts it into a probability, $P_1 = \cos^2(\delta T/2)$. The program simulates one of them with $\delta T = 2\pi/3$.
+Norman Ramsey found in 1949 that two short signals, separated by a wait, are preferable to a long one: the first brings the spin to the horizon, the wait $T$ lets the angle $\delta T$ grow, the second converts it into a probability, $P_1 = \cos^2(\delta T/2)$. The program simulates one of them with $\delta T = 2\pi/3$.
 
 ```esempio vista=spheres
 // Compares the frequency of a signal with that of a spin, according to Ramsey’s method.
@@ -115,7 +115,7 @@ rx(pi/2) spin;
 1 1/4
 ```
 
-The precision depends on the wait alone. The clocks that since 1967 have defined the second count 9 192 631 770 oscillations between two levels of the caesium atom, and keep the signal in agreement with the atom by means of this procedure.
+The precision depends only on the duration of the wait, and by this procedure the signal is kept in agreement with the atom in the clocks that since 1967 have defined the second, counting 9 192 631 770 oscillations between two levels of the caesium atom.
 
 ## The classical counterpart {#classico}
 
@@ -138,7 +138,7 @@ The first equality shows that $S_+\ket{m}$, if it is not zero, is an eigenvector
 
 Lengths cannot be negative, and hence the ascent must end. Let $j$ be the highest value: for it $\lambda = j(j + 1)$. The descent too must end, at a value $m'$ for which $\lambda = m'(m' - 1)$. The equation $m'(m' - 1) = j(j + 1)$ has the solutions $m' = -j$ and $m' = j + 1$, and the second is excluded. From the highest value to the lowest one descends by one unit at a time, and the distance $2j$ is an integer.
 
-The reasoning is the one used for the oscillator, with the difference that the ladder ends on both sides. The half-integer values do not correspond to a motion in space. A wave function that depends on an angle must return to itself after a turn, which imposes an integer $m$, while a state with $j = 1/2$ changes sign.
+The reasoning is the one used for the oscillator, with the difference that the ladder ends on both sides. Half-integer values have no correspondence with a motion in space, because a wave function that depends on an angle must return to itself after a turn, which imposes an integer $m$, while a state with $j = 1/2$ changes sign.
 ```
 
 ## Problem: The precision of a clock {#orologio}
@@ -148,11 +148,11 @@ A signal of intensity $\Omega$ and duration $\pi/\Omega$ reverses a spin at reso
 ```svolgimento
 With $t = \pi/\Omega$ the sine of (8) vanishes when $\sqrt{\Omega^2 + \delta^2}\,\pi/2\Omega = \pi$, that is for $\delta^2 = 3\Omega^2$. As a function of the duration, $\delta = \sqrt{3}\,\pi/t$.
 
-With Ramsey’s method $P_1 = \cos^2(\delta T/2)$, which vanishes for $\delta = \pi/T$. For equal overall time the first fringe is narrower by a factor 1.73. The greatest advantage is however another. During a long signal every variation of the intensity or of the field along the path alters the result, while in the wait only the difference of frequency acts, and the final angle depends on its mean.
+With Ramsey’s method $P_1 = \cos^2(\delta T/2)$, which vanishes for $\delta = \pi/T$. For equal overall time the first fringe is narrower by a factor 1.73. The greater advantage, however, consists in stability, since during a long signal every variation of the intensity or of the field along the path alters the result, while during the wait only the difference of frequency acts, and the final angle depends on its average.
 
 In frequency, $\delta = 2\pi\,\Delta\nu$, and the distance between the maximum and the first zero is $\Delta\nu = 1/2T$. With $T = 0.5$ seconds it is one hertz, on a signal of 9.19 gigahertz: the relative width is about $10^{-10}$. The centre of the fringe is determined with a precision much greater than its width by repeating the measurement, with an error that decreases as the inverse of the root of the number of repetitions.
 
-The gain can be carried further with entangled spins. If $N$ spins are prepared in such a way that their phases add up, the angle grows as $N\delta T$, and the fringe narrows by $N$ times instead of by $\sqrt{N}$. Phase estimation, in module 5, makes use of the same principle, increasing the waiting time of one qubit in place of the number of qubits.
+The precision increases further if the spins are entangled: when $N$ of them are prepared so that their phases add up, the angle grows as $N\delta T$, and the fringe narrows by $N$ times instead of by $\sqrt{N}$. Phase estimation, in module 5, makes use of the same principle, increasing the waiting time of one qubit in place of the number of qubits.
 ```
 
 ## Problem: A turn for neutrons {#neutroni}

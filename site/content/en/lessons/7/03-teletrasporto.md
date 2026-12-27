@@ -4,7 +4,7 @@ obiettivo: Transfer an unknown state by means of a Bell pair and two bits.
 simbolo: teletrasporto
 fonti: C. H. Bennett and others, Teleporting an Unknown Quantum State via Dual Classical and Einstein–Podolsky–Rosen Channels, 1993 | D. Bouwmeester and others, Experimental Quantum Teleportation, 1997 | D. Boschi and others, Experimental Realization of Teleporting an Unknown Pure Quantum State, 1998 | Mermin, §6.5 | Wilde, §6.2
 ---
-Suppose that Alice has a qubit in a state she does not know, and must deliver it to Bob having only a classical channel. Measuring it would give her one bit and would destroy the amplitudes; copying it is impossible. In 1993 Charles Bennett, Gilles Brassard, Claude Crépeau, Richard Jozsa, Asher Peres and William Wootters proved that the transfer succeeds if the two share an entangled pair. The first experiments were carried out with photons in 1997, in Innsbruck by the group of Anton Zeilinger and in Rome by that of Francesco De Martini, and **teleportation** is today an ordinary operation in the architectures of quantum computers.
+Suppose that Alice has a qubit in a state unknown to her, and must deliver it to Bob with only a classical channel at her disposal. If she measured it she would obtain one bit and destroy the amplitudes, while copying is impossible by the theorem proved in the first lesson of this module. In 1993 Charles Bennett, Gilles Brassard, Claude Crépeau, Richard Jozsa, Asher Peres and William Wootters proved that the transfer succeeds if the two share an entangled pair. The first experiments were carried out with photons in 1997, in Innsbruck by the group of Anton Zeilinger and in Rome by that of Francesco De Martini, and **teleportation** is today an ordinary operation in the architectures of quantum computers.
 
 ## The protocol {#protocollo}
 
@@ -69,7 +69,7 @@ The panel **Spheres** shows the arrow of `m` reappearing on `b` after the correc
 
 ## The function of the two bits {#due_bit}
 
-Before receiving the communication Bob has one of the four states of (1) with equal probability, and their mixture is the completely random qubit, independent of $\ket{\psi}$. No measurement allows him to derive anything from it. The transfer is completed when the two bits arrive, which cannot travel faster than light, and the protocol is therefore compatible with the theory of relativity. Entanglement, without a classical channel, transmits no information.
+Before receiving the communication Bob has one of the four states of (1) with equal probability, and their mixture is the completely random qubit, independent of $\ket{\psi}$. No measurement allows him to obtain anything from it, and the transfer is completed when the two bits arrive, which cannot travel faster than light. The protocol is therefore compatible with the theory of relativity, since entanglement, without a classical channel, transmits no information.
 
 Dense coding and teleportation are reciprocal protocols.
 
@@ -88,7 +88,7 @@ In computation protected from errors teleportation also makes it possible to app
 
 ## The classical counterpart {#classico}
 
-The classical analogue of teleportation is the Vernam cipher. Alice adds to her own bit $m$ a bit $k$ of a pair of identical random bits, publicly communicates $m \oplus k$, and Bob reconstructs $m$ by adding his own $k$. In both cases a correlation prepared in advance is consumed, the public communication is random and without information on the datum, and the final correction depends on it. Formula (1) is, in this respect, the quantum version of the relation $m = (m \oplus k) \oplus k$, in which two bits of communication replace one, because the possible errors on a qubit are of two kinds, the flip and the change of sign. On this analogy is founded the encryption of quantum states, which requires two bits of key for each qubit.
+The classical analogue of teleportation is the Vernam cipher, in which Alice adds to her bit $m$ a bit $k$ of a pair of identical random bits and publicly communicates $m \oplus k$, and Bob reconstructs $m$ by adding his own $k$. In both cases a correlation prepared in advance is consumed, the public communication is random and without information on the datum, and the final correction depends on it. Formula (1) is, in this respect, the quantum version of the relation $m = (m \oplus k) \oplus k$, in which two bits of communication replace one, because the possible errors on a qubit are of two kinds, the flip and the change of sign. On this analogy is founded the encryption of quantum states, which requires two bits of key for each qubit.
 
 ## Exercise: Corrections without measurements {#rinviata}
 

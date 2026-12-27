@@ -66,7 +66,7 @@ c[0] = measure q;
 
 ## A spin after a turn {#giro}
 
-A rotation by 360 degrees multiplies by −1 the state of a spin. The sign is unobservable as long as it concerns the entire state, and it is revealed by making the rotation take place in only one of the two paths of an interferometer, here represented by another qubit. Without rotation the exit would be 0 with certainty; after a turn it is 1, and the beam of the experiment of lesson 10 is extinguished. Replacing `2 * pi` with `4 * pi` in the program one returns to 0.
+A rotation by 360 degrees multiplies by −1 the state of a spin. The sign is unobservable as long as it concerns the whole state, and it is detected by making the rotation take place in only one of the two paths of an interferometer, represented here by another qubit. Without rotation the exit would be 0 with certainty; after a turn it is 1, and the beam of the experiment of lesson 10 is extinguished. Replacing `2 * pi` with `4 * pi` in the program one returns to 0.
 
 ```esempio vista=interference
 // Reveals with an interferometer the sign acquired by a spin after a complete turn.

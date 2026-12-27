@@ -9,9 +9,9 @@ In the article of 1985 that defined the universal quantum computer, David Deutsc
 
 ## Deutsch’s problem {#problema}
 
-The functions from one bit to one bit are four. Two are **constant**, $f(x) = 0$ and $f(x) = 1$, and two **balanced**, $f(x) = x$ and $f(x) = 1 \oplus x$. The function is accessible only through an oracle, that is, a device that computes its values and whose construction is unknown, and the question is whether it is constant or balanced, which amounts to determining the bit $f(0) \oplus f(1)$.
+Of the four functions from one bit to one bit two are **constant**, $f(x) = 0$ and $f(x) = 1$, and two **balanced**, $f(x) = x$ and $f(x) = 1 \oplus x$. The function is accessible only through an oracle, that is, a device that computes its values and whose construction is unknown, and the question is whether it is constant or balanced, which amounts to determining the bit $f(0) \oplus f(1)$.
 
-A classical procedure must query the oracle twice. After a single answer, for example $f(0) = 0$, both a constant function and a balanced one remain possible, and no processing of that value makes it possible to decide.
+A classical procedure must query the oracle twice, since after a single answer, for example $f(0) = 0$, both a constant function and a balanced one remain possible, and no processing of that value makes it possible to decide.
 
 ## The quantum solution {#deutsch}
 
@@ -57,7 +57,7 @@ c = measure a;
 1 1
 ```
 
-The algorithm reveals the relation between the two values and leaves the values themselves unknown: for the function $f(x) = x$ and for its negation the outcome is identical, and the final states differ by an overall sign, which is unobservable. The information obtained is one bit, as much as a classical query would provide, but it concerns a different question.
+The algorithm establishes the relation between the two values and leaves the values themselves unknown: for the function $f(x) = x$ and for its negation the outcome is identical, and the final states differ by an overall sign, which is unobservable. A single bit of information is obtained, as much as a classical query would provide, but it concerns both values of the function.
 
 ## The generalisation to many inputs {#jozsa}
 
@@ -104,13 +104,13 @@ The function of the example is 1 on four of the eight inputs, and the outcome 00
 
 A deterministic procedure that must answer with certainty may be forced to make $2^{n-1} + 1$ queries: as long as it has examined at most half of the inputs, always obtaining the same value, both possibilities remain open. With respect to this term of comparison the advantage of the quantum algorithm is exponential.
 
-The picture changes if a small error probability is allowed. A probabilistic procedure queries the function on $k$ random inputs and declares that it is constant if the answers are all equal. It is wrong only when the function is balanced, with probability
+The advantage reduces to a constant number of queries if a small probability of error is allowed. A probabilistic procedure queries the function on $k$ random inputs and declares it constant if the answers are all equal, so that it errs only when the function is balanced, with probability
 
 $$P_{\text{error}} = 2 \cdot \frac{1}{2^k} = \frac{1}{2^{k-1}},$$
 
-which does not depend on $n$. Eleven queries reduce the error to less than one in a thousand. The problem therefore belongs to the class BPP, and the separation proved by Deutsch and Jozsa concerns exact procedures only.
+independent of $n$, and eleven queries are sufficient to reduce the error to less than one in a thousand. The problem therefore belongs to the class BPP, and the separation proved by Deutsch and Jozsa concerns exact procedures only.
 
-The episode is instructive from the historical point of view. The search for a problem in which the advantage would also withstand the comparison with probabilistic algorithms led within two years to the works of Bernstein and Vazirani, of Simon and of Shor, which are the subject of the next two modules.
+This observation directed the research that followed: the demand for a problem in which the advantage would withstand comparison with probabilistic algorithms as well led within two years to the works of Bernstein and Vazirani, of Simon and of Shor, which are the subject of the next two modules.
 
 ## Exercise: A constant function {#costante}
 

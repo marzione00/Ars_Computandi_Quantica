@@ -14,7 +14,7 @@ $$b_i = \mathbf{a}_i \cdot \mathbf{s} + e_i \pmod{q},$$
 
 with errors $e_i$ that are small with respect to $q$ and drawn at random. One asks for $\mathbf{s}$.
 
-Without errors $n$ independent equations are enough. With the errors elimination fails, since in combining the equations with arbitrary coefficients modulo $q$ it multiplies them and sums them, until they cover all the possible values. Geometrically the vectors $(\mathbf{a}_1 \cdot \mathbf{s}, \mathbf{a}_2 \cdot \mathbf{s}, \ldots)$ form a lattice, and the vector of the $b_i$ is a point close to one of them: recovering $\mathbf{s}$ amounts to finding the nearest point of the lattice. Regev proved that an efficient algorithm for random instances would provide an efficient **quantum** algorithm for the worst case of an approximate problem on lattices, and for this result he received in 2018 the Gödel Prize.
+Without errors $n$ independent equations suffice. In the presence of errors elimination fails, since combining the equations with arbitrary coefficients modulo $q$ multiplies the errors and adds them up, until they cover all the possible values. Geometrically the vectors $(\mathbf{a}_1 \cdot \mathbf{s}, \mathbf{a}_2 \cdot \mathbf{s}, \ldots)$ form a lattice, and the vector of the $b_i$ is a point close to one of them: recovering $\mathbf{s}$ amounts to finding the nearest point of the lattice. Regev proved that an efficient algorithm for random instances would provide an efficient **quantum** algorithm for the worst case of an approximate problem on lattices, and for this result he received in 2018 the Gödel Prize.
 
 ## The encryption of a bit {#cifrare}
 
@@ -39,7 +39,7 @@ The parameters of a cipher are the result of a compromise: errors that are too s
 
 ## A version with numbers of one bit {#parita}
 
-For $q = 2$ the inner product $\mathbf{a} \cdot \mathbf{s}$ is that of the Bernstein–Vazirani problem, and (1) describes the observation of a linear function with answers that are sometimes wrong. The comparison is instructive. When the function can be queried on a superposition, the secret is found with a single query; a result of 2015 shows that this remains possible, with a few repetitions, even if the answers are affected by error. The following program employs a single **quantum sample**, that is, the state $\sum_x \ket{x}\ket{s \cdot x}$, and derives $s = 101$ with probability 1/2, recognising from the value of the last qubit when the result is valid.
+For $q = 2$ the inner product $\mathbf{a} \cdot \mathbf{s}$ is that of the Bernstein–Vazirani problem, and (1) describes the observation of a linear function with answers that are sometimes wrong. The two situations differ in the type of access: when the function can be queried on a superposition, the secret is found with a single query, and a result of 2015 shows that this remains possible, with a few repetitions, even if the answers are affected by errors. The following program employs a single **quantum sample**, that is, the state $\sum_x \ket{x}\ket{s \cdot x}$, and derives $s = 101$ with probability 1/2, recognising from the value of the last qubit when the result is valid.
 
 ```esempio vista=interference
 // Derives the secret 101 from a quantum sample of the function s · x.
@@ -84,7 +84,7 @@ The task of ML-KEM is the **encapsulation** of a key. Bob publishes a key; Alice
 | ML-KEM-768 | 768 | 1184 bytes | 1088 bytes |
 | ML-KEM-1024 | 1024 | 1568 bytes | 1568 bytes |
 
-A public key on an elliptic curve in common use occupies 32 bytes. The cost of the replacement therefore lies in the sizes, while the computing times are comparable or lower. ML-KEM establishes a key without ascertaining the identity of the other party, for which a signature such as ML-DSA is needed: secrecy and authenticity remain two separate requirements, as was seen with regard to BB84.
+A public key on an elliptic curve in common use occupies 32 bytes. The cost of the replacement therefore lies in the sizes, while the computing times are comparable or lower. ML-KEM establishes a key without ascertaining the identity of the other party, for which a signature such as ML-DSA is needed, and secrecy must therefore be guaranteed separately from authenticity, as was seen in connection with BB84.
 
 ## The classical counterpart {#classico}
 

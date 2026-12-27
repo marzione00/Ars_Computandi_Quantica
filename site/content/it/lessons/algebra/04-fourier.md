@@ -6,7 +6,7 @@ fonti: J. Fourier, Théorie analytique de la chaleur, 1822 | P. G. L. Dirichlet,
 ---
 Verso la metà del Settecento Daniel Bernoulli sostenne che ogni movimento di una corda tesa è una sovrapposizione di oscillazioni sinusoidali, le cui frequenze sono multiple di quella fondamentale. Jean le Rond d’Alembert e Leonhard Euler obiettarono che una somma di funzioni così regolari non avrebbe potuto riprodurre una forma qualsiasi, e Joseph-Louis Lagrange condivise la loro opinione. La questione si riaprì quando Joseph Fourier, studiando la propagazione del calore, presentò all’Istituto di Francia nel dicembre del 1807 una memoria nella quale rappresentava con serie trigonometriche distribuzioni di temperatura arbitrarie. Lagrange si oppose alla pubblicazione, e l’opera completa apparve soltanto nel 1822. Una dimostrazione soddisfacente, con le ipotesi necessarie, fu data nel 1829 da Peter Gustav Lejeune Dirichlet.
 
-Con gli strumenti delle tre lezioni precedenti il problema si formula in poche parole. Le sinusoidi sono una base ortogonale di uno spazio di funzioni, e i coefficienti della serie sono le coordinate in quella base, calcolate mediante proiezioni. Resta da spiegare perché proprio questa base sia preferibile a ogni altra, e la risposta si troverà nel comportamento delle onde rispetto alle traslazioni.
+Con gli strumenti delle tre lezioni precedenti il problema si formula in poche parole. Le sinusoidi sono una base ortogonale di uno spazio di funzioni, e i coefficienti della serie sono le coordinate in quella base, calcolate mediante proiezioni. Rimane da spiegare perché questa base sia preferibile a ogni altra, e la ragione sarà individuata nel comportamento delle onde rispetto alle traslazioni.
 
 ## Le sinusoidi come base {#base}
 
@@ -18,7 +18,7 @@ L’integrale di $\cos(k\pi x/L)$ è nullo se $k$ è un intero diverso da zero, 
 
 $$b_n = \frac{2}{L}\int_0^L f(x)\,\sin\frac{n\pi x}{L}\,dx.$$
 
-Il coefficiente è la coordinata della proiezione di $f$ sulla direzione della sinusoide. Anche quando ci si limita ai primi $N$ termini la (2) conserva un significato preciso, poiché per il teorema della lezione 3 la somma parziale è, fra tutte le combinazioni delle prime $N$ sinusoidi, quella che rende minimo l’integrale del quadrato della differenza. Aumentando $N$ i coefficienti già calcolati non cambiano.
+Il coefficiente è la coordinata della proiezione di $f$ sulla direzione della sinusoide. Anche quando ci si limita ai primi $N$ termini la (2) conserva un significato preciso, poiché per il teorema della lezione 3 la somma parziale è, fra tutte le combinazioni delle prime $N$ sinusoidi, quella che rende minimo l’integrale del quadrato della differenza, e l’aumento di $N$ lascia invariati i coefficienti già calcolati.
 
 Che le sinusoidi bastino a rappresentare ogni funzione è invece un teorema da dimostrare. Dirichlet provò che per una funzione composta di un numero finito di tratti monotoni e continui la serie converge in ogni punto di continuità al valore della funzione, e nei punti di salto alla media dei due valori. La dimostrazione, che richiede lo studio di un integrale oscillante, si trova nei trattati di analisi; il caso di un numero finito di punti, sufficiente per i calcolatori classici e quantistici, sarà dimostrato fra poco.
 
@@ -56,9 +56,9 @@ $$(Te_y)_x = \frac{1}{\sqrt{N}}\,e^{2\pi i (x-1)y/N} = e^{-2\pi i y/N}\,e_y(x).$
 
 La forma dell’onda resta la stessa, e l’intero effetto dello spostamento consiste nella moltiplicazione per un numero di modulo 1. Le onde sono pertanto gli autovettori di $T$, secondo la definizione che la lezione 7 studierà in generale, e gli autovalori sono tutti diversi. La proprietà le individua: ogni base di autovettori di $T$ coincide con la (4), a meno di fattori e dell’ordine.
 
-Le conseguenze sono due. Se una legge fisica è la stessa in tutti i punti dello spazio, l’operazione $A$ che la esprime commuta con le traslazioni, $AT = TA$. Allora $Ae_y$ è ancora un autovettore di $T$ con lo stesso autovalore, ed è quindi un multiplo di $e_y$. Nella base delle onde ogni operazione di questo tipo è diagonale, e un sistema di $N$ equazioni accoppiate si separa in $N$ equazioni indipendenti. È la ragione per cui la stessa base serve al calore, alle vibrazioni, alla luce e agli elettroni.
+Ne segue in primo luogo una proprietà delle leggi fisiche. Se una di esse è la stessa in tutti i punti dello spazio, l’operazione $A$ che la esprime commuta con le traslazioni, $AT = TA$; allora $Ae_y$ è ancora un autovettore di $T$ con lo stesso autovalore, ed è quindi un multiplo di $e_y$. Nella base delle onde ogni operazione di questo tipo è diagonale, e un sistema di $N$ equazioni accoppiate si separa in $N$ equazioni indipendenti. È la ragione per cui la stessa base serve al calore, alle vibrazioni, alla luce e agli elettroni.
 
-La seconda conseguenza riguarda il calcolo quantistico. Dalla (6) si ricava che, spostando una successione di $s$ posti, la coordinata $\hat{f}_y$ viene moltiplicata per $e^{-2\pi i ys/N}$, e il suo modulo rimane invariato. Le probabilità lette dopo una trasformata dipendono soltanto dalla forma della successione, qualunque sia il punto da cui essa comincia. L’algoritmo di Shor si fonda su questa proprietà, perché produce una successione periodica con un punto iniziale casuale e deve ricavarne il periodo.
+In secondo luogo si ottiene un risultato utile al calcolo quantistico: dalla (6) si ricava che, spostando una successione di $s$ posti, la coordinata $\hat{f}_y$ viene moltiplicata per $e^{-2\pi i ys/N}$, e il suo modulo rimane invariato. Le probabilità lette dopo una trasformata dipendono soltanto dalla forma della successione, qualunque sia il punto da cui essa comincia. L’algoritmo di Shor si fonda su questa proprietà, perché produce una successione periodica con un punto iniziale casuale e deve ricavarne il periodo.
 
 ```figura nome=traslazione
 Una successione di otto valori e, davanti, le sue coordinate nella base delle onde: le colonne sono i moduli, le lancette le fasi.
@@ -97,7 +97,7 @@ $$\hat{f}(k) = \frac{1}{\sqrt{2\pi}}\int e^{-ikx}f(x)\,dx, \quad f(x) = \frac{1}
 
 dove gli integrali si estendono a tutta la retta. La conservazione della lunghezza si trasferisce agli integrali di $|f|^2$ e $|\hat{f}|^2$, e derivando la seconda delle (7) si vede che alla derivata di $f$ corrisponde la moltiplicazione di $\hat{f}$ per $ik$. Le equazioni differenziali a coefficienti costanti diventano algebriche, come era accaduto per le oscillazioni nel tempo.
 
-L’esempio più importante è la funzione gaussiana. Con le costanti scelte in modo che gli integrali dei quadrati valgano 1, si ha
+Un esempio al quale si farà spesso ricorso è la funzione gaussiana. Con le costanti scelte in modo che gli integrali dei quadrati valgano 1, si ha
 
 $$f(x) = \frac{1}{(2\pi\sigma^2)^{1/4}}\,e^{-x^2/4\sigma^2}, \quad \hat{f}(k) = \left(\frac{2\sigma^2}{\pi}\right)^{1/4} e^{-\sigma^2k^2}.$$
 
@@ -105,7 +105,7 @@ La trasformata è ancora una gaussiana. Come larghezza si prenda la deviazione s
 
 $$\Delta x\,\Delta k \geq \frac{1}{2},$$
 
-dimostrata nell’ultimo esercizio. È un teorema sulle funzioni, valido per i suoni e per i segnali radio come per gli elettroni. Un suono molto breve è privo di un’altezza definita, e la meccanica quantistica vi aggiunge soltanto l’interpretazione del numero d’onda come quantità di moto, divisa per $\hbar$.
+dimostrata nell’ultimo esercizio, che è un teorema sulle funzioni, valido per i suoni e per i segnali radio come per gli elettroni. Un suono molto breve è privo di un’altezza definita, e la meccanica quantistica vi aggiunge soltanto l’interpretazione del numero d’onda come quantità di moto, divisa per $\hbar$.
 
 ```figura nome=larghezze
 Una forma d’onda gaussiana e la sua trasformata, per tre valori della larghezza.
@@ -124,7 +124,7 @@ Un calcolatore riceve una funzione attraverso i valori che essa assume in punti 
 Due sinusoidi che assumono gli stessi valori negli stessi dieci punti.
 ```
 
-L’ambiguità scompare se si sa in anticipo che la funzione contiene soltanto numeri d’onda compresi fra $-\pi/a$ e $\pi/a$, un intervallo lungo esattamente $2\pi/a$. In questo caso i valori nei punti determinano la funzione dovunque. Il **teorema del campionamento** ha una storia composita: Edmund Whittaker lo ricavò nel 1915 in uno studio sull’interpolazione, Harry Nyquist ne trovò nel 1928 il corrispettivo per i segnali telegrafici, Vladimir Kotel’nikov lo enunciò nel 1933 per le comunicazioni radio, e Claude Shannon, che lo rese noto nel 1949, lo considerava già patrimonio comune degli ingegneri. I compact disc registrano 44 100 valori al secondo, e possono così riprodurre frequenze fino a 22 050 hertz, poco oltre il limite dell’udito.
+L’ambiguità scompare se si sa in anticipo che la funzione contiene soltanto numeri d’onda compresi fra $-\pi/a$ e $\pi/a$, un intervallo lungo esattamente $2\pi/a$, poiché in questo caso i valori nei punti determinano la funzione dovunque. Il **teorema del campionamento** ha una storia composita: Edmund Whittaker lo ricavò nel 1915 in uno studio sull’interpolazione, Harry Nyquist ne trovò nel 1928 il corrispettivo per i segnali telegrafici, Vladimir Kotel’nikov lo enunciò nel 1933 per le comunicazioni radio, e Claude Shannon, che lo rese noto nel 1949, lo considerava già patrimonio comune degli ingegneri. I compact disc registrano 44 100 valori al secondo, e possono così riprodurre frequenze fino a 22 050 hertz, poco oltre il limite dell’udito.
 
 Il teorema stabilisce anche quanti numeri indipendenti contenga un segnale di durata $D$ composto di frequenze inferiori a $F$: all’incirca $2FD$. Una funzione continua si riduce così a un vettore di dimensione finita, e la precisione è limitata soltanto da ciò che si trascura al di fuori dei due intervalli.
 
@@ -134,7 +134,7 @@ La (5) richiede $N^2$ prodotti se viene calcolata direttamente, e un numero prop
 
 La compressione delle immagini sfrutta un aspetto diverso. Nel 1974 Nasir Ahmed, T. Natarajan e K. R. Rao proposero una variante della trasformata che usa soltanto coseni, e lo standard JPEG del 1992 la applica a quadrati di otto punti per otto. Le immagini comuni variano lentamente, e in quella base la maggior parte delle coordinate è quasi nulla; arrotondandole si perdono dettagli poco visibili e si riducono di molte volte i numeri da registrare.
 
-Il calcolo quantistico adopera la trasformata per un terzo scopo. Il circuito del modulo 5 esegue la (5) su $2^n$ ampiezze con circa $n^2/2$ porte, e tuttavia le coordinate non si possono leggere: una misura ne estrae una sola, con probabilità uguale al quadrato del modulo. Il guadagno si realizza quando poche coordinate portano quasi tutta la probabilità, come accade per una successione periodica, e la posizione di una qualunque di esse basta a risolvere il problema.
+Lo scopo della trasformata nel calcolo quantistico è ancora diverso. Il circuito del modulo 5 esegue la (5) su $2^n$ ampiezze con circa $n^2/2$ porte, e tuttavia le coordinate non si possono leggere: una misura ne estrae una sola, con probabilità uguale al quadrato del modulo. Il guadagno si realizza quando poche coordinate portano quasi tutta la probabilità, come accade per una successione periodica, e la posizione di una qualunque di esse basta a risolvere il problema.
 
 ## Problema: Una corda pizzicata {#pizzicata}
 

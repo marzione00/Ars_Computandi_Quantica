@@ -34,19 +34,19 @@ Apart from the constants it is (2). The energy is necessarily positive: multiply
 
 $$\varphi_n(x) = \sqrt{\frac{2}{L}}\,\sin\frac{n\pi x}{L}, \quad E_n = \frac{\pi^2\hbar^2}{2mL^2}\,n^2.$$
 
-The forms coincide with those of the string. The difference concerns the scale of the values, because the frequencies of the string grow as $n$ and the energies of the particle as $n^2$. It comes from the dependence on time, which in the equation of the string is of the second order and in Schrödinger’s of the first: the eigenvalue of the spatial operation, equal to $(n\pi/L)^2$ in both cases, is proportional to the square of the frequency in the first and to the frequency in the second. What oscillates is also different, a measurable displacement for the string and a probability amplitude for the particle.
+The shapes coincide with those of the string, while the scale of the values is different, because the frequencies of the string grow as $n$ and the energies of the particle as $n^2$. The difference comes from the dependence on time, which in the equation of the string is of the second order and in Schrödinger’s of the first: the eigenvalue of the spatial operation, equal to $(n\pi/L)^2$ in both cases, is proportional to the square of the frequency in the first and to the frequency in the second. What oscillates is also different, a measurable displacement for the string and a probability amplitude for the particle.
 
 ```figura nome=scale
 The first four frequencies of the string and the first four energies of the particle, referred to the lowest value.
 ```
 
-The lowest level has an energy different from zero. A particle at rest would have an exactly determined momentum, and this is incompatible with the fact that its position is known to within $L$, as the uncertainty relation of lesson 5 requires.
+That the lowest level has a non-zero energy is a consequence of the uncertainty relation of lesson 5, since a particle at rest would have an exactly determined momentum, and this is incompatible with the fact that its position is known to within $L$.
 
 The numerical values explain why discreteness escapes common experience. For an electron in a well one nanometre wide $E_1$ is 0.376 electronvolts, and the passage from the second level to the first releases 1.13 electronvolts, which correspond to an infrared radiation of 1.1 micrometres. A grain of one microgram, moving at a velocity of one millimetre per second in a box one millimetre wide, is instead at a level with $n$ of the order of $3 \cdot 10^{18}$, and the relative distance from the next, about $2/n$, is beyond the reach of any instrument.
 
-A well of this kind can be constructed. In 1974 Raymond Dingle, William Wiegmann and Charles Henry, of Bell Laboratories, enclosed an extremely thin layer of gallium arsenide between two layers of a compound in which the electrons have a greater energy, and in the absorption spectrum of light they distinguished up to eight transitions between confined levels.
+Wells of this type can be built, as was demonstrated in 1974 by Raymond Dingle, William Wiegmann and Charles Henry, of the Bell Laboratories, who enclosed a very thin layer of gallium arsenide between two layers of a compound in which the electrons have a greater energy, and in the absorption spectrum of light distinguished up to eight transitions between confined levels.
 
-## The same matrix {#griglia}
+## The numerical calculation of the levels {#griglia}
 
 The link with the lesson of Algebra becomes explicit when the levels are computed with a program. Divide the well into $N + 1$ intervals of length $a = L/(N+1)$, and let $\varphi_j$ be the value of the function at the point $x_j = ja$. The second derivative is approximated by comparing the central value with its two neighbours,
 
@@ -73,7 +73,7 @@ Three beads therefore reproduce the first level with an error of 5%, and when th
 
 ## The motion inside the well {#moto}
 
-In a state of definite energy the probability density $|\varphi_n(x)|^2$ is constant in time, and no measurement of position reveals a movement. Movement appears in superpositions. Prepare the particle in the one, with equal weights, of the first two levels. The density at time $t$ is
+In a state of definite energy the probability density $|\varphi_n(x)|^2$ is constant in time, and no measurement of position detects any motion, which shows itself only in superpositions. Let the particle be prepared in the superposition, with equal weights, of the first two levels. The density at time $t$ is
 
 $$|\psi(x, t)|^2 = \frac{\varphi_1^2 + \varphi_2^2}{2} + \varphi_1\varphi_2\,\cos\frac{(E_2 - E_1)\,t}{\hbar},$$
 
@@ -87,7 +87,7 @@ Since the energies are integer multiples of $E_1$, after the time $h/E_1$ every 
 
 ## A well of finite depth {#finita}
 
-In real systems the walls have a finite height. Let the potential be zero for $|x| < a$, with $a = L/2$, and equal to $V_0$ elsewhere, and seek the states with energy smaller than $V_0$. Inside, the solution is still a sinusoid, of wave number $k$; outside, as in the barrier of lesson 6, it is a decreasing exponential with constant $\kappa$, where
+In real systems the walls have a finite height. To describe them assume that the potential is zero for $|x| < a$, with $a = L/2$, and equal to $V_0$ elsewhere, and look for the states with energy less than $V_0$. Inside, the solution is still a sinusoid, of wave number $k$; outside, as in the barrier of lesson 6, it is a decreasing exponential with constant $\kappa$, where
 
 $$k = \frac{\sqrt{2mE}}{\hbar}, \quad \kappa = \frac{\sqrt{2m(V_0 - E)}}{\hbar}.$$
 
@@ -99,9 +99,9 @@ the conditions for the two types of state are
 
 $$z\,\tan z = \sqrt{z_0^2 - z^2}, \quad -\frac{z}{\tan z} = \sqrt{z_0^2 - z^2}.$$
 
-The parameter $z_0$ summarises width, depth and mass. The left-hand side of the even condition grows from zero to infinity while $z$ goes from 0 to $\pi/2$, the right-hand side decreases from $z_0$, and a meeting point always exists: a symmetric well, however shallow, possesses at least one level. A further level is added every time $z_0$ exceeds a multiple of $\pi/2$.
+In the parameter $z_0$ width, depth and mass are combined. The left-hand side of the even condition grows from zero to infinity while $z$ goes from 0 to $\pi/2$, the right-hand side decreases from $z_0$, and a meeting point always exists, so that a symmetric well, however shallow, has at least one level. A further level is added every time $z_0$ exceeds a multiple of $\pi/2$.
 
-For an electron in a well one nanometre wide and one electronvolt deep $z_0$ is 2.56, and the levels are two, with energies of 0.191 and 0.703 electronvolts. Between impassable walls the first would be at 0.376. The reduction has an evident cause in the form of the function, which is no longer forced to vanish at the walls and continues beyond them for a distance of the order of $1/\kappa$, here 0.22 nanometres. In the lowest level the probability of finding the electron outside the well, where its energy is smaller than the potential one and a classical particle cannot enter, is 5.8%.
+For an electron in a well one nanometre wide and one electronvolt deep $z_0$ is 2.56, and there are two levels, with energies of 0.191 and 0.703 electronvolts, whereas between impassable walls the first would be at 0.376. The reduction has an evident cause in the form of the function, which is no longer forced to vanish at the walls and continues beyond them for a distance of the order of $1/\kappa$, here 0.22 nanometres. In the lowest level the probability of finding the electron outside the well, where its energy is smaller than the potential one and a classical particle cannot enter, is 5.8%.
 
 ```figura nome=pareti
 The lowest level of an electron in a well one nanometre wide, for three depths. The heights of the walls are to scale with one another, the amplitude of the wave is arbitrary.
@@ -118,7 +118,7 @@ Place two wells equal to the preceding one side by side, separated by a barrier 
 | 1.5 nm | 0.186 meV | 11.1 ps |
 | 2.0 nm | 0.0186 meV | 111 ps |
 
-Every half nanometre added divides the distance by ten. The factor is $e^{\kappa b}$ with $b$ equal to half a nanometre, and the exponential is the same that governs tunnelling.
+Every half nanometre added divides the distance by ten, a factor equal to $e^{\kappa b}$ with $b$ of half a nanometre, and thus given by the same exponential that governs tunnelling.
 
 As long as the energies in play are small with respect to the distance from the higher levels, the state of the particle remains a combination of the two lowest ones. It is then convenient to adopt as a basis their sum and difference,
 
@@ -138,7 +138,7 @@ When the time $h/(2\Delta)$, reported in the last column of the table, has elaps
 The two lowest states of a double well, with the barrier of half a nanometre, and the motion of their superposition.
 ```
 
-Friedrich Hund described this mechanism in 1927, in a study of the spectra of molecules that contains the first application of tunnelling. The best-known example is ammonia, in which the nitrogen atom can stay on one or the other side of the plane of the three hydrogen atoms. The distance between the two levels corresponds to a frequency close to 24 gigahertz, measured by Claud Cleeton and Neal Williams in 1934, and to a time of passage of 21 picoseconds; on this pair of levels the first maser operated in 1954. In 2003 Toshiaki Hayashi and his collaborators realised the double well with two quantum dots, small regions of a semiconductor in which an electron can be confined, and controlled the passage with voltage pulses. The two localised states performed the function of 0 and 1.
+Friedrich Hund described this mechanism in 1927, in a study of the spectra of molecules that contains the first application of tunnelling. The best-known example is ammonia, in which the nitrogen atom can stay on one or the other side of the plane of the three hydrogen atoms. The distance between the two levels corresponds to a frequency close to 24 gigahertz, measured by Claud Cleeton and Neal Williams in 1934, and to a time of passage of 21 picoseconds; on this pair of levels the first maser operated in 1954. In 2003 Toshiaki Hayashi and his collaborators realised the double well with two quantum dots, small regions of a semiconductor in which an electron can be confined, and controlled its passage with voltage pulses, assigning to the two localised states the function of 0 and 1.
 
 The only difference with respect to a qubit of the laboratory is the name of the states. The evolution generated by (13) is, up to a common phase, a rotation about the X axis by an angle $\Delta t/\hbar$, which the program reproduces for a third of the time of passage.
 
@@ -168,9 +168,9 @@ In the classical case the particle is in contact with a warm environment, and ca
 
 $$p(t) = \frac{1 - e^{-2\gamma t}}{2}.$$
 
-The two courses differ from the beginning. For short times the classical probability grows as $\gamma t$ and the quantum one as $(\Delta t/2\hbar)^2$; afterwards the first settles on the value 1/2, which is equivalent to the loss of the bit, while the second reaches 1 and returns to zero. In the language of eigenvalues, the stochastic matrix that describes the classical case has eigenvalues 1 and $e^{-2\gamma t}$, the second of which tends to zero, and the unitary one has two eigenvalues of modulus 1. A memory requires that $1/\gamma$ be of years, and hence high barriers; a qubit requires that $\Delta$ be adjustable from outside and that the contact with the environment be negligible for the time of the computation, two requirements whose conflict will be examined in module 1.
+For short times the classical probability grows as $\gamma t$ and the quantum one as $(\Delta t/2\hbar)^2$; later the former settles at the value 1/2, which is equivalent to the loss of the bit, while the latter reaches 1 and returns to zero. In the language of eigenvalues, the stochastic matrix that describes the classical case has eigenvalues 1 and $e^{-2\gamma t}$, the second of which tends to zero, and the unitary one has two eigenvalues of modulus 1. A memory requires that $1/\gamma$ be of years, and hence high barriers; a qubit requires that $\Delta$ be adjustable from outside and that the contact with the environment be negligible for the time of the computation, two requirements whose conflict will be examined in module 1.
 
-The numerical procedure of the lesson shows finally when classical simulation becomes burdensome. For a particle on $N$ points the matrix has few elements different from zero, and the levels are computed rapidly. For $q$ particles the wave function depends on $q$ coordinates, the points of the grid become $N^q$, and with a hundred points and ten particles they are already $10^{20}$. Richard Feynman made use of this difficulty in 1981 to propose a computer that would itself be a quantum system.
+The numerical procedure of the lesson also makes it possible to recognise when classical simulation becomes burdensome. For one particle on $N$ points the matrix has few non-zero elements, and the levels are calculated rapidly. For $q$ particles the wave function depends on $q$ coordinates, the points of the grid become $N^q$, and with a hundred points and ten particles they are already $10^{20}$. Richard Feynman made use of this difficulty in 1981 to propose a computer that would itself be a quantum system.
 
 ## Problem: A third of the well {#terzo}
 
@@ -243,5 +243,5 @@ $$P_d(t) = \frac{\Delta^2}{\varepsilon^2 + \Delta^2}\,\sin^2\frac{\Omega t}{2\hb
 
 and its maximum is $\Delta^2/(\varepsilon^2 + \Delta^2)$. With $\varepsilon = 0$ one finds (14) of the lesson again. With $\varepsilon = \Delta$ the maximum is $1/2$; with $\varepsilon = 10\Delta$ it is $1/101$, less than 1%, and the particle remains in practice where it is.
 
-The formula indicates the way to control the passage. For the barrier of one nanometre $\Delta$ is 1.86 millielectronvolts, and a difference of 18.6 millielectronvolts between the two wells, obtainable with an electric field, is enough to block it; by cancelling it for the time $h/(2\Delta)$ the particle is transferred. The experiment of 2003 was carried out according to this scheme, and the same expression will reappear in lesson 10 for a spin in a rotating magnetic field.
+From this one obtains the way to control the passage. For the barrier of one nanometre $\Delta$ is 1.86 millielectronvolts, and a difference of 18.6 millielectronvolts between the two wells, obtainable with an electric field, is enough to block it; by removing it for the time $h/(2\Delta)$ the particle is transferred. The experiment of 2003 was carried out according to this scheme, and the same expression will reappear in lesson 10 for a spin in a rotating magnetic field.
 ```

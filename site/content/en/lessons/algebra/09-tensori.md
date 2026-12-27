@@ -4,7 +4,7 @@ obiettivo: Construct the space of a composite system, prove the Schmidt decompos
 simbolo: legami
 fonti: G. Zehfuss, Über eine gewisse Determinante, 1858 | E. Beltrami, Sulle funzioni bilineari, 1873 | C. Jordan, Mémoire sur les formes bilinéaires, 1874 | E. Schmidt, Zur Theorie der linearen und nichtlinearen Integralgleichungen, 1907 | J. von Neumann, Mathematische Grundlagen der Quantenmechanik, 1932 | E. Schrödinger, Discussion of Probability Relations between Separated Systems, 1935 | C. Eckart, G. Young, The Approximation of One Matrix by Another of Lower Rank, 1936 | H. V. Henderson, F. Pukelsheim, S. R. Searle, On the History of the Kronecker Product, 1983 | G. W. Stewart, On the Early History of the Singular Value Decomposition, 1993 | D. Loss, D. P. DiVincenzo, Quantum Computation with Quantum Dots, 1998 | R. Jozsa, N. Linden, On the Role of Entanglement in Quantum Computational Speed-Up, 2003 | G. Vidal, Efficient Classical Simulation of Slightly Entangled Quantum Computations, 2003 | J. R. Petta and others, Coherent Manipulation of Coupled Electron Spins in Semiconductor Quantum Dots, 2005 | Lay, §§2.4, 7.4 | Zee, pp. 29, 98–99 | Wilde, §§3.5–3.8
 ---
-Two classical systems are described by a pair of states, and for $n$ systems the description is a list of $n$ elements. In quantum theory the rule is different: the states of a composite system form a space whose dimension is the product of the dimensions, and in it the pairs are particular cases. The algebraic construction is older than its application. Georg Zehfuss studied in 1858 the determinants of the matrices that today are called Kronecker products, an attribution that arose later from the Berlin lectures of Leopold Kronecker and is judged improper by historians.
+Two classical systems are described by a pair of states, and for $n$ systems the description is a list of $n$ elements. In quantum theory the rule is different: the states of a composite system form a space whose dimension is the product of the dimensions, and in it the pairs are particular cases. The algebraic construction long precedes its application to physics. Georg Zehfuss studied in 1858 the determinants of the matrices that are today called Kronecker products, an attribution that arose later from the Berlin lectures of Leopold Kronecker and is judged improper by historians.
 
 The principal result of the lesson also precedes quantum mechanics. Eugenio Beltrami in 1873 and Camille Jordan in 1874 proved that every matrix is reduced to a diagonal form by choosing separately a basis for the rows and one for the columns, and Erhard Schmidt extended the theorem to functions in 1907. John von Neumann applied it to composite systems in 1932, and on it Erwin Schrödinger founded in 1935 the analysis of the phenomenon to which he gave the name of **entanglement**.
 
@@ -48,9 +48,9 @@ $$\ket{\Psi} = \sum_{j,k} C_{jk}\,\ket{jk},$$
 
 and its coefficients form a matrix with $m$ rows and $n$ columns. The state is a product if and only if $C_{jk} = \phi_j\psi_k$, that is if all the rows are proportional to one another. For two qubits the condition is equivalent to $\det C = 0$. The states that do not satisfy it are called **entangled**, and they are the rule: if four amplitudes are chosen at random the determinant is almost certainly different from zero.
 
-The count of the parameters confirms this. A state of one qubit, up to the common phase, is identified by two real numbers, and the product of $n$ states requires $2n$ of them. A generic state of $n$ qubits has $2^n$ complex amplitudes, that is $2^{n+1}$ real numbers, from which two are taken away for the normalisation and for the phase. With ten qubits the products depend on 20 parameters, the generic states on 2046.
+This can be confirmed by counting the parameters. A state of one qubit, up to the common phase, is identified by two real numbers, and the product of $n$ states requires $2n$ of them. A generic state of $n$ qubits has $2^n$ complex amplitudes, that is $2^{n+1}$ real numbers, from which two are taken away for the normalisation and for the phase. With ten qubits the products depend on 20 parameters, the generic states on 2046.
 
-The probabilities in the starting basis are not enough to recognise them. The two states
+The probabilities in the initial basis are insufficient to recognise them, as is seen from the following example. The two states
 
 $$\frac{\ket{00} + \ket{01} + \ket{10} + \ket{11}}{2}, \quad \frac{\ket{00} + \ket{01} + \ket{10} - \ket{11}}{2}$$
 
@@ -66,7 +66,7 @@ The matrix $CC^\dagger$ is Hermitian, and by the spectral theorem it has an orth
 
 A double sum with $mn$ terms has been reduced to a simple sum, which contains at most as many as there are states of the smaller part. The numbers $s_k$ do not depend on any choice, and no unitary operation carried out separately on the two parts can modify them. The number $r$ of the terms, called the **Schmidt rank**, is 1 for products and only for them.
 
-The decomposition also indicates which measurements are perfectly correlated. Whoever measures the first system in the basis of the vectors $\ket{u_k}$ finds the result $k$ with probability $s_k^2$, and after that reading the second system is with certainty in the state $\ket{w_k}$.
+From the decomposition one also learns which measurements are perfectly correlated, because whoever measures the first system in the basis of the vectors $\ket{u_k}$ finds the result $k$ with probability $s_k^2$, and after that reading the second system is with certainty in the state $\ket{w_k}$.
 
 Consider the state with three equal amplitudes,
 
@@ -104,7 +104,7 @@ ry(arctan(2)) b;
 
 For three or more systems a decomposition of this kind is in general lacking. The state $(\ket{000} + \ket{111})/\sqrt{2}$ possesses it; the one that contains with equal amplitudes $\ket{001}$, $\ket{010}$ and $\ket{100}$ is without it, and the two represent different types of entanglement.
 
-## Few terms {#pochi_termini}
+## Approximation with few terms {#pochi_termini}
 
 The decomposition also solves a problem of approximation, as Schmidt found for functions and as Carl Eckart and Gale Young proved for matrices in 1936. If $C$ is to be replaced by a matrix that has only $q$ terms, the best choice consists in keeping the $q$ greatest values $s_k$, and the square error is the sum of the squares of those neglected. The experiment applies the result to an image, considered as the matrix of the coefficients of a state: the rows correspond to the first system, the columns to the second.
 
@@ -115,7 +115,7 @@ An image composed of horizontal and vertical bands is reproduced with few terms;
 
 ## The classical counterpart {#classico}
 
-The same idea establishes when a quantum computer can be simulated. Arrange $n$ qubits in a row. To every cut of the row there corresponds a Schmidt decomposition, with a certain rank. If no rank exceeds $\chi$, applying (7) to one cut after another every amplitude is written as a product of matrices of order $\chi$, one per qubit, chosen according to the value of the digit, and the necessary numbers are at most $2n\chi^2$ in place of $2^n$.
+The same principle makes it possible to establish when a quantum computer can be simulated. Let $n$ qubits be arranged in a row, so that to every cut of the row there corresponds a Schmidt decomposition, with a certain rank. If no rank exceeds $\chi$, applying (7) to one cut after another every amplitude is written as a product of matrices of order $\chi$, one per qubit, chosen according to the value of the digit, and the necessary numbers are at most $2n\chi^2$ in place of $2^n$.
 
 ```figura nome=catena
 Eight qubits in a row. The height of every column is proportional to the logarithm of the Schmidt rank of the cut, indicated by the number.
@@ -123,7 +123,7 @@ Eight qubits in a row. The height of every column is proportional to the logarit
 
 With 50 qubits and $\chi = 16$ 25 600 numbers are enough, while a generic state requires more than a million thousand million of them. Guifré Vidal proved in 2003 that the application of a gate too is carried out with a number of operations that grows as a power of $\chi$, and that a quantum computation with pure states can surpass the classical one exponentially only if the entanglement increases with the size of the problem. Richard Jozsa and Noah Linden arrived in the same period at a kindred conclusion.
 
-The condition is necessary, and is known not to be sufficient. The circuits composed of H, S and CNOT gates produce states with the greatest possible rank, and by the theorem of Gottesman and Knill they are simulated all the same, with a different method. The Schmidt rank measures the cost of a particular representation, the one by products of matrices, and for simulation in general provides only an upper bound.
+The condition is necessary but insufficient, since the circuits composed of H, S and CNOT gates produce states with the greatest possible rank, and by the theorem of Gottesman and Knill they can be simulated all the same, by a different method. The Schmidt rank measures the cost of a particular representation, the one by products of matrices, and for simulation in general provides only an upper bound.
 
 ## Problem: Recognising a product {#riconoscere}
 
@@ -140,7 +140,7 @@ $$\det C = \frac{2 \cdot (-1) - 2 \cdot 4}{25} = -\frac{2}{5}.$$
 
 The squares of the coefficients have sum 1 and product $4/25$, and are therefore the solutions of $x^2 - x + 4/25 = 0$, that is $4/5$ and $1/5$. The coefficients are $2/\sqrt{5}$ and $1/\sqrt{5}$, about 0.894 and 0.447.
 
-The method holds for every state of two qubits: the determinant is enough, and the bases are not needed. The product $s_1s_2$ is greatest when the two numbers are equal, and is then 1/2. For this reason the absolute value of the determinant cannot exceed 1/2.
+The method holds for every state of two qubits, and requires only the determinant, without the bases. The product $s_1s_2$ is greatest when the two numbers are equal, and is then 1/2, which is therefore also the greatest absolute value of the determinant.
 ```
 
 ## Problem: Two interacting spins {#scambio}

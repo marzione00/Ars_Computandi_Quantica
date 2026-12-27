@@ -5,7 +5,7 @@ simbolo: vettori
 slide: 319
 fonti: W. Heisenberg, Über quantentheoretische Umdeutung, 1925 | E. Schrödinger, Quantisierung als Eigenwertproblem, 1926 | P. A. M. Dirac, The Principles of Quantum Mechanics, 1930 | P. A. M. Dirac, A New Notation for Quantum Mechanics, 1939 | J. von Neumann, Mathematische Grundlagen der Quantenmechanik, 1932 | Mermin, app. A
 ---
-La meccanica quantistica fu formulata due volte nell’arco di pochi mesi. Nel 1925 Werner Heisenberg, con Max Born e Pascual Jordan, rappresentò le grandezze fisiche mediante tabelle di numeri il cui prodotto dipende dall’ordine dei fattori, cioè matrici; nel 1926 Erwin Schrödinger descrisse gli stessi fenomeni con un’equazione per le onde. Le due teorie, tanto diverse nel linguaggio, davano risultati identici, e la spiegazione fu trovata nella struttura che hanno in comune: in entrambe gli stati sono vettori e le grandezze sono operatori lineari che agiscono su di essi. Paul Dirac ne trasse nel 1930 una formulazione unitaria, John von Neumann la rese rigorosa nel 1932, e la notazione che Dirac propose nel 1939 è quella tuttora in uso.
+La meccanica quantistica fu formulata due volte nell’arco di pochi mesi, dapprima nel 1925 da Werner Heisenberg, con Max Born e Pascual Jordan, che rappresentarono le grandezze fisiche mediante tabelle di numeri il cui prodotto dipende dall’ordine dei fattori, cioè matrici, e poi nel 1926 da Erwin Schrödinger, che descrisse gli stessi fenomeni con un’equazione per le onde. Le due teorie davano risultati identici nonostante la diversità del formalismo, e la spiegazione fu trovata nella struttura che hanno in comune, poiché in entrambe gli stati sono vettori e le grandezze sono operatori lineari che agiscono su di essi. Paul Dirac ne trasse nel 1930 una formulazione unitaria, John von Neumann la rese rigorosa nel 1932, e la notazione che Dirac propose nel 1939 è quella tuttora in uso.
 
 Per il calcolo quantistico sono sufficienti spazi con un numero finito di dimensioni, e la matematica necessaria si riduce all’algebra lineare. Questo modulo la espone nella forma richiesta dal seguito del corso, e si può leggere senza altri preliminari. Le dimostrazioni complete, le dimensioni superiori a 2 e la storia delle nozioni si trovano nella parte dedicata all’Algebra, alla quale le lezioni rinviano; chi l’abbia già studiata troverà qui gli stessi strumenti applicati ai qubit e verificati con i programmi.
 
@@ -19,7 +19,7 @@ Il simbolo $\bra{\psi}$, detto **bra**, indica il vettore riga che si ottiene co
 
 $$\braket{\phi}{\psi} = \pmatrix{\gamma^* & \delta^*}\pmatrix{\alpha \\ \beta} = \gamma^*\alpha + \delta^*\beta,$$
 
-dove $\gamma$ e $\delta$ sono le componenti di $\ket{\phi}$. Scambiando i due stati si ottiene il numero coniugato. Il prodotto di uno stato per sé stesso è la somma dei quadrati dei moduli delle ampiezze, e la condizione di normalizzazione si scrive $\braket{\psi}{\psi} = 1$. Due stati il cui prodotto scalare è nullo si dicono **ortogonali**; $\ket{0}$ e $\ket{1}$ lo sono, e formano una base **ortonormale**.
+dove $\gamma$ e $\delta$ sono le componenti di $\ket{\phi}$. Scambiando i due stati si ottiene il numero coniugato, e il prodotto di uno stato per sé stesso è la somma dei quadrati dei moduli delle ampiezze, cosicché la condizione di normalizzazione si scrive $\braket{\psi}{\psi} = 1$. Due stati il cui prodotto scalare è nullo si dicono **ortogonali**; $\ket{0}$ e $\ket{1}$ lo sono, e formano una base **ortonormale**.
 
 ## La regola di Born {#born}
 
@@ -33,7 +33,7 @@ Che le probabilità abbiano somma 1 è una conseguenza del teorema di Pitagora, 
 Uno stato con ampiezze reali nel piano dei vettori |0⟩ e |1⟩. Le aree dei quadrati costruiti sulle proiezioni sono le probabilità.
 ```
 
-## Una stessa freccia in due basi {#base}
+## Lo stesso vettore in due basi {#base}
 
 Si calcolino le probabilità dello stato $\ket{\psi} = (3\ket{0} + 4\ket{1})/5$ in una misura i cui esiti corrispondano a $\ket{+}$ e $\ket{-}$. I prodotti scalari sono
 
@@ -62,7 +62,7 @@ c = measure q;
 
 ## La distinguibilità {#distinguibilita}
 
-Il prodotto scalare ha un significato operativo. Due stati ortogonali possono essere distinti con certezza, perché esiste una misura che li ha entrambi fra i propri esiti. Se il prodotto scalare è diverso da zero nessuna misura riesce sempre: secondo un risultato ottenuto da Carl Helstrom negli anni Sessanta, che un esercizio della lezione 10 di Algebra dimostra, la probabilità massima di riconoscere quale di due stati equiprobabili sia stato preparato è
+Il prodotto scalare misura quanto due stati si possano distinguere. Se è nullo la distinzione avviene con certezza, perché esiste una misura che li ha entrambi fra i propri esiti. Se il prodotto scalare è diverso da zero nessuna misura riesce sempre: secondo un risultato ottenuto da Carl Helstrom negli anni Sessanta, che un esercizio della lezione 10 di Algebra dimostra, la probabilità massima di riconoscere quale di due stati equiprobabili sia stato preparato è
 
 $$P_{\text{max}} = \frac{1}{2}\left(1 + \sqrt{1 - |\braket{\phi}{\psi}|^2}\right).$$
 
@@ -70,7 +70,7 @@ Il limite vale 1 per stati ortogonali e 1/2, cioè la risposta a caso, per stati
 
 ## Il corrispettivo classico {#classico}
 
-Anche lo stato di una macchina probabilistica è un vettore, le cui componenti sono le probabilità delle configurazioni. I due casi differiscono per la quantità che si conserva.
+Anche lo stato di una macchina probabilistica è un vettore, le cui componenti sono le probabilità delle configurazioni, e la differenza rispetto al caso quantistico riguarda la quantità che si conserva.
 
 | | Macchina probabilistica | Sistema quantistico |
 |---|---|---|

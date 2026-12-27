@@ -72,7 +72,7 @@ zero for a state of the surface and equal to 1 bit at the centre. For the Bell p
 
 $$S(A|B) = S(AB) - S(B)$$
 
-is therefore $-1$. In the classical theory it measures the uncertainty on $A$ that is left when $B$ is known, and cannot be negative; a negative value is the sign that the correlation exceeds every classical correlation.
+therefore equals $-1$. In classical theory it measures the uncertainty about $A$ that remains when $B$ is known, and it cannot be negative; a negative value indicates that the correlation exceeds those possible between classical systems.
 
 With a generic pair the capacity of the protocol, that is, the maximum number of bits transmissible on average for every qubit sent, is
 

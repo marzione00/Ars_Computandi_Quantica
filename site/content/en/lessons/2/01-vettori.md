@@ -5,7 +5,7 @@ simbolo: vettori
 slide: 319
 fonti: W. Heisenberg, Über quantentheoretische Umdeutung, 1925 | E. Schrödinger, Quantisierung als Eigenwertproblem, 1926 | P. A. M. Dirac, The Principles of Quantum Mechanics, 1930 | P. A. M. Dirac, A New Notation for Quantum Mechanics, 1939 | J. von Neumann, Mathematische Grundlagen der Quantenmechanik, 1932 | Mermin, app. A
 ---
-Quantum mechanics was formulated twice within a few months. In 1925 Werner Heisenberg, with Max Born and Pascual Jordan, represented physical quantities by tables of numbers whose product depends on the order of the factors, that is, matrices; in 1926 Erwin Schrödinger described the same phenomena with an equation for waves. The two theories, so different in language, gave identical results, and the explanation was found in the structure that they have in common: in both of them states are vectors and quantities are linear operators that act on them. Paul Dirac drew from this a unified formulation in 1930, John von Neumann made it rigorous in 1932, and the notation that Dirac proposed in 1939 is the one still in use.
+Quantum mechanics was formulated twice within the space of a few months, first in 1925 by Werner Heisenberg, with Max Born and Pascual Jordan, who represented physical quantities by tables of numbers whose product depends on the order of the factors, that is, matrices, and then in 1926 by Erwin Schrödinger, who described the same phenomena with an equation for waves. The two theories gave identical results despite the difference in formalism, and the explanation was found in the structure they have in common, since in both the states are vectors and the quantities are linear operators acting on them. Paul Dirac drew from this a unified formulation in 1930, John von Neumann made it rigorous in 1932, and the notation that Dirac proposed in 1939 is the one still in use.
 
 For quantum computing spaces with a finite number of dimensions are sufficient, and the necessary mathematics reduces to linear algebra. This module sets it out in the form required by the rest of the course, and can be read without other preliminaries. The complete proofs, the dimensions greater than 2 and the history of the notions are found in the part devoted to Algebra, to which the lessons refer; whoever has already studied it will find here the same instruments applied to qubits and verified with the programs.
 
@@ -19,7 +19,7 @@ The symbol $\bra{\psi}$, called a **bra**, denotes the row vector obtained by co
 
 $$\braket{\phi}{\psi} = \pmatrix{\gamma^* & \delta^*}\pmatrix{\alpha \\ \beta} = \gamma^*\alpha + \delta^*\beta,$$
 
-where $\gamma$ and $\delta$ are the components of $\ket{\phi}$. Exchanging the two states gives the conjugate number. The product of a state with itself is the sum of the squared moduli of the amplitudes, and the normalisation condition is written $\braket{\psi}{\psi} = 1$. Two states whose inner product is zero are called **orthogonal**; $\ket{0}$ and $\ket{1}$ are, and they form an **orthonormal** basis.
+where $\gamma$ and $\delta$ are the components of $\ket{\phi}$. Exchanging the two states gives the conjugate number, and the product of a state with itself is the sum of the squared moduli of the amplitudes, so that the normalisation condition is written $\braket{\psi}{\psi} = 1$. Two states whose inner product is zero are called **orthogonal**; $\ket{0}$ and $\ket{1}$ are, and they form an **orthonormal** basis.
 
 ## Born’s rule {#born}
 
@@ -33,7 +33,7 @@ That the probabilities have sum 1 is a consequence of the theorem of Pythagoras,
 A state with real amplitudes in the plane of the vectors |0⟩ and |1⟩. The areas of the squares built on the projections are the probabilities.
 ```
 
-## One arrow in two bases {#base}
+## The same vector in two bases {#base}
 
 Let us compute the probabilities of the state $\ket{\psi} = (3\ket{0} + 4\ket{1})/5$ in a measurement whose outcomes correspond to $\ket{+}$ and $\ket{-}$. The inner products are
 
@@ -62,7 +62,7 @@ c = measure q;
 
 ## Distinguishability {#distinguibilita}
 
-The inner product has an operational meaning. Two orthogonal states can be distinguished with certainty, because there is a measurement that has both of them among its outcomes. If the inner product is different from zero no measurement always succeeds: according to a result obtained by Carl Helstrom in the nineteen-sixties, which an exercise of lesson 10 of Algebra proves, the greatest probability of recognising which of two equally probable states was prepared is
+The inner product measures how far two states can be told apart. If it is zero the distinction is made with certainty, because there exists a measurement that has both of them among its outcomes. If the inner product is different from zero no measurement always succeeds: according to a result obtained by Carl Helstrom in the nineteen-sixties, which an exercise of lesson 10 of Algebra proves, the greatest probability of recognising which of two equally probable states was prepared is
 
 $$P_{\text{max}} = \frac{1}{2}\left(1 + \sqrt{1 - |\braket{\phi}{\psi}|^2}\right).$$
 
@@ -70,7 +70,7 @@ The limit is 1 for orthogonal states and 1/2, that is, a random answer, for coin
 
 ## The classical counterpart {#classico}
 
-The state of a probabilistic machine is also a vector, whose components are the probabilities of the configurations. The two cases differ in the quantity that is conserved.
+The state of a probabilistic machine is also a vector, whose components are the probabilities of the configurations, and the difference from the quantum case concerns the quantity that is conserved.
 
 | | Probabilistic machine | Quantum system |
 |---|---|---|

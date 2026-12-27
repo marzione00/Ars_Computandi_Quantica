@@ -5,7 +5,7 @@ simbolo: circuito
 slide: 3
 fonti: R. P. Feynman, Quantum Mechanical Computers, 1985 | D. Deutsch, Quantum Computational Networks, 1989 | A. C.-C. Yao, Quantum Circuit Complexity, 1993 | A. Barenco and others, Elementary Gates for Quantum Computation, 1995 | Mermin, §§1.7, 6.1
 ---
-The first complete definition of a quantum computer, the one given by David Deutsch in 1985, had the form of a Turing machine. In the same year Richard Feynman represented computation by a sequence of reversible gates, with a drawing of horizontal lines close to the present one, and in 1989 Deutsch systematically defined quantum networks. In 1993 Andrew Yao proved that the two models simulate each other with a polynomial increase in resources, provided that the networks are built by an efficient procedure. Since then the **circuit model** has been the ordinary language of the discipline, as Shannon’s logic networks are for digital electronics.
+The first complete definition of a quantum computer, the one given by David Deutsch in 1985, had the form of a Turing machine. In the same year Richard Feynman represented computation by a sequence of reversible gates, with a drawing of horizontal lines close to the present one, and in 1989 Deutsch systematically defined quantum networks. In 1993 Andrew Yao proved that the two models simulate each other with a polynomial increase in resources, provided that the networks are constructed by an efficient procedure, and since then the **circuit model** has been the ordinary description of quantum computation, as Shannon’s logic networks are for digital electronics.
 
 ## Reading a circuit {#lettura}
 
@@ -60,7 +60,7 @@ By pressing **Step** the operations are performed one at a time. At the first me
 
 ## Universal gates {#universalita}
 
-A set of gates is called **universal** when its combinations can realise, or approximate with arbitrary precision, any unitary transformation. In the classical case the NAND gate alone is sufficient. In 1995 Adriano Barenco and eight other authors proved that every unitary transformation on $n$ qubits decomposes exactly into gates on a single qubit and CNOT gates; a single interaction between pairs, together with the rotations of the single qubits, is therefore all that a device must offer.
+A set of gates is called **universal** when its combinations can realise, or approximate with arbitrary precision, any unitary transformation. In the classical case the NAND gate alone is sufficient; in the quantum case Adriano Barenco and eight other authors proved in 1995 that every unitary transformation on $n$ qubits decomposes exactly into single-qubit gates and CNOT gates, so that a device is required to provide only one interaction between pairs, together with the rotations of the individual qubits.
 
 The rotations however form a continuous set, whereas a computer protected from errors has a finite number of gates. The result known as the Solovay–Kitaev theorem ensures that a finite set such as H, T and CNOT makes it possible to approximate every gate on one qubit within an error $\varepsilon$ with a number of operations of the order of
 
@@ -72,11 +72,11 @@ The cost of a circuit is measured by the number of its gates, called **size**, a
 
 ## The CNOT and phase kickback {#versi}
 
-On the basis states the CNOT gate leaves the control unchanged and modifies the target. On superpositions the distinction of roles fails. If the target is in the state $\ket{-}$, the flip multiplies it by $-1$, and since it takes place only in the term in which the control is 1 one obtains
+On the basis states the CNOT gate leaves the control unchanged and modifies the target. On superpositions the distinction of roles no longer holds, as is seen by placing the target in the state $\ket{-}$: the inversion multiplies it by $-1$, and since this happens only in the term in which the control equals 1 one obtains
 
 $$(\alpha\ket{0} + \beta\ket{1})\ket{-} \mapsto (\alpha\ket{0} - \beta\ket{1})\ket{-}.$$
 
-The target has remained the same, the control has undergone the effect of a Z gate. The phenomenon takes the name of **phase kickback**, and is the mechanism common to the algorithms set out in the following modules.
+The target has remained unchanged, while the control has undergone the effect of a Z gate. The phenomenon, called **phase kickback**, is the mechanism common to the algorithms presented in the following modules.
 
 ```esempio vista=spheres
 // Shows that a CNOT can change the control and leave the target unchanged.

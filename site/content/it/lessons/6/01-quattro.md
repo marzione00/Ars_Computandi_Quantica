@@ -9,9 +9,9 @@ Gli algoritmi di Simon e di Shor devono la propria efficacia a una regolarità d
 
 ## Il problema e il suo costo classico {#problema}
 
-Sia $f$ una funzione che associa un bit a ciascuno di $N$ elementi, e siano **soluzioni** gli elementi sui quali essa vale 1. Si supponga che la soluzione sia una sola e che la funzione sia accessibile unicamente attraverso un oracolo. Un procedimento classico esamina gli elementi uno dopo l’altro, e poiché ogni risposta negativa esclude soltanto l’elemento interrogato, dopo $k$ interrogazioni la probabilità di avere incontrato la soluzione è $k/N$. Ne occorrono in media $(N+1)/2$, e nessuna strategia può fare meglio.
+Sia $f$ una funzione che associa un bit a ciascuno di $N$ elementi, e siano **soluzioni** gli elementi sui quali essa vale 1. Si supponga che la soluzione sia una sola e che la funzione sia accessibile unicamente attraverso un oracolo. Un procedimento classico esamina gli elementi uno dopo l’altro, e poiché ogni risposta negativa esclude soltanto l’elemento interrogato, dopo $k$ interrogazioni la probabilità di avere incontrato la soluzione è $k/N$; ne occorrono in media $(N+1)/2$, e nessuna strategia classica può ridurne il numero.
 
-L’immagine di una ricerca in un archivio, alla quale il titolo dell’articolo originale fa riferimento, può trarre in inganno. L’oracolo è un circuito capace di riconoscere una soluzione quando gli viene presentata, per esempio di verificare se una chiave decifra correttamente un messaggio o se un’assegnazione soddisfa una formula. Per un elenco di dati privo di regole il circuito dovrebbe contenere l’elenco stesso, e la sua costruzione avrebbe un costo proporzionale a $N$, sufficiente ad annullare il beneficio.
+Il titolo dell’articolo originale fa riferimento alla ricerca in un archivio, ma il paragone va inteso con cautela. L’oracolo è un circuito capace di riconoscere una soluzione quando gli viene presentata, per esempio di verificare se una chiave decifra correttamente un messaggio o se un’assegnazione soddisfa una formula. Per un elenco di dati privo di regole il circuito dovrebbe contenere l’elenco stesso, e la sua costruzione avrebbe un costo proporzionale a $N$, sufficiente ad annullare il beneficio.
 
 ## Le due operazioni {#operazioni}
 

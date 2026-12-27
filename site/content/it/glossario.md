@@ -135,7 +135,7 @@ Le classi P, NP, PSPACE ed EXP, ciascuna contenuta nella successiva.
 rinvii: 0/04-complessita#caso | 4/01-oracoli#calcolabilita
 vedi: nondeterminismo | bqp
 
-Classe dei problemi risolubili in tempo polinomiale da una macchina che può estrarre bit a caso, con probabilità di errore non superiore a 1/3. Il valore della soglia è convenzionale: ripetendo il calcolo e adottando la risposta più frequente l’errore diminuisce esponenzialmente con il numero delle ripetizioni. BPP è il termine di paragone naturale per un calcolatore quantistico, anch’esso soggetto a errori di questo genere.
+Classe dei problemi risolubili in tempo polinomiale da una macchina che può estrarre bit a caso, con probabilità di errore non superiore a 1/3. Il valore della soglia è convenzionale: ripetendo il calcolo e adottando la risposta più frequente l’errore diminuisce esponenzialmente con il numero delle ripetizioni. Per un calcolatore quantistico, anch’esso soggetto a errori di questo genere, BPP costituisce il termine di paragone classico.
 
 ```figura nome=maggioranza momento=3
 La probabilità che sbagli la maggioranza, in funzione del numero delle ripetizioni.
@@ -175,7 +175,7 @@ Lo stesso cifrato corrisponde, con un’altra chiave, a un messaggio diverso.
 rinvii: 0/05-informazione#computazionale | 8/01-minaccia#famiglie
 vedi: pubblica | rsa | shor
 
-Funzione facile da calcolare e difficile da invertire. Ne è un esempio l’elevamento a potenza modulo un numero primo, la cui inversa prende il nome di logaritmo discreto e sostiene lo scambio di chiavi di Diffie e Hellman. L’esistenza di funzioni unidirezionali è un’ipotesi mai dimostrata, sulla quale poggia tutta la crittografia a chiave pubblica; l’algoritmo di Shor la smentisce per il logaritmo discreto e per la fattorizzazione.
+Funzione facile da calcolare e difficile da invertire. Ne è un esempio l’elevamento a potenza modulo un numero primo, la cui inversa prende il nome di logaritmo discreto e sostiene lo scambio di chiavi di Diffie e Hellman. L’esistenza di funzioni unidirezionali è un’ipotesi mai dimostrata, sulla quale poggia tutta la crittografia a chiave pubblica, e che cade per il logaritmo discreto e per la fattorizzazione quando l’avversario dispone dell’algoritmo di Shor.
 
 ```figura nome=potenze momento=3
 I resti di 3ˣ modulo 17: calcolarne uno è rapido, risalire all’esponente richiede una ricerca.
@@ -195,7 +195,7 @@ La traiettoria chiusa di un pendolo che oscilla.
 rinvii: fisica/01-stato#previsione | fisica/01-stato#determinismo
 vedi: spazio-fasi | meccanica-statistica
 
-Una teoria è deterministica quando le sue leggi assegnano a ogni stato un solo futuro. La proprietà riguarda le equazioni, e va distinta dalla prevedibilità, che dipende dalla precisione con cui lo stato è noto. In un sistema caotico la distanza fra due stati vicini cresce in modo esponenziale, e la durata di una previsione aumenta soltanto con il logaritmo della precisione iniziale. Un sistema può quindi essere deterministico e imprevedibile.
+Una teoria è deterministica quando le sue leggi assegnano a ogni stato un solo futuro. La proprietà riguarda le equazioni, e va distinta dalla prevedibilità, che dipende dalla precisione con cui lo stato è noto. In un sistema caotico la distanza fra due stati vicini cresce in modo esponenziale, e la durata di una previsione aumenta soltanto con il logaritmo della precisione iniziale, sicché un sistema deterministico può essere imprevedibile.
 
 ```figura nome=previsione momento=3
 Due stati con le prime dieci cifre uguali, dopo otto passi di una legge deterministica.
@@ -235,7 +235,7 @@ La densità di energia secondo Planck, secondo Wien e secondo l’equipartizione
 rinvii: fisica/04-corpo-nero#dicembre | fisica/05-quanti#luce | fisica/05-quanti#fotoelettrico
 vedi: corpo-nero | modello-bohr
 
-Quantità $h\nu$ nella quale un oscillatore o una radiazione di frequenza $\nu$ scambia energia, dove $h$ è la costante di Planck. L’elemento finito compare nel 1900 come mezzo di conteggio; nel 1905 Einstein lo attribuì alla luce stessa, e ne dedusse che l’energia degli elettroni liberati da un metallo è $h\nu - W$. L’effetto Compton gli assegna anche una quantità di moto, $h\nu/c$. Il quanto di luce prese più tardi il nome di fotone.
+Quantità $h\nu$ nella quale un oscillatore o una radiazione di frequenza $\nu$ scambia energia, dove $h$ è la costante di Planck. L’elemento finito compare nel 1900 come mezzo di conteggio; nel 1905 Einstein lo attribuì alla luce stessa, e ne dedusse che l’energia degli elettroni liberati da un metallo è $h\nu - W$. L’effetto Compton assegna al quanto di luce, che prese più tardi il nome di fotone, anche una quantità di moto, $h\nu/c$.
 
 ```figura nome=fotoelettrico momento=3
 L’energia degli elettroni liberati da due metalli: la pendenza delle rette è la costante di Planck.
@@ -315,7 +315,7 @@ Le traiettorie delle particelle dopo due fenditure.
 rinvii: fisica/09-interpretazioni#everett
 vedi: problema-misura | decoerenza
 
-Interpretazione del 1957, nota anche come interpretazione a molti mondi, che applica l’equazione di Schrödinger a ogni sistema, osservatore compreso. Dopo una misura lo stato contiene un termine per ogni esito, e in ciascuno l’osservatore ne ha registrato uno solo. La decoerenza impedisce ai termini di interferire. Il punto più discusso è il significato della probabilità quando ogni esito si realizza. Deutsch vi trovò la motivazione per definire il calcolatore quantistico universale.
+Interpretazione del 1957, nota anche come interpretazione a molti mondi, che applica l’equazione di Schrödinger a ogni sistema, osservatore compreso. Dopo una misura lo stato contiene un termine per ogni esito, in ciascuno dei quali l’osservatore ne ha registrato uno solo, e la decoerenza impedisce ai termini di interferire. Il punto più discusso è il significato della probabilità quando ogni esito si realizza. Deutsch vi trovò la motivazione per definire il calcolatore quantistico universale.
 
 ```figura nome=rami momento=3
 I quattro termini che si formano dopo due misure, con i loro pesi.
@@ -535,7 +535,7 @@ Una corda pizzicata: la sua forma è in ogni istante una somma di modi.
 rinvii: meccanica/02-onde#gruppo | meccanica/02-onde#dispersione
 vedi: pacchetto | campo
 
-Velocità $d\omega/dk$ con cui si sposta il profilo di un gruppo di onde con numeri d’onda vicini. È in generale diversa dalla velocità di fase $\omega/k$, con cui si muove una singola cresta: sull’acqua profonda ne è la metà, per un elettrone libero il doppio. Un’onda di de Broglie ha velocità di gruppo uguale a quella della particella, e questa coincidenza rese plausibile l’ipotesi.
+Velocità $d\omega/dk$ con cui si sposta il profilo di un gruppo di onde con numeri d’onda vicini, in generale diversa dalla velocità di fase $\omega/k$, con cui si muove una singola cresta: sull’acqua profonda ne è la metà, per un elettrone libero il doppio. Un’onda di de Broglie ha velocità di gruppo uguale a quella della particella, e questa coincidenza rese plausibile l’ipotesi.
 
 ```figura nome=gruppo momento=1
 Un gruppo di onde sull’acqua e una cresta che lo attraversa.
@@ -545,7 +545,7 @@ Un gruppo di onde sull’acqua e una cresta che lo attraversa.
 rinvii: meccanica/03-ottica#fermat | meccanica/03-ottica#stazionario | meccanica/03-ottica#maupertuis
 vedi: interferenza | hamiltoniana
 
-Principio secondo il quale la luce segue fra due punti un percorso il cui tempo è stazionario, di solito minimo. Ne discende la legge della rifrazione. La spiegazione viene dalla teoria ondulatoria: la luce percorre tutti i cammini, e soltanto quelli vicini al tempo stazionario hanno fasi concordi e si sommano. Maupertuis ed Euler estesero l’idea ai corpi, sostituendo al tempo l’azione, e Feynman alle ampiezze quantistiche.
+Principio secondo il quale la luce segue fra due punti un percorso il cui tempo è stazionario, di solito minimo, e dal quale si ricava la legge della rifrazione. La spiegazione viene dalla teoria ondulatoria: la luce percorre tutti i cammini, e soltanto quelli vicini al tempo stazionario hanno fasi concordi e si sommano. Maupertuis ed Euler estesero l’idea ai corpi, sostituendo al tempo l’azione, e Feynman alle ampiezze quantistiche.
 
 ```figura nome=rifrazione momento=2
 Tre percorsi della luce dall’aria all’acqua, con i tempi impiegati.
@@ -635,7 +635,7 @@ Un vettore fisso e una terna di assi che ruota: la somma dei quadrati delle proi
 rinvii: meccanica/09-postulati#zenone
 vedi: misura | problema-misura | decoerenza
 
-Rallentamento dell’evoluzione di un sistema prodotto da misure ripetute. Per tempi brevi la probabilità di lasciare lo stato iniziale cresce con il quadrato del tempo; se ogni misura riporta il sistema al principio, $n$ misure in un tempo fissato riducono la probabilità complessiva in proporzione a $1/n$. Il fenomeno fu osservato nel 1990 con ioni di berillio. Non richiede un osservatore: è sufficiente che l’esito venga impresso in un altro sistema.
+Rallentamento dell’evoluzione di un sistema prodotto da misure ripetute. Per tempi brevi la probabilità di lasciare lo stato iniziale cresce con il quadrato del tempo; se ogni misura riporta il sistema al principio, $n$ misure in un tempo fissato riducono la probabilità complessiva in proporzione a $1/n$. Il fenomeno fu osservato nel 1990 con ioni di berillio. L’effetto non richiede un osservatore, ed è sufficiente che l’esito venga registrato da un altro sistema.
 
 ```figura nome=zenone momento=2
 La probabilità di restare nello stato iniziale, con un numero crescente di misure.
@@ -744,7 +744,7 @@ Una fase globale ruota insieme le due frecce, una fase relativa ne ruota una sol
 rinvii: 1/02-qubit#ampiezze | 2/03-osservabili#successione | 2/01-vettori#born
 vedi: born | osservabile | valore-atteso
 
-Operazione che estrae da un sistema quantistico un esito classico. Le probabilità sono fissate dallo stato attraverso la regola di Born, e dopo la misura il sistema si trova nello stato corrispondente all’esito, così che una ripetizione immediata lo conferma. La misura è l’unica operazione irreversibile del modello a circuiti. Applicare una porta prima della lettura equivale a scegliere un’altra misura.
+Operazione che estrae da un sistema quantistico un esito classico. Le probabilità sono fissate dallo stato attraverso la regola di Born, e dopo la misura il sistema si trova nello stato corrispondente all’esito, così che una ripetizione immediata lo conferma. La misura è l’unica operazione irreversibile del modello a circuiti, e applicare una porta prima della lettura equivale a sceglierne un’altra.
 
 ```figura nome=lettura momento=2
 Dopo l’esito 1 lo stato è |1⟩, e le ampiezze precedenti sono perdute.
@@ -834,7 +834,7 @@ Le aree dei quadrati costruiti sulle proiezioni sono le probabilità dei due esi
 rinvii: 2/01-vettori#ket | 2/01-vettori#distinguibilita | algebra/03-proiezioni#prodotto
 vedi: ket | clonazione | bb84
 
-Numero complesso $\braket{\phi}{\psi}$ che misura quanto due stati si assomiglino. Quando è nullo gli stati sono ortogonali, e una misura li distingue con certezza; quando il suo modulo è 1 coincidono, a meno di una fase. Nei casi intermedi nessuna misura riesce sempre a riconoscere quale dei due sia stato preparato. Questa impossibilità è alla base della distribuzione quantistica delle chiavi.
+Numero complesso $\braket{\phi}{\psi}$ che misura quanto due stati si assomiglino. Quando è nullo gli stati sono ortogonali, e una misura li distingue con certezza; quando il suo modulo è 1 coincidono, a meno di una fase. Nei casi intermedi nessuna misura riesce sempre a riconoscere quale dei due sia stato preparato, impossibilità sulla quale si fonda la distribuzione quantistica delle chiavi.
 
 ```figura nome=distinguere momento=2
 Al diminuire dell’angolo il prodotto cresce, e i due stati diventano più difficili da distinguere.
@@ -943,7 +943,7 @@ Le porte X e Z in due ordini diversi: i risultati differiscono per il segno.
 rinvii: 2/04-misura#atteso | 2/04-misura#precisione
 vedi: osservabile | amplificazione
 
-Media dei risultati di un’osservabile su un gran numero di copie dello stesso stato: $\langle A \rangle = \bra{\psi}A\ket{\psi}$. È in generale diverso da ciascuno dei risultati possibili. L’errore della stima diminuisce come l’inverso della radice quadrata del numero delle misure, sicché una cifra decimale in più ne richiede cento volte tante. I tre valori attesi di X, Y e Z sono le coordinate dello stato sulla sfera di Bloch.
+Media dei risultati di un’osservabile su un gran numero di copie dello stesso stato, $\langle A \rangle = \bra{\psi}A\ket{\psi}$, in generale diversa da ciascuno dei risultati possibili. L’errore della stima diminuisce come l’inverso della radice quadrata del numero delle misure, sicché una cifra decimale in più ne richiede cento volte tante. I tre valori attesi di X, Y e Z sono le coordinate dello stato sulla sfera di Bloch.
 
 ```figura nome=medie momento=3
 La media dei risultati si avvicina al valore atteso al crescere del numero delle misure.
@@ -973,7 +973,7 @@ La preparazione di una coppia di Bell: dopo la CNOT restano i soli termini 00 e 
 rinvii: 2/05-tensore#bell | 2/05-tensore#classico
 vedi: entanglement | stati-di-bell
 
-Limite soddisfatto da ogni teoria nella quale i risultati delle misure siano determinati in anticipo da informazioni locali. Nella versione di Clauser, Horne, Shimony e Holt la somma di quattro valori medi non può superare 2, mentre una coppia di Bell raggiunge $2\sqrt{2}$. Gli esperimenti hanno confermato il valore quantistico. Letta come un gioco fra due persone che non comunicano, la disuguaglianza offre un vantaggio quantistico dimostrato senza ipotesi di complessità.
+Limite soddisfatto da ogni teoria nella quale i risultati delle misure siano determinati in anticipo da informazioni locali. Nella versione di Clauser, Horne, Shimony e Holt la somma di quattro valori medi non può superare 2, mentre una coppia di Bell raggiunge $2\sqrt{2}$. Gli esperimenti hanno confermato il valore quantistico. In un gioco fra due persone che non comunicano la disuguaglianza corrisponde a un vantaggio quantistico dimostrato senza ipotesi di complessità.
 
 ```figura nome=disuguaglianza momento=2
 I quattro termini e la loro somma, che nella coppia di Bell supera il limite classico.
@@ -1120,7 +1120,7 @@ Le porte H, T e CNOT, sufficienti ad approssimare ogni trasformazione.
 rinvii: 3/01-leggere#universalita
 vedi: circuito | coerenza
 
-Due misure del costo di un circuito. La dimensione è il numero totale delle porte; la profondità è il numero dei passi necessari quando si eseguono insieme le porte che agiscono su qubit diversi. La seconda si confronta con il tempo di coerenza del dispositivo. Due circuiti con lo stesso effetto e la stessa dimensione possono avere profondità differenti, secondo l’ordine in cui le porte vengono disposte.
+Due misure del costo di un circuito. La dimensione è il numero totale delle porte; la profondità, da confrontare con il tempo di coerenza del dispositivo, è il numero dei passi necessari quando si eseguono insieme le porte che agiscono su qubit diversi. Due circuiti con lo stesso effetto e la stessa dimensione possono avere profondità differenti, secondo l’ordine in cui le porte vengono disposte.
 
 ```circuito
 // Lega quattro qubit con tre CNOT in due soli passi, dopo la porta H.
@@ -1295,7 +1295,7 @@ Le fasi delle ampiezze avanzano della stessa quantità da un’etichetta alla su
 rinvii: 5/01-fourier#quantistica | 5/01-fourier#frequenza | 5/01-fourier#classico
 vedi: fourier | stima-fase | porta-di-fase
 
-Operatore unitario, abbreviato in QFT, che applica la trasformata di Fourier discreta alle ampiezze di un registro. Su $n$ qubit richiede circa $n^2/2$ porte, mentre la trasformata classica opera su tutti i $2^n$ numeri. Il confronto va interpretato con cautela, perché le ampiezze trasformate restano inaccessibili: la QFT è utile quando lo stato ha una struttura periodica, che una sola lettura rivela.
+Operatore unitario, abbreviato in QFT, che applica la trasformata di Fourier discreta alle ampiezze di un registro. Su $n$ qubit richiede circa $n^2/2$ porte, mentre la trasformata classica opera su tutti i $2^n$ numeri. Le ampiezze trasformate restano però inaccessibili, e la QFT è utile quando lo stato ha una struttura periodica, che una sola lettura permette di riconoscere.
 
 ```circuito
 // La trasformata di Fourier su tre qubit.
@@ -1534,7 +1534,7 @@ La misura dei due qubit interni lega quelli esterni.
 rinvii: 7/01-bb84#clonazione | 2/01-vettori#distinguibilita
 vedi: prodotto-scalare | ausiliario
 
-Circuito che stima la somiglianza di due stati ignoti senza leggerli. Un qubit ausiliario in sovrapposizione comanda lo scambio dei due registri; dopo una porta H, la probabilità di leggere 0 è $(1 + |\braket{\phi}{\psi}|^2)/2$. Stati uguali danno sempre 0, stati ortogonali 0 e 1 con uguale frequenza. Una sola esecuzione fornisce un bit, e la stima richiede quindi molte copie. Un programma completo è fra gli esempi del modulo 4.
+Circuito che stima la somiglianza di due stati ignoti senza leggerli. Un qubit ausiliario in sovrapposizione comanda lo scambio dei due registri; dopo una porta H, la probabilità di leggere 0 è $(1 + |\braket{\phi}{\psi}|^2)/2$. Stati uguali danno sempre 0, stati ortogonali 0 e 1 con uguale frequenza, ma poiché una sola esecuzione fornisce un bit la stima richiede molte copie. Un programma completo è fra gli esempi del modulo 4.
 
 ```circuito
 // Confronta lo stato |0⟩ con lo stato |+⟩.
@@ -1565,7 +1565,7 @@ Il confronto fra |0⟩ e |+⟩, il cui prodotto scalare è 1/√2.
 rinvii: 7/04-sindrome#codice | 7/04-sindrome#continuo | 7/05-codici#errori
 vedi: sindrome | stabilizzatore | soglia
 
-Insieme di tecniche che proteggono uno stato distribuendolo su più qubit fisici. Il teorema di non clonazione esclude di copiarlo; lo si codifica perciò in uno stato entangled, e si misurano quantità che rivelano l’errore senza rivelare il dato. La misura riduce inoltre un errore continuo, come una piccola rotazione, a un caso di un insieme finito. I primi codici furono trovati da Peter Shor e da Andrew Steane fra il 1995 e il 1996.
+Insieme di tecniche che proteggono uno stato distribuendolo su più qubit fisici. Poiché il teorema di non clonazione esclude di copiarlo, lo si codifica in uno stato entangled, e si misurano quantità che individuano l’errore senza fornire informazioni sul dato. La misura riduce inoltre un errore continuo, come una piccola rotazione, a un caso di un insieme finito. I primi codici furono trovati da Peter Shor e da Andrew Steane fra il 1995 e il 1996.
 
 ```circuito
 // Codifica un qubit nel codice a tre qubit.

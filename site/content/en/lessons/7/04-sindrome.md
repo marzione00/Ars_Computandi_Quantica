@@ -5,7 +5,7 @@ simbolo: scudo
 slide: 57
 fonti: R. W. Hamming, Error Detecting and Error Correcting Codes, 1950 | A. Peres, Reversible Logic and Quantum Computers, 1985 | P. W. Shor, Scheme for Reducing Decoherence in Quantum Computer Memory, 1995 | Mermin, §5.2
 ---
-In the early nineties the most serious objection to quantum computing concerned errors. A long computation requires that the amplitudes be preserved with great precision, decoherence alters them continuously, and the classical remedies seemed inapplicable: the repetition of the data is forbidden by the impossibility of copying, their checking by the disturbance that every measurement produces, and the errors form a continuous set. In 1995 Peter Shor, who with his own algorithm had created the main reason for building these machines, showed that the three difficulties can be overcome together. The code presented in this lesson, simpler than Shor’s, had been considered by Asher Peres ten years earlier, and contains the essential idea.
+In the early nineties the most serious objection to quantum computing concerned errors. A long computation requires that the amplitudes be preserved with great precision, decoherence alters them continuously, and the classical remedies seemed inapplicable: the repetition of the data is forbidden by the impossibility of copying, their checking by the disturbance that every measurement produces, and the errors form a continuous set. In 1995 Peter Shor, whose algorithm was the main reason for building these machines, showed that the three difficulties can be overcome together. The code presented in this lesson, simpler than Shor’s and already considered by Asher Peres ten years earlier, contains its principle.
 
 ## The three-qubit code {#codice}
 
@@ -34,7 +34,7 @@ are 0 both in 000 and in 111: by measuring them one obtains the same outcome in 
 The two parities of the code for each single error and for a double error.
 ```
 
-The measurement thus reveals the error and is silent about the datum. In the following program the state $(3\ket{0} + 4i\ket{1})/5$ is encoded, the central qubit flipped, and the parities are written on two ancillas before being read.
+The measurement thus identifies the error without providing any information about the data. In the following program the state $(3\ket{0} + 4i\ket{1})/5$ is encoded, the central qubit inverted, and the parities are written on two auxiliary qubits before being read.
 
 ```esempio vista=amplitudes
 // Protects a state with the three-qubit code and corrects a flip of the central qubit.
@@ -136,7 +136,7 @@ the same as for the classical repetition code, lower than $p$ when $p < 1/2$. Th
 
 The idea of locating an error by means of parity checks belongs to Richard Hamming, who introduced it in 1950, prompted by the stoppages of the relay computer of Bell Laboratories. In his codes the syndrome is the position number of the wrong bit, written in base two. The reading of the syndrome in place of the datum, which in the classical case is a matter of economy, becomes in the quantum case a necessity, because the reading of the datum would destroy it.
 
-The two theories also share the notion of **threshold**. Von Neumann had shown that sufficiently reliable components allow reliable computations of arbitrary length; between 1996 and 1998 several authors proved the corresponding result for quantum computing, taking into account the errors that occur during the correction itself. If the probability of error of every operation is lower than a critical value, by enlarging the code that of the whole computation can be reduced as much as one wishes.
+The notion of **threshold** is also common to the two theories: von Neumann had shown that sufficiently reliable components allow reliable computations of arbitrary length, and between 1996 and 1998 several authors proved the corresponding result for quantum computation, taking account of the errors that occur during the correction itself. If the probability of error of every operation is lower than a critical value, by enlarging the code that of the whole computation can be reduced as much as one wishes.
 
 ## Exercise: The encoding {#codifica}
 

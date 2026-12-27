@@ -4,7 +4,7 @@ obiettivo: Confrontare le due formulazioni del 1925 e del 1926, la loro equivale
 simbolo: matrice
 fonti: W. Heisenberg, Über quantentheoretische Umdeutung kinematischer und mechanischer Beziehungen, 1925 | M. Born, P. Jordan, Zur Quantenmechanik, 1925 | P. A. M. Dirac, The Fundamental Equations of Quantum Mechanics, 1925 | W. Pauli, Über das Wasserstoffspektrum vom Standpunkt der neuen Quantenmechanik, 1926 | E. Schrödinger, Quantisierung als Eigenwertproblem, 1926 | E. Schrödinger, Über das Verhältnis der Heisenberg-Born-Jordanschen Quantenmechanik zu der meinen, 1926 | M. Born, Zur Quantenmechanik der Stoßvorgänge, 1926 | J. von Neumann, Mathematische Grundlagen der Quantenmechanik, 1932 | W. Heisenberg, Der Teil und das Ganze, 1969 | F. A. Muller, The Equivalence Myth of Quantum Mechanics, 1997 | D. Gottesman, The Heisenberg Representation of Quantum Computers, 1998 | S. Perovic, Why Were Matrix Mechanics and Wave Mechanics Considered Equivalent?, 2008
 ---
-Nell’arco di sei mesi, fra l’estate del 1925 e il gennaio del 1926, la vecchia teoria dei quanti fu sostituita da due teorie diverse. La prima operava con tabelle di numeri e rinunciava a ogni immagine del moto; la seconda descriveva onde governate da un’equazione differenziale. Entrambe fornivano lo spettro dell’idrogeno, e nella primavera successiva ne fu affermata l’equivalenza. La lezione esamina la loro origine, il significato dell’equivalenza e il disaccordo sullo scopo di una teoria fisica che essa lasciò irrisolto.
+Nell’arco di sei mesi, fra l’estate del 1925 e il gennaio del 1926, la vecchia teoria dei quanti fu sostituita da due teorie diverse. La prima operava con tabelle di numeri, senza fornire alcuna rappresentazione visiva del moto; la seconda descriveva onde governate da un’equazione differenziale. Entrambe fornivano lo spettro dell’idrogeno, e nella primavera successiva ne fu affermata l’equivalenza. La lezione esamina la loro origine, il significato dell’equivalenza e il disaccordo sullo scopo di una teoria fisica che essa lasciò irrisolto.
 
 ## La reinterpretazione di Heisenberg {#heisenberg}
 
@@ -22,7 +22,7 @@ La (2) comportava una conseguenza che Heisenberg annotò con disagio: il prodott
 
 $$qp - pq = \frac{ih}{2\pi}\, I,$$
 
-dove $I$ è la matrice identità. Paul Dirac vi giunse per proprio conto a Cambridge, notando la somiglianza fra il primo membro e un’espressione della meccanica di Hamilton, la parentesi di Poisson: le due teorie possiedono la stessa struttura algebrica, e la (3) indica come tradurre l’una nell’altra.
+dove $I$ è la matrice identità. Paul Dirac vi giunse per proprio conto a Cambridge, notando la somiglianza fra il primo membro e un’espressione della meccanica di Hamilton, la parentesi di Poisson: le due teorie possiedono la stessa struttura algebrica, e la (3) prescrive come passare dall’una all’altra.
 
 ```figura nome=ordine
 Le tabelle di posizione e quantità di moto di un oscillatore, limitate ai primi livelli. L’altezza è l’elemento diagonale di qp − pq, in unità di ih/2π.
@@ -58,7 +58,7 @@ c = measure a;
 1 1
 ```
 
-Nel gennaio del 1926 Wolfgang Pauli ricavò dalla teoria delle matrici lo spettro dell’idrogeno, con un calcolo di notevole difficoltà. La nuova meccanica aveva superato la prova che la rendeva credibile.
+Nel gennaio del 1926 Wolfgang Pauli ricavò dalla teoria delle matrici lo spettro dell’idrogeno, con un calcolo di grande difficoltà che offrì alla nuova meccanica la prima conferma importante.
 
 ## L’equazione di Schrödinger {#schroedinger}
 
@@ -66,7 +66,7 @@ Nello stesso mese Erwin Schrödinger pubblicò la prima di quattro comunicazioni
 
 $$\frac{ih}{2\pi}\,\frac{\partial \psi}{\partial t} = H\psi,$$
 
-dove $H$ è l’operatore che si ottiene dall’energia di Hamilton. I livelli discreti appaiono senza essere imposti. Una particella chiusa fra due pareti distanti $L$ ammette soltanto le onde che si annullano agli estremi, e le energie corrispondenti sono
+dove $H$ è l’operatore che si ottiene dall’energia di Hamilton. I livelli discreti risultano dalle condizioni al contorno, senza che occorra postularli: una particella chiusa fra due pareti distanti $L$ ammette soltanto le onde che si annullano agli estremi, e le energie corrispondenti sono
 
 $$E_n = \frac{n^2 h^2}{8 m L^2}.$$
 
@@ -74,13 +74,13 @@ $$E_n = \frac{n^2 h^2}{8 m L^2}.$$
 Le prime tre onde di una particella chiusa fra due pareti. L’energia è espressa in rapporto a quella della prima.
 ```
 
-La teoria usava strumenti familiari a ogni fisico e sembrava restituire una descrizione continua nello spazio e nel tempo. Schrödinger propose inizialmente che $|\psi|^2$ rappresenti la densità della carica elettrica, distribuita come una nube. Due circostanze resero l’interpretazione insostenibile. Un’onda libera si allarga con il tempo, mentre ogni elettrone viene rivelato in un punto. L’onda di due particelle, inoltre, non è formata da due onde nello spazio ordinario: è una sola funzione di sei coordinate, e per $n$ particelle di $3n$. Schrödinger ne era consapevole, e vide più tardi in questa proprietà il tratto caratteristico della teoria, al quale diede il nome di entanglement.
+La teoria usava strumenti familiari a ogni fisico e sembrava restituire una descrizione continua nello spazio e nel tempo. Schrödinger propose inizialmente che $|\psi|^2$ rappresenti la densità della carica elettrica, distribuita come una nube. L’interpretazione si dimostrò insostenibile, sia perché un’onda libera si allarga con il tempo, mentre ogni elettrone viene rivelato in un punto, sia perché l’onda di due particelle è una sola funzione di sei coordinate, e per $n$ particelle di $3n$, che non si può scomporre in onde distinte nello spazio ordinario. Schrödinger ne era consapevole, e vide più tardi in questa proprietà il tratto caratteristico della teoria, al quale diede il nome di entanglement.
 
 ## La probabilità di Born {#born}
 
 Nel giugno del 1926 Born applicò l’equazione di Schrödinger all’urto di una particella contro un atomo. L’onda diffusa si propaga in tutte le direzioni, e la particella viene trovata in una sola. Born scrisse che l’ampiezza determina la probabilità di ogni direzione, e in una nota aggiunta durante la correzione delle bozze precisò che la probabilità è proporzionale al quadrato. La regola che nel modulo 1 converte le ampiezze in probabilità ha dunque origine in una nota a piè di pagina.
 
-Born ne indicò subito la portata. La teoria risponde alla domanda su quanto sia probabile un effetto dopo l’urto, e tace su quale sarà lo stato dopo l’urto nel singolo caso. Egli si dichiarò incline ad abbandonare il determinismo nel mondo degli atomi, precisando che si trattava di una questione filosofica, per la quale i soli argomenti fisici non sono decisivi. La probabilità veniva così a occupare una posizione diversa da quella esaminata nella terza lezione: essa si calcola da una grandezza, l’ampiezza, che obbedisce a una legge deterministica e che ammette interferenza, e nessuna variabile sconosciuta viene indicata come sua origine.
+Born ne indicò subito le conseguenze. La teoria permette di calcolare quanto sia probabile un effetto dopo l’urto, ma non determina quale sarà lo stato nel singolo caso, ed egli si dichiarò perciò incline ad abbandonare il determinismo nel mondo degli atomi, precisando che si trattava di una questione filosofica, per la quale i soli argomenti fisici non sono decisivi. La posizione della probabilità differisce così da quella esaminata nella terza lezione: essa si calcola da una grandezza, l’ampiezza, che segue una legge deterministica e che ammette interferenza, e nessuna variabile sconosciuta viene indicata come sua origine.
 
 ## Che cosa significa equivalenza {#equivalenza}
 
@@ -88,11 +88,11 @@ Nel marzo del 1926 Schrödinger presentò una dimostrazione del rapporto fra le 
 
 Il filosofo della fisica Fred Muller ha sostenuto nel 1997 che si tratta di un mito. Nel 1926 la costruzione inversa, dalle matrici alle onde, rimaneva incompleta; le due teorie differivano inoltre nel contenuto, poiché la meccanica delle matrici descriveva atomi in stati stazionari e mancava di uno stato che evolve nel tempo. L’equivalenza divenne un teorema quando entrambe furono modificate e inserite nello spazio di Hilbert, opera che John von Neumann completò nel 1932. Slobodan Perovic ha risposto che la dimostrazione di Schrödinger va giudicata in rapporto allo scopo per cui fu scritta, vale a dire mostrare l’accordo delle due teorie con gli stati stazionari del modello di Bohr, e che entro questi limiti essa era riuscita.
 
-La controversia riguarda un problema generale. Si può chiamare equivalenti due teorie che forniscono le stesse previsioni, oppure richiedere una corrispondenza fra le loro strutture matematiche, oppure pretendere che descrivano la stessa realtà. Le due meccaniche soddisfecero i tre requisiti in momenti diversi, e per il terzo la discussione è ancora aperta.
+La controversia dipende dal significato che si attribuisce all’equivalenza, poiché si possono chiamare equivalenti due teorie che forniscono le stesse previsioni, oppure richiedere una corrispondenza fra le loro strutture matematiche, oppure esigere che descrivano la stessa realtà. Le due meccaniche soddisfecero i tre requisiti in momenti diversi, e per il terzo la discussione è ancora aperta.
 
 ## Che cosa deve fare una teoria {#visualizzazione}
 
-I fondatori furono divisi da un disaccordo sullo scopo della fisica più che sui risultati. Schrödinger riteneva che comprendere un fenomeno significasse rappresentarlo nello spazio e nel tempo, e scrisse di essere stato respinto dall’algebra trascendente dei rivali e dalla mancanza di intuitività, *Anschaulichkeit*. Heisenberg confidò a Pauli il proprio disgusto per la parte fisica della teoria delle onde. Per il primo la discontinuità dei salti era un difetto da eliminare, per il secondo un fatto da accettare.
+I fondatori furono divisi da un disaccordo sullo scopo della fisica più che sui risultati. Schrödinger riteneva che comprendere un fenomeno significasse rappresentarlo nello spazio e nel tempo, e scrisse di essere stato respinto dall’algebra trascendente dei rivali e dalla mancanza di intuitività, *Anschaulichkeit*. Heisenberg, a sua volta, scrisse a Pauli del proprio disgusto per la parte fisica della teoria delle onde. Per il primo la discontinuità dei salti era un difetto da eliminare, per il secondo un fatto da accettare.
 
 Il criterio di osservabilità, con cui Heisenberg aveva giustificato il proprio procedimento, fu messo alla prova in una conversazione con Einstein. L’incontro avvenne a Berlino nella primavera del 1926, e ne possediamo soltanto il resoconto che Heisenberg pubblicò nel 1969. Heisenberg invocava l’esempio della relatività, costruita eliminando il tempo assoluto perché inosservabile; Einstein avrebbe risposto che è la teoria a decidere che cosa si possa osservare. La traccia di un elettrone in una camera a nebbia, per esempio, è una successione di gocce, e per considerarla una traiettoria occorre già una teoria. L’argomento coglie un punto debole del criterio, dal momento che la nozione di grandezza osservabile dipende dalle leggi che si ammettono. Gli storici concordano nel ritenere che il principio ebbe una funzione di guida e di giustificazione, e che da solo non avrebbe condotto alla nuova meccanica.
 
@@ -100,16 +100,16 @@ Lo stesso Heisenberg ricordò di avere ripensato a quella frase all’inizio del
 
 ## Il corrispettivo classico {#classico}
 
-Dieci anni più tardi l’informatica teorica conobbe una vicenda simile. Nel 1936 la nozione di funzione calcolabile ricevette, da Alonzo Church, da Turing e da Emil Post, definizioni di aspetto molto diverso, delle quali fu dimostrata l’equivalenza. Church operava su espressioni simboliche che si riscrivono, Turing su una macchina che percorre un nastro, e Kurt Gödel, insoddisfatto delle definizioni precedenti, si dichiarò persuaso da quella di Turing. L’equivalenza estensionale, l’identità delle funzioni calcolate, conviveva con una differenza di forza esplicativa, come era accaduto fra matrici e onde.
+Dieci anni più tardi una pluralità analoga di formulazioni si presentò nell’informatica teorica. Nel 1936 la nozione di funzione calcolabile ricevette, da Alonzo Church, da Turing e da Emil Post, definizioni di aspetto molto diverso, delle quali fu dimostrata l’equivalenza. Church operava su espressioni simboliche che si riscrivono, Turing su una macchina che percorre un nastro, e Kurt Gödel, insoddisfatto delle definizioni precedenti, si dichiarò persuaso da quella di Turing. L’equivalenza estensionale, l’identità delle funzioni calcolate, conviveva con una differenza di forza esplicativa, come era accaduto fra matrici e onde.
 
-Nel calcolo quantistico la scelta della descrizione ha effetti misurabili. Nella rappresentazione di Schrödinger un circuito trasforma lo stato, e per simularlo si aggiornano $2^n$ ampiezze. In quella di Heisenberg lo stato rimane fisso e si trasformano gli osservabili. Daniel Gottesman ed Emanuel Knill mostrarono nel 1998 che, per i circuiti composti di porte H, S e CNOT con misure nella base computazionale, è sufficiente seguire $n$ prodotti di matrici di Pauli, ciascuno descritto da $2n + 1$ bit, e la simulazione richiede un tempo polinomiale. Le due rappresentazioni prevedono gli stessi esiti per ogni circuito, e hanno costi enormemente diversi per alcuni. L’entanglement prodotto da quei circuiti può essere massimo, e la loro simulabilità dimostra che esso, da solo, non garantisce un vantaggio di calcolo.
+Nel calcolo quantistico la scelta della descrizione influisce sul costo della simulazione. Nella rappresentazione di Schrödinger un circuito trasforma lo stato, e per simularlo si aggiornano $2^n$ ampiezze, mentre in quella di Heisenberg lo stato rimane fisso e si trasformano gli osservabili. Daniel Gottesman ed Emanuel Knill mostrarono nel 1998 che, per i circuiti composti di porte H, S e CNOT con misure nella base computazionale, è sufficiente seguire $n$ prodotti di matrici di Pauli, ciascuno descritto da $2n + 1$ bit, e la simulazione richiede un tempo polinomiale. Le due rappresentazioni prevedono gli stessi esiti per ogni circuito, e hanno costi enormemente diversi per alcuni. L’entanglement prodotto da quei circuiti può essere massimo, e la loro simulabilità dimostra che esso, da solo, non garantisce un vantaggio di calcolo.
 
 ## Domanda: Soltanto grandezze osservabili {#osservabili}
 
 Si valuti il principio secondo cui una teoria deve contenere soltanto grandezze osservabili, alla luce del fatto che l’ampiezza $\psi$ non è direttamente osservabile.
 
 ```risposta
-Preso alla lettera, il principio escluderebbe la formulazione oggi più usata. L’ampiezza si ricostruisce da misure ripetute su copie preparate allo stesso modo, a meno di un fattore di fase comune, e in un singolo sistema nessuna misura la rivela. Anche gli elementi $q(n, m)$ di Heisenberg sono osservabili soltanto attraverso il loro modulo quadrato.
+Preso alla lettera, il principio escluderebbe la formulazione oggi più usata. L’ampiezza si ricostruisce da misure ripetute su copie preparate allo stesso modo, a meno di un fattore di fase comune, mentre da un singolo sistema nessuna misura permette di ricavarla. Anche gli elementi $q(n, m)$ di Heisenberg sono osservabili soltanto attraverso il loro modulo quadrato.
 
 Una versione più debole è difendibile: una teoria non dovrebbe contenere differenze che non corrispondano ad alcuna differenza osservabile, almeno in linea di principio. In questa forma il criterio raccomanda di considerare identici due stati che differiscano per una fase globale, e di diffidare del tempo assoluto.
 
@@ -123,7 +123,7 @@ Un manuale afferma che nel 1926 Schrödinger dimostrò l’identità delle due m
 ```risposta
 Una formulazione accettabile potrebbe essere la seguente. Nel marzo del 1926 Schrödinger mostrò come associare a ogni operatore della propria teoria una matrice che soddisfa le regole di Heisenberg, Born e Jordan, e ne concluse che i due metodi forniscono gli stessi stati stazionari. Una teoria unica, della quale matrici e onde sono due rappresentazioni, fu costruita negli anni seguenti da Dirac, da Jordan e soprattutto da von Neumann, che nel 1932 ne diede la formulazione matematica completa.
 
-La versione corretta è più lunga, e contiene un’informazione che l’altra nasconde: per dimostrare l’equivalenza fu necessario modificare le teorie di partenza. Un’identità raggiunta in questo modo è il risultato di una costruzione.
+La versione corretta è più lunga, e aggiunge un’informazione assente nell’altra, vale a dire che per dimostrare l’equivalenza fu necessario modificare le teorie di partenza, sicché l’identità fra le due è il risultato di una costruzione successiva.
 ```
 
 ## Domanda: Formalismi e comprensione {#comprensione}
@@ -133,7 +133,7 @@ Schrödinger sosteneva che una teoria priva di immagini nello spazio e nel tempo
 ```risposta
 Lo stato di un qubit ammette un’immagine, la sfera di Bloch. Per $n$ qubit entangled nessuna collezione di sfere è sufficiente, e lo stato appartiene a uno spazio di $2^n$ dimensioni che nessuno raffigura. Se la visualizzazione fosse necessaria, la comprensione si arresterebbe a un qubit.
 
-L’esperienza degli algoritmi suggerisce che si possa comprendere in un altro senso, quello di saper prevedere il comportamento di un sistema in modo qualitativo prima di eseguire il calcolo. Chi conosce l’algoritmo di Grover sa che un numero eccessivo di iterazioni riduce la probabilità di successo, e lo deduce da una figura nel piano che rappresenta una parte dello spazio.
+La pratica degli algoritmi mostra che si può comprendere in un altro senso, quello di saper prevedere il comportamento di un sistema in modo qualitativo prima di eseguire il calcolo. Chi conosce l’algoritmo di Grover sa che un numero eccessivo di iterazioni riduce la probabilità di successo, e lo deduce da una figura nel piano che rappresenta una parte dello spazio.
 
 L’affermazione di Schrödinger esprime quindi un’esigenza legittima, legata allo strumento con cui era soddisfatta nella fisica classica. Le immagini parziali conservano un’utilità, purché si dichiari che cosa omettono.
 ```

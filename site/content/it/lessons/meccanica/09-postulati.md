@@ -4,7 +4,7 @@ obiettivo: Riunire le ipotesi della teoria in sei enunciati, distinguere quelle 
 simbolo: misura
 fonti: M. Born, Zur Quantenmechanik der Stoßvorgänge, 1926 | P. A. M. Dirac, The Principles of Quantum Mechanics, 1930 | J. von Neumann, Mathematische Grundlagen der Quantenmechanik, 1932 | M. A. Naimark, Spectral Functions of a Symmetric Operator, 1940 | G. Lüders, Über die Zustandsänderung durch den Meßprozeß, 1951 | A. M. Gleason, Measures on the Closed Subspaces of a Hilbert Space, 1957 | B. Misra, E. C. G. Sudarshan, The Zeno’s Paradox in Quantum Theory, 1977 | I. D. Ivanovic, How to Differentiate between Non-Orthogonal States, 1987 | W. M. Itano, D. J. Heinzen, J. J. Bollinger, D. J. Wineland, Quantum Zeno Effect, 1990 | D. S. Abrams, S. Lloyd, Nonlinear Quantum Mechanics Implies Polynomial-Time Solution for NP-Complete and #P Problems, 1998 | S. Aaronson, Is Quantum Mechanics an Island in Theoryspace?, 2004 | S. Aaronson, Quantum Computing, Postselection, and Probabilistic Polynomial-Time, 2005 | Haroche, Raimond, §2.1
 ---
-Le lezioni precedenti hanno introdotto le ipotesi della teoria una alla volta, quando un problema le richiedeva. Paul Dirac nel 1930 e John von Neumann nel 1932 le raccolsero in un sistema, il primo con l’intento di fornire ai fisici un linguaggio unitario, il secondo con quello di darne una forma matematica ineccepibile. L’esposizione che segue è quella oggi consueta, che accoglie una correzione del 1951 e si limita ai sistemi con un numero finito di stati distinguibili.
+Le lezioni precedenti hanno introdotto le ipotesi della teoria una alla volta, quando un problema le richiedeva. A raccoglierle in un sistema furono Paul Dirac nel 1930 e John von Neumann nel 1932, il primo con l’intento di fornire ai fisici un formalismo unitario, il secondo con quello di darne una forma matematica ineccepibile. L’esposizione che segue è quella oggi consueta, che accoglie una correzione del 1951 e si limita ai sistemi con un numero finito di stati distinguibili.
 
 La parte storica ha discusso che cosa questi enunciati significhino e se descrivano la realtà o la nostra conoscenza. Qui se ne esamina la struttura: quali siano indipendenti, quali seguano dagli altri, e perché una modifica in apparenza modesta avrebbe conseguenze estreme, fra le quali alcune che riguardano direttamente la teoria della computazione.
 
@@ -43,15 +43,15 @@ Il confronto con la meccanica classica mostra dove cada la novità.
 
 Gli enunciati 1, 2, 5 e 6 hanno un corrispondente classico quasi letterale. Il terzo e il quarto introducono il caso e l’irreversibilità, e riguardano entrambi la misura.
 
-## Proiettare senza distruggere {#luders}
+## La regola di Lüders {#luders}
 
-Il quarto enunciato, nella forma riportata, è dovuto a Gerhart Lüders. Von Neumann ne aveva proposta una differente, che coincide con la (3) quando ogni autovalore ha un solo autovettore. Se gli autovettori sono più d’uno, egli riteneva che l’apparecchio scegliesse una base del sottospazio e riducesse lo stato a uno dei suoi elementi. Lüders osservò che in tal modo la misura di una grandezza costante, che non fornisce alcuna informazione, altererebbe comunque lo stato, e che la prescrizione corretta consiste nel proiettare sull’intero sottospazio.
+Il quarto enunciato, nella forma riportata, è dovuto a Gerhart Lüders, e sostituisce quello, differente, di von Neumann, che coincide con la (3) quando ogni autovalore ha un solo autovettore. Se gli autovettori sono più d’uno, von Neumann riteneva che l’apparecchio scegliesse una base del sottospazio e riducesse lo stato a uno dei suoi elementi. Lüders osservò che in tal modo la misura di una grandezza costante, che non fornisce alcuna informazione, altererebbe comunque lo stato, e che la prescrizione corretta consiste nel proiettare sull’intero sottospazio.
 
 ```figura nome=sottospazio
 La misura di una grandezza con due valori in uno spazio di dimensione 3. Un valore corrisponde a un piano, l’altro alla retta verticale.
 ```
 
-La differenza è decisiva per il calcolo. Si considerino due qubit, ciascuno nello stato $\ket{+}$, e si chieda soltanto se i loro valori siano uguali o diversi. La grandezza ha due valori, a ciascuno dei quali corrisponde un sottospazio di dimensione 2. Se risulta che sono uguali lo stato diventa $(\ket{00} + \ket{11})/\sqrt{2}$, ancora una sovrapposizione, e la risposta non dice quale sia il valore comune.
+Per il calcolo la differenza ha conseguenze pratiche. Si considerino due qubit, ciascuno nello stato $\ket{+}$, e si chieda soltanto se i loro valori siano uguali o diversi. La grandezza ha due valori, a ciascuno dei quali corrisponde un sottospazio di dimensione 2. Se risulta che sono uguali lo stato diventa $(\ket{00} + \ket{11})/\sqrt{2}$, ancora una sovrapposizione, e la risposta non dice quale sia il valore comune.
 
 Il programma esegue questa misura con l’aiuto di un terzo qubit, e poi verifica con due porte H che la sovrapposizione è rimasta.
 
@@ -102,9 +102,9 @@ La somma con i pesi $w_j$ descrive una preparazione incerta, nella quale non si 
 Un vettore fisso e una terna di assi perpendicolari che ruota. Le tre barre sono i quadrati delle proiezioni.
 ```
 
-In dimensione 2 l’enunciato è falso. Ogni direzione ha una sola perpendicolare, ogni proiettore compare in una sola misura completa, e la seconda condizione è priva di contenuto: si possono fissare le probabilità a piacere su un quarto di circonferenza e completarle altrove. Il teorema mostra dunque quanto pesi l’ipotesi che una probabilità sia indipendente dalle altre domande poste insieme, la stessa che nella parte storica si è chiamata indipendenza dal contesto.
+In dimensione 2 l’enunciato è falso, perché ogni direzione ha una sola perpendicolare, ogni proiettore compare in una sola misura completa, e la seconda condizione è priva di contenuto: si possono fissare le probabilità a piacere su un quarto di circonferenza e completarle altrove. Il teorema mostra dunque quanto pesi l’ipotesi che una probabilità sia indipendente dalle altre domande poste insieme, la stessa che nella parte storica si è chiamata indipendenza dal contesto.
 
-## Guardare spesso {#zenone}
+## L’effetto Zenone {#zenone}
 
 Il quarto e il quinto enunciato descrivono due modi di evolvere, e la loro alternanza produce effetti misurabili. Un sistema che parta da $\ket{0}$ e che in assenza di osservazioni passi in $\ket{1}$ dopo il tempo $T$ si trova ancora in $\ket{0}$, al tempo $t$, con probabilità $\cos^2(\pi t/2T)$. Se nel frattempo si eseguono $n$ misure a intervalli uguali, l’ultima al tempo $T$, ciascuna trova il sistema in $\ket{0}$ con probabilità $\cos^2(\pi/2n)$ e in tal caso lo riporta allo stato iniziale. La probabilità che tutte diano 0 è
 
@@ -128,9 +128,9 @@ e stati finali proporzionali a $M_k\ket{\psi}$. Viceversa, ogni famiglia di oper
 
 ## Il corrispettivo classico {#classico}
 
-Una macchina probabilistica ammette una descrizione parallela. Lo stato è una distribuzione, cioè un vettore con componenti non negative di somma 1; l’evoluzione è una matrice stocastica; la lettura produce un valore con la probabilità assegnata, e lo stato successivo è la distribuzione condizionata; due macchine si descrivono con il prodotto delle distribuzioni. Dei sei enunciati cambia in sostanza il primo, poiché a essere conservata è la somma delle componenti e non quella dei loro quadrati.
+Con gli stessi enunciati, opportunamente modificati, si descrive una macchina probabilistica. Lo stato è una distribuzione, cioè un vettore con componenti non negative di somma 1; l’evoluzione è una matrice stocastica; la lettura produce un valore con la probabilità assegnata, e lo stato successivo è la distribuzione condizionata; due macchine si descrivono con il prodotto delle distribuzioni. Dei sei enunciati cambia in sostanza il primo, poiché a essere conservata è la somma delle componenti e non quella dei loro quadrati.
 
-Scott Aaronson si è chiesto nel 2004 che cosa accadrebbe con altri esponenti. Se si richiede di conservare la somma delle potenze $p$ dei moduli, con $p$ diverso da 1 e da 2, le sole trasformazioni lineari ammesse permutano le componenti e ne cambiano la fase. La teoria che ne risulta non contiene interferenza, e il terzo esercizio lo dimostra in un caso. Anche le altre modifiche hanno un prezzo. Daniel Abrams e Seth Lloyd mostrarono nel 1998 che un’evoluzione non lineare, per quanto debole, permetterebbe in quasi tutti i casi di risolvere in tempo polinomiale i problemi NP-completi. Aaronson dimostrò che lo stesso accadrebbe, per una classe ancora più ampia, se la (2) contenesse un esponente diverso da 2, oppure se si potesse scegliere il risultato di una misura invece di affidarlo al caso.
+Scott Aaronson si è chiesto nel 2004 che cosa accadrebbe con altri esponenti. Se si richiede di conservare la somma delle potenze $p$ dei moduli, con $p$ diverso da 1 e da 2, le sole trasformazioni lineari ammesse permutano le componenti e ne cambiano la fase. La teoria che ne risulta non contiene interferenza, e il terzo esercizio lo dimostra in un caso. Anche altre modifiche avrebbero conseguenze difficili da accettare: Daniel Abrams e Seth Lloyd mostrarono nel 1998 che un’evoluzione non lineare, per quanto debole, permetterebbe in quasi tutti i casi di risolvere in tempo polinomiale i problemi NP-completi. Aaronson dimostrò che lo stesso accadrebbe, per una classe ancora più ampia, se la (2) contenesse un esponente diverso da 2, oppure se si potesse scegliere il risultato di una misura invece di affidarlo al caso.
 
 Questi risultati non provano che i postulati siano veri, compito che spetta all’esperimento. Mostrano che la classe BQP, introdotta nel modulo 4, è legata alla loro forma esatta, e che chi proponga di correggerli deve accettare macchine molto più potenti di quelle che oggi si ritengono possibili.
 
@@ -169,7 +169,7 @@ $$p_0 = \frac{1}{2}\left(1 + \cos^n\frac{\pi}{n}\right).$$
 
 Per $n = 1$ è zero, per $n = 2$ è 1/2, per $n = 16$ è 0,866, e tende a 1 come nel caso precedente. La differenza rispetto alla (4) è piccola quando $n$ è grande, perché due passaggi sono molto meno probabili di nessuno.
 
-Il calcolo chiarisce che cosa produca l’effetto. Nessuno legge gli esiti intermedi, eppure l’evoluzione è rallentata: è sufficiente che il risultato venga impresso in un altro sistema. La lezione 4 del modulo 1 chiamerà decoerenza questo processo.
+Benché nessuno legga gli esiti intermedi, l’evoluzione è rallentata, perché è sufficiente che il risultato venga registrato da un altro sistema, processo che la lezione 4 del modulo 1 chiamerà decoerenza.
 ```
 
 ## Problema: Conservare un’altra somma {#altra_somma}

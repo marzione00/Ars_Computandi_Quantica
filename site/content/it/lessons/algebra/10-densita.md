@@ -4,9 +4,9 @@ obiettivo: Descrivere con un solo oggetto un sistema preparato in modo incerto e
 simbolo: ambiente
 fonti: L. Landau, Das Dämpfungsproblem in der Wellenmechanik, 1927 | J. von Neumann, Wahrscheinlichkeitstheoretischer Aufbau der Quantenmechanik, 1927 | J. von Neumann, Thermodynamik quantenmechanischer Gesamtheiten, 1927 | E. Schrödinger, Probability Relations between Separated Systems, 1936 | C. W. Helstrom, Quantum Detection and Estimation Theory, 1976 | L. P. Hughston, R. Jozsa, W. K. Wootters, A Complete Classification of Quantum Ensembles Having a Given Density Matrix, 1993 | B. Schumacher, Quantum Coding, 1995 | N. J. Cerf, C. Adami, Negative Entropy and Information in Quantum Mechanics, 1997 | D. Aharonov, A. Kitaev, N. Nisan, Quantum Circuits with Mixed States, 1998 | E. Knill, R. Laflamme, Power of One Bit of Quantum Information, 1998 | M. Horodecki, J. Oppenheim, A. Winter, Partial Quantum Information, 2005 | A. Duncan, M. Janssen e altri, traduzioni commentate degli articoli di von Neumann del 1927, 2024 | Lay, §§7.1, 7.5 | Wilde, §§4.1–4.3
 ---
-Il vettore di stato presuppone che la preparazione sia nota per intero. In due circostanze la condizione viene meno. La prima è l’ignoranza ordinaria: un apparecchio produce stati diversi, e si conosce soltanto la frequenza di ciascuno. La seconda è propria della teoria quantistica: il sistema è parte di uno più grande, il cui stato è noto e non si scompone in un prodotto. Nel 1927 Lev Landau, che aveva diciannove anni, incontrò il secondo caso studiando un atomo che irradia, e John von Neumann introdusse nello stesso anno il medesimo oggetto matematico partendo dal primo.
+Il vettore di stato presuppone che la preparazione sia nota per intero, condizione che viene meno in due circostanze. La prima è l’ignoranza ordinaria: un apparecchio produce stati diversi, e si conosce soltanto la frequenza di ciascuno. La seconda è propria della teoria quantistica: il sistema è parte di uno più grande, il cui stato è noto e non si scompone in un prodotto. Nel 1927 Lev Landau, che aveva diciannove anni, incontrò il secondo caso studiando un atomo che irradia, e John von Neumann introdusse nello stesso anno il medesimo oggetto matematico partendo dal primo.
 
-La coincidenza è il tema della lezione. Le due situazioni sono descritte dalla stessa matrice, e nessuna misura eseguita sul sistema le distingue. Ne derivano la nozione di entropia per gli stati quantistici, che von Neumann definì circa vent’anni prima di quella di Claude Shannon, e gli strumenti con i quali il modulo 1 descriverà la decoerenza.
+La lezione dimostra che le due situazioni sono descritte dalla stessa matrice, e che nessuna misura eseguita sul sistema le distingue. Ne derivano la nozione di entropia per gli stati quantistici, che von Neumann definì circa vent’anni prima di quella di Claude Shannon, e gli strumenti con i quali il modulo 1 descriverà la decoerenza.
 
 ## Preparazioni incerte {#incerte}
 
@@ -16,7 +16,7 @@ $$\sum_j w_j\,\bra{\psi_j}P\ket{\psi_j} = \text{tr}(\rho P), \quad \rho = \sum_j
 
 dove $\text{tr}$ indica la traccia, la somma degli elementi diagonali, e si è usata l’uguaglianza $\bra{\psi}P\ket{\psi} = \text{tr}(\ket{\psi}\bra{\psi}P)$. Tutte le previsioni dipendono dalla sola matrice $\rho$, detta **matrice densità**. Essa è hermitiana, ha traccia 1, e il numero $\bra{\phi}\rho\ket{\phi}$, che è una probabilità, non è mai negativo. Viceversa, una matrice con queste tre proprietà ha per il teorema spettrale autovalori $\lambda_k$ non negativi e di somma 1, e descrive l’apparecchio che produce i suoi autovettori con quelle frequenze.
 
-Se lo stato è uno solo, $\rho = \ket{\psi}\bra{\psi}$ è un proiettore e si dice **puro**; negli altri casi è **misto**. Il confronto più istruttivo è fra una sovrapposizione e una miscela con le stesse probabilità:
+Se lo stato è uno solo, $\rho = \ket{\psi}\bra{\psi}$ è un proiettore e si dice **puro**; negli altri casi è **misto**. La differenza si riconosce confrontando una sovrapposizione e una miscela con le stesse probabilità:
 
 $$\ket{+}\bra{+} = \frac{1}{2}\pmatrix{1 & 1 \\ 1 & 1}, \quad \frac{\ket{0}\bra{0} + \ket{1}\bra{1}}{2} = \frac{1}{2}\pmatrix{1 & 0 \\ 0 & 1}.$$
 
@@ -46,7 +46,7 @@ e gli autovalori sono non negativi quando $\mathbf{r}$ ha lunghezza al più 1. G
 Tre corde della sfera che si incontrano nello stesso punto interno. In blu la freccia della matrice densità.
 ```
 
-## Una parte di un intero {#parte}
+## La matrice densità ridotta {#parte}
 
 Si consideri un sistema composto nello stato $\ket{\Psi} = \sum_{jk} C_{jk}\ket{jk}$, e si misuri una grandezza $A$ del solo primo sistema. Il valore medio è
 
@@ -91,9 +91,9 @@ c = measure a;
 1 0.1273220038
 ```
 
-Una conseguenza riguarda la distanza. Qualunque operazione si esegua sul secondo sistema, comprese le misure, $\rho_A$ resta la stessa, come dimostra il secondo esercizio. Chi possiede il primo non può accorgersi di ciò che accade al secondo, e l’entanglement non trasmette messaggi.
+Ne segue un risultato sui sistemi distanti. Qualunque operazione si esegua sul secondo sistema, comprese le misure, $\rho_A$ resta la stessa, come dimostra il secondo esercizio, sicché chi possiede il primo non può accorgersi di ciò che accade al secondo, e l’entanglement non trasmette messaggi.
 
-Il ragionamento si inverte. Ogni matrice densità è la riduzione di uno stato puro di un sistema più grande: basta prendere $\ket{\Psi} = \sum_k \sqrt{\lambda_k}\,\ket{u_k}\ket{k}$, con i suoi autovalori e autovettori. Le due origini dello stato misto, l’ignoranza e l’appartenenza a un intero, sono perciò intercambiabili nella descrizione.
+Si può anche procedere in senso opposto, poiché ogni matrice densità è la riduzione di uno stato puro di un sistema più grande: basta prendere $\ket{\Psi} = \sum_k \sqrt{\lambda_k}\,\ket{u_k}\ket{k}$, con i suoi autovalori e autovettori. Le due origini dello stato misto, l’ignoranza e l’appartenenza a un intero, sono perciò intercambiabili nella descrizione.
 
 ## Evoluzione e coerenze {#evoluzione}
 
@@ -111,9 +111,9 @@ La quantità di incertezza si misura con l’entropia della distribuzione degli 
 
 $$S(\rho) = -\sum_k \lambda_k\log_2\lambda_k = -\text{tr}(\rho\log_2\rho).$$
 
-È zero per gli stati puri, e per un qubit raggiunge al più 1 bit. Von Neumann la ricavò da un argomento termodinamico. Benjamin Schumacher ne trovò nel 1995 il significato per la comunicazione, in un articolo che introduceva anche la parola qubit: una lunga successione di $N$ segnali, prodotti secondo $\rho$, si può registrare fedelmente in circa $NS(\rho)$ qubit, e in un numero minore è impossibile.
+È zero per gli stati puri, e per un qubit raggiunge al più 1 bit. Von Neumann la ricavò da un argomento termodinamico, mentre il significato per la comunicazione fu trovato nel 1995 da Benjamin Schumacher, in un articolo che introduceva anche la parola qubit: una lunga successione di $N$ segnali, prodotti secondo $\rho$, si può registrare fedelmente in circa $NS(\rho)$ qubit, e in un numero minore è impossibile.
 
-Applicata alla matrice ridotta, l’entropia misura l’entanglement di uno stato puro. Per lo stato con tre ampiezze uguali è 0,550 bit, per la coppia con coefficienti uguali 1 bit. In entrambi i casi l’entropia dell’insieme è zero. La differenza fra l’entropia di un sistema composto e quella di una sua parte è nella teoria di Shannon l’incertezza rimanente sull’altra, e non può essere negativa. Qui vale $-0{,}550$ nel primo caso e $-1$ nel secondo. Nicolas Cerf e Christoph Adami richiamarono l’attenzione su questo segno nel 1997, e nel 2005 Michał Horodecki, Jonathan Oppenheim e Andreas Winter ne diedero l’interpretazione: quando è positiva indica quanti qubit si devono inviare per completare l’informazione di chi possiede già una parte, quando è negativa quanti se ne potranno trasmettere in seguito grazie all’entanglement rimasto.
+Applicata alla matrice ridotta, l’entropia misura l’entanglement di uno stato puro. Per lo stato con tre ampiezze uguali è 0,550 bit, per la coppia con coefficienti uguali 1 bit, mentre l’entropia dell’insieme è in entrambi i casi zero. La differenza fra l’entropia di un sistema composto e quella di una sua parte è nella teoria di Shannon l’incertezza rimanente sull’altra, e non può essere negativa, laddove in questi esempi vale $-0{,}550$ e $-1$. Nicolas Cerf e Christoph Adami richiamarono l’attenzione su questo segno nel 1997, e nel 2005 Michał Horodecki, Jonathan Oppenheim e Andreas Winter ne diedero l’interpretazione: quando è positiva indica quanti qubit si devono inviare per completare l’informazione di chi possiede già una parte, quando è negativa quanti se ne potranno trasmettere in seguito grazie all’entanglement rimasto.
 
 ```esperimento nome=miscela
 ```
@@ -132,7 +132,7 @@ Le matrici densità diagonali sono distribuzioni di probabilità, e la teoria cl
 
 La trasformazione della terza riga è quella delle misure generali della lezione 9 di Meccanica, sommata sui risultati, e descrive anche i disturbi. Si può costruire l’intera teoria del calcolo quantistico con questi oggetti, e Dorit Aharonov, Alexei Kitaev e Noam Nisan dimostrarono nel 1998 che i circuiti così generalizzati hanno la stessa potenza di quelli unitari: gli stati misti e le operazioni irreversibili si riproducono aggiungendo qubit che poi si ignorano.
 
-La situazione muta se si limita la purezza iniziale. Emanuel Knill e Raymond Laflamme studiarono nello stesso anno una macchina con un solo qubit in uno stato noto e tutti gli altri nello stato completamente misto, che da soli non contengono informazione. In presenza di oracoli essa è meno potente di un calcolatore quantistico ordinario, e tuttavia stima la traccia di una matrice unitaria di ordine $2^n$, divisa per $2^n$, un compito per il quale non si conoscono metodi classici efficienti. Il problema lasciato aperto alla fine della lezione sullo spin riceve così una risposta parziale: uno stato quasi del tutto disordinato può ancora servire al calcolo, per quanto l’entanglement presente sia molto ridotto.
+Il risultato vale per qubit iniziali in uno stato noto. Emanuel Knill e Raymond Laflamme studiarono nello stesso anno una macchina con un solo qubit in uno stato noto e tutti gli altri nello stato completamente misto, che da soli non contengono informazione. In presenza di oracoli essa è meno potente di un calcolatore quantistico ordinario, e tuttavia stima la traccia di una matrice unitaria di ordine $2^n$, divisa per $2^n$, un compito per il quale non si conoscono metodi classici efficienti. Il problema lasciato aperto alla fine della lezione sullo spin riceve così una risposta parziale: uno stato quasi del tutto disordinato può ancora servire al calcolo, per quanto l’entanglement presente sia molto ridotto.
 
 ## Problema: Due preparazioni di uno stesso stato {#due_preparazioni}
 

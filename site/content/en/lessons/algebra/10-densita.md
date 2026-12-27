@@ -4,9 +4,9 @@ obiettivo: Describe with a single object a system prepared in an uncertain way a
 simbolo: ambiente
 fonti: L. Landau, Das Dämpfungsproblem in der Wellenmechanik, 1927 | J. von Neumann, Wahrscheinlichkeitstheoretischer Aufbau der Quantenmechanik, 1927 | J. von Neumann, Thermodynamik quantenmechanischer Gesamtheiten, 1927 | E. Schrödinger, Probability Relations between Separated Systems, 1936 | C. W. Helstrom, Quantum Detection and Estimation Theory, 1976 | L. P. Hughston, R. Jozsa, W. K. Wootters, A Complete Classification of Quantum Ensembles Having a Given Density Matrix, 1993 | B. Schumacher, Quantum Coding, 1995 | N. J. Cerf, C. Adami, Negative Entropy and Information in Quantum Mechanics, 1997 | D. Aharonov, A. Kitaev, N. Nisan, Quantum Circuits with Mixed States, 1998 | E. Knill, R. Laflamme, Power of One Bit of Quantum Information, 1998 | M. Horodecki, J. Oppenheim, A. Winter, Partial Quantum Information, 2005 | A. Duncan, M. Janssen and others, annotated translations of von Neumann’s articles of 1927, 2024 | Lay, §§7.1, 7.5 | Wilde, §§4.1–4.3
 ---
-The state vector presupposes that the preparation is known in full. In two circumstances the condition fails. The first is ordinary ignorance: an apparatus produces different states, and only the frequency of each is known. The second is peculiar to quantum theory: the system is part of a larger one, whose state is known and is not decomposed into a product. In 1927 Lev Landau, who was nineteen years old, met the second case while studying an atom that radiates, and John von Neumann introduced in the same year the same mathematical object starting from the first.
+The state vector presupposes that the preparation is known in full, a condition that fails in two circumstances. The first is ordinary ignorance: an apparatus produces different states, and only the frequency of each is known. The second is peculiar to quantum theory: the system is part of a larger one, whose state is known and is not decomposed into a product. In 1927 Lev Landau, who was nineteen years old, met the second case while studying an atom that radiates, and John von Neumann introduced in the same year the same mathematical object starting from the first.
 
-The coincidence is the subject of the lesson. The two situations are described by the same matrix, and no measurement carried out on the system distinguishes them. From this there derive the notion of entropy for quantum states, which von Neumann defined about twenty years before that of Claude Shannon, and the instruments with which module 1 will describe decoherence.
+The lesson proves that the two situations are described by the same matrix, and that no measurement performed on the system distinguishes them. From this there derive the notion of entropy for quantum states, which von Neumann defined about twenty years before that of Claude Shannon, and the instruments with which module 1 will describe decoherence.
 
 ## Uncertain preparations {#incerte}
 
@@ -16,7 +16,7 @@ $$\sum_j w_j\,\bra{\psi_j}P\ket{\psi_j} = \text{tr}(\rho P), \quad \rho = \sum_j
 
 where $\text{tr}$ denotes the trace, the sum of the diagonal elements, and the equality $\bra{\psi}P\ket{\psi} = \text{tr}(\ket{\psi}\bra{\psi}P)$ has been used. All predictions depend on the matrix $\rho$ alone, called the **density matrix**. It is Hermitian, has trace 1, and the number $\bra{\phi}\rho\ket{\phi}$, which is a probability, is never negative. Conversely, a matrix with these three properties has by the spectral theorem eigenvalues $\lambda_k$ that are non-negative and of sum 1, and describes the apparatus that produces its eigenvectors with those frequencies.
 
-If the state is a single one, $\rho = \ket{\psi}\bra{\psi}$ is a projector and is called **pure**; in the other cases it is **mixed**. The most instructive comparison is between a superposition and a mixture with the same probabilities:
+If the state is a single one, $\rho = \ket{\psi}\bra{\psi}$ is a projector and is called **pure**; in the other cases it is **mixed**. The difference is recognised by comparing a superposition and a mixture with the same probabilities:
 
 $$\ket{+}\bra{+} = \frac{1}{2}\pmatrix{1 & 1 \\ 1 & 1}, \quad \frac{\ket{0}\bra{0} + \ket{1}\bra{1}}{2} = \frac{1}{2}\pmatrix{1 & 0 \\ 0 & 1}.$$
 
@@ -46,7 +46,7 @@ and the eigenvalues are non-negative when $\mathbf{r}$ has length at most 1. The
 Three chords of the sphere that meet at the same interior point. In blue the arrow of the density matrix.
 ```
 
-## A part of a whole {#parte}
+## The reduced density matrix {#parte}
 
 Consider a composite system in the state $\ket{\Psi} = \sum_{jk} C_{jk}\ket{jk}$, and measure a quantity $A$ of the first system alone. The mean value is
 
@@ -91,9 +91,9 @@ c = measure a;
 1 0.1273220038
 ```
 
-One consequence concerns distance. Whatever operation is carried out on the second system, measurements included, $\rho_A$ remains the same, as the second exercise proves. Whoever possesses the first cannot notice what happens to the second, and entanglement transmits no messages.
+A result on distant systems follows. Whatever operation is performed on the second system, measurements included, $\rho_A$ remains the same, as the second exercise proves, so that whoever has the first cannot notice what happens to the second, and entanglement transmits no messages.
 
-The reasoning can be inverted. Every density matrix is the reduction of a pure state of a larger system: it is enough to take $\ket{\Psi} = \sum_k \sqrt{\lambda_k}\,\ket{u_k}\ket{k}$, with its eigenvalues and eigenvectors. The two origins of the mixed state, ignorance and belonging to a whole, are therefore interchangeable in the description.
+One can also proceed in the opposite direction, since every density matrix is the reduction of a pure state of a larger system: it is enough to take $\ket{\Psi} = \sum_k \sqrt{\lambda_k}\,\ket{u_k}\ket{k}$, with its eigenvalues and eigenvectors. The two origins of the mixed state, ignorance and belonging to a whole, are therefore interchangeable in the description.
 
 ## Evolution and coherences {#evoluzione}
 
@@ -111,9 +111,9 @@ The quantity of uncertainty is measured by the entropy of the distribution of th
 
 $$S(\rho) = -\sum_k \lambda_k\log_2\lambda_k = -\text{tr}(\rho\log_2\rho).$$
 
-It is zero for pure states, and for a qubit it reaches at most 1 bit. Von Neumann derived it from a thermodynamic argument. Benjamin Schumacher found in 1995 its meaning for communication, in an article that also introduced the word qubit: a long succession of $N$ signals, produced according to $\rho$, can be faithfully recorded in about $NS(\rho)$ qubits, and in a smaller number it is impossible.
+It is zero for pure states, and for a qubit it reaches at most 1 bit. Von Neumann derived it from a thermodynamic argument, while its meaning for communication was found in 1995 by Benjamin Schumacher, in an article that also introduced the word qubit: a long sequence of $N$ signals, produced according to $\rho$, can be recorded faithfully in about $NS(\rho)$ qubits, and in a smaller number this is impossible.
 
-Applied to the reduced matrix, the entropy measures the entanglement of a pure state. For the state with three equal amplitudes it is 0.550 bits, for the pair with equal coefficients 1 bit. In both cases the entropy of the whole is zero. The difference between the entropy of a composite system and that of one of its parts is in Shannon’s theory the uncertainty that remains about the other, and cannot be negative. Here it is $-0.550$ in the first case and $-1$ in the second. Nicolas Cerf and Christoph Adami drew attention to this sign in 1997, and in 2005 Michał Horodecki, Jonathan Oppenheim and Andreas Winter gave its interpretation: when it is positive it indicates how many qubits must be sent to complete the information of whoever already possesses a part, when it is negative how many can be transmitted later thanks to the entanglement that is left.
+Applied to the reduced matrix, the entropy measures the entanglement of a pure state. For the state with three equal amplitudes it is 0.550 bits, for the pair with equal coefficients 1 bit, while the entropy of the whole is zero in both cases. The difference between the entropy of a composite system and that of one of its parts is in Shannon’s theory the uncertainty remaining about the other, and cannot be negative, whereas in these examples it equals $-0.550$ and $-1$. Nicolas Cerf and Christoph Adami drew attention to this sign in 1997, and in 2005 Michał Horodecki, Jonathan Oppenheim and Andreas Winter gave its interpretation: when it is positive it indicates how many qubits must be sent to complete the information of whoever already possesses a part, when it is negative how many can be transmitted later thanks to the entanglement that is left.
 
 ```esperimento nome=miscela
 ```
@@ -132,7 +132,7 @@ Diagonal density matrices are probability distributions, and the classical theor
 
 The transformation of the third row is that of the general measurements of lesson 9 of Mechanics, summed over the results, and describes disturbances as well. The entire theory of quantum computing can be constructed with these objects, and Dorit Aharonov, Alexei Kitaev and Noam Nisan proved in 1998 that the circuits thus generalised have the same power as unitary ones: mixed states and irreversible operations are reproduced by adding qubits that are then ignored.
 
-The situation changes if the initial purity is limited. Emanuel Knill and Raymond Laflamme studied in the same year a machine with a single qubit in a known state and all the others in the completely mixed state, which by themselves contain no information. In the presence of oracles it is less powerful than an ordinary quantum computer, and yet it estimates the trace of a unitary matrix of order $2^n$, divided by $2^n$, a task for which no efficient classical methods are known. The problem left open at the end of the lesson on spin thus receives a partial answer: a state almost entirely disordered can still serve for computation, however small the entanglement present.
+The result holds for initial qubits in a known state. In the same year Emanuel Knill and Raymond Laflamme studied a machine with a single qubit in a known state and all the others in the completely mixed state, which by themselves contain no information. In the presence of oracles it is less powerful than an ordinary quantum computer, and yet it estimates the trace of a unitary matrix of order $2^n$, divided by $2^n$, a task for which no efficient classical methods are known. The problem left open at the end of the lesson on spin thus receives a partial answer: a state almost entirely disordered can still serve for computation, however small the entanglement present.
 
 ## Problem: Two preparations of the same state {#due_preparazioni}
 

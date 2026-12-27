@@ -40,11 +40,11 @@ c = measure q;
 1 1/2
 ```
 
-The environment is never read, and the interference disappears all the same. What is enough to remove it is that the information about the path exists in another system, whatever use is made of it.
+The interference disappears although the environment is never read: to eliminate it, it is sufficient that the information about the path exists in another system, whatever use is made of it.
 
 ## The overlap of the states of the environment {#traccia}
 
-In general the recording is partial. If the environment passes to the state $\ket{e_0}$ when the particle follows path 0 and to $\ket{e_1}$ when it follows path 1, the state before the last H gate is
+In general the record is partial. If the environment passes into the state $\ket{e_0}$ when the particle follows path 0 and into $\ket{e_1}$ when it follows path 1, without the two states being necessarily orthogonal, the state before the last H gate is
 
 $$\frac{\ket{0}\ket{e_0} + \ket{1}\ket{e_1}}{\sqrt{2}},$$
 
@@ -52,7 +52,7 @@ and exit 0 corresponds to the vector $(\ket{e_0} + \ket{e_1})/2$, whose squared 
 
 $$P(0) = \frac{1 + \mathrm{Re}\braket{e_0}{e_1}}{2}.$$
 
-The inner product $\braket{e_0}{e_1}$ is 1 when the environment ignores the path and 0 when it distinguishes it with certainty. Its modulus is the **contrast** of the fringes, and measures how much of the interference has survived. In the following program the environment rotates by 90° on the Bloch sphere, and the contrast is reduced to $\cos 45° \approx 0.707$.
+The inner product $\braket{e_0}{e_1}$ equals 1 when the state of the environment is the same for the two paths and 0 when it allows them to be distinguished with certainty. Its modulus is the **contrast** of the fringes, and it measures the part of the interference that remains observable. In the following program the environment rotates by 90° on the Bloch sphere, and the contrast is reduced to $\cos 45° \approx 0.707$.
 
 ```esempio vista=spheres
 // The environment records the path partially.
@@ -81,7 +81,7 @@ In the tab **Spheres** the arrow of the particle becomes shorter after the inter
 
 ## Many particles {#molte}
 
-A real environment includes photons, vibrations of the material, fluctuating electric fields. If each of $N$ particles records the path independently, their states are multiplied and so are the inner products:
+A real environment comprises photons, vibrations of the material and fluctuating electric fields, and their effects compound: if each of $N$ particles records the path independently, their states multiply and the inner products with them:
 
 $$v = \prod_{k=1}^{N} |\braket{e_0^{(k)}}{e_1^{(k)}}|.$$
 
@@ -91,13 +91,13 @@ Even when every factor is close to 1 the product decreases exponentially. If the
 A qubit that meets eight particles one after the other, each with overlap 0.75 between its own states. The column represents the contrast that is left.
 ```
 
-Formula (4) explains why macroscopic superpositions are unobservable. A grain of dust is hit at every instant by an enormous number of molecules and photons, and two distinct positions of it are recorded in a very short time. It must be pointed out that decoherence makes the interference between the alternatives unobservable, and leaves open the question of which of them occurs in the single case, on which the interpretations of the theory diverge.
+From (4) one understands why macroscopic superpositions are unobservable: a grain of dust is struck at every instant by an enormous number of molecules and photons, and two distinct positions of it are recorded in a very short time. It must be pointed out that decoherence makes the interference between the alternatives unobservable, and leaves open the question of which of them occurs in the single case, on which the interpretations of the theory diverge.
 
 ## The classical counterpart {#classico}
 
 Classical noise flips a bit with a certain probability, and acts on one of the basis states. The decoherence described in this lesson leaves the probabilities of 0 and 1 unchanged, and destroys only their phase relation: a qubit that has undergone it completely behaves like a random bit, and a quantum computer whose qubits lose their coherence at every step is reduced to a probabilistic machine. The difference between the two models of computation, which in complexity theory separates the class BQP from the class BPP, thus has its physical resource in coherence.
 
-Another difference concerns reversibility. The interaction (1) is a unitary transformation, and in principle it can be inverted by bringing the environment back to its initial state, as the following exercise shows. In practice this is possible when the environment is made of a few qubits under control, and it is what is done at the end of a computation to free the auxiliary qubits, as module 3 will show.
+Classical noise and decoherence also differ with regard to reversibility. The interaction (1) is a unitary transformation, which in principle can be inverted by returning the environment to its initial state, as the following exercise shows. In practice this is possible when the environment is made of a few qubits under control, and it is what is done at the end of a computation to free the auxiliary qubits, as module 3 will show.
 
 ## Exercise: Erasing the trace {#cancellare}
 

@@ -12,7 +12,7 @@ Se la misura dell’osservabile $A$ fornisce il valore $a_k$ con probabilità $|
 
 $$\langle A \rangle = \sum_k a_k\, |\braket{a_k}{\psi}|^2 = \bra{\psi} A \ket{\psi},$$
 
-dove l’ultima uguaglianza si ottiene sostituendo la decomposizione spettrale della lezione precedente. Il valore atteso si calcola dunque senza conoscere gli autovettori. Esso è in generale diverso da tutti i valori che una singola misura può dare.
+dove l’ultima uguaglianza si ottiene sostituendo la decomposizione spettrale della lezione precedente. Il valore atteso, che si calcola dunque senza conoscere gli autovettori, è in generale diverso da tutti i valori che una singola misura può dare.
 
 Per lo stato $\ket{\psi} = (3\ket{0} + 4\ket{1})/5$ risulta
 
@@ -61,7 +61,7 @@ Una cifra decimale in più richiede cento volte il numero di misure.
 La media dei risultati di una misura di Z sullo stato di ampiezze 3/5 e 4/5. La scala orizzontale è logaritmica, e i risultati sono simulati.
 ```
 
-La (4) governa il costo di molte applicazioni. In un calcolo il cui risultato sia un valore atteso, come l’energia di una molecola, l’intero circuito viene ripetuto finché l’incertezza statistica è accettabile. Negli algoritmi dei moduli seguenti le ampiezze vengono predisposte in modo che un solo esito, o pochi, siano molto probabili, e le ripetizioni necessarie sono poche.
+Dalla (4) dipende il costo di molte applicazioni, giacché in un calcolo il cui risultato sia un valore atteso, come l’energia di una molecola, l’intero circuito viene ripetuto finché l’incertezza statistica è accettabile. Negli algoritmi dei moduli seguenti le ampiezze vengono predisposte in modo che un solo esito, o pochi, siano molto probabili, e le ripetizioni necessarie sono poche.
 
 ## Il principio di indeterminazione {#indeterminazione}
 
@@ -75,7 +75,7 @@ Per Z e X la differenza fra i due prodotti è $2iY$, e il secondo membro diventa
 
 La stima di una media mediante campioni casuali è un procedimento classico, noto come **metodo Monte Carlo** da quando Nicholas Metropolis e Stanislaw Ulam lo descrissero nel 1949, sulla base del lavoro svolto con von Neumann a Los Alamos. L’errore segue la medesima legge $1/\sqrt{N}$, e un calcolatore quantistico impiegato soltanto come generatore di campioni non offre in questo alcun beneficio: il suo contributo consiste nell’accesso a distribuzioni che una macchina classica produrrebbe con grande fatica.
 
-Esiste tuttavia un procedimento quantistico che migliora l’andamento dell’errore. Se il circuito che prepara lo stato si può eseguire anche all’inverso, la tecnica dell’amplificazione di ampiezza, esposta nel modulo 6, permette di stimare un valore atteso con un errore proporzionale a $1/N$, dove $N$ è il numero delle esecuzioni del circuito. Il vantaggio è quadratico, come quello dell’algoritmo di Grover, e ha la stessa origine.
+L’andamento dell’errore si può tuttavia migliorare con un procedimento quantistico. Se il circuito che prepara lo stato si può eseguire anche all’inverso, la tecnica dell’amplificazione di ampiezza, esposta nel modulo 6, permette di stimare un valore atteso con un errore proporzionale a $1/N$, dove $N$ è il numero delle esecuzioni del circuito. Il vantaggio è quadratico, come quello dell’algoritmo di Grover, e ha la stessa origine.
 
 ## Esercizio: Un valore atteso assegnato {#mezzo}
 

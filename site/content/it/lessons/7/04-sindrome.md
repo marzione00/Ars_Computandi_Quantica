@@ -5,7 +5,7 @@ simbolo: scudo
 slide: 57
 fonti: R. W. Hamming, Error Detecting and Error Correcting Codes, 1950 | A. Peres, Reversible Logic and Quantum Computers, 1985 | P. W. Shor, Scheme for Reducing Decoherence in Quantum Computer Memory, 1995 | Mermin, §5.2
 ---
-Nei primi anni Novanta l’obiezione più seria al calcolo quantistico riguardava gli errori. Un calcolo lungo richiede che le ampiezze siano conservate con grande precisione, la decoerenza le altera continuamente, e i rimedi classici sembravano inapplicabili: la ripetizione dei dati è vietata dall’impossibilità di copiare, il loro controllo dal disturbo che ogni misura produce, e gli errori formano un insieme continuo. Nel 1995 Peter Shor, che aveva creato con il proprio algoritmo il principale motivo per costruire queste macchine, mostrò che le tre difficoltà si possono superare insieme. Il codice esposto in questa lezione, più semplice di quello di Shor, era stato considerato da Asher Peres dieci anni prima, e contiene l’idea essenziale.
+Nei primi anni Novanta l’obiezione più seria al calcolo quantistico riguardava gli errori. Un calcolo lungo richiede che le ampiezze siano conservate con grande precisione, la decoerenza le altera continuamente, e i rimedi classici sembravano inapplicabili: la ripetizione dei dati è vietata dall’impossibilità di copiare, il loro controllo dal disturbo che ogni misura produce, e gli errori formano un insieme continuo. Nel 1995 Peter Shor, il cui algoritmo costituiva il motivo principale per costruire queste macchine, mostrò che le tre difficoltà si possono superare insieme. Il codice esposto in questa lezione, più semplice di quello di Shor e già considerato da Asher Peres dieci anni prima, ne contiene il principio.
 
 ## Il codice a tre qubit {#codice}
 
@@ -34,7 +34,7 @@ valgono 0 sia in 000 sia in 111: misurandole si ottiene lo stesso esito nei due 
 Le due parità del codice per ciascun errore singolo e per un errore doppio.
 ```
 
-La misura rivela dunque l’errore e tace sul dato. Nel programma seguente lo stato $(3\ket{0} + 4i\ket{1})/5$ viene codificato, il qubit centrale invertito, e le parità sono scritte su due qubit ausiliari prima di essere lette.
+La misura individua dunque l’errore senza fornire alcuna informazione sul dato. Nel programma seguente lo stato $(3\ket{0} + 4i\ket{1})/5$ viene codificato, il qubit centrale invertito, e le parità sono scritte su due qubit ausiliari prima di essere lette.
 
 ```esempio vista=amplitudes
 // Protegge uno stato con il codice a tre qubit e corregge un’inversione del qubit centrale.
@@ -136,7 +136,7 @@ la stessa del codice classico a ripetizione, inferiore a $p$ quando $p < 1/2$. I
 
 L’idea di localizzare un errore mediante controlli di parità è di Richard Hamming, che la introdusse nel 1950, spinto dagli arresti del calcolatore a relè dei Bell Laboratories. Nei suoi codici la sindrome è il numero d’ordine del bit errato, scritto in base due. La lettura della sindrome in luogo del dato, che nel caso classico è una questione di economia, diventa nel caso quantistico una necessità, perché la lettura del dato lo distruggerebbe.
 
-Le due teorie condividono anche la nozione di **soglia**. Von Neumann aveva mostrato che componenti sufficientemente affidabili permettono calcoli affidabili di lunghezza arbitraria; fra il 1996 e il 1998 più autori dimostrarono il risultato corrispondente per il calcolo quantistico, tenendo conto degli errori che si verificano durante la correzione stessa. Se la probabilità di errore di ogni operazione è inferiore a un valore critico, ampliando il codice si può ridurre quanto si vuole quella del calcolo complessivo.
+Anche la nozione di **soglia** è comune alle due teorie: von Neumann aveva mostrato che componenti sufficientemente affidabili permettono calcoli affidabili di lunghezza arbitraria, e fra il 1996 e il 1998 più autori dimostrarono il risultato corrispondente per il calcolo quantistico, tenendo conto degli errori che si verificano durante la correzione stessa. Se la probabilità di errore di ogni operazione è inferiore a un valore critico, ampliando il codice si può ridurre quanto si vuole quella del calcolo complessivo.
 
 ## Esercizio: La codifica {#codifica}
 

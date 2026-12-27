@@ -112,7 +112,7 @@ For $n = 3$ one obtains $4/3 + 2 = 10/3$ runs. The probability of still lacking 
 
 ## The meaning of the result {#significato}
 
-The algorithm uses an average number of queries proportional to $n$, while (2) imposes on every classical procedure, even a probabilistic one, a number of the order of $2^{n/2}$. Relative to the oracle that realises $f$ the class BQP therefore contains problems outside BPP, and the distance between the two models, which in the construction of Bernstein and Vazirani exceeded every polynomial, becomes exponential. The lower bound is proved without additional assumptions, but it holds for functions accessible only through their answers, with the cautions set out in the first lesson of this module.
+The average number of queries of the algorithm is proportional to $n$, while (2) requires of every classical procedure, even a probabilistic one, a number of the order of $2^{n/2}$. Relative to the oracle that realises $f$ the class BQP therefore contains problems outside BPP, and the distance between the two models, which in the construction of Bernstein and Vazirani exceeded every polynomial, becomes exponential. The lower bound is proved without additional assumptions, but it holds for functions accessible only through their answers, with the cautions set out in the first lesson of this module.
 
 The mathematical structure that makes the procedure possible is recognised by observing that the strings $0$ and $s$ form a subgroup of the group of strings with the XOR, and that $f$ is constant on the cosets of that subgroup, taking different values on different cosets. Under the name of **hidden subgroup problem** this formulation includes, with different groups, most of the quantum algorithms that offer an exponential advantage.
 
@@ -124,7 +124,7 @@ The mathematical structure that makes the procedure possible is recognised by ob
 
 In all these cases the group is commutative, and the Fourier transform makes it possible to extract constraints on the subgroup. For non-commutative groups no general method of comparable efficacy is known, and the difficulty has a practical reflection, since one of them, the dihedral group, is connected with the problem of short vectors in the lattices on which the standards of module 8 are founded.
 
-The algorithm finally found a use that its origin did not foreshadow. Since 2010 it has been observed that some constructions of symmetric cryptography, secure against every classical adversary, contain a period of type (1), and can be broken with Simon’s procedure if the adversary is able to query the cipher in superposition. The assumption is very strong and leaves the ciphers in current use intact, but it shows that the security of a scheme depends on the access model granted to the adversary as well as on the length of the key.
+An application to cryptography, foreign to the original intentions, emerged many years later. Since 2010 it has been observed that some constructions of symmetric cryptography, secure against every classical adversary, contain a period of the type (1), and can be broken by Simon’s procedure if the adversary is able to query the cipher in superposition. The assumption is very strong, and the ciphers in current use are not compromised by it; it follows, however, that the security of a scheme depends on the model of access granted to the adversary as well as on the length of the key.
 
 ## Exercise: The period 11 {#periodo_11}
 

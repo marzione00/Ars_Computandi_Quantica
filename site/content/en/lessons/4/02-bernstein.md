@@ -120,7 +120,7 @@ h b;
 
 In the circuit of Bernstein and Vazirani the two series of Hadamard gates enclose the oracle, whose `cx` gates therefore act, in the direction opposite to the one written, from the target `b` towards the qubits of the register. Since `b` is in $\ket{1}$, each of them flips the qubit that corresponds to a coefficient equal to 1, and the string is copied into the register.
 
-This reading reveals another property of the circuit, which can be checked in the tab **Bonds**: at no moment are the qubits entangled, because the state (4) is the product of $n$ single states. A classical computer that knew how the oracle is composed could therefore simulate the procedure without difficulty, and the quantum advantage holds only in the count of the queries, in agreement with what was observed about the meaning of oracles.
+From the same reading one derives another property of the circuit, which can be checked in the **Bonds** tab: at no moment are the qubits entangled, because the state (4) is the product of $n$ single states. A classical computer that knew how the oracle is composed could therefore simulate the procedure without difficulty, and the quantum advantage holds only in the count of the queries, in agreement with what was observed about the meaning of oracles.
 
 ## The classical counterpart {#classico}
 
@@ -130,7 +130,7 @@ The comparison with the classical algorithm that performs the same transform cla
 
 The recovery of a linear function is moreover a central problem of cryptography and of learning theory. In 1989 Oded Goldreich and Leonid Levin proved that the string $s$ can be obtained with a polynomial number of classical queries even when the answers are correct in only slightly more than half of the cases, and deduced from it how to obtain an unpredictable bit from a one-way function. The situation changes radically when the inputs are drawn at random instead of being chosen: with answers affected by errors no efficient procedure is known, and the version of the same problem with numbers modulo $q$ in place of bits is the foundation of the lattice cryptography studied in module 8.
 
-The scope of the original result remains to be specified. A ratio between $n$ queries and one is a modest separation, which Bernstein and Vazirani amplified by composing the problem with itself, so that the string found at each level served to formulate the question of the next level. With $\ell$ levels the classical cost becomes of the order of $n^{\ell}$, the quantum one of the order of $2^{\ell}$, and for $\ell = \log_2 n$ the former exceeds every polynomial while the latter is equal to $n$. The separation became exponential with the work of Daniel Simon, to which the next lesson is devoted.
+The original result was broader. A ratio of $n$ queries to a single one is indeed a modest separation, which Bernstein and Vazirani amplified by composing the problem with itself, in such a way that the string found at each level served to formulate the question of the next level. With $\ell$ levels the classical cost becomes of the order of $n^{\ell}$, the quantum one of the order of $2^{\ell}$, and for $\ell = \log_2 n$ the former exceeds every polynomial while the latter is equal to $n$. The separation became exponential with the work of Daniel Simon, to which the next lesson is devoted.
 
 ## Exercise: Another string {#stringa}
 

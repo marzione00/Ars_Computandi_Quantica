@@ -23,7 +23,7 @@ Il circuito impiega un registro `a` per l’esponente, con $Q = 2^t$ valori poss
 
 $$\frac{1}{\sqrt{Q}} \sum_{x=0}^{Q-1} \ket{x}\ket{a^x \bmod N}.$$
 
-Si supponga di leggere il registro `b`. Gli esponenti compatibili con il resto osservato formano la progressione $x_0, x_0 + r, x_0 + 2r, \ldots$, e il registro `a` si riduce alla loro sovrapposizione. Una lettura diretta fornirebbe uno di essi a caso, e poiché $x_0$ varia a ogni esecuzione non se ne potrebbe ricavare $r$. La trasformata di Fourier elimina la dipendenza da $x_0$: una traslazione della successione moltiplica i coefficienti per una fase e ne lascia invariati i moduli.
+Si supponga di leggere il registro `b`: gli esponenti compatibili con il resto osservato formano la progressione $x_0, x_0 + r, x_0 + 2r, \ldots$, e il registro `a` si riduce alla loro sovrapposizione. Una lettura diretta fornirebbe uno di essi a caso, e poiché $x_0$ varia a ogni esecuzione non se ne potrebbe ricavare $r$. La trasformata di Fourier elimina la dipendenza da $x_0$: una traslazione della successione moltiplica i coefficienti per una fase e ne lascia invariati i moduli.
 
 Se $r$ divide $Q$, i termini della progressione sono $Q/r$ e l’ampiezza dell’esito $y$ risulta proporzionale a
 
@@ -120,7 +120,7 @@ Ogni lettura $y$ fornisce la frazione $y/Q = k/r$, che ridotta ai minimi termini
 
 Il valore trovato si controlla immediatamente, verificando la (1). Se il controllo fallisce si ripete l’esecuzione, e i denominatori ottenuti in prove diverse si combinano mediante il minimo comune multiplo. La probabilità che $k$ e $r$ siano privi di divisori comuni diminuisce con $r$ molto lentamente, sicché poche ripetizioni sono sufficienti anche per numeri molto grandi.
 
-L’esempio è favorevole sotto due aspetti, poiché il periodo divide $Q$ e la moltiplicazione è un semplice scorrimento. Il primo verrà abbandonato nella prossima lezione. Quanto al secondo, per un modulo generico occorre un circuito aritmetico completo, che con i metodi elementari impiega un numero di porte dell’ordine di $n^3$ per numeri di $n$ bit, e che costituisce quasi per intero il costo dell’algoritmo.
+L’esempio è favorevole sotto due aspetti, poiché il periodo divide $Q$ e la moltiplicazione è un semplice scorrimento. La prima condizione verrà abbandonata nella prossima lezione; quanto alla seconda, per un modulo generico occorre un circuito aritmetico completo, che con i metodi elementari impiega un numero di porte dell’ordine di $n^3$ per numeri di $n$ bit, e che costituisce quasi per intero il costo dell’algoritmo.
 
 ## Il corrispettivo classico {#classico}
 

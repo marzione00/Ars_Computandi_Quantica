@@ -16,9 +16,9 @@ Gli autovalori si trovano risolvendo l’equazione $\det(A - aI) = 0$. Per la ma
 
 ## Gli operatori hermitiani {#hermitiani}
 
-Alle grandezze fisiche, dette **osservabili**, corrispondono gli operatori uguali alla propria aggiunta, $A^\dagger = A$, che prendono il nome di hermitiani. Due proprietà ne giustificano l’impiego.
+Alle grandezze fisiche, dette **osservabili**, corrispondono gli operatori uguali alla propria aggiunta, $A^\dagger = A$, che prendono il nome di hermitiani e il cui impiego è giustificato da due proprietà.
 
-La prima è che i loro autovalori sono reali, come deve essere il risultato di una misura. Se $A\ket{a} = a\ket{a}$ con $\ket{a}$ normalizzato, si ha infatti $a = \bra{a}A\ket{a}$, e il coniugato di questo numero è $\bra{a}A^\dagger\ket{a} = \bra{a}A\ket{a} = a$. La seconda è che autovettori relativi ad autovalori diversi sono ortogonali: calcolando $\bra{b}A\ket{a}$ facendo agire $A$ verso destra e poi verso sinistra si ottiene $a\braket{b}{a} = b\braket{b}{a}$, e se $a \neq b$ il prodotto scalare deve annullarsi. Il teorema spettrale, dimostrato nella lezione 7 di Algebra, completa il quadro, assicurando che gli autovettori di un operatore hermitiano formano una base ortonormale e che l’operatore si può scrivere
+La prima è che i loro autovalori sono reali, come deve essere il risultato di una misura. Se $A\ket{a} = a\ket{a}$ con $\ket{a}$ normalizzato, si ha infatti $a = \bra{a}A\ket{a}$, e il coniugato di questo numero è $\bra{a}A^\dagger\ket{a} = \bra{a}A\ket{a} = a$. La seconda è che autovettori relativi ad autovalori diversi sono ortogonali: calcolando $\bra{b}A\ket{a}$ facendo agire $A$ verso destra e poi verso sinistra si ottiene $a\braket{b}{a} = b\braket{b}{a}$, e se $a \neq b$ il prodotto scalare deve annullarsi. Il teorema spettrale, dimostrato nella lezione 7 di Algebra, assicura inoltre che gli autovettori di un operatore hermitiano formano una base ortonormale e che l’operatore si può scrivere
 
 $$A = \sum_k a_k \ket{a_k}\bra{a_k}.$$
 
@@ -75,7 +75,7 @@ e le componenti dello spin sono pertanto incompatibili. Vi sono invece osservabi
 
 ## Il corrispettivo classico {#classico}
 
-Autovalori e autovettori sono importanti anche nella teoria delle macchine probabilistiche. Una distribuzione $p$ che resti invariata sotto l’azione di una matrice stocastica, $Sp = p$, è un autovettore con autovalore 1, e per le catene di Markov i cui stati comunicano fra loro senza periodicità essa è unica e viene raggiunta qualunque sia la distribuzione iniziale. Il secondo autovalore in ordine di grandezza stabilisce la rapidità della convergenza. Su questi fatti si fondano gli algoritmi che esplorano insiemi molto grandi mediante cammini casuali e l’ordinamento delle pagine web introdotto da Google.
+Autovalori e autovettori intervengono anche nella teoria delle macchine probabilistiche. Una distribuzione $p$ che resti invariata sotto l’azione di una matrice stocastica, $Sp = p$, è un autovettore con autovalore 1, e per le catene di Markov i cui stati comunicano fra loro senza periodicità essa è unica e viene raggiunta qualunque sia la distribuzione iniziale, con una rapidità stabilita dal secondo autovalore in ordine di grandezza. Su questi fatti si fondano gli algoritmi che esplorano insiemi molto grandi mediante cammini casuali e l’ordinamento delle pagine web introdotto da Google.
 
 Le matrici unitarie hanno autovalori di modulo 1, nessuna componente si smorza, e un sistema quantistico isolato non converge verso un equilibrio. I suoi autovalori sono fasi, e la loro determinazione è lo scopo dell’algoritmo di stima della fase, che nel modulo 5 costituirà il nucleo della fattorizzazione.
 

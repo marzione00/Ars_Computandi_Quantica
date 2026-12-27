@@ -39,7 +39,7 @@ c[0] = measure q;
 
 ## A trace recorded and then erased {#cancellatore}
 
-The complete record of the path eliminates the fringes. The lesson on complementarity shows that the cause is the existence of the trace, and the example examines what happens if the trace is read in a basis that does not reveal the path. The exit of the interferometer, considered alone, remains random; by dividing the executions according to the outcome of the trace one finds two groups, in each of which the exit is certain. The interference was therefore present in the correlations, and is recovered by comparing the two lists of outcomes.
+The complete recording of the path eliminates the fringes, and the lesson on complementarity proves that what eliminates them is the existence of the trace. The example examines what happens if the latter is read in a basis that provides no information about the path. The exit of the interferometer, considered alone, remains random; by dividing the executions according to the outcome of the trace one finds two groups, in each of which the exit is certain. The interference was therefore present in the correlations, and is recovered by comparing the two lists of outcomes.
 
 ```esempio vista=results
 // Records the path and reads the trace in a basis that does not reveal it.
