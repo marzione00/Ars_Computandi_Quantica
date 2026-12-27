@@ -15,7 +15,7 @@ $$a^r \equiv 1 \pmod{N}$$
 
 si chiama **ordine** di $a$ modulo $N$, ed è il periodo della funzione $f(x) = a^x \bmod N$. Per $a = 2$ e $N = 15$ i resti sono 1, 2, 4, 8, 1, 2, 4, 8, e l’ordine è 4.
 
-Quando $N$ ha centinaia di cifre l’ordine è dello stesso ordine di grandezza di $N$, e il calcolo successivo delle potenze fino alla ripetizione è impraticabile. Il valore della funzione in un singolo punto si ottiene invece rapidamente, anche per $x$ enorme, mediante quadrati successivi: si calcolano $a$, $a^2$, $a^4$, $a^8$, e si moltiplicano fra loro quelli che corrispondono alle cifre 1 di $x$. Il numero delle moltiplicazioni è al più il doppio del numero delle cifre binarie di $x$.
+Quando $N$ ha centinaia di cifre l’ordine è in genere confrontabile con $N$ stesso, e il calcolo successivo delle potenze fino alla ripetizione è impraticabile. Il valore della funzione in un singolo punto si ottiene invece rapidamente, anche per $x$ enorme, mediante quadrati successivi: si calcolano $a$, $a^2$, $a^4$, $a^8$, e si moltiplicano fra loro quelli che corrispondono alle cifre 1 di $x$. Il numero delle moltiplicazioni è al più il doppio del numero delle cifre binarie di $x$.
 
 ## Lo schema dell’algoritmo {#schema}
 
@@ -124,7 +124,7 @@ L’esempio è favorevole sotto due aspetti, poiché il periodo divide $Q$ e la 
 
 ## Il corrispettivo classico {#classico}
 
-Il migliore procedimento generale per trovare un periodo consultando la funzione come una scatola chiusa cerca una collisione, e richiede un numero di valutazioni dell’ordine di $\sqrt{r}$: con numeri di 600 cifre esso è fuori questione. Il problema di Shor si distingue tuttavia da quello di Simon in un aspetto essenziale, perché la funzione $a^x \bmod N$ è assegnata mediante una formula, e un algoritmo classico può sfruttarne la struttura. Il vantaggio quantistico non è quindi dimostrato: si fonda sull’assenza di un procedimento classico efficiente, cercato senza successo da quando la questione assunse importanza pratica, e sull’equivalenza, che la quarta lezione esporrà, fra la determinazione dell’ordine e la fattorizzazione.
+Il migliore procedimento generale per trovare un periodo consultando la funzione come una scatola chiusa cerca una collisione, e richiede un numero di valutazioni dell’ordine di $\sqrt{r}$: con numeri di 600 cifre esso è fuori questione. Il problema di Shor si distingue tuttavia da quello di Simon in un aspetto essenziale, perché la funzione $a^x \bmod N$ è assegnata mediante una formula, e un algoritmo classico può sfruttarne la struttura. Il vantaggio quantistico non è quindi dimostrato: si fonda sull’assenza di un procedimento classico efficiente, cercato senza successo da quando la questione assunse importanza pratica, e dal quale, per la riduzione che la quarta lezione esporrà, si otterrebbe anche un metodo rapido di fattorizzazione.
 
 ## Esercizio: Il periodo della base 4 {#base_4}
 

@@ -18,7 +18,7 @@ misurata in bit. Fra due alternative l’entropia raggiunge il valore massimo, 1
 L’entropia di una moneta in funzione della probabilità di testa. L’altezza della colonna è il numero di bit necessari, in media, a registrare un lancio.
 ```
 
-La scelta di questa funzione è giustificata dal ruolo che essa svolge nei teoremi. Il primo teorema di Shannon stabilisce che una lunga successione di $N$ simboli indipendenti si può codificare con un numero di bit vicino quanto si vuole a $N H(X)$, e che nessun codice può scendere sotto tale valore senza perdere informazione, cosicché l’entropia rappresenta il limite della compressione. John von Neumann ne aveva introdotto fin dal 1927 l’analogo per gli stati quantistici, che verrà impiegato nei moduli 2 e 7.
+La scelta di questa funzione è giustificata dal ruolo che essa svolge nei teoremi. Il primo teorema di Shannon stabilisce che una lunga successione di $N$ simboli indipendenti si può codificare con un numero di bit vicino quanto si vuole a $N H(X)$, e che nessun codice può scendere sotto tale valore senza perdere informazione, cosicché l’entropia rappresenta il limite della compressione. John von Neumann ne aveva introdotto fin dal 1927 l’analogo per gli stati quantistici, che verrà impiegato nella lezione 10 di Algebra e nei moduli 2 e 7.
 
 ## La trasmissione attraverso un canale {#canale}
 

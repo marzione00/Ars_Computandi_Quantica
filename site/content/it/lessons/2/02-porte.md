@@ -35,7 +35,7 @@ e l’esponenziale è un operatore unitario. Un teorema che Marshall Stone formu
 
 Applicando a uno stato prima $U$ e poi $V$ si ottiene $V(U\ket{\psi}) = (VU)\ket{\psi}$. Nel prodotto agisce per primo il fattore più a destra, mentre in un circuito il tempo scorre da sinistra a destra: i due ordini di scrittura sono opposti.
 
-Una successione ricorrente nel corso è H, Z, H, il cui effetto si ricava moltiplicando le matrici:
+Una successione che ricorre spesso è H, Z, H, il cui effetto si ricava moltiplicando le matrici:
 
 $$H Z H = \frac{1}{2}\pmatrix{1 & 1 \\ 1 & -1}\pmatrix{1 & 0 \\ 0 & -1}\pmatrix{1 & 1 \\ 1 & -1} = \pmatrix{0 & 1 \\ 1 & 0} = X.$$
 
@@ -93,7 +93,7 @@ c[0] = measure b;
 
 La trasformazione elementare di una macchina probabilistica è una matrice stocastica, con elementi non negativi e colonne di somma 1. Il confronto con le matrici unitarie si può condurre sotto due aspetti.
 
-Il primo riguarda l’invertibilità: una matrice stocastica che descriva una scelta casuale non possiede un’inversa stocastica, perché nessun procedimento può restituire la certezza a un bit reso casuale, e le sole matrici appartenenti a entrambe le famiglie sono le permutazioni, cioè i calcoli deterministici reversibili. Il secondo riguarda la radice di una trasformazione. L’inversione di un bit, rappresentata dalla matrice X, non è il quadrato di alcuna matrice stocastica, sicché nessun procedimento classico, applicato due volte, la produce, mentre è il quadrato della matrice unitaria
+Il primo riguarda l’invertibilità: una matrice stocastica che descriva una scelta casuale non possiede un’inversa stocastica, perché nessun procedimento può restituire la certezza a un bit reso casuale, e le sole matrici appartenenti a entrambe le famiglie sono le permutazioni, cioè i calcoli deterministici reversibili. Il secondo riguarda la radice di una trasformazione. L’inversione di un bit, rappresentata dalla matrice X, non è il quadrato di alcuna matrice stocastica, sicché nessun procedimento classico che operi su quel solo bit, applicato due volte, la produce, mentre è il quadrato della matrice unitaria
 
 $$\sqrt{X} = \frac{1}{2}\pmatrix{1 + i & 1 - i \\ 1 - i & 1 + i},$$
 

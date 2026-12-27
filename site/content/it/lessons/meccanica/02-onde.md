@@ -32,7 +32,7 @@ In un estremo fisso, posto in $x = 0$, lo spostamento deve essere sempre nullo. 
 
 $$g(s) = -f(-s).$$
 
-L’onda riflessa ha la forma di quella incidente, rovesciata sia nel verso di propagazione sia nel segno. L’inversione del segno equivale a uno sfasamento di mezzo giro, che le lezioni sulla barriera ritroveranno per le ampiezze quantistiche.
+L’onda riflessa ha la forma di quella incidente, rovesciata sia nel verso di propagazione sia nel segno. L’inversione del segno equivale a uno sfasamento di mezzo giro, e uno sfasamento analogo si incontrerà nella lezione 6, quando un’ampiezza quantistica viene riflessa da un gradino di potenziale.
 
 ```figura nome=viaggio
 Un impulso che percorre una corda e si riflette all’estremo fisso. La forma è calcolata con la (3) e la (4).

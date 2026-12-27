@@ -31,8 +31,8 @@ I libri servono a controllare definizioni, dimostrazioni, valori numerici e ordi
 | M1 Stato e hamiltoniana | 8.3, curve dell’energia potenziale, p. 196; 15.1–15.4, pp. 436–452 | Zee, III.3, pp. 176–181 | spazio delle fasi, equazioni di Hamilton, parentesi di Poisson |
 | M2 Onde e modi | 16.1–16.7, pp. 468–494 | Lay, 6.8 | analisi di Fourier, pacchetti, velocità di gruppo |
 | M3 Ottica e meccanica | 33.5, 33.6, pp. 1050–1058; 35.1, pp. 1111–1117 | Zee, III.3, p. 178 | principi di Fermat e di Maupertuis, analogia di Hamilton |
-| M4 Equazione di Schrödinger | 38.5, 38.6, pp. 1238–1243 | Haroche e Raimond, 2.1 | equazione dipendente dal tempo, conservazione della probabilità |
-| M5 Particella libera e indeterminazione | 38.7, pp. 1244–1246 | | dispersione, disuguaglianza esatta, teorema di Ehrenfest |
+| M4 Equazione di Schrödinger | 38.5, 38.6, pp. 1238–1243 | Haroche e Raimond, 2.1 | equazione dipendente dal tempo, conservazione della probabilità, teorema di Ehrenfest |
+| M5 Particella libera e indeterminazione | 38.7, pp. 1244–1246 | | dispersione, disuguaglianza esatta |
 | M6 Gradino e barriera | 38.8, 38.9, pp. 1246–1251 | | derivazione completa del coefficiente di trasmissione |
 | M7 La buca | 16.7, p. 490; 39.1–39.3, pp. 1258–1270 | | soluzione della buca finita, doppia buca |
 | M8 L’oscillatore | 15.1–15.6, pp. 436–457; 31.1, circuito LC, pp. 956–962 | Zee, operatori di salita e discesa, IV.2, pp. 203–215; Haroche e Raimond, 3.1 | livelli quantistici, stati coerenti |
@@ -46,6 +46,13 @@ I libri servono a controllare definizioni, dimostrazioni, valori numerici e ordi
 - **Halliday, 38.9 e 39.3**, enuncia i risultati sulla barriera e sulla buca finita senza derivarli.
 - **Lay, p. 398**, omette la dimostrazione del teorema spettrale.
 - **Zee** dimostra al livello di rigore che ritiene accettabile per un fisico, come avverte la prefazione: nelle dimostrazioni i casi degeneri vanno completati.
+
+## Notizie corrette nella versione 1.9.4
+
+| Notizia | Lezione | Fonte |
+|---|---|---|
+| L’operazione di 180 picosecondi fra due spin è la radice dello scambio | A9, secondo esercizio | J. R. Petta e altri, *Science* 309, 2005, introduzione |
+| Differenza fra le probabilità dei due livelli di un protone in 3 tesla a 300 kelvin: $1{,}0 \cdot 10^{-5}$ | M10 | calcolo, $\tanh(h\nu/2kT)$ |
 
 ## Controllo indipendente
 

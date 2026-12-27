@@ -132,7 +132,7 @@ Con gli stessi enunciati, opportunamente modificati, si descrive una macchina pr
 
 Scott Aaronson si è chiesto nel 2004 che cosa accadrebbe con altri esponenti. Se si richiede di conservare la somma delle potenze $p$ dei moduli, con $p$ diverso da 1 e da 2, le sole trasformazioni lineari ammesse permutano le componenti e ne cambiano la fase. La teoria che ne risulta non contiene interferenza, e il terzo esercizio lo dimostra in un caso. Anche altre modifiche avrebbero conseguenze difficili da accettare: Daniel Abrams e Seth Lloyd mostrarono nel 1998 che un’evoluzione non lineare, per quanto debole, permetterebbe in quasi tutti i casi di risolvere in tempo polinomiale i problemi NP-completi. Aaronson dimostrò che lo stesso accadrebbe, per una classe ancora più ampia, se la (2) contenesse un esponente diverso da 2, oppure se si potesse scegliere il risultato di una misura invece di affidarlo al caso.
 
-Questi risultati non provano che i postulati siano veri, compito che spetta all’esperimento. Mostrano che la classe BQP, introdotta nel modulo 4, è legata alla loro forma esatta, e che chi proponga di correggerli deve accettare macchine molto più potenti di quelle che oggi si ritengono possibili.
+Questi risultati non provano che i postulati siano veri, compito che spetta all’esperimento. Mostrano che la classe BQP, che il modulo 4 introdurrà, è legata alla loro forma esatta, e che chi proponga di correggerli deve accettare macchine molto più potenti di quelle che oggi si ritengono possibili.
 
 ## Problema: Distinguere senza errori {#senza_errori}
 
@@ -153,7 +153,7 @@ $$P = \frac{\sin^2\theta}{1 + \cos\theta} = 1 - \cos\theta = 1 - |\braket{\phi_0
 
 È il valore ottimo, trovato fra il 1987 e il 1988 da Igor Ivanovic, Dennis Dieks e Asher Peres. Per gli stati $\ket{0}$ e $\ket{+}$ vale $1 - 1/\sqrt{2}$, circa 0,293.
 
-Con una misura ordinaria a due risultati, scelta nella base degli autovettori di uno dei due stati a caso, si ottiene una risposta certa con probabilità $\frac{1}{2}\sin^2\theta$, cioè 0,25 nello stesso esempio. È ciò che accade nella crittografia quantistica, nel modulo 7, quando il ricevente legge una cifra in una base scelta a caso. La misura che sbaglia il meno possibile, ma che talvolta sbaglia, indovina invece con probabilità $\frac{1}{2}(1 + \sin\theta)$, 0,854. Quale delle tre misure sia preferibile dipende dal costo che si attribuisce a un errore e da quello che si attribuisce a una mancata risposta.
+Con una misura ordinaria a due risultati, scelta nella base degli autovettori di uno dei due stati a caso, si ottiene una risposta certa con probabilità $\frac{1}{2}\sin^2\theta$, cioè 0,25 nello stesso esempio. È ciò che accade nella crittografia quantistica, nel modulo 7, quando il ricevente legge una cifra in una base scelta a caso. La misura che sbaglia il meno possibile, ma che talvolta sbaglia, indovina invece con probabilità $\frac{1}{2}(1 + \sin\theta)$, 0,854, secondo la formula dimostrata in un esercizio della lezione 10 di Algebra. Quale delle tre misure sia preferibile dipende dal costo che si attribuisce a un errore e da quello che si attribuisce a una mancata risposta.
 ```
 
 ## Problema: Sorvegliare un passaggio {#sorvegliare}
@@ -169,7 +169,7 @@ $$p_0 = \frac{1}{2}\left(1 + \cos^n\frac{\pi}{n}\right).$$
 
 Per $n = 1$ è zero, per $n = 2$ è 1/2, per $n = 16$ è 0,866, e tende a 1 come nel caso precedente. La differenza rispetto alla (4) è piccola quando $n$ è grande, perché due passaggi sono molto meno probabili di nessuno.
 
-Benché nessuno legga gli esiti intermedi, l’evoluzione è rallentata, perché è sufficiente che il risultato venga registrato da un altro sistema, processo che la lezione 4 del modulo 1 chiamerà decoerenza.
+Benché nessuno legga gli esiti intermedi, l’evoluzione è rallentata, perché è sufficiente che il risultato venga registrato da un altro sistema, secondo il processo di decoerenza descritto nella lezione 10 di Algebra.
 ```
 
 ## Problema: Conservare un’altra somma {#altra_somma}

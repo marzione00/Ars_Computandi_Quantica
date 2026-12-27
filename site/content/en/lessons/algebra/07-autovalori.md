@@ -38,7 +38,7 @@ The solutions are $2 - \sqrt{2}$, $2$ and $2 + \sqrt{2}$, and by substituting th
 
 $$\mathbf{v}_1 = \frac{1}{2}\pmatrix{1 \\ \sqrt{2} \\ 1}, \quad \mathbf{v}_2 = \frac{1}{\sqrt{2}}\pmatrix{1 \\ 0 \\ -1}, \quad \mathbf{v}_3 = \frac{1}{2}\pmatrix{1 \\ -\sqrt{2} \\ 1}.$$
 
-The corresponding frequencies are about 0.765, 1.414 and 1.848 times $\omega_0$, and their correctness can be verified in two ways. The sum of the eigenvalues is equal to the **trace**, that is, to the sum of the diagonal elements, and their product is equal to the determinant. For the matrix $K$ one obtains 6 and 4, as it must be.
+The corresponding frequencies are about 0.765, 1.414 and 1.848 times $\omega_0$, and their correctness can be verified in two ways. The sum of the eigenvalues is equal to the trace and their product to the determinant. For the matrix $K$ one obtains 6 and 4, as it must be.
 
 The determinant of $A - \lambda I$ is a polynomial of degree $n$, if $n$ is the order of the matrix, and by the fundamental theorem of algebra it has at least one complex root, so that every matrix has at least one eigenvector. Without further hypotheses the existence of others is not guaranteed. The matrix that rotates the vectors of the plane by an angle $\theta$ leaves no real direction at rest, and its eigenvalues are the complex numbers $e^{\pm i\theta}$. The matrix
 
@@ -50,7 +50,7 @@ A first sufficient condition concerns the eigenvalues. Eigenvectors belonging to
 
 ## Hermitian matrices {#hermitiane}
 
-The property sought is the equality between the matrix and its own adjoint, $A^\dagger = A$, which defines the **Hermitian** matrices and, when the elements are real, the symmetric matrices such as $K$. It makes it possible to move the matrix from one factor to the other of an inner product, since $\bra{\phi}A\ket{\psi}$ is then the conjugate of $\bra{\psi}A\ket{\phi}$ for every pair of vectors. Two consequences follow.
+The property sought is the equality between the matrix and its own adjoint, $A^\dagger = A$, which characterises the Hermitian matrices of lesson 5 and, when the elements are real, the symmetric matrices such as $K$. It makes it possible to move the matrix from one factor to the other of an inner product, since $\bra{\phi}A\ket{\psi}$ is then the conjugate of $\bra{\psi}A\ket{\phi}$ for every pair of vectors. Two consequences follow.
 
 In the first place the eigenvalues are real: if $A\ket{v} = \lambda\ket{v}$ and the vector has length 1, one has $\lambda = \bra{v}A\ket{v}$, and a number that coincides with its own conjugate is real. Eigenvectors belonging to different eigenvalues are moreover orthogonal. Suppose that $A\ket{v} = \lambda\ket{v}$ and $A\ket{w} = \mu\ket{w}$, and compute $\bra{w}A\ket{v}$ by making the matrix act first on the vector on the right and then on the one on the left:
 
@@ -82,7 +82,7 @@ The hypothesis $A^\dagger = A$ intervenes twice, to guarantee that $W$ is transf
 
 ## The spectral decomposition {#decomposizione}
 
-Let $\ket{v_1}, \ldots, \ket{v_n}$ be the basis of eigenvectors and $\lambda_1, \ldots, \lambda_n$ the eigenvalues, repeated according to their multiplicity. The product $\ket{v_k}\bra{v_k}$ is the matrix that projects every vector on the direction of $\ket{v_k}$, and the equalities hold
+Let $\ket{v_1}, \ldots, \ket{v_n}$ be the basis of eigenvectors and $\lambda_1, \ldots, \lambda_n$ the eigenvalues, repeated according to their multiplicity. The product $\ket{v_k}\bra{v_k}$ is the projector on the direction of $\ket{v_k}$, and the equalities hold
 
 $$\sum_{k=1}^{n} \ket{v_k}\bra{v_k} = I, \quad A = \sum_{k=1}^{n} \lambda_k \ket{v_k}\bra{v_k}.$$
 

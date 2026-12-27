@@ -435,7 +435,7 @@ The path of a state on the sphere, obtained with an increasing number of steps.
 rinvii: algebra/09-tensori#schmidt | algebra/09-tensori#pochi_termini
 vedi: tensore | entanglement | traccia-parziale
 
-Expression of a state of two systems as a sum $\sum_k s_k\ket{u_k}\ket{v_k}$, in which the vectors of each system are orthonormal and the coefficients positive. The number of terms is called the Schmidt rank: it is 1 if and only if the state is a product, and measures how many numbers are needed to represent it. No unitary operation carried out separately on the two systems modifies the coefficients.
+Expression of a state of two systems as a sum $\sum_k s_k\ket{u_k}\ket{w_k}$, in which the vectors of each system are orthonormal and the coefficients positive. The number of terms is called the Schmidt rank: it is 1 if and only if the state is a product, and measures how many numbers are needed to represent it. No unitary operation carried out separately on the two systems modifies the coefficients.
 
 ```figura nome=schmidt momento=2
 The coefficients of a state of two qubits in rotating bases: at 31.7 degrees two of them remain.
@@ -445,7 +445,7 @@ The coefficients of a state of two qubits in rotating bases: at 31.7 degrees two
 rinvii: algebra/09-tensori#pochi_termini | algebra/09-tensori#classico
 vedi: schmidt | gottesman-knill | vantaggio
 
-Representation of a state of many qubits arranged in a row by means of a matrix for every place and for every value. If the Schmidt rank of every cut does not exceed $D$, the number of the data grows as $nD^2$ and not as $2^n$, and a classical computer can follow the evolution. The states with much entanglement require matrices of exponential order, and escape this method.
+Representation of a state of many qubits arranged in a row by means of a matrix for every place and for every value. If the Schmidt rank of every cut does not exceed $\chi$, the number of the data grows as $n\chi^2$ and not as $2^n$, and a classical computer can follow the evolution. The states with much entanglement require matrices of exponential order, and escape this method.
 
 ```figura nome=catena momento=3
 Eight qubits in a row and the Schmidt rank of every cut.
@@ -973,7 +973,7 @@ The preparation of a Bell pair: after the CNOT only the terms 00 and 11 remain.
 rinvii: 2/05-tensore#bell | 2/05-tensore#classico
 vedi: entanglement | stati-di-bell
 
-Limit satisfied by every theory in which the results of the measurements are determined in advance by local information. In the version of Clauser, Horne, Shimony and Holt the sum of four average values cannot exceed 2, while a Bell pair reaches $2\sqrt{2}$. Experiments have confirmed the quantum value. In a game between two people who do not communicate the inequality corresponds to a quantum advantage proved without complexity assumptions.
+Limit satisfied by every theory in which the results of the measurements depend only on local circumstances, independent of the choice of the measurements. In the version of Clauser, Horne, Shimony and Holt the sum of four average values cannot exceed 2, while a Bell pair reaches $2\sqrt{2}$. Experiments have confirmed the quantum value. In a game between two people who do not communicate the inequality corresponds to a quantum advantage proved without complexity assumptions.
 
 ```figura nome=disuguaglianza momento=2
 The four terms and their sum, which in the Bell pair exceeds the classical limit.

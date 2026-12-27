@@ -81,9 +81,9 @@ Alcuni valori interni sono in italiano perché stanno nei file delle lezioni o n
 | Dove | Valori |
 |---|---|
 | Intestazioni e `indice.json` | `titolo`, `obiettivo`, `simbolo`, `slide`, `fonti` |
-| Blocchi delle lezioni | `esempio`, `uscita`, `figura`, `esperimento`, `inizio`, `soluzione`, `sbagliata`, `suggerimento`, `regola`: vedi [Scrivere le lezioni](scrivere-le-lezioni.md) |
+| Blocchi delle lezioni | `esempio`, `uscita`, `figura`, `esperimento`, `inizio`, `soluzione`, `sbagliata`, `suggerimento`, `regola`, `risposta`, `svolgimento`: vedi [Scrivere le lezioni](scrivere-le-lezioni.md) |
 | Figure | i nomi di `figures/index.mjs` |
-| Esperimenti | `fenditure`, `bb84`, `codici`, `reticolo`, `equazioni` |
+| Esperimenti | i nomi di `lab/experiments/index.mjs` |
 | Confronti di un esercizio | `stato`, `uscita`, `trasformazione` |
 
 ## Prove

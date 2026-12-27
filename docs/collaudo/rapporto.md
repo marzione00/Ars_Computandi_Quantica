@@ -1,4 +1,4 @@
-# 1.9.1 · Stato delle verifiche
+# 1.9.4 · Stato delle verifiche
 
 Verifica del 27 dicembre 2026, con Node.js, Python e Chromium in Linux. Prima della pubblicazione sono state ripetute la forma del codice, le prove unitarie, l’integrità e tutte le suite del browser.
 
@@ -36,6 +36,7 @@ Verifica del 27 dicembre 2026, con Node.js, Python e Chromium in Linux. Prima de
 ## Limiti noti e parti non verificate
 
 - La revisione della prosa delle versioni 1.9.1 e 1.9.2 è stata controllata automaticamente su programmi, formule isolate, tabelle, fonti e anni, che coincidono con quelli della 1.9.0. Con la 1.9.2 tutti i testi in italiano sono stati letti per esteso; di quelli in inglese sono stati riletti i soli passi modificati. I testi attendono la lettura degli autori.
+- Con la 1.9.4 le lezioni italiane sono state rilette insieme a formule, dimostrazioni, programmi ed esercizi, confrontando i rinvii fra le parti. Sono stati ricalcolati con un programma separato i valori delle tabelle di Algebra 8 e di Meccanica 6 e 7, i salti del transmon, i tempi di decadimento, la polarizzazione dei nuclei; gli altri valori numerici sono stati controllati a mano o dalle prove unitarie. I passi modificati sono i soli riletti in inglese.
 - La parte storica è fondata sulle opere indicate fra le fonti di ogni lezione, consultate in parte direttamente e in parte attraverso le voci della Stanford Encyclopedia of Philosophy, riassunti e rassegne storiografiche. Le posizioni degli storici su Planck provengono dalla rassegna di Olivier Darrigol; i libri di Klein, Kuhn, Bachelard e Lakatos non sono stati letti.
 - Per «Origini» e per i moduli da 0 a 8 il controllo delle voci bibliografiche e delle notizie, con ciò che resta senza riscontro, è in [fonti/storia.md](../fonti/storia.md).
 - Delle 77 opere della bibliografia sono stati controllati autori, titolo, anno e pagine, per le 65 che hanno un DOI sui dati di Crossref. I commenti si fondano sulle lezioni, sui riassunti e sulla conoscenza generale delle opere: la maggior parte non è stata riletta per intero, e i giudizi attendono la lettura degli autori.

@@ -89,7 +89,7 @@ Consider two distant laboratories, in which the measurements $a$ and $b$ are cho
 
 $$P(A, B \mid a, b, \lambda) = P(A \mid a, \lambda)\, P(B \mid b, \lambda).$$
 
-The second, the **independence of the choices**, asserts that $\lambda$ is not correlated with $a$ and $b$. From the two it follows that the combination $S$ of the four means, defined in module 2, lies between $-2$ and $2$.
+The second, the **independence of the choices**, asserts that $\lambda$ is not correlated with $a$ and $b$. From the two it follows that the combination $S$ of four means that module 2 will define, relating to two choices of $a$ and two of $b$, lies between $-2$ and $2$.
 
 ```figura nome=piani
 The values of S for the sixteen ways of fixing the outcomes in advance, and the value of a Bell pair.

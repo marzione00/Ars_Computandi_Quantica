@@ -4,7 +4,7 @@ obiettivo: Riconsiderare i limiti del calcolo e distinguere ciò che è dimostra
 simbolo: nastro
 fonti: A. M. Turing, On Computable Numbers, 1936 | R. P. Feynman, Simulating Physics with Computers, 1982 | D. Deutsch, Quantum Theory, the Church–Turing Principle and the Universal Quantum Computer, 1985 | F. Arute e altri, Quantum Supremacy Using a Programmable Superconducting Processor, 2019 | R. Raz, A. Tal, Oracle Separation of BQP and PH, 2019
 ---
-Il corso è cominciato con la definizione di procedimento effettivo e con la tesi che la dichiara completa. Poiché le lezioni successive hanno introdotto un modello di calcolo fondato su leggi fisiche diverse da quelle presupposte da Turing, e ne hanno esaminato gli algoritmi, i dispositivi e le conseguenze, è ora possibile tornare alla questione iniziale e stabilire che cosa sia mutato.
+Il libro si è aperto con la definizione di procedimento effettivo e con la tesi che la dichiara completa. Poiché le lezioni successive hanno introdotto un modello di calcolo fondato su leggi fisiche diverse da quelle presupposte da Turing, e ne hanno esaminato gli algoritmi, i dispositivi e le conseguenze, è ora possibile tornare alla questione iniziale e stabilire che cosa sia mutato.
 
 ```figura nome=storia
 Sette tappe del percorso, dalla definizione di calcolabilità agli standard post-quantum.
@@ -14,7 +14,7 @@ Sette tappe del percorso, dalla definizione di calcolabilità agli standard post
 
 La **tesi di Church–Turing** afferma che le funzioni calcolabili con un procedimento effettivo sono quelle calcolabili da una macchina di Turing. Il calcolo quantistico la conferma, perché un circuito su $n$ qubit si può simulare conservandone le $2^n$ ampiezze, con la precisione necessaria. L’insieme dei problemi risolubili rimane lo stesso; il problema dell’arresto è indecidibile anche per un calcolatore quantistico.
 
-La versione quantitativa, spesso chiamata **tesi estesa**, afferma che ogni modello di calcolo fisicamente realizzabile può essere simulato da una macchina di Turing probabilistica con un aumento soltanto polinomiale del tempo. Le ricerche esposte in questo corso ne mettono in dubbio la validità: se la fattorizzazione non appartiene a BPP, e se un calcolatore quantistico di dimensioni arbitrarie può essere costruito, essa è falsa. Entrambe le premesse sono sostenute da indizi solidi, e nessuna delle due è dimostrata.
+La versione quantitativa, spesso chiamata **tesi estesa**, afferma che ogni modello di calcolo fisicamente realizzabile può essere simulato da una macchina di Turing probabilistica con un aumento soltanto polinomiale del tempo. Le ricerche esposte in questo libro ne mettono in dubbio la validità: se la fattorizzazione non appartiene a BPP, e se un calcolatore quantistico di dimensioni arbitrarie può essere costruito, essa è falsa. Entrambe le premesse sono sostenute da indizi solidi, e nessuna delle due è dimostrata.
 
 Deutsch propose di sostituirla con un principio di contenuto fisico: ogni sistema fisico finito può essere simulato, con la precisione desiderata, da un calcolatore quantistico universale. Una generalizzazione quantitativa richiederebbe che la simulazione sia anche efficiente, e la sua validità per le teorie che descrivono le interazioni fondamentali, e per la gravità, è un argomento di ricerca attuale.
 

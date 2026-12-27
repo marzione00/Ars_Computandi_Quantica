@@ -94,7 +94,7 @@ $$p_k = |\braket{e_k}{\psi}|^2,$$
 
 that is, the square of the length of the projection. The third of (7) guarantees that the sum of the probabilities is 1, for any basis. Pythagoras’ theorem thus performs the task that in probability theory is entrusted to the condition of normalisation, and with an exponent different from 2 the sum would depend on the basis chosen.
 
-The program prepares a state that forms an angle of 60° with $\ket{0}$ and compares it with the direction inclined by 15°. The language expresses the rotation by means of a double angle, for a reason that lesson 10 of Mechanics will make clear.
+The program prepares a state that forms an angle of 60° with $\ket{0}$ and compares it with the direction inclined by 15°. The language expresses the rotation by means of a double angle, for a reason that lesson 8 will make clear.
 
 ```esempio vista=results
 // Measures a state with respect to a direction inclined by 15°.

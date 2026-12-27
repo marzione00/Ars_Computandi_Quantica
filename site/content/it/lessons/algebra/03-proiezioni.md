@@ -94,7 +94,7 @@ $$p_k = |\braket{e_k}{\psi}|^2,$$
 
 cioè il quadrato della lunghezza della proiezione. La terza delle (7) garantisce che la somma delle probabilità sia 1, per qualunque base. Il teorema di Pitagora svolge così il compito che nella teoria della probabilità è affidato alla condizione di normalizzazione, e con un esponente diverso da 2 la somma dipenderebbe dalla base scelta.
 
-Il programma prepara uno stato che forma un angolo di 60° con $\ket{0}$ e lo confronta con la direzione inclinata di 15°. Il linguaggio esprime la rotazione mediante un angolo doppio, per una ragione che la lezione 10 di Meccanica chiarirà.
+Il programma prepara uno stato che forma un angolo di 60° con $\ket{0}$ e lo confronta con la direzione inclinata di 15°. Il linguaggio esprime la rotazione mediante un angolo doppio, per una ragione che la lezione 8 chiarirà.
 
 ```esempio vista=results
 // Misura uno stato rispetto a una direzione inclinata di 15°.

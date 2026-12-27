@@ -18,7 +18,7 @@ measured in bits. Between two alternatives the entropy reaches its maximum, 1 bi
 The entropy of a coin as a function of the probability of heads. The height of the column is the number of bits needed, on average, to record a toss.
 ```
 
-The choice of this function is justified by the role it plays in the theorems. Shannon’s first theorem states that a long sequence of $N$ independent symbols can be encoded with a number of bits as close as desired to $N H(X)$, and that no code can go below this value without losing information, so that entropy represents the limit of compression. John von Neumann had introduced its analogue for quantum states as early as 1927, and modules 2 and 7 will make use of it.
+The choice of this function is justified by the role it plays in the theorems. Shannon’s first theorem states that a long sequence of $N$ independent symbols can be encoded with a number of bits as close as desired to $N H(X)$, and that no code can go below this value without losing information, so that entropy represents the limit of compression. John von Neumann had introduced its analogue for quantum states as early as 1927, and lesson 10 of Algebra and modules 2 and 7 will make use of it.
 
 ## Transmission through a channel {#canale}
 

@@ -2,6 +2,14 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 1.9.4
+
+Rilettura di tutte le lezioni, con formule, dimostrazioni, programmi ed esercizi, degli esempi, del glossario, delle frasi di figure ed esperimenti, della bibliografia e della documentazione, per cercarvi errori di contenuto, residui di stesure successive e incoerenze fra le parti. Corretti una sessantina di passi, nelle due lingue.
+
+Errori: le porte AND e OR non permettono di risalire dall’uscita agli ingressi, e il testo italiano indicava il verso opposto; Rabin e Scott definirono nel 1959 gli automi finiti non deterministici, e la nozione passò in seguito alle macchine di Turing; l’esperimento del 2005 sui punti quantici eseguì in 180 picosecondi la radice dello scambio, alla quale corrisponde un’energia di 5,7 microelettronvolt anziché 11,5; per un protone in 3 tesla la differenza fra le probabilità dei due livelli è di un centomillesimo anziché due; per gli stati puri l’entanglement è necessario a un vantaggio esponenziale, mentre il testo lo presentava come necessario a qualunque vantaggio; l’energia massima dei fotoelettroni è una funzione lineare della frequenza, alla quale non è proporzionale; la fattorizzazione si riduce alla ricerca dell’ordine, relazione che era presentata come un’equivalenza.
+
+Residui: la lezione 1 del modulo 4 e la lezione 7 di Meccanica raccontavano da capo argomenti già esposti, e ora li richiamano; una decina di rinvii risaliva a quando Algebra e Meccanica non esistevano ancora, o a un ordine diverso delle parti. Incoerenze: date discordanti sulla relazione di Feynman e sulla scoperta della correzione degli errori, tre simboli diversi fra lezioni e glossario, l’alternanza di «corso» e «libro». Aggiornate le pagine della documentazione che descrivevano uno stato precedente del sito.
+
 ## 1.9.3
 
 Marzio De Corato e Danilo Bruschi sono indicati come autori in ogni pagina, nei crediti, nella licenza e nei dati per la citazione. Lezioni, figure e programmi sono quelli della versione precedente.

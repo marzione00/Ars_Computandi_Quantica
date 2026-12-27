@@ -864,7 +864,7 @@ export default {
   'Dimensione dell’ingresso': 'Size of the input',
   'Con un ingresso di dimensione {0} i tre costi valgono {1}, {2} e {3} operazioni.':
     'With an input of size {0} the three costs are {1}, {2} and {3} operations.',
-  'A un miliardo di operazioni al secondo, un ingresso di dimensione 100 richiede 10 microsecondi con la legge n² e circa quaranta mila miliardi di anni con la legge 2ⁿ.':
+  'A un miliardo di operazioni al secondo, un ingresso di dimensione 100 richiede 10 microsecondi con la legge n² e circa quarantamila miliardi di anni con la legge 2ⁿ.':
     'At a billion operations per second, an input of size 100 takes 10 microseconds with the law n² and about forty trillion years with the law 2ⁿ.',
   // figures/foundations/history.mjs
   'Church e Turing definiscono la calcolabilità e dimostrano che esistono problemi privi di soluzione algoritmica.':
@@ -873,8 +873,8 @@ export default {
     'Shannon measures information and establishes the limits of its compression and transmission.',
   'Bennett dimostra che ogni calcolo si può rendere reversibile; pochi anni prima Cook aveva individuato i problemi NP-completi.':
     'Bennett proves that every computation can be made reversible; a few years earlier Cook had identified the NP-complete problems.',
-  'Deutsch definisce il calcolatore quantistico universale, tre anni dopo l’osservazione di Feynman sulla simulazione dei sistemi fisici.':
-    'Deutsch defines the universal quantum computer, three years after Feynman’s observation on the simulation of physical systems.',
+  'Deutsch definisce il calcolatore quantistico universale, quattro anni dopo l’osservazione di Feynman sulla simulazione dei sistemi fisici.':
+    'Deutsch defines the universal quantum computer, four years after Feynman’s observation on the simulation of physical systems.',
   'Shor fattorizza gli interi in tempo polinomiale; nel biennio seguente si aggiungono i codici di correzione e l’algoritmo di Grover.':
     'Shor factors integers in polynomial time; the correcting codes and Grover’s algorithm follow in the next two years.',
   'Regev fonda un cifrario sulle equazioni con errori, per le quali non si conosce un attacco quantistico efficiente.':
@@ -1167,8 +1167,8 @@ export default {
     'The third level of a well computed on 3, 7 and 15 points',
   'Con tre soli punti la spezzata segue a stento le tre semionde, e l’energia calcolata è il {0} di quella esatta.':
     'With only three points the broken line hardly follows the three half-waves, and the computed energy is {0} of the exact one.',
-  'Con sette punti si arriva al {0}. Le perline della lezione di Algebra e i punti della griglia sono descritti dalla stessa matrice.':
-    'With seven points one arrives at {0}. The beads of the lesson of Algebra and the points of the grid are described by the same matrix.',
+  'Con sette punti si arriva al {0}. Le perline della lezione 7 di Algebra e i punti della griglia sono descritti dalla stessa matrice.':
+    'With seven points one arrives at {0}. The beads of lesson 7 of Algebra and the points of the grid are described by the same matrix.',
   'Con quindici punti il risultato è il {0} del valore esatto, e la spezzata si distingue appena dalla sinusoide.':
     'With fifteen points the result is {0} of the exact value, and the broken line is hardly distinguishable from the sinusoid.',
   'La densità di probabilità di una particella che oscilla fra due pareti':
@@ -1699,8 +1699,8 @@ export default {
   Zinco: 'Zinc',
   'Sotto una frequenza di soglia, per il sodio circa {0}, nessun elettrone viene liberato, per quanto intensa sia la luce.':
     'Below a threshold frequency, about {0} for sodium, no electron is freed, however intense the light.',
-  'Oltre la soglia l’energia massima degli elettroni cresce in proporzione alla frequenza. Una luce più intensa ne libera un numero maggiore, con la stessa energia massima.':
-    'Above the threshold the greatest energy of the electrons grows in proportion to the frequency. A more intense light frees a larger number of them, with the same greatest energy.',
+  'Oltre la soglia l’energia massima degli elettroni cresce linearmente con la frequenza. Una luce più intensa ne libera un numero maggiore, con la stessa energia massima.':
+    'Above the threshold the greatest energy of the electrons grows linearly with the frequency. A more intense light frees a larger number of them, with the same greatest energy.',
   'Con un altro metallo cambia la soglia, e la retta resta parallela alla prima: la pendenza è la costante di Planck, la stessa per tutti.':
     'With another metal the threshold changes, and the line remains parallel to the first: the slope is Planck’s constant, the same for all.',
   'I livelli di energia dell’idrogeno a partire dal secondo, e tre passaggi che emettono luce visibile':

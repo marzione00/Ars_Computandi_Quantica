@@ -88,7 +88,7 @@ A public key on an elliptic curve in common use occupies 32 bytes. The cost of t
 
 ## The classical counterpart {#classico}
 
-The reconstruction of a linear function from wrong observations is one of the fundamental problems of learning theory, in which it constitutes an example of a simple rule that no known method manages to learn efficiently, and of coding theory, in which it corresponds to the decoding of a random linear code. On this last formulation Robert McEliece founded in 1978 a cipher that has resisted for almost half a century, and HQC comes from the same family. Statistics, codes and the geometry of numbers describe in this way, in different languages, a single difficulty.
+The reconstruction of a linear function from wrong observations is one of the fundamental problems of learning theory, in which it constitutes an example of a simple rule that no known method manages to learn efficiently, and of coding theory, in which it corresponds to the decoding of a random linear code. On this last formulation Robert McEliece founded in 1978 a cipher that has resisted for almost half a century, and HQC comes from the same family. The same difficulty therefore presents itself, in different languages, in statistics, in coding theory and in the geometry of numbers.
 
 ## Exercise: Another secret {#segreto_110}
 

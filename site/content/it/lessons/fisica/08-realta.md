@@ -89,7 +89,7 @@ Si considerino due laboratori lontani, nei quali vengono scelte le misure $a$ e 
 
 $$P(A, B \mid a, b, \lambda) = P(A \mid a, \lambda)\, P(B \mid b, \lambda).$$
 
-La seconda, l’**indipendenza delle scelte**, afferma che $\lambda$ non è correlato con $a$ e $b$. Dalle due segue che la combinazione $S$ delle quattro medie, definita nel modulo 2, è compresa fra $-2$ e $2$.
+La seconda, l’**indipendenza delle scelte**, afferma che $\lambda$ non è correlato con $a$ e $b$. Dalle due segue che è compresa fra $-2$ e $2$ la combinazione $S$ di quattro medie che il modulo 2 definirà, relative a due scelte di $a$ e a due di $b$.
 
 ```figura nome=piani
 I valori di S per i sedici modi di fissare in anticipo gli esiti, e il valore di una coppia di Bell.

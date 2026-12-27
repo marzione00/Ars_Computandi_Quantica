@@ -75,7 +75,7 @@ Computer science had made use of a limit in this way before physics. Modern cryp
 
 Turing defined computation by analysing what a person can do with pencil and paper, and implicitly supposed that the symbols are distinct, stable and copyable, that is, endowed with the properties of the classical state examined in the first lesson. When these are replaced by those of the quantum state, the set of the computable functions remains unchanged, because every quantum circuit can be simulated given sufficient time, while for some problems, and as far as is known, the cost changes. The efficiency of a computation, unlike computability, therefore depends on the physical theory that describes the machine.
 
-The consequences of this fact are the subject of the modules that follow, the first of which starts again from the interference of a single particle, and builds on it the notion of qubit.
+The consequences of this fact are the subject of modules 1 to 8, for which the two parts that follow, Algebra and Mechanics, provide the instruments; module 1 starts again from the interference of a single particle, and builds on it the notion of qubit.
 
 ## Question: The meaning of “reduces to” {#riduzione}
 

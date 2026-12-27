@@ -4,7 +4,7 @@ obiettivo: Reconsider the limits of computation and distinguish what is proved f
 simbolo: nastro
 fonti: A. M. Turing, On Computable Numbers, 1936 | R. P. Feynman, Simulating Physics with Computers, 1982 | D. Deutsch, Quantum Theory, the Church–Turing Principle and the Universal Quantum Computer, 1985 | F. Arute and others, Quantum Supremacy Using a Programmable Superconducting Processor, 2019 | R. Raz, A. Tal, Oracle Separation of BQP and PH, 2019
 ---
-The course began with the definition of effective procedure and with the thesis that declares it complete. Since the subsequent lessons have introduced a model of computation founded on physical laws different from those presupposed by Turing, and have examined its algorithms, devices and consequences, it is now possible to return to the initial question and establish what has changed.
+The book opened with the definition of effective procedure and with the thesis that declares it complete. Since the subsequent lessons have introduced a model of computation founded on physical laws different from those presupposed by Turing, and have examined its algorithms, devices and consequences, it is now possible to return to the initial question and establish what has changed.
 
 ```figura nome=storia
 Seven stages of the journey, from the definition of computability to the post-quantum standards.
@@ -14,7 +14,7 @@ Seven stages of the journey, from the definition of computability to the post-qu
 
 The **Church–Turing thesis** states that the functions calculable with an effective procedure are those calculable by a Turing machine. Quantum computing confirms it, because a circuit on $n$ qubits can be simulated by keeping its $2^n$ amplitudes, with the necessary precision. The set of the solvable problems remains the same; the halting problem is undecidable for a quantum computer as well.
 
-The quantitative version, often called the **extended thesis**, states that every physically realisable model of computation can be simulated by a probabilistic Turing machine with an increase in time that is only polynomial. The research presented in this course casts doubt on its validity: if factorisation does not belong to BPP, and if a quantum computer of arbitrary size can be built, it is false. Both premises are supported by solid evidence, and neither of the two is proved.
+The quantitative version, often called the **extended thesis**, states that every physically realisable model of computation can be simulated by a probabilistic Turing machine with an increase in time that is only polynomial. The research presented in this book casts doubt on its validity: if factorisation does not belong to BPP, and if a quantum computer of arbitrary size can be built, it is false. Both premises are supported by solid evidence, and neither of the two is proved.
 
 Deutsch proposed to replace it with a principle of physical content: every finite physical system can be simulated, with the desired precision, by a universal quantum computer. A quantitative generalisation would require the simulation to be efficient as well, and its validity for the theories that describe the fundamental interactions, and for gravity, is a subject of current research.
 

@@ -18,7 +18,7 @@ The length of $\mathbf{s}$ and the angle with the field remain constant, and the
 
 ## An angular momentum with two values {#due_valori}
 
-Quantum angular momentum is defined by the properties of rotations. Lesson 8 of Algebra showed that two rotations about different axes do not commute, and the same relation must hold for the operators that generate them, the three components of the angular momentum:
+Quantum angular momentum is defined by the properties of rotations. Since two rotations about different axes do not commute, as lesson 8 of Algebra showed, neither do the operators that generate them, that is, the three components of the angular momentum, for which the relations that lesson 1 found with the Poisson brackets hold, multiplied by $i\hbar$ according to Dirac’s rule:
 
 $$[S_x, S_y] = i\hbar S_z, \quad [S_y, S_z] = i\hbar S_x, \quad [S_z, S_x] = i\hbar S_y.$$
 
@@ -121,7 +121,7 @@ The precision depends only on the duration of the wait, and by this procedure th
 
 Formula (1) is a classical equation, and an isolated spin is simulated with three numbers. For $N$ spins that do not interact $3N$ are enough; if they interact, the state can become entangled, and the postulate of composite systems requires $2^N$ of them. This difference was discussed in connection with the first quantum computers.
 
-Between 1998 and 2001 algorithms with few qubits, up to the factorisation of 15, were carried out with magnetic resonance on molecules in solution. At room temperature the two levels of a nucleus are occupied in almost equal measure: for a proton in 3 teslas the difference between the probabilities is two parts in a hundred thousand. In 1999 Samuel Braunstein and five other authors proved that states so close to complete disorder can always be described as mixtures of independent spins, so that in those experiments entanglement was absent at every instant. The dynamics was the one prescribed by the gates, and for simulating it with a great number of nuclei no efficient classical method was known; it remained doubtful whether one could speak of quantum computing in the full sense. The question of which resource is responsible for the advantage, which arose on that occasion, will be taken up several times in the following modules.
+Between 1998 and 2001 algorithms with few qubits, up to the factorisation of 15, were carried out with magnetic resonance on molecules in solution. At room temperature the two levels of a nucleus are occupied in almost equal measure: for a proton in 3 teslas the difference between the probabilities is one part in a hundred thousand. In 1999 Samuel Braunstein and five other authors proved that states so close to complete disorder can always be described as mixtures of independent spins, so that in those experiments entanglement was absent at every instant. The dynamics was the one prescribed by the gates, and for simulating it with a great number of nuclei no efficient classical method was known; it remained doubtful whether one could speak of quantum computing in the full sense. The question of which resource is responsible for the advantage, which arose on that occasion, will be taken up several times in the following modules.
 
 ## Problem: The possible values of an angular momentum {#momento}
 

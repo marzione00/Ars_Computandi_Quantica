@@ -9,7 +9,7 @@ Le lezioni compongono un libro online di livello universitario, accompagnato da 
 - Un termine tecnico è definito prima di essere usato e conserva lo stesso nome in tutto il sito.
 - Sono escluse le figure retoriche prive di funzione argomentativa: personificazioni, chiuse sentenziose, domande retoriche, serie ternarie a effetto, analogie che non vengano sviluppate e delimitate.
 - Sono escluse le formule stereotipate, in particolare l’antitesi del tipo «non A, ma B» usata come ornamento, le frasi nominali, i periodi di poche parole posti in chiusura e i puntini di sospensione.
-- Una lezione comprende di norma da 1200 a 1500 parole, e nella parte storica circa 2000. La media attesa è di circa trenta parole per periodo; la misura serve come segnale e la decisione spetta alla rilettura.
+- Una lezione dei moduli comprende di norma da 700 a 1400 parole, esclusi formule, programmi ed esercizi; nelle parti Origini, Algebra e Meccanica da 1500 a 2000. La media attesa è di circa trenta parole per periodo; la misura serve come segnale e la decisione spetta alla rilettura.
 
 ## Impianto di una lezione
 

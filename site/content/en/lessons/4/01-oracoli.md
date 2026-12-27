@@ -8,9 +8,9 @@ The two algorithms of this module solve problems built on purpose to compare the
 
 ## From computability to the cost of computation {#calcolabilita}
 
-In 1936 Alan Turing, facing the decision problem posed by David Hilbert and Wilhelm Ackermann, gave a mathematical definition of the notion of mechanical procedure: a machine with a finite number of states, which reads and writes symbols on an unlimited tape according to a table of instructions. The definition made it possible to prove that some problems, although precisely stated, have no algorithmic solution; since it also turned out to be equivalent to the one that Alonzo Church had proposed in the same year by an entirely different route, the conviction took hold, known today as the **Church–Turing thesis**, that every function computable by an effective procedure is computable by a Turing machine.
+Module 0 set out the mathematical definition of mechanical procedure that Alan Turing gave in 1936, from which it follows that some problems, although precisely stated, have no algorithmic solution, and the **Church–Turing thesis**, according to which every function computable by an effective procedure is computable by a Turing machine.
 
-The thesis delimits what can be computed and says nothing about the resources needed to compute it. These became the object of an independent theory in the nineteen-sixties, when Juris Hartmanis and Richard Stearns proposed to classify problems by their computation time, expressed as a function of the length $n$ of the input, while Alan Cobham and Jack Edmonds identified the polynomial growth of that time as the mathematical criterion of efficiency. Decision problems, those whose answer is a single bit, have since then been collected in **complexity classes**, of which the following are of interest here.
+The thesis delimits what can be computed and says nothing about the resources needed to compute it. These are the object of complexity theory, which classifies problems by their computation time, expressed as a function of the length $n$ of the input, and takes the polynomial growth of that time as the criterion of efficiency. Decision problems, those whose answer is a single bit, are collected in it into **complexity classes**, of which the following are of interest here.
 
 | Class | Decision problems that admit a procedure |
 |---|---|

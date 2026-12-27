@@ -114,7 +114,7 @@ e dunque $T$ deve essere almeno dell’ordine di $\sqrt{N}$. Nel 1999 Christof Z
 
 Il teorema limita anche ciò che il calcolo quantistico può offrire per i problemi NP-completi. Ogni problema di NP si può affrontare come una ricerca fra i certificati, e se si trascura la struttura della verifica l’algoritmo di Grover ne riduce il costo da $2^n$ a $2^{n/2}$, che rimane esponenziale. La limitazione vale per i procedimenti che trattano la verifica come una scatola chiusa, e in termini di oracoli stabilisce che esiste un oracolo rispetto al quale NP non è contenuta in BQP. Un eventuale algoritmo quantistico efficiente per la soddisfacibilità dovrebbe pertanto sfruttare la forma delle formule, e nessuno sa se ciò sia possibile.
 
-Il confronto con gli algoritmi classici va inoltre condotto rispetto ai migliori fra essi. Per molti problemi NP-completi si conoscono procedimenti che, pur esponenziali, sono di gran lunga più rapidi dell’esame di tutti i certificati; il vantaggio di Grover va misurato rispetto a questi ultimi, e si conserva soltanto quando lo si combina con essi, secondo il metodo esposto nella prossima lezione.
+Il confronto con gli algoritmi classici va inoltre condotto rispetto ai migliori fra essi. Per molti problemi NP-completi si conoscono procedimenti che, pur esponenziali, sono di gran lunga più rapidi dell’esame di tutti i certificati; il vantaggio di Grover va misurato rispetto a tali procedimenti, e si conserva soltanto quando lo si combina con essi, secondo il metodo esposto nella prossima lezione.
 
 ## Esercizio: Due soluzioni fra otto {#due_su_otto}
 

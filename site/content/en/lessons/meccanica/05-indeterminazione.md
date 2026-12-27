@@ -130,7 +130,7 @@ The inequality has a discrete counterpart, useful in the processing of signals. 
 
 $$N_f\,N_{\hat{f}} \geq N.$$
 
-A signal with few values different from zero therefore has an extended transform, and if a part of the transform is lost it is often possible to reconstruct it, because two signals with few values differ by a signal that still has few. Equality holds for the periodic sequences equal to zero except at one point per period. They are the states that Shor’s algorithm produces, and (10) explains why their transform is concentrated at a number of points equal to the period.
+A signal with few values different from zero therefore has an extended transform, and if a part of the transform is lost it is often possible to reconstruct it, because two signals with few values differ by a signal that still has few. Equality holds for the periodic sequences equal to zero except at one point per period. Of this kind are the states that Shor’s algorithm produces, whose transform is therefore concentrated at a number of points equal to the period.
 
 ## Problem: The best localisation {#localizzazione}
 

@@ -22,7 +22,7 @@ Nello stesso anno Earle Kennard dimostrò, a partire dal formalismo, una relazio
 
 $$\Delta q\, \Delta p \geq \frac{h}{4\pi},$$
 
-dove $\Delta q$ e $\Delta p$ sono gli scarti quadratici medi. Il modulo 2 ne espone la forma relativa ai qubit.
+dove $\Delta q$ e $\Delta p$ sono gli scarti quadratici medi. La lezione 5 di Meccanica dimostra la disuguaglianza, e il modulo 2 ne espone la forma relativa ai qubit.
 
 ```figura nome=pacchetto
 Le due distribuzioni di uno stato di minima indeterminazione. Le unità sono scelte in modo che h/2π valga 1.

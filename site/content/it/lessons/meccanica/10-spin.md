@@ -18,7 +18,7 @@ La lunghezza di $\mathbf{s}$ e l’angolo con il campo restano costanti, e il ve
 
 ## Un momento con due valori {#due_valori}
 
-Il momento angolare quantistico è definito dalle proprietà delle rotazioni. La lezione 8 di Algebra ha mostrato che due rotazioni attorno ad assi diversi non commutano, e la stessa relazione deve valere per gli operatori che le generano, le tre componenti del momento angolare:
+Il momento angolare quantistico è definito dalle proprietà delle rotazioni. Poiché due rotazioni attorno ad assi diversi non commutano, come ha mostrato la lezione 8 di Algebra, non commutano neppure gli operatori che le generano, cioè le tre componenti del momento angolare, per le quali valgono le relazioni che la lezione 1 ha trovato con le parentesi di Poisson, moltiplicate per $i\hbar$ secondo la regola di Dirac:
 
 $$[S_x, S_y] = i\hbar S_z, \quad [S_y, S_z] = i\hbar S_x, \quad [S_z, S_x] = i\hbar S_y.$$
 
@@ -121,7 +121,7 @@ La precisione dipende soltanto dalla durata dell’attesa, e con questo procedim
 
 La (1) è un’equazione classica, e uno spin isolato si simula con tre numeri. Per $N$ spin che non interagiscano ne bastano $3N$; se interagiscono, lo stato può diventare entangled, e il postulato dei sistemi composti ne richiede $2^N$. Di questa differenza si discusse a proposito dei primi calcolatori quantistici.
 
-Fra il 1998 e il 2001 gli algoritmi con pochi qubit, fino alla fattorizzazione di 15, furono eseguiti con la risonanza magnetica su molecole in soluzione. A temperatura ambiente i due livelli di un nucleo sono occupati quasi in ugual misura: per un protone in 3 tesla la differenza fra le probabilità è di due centomillesimi. Nel 1999 Samuel Braunstein e altri cinque autori dimostrarono che stati così vicini al disordine completo si possono sempre descrivere come miscele di spin indipendenti, sicché in quegli esperimenti l’entanglement era assente a ogni istante. La dinamica era quella prevista dalle porte, e per simularla con un gran numero di nuclei non si conosceva un metodo classico efficiente; restava dubbio se si potesse parlare di calcolo quantistico in senso pieno. La questione di quale risorsa sia responsabile del vantaggio, che si pose in quell’occasione, verrà ripresa più volte nei moduli seguenti.
+Fra il 1998 e il 2001 gli algoritmi con pochi qubit, fino alla fattorizzazione di 15, furono eseguiti con la risonanza magnetica su molecole in soluzione. A temperatura ambiente i due livelli di un nucleo sono occupati quasi in ugual misura: per un protone in 3 tesla la differenza fra le probabilità è di un centomillesimo. Nel 1999 Samuel Braunstein e altri cinque autori dimostrarono che stati così vicini al disordine completo si possono sempre descrivere come miscele di spin indipendenti, sicché in quegli esperimenti l’entanglement era assente a ogni istante. La dinamica era quella prevista dalle porte, e per simularla con un gran numero di nuclei non si conosceva un metodo classico efficiente; restava dubbio se si potesse parlare di calcolo quantistico in senso pieno. La questione di quale risorsa sia responsabile del vantaggio, che si pose in quell’occasione, verrà ripresa più volte nei moduli seguenti.
 
 ## Problema: I valori possibili di un momento angolare {#momento}
 

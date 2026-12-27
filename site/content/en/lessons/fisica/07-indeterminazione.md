@@ -22,7 +22,7 @@ In the same year Earle Kennard proved, starting from the formalism, an exact rel
 
 $$\Delta q\, \Delta p \geq \frac{h}{4\pi},$$
 
-where $\Delta q$ and $\Delta p$ are the standard deviations. Module 2 sets out its form for qubits.
+where $\Delta q$ and $\Delta p$ are the standard deviations. Lesson 5 of Mechanics proves the inequality, and module 2 sets out its form for qubits.
 
 ```figura nome=pacchetto
 The two distributions of a state of minimum uncertainty. The units are chosen so that h/2π is 1.

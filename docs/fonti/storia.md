@@ -33,10 +33,10 @@ Controllo del 26 dicembre 2026, per i moduli da 0 a 8 e per la parte «Origini»
 | Peirce 1880, pubblicato nel 1933: il testo è stato corretto | 0.3 | *Collected Papers*, vol. 4, nella bibliografia di uno studio sul simbolo ∨ |
 | Simon e il convegno STOC del 1994; ordine dei due algoritmi di Shor: il secondo passo è stato corretto | 4.3, 5.2 | P. W. Shor, *The Early Days of Quantum Computation* |
 | Primato di fattorizzazione, 896 bit: il testo è stato aggiornato | 5.4 | S. A. Weis, *RSA-896* |
-| IR 8547, annuncio del NIST del 3 dicembre 2026, lavori del 30 novembre 2026 | 8.1, 8.2 | articoli di siti specializzati, concordi fra loro |
+| IR 8547, annuncio del NIST del 3 dicembre 2026, lavori del 30 novembre 2026 | 8.1, 8.2 | per la versione definitiva del rapporto, 27 ottobre 2026, la pagina del NIST; per il resto articoli di siti specializzati, concordi fra loro |
 | Shannon, tesi consegnata il 10 agosto 1937 e grado conseguito nel 1940 | 0.3 | frontespizio della tesi, MIT |
 | Peirce, Sheffer e la sufficienza di una sola operazione | 0.3 | *Internet Encyclopedia of Philosophy* |
-| Rabin e Scott, macchine non deterministiche; Cook, Levin e i ventuno problemi di Karp | 0.2, 0.4 | profili dei premi Turing, ACM |
+| Rabin e Scott, 1959, automi finiti non deterministici: il testo è stato corretto nella versione 1.9.4; Cook, Levin e i ventuno problemi di Karp | 0.2, 0.4 | profili dei premi Turing, ACM |
 | Lettera di Gödel a von Neumann, 20 marzo 1956 | 0.4 | testo della lettera |
 | Hamming e gli arresti del calcolatore a relè, 1947 | 0.5, 7.4 | T. M. Thompson, *From Error-Correcting Codes through Sphere Packings to Simple Groups*, prefazione |
 | Cifrario a blocco monouso: aggiunto Frank Miller, 1882 | 0.5 | S. M. Bellovin, studi su Miller, Vernam e Mauborgne |

@@ -75,7 +75,7 @@ L’informatica aveva utilizzato un limite in questo modo prima della fisica. La
 
 Turing definì il calcolo analizzando ciò che una persona può fare con carta e matita, e suppose implicitamente che i simboli siano distinti, stabili e copiabili, cioè dotati delle proprietà dello stato classico esaminate nella prima lezione. Quando queste vengono sostituite da quelle dello stato quantistico, l’insieme delle funzioni calcolabili resta invariato, perché ogni circuito quantistico si può simulare con tempo sufficiente, mentre per alcuni problemi, e per quanto si sa, muta il costo. L’efficienza di un calcolo, a differenza della calcolabilità, dipende quindi dalla teoria fisica che descrive la macchina.
 
-Le conseguenze di questo fatto sono l’argomento dei moduli che seguono, il primo dei quali riprende dall’interferenza di una sola particella, e costruisce su di essa la nozione di qubit.
+Le conseguenze di questo fatto sono l’argomento dei moduli da 1 a 8, ai quali le due parti seguenti, Algebra e Meccanica, forniscono gli strumenti; il modulo 1 riprende dall’interferenza di una sola particella, e costruisce su di essa la nozione di qubit.
 
 ## Domanda: Il significato di «si riduce a» {#riduzione}
 

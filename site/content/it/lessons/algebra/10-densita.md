@@ -12,9 +12,9 @@ La lezione dimostra che le due situazioni sono descritte dalla stessa matrice, e
 
 Un apparecchio fornisca lo stato $\ket{\psi_j}$ con probabilità $w_j$. La probabilità che una misura dia il risultato associato al proiettore $P$ è la media
 
-$$\sum_j w_j\,\bra{\psi_j}P\ket{\psi_j} = \text{tr}(\rho P), \quad \rho = \sum_j w_j\,\ket{\psi_j}\bra{\psi_j},$$
+$$\sum_j w_j\,\bra{\psi_j}P\ket{\psi_j} = \text{Tr}(\rho P), \quad \rho = \sum_j w_j\,\ket{\psi_j}\bra{\psi_j},$$
 
-dove $\text{tr}$ indica la traccia, la somma degli elementi diagonali, e si è usata l’uguaglianza $\bra{\psi}P\ket{\psi} = \text{tr}(\ket{\psi}\bra{\psi}P)$. Tutte le previsioni dipendono dalla sola matrice $\rho$, detta **matrice densità**. Essa è hermitiana, ha traccia 1, e il numero $\bra{\phi}\rho\ket{\phi}$, che è una probabilità, non è mai negativo. Viceversa, una matrice con queste tre proprietà ha per il teorema spettrale autovalori $\lambda_k$ non negativi e di somma 1, e descrive l’apparecchio che produce i suoi autovettori con quelle frequenze.
+dove $\text{Tr}$ indica la traccia, e si è usata l’uguaglianza $\bra{\psi}P\ket{\psi} = \text{Tr}(\ket{\psi}\bra{\psi}P)$. Tutte le previsioni dipendono dalla sola matrice $\rho$, detta **matrice densità**. Essa è hermitiana, ha traccia 1, e il numero $\bra{\phi}\rho\ket{\phi}$, che è una probabilità, non è mai negativo. Viceversa, una matrice con queste tre proprietà ha per il teorema spettrale autovalori $\lambda_k$ non negativi e di somma 1, e descrive l’apparecchio che produce i suoi autovettori con quelle frequenze.
 
 Se lo stato è uno solo, $\rho = \ket{\psi}\bra{\psi}$ è un proiettore e si dice **puro**; negli altri casi è **misto**. La differenza si riconosce confrontando una sovrapposizione e una miscela con le stesse probabilità:
 
@@ -50,7 +50,7 @@ Tre corde della sfera che si incontrano nello stesso punto interno. In blu la fr
 
 Si consideri un sistema composto nello stato $\ket{\Psi} = \sum_{jk} C_{jk}\ket{jk}$, e si misuri una grandezza $A$ del solo primo sistema. Il valore medio è
 
-$$\bra{\Psi}(A \otimes I)\ket{\Psi} = \text{tr}(\rho_AA), \quad \rho_A = CC^\dagger.$$
+$$\bra{\Psi}(A \otimes I)\ket{\Psi} = \text{Tr}(\rho_AA), \quad \rho_A = CC^\dagger.$$
 
 La matrice $\rho_A$ ha le tre proprietà enunciate sopra, e si chiama matrice densità **ridotta**. Si ottiene dalla matrice complessiva dividendola in blocchi e sostituendo ogni blocco con la sua traccia, operazione detta **traccia parziale**.
 
@@ -109,7 +109,7 @@ Le probabilità sono quelle di prima, le coerenze sono moltiplicate per un fatto
 
 La quantità di incertezza si misura con l’entropia della distribuzione degli autovalori,
 
-$$S(\rho) = -\sum_k \lambda_k\log_2\lambda_k = -\text{tr}(\rho\log_2\rho).$$
+$$S(\rho) = -\sum_k \lambda_k\log_2\lambda_k = -\text{Tr}(\rho\log_2\rho).$$
 
 È zero per gli stati puri, e per un qubit raggiunge al più 1 bit. Von Neumann la ricavò da un argomento termodinamico, mentre il significato per la comunicazione fu trovato nel 1995 da Benjamin Schumacher, in un articolo che introduceva anche la parola qubit: una lunga successione di $N$ segnali, prodotti secondo $\rho$, si può registrare fedelmente in circa $NS(\rho)$ qubit, e in un numero minore è impossibile.
 
@@ -124,7 +124,7 @@ Le matrici densità diagonali sono distribuzioni di probabilità, e la teoria cl
 
 | Distribuzioni | Matrici densità |
 |---|---|
-| probabilità non negative, di somma 1 | autovalori non negativi, di traccia 1 |
+| probabilità non negative, di somma 1 | autovalori non negativi, traccia uguale a 1 |
 | distribuzione marginale | traccia parziale |
 | matrice stocastica | $\rho \mapsto \sum_k M_k\rho M_k^\dagger$ |
 | entropia di Shannon | entropia di von Neumann |
@@ -132,7 +132,7 @@ Le matrici densità diagonali sono distribuzioni di probabilità, e la teoria cl
 
 La trasformazione della terza riga è quella delle misure generali della lezione 9 di Meccanica, sommata sui risultati, e descrive anche i disturbi. Si può costruire l’intera teoria del calcolo quantistico con questi oggetti, e Dorit Aharonov, Alexei Kitaev e Noam Nisan dimostrarono nel 1998 che i circuiti così generalizzati hanno la stessa potenza di quelli unitari: gli stati misti e le operazioni irreversibili si riproducono aggiungendo qubit che poi si ignorano.
 
-Il risultato vale per qubit iniziali in uno stato noto. Emanuel Knill e Raymond Laflamme studiarono nello stesso anno una macchina con un solo qubit in uno stato noto e tutti gli altri nello stato completamente misto, che da soli non contengono informazione. In presenza di oracoli essa è meno potente di un calcolatore quantistico ordinario, e tuttavia stima la traccia di una matrice unitaria di ordine $2^n$, divisa per $2^n$, un compito per il quale non si conoscono metodi classici efficienti. Il problema lasciato aperto alla fine della lezione sullo spin riceve così una risposta parziale: uno stato quasi del tutto disordinato può ancora servire al calcolo, per quanto l’entanglement presente sia molto ridotto.
+Il risultato vale per qubit iniziali in uno stato noto. Emanuel Knill e Raymond Laflamme studiarono nello stesso anno una macchina con un solo qubit in uno stato noto e tutti gli altri nello stato completamente misto, che da soli non contengono informazione. In presenza di oracoli essa è meno potente di un calcolatore quantistico ordinario, e tuttavia stima la traccia di una matrice unitaria di ordine $2^n$, divisa per $2^n$, un compito per il quale non si conoscono metodi classici efficienti. Il risultato risponde in parte alla questione, esposta alla fine della lezione 10 di Meccanica, di quale risorsa sia responsabile del vantaggio quantistico: uno stato quasi del tutto disordinato può ancora servire al calcolo, per quanto l’entanglement presente sia molto ridotto.
 
 ## Problema: Due preparazioni di uno stesso stato {#due_preparazioni}
 
@@ -157,7 +157,7 @@ Due persone possiedono ciascuna una parte di un sistema composto. Si dimostri ch
 ```svolgimento
 Un’operazione della seconda persona è descritta da operatori $I \otimes M_k$, con $\sum_k M_k^\dagger M_k = I$. Se gli esiti non vengono comunicati la matrice complessiva diventa $\rho' = \sum_k (I \otimes M_k)\,\rho\,(I \otimes M_k^\dagger)$. Per ogni grandezza $A$ della prima, spostando un fattore dentro la traccia,
 
-$$\text{tr}\left(\rho'(A \otimes I)\right) = \text{tr}\left(\rho\,\sum_k (I \otimes M_k^\dagger)(A \otimes I)(I \otimes M_k)\right) = \text{tr}\left(\rho\,(A \otimes I)\right).$$
+$$\text{Tr}\left(\rho'(A \otimes I)\right) = \text{Tr}\left(\rho\,\sum_k (I \otimes M_k^\dagger)(A \otimes I)(I \otimes M_k)\right) = \text{Tr}\left(\rho\,(A \otimes I)\right).$$
 
 Nel secondo passaggio si è usato il fatto che operatori su parti distinte commutano, così che i fattori $M_k^\dagger M_k$ si riuniscono e danno l’identità. I valori medi di tutte le grandezze della prima persona sono invariati, e con essi $\rho_A$.
 
@@ -173,7 +173,7 @@ Un qubit è stato preparato, con uguale probabilità, nello stato $\rho_0$ o nel
 ```svolgimento
 La misura è descritta da due operatori non negativi $E_0$ ed $E_1 = I - E_0$. La probabilità di rispondere correttamente è
 
-$$p = \frac{1}{2}\,\text{tr}(\rho_0E_0) + \frac{1}{2}\,\text{tr}(\rho_1E_1) = \frac{1}{2} + \frac{1}{2}\,\text{tr}\left((\rho_0 - \rho_1)E_0\right).$$
+$$p = \frac{1}{2}\,\text{Tr}(\rho_0E_0) + \frac{1}{2}\,\text{Tr}(\rho_1E_1) = \frac{1}{2} + \frac{1}{2}\,\text{Tr}\left((\rho_0 - \rho_1)E_0\right).$$
 
 La traccia è massima quando $E_0$ è il proiettore sugli autovettori di $\rho_0 - \rho_1$ con autovalore positivo, e vale allora la somma di quegli autovalori. Per un qubit la (4) della lezione dà $\rho_0 - \rho_1 = \frac{1}{2}(\mathbf{r}_0 - \mathbf{r}_1) \cdot \boldsymbol{\sigma}$, i cui autovalori sono $\pm\frac{1}{2}|\mathbf{r}_0 - \mathbf{r}_1|$. Quindi
 
@@ -181,7 +181,7 @@ $$p = \frac{1}{2}\left(1 + \frac{|\mathbf{r}_0 - \mathbf{r}_1|}{2}\right).$$
 
 Il risultato generale è di Carl Helstrom. La misura migliore si esegue lungo la direzione che unisce i due punti.
 
-Per $\ket{0}$ e $\ket{+}$ i vettori sono perpendicolari, la distanza è $\sqrt{2}$ e $p = 0{,}854$: è il valore riportato senza dimostrazione nella lezione 9 di Meccanica, dove l’angolo fra i due vettori è di 45 gradi. Per due stati con la stessa matrice densità la distanza è zero, e la probabilità di riconoscerli non supera quella di una risposta data a caso.
+Per $\ket{0}$ e $\ket{+}$ i vettori sono perpendicolari, la distanza è $\sqrt{2}$ e $p = 0{,}854$: lo stesso valore comparirà nella lezione 9 di Meccanica, espresso mediante l’angolo fra i due vettori di stato, che è di 45 gradi. Per due stati con la stessa matrice densità la distanza è zero, e la probabilità di riconoscerli non supera quella di una risposta data a caso.
 
 Per i nuclei $|\mathbf{r}| = 10^{-5}$, i punti distano $2 \cdot 10^{-5}$ e $p = 0{,}500005$. Un singolo nucleo non dà quasi informazione. Un campione ne contiene però un numero enorme, e lo scarto della somma da quella di un sistema disordinato cresce come il loro numero, mentre le fluttuazioni crescono come la radice: con $10^{18}$ nuclei il primo supera le seconde di diecimila volte, e il segnale si osserva facilmente.
 ```

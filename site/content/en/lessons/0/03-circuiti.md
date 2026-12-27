@@ -24,7 +24,7 @@ Unlike a Turing machine, a circuit handles inputs of one length only, so that an
 
 ## The physical cost of information {#landauer}
 
-The AND and OR gates do not allow one to go back from the output to the inputs: when an AND returns 0, the inputs could have been three. In 1961 Rolf Landauer, a researcher at IBM, connected this logical property with thermodynamics. The erasure of a bit takes a system from two possible states to one and reduces its entropy by $k \ln 2$; since the total entropy cannot decrease, the environment must receive at least as much, in the form of a quantity of heat
+The AND and OR gates do not allow one to go back from the output to the inputs: when an AND returns 0, three pairs of inputs are possible. In 1961 Rolf Landauer, a researcher at IBM, connected this logical property with thermodynamics. The erasure of a bit takes a system from two possible states to one and reduces its entropy by $k \ln 2$; since the total entropy cannot decrease, the environment must receive at least as much, in the form of a quantity of heat
 
 $$Q \geq k T \ln 2,$$
 

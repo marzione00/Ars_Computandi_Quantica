@@ -160,7 +160,7 @@ $$U(t) = e^{-iJtF/2\hbar} = \cos\frac{Jt}{2\hbar}\,I - i\,\sin\frac{Jt}{2\hbar}\
 
 Partendo da $\ket{01}$ si trova $\cos\frac{Jt}{2\hbar}\ket{01} - i\sin\frac{Jt}{2\hbar}\ket{10}$. Dopo il tempo $\pi\hbar/J$ i due qubit si sono scambiati; dopo la metà di quel tempo le due ampiezze hanno lo stesso modulo, il determinante ha modulo 1/2 e l’entanglement è massimo. L’operazione si chiama radice dello scambio.
 
-Daniel Loss e David DiVincenzo ne fecero nel 1998 la porta fondamentale di un calcolatore con gli spin di elettroni racchiusi in punti quantici, dove $J$ si regola abbassando la barriera fra due buche vicine. Nel 2005 un gruppo di Harvard eseguì lo scambio in 180 picosecondi, un valore che corrisponde a $J = \pi\hbar/t$, circa 11,5 microelettronvolt.
+Daniel Loss e David DiVincenzo ne fecero nel 1998 la porta fondamentale di un calcolatore con gli spin di elettroni racchiusi in punti quantici, dove $J$ si regola abbassando la barriera fra due buche vicine. Nel 2005 un gruppo di Harvard eseguì la radice dello scambio in 180 picosecondi, un valore che corrisponde a $J = \pi\hbar/2t$, circa 5,7 microelettronvolt.
 ```
 
 ## Problema: Il prodotto più vicino {#piu_vicino}

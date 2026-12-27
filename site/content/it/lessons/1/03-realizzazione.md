@@ -69,13 +69,13 @@ I piani di un refrigeratore a diluizione. Le temperature sono indicative, e vari
 | Fotoni | polarizzazione o cammino | elementi ottici | trasmissione a distanza | interazione debole fra fotoni, perdite |
 | Spin in semiconduttori | orientazione dello spin di un elettrone | campi elettrici e magnetici | dimensioni ridotte | uniformità dei dispositivi |
 
-La varietà delle soluzioni indica che nessuna tecnologia ha finora prevalso, e il modello a circuiti adottato in questo corso è comune a tutte, benché ciascuna disponga di un proprio insieme di porte elementari nel quale il programma deve essere tradotto.
+La varietà delle soluzioni indica che nessuna tecnologia ha finora prevalso, e il modello a circuiti adottato in questo libro è comune a tutte, benché ciascuna disponga di un proprio insieme di porte elementari nel quale il programma deve essere tradotto.
 
 ## Il corrispettivo classico {#classico}
 
 Un bit di un calcolatore elettronico è rappresentato da una grandezza macroscopica, la carica o la tensione di un nodo, alla quale contribuisce un gran numero di elettroni. Ogni porta riceve in ingresso un segnale imperfetto e ne restituisce uno ripristinato, riportandolo al valore nominale più vicino, e gli errori non si accumulano. John von Neumann, nelle lezioni tenute nel 1952, dimostrò inoltre che un calcolo affidabile si può ottenere da componenti che sbagliano con una probabilità sufficientemente piccola, replicando i segnali e decidendo a maggioranza.
 
-Nessuno dei due rimedi si trasferisce direttamente ai qubit, perché il ripristino richiede di conoscere il segnale, e la lettura di un qubit ne distrugge la sovrapposizione, mentre la replica è vietata dal teorema che verrà dimostrato nel modulo 7, secondo il quale uno stato quantistico ignoto non può essere copiato. La scoperta, avvenuta fra il 1995 e il 1997, che la correzione degli errori è nondimeno possibile anche per gli stati quantistici, purché la probabilità di errore di ciascuna porta sia inferiore a una soglia, ha trasformato la costruzione di un calcolatore quantistico in un problema di ingegneria.
+Nessuno dei due rimedi si trasferisce direttamente ai qubit, perché il ripristino richiede di conoscere il segnale, e la lettura di un qubit ne distrugge la sovrapposizione, mentre la replica è vietata dal teorema che verrà dimostrato nel modulo 7, secondo il quale uno stato quantistico ignoto non può essere copiato. La scoperta, avvenuta fra il 1995 e il 1998, che la correzione degli errori è nondimeno possibile anche per gli stati quantistici, purché la probabilità di errore di ciascuna porta sia inferiore a una soglia, ha trasformato la costruzione di un calcolatore quantistico in un problema di ingegneria.
 
 ## Esercizio: Un impulso parziale {#impulso}
 

@@ -126,7 +126,7 @@ Poiché l’esperimento, per ipotesi, non può decidere, restano i criteri che l
 
 Uno strumentalista ne conclude che la domanda è priva di oggetto. Un realista osserva che il caso è comune, poiché l’esperienza sottodetermina sempre la teoria, e che non per questo si rinuncia a chiedere come sia fatto il mondo.
 
-La seconda affermazione dello strumentalista trova un’obiezione nella storia della disciplina, poiché l’interesse per la teoria di Bohm condusse Bell alla propria disuguaglianza, e quello per Everett condusse Deutsch al calcolatore universale. Interpretazioni equivalenti nelle previsioni possono dunque suggerire ricerche diverse.
+L’opinione dello strumentalista, per il quale la domanda è priva di oggetto, trova un’obiezione nella storia della disciplina, poiché l’interesse per la teoria di Bohm condusse Bell alla propria disuguaglianza, e quello per Everett condusse Deutsch al calcolatore universale. Interpretazioni equivalenti nelle previsioni possono dunque suggerire ricerche diverse.
 ```
 
 ## Domanda: La decoerenza basta? {#decoerenza_basta}
@@ -134,7 +134,7 @@ La seconda affermazione dello strumentalista trova un’obiezione nella storia d
 Si spieghi perché la decoerenza venga considerata da alcuni la soluzione del problema della misura, e quale obiezione le si rivolga.
 
 ```risposta
-La decoerenza rende conto in primo luogo del fatto che l’interferenza fra stati macroscopicamente diversi non si osserva, perché l’ambiente ne registra la differenza in tempi brevissimi, e in secondo luogo del fatto che gli stati che resistono a questa registrazione sono quelli che ci appaiono classici, con posizioni definite. Per chi si limiti al qubit e all’apparecchio, la matrice densità che ne risulta è identica a quella di una mescolanza di esiti, ciascuno con la propria probabilità.
+La decoerenza rende conto in primo luogo del fatto che l’interferenza fra stati macroscopicamente diversi non si osserva, perché l’ambiente ne registra la differenza in tempi brevissimi, e in secondo luogo del fatto che gli stati che resistono a questa registrazione sono quelli che ci appaiono classici, con posizioni definite. Per chi si limiti al qubit e all’apparecchio, la matrice densità che ne risulta, definita nella lezione 10 di Algebra, è identica a quella di una mescolanza di esiti, ciascuno con la propria probabilità.
 
 Dall’identità delle due matrici non segue però che esse ammettano la stessa interpretazione. Una mescolanza ordinaria descrive un sistema che si trova in uno degli stati, ignoto; la matrice ottenuta trascurando l’ambiente descrive una parte di un insieme che contiene ancora tutti i termini. Il passaggio da un termine e l’altro a un termine oppure l’altro richiede un’ipotesi ulteriore.
 

@@ -38,7 +38,7 @@ Al di sopra della macchina di Turing la gerarchia si arresta, perché gli arricc
 
 ## Scelta e caso {#nondeterminismo}
 
-Due estensioni della macchina di Turing preparano il confronto con il calcolo quantistico. La prima si deve a Michael Rabin e Dana Scott, che nel 1959 introdussero le macchine **non deterministiche**, nelle quali una stessa configurazione può avere più successori, e stabilirono che una parola è accettata quando almeno uno dei cammini possibili conduce all’accettazione. Una macchina di Turing deterministica può simularle esaminando i cammini uno dopo l’altro, ma il loro numero cresce in generale in modo esponenziale con la lunghezza del calcolo.
+Due estensioni della macchina di Turing preparano il confronto con il calcolo quantistico. La prima ha origine in un lavoro del 1959, nel quale Michael Rabin e Dana Scott definirono gli automi finiti **non deterministici**; trasferita alla macchina di Turing, essa ammette che una stessa configurazione abbia più successori, e stabilisce che una parola è accettata quando almeno uno dei cammini possibili conduce all’accettazione. Una macchina deterministica può simulare quella così estesa esaminando i cammini uno dopo l’altro, ma il loro numero cresce in generale in modo esponenziale con la lunghezza del calcolo.
 
 Una macchina **probabilistica** ammette anch’essa più successori, a ciascuno dei quali è però assegnata una probabilità. La distribuzione delle configurazioni è un vettore $p$ di numeri non negativi con somma 1, e un passo del calcolo lo trasforma mediante una matrice $S$ le cui colonne hanno somma 1:
 

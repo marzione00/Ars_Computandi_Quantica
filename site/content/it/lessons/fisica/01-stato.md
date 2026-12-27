@@ -20,7 +20,7 @@ Fra il Settecento e l’Ottocento la meccanica assunse una forma indipendente da
 
 $$\frac{dq}{dt} = \frac{\partial H}{\partial p}, \quad \frac{dp}{dt} = -\frac{\partial H}{\partial q}.$$
 
-Le due equazioni sono di primo ordine, e assegnano a ogni coppia $(q, p)$ la variazione istantanea della coppia stessa. Hamilton vi giunse sviluppando un’analogia fra la traiettoria di un corpo e il percorso di un raggio di luce, che la lezione successiva chiarirà e che Erwin Schrödinger avrebbe ripreso nel 1926. Dalla funzione $H$ discende l’operatore hamiltoniano, che nella teoria quantistica ne prende il posto e dal quale dipende l’evoluzione di ogni qubit descritto in questo libro.
+Le due equazioni sono di primo ordine, e assegnano a ogni coppia $(q, p)$ la variazione istantanea della coppia stessa. Hamilton vi giunse sviluppando un’analogia fra la traiettoria di un corpo e il percorso di un raggio di luce, che Erwin Schrödinger avrebbe ripreso nel 1926 e alla quale è dedicata la lezione 3 di Meccanica. Dalla funzione $H$ discende l’operatore hamiltoniano, che nella teoria quantistica ne prende il posto e dal quale dipende l’evoluzione di ogni qubit descritto in questo libro.
 
 ## Lo spazio delle fasi {#fasi}
 

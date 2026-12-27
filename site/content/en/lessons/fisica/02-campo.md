@@ -18,7 +18,7 @@ $$I = 2 I_0\,(1 + \cos\varphi).$$
 Two waves of equal amplitude and their sum. The intensity is proportional to the square of the amplitude.
 ```
 
-The intensity given by (1) varies between $4I_0$ and zero, and the second value distinguishes waves from corpuscles, because by adding light to light one can obtain darkness. No sum of corpuscles, counted in positive numbers, produces the same effect, unless one attributes to them an interaction devised for the purpose. The term $\cos\varphi$ is called **interference**, and the reader will meet it again in module 1, where $\varphi$ will be the difference of phase between the two paths of a single particle.
+The intensity given by (1) varies between $4I_0$ and zero, and the second value distinguishes waves from corpuscles, since two superposed beams can cancel at a point that either of them alone would illuminate. No sum of corpuscles, counted in positive numbers, produces the same effect, unless one attributes to them an interaction devised for the purpose. The term $\cos\varphi$ is called **interference**, and the reader will meet it again in module 1, where $\varphi$ will be the difference of phase between the two paths of a single particle.
 
 ## The spot at the centre of the shadow {#macchia}
 
@@ -60,7 +60,7 @@ In 1989 John Worrall examined this type of transition in connection with the deb
 
 ## The number of amplitudes {#gradi}
 
-The state of a particle is composed of six numbers, that of a field of infinitely many, one or more for every point. In a bounded volume the field can however be decomposed into elementary oscillations, the **modes**, each with a frequency of its own, and the state is reduced to the list of their amplitudes. The operation is the one that module 5 carries out with the Fourier transform.
+The state of a particle is composed of six numbers, that of a field of infinitely many, one or more for every point. In a bounded volume the field can however be decomposed into elementary oscillations, the **modes**, each with a frequency of its own, and the state is reduced to the list of their amplitudes. The operation is the Fourier transform, set out in lesson 4 of Algebra, which module 5 will carry out on a register of qubits.
 
 The superposition of classical waves and that of quantum states follow the same linear algebra, and this circumstance has led to the question whether an optical computer, which adds classical waves, has the capabilities of a quantum one. To answer it one must count the amplitudes.
 

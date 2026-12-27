@@ -20,7 +20,7 @@ Between the eighteenth and the nineteenth century mechanics took a form independ
 
 $$\frac{dq}{dt} = \frac{\partial H}{\partial p}, \quad \frac{dp}{dt} = -\frac{\partial H}{\partial q}.$$
 
-The two equations are of first order, and assign to each pair $(q, p)$ the instantaneous change of the pair itself. Hamilton arrived at them by developing an analogy between the trajectory of a body and the path of a ray of light, which the next lesson will clarify and which Erwin Schrödinger would take up again in 1926. From the function $H$ derives the Hamiltonian operator, which takes its place in the quantum theory and on which the evolution of every qubit described in this book depends.
+The two equations are of first order, and assign to each pair $(q, p)$ the instantaneous change of the pair itself. Hamilton arrived at them by developing an analogy between the trajectory of a body and the path of a ray of light, which Erwin Schrödinger would take up again in 1926 and to which lesson 3 of Mechanics is devoted. From the function $H$ derives the Hamiltonian operator, which takes its place in the quantum theory and on which the evolution of every qubit described in this book depends.
 
 ## Phase space {#fasi}
 

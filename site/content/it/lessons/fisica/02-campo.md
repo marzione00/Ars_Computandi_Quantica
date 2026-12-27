@@ -18,7 +18,7 @@ $$I = 2 I_0\,(1 + \cos\varphi).$$
 Due onde di uguale ampiezza e la loro somma. L’intensità è proporzionale al quadrato dell’ampiezza.
 ```
 
-L’intensità data dalla (1) varia fra $4I_0$ e zero, e il secondo valore distingue le onde dai corpuscoli, perché aggiungendo luce a luce si può ottenere oscurità. Nessuna somma di corpuscoli, contati in numero positivo, produce lo stesso effetto, a meno di attribuire loro un’interazione costruita allo scopo. Il termine $\cos\varphi$ si chiama **interferenza**, e il lettore lo ritroverà nel modulo 1, dove $\varphi$ sarà la differenza di fase fra i due cammini di una sola particella.
+L’intensità data dalla (1) varia fra $4I_0$ e zero, e il secondo valore distingue le onde dai corpuscoli, poiché due fasci sovrapposti possono annullarsi in un punto che ciascuno dei due, da solo, illuminerebbe. Nessuna somma di corpuscoli, contati in numero positivo, produce lo stesso effetto, a meno di attribuire loro un’interazione costruita allo scopo. Il termine $\cos\varphi$ si chiama **interferenza**, e il lettore lo ritroverà nel modulo 1, dove $\varphi$ sarà la differenza di fase fra i due cammini di una sola particella.
 
 ## La macchia al centro dell’ombra {#macchia}
 
@@ -60,7 +60,7 @@ John Worrall ha esaminato nel 1989 questo tipo di transizione a proposito del di
 
 ## Il numero delle ampiezze {#gradi}
 
-Lo stato di una particella è composto di sei numeri, quello di un campo di infiniti, uno o più per ogni punto. In un volume limitato il campo si può tuttavia scomporre in oscillazioni elementari, i **modi**, ciascuna con una propria frequenza, e lo stato si riduce all’elenco delle ampiezze. L’operazione è quella che il modulo 5 esegue con la trasformata di Fourier.
+Lo stato di una particella è composto di sei numeri, quello di un campo di infiniti, uno o più per ogni punto. In un volume limitato il campo si può tuttavia scomporre in oscillazioni elementari, i **modi**, ciascuna con una propria frequenza, e lo stato si riduce all’elenco delle ampiezze. L’operazione è la trasformata di Fourier, esposta nella lezione 4 di Algebra, che il modulo 5 eseguirà su un registro di qubit.
 
 La sovrapposizione di onde classiche e quella di stati quantistici seguono la stessa algebra lineare, e questa circostanza ha indotto a chiedersi se un calcolatore ottico, che sommi onde classiche, possieda le capacità di uno quantistico. Per rispondere occorre contare le ampiezze.
 

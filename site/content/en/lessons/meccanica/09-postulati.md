@@ -132,7 +132,7 @@ With the same statements, suitably modified, a probabilistic machine is describe
 
 Scott Aaronson asked in 2004 what would happen with other exponents. If one requires that the sum of the powers $p$ of the moduli be preserved, with $p$ different from 1 and from 2, the only linear transformations admitted permute the components and change their phase. The theory that results contains no interference, and the third exercise proves this in one case. Other modifications too would have consequences difficult to accept: Daniel Abrams and Seth Lloyd showed in 1998 that a non-linear evolution, however weak, would in almost all cases make it possible to solve NP-complete problems in polynomial time. Aaronson proved that the same would happen, for a still wider class, if (2) contained an exponent different from 2, or if the result of a measurement could be chosen instead of being entrusted to chance.
 
-These results do not prove that the postulates are true, a task that belongs to experiment. They show that the class BQP, introduced in module 4, is linked to their exact form, and that whoever proposes to correct them must accept machines much more powerful than those which are today held possible.
+These results do not prove that the postulates are true, a task that belongs to experiment. They show that the class BQP, which module 4 will introduce, is linked to their exact form, and that whoever proposes to correct them must accept machines much more powerful than those which are today held possible.
 
 ## Problem: Distinguishing without errors {#senza_errori}
 
@@ -153,7 +153,7 @@ $$P = \frac{\sin^2\theta}{1 + \cos\theta} = 1 - \cos\theta = 1 - |\braket{\phi_0
 
 It is the best value, found between 1987 and 1988 by Igor Ivanovic, Dennis Dieks and Asher Peres. For the states $\ket{0}$ and $\ket{+}$ it is $1 - 1/\sqrt{2}$, about 0.293.
 
-With an ordinary measurement with two results, chosen in the basis of the eigenvectors of one of the two states at random, one obtains a certain answer with probability $\frac{1}{2}\sin^2\theta$, that is 0.25 in the same example. It is what happens in quantum cryptography, in module 7, when the receiver reads a digit in a basis chosen at random. The measurement that errs as little as possible, but that sometimes errs, guesses instead with probability $\frac{1}{2}(1 + \sin\theta)$, 0.854. Which of the three measurements is preferable depends on the cost attributed to an error and on that attributed to the absence of an answer.
+With an ordinary measurement with two results, chosen in the basis of the eigenvectors of one of the two states at random, one obtains a certain answer with probability $\frac{1}{2}\sin^2\theta$, that is 0.25 in the same example. It is what happens in quantum cryptography, in module 7, when the receiver reads a digit in a basis chosen at random. The measurement that errs as little as possible, but that sometimes errs, guesses instead with probability $\frac{1}{2}(1 + \sin\theta)$, 0.854, according to the formula proved in an exercise of lesson 10 of Algebra. Which of the three measurements is preferable depends on the cost attributed to an error and on that attributed to the absence of an answer.
 ```
 
 ## Problem: Watching over a passage {#sorvegliare}
@@ -169,7 +169,7 @@ $$p_0 = \frac{1}{2}\left(1 + \cos^n\frac{\pi}{n}\right).$$
 
 For $n = 1$ it is zero, for $n = 2$ it is 1/2, for $n = 16$ it is 0.866, and it tends to 1 as in the preceding case. The difference with respect to (4) is small when $n$ is large, because two passages are much less probable than none.
 
-Although nobody reads the intermediate outcomes, the evolution is slowed down, because it is sufficient that the result be recorded by another system, a process that lesson 4 of module 1 will call decoherence.
+Although nobody reads the intermediate outcomes, the evolution is slowed down, because it is sufficient that the result be recorded by another system, by the process of decoherence described in lesson 10 of Algebra.
 ```
 
 ## Problem: Preserving another sum {#altra_somma}

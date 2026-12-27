@@ -32,7 +32,7 @@ At a fixed end, placed at $x = 0$, the displacement must always be zero. Solutio
 
 $$g(s) = -f(-s).$$
 
-The reflected wave has the form of the incident one, inverted both in the direction of propagation and in sign. The inversion of the sign is equivalent to a phase shift of half a turn, which the lessons on the barrier will find again for quantum amplitudes.
+The reflected wave has the form of the incident one, inverted both in the direction of propagation and in sign. The inversion of the sign is equivalent to a phase shift of half a turn, and an analogous shift will be met in lesson 6, when a quantum amplitude is reflected by a potential step.
 
 ```figura nome=viaggio
 A pulse that travels along a string and is reflected at the fixed end. The form is computed with (3) and (4).

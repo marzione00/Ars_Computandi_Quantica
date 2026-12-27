@@ -435,7 +435,7 @@ Il percorso di uno stato sulla sfera, ottenuto con un numero crescente di passi.
 rinvii: algebra/09-tensori#schmidt | algebra/09-tensori#pochi_termini
 vedi: tensore | entanglement | traccia-parziale
 
-Scrittura di uno stato di due sistemi come somma $\sum_k s_k\ket{u_k}\ket{v_k}$, nella quale i vettori di ciascun sistema sono ortonormali e i coefficienti positivi. Il numero dei termini si chiama rango di Schmidt: vale 1 se e soltanto se lo stato è un prodotto, e misura quanti numeri occorrano per rappresentarlo. Nessuna operazione unitaria eseguita separatamente sui due sistemi modifica i coefficienti.
+Scrittura di uno stato di due sistemi come somma $\sum_k s_k\ket{u_k}\ket{w_k}$, nella quale i vettori di ciascun sistema sono ortonormali e i coefficienti positivi. Il numero dei termini si chiama rango di Schmidt: vale 1 se e soltanto se lo stato è un prodotto, e misura quanti numeri occorrano per rappresentarlo. Nessuna operazione unitaria eseguita separatamente sui due sistemi modifica i coefficienti.
 
 ```figura nome=schmidt momento=2
 I coefficienti di uno stato di due qubit in basi che ruotano: a 31,7 gradi ne restano due.
@@ -445,7 +445,7 @@ I coefficienti di uno stato di due qubit in basi che ruotano: a 31,7 gradi ne re
 rinvii: algebra/09-tensori#pochi_termini | algebra/09-tensori#classico
 vedi: schmidt | gottesman-knill | vantaggio
 
-Rappresentazione di uno stato di molti qubit disposti in fila mediante una matrice per ciascun posto e per ciascun valore. Se il rango di Schmidt di ogni taglio non supera $D$, il numero dei dati cresce come $nD^2$ e non come $2^n$, e un calcolatore classico può seguire l’evoluzione. Gli stati con molto entanglement richiedono matrici di ordine esponenziale, e sfuggono a questo metodo.
+Rappresentazione di uno stato di molti qubit disposti in fila mediante una matrice per ciascun posto e per ciascun valore. Se il rango di Schmidt di ogni taglio non supera $\chi$, il numero dei dati cresce come $n\chi^2$ e non come $2^n$, e un calcolatore classico può seguire l’evoluzione. Gli stati con molto entanglement richiedono matrici di ordine esponenziale, e sfuggono a questo metodo.
 
 ```figura nome=catena momento=3
 Otto qubit in fila e il rango di Schmidt di ciascun taglio.
@@ -973,7 +973,7 @@ La preparazione di una coppia di Bell: dopo la CNOT restano i soli termini 00 e 
 rinvii: 2/05-tensore#bell | 2/05-tensore#classico
 vedi: entanglement | stati-di-bell
 
-Limite soddisfatto da ogni teoria nella quale i risultati delle misure siano determinati in anticipo da informazioni locali. Nella versione di Clauser, Horne, Shimony e Holt la somma di quattro valori medi non può superare 2, mentre una coppia di Bell raggiunge $2\sqrt{2}$. Gli esperimenti hanno confermato il valore quantistico. In un gioco fra due persone che non comunicano la disuguaglianza corrisponde a un vantaggio quantistico dimostrato senza ipotesi di complessità.
+Limite soddisfatto da ogni teoria nella quale i risultati delle misure dipendano soltanto da circostanze locali, indipendenti dalla scelta delle misure. Nella versione di Clauser, Horne, Shimony e Holt la somma di quattro valori medi non può superare 2, mentre una coppia di Bell raggiunge $2\sqrt{2}$. Gli esperimenti hanno confermato il valore quantistico. In un gioco fra due persone che non comunicano la disuguaglianza corrisponde a un vantaggio quantistico dimostrato senza ipotesi di complessità.
 
 ```figura nome=disuguaglianza momento=2
 I quattro termini e la loro somma, che nella coppia di Bell supera il limite classico.

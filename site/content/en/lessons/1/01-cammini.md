@@ -5,7 +5,7 @@ simbolo: fenditure
 slide: 96
 fonti: M. Planck, Zur Theorie des Gesetzes der Energieverteilung im Normalspectrum, 1900 | M. Born, Zur Quantenmechanik der Stoßvorgänge, 1926 | C. Davisson, L. H. Germer, Diffraction of Electrons by a Crystal of Nickel, 1927 | P. G. Merli, G. F. Missiroli, G. Pozzi, On the Statistical Aspect of Electron Interference Phenomena, 1976 | Mermin, §1.6 | Haroche, Raimond, §2.2
 ---
-Quantum computation combines possibilities according to a rule different from that of classical probability theory, which experiments imposed on physics long before anyone imagined using it in computation. This lesson retraces its origin and applies it to the simplest case, that of a system that can follow two paths, to which all the algorithms of the course will later be traced back.
+Quantum computation combines possibilities according to a rule different from that of classical probability theory, which experiments imposed on physics long before anyone imagined using it in computation. This lesson retraces its origin and applies it to the simplest case, that of a system that can follow two paths, to which all the algorithms of the book will later be traced back.
 
 ## From quanta to waves of probability {#storia}
 

@@ -38,7 +38,7 @@ Above the Turing machine the hierarchy stops, because the enrichments that have 
 
 ## Choice and chance {#nondeterminismo}
 
-Two extensions of the Turing machine prepare the comparison with quantum computation. The first is due to Michael Rabin and Dana Scott, who in 1959 introduced **nondeterministic** machines, in which one and the same configuration can have several successors, and established that a word is accepted when at least one of the possible paths leads to acceptance. A deterministic Turing machine can simulate them by examining the paths one after the other, but their number generally grows exponentially with the length of the computation.
+Two extensions of the Turing machine prepare the comparison with quantum computation. The first originates in a paper of 1959, in which Michael Rabin and Dana Scott defined **nondeterministic** finite automata; transferred to the Turing machine, it allows one and the same configuration to have several successors, and establishes that a word is accepted when at least one of the possible paths leads to acceptance. A deterministic machine can simulate the one thus extended by examining the paths one after the other, but their number generally grows exponentially with the length of the computation.
 
 A **probabilistic** machine also allows several successors, each of which is however assigned a probability. The distribution of the configurations is a vector $p$ of non-negative numbers with sum 1, and a step of the computation transforms it by means of a matrix $S$ whose columns have sum 1:
 

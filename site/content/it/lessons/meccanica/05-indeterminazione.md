@@ -130,7 +130,7 @@ La disuguaglianza ha un corrispettivo discreto, utile nell’elaborazione dei se
 
 $$N_f\,N_{\hat{f}} \geq N.$$
 
-Un segnale con pochi valori diversi da zero ha perciò una trasformata estesa, e se una parte della trasformata va perduta è spesso possibile ricostruirla, perché due segnali con pochi valori differiscono per un segnale che ne ha ancora pochi. L’uguaglianza vale per le successioni periodiche uguali a zero tranne che in un punto per periodo. Sono gli stati che l’algoritmo di Shor produce, e la (10) spiega perché la loro trasformata sia concentrata in un numero di punti uguale al periodo.
+Un segnale con pochi valori diversi da zero ha perciò una trasformata estesa, e se una parte della trasformata va perduta è spesso possibile ricostruirla, perché due segnali con pochi valori differiscono per un segnale che ne ha ancora pochi. L’uguaglianza vale per le successioni periodiche uguali a zero tranne che in un punto per periodo. Di questo tipo sono gli stati che l’algoritmo di Shor produce, la cui trasformata è perciò concentrata in un numero di punti uguale al periodo.
 
 ## Problema: La migliore localizzazione {#localizzazione}
 

@@ -15,7 +15,7 @@ $$a^r \equiv 1 \pmod{N}$$
 
 is called the **order** of $a$ modulo $N$, and it is the period of the function $f(x) = a^x \bmod N$. For $a = 2$ and $N = 15$ the remainders are 1, 2, 4, 8, 1, 2, 4, 8, and the order is 4.
 
-When $N$ has hundreds of digits the order is comparable in size with $N$, and calculating the powers one after another up to the repetition is impracticable. The value of the function at a single point is instead obtained quickly, even for an enormous $x$, by means of successive squares: one calculates $a$, $a^2$, $a^4$, $a^8$, and multiplies together those that correspond to the digits 1 of $x$. The number of multiplications is at most twice the number of binary digits of $x$.
+When $N$ has hundreds of digits the order is in general comparable in size with $N$ itself, and calculating the powers one after another up to the repetition is impracticable. The value of the function at a single point is instead obtained quickly, even for an enormous $x$, by means of successive squares: one calculates $a$, $a^2$, $a^4$, $a^8$, and multiplies together those that correspond to the digits 1 of $x$. The number of multiplications is at most twice the number of binary digits of $x$.
 
 ## The scheme of the algorithm {#schema}
 
@@ -124,7 +124,7 @@ The example is favourable in two respects, since the period divides $Q$ and the 
 
 ## The classical counterpart {#classico}
 
-The best general procedure for finding a period by consulting the function as a closed box looks for a collision, and requires a number of evaluations of the order of $\sqrt{r}$: with numbers of 600 digits it is out of the question. Shor’s problem differs from Simon’s, however, in one essential respect, because the function $a^x \bmod N$ is given by a formula, and a classical algorithm can exploit its structure. The quantum advantage is therefore not proved: it rests on the absence of an efficient classical procedure, sought without success ever since the question acquired practical importance, and on the equivalence, which the fourth lesson will present, between the determination of the order and factoring.
+The best general procedure for finding a period by consulting the function as a closed box looks for a collision, and requires a number of evaluations of the order of $\sqrt{r}$: with numbers of 600 digits it is out of the question. Shor’s problem differs from Simon’s, however, in one essential respect, because the function $a^x \bmod N$ is given by a formula, and a classical algorithm can exploit its structure. The quantum advantage is therefore not proved: it rests on the absence of an efficient classical procedure, sought without success ever since the question acquired practical importance, and from which, by the reduction that the fourth lesson will present, a fast method of factoring would also be obtained.
 
 ## Exercise: The period of base 4 {#base_4}
 

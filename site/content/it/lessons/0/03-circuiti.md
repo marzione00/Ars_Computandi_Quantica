@@ -24,7 +24,7 @@ A differenza di una macchina di Turing, un circuito tratta ingressi di una sola 
 
 ## Il costo fisico dell’informazione {#landauer}
 
-Le porte AND e OR non permettono di risalire dagli ingressi all’uscita: quando un AND restituisce 0, gli ingressi potevano essere tre. Nel 1961 Rolf Landauer, ricercatore dell’IBM, collegò questa proprietà logica alla termodinamica. La cancellazione di un bit porta un sistema da due stati possibili a uno solo e ne riduce l’entropia di $k \ln 2$; poiché l’entropia complessiva non può diminuire, l’ambiente deve riceverne almeno altrettanta, sotto forma di una quantità di calore
+Le porte AND e OR non permettono di risalire dall’uscita agli ingressi: quando un AND restituisce 0, le coppie di ingressi possibili sono tre. Nel 1961 Rolf Landauer, ricercatore dell’IBM, collegò questa proprietà logica alla termodinamica. La cancellazione di un bit porta un sistema da due stati possibili a uno solo e ne riduce l’entropia di $k \ln 2$; poiché l’entropia complessiva non può diminuire, l’ambiente deve riceverne almeno altrettanta, sotto forma di una quantità di calore
 
 $$Q \geq k T \ln 2,$$
 

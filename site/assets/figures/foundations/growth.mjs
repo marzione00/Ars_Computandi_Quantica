@@ -37,7 +37,7 @@ export function figure() {
     sentence(4),
     sentence(6),
     sentence(8),
-    it`A un miliardo di operazioni al secondo, un ingresso di dimensione 100 richiede 10 microsecondi con la legge n² e circa quaranta mila miliardi di anni con la legge 2ⁿ.`,
+    it`A un miliardo di operazioni al secondo, un ingresso di dimensione 100 richiede 10 microsecondi con la legge n² e circa quarantamila miliardi di anni con la legge 2ⁿ.`,
   ];
   const seen = [2, 4, 6, 8, 8];
   function show(k, t) {

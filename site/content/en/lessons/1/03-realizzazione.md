@@ -69,13 +69,13 @@ The plates of a dilution refrigerator. The temperatures are indicative, and vary
 | Photons | polarisation or path | optical elements | transmission over a distance | weak interaction between photons, losses |
 | Spins in semiconductors | orientation of the spin of an electron | electric and magnetic fields | small size | uniformity of the devices |
 
-The variety of the solutions indicates that no technology has so far prevailed, and the circuit model adopted in this course is common to all of them, although each has its own set of elementary gates into which the program must be translated.
+The variety of the solutions indicates that no technology has so far prevailed, and the circuit model adopted in this book is common to all of them, although each has its own set of elementary gates into which the program must be translated.
 
 ## The classical counterpart {#classico}
 
 A bit of an electronic computer is represented by a macroscopic quantity, the charge or the voltage of a node, to which a large number of electrons contribute. Every gate receives an imperfect signal at its input and returns a restored one, bringing it back to the nearest nominal value, and errors do not accumulate. John von Neumann, in the lectures he gave in 1952, also proved that a reliable computation can be obtained from components that fail with a sufficiently small probability, by replicating the signals and deciding by majority.
 
-Neither remedy carries over directly to qubits, because restoration requires knowledge of the signal, and reading a qubit destroys its superposition, while replication is forbidden by the theorem that will be proved in module 7, according to which an unknown quantum state cannot be copied. The discovery, made between 1995 and 1997, that error correction is nevertheless possible for quantum states too, provided that the error probability of each gate is below a threshold, has turned the construction of a quantum computer into a problem of engineering.
+Neither remedy carries over directly to qubits, because restoration requires knowledge of the signal, and reading a qubit destroys its superposition, while replication is forbidden by the theorem that will be proved in module 7, according to which an unknown quantum state cannot be copied. The discovery, made between 1995 and 1998, that error correction is nevertheless possible for quantum states too, provided that the error probability of each gate is below a threshold, has turned the construction of a quantum computer into a problem of engineering.
 
 ## Exercise: A partial pulse {#impulso}
 

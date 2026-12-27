@@ -88,7 +88,7 @@ Una chiave pubblica su una curva ellittica di uso comune occupa 32 byte. Il cost
 
 ## Il corrispettivo classico {#classico}
 
-La ricostruzione di una funzione lineare da osservazioni errate è uno dei problemi fondamentali della teoria dell’apprendimento, nella quale costituisce un esempio di regola semplice che nessun metodo noto riesce a imparare in modo efficiente, e della teoria dei codici, nella quale corrisponde alla decodifica di un codice lineare casuale. Su quest’ultima formulazione Robert McEliece fondò nel 1978 un cifrario che resiste da quasi mezzo secolo, e dalla stessa famiglia proviene HQC. Statistica, codici e geometria dei numeri descrivono in questo modo, con linguaggi differenti, una sola difficoltà.
+La ricostruzione di una funzione lineare da osservazioni errate è uno dei problemi fondamentali della teoria dell’apprendimento, nella quale costituisce un esempio di regola semplice che nessun metodo noto riesce a imparare in modo efficiente, e della teoria dei codici, nella quale corrisponde alla decodifica di un codice lineare casuale. Su quest’ultima formulazione Robert McEliece fondò nel 1978 un cifrario che resiste da quasi mezzo secolo, e dalla stessa famiglia proviene HQC. La stessa difficoltà si presenta quindi, con linguaggi differenti, in statistica, nella teoria dei codici e nella geometria dei numeri.
 
 ## Esercizio: Un altro segreto {#segreto_110}
 

@@ -42,7 +42,7 @@ Arranging the four amplitudes in a table $\psi_{ij}$, with $i$ the value of the 
 
 $$\psi_{00}\,\psi_{11} - \psi_{01}\,\psi_{10} = a_0 b_0 a_1 b_1 - a_0 b_1 a_1 b_0 = 0.$$
 
-The converse also holds, because a $2 \times 2$ matrix with zero determinant has proportional rows; for systems of any dimension the criterion becomes the Schmidt decomposition, set out in lesson 9 of Algebra. The states that do not satisfy the condition are called **entangled**, and the reference case for the whole course is the Bell pair
+The converse also holds, because a $2 \times 2$ matrix with zero determinant has proportional rows; for systems of any dimension the criterion becomes the Schmidt decomposition, set out in lesson 9 of Algebra. The states that do not satisfy the condition are called **entangled**, and the reference case for the whole book is the Bell pair
 
 $$\ket{\Phi^+} = \frac{\ket{00} + \ket{11}}{\sqrt{2}},$$
 

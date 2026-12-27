@@ -5,7 +5,7 @@ simbolo: fenditure
 slide: 96
 fonti: M. Planck, Zur Theorie des Gesetzes der Energieverteilung im Normalspectrum, 1900 | M. Born, Zur Quantenmechanik der Stoßvorgänge, 1926 | C. Davisson, L. H. Germer, Diffraction of Electrons by a Crystal of Nickel, 1927 | P. G. Merli, G. F. Missiroli, G. Pozzi, On the Statistical Aspect of Electron Interference Phenomena, 1976 | Mermin, §1.6 | Haroche, Raimond, §2.2
 ---
-Il calcolo quantistico combina le possibilità secondo una regola diversa da quella della teoria classica delle probabilità, che gli esperimenti imposero alla fisica molto prima che se ne immaginasse un impiego nel calcolo. Questa lezione ne ripercorre l’origine e la applica al caso più semplice, quello di un sistema che può seguire due cammini, al quale si ricondurranno in seguito tutti gli algoritmi del corso.
+Il calcolo quantistico combina le possibilità secondo una regola diversa da quella della teoria classica delle probabilità, che gli esperimenti imposero alla fisica molto prima che se ne immaginasse un impiego nel calcolo. Questa lezione ne ripercorre l’origine e la applica al caso più semplice, quello di un sistema che può seguire due cammini, al quale si ricondurranno in seguito tutti gli algoritmi del libro.
 
 ## Dai quanti alle onde di probabilità {#storia}
 

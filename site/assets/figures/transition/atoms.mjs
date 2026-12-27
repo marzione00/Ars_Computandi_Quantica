@@ -33,7 +33,7 @@ export function photoelectric() {
   );
   const steps = [
     it`Sotto una frequenza di soglia, per il sodio circa ${number(SODIUM / H, 2)}, nessun elettrone viene liberato, per quanto intensa sia la luce.`,
-    it`Oltre la soglia l’energia massima degli elettroni cresce in proporzione alla frequenza. Una luce più intensa ne libera un numero maggiore, con la stessa energia massima.`,
+    it`Oltre la soglia l’energia massima degli elettroni cresce linearmente con la frequenza. Una luce più intensa ne libera un numero maggiore, con la stessa energia massima.`,
     it`Con un altro metallo cambia la soglia, e la retta resta parallela alla prima: la pendenza è la costante di Planck, la stessa per tutti.`,
   ];
   function show(k, t) {

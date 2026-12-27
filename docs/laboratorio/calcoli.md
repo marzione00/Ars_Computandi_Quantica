@@ -20,6 +20,20 @@ Una misura estratta a sorte proietta lo stato e lo normalizza; il pulsante «Seg
 | Esperimento | Modello | Limiti dichiarati nella pagina o qui |
 |---|---|---|
 | Due fenditure | figura di Fraunhofer di due fenditure uguali; la sovrapposizione dei due stati del rivelatore moltiplica il termine di interferenza | onda piana monocromatica, schermo lontano, posizioni estratte in intervalli di mezzo millimetro |
+| Due pendoli | equazione del pendolo smorzato e sospinto da una forza periodica, risolta con il metodo di Runge e Kutta del quarto ordine | un solo modello, in unità nelle quali lunghezza e gravità valgono 1 |
+| Corpo nero | leggi di Planck e di Wien, equipartizione dell’energia | scala verticale adattata alla temperatura |
+| Forme e sinusoidi | somme parziali della serie di Fourier, con i coefficienti in formula | primi quaranta coefficienti |
+| Pacchetto libero | pacchetto gaussiano di un elettrone, con la soluzione esatta | una dimensione, nessuna forza |
+| Barriera | stato stazionario e trasmissione, con la matrice di trasferimento | una dimensione, barriere rettangolari |
+| Parabola | pacchetto gaussiano nell’oscillatore armonico e distribuzione dei quanti | unità nelle quali ħ, m e ω valgono 1 |
+| Autovettori | matrice simmetrica del piano applicata a un vettore di lunghezza 1 | ordine 2, elementi reali |
+| Passi di Trotter | rotazione sulla sfera sostituita da rotazioni alternate, con l’errore e il suo limite | un solo qubit |
+| Risonanza | probabilità di transizione di uno spin in un campo rotante, in formula | campo rotante uniforme, nessuna decoerenza |
+| Due buche | livelli e moto di un elettrone, dagli autovalori della matrice su una griglia | una dimensione, massa dell’elettrone libero |
+| Rango | decomposizione di un’immagine e ricostruzione con i termini maggiori | immagini di pochi punti |
+| Miscele | stato di un qubit dopo la misura del compagno, lungo una direzione scelta | coppie con due soli termini, 00 e 11 |
+| Congruenze | cicli della moltiplicazione per un numero fra i resti invertibili | moduli piccoli |
+| Sistemi disturbati | eliminazione e ricerca esaustiva su equazioni fra bit con termini noti errati | poche incognite, perché la ricerca sia possibile |
 | BB84 | qubit singoli, intercettazione con misura e rinvio di una parte scelta, errori degli apparati come inversioni del bit letto | nessuna perdita, canale classico autenticato, nessuna correzione degli errori o amplificazione della riservatezza |
 | Codici di correzione | algebra degli operatori di Pauli per i codici a 3, 5, 7 e 9 qubit | errori di Pauli e misura perfetta dei controlli; un errore continuo si riduce a questi casi, come mostra la lezione sulla sindrome |
 | Reticolo | punto più vicino in un reticolo del piano, cercato arrotondando le coordinate in due basi (Babai) | due dimensioni: il problema è facile, l’esperimento mostra il ruolo della base |
@@ -36,5 +50,7 @@ I moduli da 1 a 7 seguono le slide del corso «Quantum e post-quantum computing�
 - N. D. Mermin, *Quantum Computer Science: An Introduction*, Cambridge University Press, 2007;
 - M. M. Wilde, *Quantum Information Theory*, 2ª ed., Cambridge University Press, 2017;
 - S. Haroche, J.-M. Raimond, *Exploring the Quantum: Atoms, Cavities, and Photons*, Oxford University Press, 2006.
+
+Per le parti Algebra e Meccanica si aggiungono i manuali di Lay, di Zee e di Halliday, descritti in [fonti/algebra-e-meccanica.md](../fonti/algebra-e-meccanica.md).
 
 Per il modulo 8 le fonti sono gli standard del NIST (FIPS 203, 204 e 205, IR 8547) e i lavori di Regev e di Micciancio e Regev, indicati in ogni lezione.

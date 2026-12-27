@@ -2,15 +2,15 @@
 titolo: La buca e i livelli di energia
 obiettivo: Ricavare i livelli discreti di una particella confinata, dalla corda vibrante alla doppia buca che realizza un sistema a due stati.
 simbolo: onda
-fonti: J. le R. d’Alembert, Recherches sur la courbe que forme une corde tendue mise en vibration, 1747 | E. Schrödinger, Quantisierung als Eigenwertproblem, 1926 | F. Hund, Zur Deutung der Molekelspektren, 1927 | C. E. Cleeton, N. H. Williams, Electromagnetic Waves of 1.1 cm Wave-Length and the Absorption Spectrum of Ammonia, 1934 | J. P. Gordon, H. J. Zeiger, C. H. Townes, Molecular Microwave Oscillator and New Hyperfine Structure in the Microwave Spectrum of NH₃, 1954 | R. Landauer, Irreversibility and Heat Generation in the Computing Process, 1961 | R. Dingle, W. Wiegmann, C. H. Henry, Quantum States of Confined Carriers in Very Thin AlGaAs–GaAs–AlGaAs Heterostructures, 1974 | E. Merzbacher, The Early History of Quantum Tunneling, 2002 | T. Hayashi e altri, Coherent Manipulation of Electronic States in a Double Quantum Dot, 2003 | Halliday, Resnick, Walker, §§16.7, 39.1–39.3
+fonti: E. Schrödinger, Quantisierung als Eigenwertproblem, 1926 | F. Hund, Zur Deutung der Molekelspektren, 1927 | C. E. Cleeton, N. H. Williams, Electromagnetic Waves of 1.1 cm Wave-Length and the Absorption Spectrum of Ammonia, 1934 | J. P. Gordon, H. J. Zeiger, C. H. Townes, Molecular Microwave Oscillator and New Hyperfine Structure in the Microwave Spectrum of NH₃, 1954 | R. Landauer, Irreversibility and Heat Generation in the Computing Process, 1961 | R. Dingle, W. Wiegmann, C. H. Henry, Quantum States of Confined Carriers in Very Thin AlGaAs–GaAs–AlGaAs Heterostructures, 1974 | E. Merzbacher, The Early History of Quantum Tunneling, 2002 | T. Hayashi e altri, Coherent Manipulation of Electronic States in a Double Quantum Dot, 2003 | Halliday, Resnick, Walker, §§16.7, 39.1–39.3
 ---
-Nelle prime righe della memoria del gennaio 1926 Erwin Schrödinger osservò che nella sua teoria i numeri interi compaiono con la stessa naturalezza con cui è intero il numero dei nodi di una corda vibrante. I livelli dell’atomo, che Bohr aveva dovuto postulare, diventavano gli autovalori di un’equazione, e il titolo stesso del lavoro presentava la quantizzazione come un problema di autovalori. Questa lezione svolge il confronto nel caso in cui esso è più stretto, quello di una particella chiusa fra due pareti, e ne indica i limiti. Dalla buca con pareti invalicabili si passa poi a quella di profondità finita e a due buche vicine, nelle quali compare per la prima volta, partendo dalla meccanica, un sistema che si comporta come un qubit.
+Nelle prime righe della memoria del gennaio 1926 Erwin Schrödinger osservò che nella sua teoria i numeri interi compaiono con la stessa naturalezza con cui è intero il numero dei nodi di una corda vibrante. I livelli dell’atomo, che Bohr aveva dovuto postulare, diventavano gli autovalori di un’equazione, e il titolo stesso del lavoro presentava la quantizzazione come un problema di autovalori. Questa lezione svolge il confronto nel caso in cui esso è più stretto, quello di una particella chiusa fra due pareti, e ne indica i limiti. Dalla buca con pareti invalicabili si passa poi a quella di profondità finita e a due buche vicine, dalle quali si ricava, con i valori dei parametri, il sistema a due stati che le lezioni 4 e 6 hanno introdotto in forma schematica e che si comporta come un qubit.
 
 L’equazione di Schrödinger è quella introdotta nella lezione 4; l’attraversamento di una barriera è stato studiato nella lezione 6, e la matrice che servirà per i calcoli numerici nella lezione 7 di Algebra.
 
 ## La corda fissata agli estremi {#corda}
 
-Una corda tesa di lunghezza $L$, fissata agli estremi, si sposta trasversalmente di una quantità $u(x, t)$ che soddisfa l’equazione ricavata da Jean le Rond d’Alembert nel 1747,
+Una corda tesa di lunghezza $L$, fissata agli estremi, si sposta trasversalmente di una quantità $u(x, t)$ che soddisfa l’equazione ricavata nella lezione 2,
 
 $$\frac{\partial^2 u}{\partial t^2} = v^2\,\frac{\partial^2 u}{\partial x^2}, \quad u(0, t) = u(L, t) = 0,$$
 
@@ -22,7 +22,7 @@ L’operazione che a una funzione associa l’opposto della sua derivata seconda
 
 $$\varphi_n(x) = \sin\frac{n\pi x}{L}, \quad \omega_n = n\,\frac{\pi v}{L}, \quad n = 1, 2, 3, \ldots$$
 
-L’equazione differenziale ammette ogni frequenza, e a selezionare i valori discreti sono le due condizioni agli estremi. Daniel Bernoulli sostenne che ogni moto della corda è una sovrapposizione di questi modi; d’Alembert ed Euler ritenevano che le sinusoidi non potessero rappresentare una forma arbitraria, e la controversia fu chiarita soltanto dopo i lavori di Fourier, esposti nella lezione 4 di Algebra.
+Sono i modi stazionari della lezione 2, ottenuti qui come autovettori. L’equazione differenziale ammette ogni frequenza, e a selezionare i valori discreti sono le due condizioni agli estremi.
 
 ## La particella fra due pareti {#pareti}
 
@@ -48,7 +48,7 @@ Buche di questo tipo si possono costruire, come dimostrarono nel 1974 Raymond Di
 
 ## Il calcolo numerico dei livelli {#griglia}
 
-Il legame con la lezione di Algebra diventa esplicito quando si calcolano i livelli con un programma. Si divida la buca in $N + 1$ intervalli di lunghezza $a = L/(N+1)$, e sia $\varphi_j$ il valore della funzione nel punto $x_j = ja$. La derivata seconda si approssima confrontando il valore centrale con i due vicini,
+Il legame con la lezione 7 di Algebra diventa esplicito quando si calcolano i livelli con un programma. Si divida la buca in $N + 1$ intervalli di lunghezza $a = L/(N+1)$, e sia $\varphi_j$ il valore della funzione nel punto $x_j = ja$. La derivata seconda si approssima confrontando il valore centrale con i due vicini,
 
 $$\frac{d^2\varphi}{dx^2} \approx \frac{\varphi_{j-1} - 2\varphi_j + \varphi_{j+1}}{a^2},$$
 
@@ -69,7 +69,7 @@ dove $K$ è la matrice delle perline, con 2 sulla diagonale e $-1$ accanto. I su
 Il terzo livello calcolato con 3, 7 e 15 punti. La linea in ambra è la soluzione esatta.
 ```
 
-Tre perline riproducono quindi il primo livello con un errore del 5%, e raddoppiando il numero degli intervalli l’errore si riduce a circa un quarto. Se dentro la buca agisce un potenziale $V(x)$, i suoi valori $V(x_j)$ si aggiungono alla diagonale. La matrice resta simmetrica, il teorema spettrale assicura che gli autovettori formano una base, e il procedimento è quello con cui si calcolano i livelli quando una soluzione in formule è impossibile. Il passaggio al limite per $N$ infinito richiede tuttavia la forma generale del teorema, dovuta a von Neumann, che in questo corso viene soltanto enunciata.
+Tre perline riproducono quindi il primo livello con un errore del 5%, e raddoppiando il numero degli intervalli l’errore si riduce a circa un quarto. Se dentro la buca agisce un potenziale $V(x)$, i suoi valori $V(x_j)$ si aggiungono alla diagonale. La matrice resta simmetrica, il teorema spettrale assicura che gli autovettori formano una base, e il procedimento è quello con cui si calcolano i livelli quando una soluzione in formule è impossibile. Il passaggio al limite per $N$ infinito richiede tuttavia la forma generale del teorema, dovuta a von Neumann, che vale per gli operatori autoaggiunti incontrati nella lezione 6 di Algebra.
 
 ## Il moto dentro la buca {#moto}
 
@@ -124,7 +124,7 @@ Finché le energie in gioco sono piccole rispetto alla distanza dai livelli supe
 
 $$\ket{s} = \frac{\ket{+} + \ket{-}}{\sqrt{2}}, \quad \ket{d} = \frac{\ket{+} - \ket{-}}{\sqrt{2}},$$
 
-che rappresentano la particella localizzata nella buca di sinistra e in quella di destra. Identificando i due stati localizzati con $\ket{0}$ e $\ket{1}$, quelli di energia definita sono gli stati $\ket{+}$ e $\ket{-}$ che si incontreranno nel modulo 1, e la notazione è stata scelta per questo. Indicando con $E_0$ la media delle due energie, l’operatore dell’energia ha in questa base la matrice
+che rappresentano la particella localizzata nella buca di sinistra e in quella di destra. Identificando i due stati localizzati con $\ket{0}$ e $\ket{1}$, quelli di energia definita sono gli stati $\ket{+}$ e $\ket{-}$ della lezione 2 di Algebra, e la notazione è stata scelta per questo. Indicando con $E_0$ la media delle due energie, l’operatore dell’energia ha in questa base la matrice
 
 $$H = \pmatrix{E_0 & -\Delta/2 \\ -\Delta/2 & E_0} = E_0 I - \frac{\Delta}{2}X,$$
 
@@ -138,7 +138,7 @@ Trascorso il tempo $h/(2\Delta)$, riportato nell’ultima colonna della tabella,
 I due stati inferiori di una doppia buca, con la barriera di mezzo nanometro, e il moto della loro sovrapposizione.
 ```
 
-Friedrich Hund descrisse questo meccanismo nel 1927, in uno studio sugli spettri delle molecole che contiene la prima applicazione dell’effetto tunnel. L’esempio più noto è l’ammoniaca, nella quale l’atomo di azoto può stare dall’una o dall’altra parte del piano dei tre atomi di idrogeno. La distanza fra i due livelli corrisponde a una frequenza prossima a 24 gigahertz, misurata da Claud Cleeton e Neal Williams nel 1934, e a un tempo di passaggio di 21 picosecondi; su questa coppia di livelli funzionò nel 1954 il primo maser. Nel 2003 Toshiaki Hayashi e i suoi collaboratori realizzarono la doppia buca con due punti quantici, piccole regioni di un semiconduttore nelle quali si può confinare un elettrone, e ne comandarono il passaggio con impulsi di tensione, assegnando ai due stati localizzati la funzione di 0 e 1.
+Friedrich Hund, già ricordato nella lezione 6, descrisse questo meccanismo nel 1927, in uno studio sugli spettri delle molecole che contiene la prima applicazione dell’effetto tunnel. L’esempio più noto è l’ammoniaca, nella quale l’atomo di azoto può stare dall’una o dall’altra parte del piano dei tre atomi di idrogeno. La distanza fra i due livelli corrisponde a una frequenza prossima a 24 gigahertz, misurata da Claud Cleeton e Neal Williams nel 1934, e a un tempo di passaggio di 21 picosecondi; su questa coppia di livelli funzionò nel 1954 il primo maser. Nel 2003 Toshiaki Hayashi e i suoi collaboratori realizzarono la doppia buca con due punti quantici, piccole regioni di un semiconduttore nelle quali si può confinare un elettrone, e ne comandarono il passaggio con impulsi di tensione, assegnando ai due stati localizzati la funzione di 0 e 1.
 
 Rispetto a un qubit del laboratorio cambia soltanto il nome degli stati. L’evoluzione generata dalla (13) è, a meno di una fase comune, una rotazione attorno all’asse X di un angolo $\Delta t/\hbar$, che il programma riproduce per un terzo del tempo di passaggio.
 

@@ -38,7 +38,7 @@ Le soluzioni sono $2 - \sqrt{2}$, $2$ e $2 + \sqrt{2}$, e sostituendole una alla
 
 $$\mathbf{v}_1 = \frac{1}{2}\pmatrix{1 \\ \sqrt{2} \\ 1}, \quad \mathbf{v}_2 = \frac{1}{\sqrt{2}}\pmatrix{1 \\ 0 \\ -1}, \quad \mathbf{v}_3 = \frac{1}{2}\pmatrix{1 \\ -\sqrt{2} \\ 1}.$$
 
-Le frequenze corrispondenti valgono circa 0,765, 1,414 e 1,848 volte $\omega_0$, e la loro correttezza si può verificare in due modi. La somma degli autovalori è uguale alla **traccia**, cioè alla somma degli elementi diagonali, e il loro prodotto è uguale al determinante. Per la matrice $K$ si ottengono 6 e 4, come deve essere.
+Le frequenze corrispondenti valgono circa 0,765, 1,414 e 1,848 volte $\omega_0$, e la loro correttezza si può verificare in due modi. La somma degli autovalori è uguale alla traccia e il loro prodotto al determinante. Per la matrice $K$ si ottengono 6 e 4, come deve essere.
 
 Il determinante di $A - \lambda I$ è un polinomio di grado $n$, se $n$ è l’ordine della matrice, e per il teorema fondamentale dell’algebra possiede almeno una radice complessa, sicché ogni matrice ha almeno un autovettore. Senza ulteriori ipotesi l’esistenza di altri non è garantita. La matrice che ruota i vettori del piano di un angolo $\theta$ non lascia ferma alcuna direzione reale, e i suoi autovalori sono i numeri complessi $e^{\pm i\theta}$. La matrice
 
@@ -50,7 +50,7 @@ Una prima condizione sufficiente riguarda gli autovalori. Autovettori relativi a
 
 ## Le matrici hermitiane {#hermitiane}
 
-La proprietà cercata è l’uguaglianza fra la matrice e la propria aggiunta, $A^\dagger = A$, che definisce le matrici **hermitiane** e, quando gli elementi sono reali, le matrici simmetriche come $K$. Essa permette di spostare la matrice da un fattore all’altro di un prodotto scalare, poiché $\bra{\phi}A\ket{\psi}$ è allora il coniugato di $\bra{\psi}A\ket{\phi}$ per ogni coppia di vettori. Ne discendono due conseguenze.
+La proprietà cercata è l’uguaglianza fra la matrice e la propria aggiunta, $A^\dagger = A$, che contraddistingue le matrici hermitiane della lezione 5 e, quando gli elementi sono reali, le matrici simmetriche come $K$. Essa permette di spostare la matrice da un fattore all’altro di un prodotto scalare, poiché $\bra{\phi}A\ket{\psi}$ è allora il coniugato di $\bra{\psi}A\ket{\phi}$ per ogni coppia di vettori. Ne discendono due conseguenze.
 
 Gli autovalori sono anzitutto reali: se $A\ket{v} = \lambda\ket{v}$ e il vettore ha lunghezza 1, si ha $\lambda = \bra{v}A\ket{v}$, e un numero che coincide con il proprio coniugato è reale. Autovettori relativi ad autovalori diversi sono inoltre ortogonali. Si supponga che $A\ket{v} = \lambda\ket{v}$ e $A\ket{w} = \mu\ket{w}$, e si calcoli $\bra{w}A\ket{v}$ facendo agire la matrice prima sul vettore di destra e poi su quello di sinistra:
 
@@ -82,7 +82,7 @@ L’ipotesi $A^\dagger = A$ interviene due volte, per garantire che $W$ venga tr
 
 ## La decomposizione spettrale {#decomposizione}
 
-Siano $\ket{v_1}, \ldots, \ket{v_n}$ la base di autovettori e $\lambda_1, \ldots, \lambda_n$ gli autovalori, ripetuti secondo la loro molteplicità. Il prodotto $\ket{v_k}\bra{v_k}$ è la matrice che proietta ogni vettore sulla direzione di $\ket{v_k}$, e valgono le uguaglianze
+Siano $\ket{v_1}, \ldots, \ket{v_n}$ la base di autovettori e $\lambda_1, \ldots, \lambda_n$ gli autovalori, ripetuti secondo la loro molteplicità. Il prodotto $\ket{v_k}\bra{v_k}$ è il proiettore sulla direzione di $\ket{v_k}$, e valgono le uguaglianze
 
 $$\sum_{k=1}^{n} \ket{v_k}\bra{v_k} = I, \quad A = \sum_{k=1}^{n} \lambda_k \ket{v_k}\bra{v_k}.$$
 

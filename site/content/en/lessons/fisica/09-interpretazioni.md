@@ -126,7 +126,7 @@ Since experiment, by hypothesis, cannot decide, there remain the criteria that s
 
 An instrumentalist concludes that the question has no object. A realist observes that the case is common, since experience always underdetermines theory, and that one does not for this reason give up asking how the world is made.
 
-The instrumentalist’s second statement meets an objection in the history of the discipline, since the interest in Bohm’s theory led Bell to his inequality, and that in Everett’s led Deutsch to the universal computer. Interpretations equivalent in their predictions can therefore suggest different lines of research.
+The opinion of the instrumentalist, for whom the question has no object, meets an objection in the history of the discipline, since the interest in Bohm’s theory led Bell to his inequality, and that in Everett’s led Deutsch to the universal computer. Interpretations equivalent in their predictions can therefore suggest different lines of research.
 ```
 
 ## Question: Is decoherence enough? {#decoerenza_basta}
@@ -134,7 +134,7 @@ The instrumentalist’s second statement meets an objection in the history of th
 Explain why decoherence is regarded by some as the solution of the measurement problem, and what objection is made to it.
 
 ```risposta
-Decoherence accounts in the first place for the fact that interference between macroscopically different states is not observed, because the environment records their difference in very short times, and in the second place for the fact that the states that resist this recording are those that appear classical to us, with definite positions. For whoever is limited to the qubit and the apparatus, the resulting density matrix is identical to that of a mixture of outcomes, each with its own probability.
+Decoherence accounts in the first place for the fact that interference between macroscopically different states is not observed, because the environment records their difference in very short times, and in the second place for the fact that the states that resist this recording are those that appear classical to us, with definite positions. For whoever is limited to the qubit and the apparatus, the resulting density matrix, defined in lesson 10 of Algebra, is identical to that of a mixture of outcomes, each with its own probability.
 
 From the identity of the two matrices, however, it does not follow that they admit the same interpretation. An ordinary mixture describes a system that is in one of the states, unknown; the matrix obtained by disregarding the environment describes a part of a whole that still contains all the terms. The passage from one term and the other to one term or the other requires a further hypothesis.
 

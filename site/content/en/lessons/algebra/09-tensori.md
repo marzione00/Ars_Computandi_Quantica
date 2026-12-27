@@ -160,7 +160,7 @@ $$U(t) = e^{-iJtF/2\hbar} = \cos\frac{Jt}{2\hbar}\,I - i\,\sin\frac{Jt}{2\hbar}\
 
 Starting from $\ket{01}$ one finds $\cos\frac{Jt}{2\hbar}\ket{01} - i\sin\frac{Jt}{2\hbar}\ket{10}$. After the time $\pi\hbar/J$ the two qubits have been exchanged; after half that time the two amplitudes have the same modulus, the determinant has modulus 1/2 and the entanglement is greatest. The operation is called the square root of the exchange.
 
-Daniel Loss and David DiVincenzo made of it in 1998 the fundamental gate of a computer with the spins of electrons enclosed in quantum dots, where $J$ is regulated by lowering the barrier between two neighbouring wells. In 2005 a group at Harvard carried out the exchange in 180 picoseconds, a value that corresponds to $J = \pi\hbar/t$, about 11.5 microelectronvolts.
+Daniel Loss and David DiVincenzo made of it in 1998 the fundamental gate of a computer with the spins of electrons enclosed in quantum dots, where $J$ is regulated by lowering the barrier between two neighbouring wells. In 2005 a group at Harvard carried out the square root of the exchange in 180 picoseconds, a value that corresponds to $J = \pi\hbar/2t$, about 5.7 microelectronvolts.
 ```
 
 ## Problem: The nearest product {#piu_vicino}

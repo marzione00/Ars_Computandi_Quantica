@@ -22,7 +22,7 @@ const STAGES = [
   {
     year: 1985,
     colour: 'amber',
-    text: it`Deutsch definisce il calcolatore quantistico universale, tre anni dopo l’osservazione di Feynman sulla simulazione dei sistemi fisici.`,
+    text: it`Deutsch definisce il calcolatore quantistico universale, quattro anni dopo l’osservazione di Feynman sulla simulazione dei sistemi fisici.`,
   },
   {
     year: 1994,

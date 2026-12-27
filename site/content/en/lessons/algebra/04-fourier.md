@@ -101,7 +101,7 @@ An example that will often be used is the Gaussian function. With the constants 
 
 $$f(x) = \frac{1}{(2\pi\sigma^2)^{1/4}}\,e^{-x^2/4\sigma^2}, \quad \hat{f}(k) = \left(\frac{2\sigma^2}{\pi}\right)^{1/4} e^{-\sigma^2k^2}.$$
 
-The transform is again a Gaussian. As width take the standard deviation computed with the weights $|f(x)|^2$ and $|\hat{f}(k)|^2$: for the first one finds $\Delta x = \sigma$, for the second $\Delta k = 1/(2\sigma)$. By narrowing the waveform one widens the set of wave numbers necessary to compose it, and the product of the two widths is constant. For every other function it is greater, and the inequality holds
+The transform is again a Gaussian. As width take the standard deviation computed with the weights $|f(x)|^2$ and $|\hat{f}(k)|^2$: for the first one finds $\Delta x = \sigma$, for the second $\Delta k = 1/(2\sigma)$. By narrowing the waveform one widens the set of wave numbers necessary to compose it, and the product of the two widths is constant. For functions of every other form it is greater, and the inequality holds
 
 $$\Delta x\,\Delta k \geq \frac{1}{2},$$
 

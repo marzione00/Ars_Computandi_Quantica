@@ -2,15 +2,15 @@
 titolo: The well and the energy levels
 obiettivo: Derive the discrete levels of a confined particle, from the vibrating string to the double well that realises a two-state system.
 simbolo: onda
-fonti: J. le R. d’Alembert, Recherches sur la courbe que forme une corde tendue mise en vibration, 1747 | E. Schrödinger, Quantisierung als Eigenwertproblem, 1926 | F. Hund, Zur Deutung der Molekelspektren, 1927 | C. E. Cleeton, N. H. Williams, Electromagnetic Waves of 1.1 cm Wave-Length and the Absorption Spectrum of Ammonia, 1934 | J. P. Gordon, H. J. Zeiger, C. H. Townes, Molecular Microwave Oscillator and New Hyperfine Structure in the Microwave Spectrum of NH₃, 1954 | R. Landauer, Irreversibility and Heat Generation in the Computing Process, 1961 | R. Dingle, W. Wiegmann, C. H. Henry, Quantum States of Confined Carriers in Very Thin AlGaAs–GaAs–AlGaAs Heterostructures, 1974 | E. Merzbacher, The Early History of Quantum Tunneling, 2002 | T. Hayashi and others, Coherent Manipulation of Electronic States in a Double Quantum Dot, 2003 | Halliday, Resnick, Walker, §§16.7, 39.1–39.3
+fonti: E. Schrödinger, Quantisierung als Eigenwertproblem, 1926 | F. Hund, Zur Deutung der Molekelspektren, 1927 | C. E. Cleeton, N. H. Williams, Electromagnetic Waves of 1.1 cm Wave-Length and the Absorption Spectrum of Ammonia, 1934 | J. P. Gordon, H. J. Zeiger, C. H. Townes, Molecular Microwave Oscillator and New Hyperfine Structure in the Microwave Spectrum of NH₃, 1954 | R. Landauer, Irreversibility and Heat Generation in the Computing Process, 1961 | R. Dingle, W. Wiegmann, C. H. Henry, Quantum States of Confined Carriers in Very Thin AlGaAs–GaAs–AlGaAs Heterostructures, 1974 | E. Merzbacher, The Early History of Quantum Tunneling, 2002 | T. Hayashi and others, Coherent Manipulation of Electronic States in a Double Quantum Dot, 2003 | Halliday, Resnick, Walker, §§16.7, 39.1–39.3
 ---
-In the first lines of the memoir of January 1926 Erwin Schrödinger observed that in his theory integers appear with the same naturalness with which the number of the nodes of a vibrating string is an integer. The levels of the atom, which Bohr had had to postulate, became the eigenvalues of an equation, and the very title of the work presented quantisation as an eigenvalue problem. This lesson carries out the comparison in the case in which it is closest, that of a particle enclosed between two walls, and indicates its limits. From the well with impassable walls one then passes to that of finite depth and to two neighbouring wells, in which there appears for the first time, starting from mechanics, a system that behaves like a qubit.
+In the first lines of the memoir of January 1926 Erwin Schrödinger observed that in his theory integers appear with the same naturalness with which the number of the nodes of a vibrating string is an integer. The levels of the atom, which Bohr had had to postulate, became the eigenvalues of an equation, and the very title of the work presented quantisation as an eigenvalue problem. This lesson carries out the comparison in the case in which it is closest, that of a particle enclosed between two walls, and indicates its limits. From the well with impassable walls one then passes to that of finite depth and to two neighbouring wells, from which one derives, with the values of the parameters, the two-state system that lessons 4 and 6 introduced in schematic form and that behaves like a qubit.
 
 Schrödinger’s equation is the one introduced in lesson 4; the crossing of a barrier was studied in lesson 6, and the matrix that will serve for the numerical calculations in lesson 7 of Algebra.
 
 ## The string fixed at its ends {#corda}
 
-A stretched string of length $L$, fixed at its ends, is displaced transversely by an amount $u(x, t)$ that satisfies the equation derived by Jean le Rond d’Alembert in 1747,
+A stretched string of length $L$, fixed at its ends, is displaced transversely by an amount $u(x, t)$ that satisfies the equation derived in lesson 2,
 
 $$\frac{\partial^2 u}{\partial t^2} = v^2\,\frac{\partial^2 u}{\partial x^2}, \quad u(0, t) = u(L, t) = 0,$$
 
@@ -22,7 +22,7 @@ The operation that associates with a function the opposite of its second derivat
 
 $$\varphi_n(x) = \sin\frac{n\pi x}{L}, \quad \omega_n = n\,\frac{\pi v}{L}, \quad n = 1, 2, 3, \ldots$$
 
-The differential equation admits every frequency, and the discrete values are selected by the two conditions at the ends. Daniel Bernoulli maintained that every motion of the string is a superposition of these modes; d’Alembert and Euler held that sinusoids could not represent an arbitrary form, and the controversy was made clear only after the works of Fourier, set out in lesson 4 of Algebra.
+They are the stationary modes of lesson 2, obtained here as eigenvectors. The differential equation admits every frequency, and the discrete values are selected by the two conditions at the ends.
 
 ## The particle between two walls {#pareti}
 
@@ -48,7 +48,7 @@ Wells of this type can be built, as was demonstrated in 1974 by Raymond Dingle, 
 
 ## The numerical calculation of the levels {#griglia}
 
-The link with the lesson of Algebra becomes explicit when the levels are computed with a program. Divide the well into $N + 1$ intervals of length $a = L/(N+1)$, and let $\varphi_j$ be the value of the function at the point $x_j = ja$. The second derivative is approximated by comparing the central value with its two neighbours,
+The link with lesson 7 of Algebra becomes explicit when the levels are computed with a program. Divide the well into $N + 1$ intervals of length $a = L/(N+1)$, and let $\varphi_j$ be the value of the function at the point $x_j = ja$. The second derivative is approximated by comparing the central value with its two neighbours,
 
 $$\frac{d^2\varphi}{dx^2} \approx \frac{\varphi_{j-1} - 2\varphi_j + \varphi_{j+1}}{a^2},$$
 
@@ -69,7 +69,7 @@ where $K$ is the matrix of the beads, with 2 on the diagonal and $-1$ beside it.
 The third level computed with 3, 7 and 15 points. The amber line is the exact solution.
 ```
 
-Three beads therefore reproduce the first level with an error of 5%, and when the number of intervals is doubled the error is reduced to about a quarter. If a potential $V(x)$ acts inside the well, its values $V(x_j)$ are added to the diagonal. The matrix remains symmetric, the spectral theorem ensures that the eigenvectors form a basis, and the procedure is the one by which levels are computed when a solution in formulas is impossible. The passage to the limit for infinite $N$ requires however the general form of the theorem, due to von Neumann, which in this course is only stated.
+Three beads therefore reproduce the first level with an error of 5%, and when the number of intervals is doubled the error is reduced to about a quarter. If a potential $V(x)$ acts inside the well, its values $V(x_j)$ are added to the diagonal. The matrix remains symmetric, the spectral theorem ensures that the eigenvectors form a basis, and the procedure is the one by which levels are computed when a solution in formulas is impossible. The passage to the limit for infinite $N$ requires however the general form of the theorem, due to von Neumann, which holds for the self-adjoint operators met in lesson 6 of Algebra.
 
 ## The motion inside the well {#moto}
 
@@ -124,7 +124,7 @@ As long as the energies in play are small with respect to the distance from the 
 
 $$\ket{s} = \frac{\ket{+} + \ket{-}}{\sqrt{2}}, \quad \ket{d} = \frac{\ket{+} - \ket{-}}{\sqrt{2}},$$
 
-which represent the particle localised in the left-hand well and in the right-hand one. Identifying the two localised states with $\ket{0}$ and $\ket{1}$, those of definite energy are the states $\ket{+}$ and $\ket{-}$ that will be met in module 1, and the notation was chosen for this reason. Denoting by $E_0$ the mean of the two energies, the energy operator has in this basis the matrix
+which represent the particle localised in the left-hand well and in the right-hand one. Identifying the two localised states with $\ket{0}$ and $\ket{1}$, those of definite energy are the states $\ket{+}$ and $\ket{-}$ of lesson 2 of Algebra, and the notation was chosen for this reason. Denoting by $E_0$ the mean of the two energies, the energy operator has in this basis the matrix
 
 $$H = \pmatrix{E_0 & -\Delta/2 \\ -\Delta/2 & E_0} = E_0 I - \frac{\Delta}{2}X,$$
 
@@ -138,7 +138,7 @@ When the time $h/(2\Delta)$, reported in the last column of the table, has elaps
 The two lowest states of a double well, with the barrier of half a nanometre, and the motion of their superposition.
 ```
 
-Friedrich Hund described this mechanism in 1927, in a study of the spectra of molecules that contains the first application of tunnelling. The best-known example is ammonia, in which the nitrogen atom can stay on one or the other side of the plane of the three hydrogen atoms. The distance between the two levels corresponds to a frequency close to 24 gigahertz, measured by Claud Cleeton and Neal Williams in 1934, and to a time of passage of 21 picoseconds; on this pair of levels the first maser operated in 1954. In 2003 Toshiaki Hayashi and his collaborators realised the double well with two quantum dots, small regions of a semiconductor in which an electron can be confined, and controlled its passage with voltage pulses, assigning to the two localised states the function of 0 and 1.
+Friedrich Hund, already mentioned in lesson 6, described this mechanism in 1927, in a study of the spectra of molecules that contains the first application of tunnelling. The best-known example is ammonia, in which the nitrogen atom can stay on one or the other side of the plane of the three hydrogen atoms. The distance between the two levels corresponds to a frequency close to 24 gigahertz, measured by Claud Cleeton and Neal Williams in 1934, and to a time of passage of 21 picoseconds; on this pair of levels the first maser operated in 1954. In 2003 Toshiaki Hayashi and his collaborators realised the double well with two quantum dots, small regions of a semiconductor in which an electron can be confined, and controlled its passage with voltage pulses, assigning to the two localised states the function of 0 and 1.
 
 With respect to a qubit of the laboratory only the name of the states changes. The evolution generated by (13) is, up to a common phase, a rotation about the X axis by an angle $\Delta t/\hbar$, which the program reproduces for a third of the time of passage.
 

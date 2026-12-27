@@ -101,7 +101,7 @@ Un esempio al quale si farà spesso ricorso è la funzione gaussiana. Con le cos
 
 $$f(x) = \frac{1}{(2\pi\sigma^2)^{1/4}}\,e^{-x^2/4\sigma^2}, \quad \hat{f}(k) = \left(\frac{2\sigma^2}{\pi}\right)^{1/4} e^{-\sigma^2k^2}.$$
 
-La trasformata è ancora una gaussiana. Come larghezza si prenda la deviazione standard calcolata con i pesi $|f(x)|^2$ e $|\hat{f}(k)|^2$: per la prima si trova $\Delta x = \sigma$, per la seconda $\Delta k = 1/(2\sigma)$. Restringendo la forma d’onda si allarga l’insieme dei numeri d’onda necessari a comporla, e il prodotto delle due larghezze è costante. Per ogni altra funzione esso è maggiore, e vale la disuguaglianza
+La trasformata è ancora una gaussiana. Come larghezza si prenda la deviazione standard calcolata con i pesi $|f(x)|^2$ e $|\hat{f}(k)|^2$: per la prima si trova $\Delta x = \sigma$, per la seconda $\Delta k = 1/(2\sigma)$. Restringendo la forma d’onda si allarga l’insieme dei numeri d’onda necessari a comporla, e il prodotto delle due larghezze è costante. Per le funzioni di ogni altra forma esso è maggiore, e vale la disuguaglianza
 
 $$\Delta x\,\Delta k \geq \frac{1}{2},$$
 

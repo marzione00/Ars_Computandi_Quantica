@@ -42,7 +42,7 @@ Disponendo le quattro ampiezze in una tabella $\psi_{ij}$, con $i$ valore del pr
 
 $$\psi_{00}\,\psi_{11} - \psi_{01}\,\psi_{10} = a_0 b_0 a_1 b_1 - a_0 b_1 a_1 b_0 = 0.$$
 
-Vale anche il viceversa, perché una matrice $2 \times 2$ con determinante nullo ha righe proporzionali; per sistemi di dimensione qualsiasi il criterio diventa la decomposizione di Schmidt, esposta nella lezione 9 di Algebra. Gli stati che non soddisfano la condizione si dicono **entangled**, e il caso di riferimento per tutto il corso è la coppia di Bell
+Vale anche il viceversa, perché una matrice $2 \times 2$ con determinante nullo ha righe proporzionali; per sistemi di dimensione qualsiasi il criterio diventa la decomposizione di Schmidt, esposta nella lezione 9 di Algebra. Gli stati che non soddisfano la condizione si dicono **entangled**, e il caso di riferimento per tutto il libro è la coppia di Bell
 
 $$\ket{\Phi^+} = \frac{\ket{00} + \ket{11}}{\sqrt{2}},$$
 

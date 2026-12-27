@@ -12,9 +12,9 @@ The lesson proves that the two situations are described by the same matrix, and 
 
 Let an apparatus provide the state $\ket{\psi_j}$ with probability $w_j$. The probability that a measurement gives the result associated with the projector $P$ is the mean
 
-$$\sum_j w_j\,\bra{\psi_j}P\ket{\psi_j} = \text{tr}(\rho P), \quad \rho = \sum_j w_j\,\ket{\psi_j}\bra{\psi_j},$$
+$$\sum_j w_j\,\bra{\psi_j}P\ket{\psi_j} = \text{Tr}(\rho P), \quad \rho = \sum_j w_j\,\ket{\psi_j}\bra{\psi_j},$$
 
-where $\text{tr}$ denotes the trace, the sum of the diagonal elements, and the equality $\bra{\psi}P\ket{\psi} = \text{tr}(\ket{\psi}\bra{\psi}P)$ has been used. All predictions depend on the matrix $\rho$ alone, called the **density matrix**. It is Hermitian, has trace 1, and the number $\bra{\phi}\rho\ket{\phi}$, which is a probability, is never negative. Conversely, a matrix with these three properties has by the spectral theorem eigenvalues $\lambda_k$ that are non-negative and of sum 1, and describes the apparatus that produces its eigenvectors with those frequencies.
+where $\text{Tr}$ denotes the trace, and the equality $\bra{\psi}P\ket{\psi} = \text{Tr}(\ket{\psi}\bra{\psi}P)$ has been used. All predictions depend on the matrix $\rho$ alone, called the **density matrix**. It is Hermitian, has trace 1, and the number $\bra{\phi}\rho\ket{\phi}$, which is a probability, is never negative. Conversely, a matrix with these three properties has by the spectral theorem eigenvalues $\lambda_k$ that are non-negative and of sum 1, and describes the apparatus that produces its eigenvectors with those frequencies.
 
 If the state is a single one, $\rho = \ket{\psi}\bra{\psi}$ is a projector and is called **pure**; in the other cases it is **mixed**. The difference is recognised by comparing a superposition and a mixture with the same probabilities:
 
@@ -50,7 +50,7 @@ Three chords of the sphere that meet at the same interior point. In blue the arr
 
 Consider a composite system in the state $\ket{\Psi} = \sum_{jk} C_{jk}\ket{jk}$, and measure a quantity $A$ of the first system alone. The mean value is
 
-$$\bra{\Psi}(A \otimes I)\ket{\Psi} = \text{tr}(\rho_AA), \quad \rho_A = CC^\dagger.$$
+$$\bra{\Psi}(A \otimes I)\ket{\Psi} = \text{Tr}(\rho_AA), \quad \rho_A = CC^\dagger.$$
 
 The matrix $\rho_A$ has the three properties stated above, and is called the **reduced** density matrix. It is obtained from the overall matrix by dividing it into blocks and replacing every block with its trace, an operation called the **partial trace**.
 
@@ -109,7 +109,7 @@ The probabilities are those of before, the coherences are multiplied by a factor
 
 The quantity of uncertainty is measured by the entropy of the distribution of the eigenvalues,
 
-$$S(\rho) = -\sum_k \lambda_k\log_2\lambda_k = -\text{tr}(\rho\log_2\rho).$$
+$$S(\rho) = -\sum_k \lambda_k\log_2\lambda_k = -\text{Tr}(\rho\log_2\rho).$$
 
 It is zero for pure states, and for a qubit it reaches at most 1 bit. Von Neumann derived it from a thermodynamic argument, while its meaning for communication was found in 1995 by Benjamin Schumacher, in an article that also introduced the word qubit: a long sequence of $N$ signals, produced according to $\rho$, can be recorded faithfully in about $NS(\rho)$ qubits, and in a smaller number this is impossible.
 
@@ -124,7 +124,7 @@ Diagonal density matrices are probability distributions, and the classical theor
 
 | Distributions | Density matrices |
 |---|---|
-| non-negative probabilities, of sum 1 | non-negative eigenvalues, of trace 1 |
+| non-negative probabilities, of sum 1 | non-negative eigenvalues, trace equal to 1 |
 | marginal distribution | partial trace |
 | stochastic matrix | $\rho \mapsto \sum_k M_k\rho M_k^\dagger$ |
 | Shannon entropy | von Neumann entropy |
@@ -132,7 +132,7 @@ Diagonal density matrices are probability distributions, and the classical theor
 
 The transformation of the third row is that of the general measurements of lesson 9 of Mechanics, summed over the results, and describes disturbances as well. The entire theory of quantum computing can be constructed with these objects, and Dorit Aharonov, Alexei Kitaev and Noam Nisan proved in 1998 that the circuits thus generalised have the same power as unitary ones: mixed states and irreversible operations are reproduced by adding qubits that are then ignored.
 
-The result holds for initial qubits in a known state. In the same year Emanuel Knill and Raymond Laflamme studied a machine with a single qubit in a known state and all the others in the completely mixed state, which by themselves contain no information. In the presence of oracles it is less powerful than an ordinary quantum computer, and yet it estimates the trace of a unitary matrix of order $2^n$, divided by $2^n$, a task for which no efficient classical methods are known. The problem left open at the end of the lesson on spin thus receives a partial answer: a state almost entirely disordered can still serve for computation, however small the entanglement present.
+The result holds for initial qubits in a known state. In the same year Emanuel Knill and Raymond Laflamme studied a machine with a single qubit in a known state and all the others in the completely mixed state, which by themselves contain no information. In the presence of oracles it is less powerful than an ordinary quantum computer, and yet it estimates the trace of a unitary matrix of order $2^n$, divided by $2^n$, a task for which no efficient classical methods are known. The result answers in part the question, set out at the end of lesson 10 of Mechanics, of which resource is responsible for the quantum advantage: a state almost entirely disordered can still serve for computation, however small the entanglement present.
 
 ## Problem: Two preparations of the same state {#due_preparazioni}
 
@@ -157,7 +157,7 @@ Two persons each possess a part of a composite system. Prove that no operation c
 ```svolgimento
 An operation of the second person is described by operators $I \otimes M_k$, with $\sum_k M_k^\dagger M_k = I$. If the outcomes are not communicated the overall matrix becomes $\rho' = \sum_k (I \otimes M_k)\,\rho\,(I \otimes M_k^\dagger)$. For every quantity $A$ of the first, moving a factor inside the trace,
 
-$$\text{tr}\left(\rho'(A \otimes I)\right) = \text{tr}\left(\rho\,\sum_k (I \otimes M_k^\dagger)(A \otimes I)(I \otimes M_k)\right) = \text{tr}\left(\rho\,(A \otimes I)\right).$$
+$$\text{Tr}\left(\rho'(A \otimes I)\right) = \text{Tr}\left(\rho\,\sum_k (I \otimes M_k^\dagger)(A \otimes I)(I \otimes M_k)\right) = \text{Tr}\left(\rho\,(A \otimes I)\right).$$
 
 In the second step one has used the fact that operators on distinct parts commute, so that the factors $M_k^\dagger M_k$ come together and give the identity. The mean values of all the quantities of the first person are unchanged, and with them $\rho_A$.
 
@@ -173,7 +173,7 @@ A qubit has been prepared, with equal probability, in the state $\rho_0$ or in t
 ```svolgimento
 The measurement is described by two non-negative operators $E_0$ and $E_1 = I - E_0$. The probability of answering correctly is
 
-$$p = \frac{1}{2}\,\text{tr}(\rho_0E_0) + \frac{1}{2}\,\text{tr}(\rho_1E_1) = \frac{1}{2} + \frac{1}{2}\,\text{tr}\left((\rho_0 - \rho_1)E_0\right).$$
+$$p = \frac{1}{2}\,\text{Tr}(\rho_0E_0) + \frac{1}{2}\,\text{Tr}(\rho_1E_1) = \frac{1}{2} + \frac{1}{2}\,\text{Tr}\left((\rho_0 - \rho_1)E_0\right).$$
 
 The trace is greatest when $E_0$ is the projector on the eigenvectors of $\rho_0 - \rho_1$ with positive eigenvalue, and is then the sum of those eigenvalues. For a qubit (4) of the lesson gives $\rho_0 - \rho_1 = \frac{1}{2}(\mathbf{r}_0 - \mathbf{r}_1) \cdot \boldsymbol{\sigma}$, whose eigenvalues are $\pm\frac{1}{2}|\mathbf{r}_0 - \mathbf{r}_1|$. Hence
 
@@ -181,7 +181,7 @@ $$p = \frac{1}{2}\left(1 + \frac{|\mathbf{r}_0 - \mathbf{r}_1|}{2}\right).$$
 
 The general result is due to Carl Helstrom. The best measurement is carried out along the direction that joins the two points.
 
-For $\ket{0}$ and $\ket{+}$ the vectors are perpendicular, the distance is $\sqrt{2}$ and $p = 0.854$: it is the value reported without proof in lesson 9 of Mechanics, where the angle between the two vectors is 45 degrees. For two states with the same density matrix the distance is zero, and the probability of identifying them does not exceed that of an answer given at random.
+For $\ket{0}$ and $\ket{+}$ the vectors are perpendicular, the distance is $\sqrt{2}$ and $p = 0.854$: the same value will appear in lesson 9 of Mechanics, expressed by means of the angle between the two state vectors, which is 45 degrees. For two states with the same density matrix the distance is zero, and the probability of identifying them does not exceed that of an answer given at random.
 
 For nuclei $|\mathbf{r}| = 10^{-5}$, the points are $2 \cdot 10^{-5}$ apart and $p = 0.500005$. A single nucleus gives almost no information. A sample contains however an enormous number of them, and the deviation of the sum from that of a disordered system grows as their number, while the fluctuations grow as its root: with $10^{18}$ nuclei the first exceeds the second ten thousand times over, and the signal is easily observed.
 ```
