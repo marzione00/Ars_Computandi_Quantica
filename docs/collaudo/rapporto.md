@@ -14,7 +14,7 @@ Verifica del 27 dicembre 2026, con Node.js, Python e Chromium in Linux. Prima de
 | Glossario | `tests/browser/glossary.py`: 141 voci per ciascuna lingua, con 121 figure, 471 momenti e 20 circuiti; ricerca, moduli, indice analitico e indice dei nomi, rinvii al paragrafo della lezione e ritorno, larghezza di telefono. |
 | Inglese | `tests/browser/english.py`: nessuna parola italiana in pagine, lezioni, viste, esercizi, guida ed esperimenti. |
 | Accessibilità | `tests/browser/accessibility.py`: axe-core 4.14.1 in 44 situazioni, due temi e due larghezze, senza violazioni; schede, passi ed editor con la tastiera. |
-| Sicurezza | `tests/browser/attacks.py`: testo ostile, 11 valori in cinque parti dell’indirizzo, script modificati; il laboratorio non si avvia dentro un’altra pagina e si avvia nella finestra del sito dell’autore. |
+| Sicurezza | `tests/browser/attacks.py`: testo ostile, 11 valori in cinque parti dell’indirizzo, script modificati; il laboratorio non si avvia dentro un’altra pagina e si avvia nella finestra del sito personale di Marzio De Corato. |
 | Uso senza rete | `tests/browser/offline.py`, su HTTPS locale: apertura senza rete dopo la prima visita, copie alterate sostituite, passaggio a una versione nuova. |
 | Sito pubblicato | Dopo la pubblicazione si aprono dall’indirizzo pubblico la pagina di ingresso e una lezione per lingua, e si confronta il numero di versione. |
 | Integrità | SHA-256 di 394 file pubblicati e SRI di 98 risorse locali verificati. |
@@ -35,11 +35,11 @@ Verifica del 27 dicembre 2026, con Node.js, Python e Chromium in Linux. Prima de
 
 ## Limiti noti e parti non verificate
 
-- La revisione della prosa delle versioni 1.9.1 e 1.9.2 è stata controllata automaticamente su programmi, formule isolate, tabelle, fonti e anni, che coincidono con quelli della 1.9.0. Con la 1.9.2 tutti i testi in italiano sono stati letti per esteso; di quelli in inglese sono stati riletti i soli passi modificati. I testi attendono la lettura dell’autore.
+- La revisione della prosa delle versioni 1.9.1 e 1.9.2 è stata controllata automaticamente su programmi, formule isolate, tabelle, fonti e anni, che coincidono con quelli della 1.9.0. Con la 1.9.2 tutti i testi in italiano sono stati letti per esteso; di quelli in inglese sono stati riletti i soli passi modificati. I testi attendono la lettura degli autori.
 - La parte storica è fondata sulle opere indicate fra le fonti di ogni lezione, consultate in parte direttamente e in parte attraverso le voci della Stanford Encyclopedia of Philosophy, riassunti e rassegne storiografiche. Le posizioni degli storici su Planck provengono dalla rassegna di Olivier Darrigol; i libri di Klein, Kuhn, Bachelard e Lakatos non sono stati letti.
 - Per «Origini» e per i moduli da 0 a 8 il controllo delle voci bibliografiche e delle notizie, con ciò che resta senza riscontro, è in [fonti/storia.md](../fonti/storia.md).
-- Delle 77 opere della bibliografia sono stati controllati autori, titolo, anno e pagine, per le 65 che hanno un DOI sui dati di Crossref. I commenti si fondano sulle lezioni, sui riassunti e sulla conoscenza generale delle opere: la maggior parte non è stata riletta per intero, e i giudizi attendono la lettura dell’autore.
-- In Algebra e Meccanica le notizie storiche sono state riscontrate in parte sulle opere e in parte su fonti secondarie; quelle sul problema di Sun Zi e sull’attacco di Håstad provengono da fonti secondarie. Le lezioni attendono la lettura dell’autore.
+- Delle 77 opere della bibliografia sono stati controllati autori, titolo, anno e pagine, per le 65 che hanno un DOI sui dati di Crossref. I commenti si fondano sulle lezioni, sui riassunti e sulla conoscenza generale delle opere: la maggior parte non è stata riletta per intero, e i giudizi attendono la lettura degli autori.
+- In Algebra e Meccanica le notizie storiche sono state riscontrate in parte sulle opere e in parte su fonti secondarie; quelle sul problema di Sun Zi e sull’attacco di Håstad provengono da fonti secondarie. Le lezioni attendono la lettura degli autori.
 - Firefox, Safari e dispositivi veri: i passi sono nel [protocollo](protocollo.md).
 - Le suite del browser sul sito pubblicato: sono state eseguite su un server locale con gli stessi file.
 - La lettura dei file scaricati con Qiskit.

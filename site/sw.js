@@ -3,7 +3,7 @@
 //
 // A new release arrives with a new number: the browser downloads it beside the old one, which goes on serving the open
 // pages, and uses it when they have all been closed.
-const VERSION = '1.9.2';
+const VERSION = '1.9.3';
 const PREFIX = `computandi-quantica ${new URL(self.registration.scope).pathname} `;
 const NAME = PREFIX + VERSION;
 const SCOPE = self.registration.scope;
@@ -204,7 +204,7 @@ const SUMS = {
   'assets/images/icon-192.png': '88NZWXpdTnTCbVV9bXk5I/Yvrg/e3+wqcJx5L0wWq9g=',
   'assets/images/icon-512.png': 'dRXp7DRKbdmINRHSF9Q3ql/7cq/PeYr4Aa+qaUm4qRs=',
   'assets/images/mark.svg': '+m5Ykm36X5aE5l05IBnv6aE4c+q3IytL4kh0s35ZWEU=',
-  'assets/images/symbols.svg': 's1OqB3c15Ou/QmwoIUY1wySaqlKs6vU7sPtZc9dN6TY=',
+  'assets/images/symbols.svg': 'P+B6xpYHINxGKAXbSOxU2z/ErKw4zgza34Sh4tvE9tw=',
   'assets/lab/experiments/barrier.mjs': 'TcuF7jgirHFDaJCYbwp+5tupXxIrZ1ll1XJC66H+fUo=',
   'assets/lab/experiments/bb84.mjs': 'VLDePwiFVN4o2h4g4vI/mxXWf8z/4qOp5C23+178/fo=',
   'assets/lab/experiments/codes.mjs': '4mbWbMzUke2D8Q4Ycp3mDISXpCa+9QJW1LO98ye3eIo=',
@@ -253,7 +253,7 @@ const SUMS = {
   'assets/lab/views/shapes.mjs': 'clOVCPLq9B/uH2wmuBeXnYP2vT+6s8Fx+9IUUKrM8VM=',
   'assets/lab/views/spheres.mjs': 'FQu2SnNsAmzqe7CV/Fv0G4g+TMPvt9m/8V+LMiKmGwY=',
   'assets/lab/views/views.css': '6GmBUaPZeGBKy+dc9Eu3wC5/U894F44Hl/UA8CToXNc=',
-  'bibliografia.html': 'CJDHnkbIlBB+P+qRW87476p6pIJ87iZg5mPZhWOmKR8=',
+  'bibliografia.html': 'vky+wFcNjmCOyvR/UA3aMC8g3gbD78NVLLnY70sS5bY=',
   'content/en/examples/0.md': 'tO3gBNQqEcZZ1QOwxYQwKYnZf4uzkMon2sNb0a2WwG8=',
   'content/en/examples/1.md': 'tTy3M7UqwgfJWpzQg1wgvzAO2rkqop1hSzvSjQTcKws=',
   'content/en/examples/2.md': 'AKl+BasVpDFLEi5MOAH5wcVm80Ou6H96CpPnuZevN7E=',
@@ -444,15 +444,15 @@ const SUMS = {
   'content/it/lessons/meccanica/09-postulati.md': 'dseqwvUEes5ggccG8j8tQn/6Q1G5cBKcpVQwnlgKBmU=',
   'content/it/lessons/meccanica/10-spin.md': 'OPIvfYEgZ0896Jqve2nlLipBfViDEGqmJXLswkJ1R4o=',
   'content/it/lessons/meccanica/indice.json': 'sy+q9OAPgXVUXq8PkBns+Y3t7cFIQSiCXxZE4rn6IAY=',
-  'crediti.html': '1IQwct0JCjzKOrNv5yMv3L1VLAArH64/XkoXf+wcg8I=',
-  'en/bibliography.html': 'TlKhe6dcCXf5L0tbsF5qGsdzxFzbwvF8wNICy3l5eqk=',
-  'en/credits.html': '2aqGmeBJKYUQLGsFAoDMd4mMI6X6ShZnNm3kV44h9hE=',
-  'en/glossary.html': 'TjiG1joZDNpN9XZ3q3fnp8sw27RFBhxqc6qlcwqoVAM=',
-  'en/index.html': '142dpS60lY/Y1SdlNm3wpBi/DU/XwwdCmBlrrlEsUv0=',
-  'en/lab.html': 'dvpHkMjOVAeTqbtgfSSEcgZ46FwLxEcIGiFfQJd0xqk=',
+  'crediti.html': 'ivRp4ejv20Eg8cmGQIda6LDhg43K0SlnBYF+TS1YapI=',
+  'en/bibliography.html': 'v6FTLVDuKKgt1ZTMtW3kLrEf+rDttOrPZqJP5l68/P0=',
+  'en/credits.html': 'Xo9CYiVlkBlVDRWELIYRdDiDYtBAiVDDB/xe6Fvy6l4=',
+  'en/glossary.html': 'eRhPTxJHBOcDV0szsrJ5L0MmugJWSZjXzZ2ZMqRkGxo=',
+  'en/index.html': 'vHDG+cMpgGO9OTUmVcPTKf4XyUqSlkFamqVoXQNxYB4=',
+  'en/lab.html': '1d+z3E36rxAppjUtxAAvDxTxUcLSYWra+qKDVWY9D4k=',
   'en/manifest.webmanifest': 'SzR6x5jvh0UmvrfwPlJmE9Fm3dTFXGtENOtq1eIOrtc=',
-  'glossario.html': 'M7z3QFSUe5fQESbzrQQ1xru6j33cNIUjsZl4OgdiA3I=',
-  'index.html': 'vlAHyBm1L2irJMhn9Uq7eq6AC4fk+tfGWfCK5D0vEok=',
-  'lab.html': 'AObYNQN73xQxnjz5HZzjDSaN4vWVYdk1ocmooi1fykc=',
+  'glossario.html': 'J+gBUEkoiNR6m3LTByKuR0kKbXRviGWiMQLrCGgHs4Q=',
+  'index.html': 'Qm5rwGJqh7nwCbSUyhH81p5LghzL7wE6jFWK9D+6BAY=',
+  'lab.html': '7Q6xf2rN64C5bfRXX7VVwPSKUUM5uzzuIi7qvgdCFpA=',
   'manifest.webmanifest': 'uct4RDRTaiRoM8H1si8yBE2hcUZPpcoUmKKkcEvVM9U=',
 };

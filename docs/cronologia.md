@@ -2,6 +2,10 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 1.9.3
+
+Marzio De Corato e Danilo Bruschi sono indicati come autori in ogni pagina, nei crediti, nella licenza e nei dati per la citazione. Lezioni, figure e programmi sono quelli della versione precedente.
+
 ## 1.9.2
 
 Lettura integrale dei testi, compresi quelli che nella versione 1.9.1 erano stati esaminati soltanto con una ricerca automatica: lezioni, esempi, glossario, guida, frasi delle figure e degli esperimenti, bibliografia e pagine del sito. Riscritti 114 passi, nelle due lingue: vi rimanevano chiusure sentenziose, personificazioni, periodi brevi accostati e alcuni nessi imprecisi, fra i quali il rinvio alle costanti di Planck nella lezione sul campo, che precede quella in cui sono ricavate. Due titoli di paragrafo sono cambiati, senza effetto sugli indirizzi. Formule, dati, date e programmi sono quelli della versione precedente.

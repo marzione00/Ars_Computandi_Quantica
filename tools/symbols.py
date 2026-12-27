@@ -590,7 +590,7 @@ NAMES = [
 
 def main():
     rows = [
-        '<!-- Symbols of Ars Computandi Quantica, Marzio De Corato, 2026, CC BY-NC-SA 4.0. Written by tools/symbols.py. -->',
+        '<!-- Symbols of Ars Computandi Quantica, Marzio De Corato and Danilo Bruschi, 2026, CC BY-NC-SA 4.0. Written by tools/symbols.py. -->',
         '<svg xmlns="http://www.w3.org/2000/svg">',
     ]
     for name in NAMES:

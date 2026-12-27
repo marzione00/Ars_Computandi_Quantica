@@ -1,6 +1,6 @@
 # Provenienza e licenze dei componenti
 
-Il sito non carica librerie: linguaggio, simulatore, viste ed esperimenti sono codice originale. Sono ripresi da altri progetti dello stesso autore, o distribuiti con la licenza di altri, i materiali seguenti.
+Il sito non carica librerie: linguaggio, simulatore, viste ed esperimenti sono codice originale. Sono ripresi da altri progetti degli stessi autori, o distribuiti con la licenza di altri, i materiali seguenti.
 
 ## Da Ars Programmandi
 

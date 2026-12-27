@@ -96,18 +96,18 @@ test('nel codice del sito nessun testo diventa marcatura o programma', () => {
       name,
     );
 });
-test('autore e licenza sono gli stessi in ogni pagina e in ogni documento', () => {
+test('autori e licenza sono gli stessi in ogni pagina e in ogni documento', () => {
   for (const page of PAGES) {
     const html = read(page);
     const foot = /<footer class="signature[^"]*">([\s\S]*?)<\/footer>/.exec(html);
     assert.match(
       foot[1].replace(/<[^>]+>/g, ''),
       inEnglish(page)
-        ? /^\s*Marzio De Corato · Licence CC BY-NC-SA 4\.0/
-        : /^\s*Marzio De Corato · Licenza CC BY-NC-SA 4\.0/,
+        ? /^\s*Marzio De Corato and Danilo Bruschi · Licence CC BY-NC-SA 4\.0/
+        : /^\s*Marzio De Corato e Danilo Bruschi · Licenza CC BY-NC-SA 4\.0/,
       page,
     );
-    assert.match(html, /<meta name="author" content="Marzio De Corato">/, page);
+    assert.match(html, /<meta name="author" content="Marzio De Corato, Danilo Bruschi">/, page);
     assert.match(
       html,
       /<link rel="license" href="https:\/\/creativecommons\.org\/licenses\/by-nc-sa\/4\.0\/">/,

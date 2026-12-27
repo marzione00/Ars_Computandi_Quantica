@@ -6,8 +6,10 @@ type: software
 authors:
   - family-names: De Corato
     given-names: Marzio
-version: 1.9.2
-date-released: 2026-12-26
+  - family-names: Bruschi
+    given-names: Danilo
+version: 1.9.3
+date-released: 2026-12-27
 license: CC-BY-NC-SA-4.0
 url: https://marzione00.github.io/Ars_Computandi_Quantica/
 repository-code: https://github.com/marzione00/Ars_Computandi_Quantica

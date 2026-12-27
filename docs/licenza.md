@@ -1,6 +1,6 @@
 # Licenza di Ars Computandi Quantica
 
-Ars Computandi Quantica, © 2026 Marzio De Corato.
+Ars Computandi Quantica, © 2026 Marzio De Corato e Danilo Bruschi.
 
 Testi, lezioni, esempi, esercizi, soluzioni, disegni, documentazione e codice originale sono distribuiti con licenza **Creative Commons Attribuzione, Non commerciale, Condividi allo stesso modo 4.0 Internazionale (CC BY-NC-SA 4.0)**.
 
@@ -8,9 +8,9 @@ Testi, lezioni, esempi, esercizi, soluzioni, disegni, documentazione e codice or
 - [Testo legale in italiano](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.it)
 - Il testo legale in inglese è riportato per intero in [LICENSE](../LICENSE).
 
-La licenza consente di riprodurre, distribuire e modificare il materiale a queste condizioni: citazione dell’autore, con l’indicazione della licenza e delle modifiche; esclusione degli usi commerciali; distribuzione delle opere derivate con la stessa licenza.
+La licenza consente di riprodurre, distribuire e modificare il materiale a queste condizioni: citazione degli autori, con l’indicazione della licenza e delle modifiche; esclusione degli usi commerciali; distribuzione delle opere derivate con la stessa licenza.
 
-Un uso didattico, anche in una scuola o in un’università, è permesso quando non è rivolto a un vantaggio commerciale. Per vendere i materiali, inserirli in un corso o in un servizio a pagamento, o distribuirli con una licenza diversa serve il permesso dell’autore.
+Un uso didattico, anche in una scuola o in un’università, è permesso quando non è rivolto a un vantaggio commerciale. Per vendere i materiali, inserirli in un corso o in un servizio a pagamento, o distribuirli con una licenza diversa serve il permesso degli autori.
 
 ## Come è organizzata
 
@@ -27,12 +27,12 @@ La stessa sintesi si legge nel sito, alla pagina [Licenza e crediti](https://mar
 
 ## Attribuzione
 
-- In un testo: «Ars Computandi Quantica, di Marzio De Corato, <https://marzione00.github.io/Ars_Computandi_Quantica/>, licenza CC BY-NC-SA 4.0».
-- In un programma che riprende un esempio: un commento con «Da Ars Computandi Quantica, di Marzio De Corato, CC BY-NC-SA 4.0» e l’indicazione delle modifiche.
+- In un testo: «Ars Computandi Quantica, di Marzio De Corato e Danilo Bruschi, <https://marzione00.github.io/Ars_Computandi_Quantica/>, licenza CC BY-NC-SA 4.0».
+- In un programma che riprende un esempio: un commento con «Da Ars Computandi Quantica, di Marzio De Corato e Danilo Bruschi, CC BY-NC-SA 4.0» e l’indicazione delle modifiche.
 
 ## Slide e libri
 
-Le slide del corso, di Marzio De Corato e Danilo Bruschi, si leggono dal sito personale dell’autore: le lezioni contengono soltanto il collegamento. I libri citati come fonti appartengono ai rispettivi editori; la repository ne riporta autore, titolo e paragrafo, e nessun file o brano.
+Le slide del corso, di Marzio De Corato e Danilo Bruschi, si leggono dal sito personale di Marzio De Corato: le lezioni contengono soltanto il collegamento. I libri citati come fonti appartengono ai rispettivi editori; la repository ne riporta autore, titolo e paragrafo, e nessun file o brano.
 
 ## Lavori degli utenti
 
