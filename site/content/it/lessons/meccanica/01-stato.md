@@ -44,7 +44,7 @@ Per $E$ negativo la condizione è soddisfatta in due intervalli distinti, e la l
 Un’energia potenziale con due minimi e il piano delle fasi corrispondente. La sfera e il cubo rappresentano lo stesso stato.
 ```
 
-La separazione fra le due metà è una previsione netta della meccanica classica, e la lezione 7 mostrerà che la teoria quantistica la contraddice: una particella con energia inferiore al rilievo passa da una parte all’altra, e le macchine che impiegano circuiti superconduttori o punti quantici se ne servono.
+La meccanica classica prevede dunque una separazione completa fra le due metà, che la teoria quantistica contraddice: la lezione 7 mostrerà che una particella con energia inferiore al rilievo passa da una parte all’altra, fenomeno impiegato nelle macchine con circuiti superconduttori o punti quantici.
 
 ## L’oscillatore in una sola variabile {#oscillatore}
 
@@ -66,7 +66,7 @@ Lo stato percorre una circonferenza in verso orario con velocità angolare $\ome
 Due oscillatori con la stessa pulsazione e ampiezze diverse, rappresentati dalla variabile complessa della (7).
 ```
 
-La (8) è il ponte più breve fra la meccanica classica e quella quantistica. Il fattore $e^{-i\omega t}$ è lo stesso che accompagna uno stato di energia definita, e un’equazione del primo ordine nel tempo con coefficiente immaginario ha la forma dell’equazione di Schrödinger. Nella lezione 8 la variabile $a$ diventerà l’operatore che sottrae un quanto di energia, e $|a|^2$, a meno di una costante, il numero dei quanti.
+Fra tutte le forme delle equazioni classiche la (8) è la più vicina a quelle quantistiche: il fattore $e^{-i\omega t}$ è lo stesso che accompagna uno stato di energia definita, e un’equazione del primo ordine nel tempo con coefficiente immaginario ha la forma dell’equazione di Schrödinger. Nella lezione 8 la variabile $a$ diventerà l’operatore che sottrae un quanto di energia, e $|a|^2$, a meno di una costante, il numero dei quanti.
 
 ## Le parentesi di Poisson {#parentesi}
 
@@ -102,7 +102,7 @@ Il teorema porta il nome di Joseph Liouville, il quale nel 1838 dimostrò una pr
 
 ## Che cosa si conserva della teoria {#passaggio}
 
-Il passaggio alla meccanica quantistica lascia intatta una parte della struttura e ne elimina un’altra. Restano l’hamiltoniana come generatrice del moto, la forma delle leggi algebriche, il carattere reversibile dell’evoluzione. Viene meno il punto del piano delle fasi, cioè l’idea che posizione e quantità di moto abbiano insieme valori determinati. L’area assume un significato nuovo, poiché nessuno stato quantistico può essere concentrato in una regione molto più piccola di $\hbar$, e il numero degli stati distinguibili contenuti in una regione di area $\mathcal{A}$ è circa $\mathcal{A}/2\pi\hbar$. Il primo esercizio ricava dalla stessa area il periodo del moto, e mostra perché questa regola renda conto delle frequenze emesse dagli atomi.
+Nel passaggio alla meccanica quantistica si conservano l’hamiltoniana come generatrice del moto, la forma delle leggi algebriche e il carattere reversibile dell’evoluzione, mentre viene abbandonato il punto del piano delle fasi, cioè l’idea che posizione e quantità di moto abbiano insieme valori determinati. L’area assume un significato nuovo, poiché nessuno stato quantistico può essere concentrato in una regione molto più piccola di $\hbar$, e il numero degli stati distinguibili contenuti in una regione di area $\mathcal{A}$ è circa $\mathcal{A}/2\pi\hbar$. Il primo esercizio ricava dalla stessa area il periodo del moto, e mostra perché questa regola renda conto delle frequenze emesse dagli atomi.
 
 ## Il corrispettivo classico {#classico}
 

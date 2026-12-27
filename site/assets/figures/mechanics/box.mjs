@@ -64,7 +64,7 @@ export function grid() {
   const told = COUNTS.map(count => percent(sampled(LEVEL, count), 1));
   const steps = [
     it`Con tre soli punti la spezzata segue a stento le tre semionde, e l’energia calcolata è il ${told[0]} di quella esatta.`,
-    it`Con sette punti si arriva al ${told[1]}. Le perline della lezione di Algebra e i punti della griglia obbediscono alla stessa matrice.`,
+    it`Con sette punti si arriva al ${told[1]}. Le perline della lezione di Algebra e i punti della griglia sono descritti dalla stessa matrice.`,
     it`Con quindici punti il risultato è il ${told[2]} del valore esatto, e la spezzata si distingue appena dalla sinusoide.`,
   ];
   function show(k, t) {

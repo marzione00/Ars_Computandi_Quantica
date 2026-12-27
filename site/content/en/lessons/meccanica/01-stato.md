@@ -44,7 +44,7 @@ For negative $E$ the condition is satisfied in two distinct intervals, and the l
 A potential energy with two minima and the corresponding phase plane. The sphere and the cube represent the same state.
 ```
 
-The separation between the two halves is a clear prediction of classical mechanics, and lesson 7 will show that quantum theory contradicts it: a particle with energy lower than the hill passes from one side to the other, and the machines that employ superconducting circuits or quantum dots make use of this.
+Classical mechanics thus predicts a complete separation between the two halves, which the quantum theory contradicts: lesson 7 will show that a particle with energy lower than the hump passes from one side to the other, a phenomenon employed in machines with superconducting circuits or quantum dots.
 
 ## The oscillator in a single variable {#oscillatore}
 
@@ -66,7 +66,7 @@ The state travels along a circle in the clockwise sense with angular velocity $\
 Two oscillators with the same angular frequency and different amplitudes, represented by the complex variable of (7).
 ```
 
-Equation (8) is the shortest bridge between classical and quantum mechanics. The factor $e^{-i\omega t}$ is the same that accompanies a state of definite energy, and an equation of the first order in time with an imaginary coefficient has the form of Schrödinger’s equation. In lesson 8 the variable $a$ will become the operator that subtracts a quantum of energy, and $|a|^2$, up to a constant, the number of quanta.
+Among all the forms of the classical equations (8) is the closest to the quantum ones: the factor $e^{-i\omega t}$ is the same that accompanies a state of definite energy, and an equation of the first order in time with an imaginary coefficient has the form of the Schrödinger equation. In lesson 8 the variable $a$ will become the operator that subtracts a quantum of energy, and $|a|^2$, up to a constant, the number of quanta.
 
 ## Poisson brackets {#parentesi}
 
@@ -102,7 +102,7 @@ The theorem bears the name of Joseph Liouville, who in 1838 proved a general pro
 
 ## What is preserved of the theory {#passaggio}
 
-The passage to quantum mechanics leaves one part of the structure intact and eliminates another. There remain the Hamiltonian as generator of the motion, the form of the algebraic laws, the reversible character of the evolution. What is lost is the point of the phase plane, that is the idea that position and momentum have definite values together. The area takes on a new meaning, since no quantum state can be concentrated in a region much smaller than $\hbar$, and the number of the distinguishable states contained in a region of area $\mathcal{A}$ is about $\mathcal{A}/2\pi\hbar$. The first exercise derives from the same area the period of the motion, and shows why this rule accounts for the frequencies emitted by atoms.
+In the passage to quantum mechanics the Hamiltonian as generator of the motion, the form of the algebraic laws and the reversible character of the evolution are retained, while the point of the phase plane is abandoned, that is, the idea that position and momentum have definite values together. The area takes on a new meaning, since no quantum state can be concentrated in a region much smaller than $\hbar$, and the number of the distinguishable states contained in a region of area $\mathcal{A}$ is about $\mathcal{A}/2\pi\hbar$. The first exercise derives from the same area the period of the motion, and shows why this rule accounts for the frequencies emitted by atoms.
 
 ## The classical counterpart {#classico}
 

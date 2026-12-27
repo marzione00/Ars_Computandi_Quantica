@@ -31,7 +31,7 @@ Una base corta può dunque svolgere la funzione di chiave segreta e una lunga qu
 
 ## La difficoltà al crescere della dimensione {#dimensioni}
 
-In due dimensioni il segreto è illusorio, perché un procedimento noto a Lagrange e a Gauss, analogo all’algoritmo di Euclide, riduce rapidamente qualsiasi base alla più corta. L’algoritmo del 1982 lo estende a ogni dimensione $n$ in tempo polinomiale, ma garantisce soltanto un’approssimazione il cui fattore è esponenziale:
+In due dimensioni una chiave di questo genere non offre alcuna protezione, perché un procedimento noto a Lagrange e a Gauss, analogo all’algoritmo di Euclide, riduce rapidamente qualsiasi base alla più corta. L’algoritmo del 1982 lo estende a ogni dimensione $n$ in tempo polinomiale, ma garantisce soltanto un’approssimazione il cui fattore è esponenziale:
 
 $$\Vert \mathbf{b} \Vert \leq 2^{(n-1)/2}\, \lambda_1,$$
 
@@ -49,7 +49,7 @@ $$n^{O(\log n)}$$
 
 nel grado $n$ dell’anello. Gli stessi autori precisano che il risultato ha carattere asintotico e nessuna conseguenza pratica: negli standard il grado è fissato a 256 e la sicurezza si accresce per altra via, e con quei parametri il costo supera di gran lunga ogni calcolo realizzabile. Un gruppo indipendente di crittografi, consultato prima della pubblicazione, è giunto alla medesima conclusione, e il NIST ha dichiarato di mantenere la propria fiducia negli standard. I lavori non riguardano i reticoli privi di struttura e, alla data di questa lezione, non hanno ancora superato una revisione paritaria.
 
-La vicenda mostra in quale senso la sicurezza di un cifrario sia una conoscenza provvisoria, e giustifica due indicazioni ricorrenti fra gli specialisti: scegliere parametri con un margine ampio e disporre di alternative fondate su problemi diversi.
+Se ne ricava che la sicurezza di un cifrario è una conoscenza provvisoria, e che sono giustificate due indicazioni ricorrenti fra gli specialisti: scegliere parametri con un margine ampio e disporre di alternative fondate su problemi diversi.
 
 ## Il corrispettivo classico {#classico}
 

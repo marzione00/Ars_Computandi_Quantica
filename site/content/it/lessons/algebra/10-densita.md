@@ -103,7 +103,7 @@ La lunghezza cambia quando il sistema interagisce con ciò che lo circonda. Un q
 
 $$\rho = \pmatrix{|\alpha|^2 & \alpha\beta^*\braket{e_1}{e_0} \\ \alpha^*\beta\braket{e_0}{e_1} & |\beta|^2}.$$
 
-Le probabilità sono quelle di prima, le coerenze sono moltiplicate per un fattore di modulo al più 1. Se gli incontri si susseguono con sistemi sempre nuovi i fattori si moltiplicano, e le coerenze decrescono esponenzialmente: con un fattore 0,99, dopo mille incontri ne rimangono quattro centomillesimi. È il meccanismo della decoerenza, che il modulo 1 esamina in un interferometro. La sovrapposizione sopravvive nelle correlazioni fra il qubit e tutti i sistemi incontrati, e per recuperarla occorrerebbe agire su ciascuno di essi.
+Le probabilità sono quelle di prima, le coerenze sono moltiplicate per un fattore di modulo al più 1. Se gli incontri si susseguono con sistemi sempre nuovi i fattori si moltiplicano, e le coerenze decrescono esponenzialmente: con un fattore 0,99, dopo mille incontri ne rimangono quattro centomillesimi. Questo meccanismo, detto decoerenza, sarà esaminato nel modulo 1 in un interferometro. La sovrapposizione si conserva nelle correlazioni fra il qubit e tutti i sistemi incontrati, e per recuperarla occorrerebbe agire su ciascuno di essi.
 
 ## L’entropia {#entropia}
 
@@ -181,7 +181,7 @@ $$p = \frac{1}{2}\left(1 + \frac{|\mathbf{r}_0 - \mathbf{r}_1|}{2}\right).$$
 
 Il risultato generale è di Carl Helstrom. La misura migliore si esegue lungo la direzione che unisce i due punti.
 
-Per $\ket{0}$ e $\ket{+}$ i vettori sono perpendicolari, la distanza è $\sqrt{2}$ e $p = 0{,}854$: è il valore riportato senza dimostrazione nella lezione 9 di Meccanica, dove l’angolo fra i due vettori è di 45 gradi. Per due stati con la stessa matrice densità la distanza è zero, e si può soltanto tirare a indovinare.
+Per $\ket{0}$ e $\ket{+}$ i vettori sono perpendicolari, la distanza è $\sqrt{2}$ e $p = 0{,}854$: è il valore riportato senza dimostrazione nella lezione 9 di Meccanica, dove l’angolo fra i due vettori è di 45 gradi. Per due stati con la stessa matrice densità la distanza è zero, e la probabilità di riconoscerli non supera quella di una risposta data a caso.
 
 Per i nuclei $|\mathbf{r}| = 10^{-5}$, i punti distano $2 \cdot 10^{-5}$ e $p = 0{,}500005$. Un singolo nucleo non dà quasi informazione. Un campione ne contiene però un numero enorme, e lo scarto della somma da quella di un sistema disordinato cresce come il loro numero, mentre le fluttuazioni crescono come la radice: con $10^{18}$ nuclei il primo supera le seconde di diecimila volte, e il segnale si osserva facilmente.
 ```

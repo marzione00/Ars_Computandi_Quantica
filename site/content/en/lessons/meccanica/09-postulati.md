@@ -30,7 +30,7 @@ $$\ket{\psi_k} = \frac{P_k\ket{\psi}}{\sqrt{p_k}}.$$
 
 **6. Composite systems.** The space of the states of a system formed by two parts is the tensor product of their spaces, constructed in lesson 9 of Algebra.
 
-The comparison with classical mechanics shows where the novelty falls.
+The table compares each statement with its counterpart in classical mechanics.
 
 | | Classical mechanics | Quantum mechanics |
 |---|---|---|
@@ -110,7 +110,7 @@ The fourth and the fifth statement describe two ways of evolving, and their alte
 
 $$P_n = \left(\cos^2\frac{\pi}{2n}\right)^n \approx 1 - \frac{\pi^2}{4n}.$$
 
-It tends to 1 as $n$ increases: observed continuously, the system does not move. The reason is the quadratic behaviour of the probabilities for short times, which when the time is divided into $n$ parts reduces each term by $n^2$ times. A transition at constant rate, like that of a classical bit disturbed by heat, would not be affected by the observations.
+It tends to 1 as $n$ grows, so that a system observed with ever greater frequency remains in the initial state. The reason is the quadratic behaviour of the probabilities for short times, which when the time is divided into $n$ parts reduces each term by $n^2$ times. A transition at constant rate, like that of a classical bit disturbed by heat, would not be affected by the observations.
 
 ```figura nome=zenone
 The probability that a system has remained in the initial state, with 1, 2, 4 and 16 measurements. In each case the result is supposed to have been 0.
@@ -153,7 +153,7 @@ $$P = \frac{\sin^2\theta}{1 + \cos\theta} = 1 - \cos\theta = 1 - |\braket{\phi_0
 
 It is the best value, found between 1987 and 1988 by Igor Ivanovic, Dennis Dieks and Asher Peres. For the states $\ket{0}$ and $\ket{+}$ it is $1 - 1/\sqrt{2}$, about 0.293.
 
-With an ordinary measurement with two results, chosen in the basis of the eigenvectors of one of the two states at random, one obtains a certain answer with probability $\frac{1}{2}\sin^2\theta$, that is 0.25 in the same example. It is what happens in quantum cryptography, in module 7, when the receiver reads a digit in a basis chosen at random. The measurement that errs as little as possible, but that sometimes errs, guesses instead with probability $\frac{1}{2}(1 + \sin\theta)$, 0.854. The three numbers answer different questions, and which measurement is best depends on the cost of an error and on that of a silence.
+With an ordinary measurement with two results, chosen in the basis of the eigenvectors of one of the two states at random, one obtains a certain answer with probability $\frac{1}{2}\sin^2\theta$, that is 0.25 in the same example. It is what happens in quantum cryptography, in module 7, when the receiver reads a digit in a basis chosen at random. The measurement that errs as little as possible, but that sometimes errs, guesses instead with probability $\frac{1}{2}(1 + \sin\theta)$, 0.854. Which of the three measurements is preferable depends on the cost attributed to an error and on that attributed to the absence of an answer.
 ```
 
 ## Problem: Watching over a passage {#sorvegliare}

@@ -4,7 +4,7 @@ obiettivo: Reconsider the limits of computation and distinguish what is proved f
 simbolo: nastro
 fonti: A. M. Turing, On Computable Numbers, 1936 | R. P. Feynman, Simulating Physics with Computers, 1982 | D. Deutsch, Quantum Theory, the Church–Turing Principle and the Universal Quantum Computer, 1985 | F. Arute and others, Quantum Supremacy Using a Programmable Superconducting Processor, 2019 | R. Raz, A. Tal, Oracle Separation of BQP and PH, 2019
 ---
-The course began with a definition, that of effective procedure, and with a thesis that declared it complete. The lessons that followed introduced a model of computation founded on physical laws different from those presupposed by Turing, and examined its algorithms, its devices and its consequences. It is now possible to return to the initial question and to establish what has changed.
+The course began with the definition of effective procedure and with the thesis that declares it complete. Since the subsequent lessons have introduced a model of computation founded on physical laws different from those presupposed by Turing, and have examined its algorithms, devices and consequences, it is now possible to return to the initial question and establish what has changed.
 
 ```figura nome=storia
 Seven stages of the journey, from the definition of computability to the post-quantum standards.

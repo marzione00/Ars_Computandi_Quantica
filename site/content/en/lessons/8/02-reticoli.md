@@ -31,7 +31,7 @@ A short basis can thus perform the function of a secret key and a long one that 
 
 ## Difficulty as the dimension grows {#dimensioni}
 
-In two dimensions the secret is illusory, because a procedure known to Lagrange and to Gauss, analogous to Euclid’s algorithm, quickly reduces any basis to the shortest. The algorithm of 1982 extends it to every dimension $n$ in polynomial time, but guarantees only an approximation whose factor is exponential:
+In two dimensions a key of this kind offers no protection, because a procedure known to Lagrange and Gauss, analogous to Euclid’s algorithm, quickly reduces any basis to the shortest one. The algorithm of 1982 extends it to every dimension $n$ in polynomial time, but guarantees only an approximation whose factor is exponential:
 
 $$\Vert \mathbf{b} \Vert \leq 2^{(n-1)/2}\, \lambda_1,$$
 
@@ -49,7 +49,7 @@ $$n^{O(\log n)}$$
 
 in the degree $n$ of the ring. The authors themselves specify that the result is asymptotic in character and has no practical consequences: in the standards the degree is fixed at 256 and security is increased by other means, and with those parameters the cost by far exceeds any feasible computation. An independent group of cryptographers, consulted before publication, reached the same conclusion, and NIST declared that it maintains its confidence in the standards. The papers do not concern lattices without structure and, at the date of this lesson, have not yet passed a peer review.
 
-The episode shows in what sense the security of a cipher is provisional knowledge, and justifies two recommendations common among specialists: choosing parameters with an ample margin and having alternatives founded on different problems.
+It follows that the security of a cipher is provisional knowledge, and that two recommendations recurrent among specialists are justified: to choose parameters with a wide margin and to have available alternatives founded on different problems.
 
 ## The classical counterpart {#classico}
 

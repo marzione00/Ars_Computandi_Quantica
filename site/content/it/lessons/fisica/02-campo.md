@@ -48,11 +48,11 @@ dove $\varepsilon_0$ e $\mu_0$ sono due costanti che si determinano con esperime
 Un’onda elettromagnetica che avanza verso destra. Le frecce indicano il valore dei due campi nei punti dell’asse.
 ```
 
-Heinrich Hertz produsse e rivelò onde di questo tipo fra il 1886 e il 1888. La convergenza di due domini indipendenti, l’ottica e l’elettromagnetismo, costituiva una prova più convincente di qualunque esperimento singolo, e riproduce lo schema già osservato con le costanti ricavate da Planck. Nel corso delle stesse ricerche Hertz notò che la luce ultravioletta facilitava lo scoccare di una scintilla fra due conduttori, fenomeno che annotò senza spiegarlo. Era l’effetto fotoelettrico, dal quale la teoria che stava confermando avrebbe ricevuto la prima smentita.
+Heinrich Hertz produsse e rivelò onde di questo tipo fra il 1886 e il 1888. Il fatto che due domini indipendenti, l’ottica e l’elettromagnetismo, conducessero allo stesso valore costituiva una prova più convincente di qualunque esperimento singolo, e un accordo dello stesso genere si incontrerà, nella quarta lezione, a proposito delle costanti ricavate da Planck. Nel corso delle stesse ricerche Hertz notò che la luce ultravioletta facilitava lo scoccare di una scintilla fra due conduttori, fenomeno che annotò senza spiegarlo. Si trattava dell’effetto fotoelettrico, che di lì a pochi anni sarebbe risultato inspiegabile con la teoria ondulatoria che quelle ricerche confermavano.
 
 ## L’abbandono dell’etere {#etere}
 
-Per Maxwell e per i suoi contemporanei un’onda era necessariamente il moto di qualcosa, e l’etere restava indispensabile. La Terra, percorrendo la propria orbita, avrebbe dovuto attraversarlo, e la velocità della luce sarebbe dovuta apparire diversa nelle diverse direzioni. Albert Michelson, da solo nel 1881 e con Edward Morley nel 1887, confrontò con un interferometro i tempi di percorrenza lungo due bracci perpendicolari, e trovò una differenza molto inferiore a quella prevista. Lo strumento è lo stesso che, con un solo fotone, realizza una porta H seguita da una fase e da una seconda porta H.
+Per Maxwell e per i suoi contemporanei un’onda era necessariamente il moto di qualcosa, e l’esistenza dell’etere appariva perciò indispensabile. La Terra, percorrendo la propria orbita, avrebbe dovuto attraversarlo, e la velocità della luce sarebbe dovuta apparire diversa nelle diverse direzioni. Albert Michelson, da solo nel 1881 e con Edward Morley nel 1887, confrontò con un interferometro i tempi di percorrenza lungo due bracci perpendicolari, e trovò una differenza molto inferiore a quella prevista. Lo strumento è lo stesso che, con un solo fotone, realizza una porta H seguita da una fase e da una seconda porta H.
 
 Nel 1905 Einstein ricostruì la cinematica su due postulati, l’equivalenza dei sistemi di riferimento in moto uniforme e la costanza della velocità della luce, e osservò che l’etere diventava superfluo. Il campo elettromagnetico cessava di essere lo stato di un mezzo e diventava un ente autonomo. Le equazioni di Maxwell rimasero intatte, mentre mutò la risposta alla domanda su che cosa descrivessero, e una separazione analoga fra formalismo e interpretazione si ripresenterà nella meccanica quantistica.
 
@@ -85,7 +85,7 @@ Il risultato, una velocità minore nell’acqua, è corretto ed è stato conferm
 
 L’errore risiede nel passo successivo, dalla falsità di una teoria alla verità dell’altra. Il passaggio sarebbe lecito se le alternative fossero soltanto due, e nel 1850 la supposizione era ragionevole, poiché nessuno ne aveva concepita una terza. A questa situazione si riferisce l’osservazione di Duhem: l’elenco delle ipotesi disponibili riflette lo stato della ricerca, e un esperimento sceglie all’interno di esso.
 
-Si noti che i quanti di luce non hanno rimesso in onore i corpuscoli di Newton. La teoria quantistica prevede per la velocità nell’acqua lo stesso valore della teoria ondulatoria.
+Si noti che l’introduzione dei quanti di luce non equivale a un ritorno ai corpuscoli di Newton, giacché la teoria quantistica prevede per la velocità nell’acqua lo stesso valore della teoria ondulatoria.
 ```
 
 ## Domanda: L’etere e lo stato quantistico {#etere_stato}
@@ -97,7 +97,7 @@ A favore si può osservare che in entrambi i casi le equazioni hanno raggiunto l
 
 Contro l’analogia si può indicare una differenza di contenuto. Rimosso l’etere, restava un campo con un valore in ogni punto, misurabile e dotato di energia, e la teoria indicava con chiarezza che cosa esistesse, mentre lo stato di $n$ particelle quantistiche è una funzione definita su uno spazio di dimensione $3n$, e la teoria, nella formulazione ordinaria, assegna un ruolo particolare alla misura senza definirla. L’etere fu inoltre eliminato da una teoria nuova, che spiegava perché fosse superfluo, mentre chi oggi rifiuta la domanda propone spesso di lasciare la teoria com’è.
 
-L’analogia mostra dunque che la domanda potrebbe risultare mal posta, e non dimostra che lo sia.
+Dall’analogia si ricava dunque che la domanda potrebbe risultare mal posta, senza che ciò sia dimostrato.
 ```
 
 ## Domanda: Il disco e la previsione {#disco}

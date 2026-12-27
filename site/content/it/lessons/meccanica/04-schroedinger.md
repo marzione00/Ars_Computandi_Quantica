@@ -85,7 +85,7 @@ Si cerchino le soluzioni della (4) nelle quali la dipendenza dal tempo si separa
 
 $$H\ket{\varphi} = E\ket{\varphi}, \quad \ket{\psi(t)} = e^{-iEt/\hbar}\ket{\varphi}.$$
 
-Il fattore ha modulo 1 ed è comune a tutte le componenti. È dunque una fase globale, e nessuna probabilità, di nessuna misura, varia nel tempo: da questo deriva il nome di **stato stazionario**. L’elettrone che secondo Bohr percorreva un’orbita senza irradiare occupa, nella nuova teoria, uno stato nel quale nulla si muove.
+Il fattore ha modulo 1 ed è comune a tutte le componenti. È dunque una fase globale, e nessuna probabilità, di nessuna misura, varia nel tempo: da questo deriva il nome di **stato stazionario**. L’orbita che secondo Bohr l’elettrone percorreva senza irradiare è sostituita, nella nuova teoria, da uno stato nel quale ogni probabilità è costante.
 
 Se gli autovettori $\ket{\varphi_n}$ formano una base, l’evoluzione di qualunque stato è nota. Si calcolano le coordinate iniziali $c_n = \braket{\varphi_n}{\psi(0)}$, e
 
@@ -146,7 +146,7 @@ Gli ultimi due termini sono uno l’opposto del coniugato dell’altro, e la lor
 
 $$j = \frac{\hbar k}{m}\left(1 - |r|^2\right).$$
 
-La corrente non dipende dalla posizione, come richiede la (8) per uno stato stazionario, nel quale la densità è costante nel tempo. Il primo termine è la corrente dell’onda incidente, il secondo quella dell’onda riflessa cambiata di segno. Il quadrato $|r|^2$ è dunque la probabilità che la particella venga riflessa. Se $|r| = 1$ la corrente è nulla e la densità si annulla in punti equidistanti: l’onda è stazionaria, come quella di una corda davanti a un estremo fisso.
+La corrente è la stessa in ogni posizione, come richiede la (8) per uno stato stazionario, nel quale la densità è costante nel tempo. Il primo termine è la corrente dell’onda incidente, il secondo quella dell’onda riflessa cambiata di segno. Il quadrato $|r|^2$ è dunque la probabilità che la particella venga riflessa. Se $|r| = 1$ la corrente è nulla e la densità si annulla in punti equidistanti: l’onda è stazionaria, come quella di una corda davanti a un estremo fisso.
 ```
 
 ## Problema: Un passo unitario {#passo}

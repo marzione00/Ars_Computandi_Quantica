@@ -11,7 +11,7 @@ Il calcolo quantistico combina le possibilità secondo una regola diversa da que
 
 Nell’ottobre del 1900 Max Planck propose una formula corretta per lo spettro della radiazione emessa da un corpo caldo, e in dicembre riuscì a dedurla dividendo l’energia dei corpi che scambiano luce di frequenza $\nu$ in elementi di grandezza $h\nu$, dove $h$ è una costante di natura. Il significato che egli attribuiva a tale divisione è discusso nella parte sulle origini. Cinque anni più tardi Albert Einstein assegnò una struttura discreta alla luce stessa, e spiegò in questo modo l’effetto fotoelettrico. La luce, che per tutto l’Ottocento era stata descritta come un’onda in base alle prove fornite dall’interferenza, si presentava ora anche come un insieme di corpuscoli.
 
-Fra il 1923 e il 1924 Louis de Broglie estese l’ambiguità alla materia, proponendo di associare a ogni particella di quantità di moto $p$ una lunghezza d’onda
+Fra il 1923 e il 1924 Louis de Broglie estese alla materia questa duplicità di descrizione, proponendo di associare a ogni particella di quantità di moto $p$ una lunghezza d’onda
 
 $$\lambda = \frac{h}{p}.$$
 
@@ -109,7 +109,7 @@ Il confronto con una macchina probabilistica chiarisce che cosa la regola aggiun
 
 $$S = \frac{1}{2}\pmatrix{1 & 1 \\ 1 & 1},$$
 
-e una seconda applicazione della stessa matrice lascia inalterata la distribuzione $(1/2, 1/2)$. Poiché i suoi elementi sono non negativi, nessuna successione di divisori classici può rendere impossibile un’uscita raggiungibile da almeno uno dei cammini. La matrice della porta H possiede un elemento negativo, e due sue applicazioni consecutive riportano la particella con certezza sul cammino iniziale. La possibilità di sottrarre contributi, preclusa alla teoria classica delle probabilità, è la risorsa che gli algoritmi quantistici sfruttano: essi dispongono le fasi in modo che i cammini diretti verso le risposte errate si elidano.
+e una seconda applicazione della stessa matrice lascia inalterata la distribuzione $(1/2, 1/2)$. Poiché i suoi elementi sono non negativi, nessuna successione di divisori classici può rendere impossibile un’uscita raggiungibile da almeno uno dei cammini. La matrice della porta H possiede un elemento negativo, e due sue applicazioni consecutive riportano la particella con certezza sul cammino iniziale. La possibilità di sottrarre contributi, assente nella teoria classica delle probabilità, è utilizzata dagli algoritmi quantistici, nei quali le fasi sono disposte in modo che i cammini diretti verso le risposte errate si elidano.
 
 La regola (2) vale finché i cammini restano indistinguibili. Che cosa accada quando il dispositivo, o l’ambiente che lo circonda, conserva una traccia di quello percorso è l’argomento dell’ultima lezione di questo modulo.
 

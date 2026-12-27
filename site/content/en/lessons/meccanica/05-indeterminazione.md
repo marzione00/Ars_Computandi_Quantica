@@ -4,7 +4,7 @@ obiettivo: Compute how the wave of a free particle widens, prove the uncertainty
 simbolo: crescita
 fonti: E. H. Kennard, Zur Quantenmechanik einfacher Bewegungstypen, 1927 | C. G. Darwin, Free Motion in the Wave Mechanics, 1927 | H. P. Robertson, The Uncertainty Principle, 1929 | E. Wigner, On the Quantum Correction for Thermodynamic Equilibrium, 1932 | R. L. Hudson, When is the Wigner Quasi-Probability Density Non-Negative?, 1974 | H. Maassen, J. B. M. Uffink, Generalized Entropic Uncertainty Relations, 1988 | D. L. Donoho, P. B. Stark, Uncertainty Principles and Signal Recovery, 1989 | S. D. Bartlett, B. C. Sanders, S. L. Braunstein, K. Nemoto, Efficient Classical Simulation of Continuous Variable Quantum Information Processes, 2002 | O. Nairz, M. Arndt, A. Zeilinger, Experimental Verification of the Heisenberg Uncertainty Principle for Fullerene Molecules, 2002 | Halliday, Resnick, Walker, §38.7 | Haroche, Raimond, §2.1
 ---
-The seventh lesson of the historical part distinguished the meanings that were attributed to Heisenberg’s relation, and reported without proof Earle Kennard’s inequality. In the article of 1927 in which it appears, the author was studying a more concrete problem: how the wave of a particle that is free, or subject to simple forces, evolves in time. In the same year Charles Galton Darwin, grandson of the naturalist, devoted a long memoir to free motion. Both found that the centre of the wave moves like a classical particle and that its width increases without limit.
+The seventh lesson of the historical part has distinguished the meanings that were attributed to Heisenberg’s relation, and has reported without proof the inequality of Earle Kennard. The article of 1927 in which the latter appears dealt with a more concrete problem, the evolution in time of the wave of a free particle, or of one subject to simple forces. In the same year Charles Galton Darwin, grandson of the naturalist, devoted a long memoir to free motion. Both found that the centre of the wave moves like a classical particle and that its width increases without limit.
 
 The calculation is carried out before the principle is stated, and will show that the spreading and the inequality have the same origin, and that the properly quantum part of the phenomenon is different from the one usually emphasised.
 
@@ -72,7 +72,7 @@ From the proof one derives the exact meaning of (6). The two quantities $\Delta 
 
 ## A slit {#fenditura}
 
-Diffraction is the case in which the relation is observed most directly. A screen with a slit of width $a$ lets through only the part of the wave that falls on it, and localises the particle, in the transverse direction, within the distance $a$. The intensity at a great distance is the square of the Fourier transform of a function constant on the interval, and vanishes for the first time in the direction
+The relation is observed most directly in diffraction. A screen with a slit of width $a$ lets through only the part of the wave that falls on it, and localises the particle, in the transverse direction, within the distance $a$. The intensity at a great distance is the square of the Fourier transform of a function constant on the interval, and vanishes for the first time in the direction
 
 $$\sin\theta = \frac{\lambda}{a}.$$
 
@@ -124,7 +124,7 @@ The experiment follows a free packet and allows its initial width and its moment
 
 ## The classical counterpart {#classico}
 
-The observations on the Wigner function have a consequence for computation. If all the states are Gaussian and the Hamiltonians are at most quadratic in the positions and in the momenta, a classical program can draw the points of a cloud, move them according to the classical laws and reproduce the statistics of every measurement of the same kind. Stephen Bartlett and his collaborators proved in 2002 that the simulation is efficient for any number of particles. It is the analogue, for continuous variables, of the theorem of Gottesman and Knill on the circuits composed of H, S and CNOT gates. The widening of packets alone, and uncertainty itself, therefore procure no advantage, which requires states with a negative Wigner function.
+The observations on the Wigner function have a consequence for computation. If all the states are Gaussian and the Hamiltonians are at most quadratic in the positions and in the momenta, a classical program can draw the points of a cloud, move them according to the classical laws and reproduce the statistics of every measurement of the same kind. Stephen Bartlett and his collaborators proved in 2002 that the simulation is efficient for any number of particles. This is the analogue, for continuous variables, of the theorem of Gottesman and Knill on the circuits composed of H, S and CNOT gates. A computational advantage therefore requires states with a negative Wigner function, and cannot derive from the spreading of packets alone nor from uncertainty.
 
 The inequality has a discrete counterpart, useful in the processing of signals. David Donoho and Philip Stark proved in 1989 that if a sequence of $N$ numbers has $N_f$ elements different from zero, and its discrete transform has $N_{\hat{f}}$ of them, then
 

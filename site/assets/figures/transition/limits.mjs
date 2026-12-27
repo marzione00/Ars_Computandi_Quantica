@@ -82,7 +82,7 @@ export function duality() {
   const angles = [0, Math.PI / 5, Math.PI / 2];
   const middle = pair(angles[1]);
   const steps = [
-    it`Se nulla distingue i due cammini le frange hanno contrasto massimo, e sul cammino percorso si può soltanto tirare a indovinare.`,
+    it`Se nulla distingue i due cammini le frange hanno contrasto massimo, e un’ipotesi sul cammino percorso è corretta in metà dei casi.`,
     it`Una traccia parziale offre una conoscenza parziale: qui il ${percent(middle.path, 0)} di quella possibile, con frange ancora visibili al ${percent(middle.fringes, 0)}. I quadrati delle due quantità sommano a 1.`,
     it`Quando la traccia identifica il cammino con certezza le frange scompaiono. Fra i due estremi il passaggio è continuo.`,
   ];

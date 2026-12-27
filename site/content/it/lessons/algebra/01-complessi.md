@@ -22,7 +22,7 @@ Bombelli suppose che le due radici cubiche avessero la forma $a + b\sqrt{-1}$ e 
 
 $$(2 + \sqrt{-1})^3 = 8 + 12\sqrt{-1} - 6 - \sqrt{-1} = 2 + 11\sqrt{-1}$$
 
-e $11\sqrt{-1}$ è la radice quadrata di $-121$. Nella somma i termini che contengono $\sqrt{-1}$ si annullano, e resta $x = 4$. Il procedimento conduce da un dato reale a un risultato reale attraversando quantità che reali non sono, e fu questa circostanza a impedire che venissero scartate. La stessa situazione si presenterà nel calcolo quantistico, dove i dati e le probabilità sono numeri reali e le ampiezze intermedie sono complesse.
+e $11\sqrt{-1}$ è la radice quadrata di $-121$. Nella somma i termini che contengono $\sqrt{-1}$ si annullano, e resta $x = 4$. I dati e il risultato sono numeri reali, mentre le quantità intermedie non lo sono, e fu questa circostanza a impedire che venissero scartate. La stessa situazione si presenterà nel calcolo quantistico, dove i dati e le probabilità sono numeri reali e le ampiezze intermedie sono complesse.
 
 ## Definizione e operazioni {#definizione}
 
@@ -82,7 +82,7 @@ Quando si sommano due oscillazioni con la stessa pulsazione il fattore $e^{i\ome
 
 $$|1 + e^{i\varphi}|^2 = (1 + e^{i\varphi})(1 + e^{-i\varphi}) = 2\,(1 + \cos\varphi),$$
 
-e si ritrova la formula dell’interferenza incontrata nella seconda lezione della parte storica. Il termine $2\cos\varphi$ proviene dai due prodotti misti, che mancherebbero se si sommassero i quadrati dei moduli. La (11) contiene l’intera differenza fra una teoria che somma ampiezze e una che somma probabilità.
+e si ritrova la formula dell’interferenza incontrata nella seconda lezione della parte storica. Il termine $2\cos\varphi$ proviene dai due prodotti misti, che mancherebbero se si sommassero i quadrati dei moduli. In tale termine consiste la differenza fra una teoria che somma ampiezze e una che somma probabilità.
 
 ## Le radici dell’unità {#radici}
 
@@ -123,7 +123,7 @@ h q;
 
 Dopo la seconda porta H l’ampiezza dello stato 0 è $(1 + e^{i\varphi})/2$, e la sua probabilità è un quarto della (11), cioè $(1 + \cos\varphi)/2$. Per $\varphi = \pi/3$ il coseno vale $1/2$, e si ottengono le frazioni indicate.
 
-## I numeri complessi sono indispensabili? {#necessari}
+## La necessità dei numeri complessi {#necessari}
 
 Nella fisica classica l’uso dei numeri complessi è una comodità, poiché alla fine del calcolo si considera la sola parte reale. Erwin Schrödinger avrebbe voluto che la situazione restasse la stessa: in una lettera a Hendrik Lorentz del 6 giugno 1926 definì sgradevole la presenza dei numeri complessi nella propria equazione, e si disse convinto che la funzione d’onda fosse in fondo una funzione reale.
 

@@ -82,11 +82,11 @@ c[0] = measure b;
 L’oracolo interrogato con un ingresso alla volta, poi con una sovrapposizione, infine letto.
 ```
 
-Dopo l’oracolo lo stato contiene i quattro valori di $f$, ma la misura ne restituisce uno soltanto, relativo a un ingresso estratto a sorte, e un procedimento classico otterrebbe la medesima informazione scegliendo $x$ a caso prima di interrogare la funzione. Il cosiddetto parallelismo quantistico è quindi, preso isolatamente, privo di utilità: il vantaggio dei procedimenti che seguono nasce dalle operazioni eseguite fra l’oracolo e la misura, le quali fanno interferire i termini della sovrapposizione in modo che l’esito dipenda da una proprietà globale della funzione.
+Dopo l’oracolo lo stato contiene i quattro valori di $f$, ma la misura ne restituisce uno soltanto, relativo a un ingresso estratto a sorte, e un procedimento classico otterrebbe la medesima informazione scegliendo $x$ a caso prima di interrogare la funzione. Il cosiddetto parallelismo quantistico è quindi, preso isolatamente, privo di utilità, e il vantaggio dei procedimenti che seguono deriva dalle operazioni eseguite fra l’oracolo e la misura, le quali fanno interferire i termini della sovrapposizione in modo che l’esito dipenda da una proprietà globale della funzione.
 
 ## Che cosa dimostra un oracolo {#relativizzazione}
 
-Il ricorso agli oracoli comporta un limite che la teoria classica ha chiarito con esattezza. Nel 1975 Theodore Baker, John Gill e Robert Solovay costruirono due oracoli $A$ e $B$ tali che
+Le conclusioni che si possono trarre dagli oracoli sono limitate, come la teoria classica ha chiarito con esattezza. Nel 1975 Theodore Baker, John Gill e Robert Solovay costruirono due oracoli $A$ e $B$ tali che
 
 $$\mathrm{P}^A = \mathrm{NP}^A, \quad \mathrm{P}^B \neq \mathrm{NP}^B,$$
 

@@ -18,7 +18,7 @@ The general construction uses a number of gates that may grow exponentially with
 
 $$2^{2^n},$$
 
-whereas the circuits that can be composed with $g$ gates are at most of the order of $(c\,g)^{2g}$, where $c$ is a constant; for them to suffice to represent all the functions, $g$ must be at least of the order of $2^n / n$. The argument proves that difficult functions abound without indicating any, and the search for an explicit function that requires very large circuits remains one of the most important open problems of the discipline.
+whereas the circuits that can be composed with $g$ gates are at most of the order of $(c\,g)^{2g}$, where $c$ is a constant; for them to suffice to represent all the functions, $g$ must be at least of the order of $2^n / n$. It follows that the hard functions are the great majority, although the argument indicates none of them, and the search for an explicit function that requires very large circuits remains one of the most important open problems of the discipline.
 
 Unlike a Turing machine, a circuit handles inputs of one length only, so that an algorithm corresponds to a family of circuits, one for each $n$, and the family is required to be **uniform**, that is, there must exist an efficient procedure capable of constructing each of its elements; the same condition will be imposed on quantum circuits.
 

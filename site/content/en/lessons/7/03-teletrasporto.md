@@ -65,7 +65,7 @@ r = measure b;
 110 1/4
 ```
 
-The panel **Spheres** shows the arrow of `m` reappearing on `b` after the corrections, whatever outcome is drawn. The qubit `m` has been left in a basis state: the original has been destroyed by the measurement, in agreement with the theorem that forbids copying.
+The panel **Spheres** shows the arrow of `m` reappearing on `b` after the corrections, whatever outcome is drawn. The qubit `m` has remained in a basis state, since the measurement has destroyed the original, in agreement with the theorem that forbids copying.
 
 ## The function of the two bits {#due_bit}
 

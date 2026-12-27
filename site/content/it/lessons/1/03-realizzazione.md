@@ -4,7 +4,7 @@ obiettivo: Riconoscere i requisiti di un calcolatore quantistico e il modo in cu
 simbolo: criostato
 fonti: J. I. Cirac, P. Zoller, Quantum Computations with Cold Trapped Ions, 1995 | Y. Nakamura, Yu. A. Pashkin, J. S. Tsai, Coherent Control of Macroscopic Quantum States in a Single-Cooper-Pair Box, 1999 | D. P. DiVincenzo, The Physical Implementation of Quantum Computation, 2000 | Haroche, Raimond, §§3.3, 8.4, 8.6
 ---
-La teoria del calcolo quantistico prescinde dal sistema fisico che ne ospita gli stati, come quella del calcolo classico prescinde dai transistor. Il passaggio dalla teoria al dispositivo incontra però una difficoltà che l’elettronica digitale non conosce, perché richiede sistemi tanto isolati da conservare le ampiezze e, nello stesso tempo, tanto accessibili da poter essere manipolati e letti. Le tecnologie disponibili si distinguono per il compromesso che realizzano fra queste due esigenze.
+La teoria del calcolo quantistico prescinde dal sistema fisico che ne ospita gli stati, come quella del calcolo classico prescinde dai transistor. Il passaggio dalla teoria al dispositivo incontra però una difficoltà assente nell’elettronica digitale, perché richiede sistemi tanto isolati da conservare le ampiezze e, nello stesso tempo, tanto accessibili da poter essere manipolati e letti, due esigenze fra le quali ciascuna delle tecnologie disponibili realizza un diverso compromesso.
 
 ## I requisiti {#requisiti}
 

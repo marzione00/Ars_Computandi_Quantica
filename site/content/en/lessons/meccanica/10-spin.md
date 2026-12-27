@@ -10,7 +10,7 @@ For quantum computation the spin is the reference case, being the simplest possi
 
 ## A magnetic gyroscope {#giroscopio}
 
-An inclined spinning top does not fall: its axis describes a cone around the vertical. The weight exerts in fact a torque perpendicular to the axis, and the angular momentum, instead of diminishing, changes direction. A magnet that possesses an angular momentum $\mathbf{s}$ and a proportional magnetic moment, $\boldsymbol{\mu} = \gamma\mathbf{s}$, behaves in the same way in a magnetic field $\mathbf{B}$:
+The axis of an inclined top describes a cone about the vertical, because the weight exerts a torque perpendicular to the axis, and the angular momentum, instead of decreasing, changes direction. A magnet that possesses an angular momentum $\mathbf{s}$ and a proportional magnetic moment, $\boldsymbol{\mu} = \gamma\mathbf{s}$, behaves in the same way in a magnetic field $\mathbf{B}$:
 
 $$\frac{d\mathbf{s}}{dt} = \gamma\,\mathbf{s} \times \mathbf{B}.$$
 
@@ -119,9 +119,9 @@ The precision depends only on the duration of the wait, and by this procedure th
 
 ## The classical counterpart {#classico}
 
-Formula (1) is a classical equation, and an isolated spin is simulated with three numbers. For $N$ spins that do not interact $3N$ are enough; if they interact, the state can become entangled, and the postulate of composite systems requires $2^N$ of them. The difference between the two cases had a part in the history of the first quantum computers.
+Formula (1) is a classical equation, and an isolated spin is simulated with three numbers. For $N$ spins that do not interact $3N$ are enough; if they interact, the state can become entangled, and the postulate of composite systems requires $2^N$ of them. This difference was discussed in connection with the first quantum computers.
 
-Between 1998 and 2001 algorithms with few qubits, up to the factorisation of 15, were carried out with magnetic resonance on molecules in solution. At room temperature the two levels of a nucleus are occupied in almost equal measure: for a proton in 3 teslas the difference between the probabilities is two parts in a hundred thousand. In 1999 Samuel Braunstein and five other authors proved that states so close to complete disorder can always be described as mixtures of independent spins, so that in those experiments entanglement was absent at every instant. The dynamics was the one prescribed by the gates, and for simulating it with a great number of nuclei no efficient classical method was known; it remained doubtful whether one could speak of quantum computing in the full sense. The question of which resource is responsible for the advantage, opened on that occasion, runs through all the following modules.
+Between 1998 and 2001 algorithms with few qubits, up to the factorisation of 15, were carried out with magnetic resonance on molecules in solution. At room temperature the two levels of a nucleus are occupied in almost equal measure: for a proton in 3 teslas the difference between the probabilities is two parts in a hundred thousand. In 1999 Samuel Braunstein and five other authors proved that states so close to complete disorder can always be described as mixtures of independent spins, so that in those experiments entanglement was absent at every instant. The dynamics was the one prescribed by the gates, and for simulating it with a great number of nuclei no efficient classical method was known; it remained doubtful whether one could speak of quantum computing in the full sense. The question of which resource is responsible for the advantage, which arose on that occasion, will be taken up several times in the following modules.
 
 ## Problem: The possible values of an angular momentum {#momento}
 

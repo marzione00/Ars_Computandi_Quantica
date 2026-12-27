@@ -22,7 +22,7 @@ Bombelli supposed that the two cube roots had the form $a + b\sqrt{-1}$ and $a -
 
 $$(2 + \sqrt{-1})^3 = 8 + 12\sqrt{-1} - 6 - \sqrt{-1} = 2 + 11\sqrt{-1}$$
 
-and $11\sqrt{-1}$ is the square root of $-121$. In the sum the terms that contain $\sqrt{-1}$ cancel, and $x = 4$ remains. The procedure leads from a real datum to a real result through quantities that are not real, and it was this circumstance that prevented them from being discarded. The same situation will present itself in quantum computing, where the data and the probabilities are real numbers and the intermediate amplitudes are complex.
+and $11\sqrt{-1}$ is the square root of $-121$. In the sum the terms that contain $\sqrt{-1}$ cancel, and $x = 4$ remains. The data and the result are real numbers, while the intermediate quantities are not, and it was this circumstance that prevented them from being discarded. The same situation will present itself in quantum computing, where the data and the probabilities are real numbers and the intermediate amplitudes are complex.
 
 ## Definition and operations {#definizione}
 
@@ -82,7 +82,7 @@ When two oscillations with the same angular frequency are added, the factor $e^{
 
 $$|1 + e^{i\varphi}|^2 = (1 + e^{i\varphi})(1 + e^{-i\varphi}) = 2\,(1 + \cos\varphi),$$
 
-and one finds again the formula of interference met in the second lesson of the historical part. The term $2\cos\varphi$ comes from the two mixed products, which would be missing if the squared moduli were added. Formula (11) contains the whole difference between a theory that adds amplitudes and one that adds probabilities.
+and one finds again the formula of interference met in the second lesson of the historical part. The term $2\cos\varphi$ comes from the two mixed products, which would be missing if the squared moduli were added. In this term consists the difference between a theory that adds amplitudes and one that adds probabilities.
 
 ## The roots of unity {#radici}
 
@@ -123,7 +123,7 @@ h q;
 
 After the second H gate the amplitude of the state 0 is $(1 + e^{i\varphi})/2$, and its probability is a quarter of (11), that is $(1 + \cos\varphi)/2$. For $\varphi = \pi/3$ the cosine is $1/2$, and one obtains the fractions indicated.
 
-## Are complex numbers indispensable? {#necessari}
+## The necessity of complex numbers {#necessari}
 
 In classical physics the use of complex numbers is a convenience, since at the end of the calculation only the real part is considered. Erwin Schrödinger would have liked the situation to remain the same: in a letter to Hendrik Lorentz of 6 June 1926 he called the presence of complex numbers in his own equation unpleasant, and declared himself convinced that the wave function was at bottom a real function.
 

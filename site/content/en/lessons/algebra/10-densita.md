@@ -103,7 +103,7 @@ The length changes when the system interacts with what surrounds it. Let a qubit
 
 $$\rho = \pmatrix{|\alpha|^2 & \alpha\beta^*\braket{e_1}{e_0} \\ \alpha^*\beta\braket{e_0}{e_1} & |\beta|^2}.$$
 
-The probabilities are those of before, the coherences are multiplied by a factor of modulus at most 1. If the encounters follow one another with ever new systems the factors are multiplied, and the coherences decrease exponentially: with a factor of 0.99, after a thousand encounters four hundred-thousandths of them remain. This is the mechanism of decoherence, which module 1 examines in an interferometer. The superposition survives in the correlations between the qubit and all the systems met, and to recover it one would have to act on each of them.
+The probabilities are those of before, the coherences are multiplied by a factor of modulus at most 1. If the encounters follow one another with ever new systems the factors are multiplied, and the coherences decrease exponentially: with a factor of 0.99, after a thousand encounters four hundred-thousandths of them remain. This mechanism, called decoherence, will be examined in module 1 in an interferometer. The superposition is preserved in the correlations between the qubit and all the systems encountered, and to recover it one would have to act on each of them.
 
 ## Entropy {#entropia}
 
@@ -181,7 +181,7 @@ $$p = \frac{1}{2}\left(1 + \frac{|\mathbf{r}_0 - \mathbf{r}_1|}{2}\right).$$
 
 The general result is due to Carl Helstrom. The best measurement is carried out along the direction that joins the two points.
 
-For $\ket{0}$ and $\ket{+}$ the vectors are perpendicular, the distance is $\sqrt{2}$ and $p = 0.854$: it is the value reported without proof in lesson 9 of Mechanics, where the angle between the two vectors is 45 degrees. For two states with the same density matrix the distance is zero, and one can only guess at random.
+For $\ket{0}$ and $\ket{+}$ the vectors are perpendicular, the distance is $\sqrt{2}$ and $p = 0.854$: it is the value reported without proof in lesson 9 of Mechanics, where the angle between the two vectors is 45 degrees. For two states with the same density matrix the distance is zero, and the probability of identifying them does not exceed that of an answer given at random.
 
 For nuclei $|\mathbf{r}| = 10^{-5}$, the points are $2 \cdot 10^{-5}$ apart and $p = 0.500005$. A single nucleus gives almost no information. A sample contains however an enormous number of them, and the deviation of the sum from that of a disordered system grows as their number, while the fluctuations grow as its root: with $10^{18}$ nuclei the first exceeds the second ten thousand times over, and the signal is easily observed.
 ```

@@ -18,7 +18,7 @@ La costruzione generale impiega un numero di porte che può crescere esponenzial
 
 $$2^{2^n},$$
 
-mentre i circuiti che si possono comporre con $g$ porte sono al più dell’ordine di $(c\,g)^{2g}$, dove $c$ è una costante; affinché bastino a rappresentare tutte le funzioni, $g$ deve essere almeno dell’ordine di $2^n / n$. L’argomento prova che le funzioni difficili abbondano senza indicarne alcuna, e la ricerca di una funzione esplicita che richieda circuiti molto estesi rimane uno dei problemi aperti più importanti della disciplina.
+mentre i circuiti che si possono comporre con $g$ porte sono al più dell’ordine di $(c\,g)^{2g}$, dove $c$ è una costante; affinché bastino a rappresentare tutte le funzioni, $g$ deve essere almeno dell’ordine di $2^n / n$. Ne segue che le funzioni difficili sono la grande maggioranza, sebbene l’argomento non ne indichi alcuna, e la ricerca di una funzione esplicita che richieda circuiti molto estesi rimane uno dei problemi aperti più importanti della disciplina.
 
 A differenza di una macchina di Turing, un circuito tratta ingressi di una sola lunghezza, sicché un algoritmo corrisponde a una famiglia di circuiti, uno per ogni $n$, e si richiede che la famiglia sia **uniforme**, cioè che esista un procedimento efficiente capace di costruirne ogni elemento; la medesima condizione verrà imposta ai circuiti quantistici.
 

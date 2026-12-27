@@ -30,7 +30,7 @@ Si applichi il risultato all’equazione di Schrödinger, dove la matrice è $-i
 
 $$U(t) = e^{-iHt/\hbar} = \sum_k e^{-iE_kt/\hbar}\,\ket{k}\bra{k},$$
 
-e il suo effetto è semplice da descrivere: ogni coordinata nella base dell’energia conserva il modulo e acquista una fase proporzionale al tempo e all’energia. Poiché i numeri $e^{-iE_kt/\hbar}$ hanno modulo 1, $U(t)$ è unitaria.
+e il suo effetto si descrive facilmente nella base dell’energia, dove ogni coordinata conserva il modulo e acquista una fase proporzionale al tempo e all’energia. Poiché i numeri $e^{-iE_kt/\hbar}$ hanno modulo 1, $U(t)$ è unitaria.
 
 ```figura nome=avvolgimento
 Tre valori dell’energia e le fasi corrispondenti. Le energie sono 1, 2 e 3,5, in unità nelle quali ħ vale 1; il cerchio mostra i fattori di fase.

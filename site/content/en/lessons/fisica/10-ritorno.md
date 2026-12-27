@@ -36,7 +36,7 @@ The relation between the two theories has fed a discussion on scientific progres
 
 Other authors have emphasised the elements of continuity, and in particular Heinz Post, who in 1971 formulated a generalised correspondence principle: a new theory must explain the success of the preceding one, reducing to it in the domain in which the latter was confirmed. The expression takes up Bohr’s, to which he had given the narrower meaning set out in the fifth lesson. In the history examined the agreement with classical physics was nevertheless a constant check, and Hamilton’s algebraic structure passed almost unchanged into Dirac’s theory. Gaston Bachelard had proposed in 1940 an intermediate description, under the title of philosophy of no. The negation that characterises the new science does not reject the previous one; it shows its conditional validity, as a non-Euclidean geometry contains Euclid’s as a particular case. The **rupture** concerns the concepts held to be evident, and the continuity the relations.
 
-The comparison with the facts suggests that the two positions describe different levels.
+From the comparison with the facts one may infer that the two positions describe different levels.
 
 | What | In the passage |
 |---|---|
@@ -47,7 +47,7 @@ The comparison with the facts suggests that the two positions describe different
 | probability as ignorance of a value | maintained only in some interpretations |
 | composition of systems by juxtaposition | replaced by the tensor product |
 
-Whoever considers the first rows will speak of continuity, and whoever considers the others of revolution. The last is the one that has the greatest consequences for computation, and was recognised as such with fifty years of delay.
+Whoever considers the first rows will speak of continuity, and whoever considers the others of revolution. The most important for computation is the last, whose relevance was recognised fifty years late.
 
 ## The use of quantum limits {#risorsa}
 
@@ -110,5 +110,5 @@ An example is entanglement, which in 1935 Schrödinger regarded as the character
 
 Its use in teleportation and in superdense coding made it necessary to measure its quantity, to establish how many perfect pairs can be extracted from imperfect pairs, to distinguish the operations that create it from those that consume it. From this came concepts absent from the earlier discussion, such as entropy of entanglement, and the discovery that some circuits with maximal entanglement are easily simulated.
 
-The transformation has thus produced knowledge, and has left intact the question of what entanglement is. A resource can be defined precisely through the operations that it allows, and this definition is compatible with all the interpretations of the previous lesson.
+The transformation has therefore increased the knowledge of entanglement, without however establishing what it is. A resource can be defined precisely through the operations that it allows, and this definition is compatible with all the interpretations of the previous lesson.
 ```

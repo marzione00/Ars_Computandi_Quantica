@@ -85,7 +85,7 @@ Seek the solutions of (4) in which the dependence on time separates from the res
 
 $$H\ket{\varphi} = E\ket{\varphi}, \quad \ket{\psi(t)} = e^{-iEt/\hbar}\ket{\varphi}.$$
 
-The factor has modulus 1 and is common to all the components. It is therefore a global phase, and no probability, of any measurement, varies in time: from this derives the name of **stationary state**. The electron that according to Bohr travelled along an orbit without radiating occupies, in the new theory, a state in which nothing moves.
+The factor has modulus 1 and is common to all the components. It is therefore a global phase, and no probability, of any measurement, varies in time: from this derives the name of **stationary state**. The orbit along which, according to Bohr, the electron travelled without radiating is replaced, in the new theory, by a state in which every probability is constant.
 
 If the eigenvectors $\ket{\varphi_n}$ form a basis, the evolution of any state is known. One computes the initial coordinates $c_n = \braket{\varphi_n}{\psi(0)}$, and
 
@@ -146,7 +146,7 @@ The last two terms are each the opposite of the conjugate of the other, and thei
 
 $$j = \frac{\hbar k}{m}\left(1 - |r|^2\right).$$
 
-The current does not depend on the position, as (8) requires for a stationary state, in which the density is constant in time. The first term is the current of the incident wave, the second that of the reflected wave with its sign changed. The square $|r|^2$ is therefore the probability that the particle is reflected. If $|r| = 1$ the current is zero and the density vanishes at equidistant points: the wave is stationary, like that of a string in front of a fixed end.
+The current is the same at every position, as (8) requires for a stationary state, in which the density is constant in time. The first term is the current of the incident wave, the second that of the reflected wave with its sign changed. The square $|r|^2$ is therefore the probability that the particle is reflected. If $|r| = 1$ the current is zero and the density vanishes at equidistant points: the wave is stationary, like that of a string in front of a fixed end.
 ```
 
 ## Problem: A unitary step {#passo}

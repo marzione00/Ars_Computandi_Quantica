@@ -118,7 +118,7 @@ An apparently slight modification of the problem makes it intractable: let the s
 ```esperimento nome=disturbo
 ```
 
-Elimination adds the equations to one another, and with them the errors: a single wrong constant term alters many unknowns. The search through all the possibilities withstands the disturbance and has an exponential cost. No efficient quantum algorithm is known for this problem, although Bernstein and Vazirani, in module 4, solve with a single query a version without errors, in which the function can be evaluated on a superposition. From systems disturbed modulo a number greater than 2 there arise the ciphers of module 8, and from codes a second group of candidates, among them the one chosen by NIST in 2025 as an alternative to lattices.
+Elimination adds the equations to one another, and with them the errors: a single wrong constant term alters many unknowns. Exhaustive search is insensitive to the noise, but it has an exponential cost. No efficient quantum algorithm is known for this problem, although Bernstein and Vazirani, in module 4, solve with a single query a version without errors, in which the function can be evaluated on a superposition. From noisy systems modulo a number greater than 2 derive the ciphers of module 8, and from codes a second group of candidates, among them the one chosen by NIST in 2025 as an alternative to lattices.
 
 ## Problem: How many equations are enough {#quante}
 
@@ -153,7 +153,7 @@ A word with a single 1 would require a zero column, a word with two 1s two equal
 
 Around every word consider the word itself and the seven strings obtained from it by altering one bit. By the distance 3 these sets of eight elements are disjoint, and contain in all $16 \cdot 8 = 128 = 2^7$ of them, that is all the strings. A code with this property is called perfect.
 
-The space $C^\perp$ is spanned by the rows of $H$. Each has four 1s, and is orthogonal to itself; two different rows have two 1s in common, and are orthogonal to each other. Every row therefore satisfies the equations $Hx = 0$, and belongs to $C$. For real vectors a subspace and its orthogonal have only zero in common; here the second lies inside the first.
+The space $C^\perp$ is spanned by the rows of $H$. Each has four 1s, and is orthogonal to itself; two different rows have two 1s in common, and are orthogonal to each other. Every row therefore satisfies the equations $Hx = 0$, and belongs to $C$. For real vectors a subspace and its orthogonal have only zero in common, whereas in this case the second is contained in the first.
 ```
 
 ## Problem: A circuit from the rows {#circuito}

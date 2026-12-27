@@ -122,7 +122,7 @@ The mathematical structure that makes the procedure possible is recognised by ob
 | period finding, module 5 | integers with addition | multiples of the period $r$ |
 | discrete logarithm | pairs of integers modulo the order | line of unknown slope |
 
-In all these cases the group is commutative, and the Fourier transform makes it possible to extract constraints on the subgroup. For non-commutative groups no general method of comparable efficacy is known, and the difficulty has a practical reflection, since one of them, the dihedral group, is connected with the problem of short vectors in the lattices on which the standards of module 8 are founded.
+In all these cases the group is commutative, and the Fourier transform makes it possible to extract constraints on the subgroup. For non-commutative groups no general method of comparable effectiveness is known, a circumstance that has practical consequences, since to one of them, the dihedral group, is linked the problem of short vectors in the lattices on which the standards of module 8 are founded.
 
 An application to cryptography, foreign to the original intentions, emerged many years later. Since 2010 it has been observed that some constructions of symmetric cryptography, secure against every classical adversary, contain a period of the type (1), and can be broken by Simon’s procedure if the adversary is able to query the cipher in superposition. The assumption is very strong, and the ciphers in current use are not compromised by it; it follows, however, that the security of a scheme depends on the model of access granted to the adversary as well as on the length of the key.
 

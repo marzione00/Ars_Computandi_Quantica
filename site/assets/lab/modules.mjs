@@ -131,7 +131,7 @@ export const MODULES = [
     name: 'Post-quantum',
     title: it`Resistere a un calcolatore quantistico`,
     use: it`Cifrari esposti, reticoli, equazioni con errori.`,
-    about: it`Gli effetti degli algoritmi quantistici sui cifrari in uso, i problemi sui reticoli su cui poggiano i nuovi standard e un bilancio conclusivo sulla tesi di Church–Turing.`,
+    about: it`Gli effetti degli algoritmi quantistici sui cifrari in uso, i problemi relativi ai reticoli, sui quali si fondano i nuovi standard, e un bilancio conclusivo sulla tesi di Church–Turing.`,
     pdf: null,
   },
 ];

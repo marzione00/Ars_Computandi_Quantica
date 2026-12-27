@@ -5,7 +5,7 @@ simbolo: oracolo
 slide: 94
 fonti: D. Deutsch, Quantum Theory, the Church–Turing Principle and the Universal Quantum Computer, 1985 | D. Deutsch, R. Jozsa, Rapid Solution of Problems by Quantum Computation, 1992 | R. Cleve, A. Ekert, C. Macchiavello, M. Mosca, Quantum Algorithms Revisited, 1998 | Mermin, §2.2
 ---
-In the article of 1985 that defined the universal quantum computer, David Deutsch wanted to show that the new machine could carry out at least one task in a way precluded to classical ones. The example he chose concerns a function of a single bit, has no practical use, and already contains the mechanism of the later algorithms: to place the function in a phase and make its values interfere. In the original version the procedure provided an answer only in half of the cases; the formulation in use today, which always succeeds, was published in 1998 by Richard Cleve, Artur Ekert, Chiara Macchiavello and Michele Mosca, who recognised a common structure in the various known algorithms.
+In the article of 1985 that defined the universal quantum computer, David Deutsch wanted to show that the new machine could carry out at least one task in a way precluded to classical ones. The example he chose concerns a function of a single bit and has no practical use, but it already contains the procedure of the later algorithms, which consists in placing the function in a phase and making its values interfere. In the original version the procedure provided an answer only in half of the cases; the formulation in use today, which always succeeds, was published in 1998 by Richard Cleve, Artur Ekert, Chiara Macchiavello and Michele Mosca, who recognised a common structure in the various known algorithms.
 
 ## Deutsch’s problem {#problema}
 

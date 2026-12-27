@@ -12,7 +12,7 @@ Nel 1965 Juris Hartmanis e Richard Stearns proposero di classificare i problemi 
 
 $$T(n) \leq c\,g(n) \quad \text{per ogni}\; n \geq n_0.$$
 
-Alan Cobham e Jack Edmonds indicarono la soglia che si sarebbe imposta: un problema è considerato trattabile quando ammette un algoritmo di costo polinomiale, $O(n^k)$ per qualche $k$ fisso. Il criterio ha un difetto evidente, perché un polinomio di grado elevato è proibitivo quanto un esponenziale, e due pregi che lo giustificano: la classe **P** che ne risulta non dipende dal modello di macchina, ed è stabile rispetto alla composizione degli algoritmi.
+Alan Cobham e Jack Edmonds indicarono la soglia che si sarebbe imposta: un problema è considerato trattabile quando ammette un algoritmo di costo polinomiale, $O(n^k)$ per qualche $k$ fisso. Un polinomio di grado elevato è proibitivo quanto un esponenziale, e il criterio è perciò in parte convenzionale, ma lo giustificano due proprietà della classe **P** che ne risulta: l’indipendenza dal modello di macchina e la stabilità rispetto alla composizione degli algoritmi.
 
 ```figura nome=crescita
 Tre leggi di crescita, disegnate in proporzione. Fino a ingressi molto piccoli le differenze sono modeste, poi l’andamento esponenziale supera ogni altro.

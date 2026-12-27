@@ -5,7 +5,7 @@ simbolo: onda
 slide: 192
 fonti: J. W. Cooley, J. W. Tukey, An Algorithm for the Machine Calculation of Complex Fourier Series, 1965 | M. T. Heideman, D. H. Johnson, C. S. Burrus, Gauss and the History of the Fast Fourier Transform, 1985 | D. Coppersmith, An Approximate Fourier Transform Useful in Quantum Factoring, 1994 | A. Yu. Kitaev, Quantum Measurements and the Abelian Stabilizer Problem, 1995 | Mermin, §3.5
 ---
-Nel trattato sulla propagazione del calore pubblicato nel 1822 Joseph Fourier sostenne che una funzione arbitraria si può rappresentare come somma di oscillazioni di frequenze diverse. La determinazione delle ampiezze di queste oscillazioni, cioè la **trasformata di Fourier**, divenne uno strumento universale della fisica e della tecnica, perché mette in evidenza le regolarità periodiche nascoste in una successione di dati. L’algoritmo di Simon ne ha già mostrato un esempio, relativo allo XOR; per affrontare i periodi rispetto all’addizione ordinaria, dai quali dipende la fattorizzazione, occorre la trasformata nella sua forma originaria.
+Nel trattato sulla propagazione del calore pubblicato nel 1822 Joseph Fourier sostenne che una funzione arbitraria si può rappresentare come somma di oscillazioni di frequenze diverse. La determinazione delle ampiezze di queste oscillazioni, cioè la **trasformata di Fourier**, divenne uno strumento universale della fisica e della tecnica, perché permette di riconoscere le regolarità periodiche di una successione di dati. L’algoritmo di Simon ne ha già mostrato un esempio, relativo allo XOR; per affrontare i periodi rispetto all’addizione ordinaria, dai quali dipende la fattorizzazione, occorre la trasformata nella sua forma originaria.
 
 ## La trasformata discreta e il suo calcolo {#discreta}
 

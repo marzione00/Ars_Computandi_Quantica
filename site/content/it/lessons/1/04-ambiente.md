@@ -95,7 +95,7 @@ Dalla (4) si comprende perché le sovrapposizioni macroscopiche siano inosservab
 
 ## Il corrispettivo classico {#classico}
 
-Il rumore classico inverte un bit con una certa probabilità, e agisce su uno degli stati di base. La decoerenza descritta in questa lezione lascia invariate le probabilità di 0 e di 1, e distrugge soltanto la loro relazione di fase: un qubit che l’abbia subita interamente si comporta come un bit casuale, e un calcolatore quantistico i cui qubit perdano la coerenza a ogni passo si riduce a una macchina probabilistica. La differenza fra i due modelli di calcolo, che nella teoria della complessità separa la classe BQP dalla classe BPP, ha dunque nella coerenza la propria risorsa fisica.
+Il rumore classico inverte un bit con una certa probabilità, e agisce su uno degli stati di base. La decoerenza descritta in questa lezione lascia invariate le probabilità di 0 e di 1, e distrugge soltanto la loro relazione di fase: un qubit che l’abbia subita interamente si comporta come un bit casuale, e un calcolatore quantistico i cui qubit perdano la coerenza a ogni passo si riduce a una macchina probabilistica. La differenza fra i due modelli di calcolo, che nella teoria della complessità separa la classe BQP dalla classe BPP, dipende dunque, sul piano fisico, dalla conservazione della coerenza.
 
 Il rumore classico e la decoerenza differiscono anche quanto alla reversibilità. L’interazione (1) è una trasformazione unitaria, che in linea di principio si può invertire riportando l’ambiente allo stato iniziale, come mostra l’esercizio seguente. In pratica ciò è possibile quando l’ambiente è costituito da pochi qubit sotto controllo, ed è quanto si fa alla fine di un calcolo per liberare i qubit ausiliari, come si vedrà nel modulo 3.
 

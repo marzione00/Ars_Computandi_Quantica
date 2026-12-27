@@ -78,7 +78,7 @@ La teoria usava strumenti familiari a ogni fisico e sembrava restituire una desc
 
 ## La probabilità di Born {#born}
 
-Nel giugno del 1926 Born applicò l’equazione di Schrödinger all’urto di una particella contro un atomo. L’onda diffusa si propaga in tutte le direzioni, e la particella viene trovata in una sola. Born scrisse che l’ampiezza determina la probabilità di ogni direzione, e in una nota aggiunta durante la correzione delle bozze precisò che la probabilità è proporzionale al quadrato. La regola che nel modulo 1 converte le ampiezze in probabilità ha dunque origine in una nota a piè di pagina.
+Nel giugno del 1926 Born applicò l’equazione di Schrödinger all’urto di una particella contro un atomo. L’onda diffusa si propaga in tutte le direzioni, e la particella viene trovata in una sola. Born scrisse che l’ampiezza determina la probabilità di ogni direzione, e in una nota aggiunta durante la correzione delle bozze precisò che la probabilità è proporzionale al quadrato. La regola che nel modulo 1 converte le ampiezze in probabilità fu dunque enunciata per la prima volta in una nota a piè di pagina.
 
 Born ne indicò subito le conseguenze. La teoria permette di calcolare quanto sia probabile un effetto dopo l’urto, ma non determina quale sarà lo stato nel singolo caso, ed egli si dichiarò perciò incline ad abbandonare il determinismo nel mondo degli atomi, precisando che si trattava di una questione filosofica, per la quale i soli argomenti fisici non sono decisivi. La posizione della probabilità differisce così da quella esaminata nella terza lezione: essa si calcola da una grandezza, l’ampiezza, che segue una legge deterministica e che ammette interferenza, e nessuna variabile sconosciuta viene indicata come sua origine.
 
@@ -113,7 +113,7 @@ Preso alla lettera, il principio escluderebbe la formulazione oggi più usata. L
 
 Una versione più debole è difendibile: una teoria non dovrebbe contenere differenze che non corrispondano ad alcuna differenza osservabile, almeno in linea di principio. In questa forma il criterio raccomanda di considerare identici due stati che differiscano per una fase globale, e di diffidare del tempo assoluto.
 
-L’argomento attribuito a Einstein aggiunge che l’elenco delle grandezze osservabili si modifica con la teoria. Il principio funziona quindi come criterio di revisione, applicabile quando una teoria esiste già, e non come regola per costruirne una.
+L’argomento attribuito a Einstein aggiunge che l’elenco delle grandezze osservabili si modifica con la teoria. Il principio è quindi applicabile come criterio di revisione, quando una teoria esiste già, ma non fornisce una regola per costruirne una.
 ```
 
 ## Domanda: Due teorie o una {#due_o_una}

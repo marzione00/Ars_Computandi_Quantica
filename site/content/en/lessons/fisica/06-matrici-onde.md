@@ -78,7 +78,7 @@ The theory used tools familiar to every physicist and seemed to restore a contin
 
 ## Born’s probability {#born}
 
-In June 1926 Born applied Schrödinger’s equation to the collision of a particle with an atom. The scattered wave propagates in all directions, and the particle is found in only one. Born wrote that the amplitude determines the probability of each direction, and in a note added while correcting the proofs he specified that the probability is proportional to the square. The rule that in module 1 converts amplitudes into probabilities thus originates in a footnote.
+In June 1926 Born applied Schrödinger’s equation to the collision of a particle with an atom. The scattered wave propagates in all directions, and the particle is found in only one. Born wrote that the amplitude determines the probability of each direction, and in a note added while correcting the proofs he specified that the probability is proportional to the square. The rule that in module 1 converts amplitudes into probabilities was thus stated for the first time in a footnote.
 
 Born immediately pointed out its consequences. The theory makes it possible to calculate how probable an effect is after the collision, but does not determine what the state will be in the single case, and he therefore declared himself inclined to abandon determinism in the world of atoms, specifying that this was a philosophical question, for which physical arguments alone are not decisive. The position of probability thus differs from the one examined in the third lesson: it is calculated from a quantity, the amplitude, which follows a deterministic law and which admits interference, and no unknown variable is indicated as its origin.
 
@@ -113,7 +113,7 @@ Taken literally, the principle would exclude the formulation most used today. Th
 
 A weaker version is defensible: a theory should not contain differences that correspond to no observable difference, at least in principle. In this form the criterion recommends regarding as identical two states that differ by a global phase, and distrusting absolute time.
 
-The argument attributed to Einstein adds that the list of observable quantities changes with the theory. The principle thus works as a criterion of revision, applicable when a theory already exists, and provides no rule for constructing one.
+The argument attributed to Einstein adds that the list of observable quantities changes with the theory. The principle is therefore applicable as a criterion of revision, when a theory already exists, but it does not provide a rule for constructing one.
 ```
 
 ## Question: Two theories or one {#due_o_una}

@@ -77,7 +77,7 @@ c = measure m;
 11 1/4
 ```
 
-Shannon dimostrò inoltre che la segretezza perfetta esige una chiave lunga almeno quanto il messaggio, e questa condizione sposta la difficoltà senza rimuoverla, poiché la chiave deve raggiungere entrambi gli interlocutori per una via sicura.
+Shannon dimostrò inoltre che la segretezza perfetta esige una chiave lunga almeno quanto il messaggio, che deve a sua volta raggiungere entrambi gli interlocutori per una via sicura.
 
 ## La segretezza computazionale {#computazionale}
 

@@ -84,7 +84,7 @@ Nella scheda **Ampiezze** i due dischi si spostano da una coppia di etichette al
 
 ## La discretizzazione degli errori {#continuo}
 
-Un errore reale è raramente un’inversione completa: più spesso il qubit subisce una piccola rotazione, $\cos(\epsilon/2)\,I - i \sin(\epsilon/2)\,X$. Lo stato è allora una sovrapposizione di quello corretto e di quello con un’inversione, che hanno sindromi diverse, e la misura della sindrome seleziona uno dei due. Con probabilità $\cos^2(\epsilon/2)$ l’errore scompare, con probabilità $\sin^2(\epsilon/2)$ diventa un’inversione completa, che il codice corregge. Il disturbo prodotto dalla misura, dal quale sembrava dipendere l’impossibilità della correzione, è lo strumento che riduce un insieme continuo di errori a un insieme finito.
+Un errore reale è raramente un’inversione completa: più spesso il qubit subisce una piccola rotazione, $\cos(\epsilon/2)\,I - i \sin(\epsilon/2)\,X$. Lo stato è allora una sovrapposizione di quello corretto e di quello con un’inversione, che hanno sindromi diverse, e la misura della sindrome seleziona uno dei due. Con probabilità $\cos^2(\epsilon/2)$ l’errore scompare, con probabilità $\sin^2(\epsilon/2)$ diventa un’inversione completa, che il codice corregge. La misura, il cui disturbo sembrava rendere impossibile la correzione, permette dunque di ricondurre un insieme continuo di errori a un insieme finito.
 
 ```esempio vista=amplitudes
 // Mostra che la misura della sindrome trasforma una piccola rotazione in un errore completo oppure la elimina.
@@ -134,7 +134,7 @@ la stessa del codice classico a ripetizione, inferiore a $p$ quando $p < 1/2$. I
 
 ## Il corrispettivo classico {#classico}
 
-L’idea di localizzare un errore mediante controlli di parità è di Richard Hamming, che la introdusse nel 1950, spinto dagli arresti del calcolatore a relè dei Bell Laboratories. Nei suoi codici la sindrome è il numero d’ordine del bit errato, scritto in base due. La lettura della sindrome in luogo del dato, che nel caso classico è una questione di economia, diventa nel caso quantistico una necessità, perché la lettura del dato lo distruggerebbe.
+L’idea di localizzare un errore mediante controlli di parità è di Richard Hamming, che la introdusse nel 1950, spinto dagli arresti del calcolatore a relè dei Bell Laboratories. Nei suoi codici la sindrome è il numero d’ordine del bit errato, scritto in base due. La lettura della sindrome in luogo del dato, che nel caso classico è soltanto conveniente, nel caso quantistico è necessaria, perché la lettura del dato lo distruggerebbe.
 
 Anche la nozione di **soglia** è comune alle due teorie: von Neumann aveva mostrato che componenti sufficientemente affidabili permettono calcoli affidabili di lunghezza arbitraria, e fra il 1996 e il 1998 più autori dimostrarono il risultato corrispondente per il calcolo quantistico, tenendo conto degli errori che si verificano durante la correzione stessa. Se la probabilità di errore di ogni operazione è inferiore a un valore critico, ampliando il codice si può ridurre quanto si vuole quella del calcolo complessivo.
 

@@ -11,7 +11,7 @@ Quantum computation combines possibilities according to a rule different from th
 
 In October 1900 Max Planck proposed a correct formula for the spectrum of the radiation emitted by a hot body, and in December he managed to deduce it by dividing the energy of the bodies that exchange light of frequency $\nu$ into elements of size $h\nu$, where $h$ is a constant of nature. The meaning he attached to this division is discussed in the part on the origins. Five years later Albert Einstein assigned a discrete structure to light itself, and in this way explained the photoelectric effect. Light, which throughout the nineteenth century had been described as a wave on the evidence of interference, now also presented itself as a collection of corpuscles.
 
-Between 1923 and 1924 Louis de Broglie extended the ambiguity to matter, proposing to associate with every particle of momentum $p$ a wavelength
+Between 1923 and 1924 Louis de Broglie extended this twofold description to matter, proposing to associate with every particle of momentum $p$ a wavelength
 
 $$\lambda = \frac{h}{p}.$$
 
@@ -109,7 +109,7 @@ The comparison with a probabilistic machine clarifies what the rule adds to rand
 
 $$S = \frac{1}{2}\pmatrix{1 & 1 \\ 1 & 1},$$
 
-and a second application of the same matrix leaves the distribution $(1/2, 1/2)$ unaltered. Since its elements are non-negative, no sequence of classical splitters can make impossible an exit that at least one of the paths can reach. The matrix of the H gate has a negative element, and two consecutive applications of it bring the particle back with certainty to the initial path. The possibility of subtracting contributions, which is denied to the classical theory of probability, is the resource that quantum algorithms exploit: they arrange the phases so that the paths leading to wrong answers cancel out.
+and a second application of the same matrix leaves the distribution $(1/2, 1/2)$ unaltered. Since its elements are non-negative, no sequence of classical splitters can make impossible an exit that at least one of the paths can reach. The matrix of the H gate has a negative element, and two consecutive applications of it bring the particle back with certainty to the initial path. The possibility of subtracting contributions, absent from the classical theory of probability, is used by quantum algorithms, in which the phases are arranged so that the paths leading to the wrong answers cancel.
 
 The rule (2) holds as long as the paths remain indistinguishable. What happens when the device, or the environment that surrounds it, keeps a trace of the one that was followed is the subject of the last lesson of this module.
 

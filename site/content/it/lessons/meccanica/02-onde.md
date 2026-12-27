@@ -62,7 +62,7 @@ L’energia di un tratto di corda è la somma di quella cinetica, $\frac{1}{2}\m
 
 $$E = \sum_{n=1}^{\infty} \frac{\mu L}{4}\,\omega_n^2\,b_n^2.$$
 
-L’energia complessiva è la somma delle energie dei singoli modi, ciascuna costante nel tempo. Una corda equivale dunque a una collezione di oscillatori armonici indipendenti, uno per ogni valore di $n$, e il suo stato si riduce all’elenco delle rispettive variabili complesse $a_n$ introdotte nella lezione precedente. Lo stesso argomento vale per il campo elettromagnetico in una cavità: Planck ne calcolò lo spettro attribuendo a ogni oscillatore un’energia media, e la teoria quantistica del campo assegna a ciascuno di essi livelli discreti, il cui numero d’ordine è il numero dei fotoni.
+L’energia complessiva è la somma delle energie dei singoli modi, ciascuna costante nel tempo, sicché una corda equivale a una collezione di oscillatori armonici indipendenti, uno per ogni valore di $n$, e il suo stato si riduce all’elenco delle rispettive variabili complesse $a_n$ introdotte nella lezione precedente. Lo stesso argomento vale per il campo elettromagnetico in una cavità: Planck ne calcolò lo spettro attribuendo a ogni oscillatore un’energia media, e la teoria quantistica del campo assegna a ciascuno di essi livelli discreti, il cui numero d’ordine è il numero dei fotoni.
 
 ## La dispersione {#dispersione}
 

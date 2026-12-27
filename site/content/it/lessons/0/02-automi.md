@@ -4,7 +4,7 @@ obiettivo: Ordinare le macchine secondo la memoria di cui dispongono e confronta
 simbolo: automa
 fonti: S. C. Kleene, Representation of Events in Nerve Nets and Finite Automata, 1956 | N. Chomsky, Three Models for the Description of Language, 1956 | M. O. Rabin, D. Scott, Finite Automata and Their Decision Problems, 1959
 ---
-La macchina di Turing descrive tutto ciò che è calcolabile, e per questa ragione è uno strumento poco adatto a distinguere i problemi semplici da quelli complessi. Negli anni Cinquanta, mentre i calcolatori elettronici entravano in uso, l’attenzione si rivolse a macchine più deboli, nate da interessi lontani fra loro: il modello dei neuroni proposto da Warren McCulloch e Walter Pitts nel 1943, che Stephen Kleene tradusse nella teoria degli automi, e lo studio matematico delle lingue intrapreso da Noam Chomsky. I due filoni confluirono in una classificazione nella quale a ogni tipo di grammatica corrisponde un tipo di macchina, caratterizzato dalla memoria di cui dispone.
+La macchina di Turing descrive tutto ciò che è calcolabile, e per questa ragione è uno strumento poco adatto a distinguere i problemi semplici da quelli complessi. Negli anni Cinquanta, mentre i calcolatori elettronici entravano in uso, l’attenzione si rivolse a macchine più deboli, nate da interessi lontani fra loro: il modello dei neuroni proposto da Warren McCulloch e Walter Pitts nel 1943, che Stephen Kleene tradusse nella teoria degli automi, e lo studio matematico delle lingue intrapreso da Noam Chomsky. Le due linee di ricerca condussero a una classificazione comune, nella quale a ogni tipo di grammatica corrisponde un tipo di macchina, caratterizzato dalla memoria di cui dispone.
 
 ## Problemi e linguaggi {#linguaggi}
 
@@ -38,7 +38,7 @@ Al di sopra della macchina di Turing la gerarchia si arresta, perché gli arricc
 
 ## Scelta e caso {#nondeterminismo}
 
-Due estensioni meritano un esame particolare, perché preparano il confronto con il calcolo quantistico. Nel 1959 Michael Rabin e Dana Scott introdussero le macchine **non deterministiche**, nelle quali una stessa configurazione può avere più successori, e stabilirono che una parola è accettata quando almeno uno dei cammini possibili conduce all’accettazione. Una macchina di Turing deterministica può simularle esaminando i cammini uno dopo l’altro, ma il loro numero cresce in generale in modo esponenziale con la lunghezza del calcolo.
+Due estensioni della macchina di Turing preparano il confronto con il calcolo quantistico. La prima si deve a Michael Rabin e Dana Scott, che nel 1959 introdussero le macchine **non deterministiche**, nelle quali una stessa configurazione può avere più successori, e stabilirono che una parola è accettata quando almeno uno dei cammini possibili conduce all’accettazione. Una macchina di Turing deterministica può simularle esaminando i cammini uno dopo l’altro, ma il loro numero cresce in generale in modo esponenziale con la lunghezza del calcolo.
 
 Una macchina **probabilistica** ammette anch’essa più successori, a ciascuno dei quali è però assegnata una probabilità. La distribuzione delle configurazioni è un vettore $p$ di numeri non negativi con somma 1, e un passo del calcolo lo trasforma mediante una matrice $S$ le cui colonne hanno somma 1:
 

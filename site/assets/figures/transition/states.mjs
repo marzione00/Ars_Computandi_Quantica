@@ -74,9 +74,9 @@ export function forecast() {
   const stops = [0, 4, 8, 10];
   const steps = [
     it`Ogni passo raddoppia un numero compreso fra 0 e 1 e ne toglie la parte intera. I due stati iniziali hanno le prime dieci cifre uguali: con dieci cifre di precisione sono lo stesso stato.`,
-    it`In base due un passo elimina la prima cifra e ne porta alla luce una nuova. Dopo quattro passi le cifre che distinguono i due stati, in ambra, sono entrate nella finestra.`,
+    it`In base due un passo elimina la prima cifra e ne fa comparire una nuova. Dopo quattro passi le cifre che distinguono i due stati, in ambra, sono entrate nella finestra.`,
     it`Dopo otto passi le cifre comuni sono due, e la distanza è ${number(after(8).apart, 2)}.`,
-    it`Dopo dieci passi delle cifre note all’inizio non ne rimane alcuna. La legge ha determinato ogni passaggio, e la previsione è diventata impossibile.`,
+    it`Dopo dieci passi delle cifre note all’inizio non ne rimane alcuna. Ogni passaggio è stato determinato dalla legge, e tuttavia lo stato non è più prevedibile.`,
   ];
   function show(k, t) {
     const seen = after(stops[t < 0.5 && k ? k - 1 : k]);

@@ -5,7 +5,7 @@ simbolo: ago
 slide: 61
 fonti: L. K. Grover, A Fast Quantum Mechanical Algorithm for Database Search, 1996 | L. K. Grover, Quantum Mechanics Helps in Searching for a Needle in a Haystack, 1997 | Mermin, §§4.2, 4.5
 ---
-Gli algoritmi di Simon e di Shor devono la propria efficacia a una regolarità della funzione esaminata. Nel 1996 Lov Grover, anch’egli ricercatore dei Bell Laboratories, pose la questione opposta: quale vantaggio si possa ottenere quando nulla è noto della funzione, se non che assume il valore 1 in uno o in pochi punti. La risposta fu un algoritmo che trova uno di questi punti con un numero di interrogazioni proporzionale alla radice quadrata di quello delle possibilità. Il vantaggio è più modesto di quello esponenziale, e il campo di applicazione molto più esteso, giacché quasi ogni problema di ricerca si può ricondurre a questa forma.
+Gli algoritmi di Simon e di Shor devono la propria efficacia a una regolarità della funzione esaminata. Nel 1996 Lov Grover, anch’egli ricercatore dei Bell Laboratories, pose la questione opposta: quale vantaggio si possa ottenere quando nulla è noto della funzione, se non che assume il valore 1 in uno o in pochi punti. La risposta fu un algoritmo che trova uno di questi punti con un numero di interrogazioni proporzionale alla radice quadrata di quello delle possibilità. Il vantaggio è più modesto di quello esponenziale, ma il campo di applicazione è molto più esteso, giacché quasi ogni problema di ricerca si può ricondurre a questa forma.
 
 ## Il problema e il suo costo classico {#problema}
 
@@ -111,7 +111,7 @@ c = measure q;
 
 ## Il corrispettivo classico {#classico}
 
-La ricerca esaustiva è il procedimento più generale dell’informatica, e il termine di confronto di tutti gli altri. Un algoritmo probabilistico che estragga elementi a caso ha a ogni passo una probabilità di successo $1/N$, e dopo $k$ passi una probabilità prossima a $k/N$: il progresso è lineare nel numero dei tentativi. L’algoritmo di Grover accresce a ogni passo, di una quantità quasi costante, l’**ampiezza** della soluzione, che dopo $k$ passi è dell’ordine di $2k/\sqrt{N}$; la probabilità, che ne è il quadrato, cresce come $4k^2/N$. Il vantaggio quadratico deriva dunque direttamente dalla regola di Born, e dal fatto che la teoria quantistica accumula ampiezze dove quella classica accumula probabilità.
+La ricerca esaustiva è il procedimento più generale dell’informatica, e il termine di confronto di tutti gli altri. Un algoritmo probabilistico che estragga elementi a caso ha a ogni passo una probabilità di successo $1/N$, e dopo $k$ passi una probabilità prossima a $k/N$, che cresce linearmente con il numero dei tentativi. L’algoritmo di Grover accresce a ogni passo, di una quantità quasi costante, l’**ampiezza** della soluzione, che dopo $k$ passi è dell’ordine di $2k/\sqrt{N}$; la probabilità, che ne è il quadrato, cresce come $4k^2/N$. Il vantaggio quadratico deriva dunque dalla regola di Born, perché a crescere in proporzione al numero dei passi è l’ampiezza, della quale la probabilità è il quadrato.
 
 ## Esercizio: L’oracolo per 10 {#casella_10}
 

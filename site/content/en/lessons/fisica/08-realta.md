@@ -4,7 +4,7 @@ obiettivo: Reconstruct the path that led from the question of completeness to th
 simbolo: legami
 fonti: J. von Neumann, Mathematische Grundlagen der Quantenmechanik, 1932 | A. Einstein, B. Podolsky, N. Rosen, Can Quantum-Mechanical Description of Physical Reality Be Considered Complete?, 1935 | N. Bohr, Can Quantum-Mechanical Description of Physical Reality Be Considered Complete?, 1935 | G. Hermann, Die naturphilosophischen Grundlagen der Quantenmechanik, 1935 | D. Bohm, A Suggested Interpretation of the Quantum Theory in Terms of “Hidden” Variables, 1952 | J. S. Bell, On the Einstein Podolsky Rosen Paradox, 1964 | J. S. Bell, On the Problem of Hidden Variables in Quantum Mechanics, 1966 | S. Kochen, E. P. Specker, The Problem of Hidden Variables in Quantum Mechanics, 1967 | J. F. Clauser, M. A. Horne, A. Shimony, R. A. Holt, Proposed Experiment to Test Local Hidden-Variable Theories, 1969 | N. D. Mermin, Simple Unified Form for the Major No-Hidden-Variables Theorems, 1990 | B. Hensen et al., Loophole-free Bell Inequality Violation Using Electron Spins Separated by 1.3 Kilometres, 2015 | S. Bravyi, D. Gosset, R. König, Quantum Advantage with Shallow Circuits, 2018
 ---
-The uncertainty relation limits what can be known of a system. It remained to be established whether the limit belonged to knowledge or to the thing, that is, whether a particle has properties that the theory leaves out. For thirty years the question was held to be philosophical, in the sense of extraneous to experiment. The lesson sets out how it was turned into a mathematical problem, and later into a measurement. Module 2 contains the derivation of the inequality and the related program; here the hypotheses are of interest, since on them depends what the experiments allow one to conclude.
+The uncertainty relation limits what can be known of a system. It remained to be established whether the limit belonged to our knowledge or to the system itself, that is, whether a particle has properties that the theory leaves out. For thirty years the question was held to be philosophical, in the sense of extraneous to experiment. The lesson sets out how it was turned into a mathematical problem, and later into a measurement. Module 2 contains the derivation of the inequality and the related program; here the hypotheses are of interest, since on them depends what the experiments allow one to conclude.
 
 ## The argument of 1935 {#epr}
 
@@ -20,7 +20,7 @@ The logical structure of the argument is often misunderstood, because the author
 
 Most physicists considered the question already closed, because in the treatise of 1932 von Neumann had proved that no assignment of definite values can reproduce the quantum averages. The proof is formally correct, but requires, by an unacceptable hypothesis, that the values respect the same linear relations as the averages, even for quantities that cannot be measured together. For a qubit the sum $X + Z$ has as possible values $\pm\sqrt{2}$, while $X$ and $Z$ are $\pm 1$: no sum of two values $\pm 1$ gives $\sqrt{2}$, and the hypothesis is violated even before probabilities are considered.
 
-The philosopher and mathematician Grete Hermann identified the weak point in 1935, in a work that had little circulation. In 1952 Bohm published an explicit theory, a development of the one proposed by de Broglie in 1927, in which the particles have definite positions and the predictions coincide with the ordinary ones. An example of what was held to have been proved impossible was before everyone’s eyes, and received little attention. Bell recounted that he had been led by that work to ask himself what properties a theory of this kind must have, and the answer took up two articles: one, on the impossibility proofs, written first and published in 1966; the other, on locality, which appeared in 1964.
+The philosopher and mathematician Grete Hermann identified the weak point in 1935, in a work that had little circulation. In 1952 Bohm published an explicit theory, a development of the one proposed by de Broglie in 1927, in which the particles have definite positions and the predictions coincide with the ordinary ones. There existed, then, an example of what was held to have been proved impossible, but it received little attention. Bell recounted that he had been led by that work to ask himself what properties a theory of this kind must have, and the answer took up two articles: one, on the impossibility proofs, written first and published in 1966; the other, on locality, which appeared in 1964.
 
 A methodological caution follows from this: a proof establishes that certain premises lead to a conclusion, and its physical significance lies entirely in the premises.
 
@@ -107,7 +107,7 @@ In this connection Shimony has spoken of experimental metaphysics, an expression
 
 ## The classical counterpart {#classico}
 
-The impossibility of filling the square translates into a problem of satisfiability, in the sense of module 0. Write every value as $(-1)^{x}$, with $x$ a bit; the six conditions become six linear equations modulo 2 in nine unknowns, and their sum is $0 = 1$. The system is unsatisfiable, and Gaussian elimination ascertains it in polynomial time. Quantum mechanics offers a solution in a different sense: every equation, verified alone by a measurement, is satisfied, and no assignment satisfies them all. A system of equations can thus be consistent in every measurable part of it and inconsistent as a whole.
+The impossibility of filling the square translates into a problem of satisfiability, in the sense of module 0. Write every value as $(-1)^{x}$, with $x$ a bit; the six conditions become six linear equations modulo 2 in nine unknowns, and their sum is $0 = 1$. The system is unsatisfiable, and Gaussian elimination ascertains it in polynomial time. Quantum mechanics offers a solution in a different sense: every equation, verified alone by a measurement, is satisfied, and no assignment satisfies them all. A system of equations can therefore be consistent in every part that can be measured and inconsistent when considered as a whole.
 
 From these theorems computational advantages can also be derived. Two separated players, of whom a referee asks respectively a row and a column of the square, can always win if they share two Bell pairs, while with classical strategies the maximum probability is 8/9. Sergey Bravyi, David Gosset and Robert König used a similar idea in 2018 to prove that quantum circuits of constant depth solve a problem that no classical circuit of constant depth, with gates of a bounded number of inputs, can solve. The result is one of the rare quantum advantages proved without hypotheses of complexity, and descends from a question on the meaning of the theory.
 
@@ -120,7 +120,7 @@ The experiments measured four means and found a combination greater than 2. One 
 
 None of them coincides with the existence of a reality independent of observation. The theory of de Broglie and Bohm admits particles with definite positions at every instant, violates the first hypothesis and is compatible with all the data. The collapse theories and Everett’s too describe a world that exists independently of observers.
 
-A correct formulation is that the results are incompatible with every theory in which the outcomes depend only on local circumstances and the choices of the measurements are independent of them. It is less striking, and it keeps everything that has been proved.
+A correct formulation is that the results are incompatible with every theory in which the outcomes depend only on local circumstances and the choices of the measurements are independent of them. It is less striking than the newspaper’s, but it includes everything that has been proved.
 ```
 
 ## Question: Two gloves {#guanti}
@@ -132,7 +132,7 @@ For a single question the correlation is the same. If Z is always measured on bo
 
 The difference emerges when the possible questions are at least two on each side. The gloves have a plan that establishes the answer to every question, and the plans of four answers give for $S$ only the values 2 and −2. The measured means exceed 2, and no distribution of plans reproduces them.
 
-The argument of 1935 correctly led to the conclusion that, if locality holds, the qubits must behave like gloves. Bell showed that this conclusion has verifiable consequences, and experiment has refuted them.
+The argument of 1935 led correctly to the conclusion that, if locality holds, the qubits must behave like gloves, a conclusion from which Bell drew verifiable consequences, which experiment has refuted.
 ```
 
 ## Question: The context {#contesto}

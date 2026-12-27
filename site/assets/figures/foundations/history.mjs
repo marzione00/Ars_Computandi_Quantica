@@ -108,7 +108,7 @@ const PASSAGE = [
   {
     year: 1985,
     colour: 'green',
-    text: it`Deutsch definisce il calcolatore quantistico universale: ciò che era apparso un limite diventa una risorsa.`,
+    text: it`Deutsch definisce il calcolatore quantistico universale, fondato sulle stesse proprietà che erano apparse come limiti della teoria.`,
   },
 ];
 export const passage = () =>

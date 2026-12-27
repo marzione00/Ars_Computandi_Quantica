@@ -5,7 +5,7 @@ simbolo: periodo
 slide: 152
 fonti: P. W. Shor, Algorithms for Quantum Computation: Discrete Logarithms and Factoring, 1994 | P. W. Shor, Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer, 1997 | P. W. Shor, The Early Days of Quantum Computation, 2022 | Mermin, §§3.4, 3.7
 ---
-Nella primavera del 1994 Peter Shor, ricercatore dei Bell Laboratories, trovò un algoritmo quantistico per i logaritmi discreti e, nella stessa settimana in cui lo espose in un seminario, uno per la fattorizzazione. Il punto di partenza era il lavoro di Daniel Simon: sostituendo allo XOR l’addizione fra interi, e alla trasformata di Walsh–Hadamard quella di Fourier, lo stesso schema permette di trovare il periodo di una funzione definita sui numeri naturali. La notizia si diffuse prima ancora che l’articolo fosse scritto, e trasformò il calcolo quantistico da argomento per pochi specialisti in un campo di ricerca.
+Nella primavera del 1994 Peter Shor, ricercatore dei Bell Laboratories, trovò un algoritmo quantistico per i logaritmi discreti e, nella stessa settimana in cui lo espose in un seminario, uno per la fattorizzazione. Il punto di partenza era il lavoro di Daniel Simon: sostituendo allo XOR l’addizione fra interi, e alla trasformata di Walsh–Hadamard quella di Fourier, lo stesso schema permette di trovare il periodo di una funzione definita sui numeri naturali. La notizia si diffuse prima ancora che l’articolo fosse scritto, e il calcolo quantistico, coltivato fino ad allora da pochi specialisti, divenne un campo di ricerca riconosciuto.
 
 ## L’ordine di un numero {#ordine}
 

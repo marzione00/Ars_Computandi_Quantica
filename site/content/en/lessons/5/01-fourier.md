@@ -5,7 +5,7 @@ simbolo: onda
 slide: 192
 fonti: J. W. Cooley, J. W. Tukey, An Algorithm for the Machine Calculation of Complex Fourier Series, 1965 | M. T. Heideman, D. H. Johnson, C. S. Burrus, Gauss and the History of the Fast Fourier Transform, 1985 | D. Coppersmith, An Approximate Fourier Transform Useful in Quantum Factoring, 1994 | A. Yu. Kitaev, Quantum Measurements and the Abelian Stabilizer Problem, 1995 | Mermin, §3.5
 ---
-In the treatise on the propagation of heat published in 1822 Joseph Fourier maintained that an arbitrary function can be represented as a sum of oscillations of different frequencies. The determination of the amplitudes of these oscillations, that is, the **Fourier transform**, became a universal instrument of physics and engineering, because it brings out the periodic regularities hidden in a sequence of data. Simon’s algorithm has already shown an example of it, relative to the XOR; to deal with periods with respect to ordinary addition, on which factoring depends, the transform is needed in its original form.
+In the treatise on the propagation of heat published in 1822 Joseph Fourier maintained that an arbitrary function can be represented as a sum of oscillations of different frequencies. The determination of the amplitudes of these oscillations, that is, the **Fourier transform**, became a universal tool of physics and engineering, because it makes it possible to recognise the periodic regularities of a sequence of data. Simon’s algorithm has already shown an example of it, relative to the XOR; to deal with periods with respect to ordinary addition, on which factoring depends, the transform is needed in its original form.
 
 ## The discrete transform and its calculation {#discreta}
 

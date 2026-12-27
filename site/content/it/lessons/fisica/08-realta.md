@@ -4,7 +4,7 @@ obiettivo: Ricostruire il percorso che dalla questione della completezza conduss
 simbolo: legami
 fonti: J. von Neumann, Mathematische Grundlagen der Quantenmechanik, 1932 | A. Einstein, B. Podolsky, N. Rosen, Can Quantum-Mechanical Description of Physical Reality Be Considered Complete?, 1935 | N. Bohr, Can Quantum-Mechanical Description of Physical Reality Be Considered Complete?, 1935 | G. Hermann, Die naturphilosophischen Grundlagen der Quantenmechanik, 1935 | D. Bohm, A Suggested Interpretation of the Quantum Theory in Terms of “Hidden” Variables, 1952 | J. S. Bell, On the Einstein Podolsky Rosen Paradox, 1964 | J. S. Bell, On the Problem of Hidden Variables in Quantum Mechanics, 1966 | S. Kochen, E. P. Specker, The Problem of Hidden Variables in Quantum Mechanics, 1967 | J. F. Clauser, M. A. Horne, A. Shimony, R. A. Holt, Proposed Experiment to Test Local Hidden-Variable Theories, 1969 | N. D. Mermin, Simple Unified Form for the Major No-Hidden-Variables Theorems, 1990 | B. Hensen e altri, Loophole-free Bell Inequality Violation Using Electron Spins Separated by 1.3 Kilometres, 2015 | S. Bravyi, D. Gosset, R. König, Quantum Advantage with Shallow Circuits, 2018
 ---
-La relazione di indeterminazione limita ciò che si può conoscere di un sistema. Rimaneva da stabilire se il limite appartenesse alla conoscenza o alla cosa, vale a dire se una particella possieda proprietà che la teoria tralascia. Per trent’anni la domanda fu ritenuta filosofica, nel senso di estranea all’esperimento. La lezione espone come essa sia stata trasformata in un problema matematico, e in seguito in una misura. Il modulo 2 contiene la derivazione della disuguaglianza e il relativo programma; qui interessano le ipotesi, poiché da esse dipende ciò che gli esperimenti permettono di concludere.
+La relazione di indeterminazione limita ciò che si può conoscere di un sistema. Rimaneva da stabilire se il limite appartenesse alla nostra conoscenza o al sistema stesso, vale a dire se una particella possieda proprietà che la teoria tralascia. Per trent’anni la domanda fu ritenuta filosofica, nel senso di estranea all’esperimento. La lezione espone come essa sia stata trasformata in un problema matematico, e in seguito in una misura. Il modulo 2 contiene la derivazione della disuguaglianza e il relativo programma; qui interessano le ipotesi, poiché da esse dipende ciò che gli esperimenti permettono di concludere.
 
 ## L’argomento del 1935 {#epr}
 
@@ -20,7 +20,7 @@ La struttura logica dell’argomento viene spesso fraintesa, perché agli autori
 
 La maggioranza dei fisici riteneva la questione già chiusa, perché nel trattato del 1932 von Neumann aveva dimostrato che nessuna assegnazione di valori definiti può riprodurre le medie quantistiche. La dimostrazione è formalmente corretta, ma richiede, con un’ipotesi inaccettabile, che i valori rispettino le stesse relazioni lineari delle medie, anche per grandezze che non si possono misurare insieme. Per un qubit la somma $X + Z$ ha come possibili valori $\pm\sqrt{2}$, mentre $X$ e $Z$ valgono $\pm 1$: nessuna somma di due valori $\pm 1$ dà $\sqrt{2}$, e l’ipotesi è violata prima ancora di considerare le probabilità.
 
-La filosofa e matematica Grete Hermann individuò il punto debole nel 1935, in uno scritto che ebbe scarsa circolazione. Nel 1952 Bohm pubblicò una teoria esplicita, sviluppo di quella proposta da de Broglie nel 1927, nella quale le particelle hanno posizioni determinate e le previsioni coincidono con quelle ordinarie. Un esempio di ciò che si riteneva dimostrato impossibile era sotto gli occhi di tutti, e ricevette poca attenzione. Bell raccontò di essere stato indotto da quel lavoro a chiedersi quali proprietà una teoria di questo genere debba avere, e la risposta occupò due articoli: uno, sulle dimostrazioni di impossibilità, scritto per primo e pubblicato nel 1966; l’altro, sulla località, apparso nel 1964.
+La filosofa e matematica Grete Hermann individuò il punto debole nel 1935, in uno scritto che ebbe scarsa circolazione. Nel 1952 Bohm pubblicò una teoria esplicita, sviluppo di quella proposta da de Broglie nel 1927, nella quale le particelle hanno posizioni determinate e le previsioni coincidono con quelle ordinarie. Esisteva dunque un esempio di ciò che si riteneva dimostrato impossibile, ma esso ricevette poca attenzione. Bell raccontò di essere stato indotto da quel lavoro a chiedersi quali proprietà una teoria di questo genere debba avere, e la risposta occupò due articoli: uno, sulle dimostrazioni di impossibilità, scritto per primo e pubblicato nel 1966; l’altro, sulla località, apparso nel 1964.
 
 Se ne ricava una cautela di metodo: una dimostrazione stabilisce che certe premesse conducono a una conclusione, e il suo significato fisico risiede per intero nelle premesse.
 
@@ -107,7 +107,7 @@ A questo proposito Shimony ha parlato di metafisica sperimentale, espressione ap
 
 ## Il corrispettivo classico {#classico}
 
-L’impossibilità di riempire il quadrato si traduce in un problema di soddisfacibilità, nel senso del modulo 0. Si scriva ogni valore come $(-1)^{x}$, con $x$ un bit; le sei condizioni diventano sei equazioni lineari modulo 2 in nove incognite, e la loro somma è $0 = 1$. Il sistema è insoddisfacibile, e l’eliminazione di Gauss lo accerta in tempo polinomiale. La meccanica quantistica offre una soluzione in un senso differente: ogni equazione, verificata da sola con una misura, risulta soddisfatta, e nessuna assegnazione le soddisfa tutte. Un sistema di equazioni può quindi essere coerente in ogni sua parte misurabile e incoerente nell’insieme.
+L’impossibilità di riempire il quadrato si traduce in un problema di soddisfacibilità, nel senso del modulo 0. Si scriva ogni valore come $(-1)^{x}$, con $x$ un bit; le sei condizioni diventano sei equazioni lineari modulo 2 in nove incognite, e la loro somma è $0 = 1$. Il sistema è insoddisfacibile, e l’eliminazione di Gauss lo accerta in tempo polinomiale. La meccanica quantistica offre una soluzione in un senso differente: ogni equazione, verificata da sola con una misura, risulta soddisfatta, e nessuna assegnazione le soddisfa tutte. Un sistema di equazioni può quindi essere coerente in ogni parte che si possa misurare e incoerente considerato nel suo insieme.
 
 Da questi teoremi si ricavano anche vantaggi di calcolo. Due giocatori separati, ai quali un arbitro chieda rispettivamente una riga e una colonna del quadrato, possono vincere sempre se condividono due coppie di Bell, mentre con strategie classiche la probabilità massima è 8/9. Sergey Bravyi, David Gosset e Robert König hanno impiegato nel 2018 un’idea affine per dimostrare che circuiti quantistici di profondità costante risolvono un problema che nessun circuito classico di profondità costante, con porte di un numero limitato di ingressi, può risolvere. Il risultato è uno dei rari vantaggi quantistici dimostrati senza ipotesi di complessità, e discende da una domanda sul significato della teoria.
 
@@ -120,7 +120,7 @@ Gli esperimenti hanno misurato quattro medie e trovato una combinazione maggiore
 
 Nessuna di esse coincide con l’esistenza di una realtà indipendente dall’osservazione. La teoria di de Broglie e Bohm ammette particelle con posizioni determinate in ogni istante, viola la prima ipotesi ed è compatibile con tutti i dati. Le teorie del collasso e quella di Everett descrivono anch’esse un mondo che esiste indipendentemente dagli osservatori.
 
-Una formulazione corretta è che i risultati sono incompatibili con ogni teoria nella quale gli esiti dipendano soltanto da circostanze locali e le scelte delle misure ne siano indipendenti. Essa perde in effetto e conserva tutto ciò che è stato dimostrato.
+Una formulazione corretta è che i risultati sono incompatibili con ogni teoria nella quale gli esiti dipendano soltanto da circostanze locali e le scelte delle misure ne siano indipendenti. Essa è meno sorprendente di quella del giornale, ma comprende tutto ciò che è stato dimostrato.
 ```
 
 ## Domanda: Due guanti {#guanti}
@@ -132,7 +132,7 @@ Per una sola domanda la correlazione è la stessa. Se si misura sempre Z su entr
 
 La differenza emerge quando le domande possibili sono almeno due per parte. I guanti dispongono di un piano che stabilisce la risposta a ogni domanda, e i piani di quattro risposte danno per $S$ soltanto i valori 2 e −2. Le medie misurate superano 2, e nessuna distribuzione di piani le riproduce.
 
-L’argomento del 1935 conduceva correttamente alla conclusione che, se vale la località, i qubit devono comportarsi come guanti. Bell mostrò che questa conclusione ha conseguenze verificabili, e l’esperimento le ha smentite.
+L’argomento del 1935 conduceva correttamente alla conclusione che, se vale la località, i qubit devono comportarsi come guanti, conclusione dalla quale Bell ricavò conseguenze verificabili, che l’esperimento ha smentito.
 ```
 
 ## Domanda: Il contesto {#contesto}

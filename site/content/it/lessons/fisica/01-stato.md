@@ -4,7 +4,7 @@ obiettivo: Definire lo stato di un sistema classico e distinguere il determinism
 simbolo: moto
 fonti: I. Newton, Philosophiae Naturalis Principia Mathematica, 1687 | J.-L. Lagrange, Méchanique analitique, 1788 | P.-S. Laplace, Essai philosophique sur les probabilités, 1814 | W. R. Hamilton, On a General Method in Dynamics, 1834 | H. Poincaré, Science et méthode, 1908 | K. R. Popper, The Open Universe, 1982 | J. Earman, A Primer on Determinism, 1986 | J. D. Norton, Causation as Folk Science, 2003 | C. Hoefer, Causal Determinism, Stanford Encyclopedia of Philosophy
 ---
-La meccanica quantistica viene presentata di solito per contrasto con quella classica, della quale avrebbe abbandonato la certezza, la causalità e la descrizione oggettiva. Un giudizio di questo genere presuppone che sia chiaro che cosa la fisica classica affermasse, e la presupposizione richiede un esame: molte delle tesi che le vengono attribuite furono formulate dai filosofi, altre furono smentite dai fisici dell’Ottocento, altre ancora non seguono dalle sue equazioni. Le prime tre lezioni di questa parte esaminano pertanto la teoria da cui il passaggio ebbe origine. La presente riguarda il concetto di stato, che la meccanica quantistica avrebbe conservato mutandone il contenuto, e la relazione fra lo stato, la legge e la previsione.
+La meccanica quantistica viene presentata di solito per contrasto con quella classica, della quale avrebbe abbandonato la certezza, la causalità e la descrizione oggettiva. Un giudizio di questo genere presuppone che sia chiaro che cosa la fisica classica affermasse, e la presupposizione richiede un esame: molte delle tesi che le vengono attribuite furono formulate dai filosofi, altre furono smentite dai fisici dell’Ottocento, altre ancora non seguono dalle sue equazioni. Le prime tre lezioni di questa parte esaminano pertanto la teoria da cui il passaggio ebbe origine, e la presente riguarda il concetto di stato, che la meccanica quantistica avrebbe conservato mutandone il contenuto, e la relazione fra lo stato, la legge e la previsione.
 
 ## Dalle forze allo stato {#leggi}
 
@@ -38,7 +38,7 @@ Lo stato classico ha un ulteriore carattere, che appare ovvio finché non se ne 
 
 Nel 1814 Pierre-Simon Laplace introdusse il proprio saggio sulle probabilità descrivendo un’intelligenza che conoscesse, in un istante, tutte le forze della natura e la posizione di tutti gli enti che la compongono. Se essa fosse abbastanza vasta da sottoporre i dati all’analisi, abbraccerebbe in una sola formula i movimenti dei corpi maggiori e quelli dell’atomo più leggero, e l’avvenire le sarebbe presente quanto il passato. Il passo viene citato di solito come dichiarazione programmatica della fisica classica, ma si trova all’inizio di un trattato sulla probabilità, e serve a mostrare che questa esprime i limiti della nostra conoscenza, distantissima da quella dell’intelligenza ipotetica.
 
-Conviene separare tre affermazioni che il passo riunisce.
+Il passo riunisce tre affermazioni distinte.
 
 | Affermazione | Oggetto | Che cosa richiede |
 |---|---|---|
@@ -48,7 +48,7 @@ Conviene separare tre affermazioni che il passo riunisce.
 
 Il determinismo è una proprietà matematica delle equazioni, l’esistenza e l’unicità della soluzione, e si può accertare senza riferimento ad alcun osservatore. La prevedibilità dipende invece dalla precisione degli strumenti e dalla potenza di calcolo. Karl Popper, in un’opera pubblicata nel 1982, definì il determinismo mediante la prevedibilità con un grado di precisione prefissato, e la critica successiva gli ha contestato di avere fuso due concetti la cui indipendenza risulta dall’esempio seguente.
 
-## Determinismo e prevedibilità {#previsione}
+## I limiti della previsione {#previsione}
 
 Si consideri un sistema il cui stato è un numero $x$ compreso fra 0 e 1, e la cui legge, applicata a intervalli regolari, raddoppia il numero e ne sottrae la parte intera. Lo stato 0,3 diventa 0,6, poi 0,2, poi 0,4. La legge è deterministica nel senso più stretto, e ogni passo si calcola a mente. Scritto in base due, lo stato è una successione di cifre, e il raddoppio ne sposta la virgola di un posto a destra, eliminando la prima.
 

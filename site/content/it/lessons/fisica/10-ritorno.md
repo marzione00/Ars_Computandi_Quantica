@@ -36,7 +36,7 @@ La relazione fra le due teorie ha alimentato una discussione sul progresso scien
 
 Altri autori hanno sottolineato gli elementi di continuità, e in particolare Heinz Post, che nel 1971 formulò un principio di corrispondenza generalizzato: una teoria nuova deve spiegare il successo della precedente, riducendosi a essa nel dominio in cui questa era confermata. L’espressione riprende quella di Bohr, che le aveva dato il significato più ristretto esposto nella quinta lezione. Nella storia esaminata l’accordo con la fisica classica fu comunque un controllo costante, e la struttura algebrica di Hamilton passò quasi immutata nella teoria di Dirac. Gaston Bachelard aveva proposto nel 1940 una descrizione intermedia, sotto il titolo di filosofia del no. La negazione che caratterizza la nuova scienza non respinge la precedente; ne mostra la validità condizionata, come una geometria non euclidea contiene quella di Euclide quale caso particolare. La **rottura** riguarda i concetti ritenuti evidenti, e la continuità le relazioni.
 
-Il confronto con i fatti suggerisce che le due posizioni descrivano livelli diversi.
+Dal confronto con i fatti si può ricavare che le due posizioni descrivono livelli diversi.
 
 | Che cosa | Nel passaggio |
 |---|---|
@@ -47,7 +47,7 @@ Il confronto con i fatti suggerisce che le due posizioni descrivano livelli dive
 | probabilità come ignoranza di un valore | mantenuta soltanto in alcune interpretazioni |
 | composizione dei sistemi per accostamento | sostituita dal prodotto tensoriale |
 
-Chi consideri le prime righe parlerà di continuità, e chi consideri le altre di rivoluzione. L’ultima è quella che possiede le conseguenze maggiori per il calcolo, e fu riconosciuta come tale con cinquant’anni di ritardo.
+Chi consideri le prime righe parlerà di continuità, e chi consideri le altre di rivoluzione. La più importante per il calcolo è l’ultima, la cui rilevanza fu riconosciuta con cinquant’anni di ritardo.
 
 ## L’impiego dei limiti quantistici {#risorsa}
 
@@ -110,5 +110,5 @@ Un esempio è l’entanglement, che nel 1935 Schrödinger riteneva il tratto car
 
 L’impiego nel teletrasporto e nella codifica superdensa rese necessario misurarne la quantità, stabilire quante coppie perfette si possano estrarre da coppie imperfette, distinguere le operazioni che lo creano da quelle che lo consumano. Ne sono derivati concetti assenti dalla discussione precedente, come l’entropia di entanglement, e la scoperta che alcuni circuiti con entanglement massimo si simulano facilmente.
 
-La trasformazione ha quindi prodotto conoscenza, e ha lasciato intatta la questione di che cosa l’entanglement sia. Una risorsa si può definire con precisione attraverso le operazioni che permette, e questa definizione è compatibile con tutte le interpretazioni della lezione precedente.
+La trasformazione ha quindi accresciuto la conoscenza dell’entanglement, senza però stabilire che cosa esso sia. Una risorsa si può definire con precisione attraverso le operazioni che permette, e questa definizione è compatibile con tutte le interpretazioni della lezione precedente.
 ```

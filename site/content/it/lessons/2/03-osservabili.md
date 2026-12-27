@@ -77,7 +77,7 @@ e le componenti dello spin sono pertanto incompatibili. Vi sono invece osservabi
 
 Autovalori e autovettori intervengono anche nella teoria delle macchine probabilistiche. Una distribuzione $p$ che resti invariata sotto l’azione di una matrice stocastica, $Sp = p$, è un autovettore con autovalore 1, e per le catene di Markov i cui stati comunicano fra loro senza periodicità essa è unica e viene raggiunta qualunque sia la distribuzione iniziale, con una rapidità stabilita dal secondo autovalore in ordine di grandezza. Su questi fatti si fondano gli algoritmi che esplorano insiemi molto grandi mediante cammini casuali e l’ordinamento delle pagine web introdotto da Google.
 
-Le matrici unitarie hanno autovalori di modulo 1, nessuna componente si smorza, e un sistema quantistico isolato non converge verso un equilibrio. I suoi autovalori sono fasi, e la loro determinazione è lo scopo dell’algoritmo di stima della fase, che nel modulo 5 costituirà il nucleo della fattorizzazione.
+Le matrici unitarie hanno autovalori di modulo 1, nessuna componente si smorza, e un sistema quantistico isolato non converge verso un equilibrio. I suoi autovalori sono fasi, e la loro determinazione è lo scopo dell’algoritmo di stima della fase, dal quale dipenderà, nel modulo 5, la fattorizzazione.
 
 ## Esercizio: Un autovettore di Y {#autovettore_y}
 

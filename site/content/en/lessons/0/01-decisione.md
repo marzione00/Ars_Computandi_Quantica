@@ -8,7 +8,7 @@ The idea that reasoning can be reduced to a computation is centuries older than 
 
 ## The decision problem {#decisione}
 
-The question became urgent with the programme of David Hilbert, who intended to place the whole of mathematics on axiomatic foundations whose consistency could be proved. In the treatise published in 1928 with Wilhelm Ackermann he indicated as the main problem of logic the **Entscheidungsproblem**, the decision problem: to find a procedure that, given a formula of first-order logic, establishes in a finite number of steps whether it is universally valid.
+The question acquired importance with the programme of David Hilbert, who intended to place the whole of mathematics on axiomatic foundations whose consistency could be proved. In the treatise published in 1928 with Wilhelm Ackermann he indicated as the main problem of logic the **Entscheidungsproblem**, the decision problem: to find a procedure that, given a formula of first-order logic, establishes in a finite number of steps whether it is universally valid.
 
 A first limit emerged in 1931, when Kurt Gödel proved that every consistent axiomatic system that is sufficiently expressive, and whose axioms can be recognised by an effective procedure, contains propositions that it can neither prove nor refute; the hypothesis of consistency that he employed was stronger than the ordinary one, to which Barkley Rosser brought the result back in 1936. The theorem ruled out completeness and left the decision problem open, since a procedure might have recognised the valid formulas without passing through a proof internal to the system; to address it one had first to establish what was to be understood by a procedure.
 

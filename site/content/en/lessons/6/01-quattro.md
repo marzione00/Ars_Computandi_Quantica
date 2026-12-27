@@ -5,7 +5,7 @@ simbolo: ago
 slide: 61
 fonti: L. K. Grover, A Fast Quantum Mechanical Algorithm for Database Search, 1996 | L. K. Grover, Quantum Mechanics Helps in Searching for a Needle in a Haystack, 1997 | Mermin, §§4.2, 4.5
 ---
-The algorithms of Simon and of Shor owe their effectiveness to a regularity of the function examined. In 1996 Lov Grover, another researcher at Bell Laboratories, raised the opposite question: what advantage can be obtained when nothing is known of the function, except that it takes the value 1 at one or a few points. The answer was an algorithm that finds one of these points with a number of queries proportional to the square root of the number of possibilities. The advantage is more modest than the exponential one, and the field of application much wider, since almost every search problem can be brought to this form.
+The algorithms of Simon and of Shor owe their effectiveness to a regularity of the function examined. In 1996 Lov Grover, another researcher at Bell Laboratories, raised the opposite question: what advantage can be obtained when nothing is known of the function, except that it takes the value 1 at one or a few points. The answer was an algorithm that finds one of these points with a number of queries proportional to the square root of the number of possibilities. The advantage is more modest than the exponential one, but the field of application is much wider, since almost every search problem can be reduced to this form.
 
 ## The problem and its classical cost {#problema}
 
@@ -111,7 +111,7 @@ c = measure q;
 
 ## The classical counterpart {#classico}
 
-Exhaustive search is the most general procedure in computer science, and the term of comparison for all the others. A probabilistic algorithm that draws elements at random has at every step a probability of success $1/N$, and after $k$ steps a probability close to $k/N$: progress is linear in the number of attempts. Grover’s algorithm increases at every step, by an almost constant quantity, the **amplitude** of the solution, which after $k$ steps is of the order of $2k/\sqrt{N}$; the probability, which is its square, grows as $4k^2/N$. The quadratic advantage thus derives directly from the Born rule, and from the fact that quantum theory accumulates amplitudes where the classical one accumulates probabilities.
+Exhaustive search is the most general procedure in computer science, and the term of comparison for all the others. A probabilistic algorithm that draws elements at random has at each step a probability of success $1/N$, and after $k$ steps a probability close to $k/N$, which grows linearly with the number of attempts. Grover’s algorithm increases at every step, by an almost constant quantity, the **amplitude** of the solution, which after $k$ steps is of the order of $2k/\sqrt{N}$; the probability, which is its square, grows as $4k^2/N$. The quadratic advantage therefore derives from Born’s rule, because what grows in proportion to the number of steps is the amplitude, of which the probability is the square.
 
 ## Exercise: The oracle for 10 {#casella_10}
 

@@ -8,7 +8,7 @@ L’idea che il ragionamento possa essere ricondotto a un calcolo precede di sec
 
 ## Il problema della decisione {#decisione}
 
-La questione divenne urgente con il programma di David Hilbert, che intendeva porre l’intera matematica su basi assiomatiche di cui fosse dimostrabile la coerenza. Nel trattato pubblicato nel 1928 con Wilhelm Ackermann egli indicò come problema principale della logica l’**Entscheidungsproblem**, il problema della decisione: trovare un procedimento che, data una formula della logica del primo ordine, stabilisca in un numero finito di passi se essa sia universalmente valida.
+La questione acquistò importanza con il programma di David Hilbert, che intendeva porre l’intera matematica su basi assiomatiche di cui fosse dimostrabile la coerenza. Nel trattato pubblicato nel 1928 con Wilhelm Ackermann egli indicò come problema principale della logica l’**Entscheidungsproblem**, il problema della decisione: trovare un procedimento che, data una formula della logica del primo ordine, stabilisca in un numero finito di passi se essa sia universalmente valida.
 
 Un primo limite emerse nel 1931, quando Kurt Gödel dimostrò che ogni sistema assiomatico coerente, sufficientemente espressivo e i cui assiomi siano riconoscibili con un procedimento effettivo, contiene proposizioni che non può né dimostrare né confutare; l’ipotesi di coerenza che egli impiegava era più forte di quella ordinaria, alla quale Barkley Rosser ricondusse il risultato nel 1936. Il teorema escludeva la completezza e lasciava aperto il problema della decisione, poiché un procedimento avrebbe potuto riconoscere le formule valide senza passare da una dimostrazione interna al sistema; per affrontarlo occorreva stabilire che cosa si dovesse intendere per procedimento.
 

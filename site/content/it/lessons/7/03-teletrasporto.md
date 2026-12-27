@@ -65,7 +65,7 @@ r = measure b;
 110 1/4
 ```
 
-La scheda **Sfere** mostra la freccia di `m` ricomparire su `b` dopo le correzioni, qualunque sia l’esito estratto. Il qubit `m` è rimasto in uno stato di base: l’originale è stato distrutto dalla misura, in accordo con il teorema che vieta la copia.
+La scheda **Sfere** mostra la freccia di `m` ricomparire su `b` dopo le correzioni, qualunque sia l’esito estratto. Il qubit `m` è rimasto in uno stato di base, poiché la misura ha distrutto l’originale, in accordo con il teorema che vieta la copia.
 
 ## La funzione dei due bit {#due_bit}
 

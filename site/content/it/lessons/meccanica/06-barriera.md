@@ -133,7 +133,7 @@ La trasmissione attraverso $N$ tratti richiede il prodotto di $N$ matrici di ord
 
 Esso è stato proposto anche come procedimento di calcolo. Molti problemi consistono nel cercare il minimo di una funzione di $n$ bit, che si può immaginare come un’energia potenziale con numerose valli. L’algoritmo classico detto ricottura simulata supera una barriera di altezza $V_0$ con probabilità $e^{-V_0/k\Theta}$, dove $\Theta$ è una temperatura fittizia che diminuisce lentamente. Tadashi Kadowaki e Hidetoshi Nishimori studiarono nel 1998 un procedimento nel quale il passaggio avviene per effetto tunnel, la **ricottura quantistica**. Poiché l’esponente della (9) contiene la radice dell’altezza e lo spessore, il metodo è favorito dalle barriere alte e sottili, e sfavorito da quelle basse e larghe.
 
-Dal favore non segue un vantaggio rispetto a tutti gli algoritmi classici. Sergei Isakov e i suoi collaboratori confrontarono nel 2016 il tempo di attraversamento con quello impiegato da una simulazione classica di tipo Monte Carlo, che segue le storie possibili del sistema. Nel caso esaminato i due tempi crescono allo stesso modo con le dimensioni del problema. L’effetto tunnel non basta perciò a stabilire una superiorità, che per questa classe di macchine resta da dimostrare caso per caso.
+Ciò non implica che la ricottura quantistica sia superiore a tutti gli algoritmi classici. Sergei Isakov e i suoi collaboratori confrontarono nel 2016 il tempo di attraversamento con quello impiegato da una simulazione classica di tipo Monte Carlo, che segue le storie possibili del sistema. Nel caso esaminato i due tempi crescono allo stesso modo con le dimensioni del problema. L’effetto tunnel non basta perciò a stabilire una superiorità, che per questa classe di macchine resta da dimostrare caso per caso.
 
 ## Problema: Una barriera simmetrica {#simmetrica}
 
@@ -156,7 +156,7 @@ $$\frac{1}{4}\left(\frac{\kappa}{k} + \frac{k}{\kappa}\right)^2 = \frac{(\kappa^
 
 Con $T = 0{,}00285$ si ha $\theta/2 = \text{arcsin}\sqrt{T} = 0{,}0534$ radianti. La probabilità $\sin^2(n\theta/2)$ è massima quando $n\theta/2$ è vicino a $\pi/2$, cioè per $n = 29$, e vale più di 0,999. Con le probabilità classiche, dopo 29 urti la pallina sarebbe a destra con probabilità $(1 - (1 - 2T)^{29})/2$, circa 0,076.
 
-La coppia $1/\sqrt{T}$ e $1/T$ ricomparirà nel modulo 6. L’algoritmo di Grover aumenta un’ampiezza piccola con rotazioni successive dello stesso angolo, e il risparmio che ottiene ha la medesima origine.
+La coppia $1/\sqrt{T}$ e $1/T$ si presenterà di nuovo nel modulo 6, dove l’algoritmo di Grover aumenta un’ampiezza piccola con rotazioni successive dello stesso angolo, e ottiene per la medesima ragione lo stesso risparmio.
 ```
 
 ## Problema: La vita dei nuclei {#alfa}

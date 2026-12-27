@@ -91,7 +91,7 @@ c[0] = measure b;
 
 ## The classical counterpart {#classico}
 
-The elementary transformation of a probabilistic machine is a stochastic matrix, with non-negative elements and columns of sum 1. The comparison with unitary matrices can be conducted on two levels.
+The elementary transformation of a probabilistic machine is a stochastic matrix, with non-negative elements and columns of sum 1. The comparison with unitary matrices can be made in two respects.
 
 The first concerns invertibility: a stochastic matrix that describes a random choice has no stochastic inverse, because no procedure can restore certainty to a bit that has been made random, and the only matrices belonging to both families are the permutations, that is, the reversible deterministic computations. The second concerns the root of a transformation. The inversion of a bit, represented by the matrix X, is not the square of any stochastic matrix, so that no classical procedure, applied twice, produces it, whereas it is the square of the unitary matrix
 

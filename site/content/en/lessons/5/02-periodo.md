@@ -5,7 +5,7 @@ simbolo: periodo
 slide: 152
 fonti: P. W. Shor, Algorithms for Quantum Computation: Discrete Logarithms and Factoring, 1994 | P. W. Shor, Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer, 1997 | P. W. Shor, The Early Days of Quantum Computation, 2022 | Mermin, §§3.4, 3.7
 ---
-In the spring of 1994 Peter Shor, a researcher at Bell Laboratories, found a quantum algorithm for discrete logarithms and, in the same week in which he presented it at a seminar, one for factoring. The starting point was the work of Daniel Simon: by replacing the XOR with the addition of integers, and the Walsh–Hadamard transform with that of Fourier, the same scheme makes it possible to find the period of a function defined on the natural numbers. The news spread even before the article was written, and turned quantum computing from a subject for a few specialists into a field of research.
+In the spring of 1994 Peter Shor, a researcher at Bell Laboratories, found a quantum algorithm for discrete logarithms and, in the same week in which he presented it at a seminar, one for factoring. The starting point was the work of Daniel Simon: by replacing the XOR with the addition of integers, and the Walsh–Hadamard transform with that of Fourier, the same scheme makes it possible to find the period of a function defined on the natural numbers. The news spread even before the article was written, and quantum computing, cultivated until then by a few specialists, became a recognised field of research.
 
 ## The order of a number {#ordine}
 

@@ -175,7 +175,7 @@ Lo stesso cifrato corrisponde, con un’altra chiave, a un messaggio diverso.
 rinvii: 0/05-informazione#computazionale | 8/01-minaccia#famiglie
 vedi: pubblica | rsa | shor
 
-Funzione facile da calcolare e difficile da invertire. Ne è un esempio l’elevamento a potenza modulo un numero primo, la cui inversa prende il nome di logaritmo discreto e sostiene lo scambio di chiavi di Diffie e Hellman. L’esistenza di funzioni unidirezionali è un’ipotesi mai dimostrata, sulla quale poggia tutta la crittografia a chiave pubblica, e che cade per il logaritmo discreto e per la fattorizzazione quando l’avversario dispone dell’algoritmo di Shor.
+Funzione facile da calcolare e difficile da invertire. Ne è un esempio l’elevamento a potenza modulo un numero primo, la cui inversa prende il nome di logaritmo discreto ed è alla base dello scambio di chiavi di Diffie e Hellman. L’esistenza di funzioni unidirezionali è un’ipotesi mai dimostrata, sulla quale poggia tutta la crittografia a chiave pubblica, e che cade per il logaritmo discreto e per la fattorizzazione quando l’avversario dispone dell’algoritmo di Shor.
 
 ```figura nome=potenze momento=3
 I resti di 3ˣ modulo 17: calcolarne uno è rapido, risalire all’esponente richiede una ricerca.
@@ -205,7 +205,7 @@ Due stati con le prime dieci cifre uguali, dopo otto passi di una legge determin
 rinvii: fisica/02-campo#campo | fisica/02-campo#gradi
 vedi: interferenza | spazio-fasi
 
-Ente fisico esteso nello spazio, il cui stato è costituito da uno o più valori per ogni punto. Il campo elettromagnetico, descritto dalle equazioni di Maxwell, possiede energia e quantità di moto proprie, e si propaga senza bisogno di un mezzo. In un volume limitato si scompone in oscillazioni elementari, i modi, ciascuna con una frequenza. Onde classiche e stati quantistici obbediscono alla stessa sovrapposizione lineare; la differenza sta nel numero delle ampiezze, $2n$ per $n$ onde con due componenti e $2^n$ per $n$ qubit.
+Ente fisico esteso nello spazio, il cui stato è costituito da uno o più valori per ogni punto. Il campo elettromagnetico, descritto dalle equazioni di Maxwell, possiede energia e quantità di moto proprie, e si propaga senza bisogno di un mezzo. In un volume limitato si scompone in oscillazioni elementari, i modi, ciascuna con una frequenza. Onde classiche e stati quantistici seguono lo stesso principio di sovrapposizione lineare; la differenza sta nel numero delle ampiezze, $2n$ per $n$ onde con due componenti e $2^n$ per $n$ qubit.
 
 ```figura nome=campo momento=2
 Un’onda elettromagnetica, con il campo elettrico e quello magnetico.
@@ -585,7 +585,7 @@ Il livello inferiore di un elettrone in una buca con pareti di altezza finita.
 rinvii: meccanica/05-indeterminazione#libera | meccanica/02-onde#gruppo
 vedi: velocita-gruppo | indeterminazione | coerente
 
-Sovrapposizione di onde con quantità di moto vicine, concentrata in una regione dello spazio. Il centro si muove con la velocità di gruppo, uguale a quella di una particella classica. In assenza di forze la larghezza aumenta, tanto più rapidamente quanto più il pacchetto era stretto, perché le sue componenti hanno velocità diverse. Per un elettrone l’effetto è immediato, per un granello di polvere impercettibile.
+Sovrapposizione di onde con quantità di moto vicine, concentrata in una regione dello spazio. Il centro si muove con la velocità di gruppo, uguale a quella di una particella classica. In assenza di forze la larghezza aumenta, tanto più rapidamente quanto più il pacchetto era stretto, perché le sue componenti hanno velocità diverse. L’effetto è rapidissimo per un elettrone e impercettibile per un granello di polvere.
 
 ```figura nome=allargamento momento=3
 Due pacchetti con la stessa velocità: quello inizialmente più stretto diventa il più largo.
@@ -1324,7 +1324,7 @@ Tre porte H, tre fasi controllate e uno scambio finale.
 rinvii: 5/01-fourier#frequenza | 5/02-periodo#schema | 6/03-amplificazione#stima
 vedi: qft | autovettore | shor
 
-Algoritmo che determina la fase $\phi$ dell’autovalore $e^{2\pi i\phi}$ di un operatore unitario, dato un suo autovettore. Le potenze dell’operatore, controllate dai qubit di un registro, vi depositano la fase per mezzo del ritorno di fase; la trasformata di Fourier inversa la converte in un numero binario. Con $n$ qubit la lettura è esatta se $\phi$ è un multiplo di $2^{-n}$, altrimenti fornisce con alta probabilità uno dei multipli più vicini.
+Algoritmo che determina la fase $\phi$ dell’autovalore $e^{2\pi i\phi}$ di un operatore unitario, dato un suo autovettore. Le potenze dell’operatore, controllate dai qubit di un registro, vi trasferiscono la fase per mezzo del ritorno di fase; la trasformata di Fourier inversa la converte in un numero binario. Con $n$ qubit la lettura è esatta se $\phi$ è un multiplo di $2^{-n}$, altrimenti fornisce con alta probabilità uno dei multipli più vicini.
 
 ```circuito
 // Legge la fase della porta T, un ottavo di giro.
@@ -1449,7 +1449,7 @@ A ogni iterazione l’angolo aumenta del doppio di quello iniziale.
 rinvii: 7/01-bb84#clonazione | 3/02-reversibile#ausiliari
 vedi: prodotto-scalare | bb84 | teletrasporto
 
-Teorema secondo il quale nessuna operazione può copiare uno stato quantistico ignoto. Una trasformazione unitaria conserva i prodotti scalari, mentre una copia li eleverebbe al quadrato: le due condizioni sono compatibili soltanto per stati uguali o ortogonali. Una CNOT duplica quindi i valori 0 e 1, e applicata a una sovrapposizione produce uno stato entangled. Il teorema sostiene la sicurezza della distribuzione quantistica delle chiavi e complica la correzione degli errori.
+Teorema secondo il quale nessuna operazione può copiare uno stato quantistico ignoto. Una trasformazione unitaria conserva i prodotti scalari, mentre una copia li eleverebbe al quadrato: le due condizioni sono compatibili soltanto per stati uguali o ortogonali. Una CNOT duplica quindi i valori 0 e 1, e applicata a una sovrapposizione produce uno stato entangled. Dal teorema dipende la sicurezza della distribuzione quantistica delle chiavi, mentre la correzione degli errori ne è resa più difficile.
 
 ```figura nome=copia momento=3
 La CNOT copia 0 e 1; da |+⟩ ottiene una coppia di Bell, diversa da due copie.

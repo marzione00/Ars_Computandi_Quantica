@@ -95,7 +95,7 @@ From (4) one understands why macroscopic superpositions are unobservable: a grai
 
 ## The classical counterpart {#classico}
 
-Classical noise flips a bit with a certain probability, and acts on one of the basis states. The decoherence described in this lesson leaves the probabilities of 0 and 1 unchanged, and destroys only their phase relation: a qubit that has undergone it completely behaves like a random bit, and a quantum computer whose qubits lose their coherence at every step is reduced to a probabilistic machine. The difference between the two models of computation, which in complexity theory separates the class BQP from the class BPP, thus has its physical resource in coherence.
+Classical noise flips a bit with a certain probability, and acts on one of the basis states. The decoherence described in this lesson leaves the probabilities of 0 and 1 unchanged, and destroys only their phase relation: a qubit that has undergone it completely behaves like a random bit, and a quantum computer whose qubits lose their coherence at every step is reduced to a probabilistic machine. The difference between the two models of computation, which in the theory of complexity separates the class BQP from the class BPP, therefore depends, on the physical level, on the preservation of coherence.
 
 Classical noise and decoherence also differ with regard to reversibility. The interaction (1) is a unitary transformation, which in principle can be inverted by returning the environment to its initial state, as the following exercise shows. In practice this is possible when the environment is made of a few qubits under control, and it is what is done at the end of a computation to free the auxiliary qubits, as module 3 will show.
 

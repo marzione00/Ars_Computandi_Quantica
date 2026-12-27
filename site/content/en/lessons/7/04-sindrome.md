@@ -84,7 +84,7 @@ In the panel **Amplitudes** the two discs move from one pair of labels to anothe
 
 ## The discretisation of errors {#continuo}
 
-A real error is seldom a complete flip: more often the qubit undergoes a small rotation, $\cos(\epsilon/2)\,I - i \sin(\epsilon/2)\,X$. The state is then a superposition of the correct one and of the one with a flip, which have different syndromes, and the measurement of the syndrome selects one of the two. With probability $\cos^2(\epsilon/2)$ the error disappears, with probability $\sin^2(\epsilon/2)$ it becomes a complete flip, which the code corrects. The disturbance produced by measurement, on which the impossibility of correction seemed to depend, is the instrument that reduces a continuous set of errors to a finite one.
+A real error is seldom a complete flip: more often the qubit undergoes a small rotation, $\cos(\epsilon/2)\,I - i \sin(\epsilon/2)\,X$. The state is then a superposition of the correct one and of the one with a flip, which have different syndromes, and the measurement of the syndrome selects one of the two. With probability $\cos^2(\epsilon/2)$ the error disappears, with probability $\sin^2(\epsilon/2)$ it becomes a complete flip, which the code corrects. Measurement, whose disturbance seemed to make correction impossible, thus makes it possible to reduce a continuous set of errors to a finite one.
 
 ```esempio vista=amplitudes
 // Shows that the measurement of the syndrome turns a small rotation into a complete error or eliminates it.
@@ -134,7 +134,7 @@ the same as for the classical repetition code, lower than $p$ when $p < 1/2$. Th
 
 ## The classical counterpart {#classico}
 
-The idea of locating an error by means of parity checks belongs to Richard Hamming, who introduced it in 1950, prompted by the stoppages of the relay computer of Bell Laboratories. In his codes the syndrome is the position number of the wrong bit, written in base two. The reading of the syndrome in place of the datum, which in the classical case is a matter of economy, becomes in the quantum case a necessity, because the reading of the datum would destroy it.
+The idea of locating an error by means of parity checks belongs to Richard Hamming, who introduced it in 1950, prompted by the stoppages of the relay computer of Bell Laboratories. In his codes the syndrome is the position number of the wrong bit, written in base two. Reading the syndrome in place of the data, which in the classical case is merely convenient, is necessary in the quantum case, because reading the data would destroy it.
 
 The notion of **threshold** is also common to the two theories: von Neumann had shown that sufficiently reliable components allow reliable computations of arbitrary length, and between 1996 and 1998 several authors proved the corresponding result for quantum computation, taking account of the errors that occur during the correction itself. If the probability of error of every operation is lower than a critical value, by enlarging the code that of the whole computation can be reduced as much as one wishes.
 

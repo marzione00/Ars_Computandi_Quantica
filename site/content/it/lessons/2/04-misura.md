@@ -4,7 +4,7 @@ obiettivo: Calcolare il valore atteso di un’osservabile e la precisione con cu
 simbolo: misura
 fonti: M. Born, Zur Quantenmechanik der Stoßvorgänge, 1926 | W. Heisenberg, Über den anschaulichen Inhalt der quantentheoretischen Kinematik und Mechanik, 1927 | H. P. Robertson, The Uncertainty Principle, 1929 | N. Metropolis, S. Ulam, The Monte Carlo Method, 1949 | Haroche, Raimond, §2.1
 ---
-La teoria fornisce le probabilità degli esiti, mentre un dispositivo restituisce un esito alla volta. Il collegamento fra le due cose è affidato alla statistica: si prepara molte volte lo stesso stato, si ripete la misura e si confrontano le frequenze con le previsioni. Questa lezione esamina la quantità che più spesso si vuole stimare, il valore medio di un’osservabile, e il numero di ripetizioni che la stima richiede.
+La teoria fornisce le probabilità degli esiti, mentre un dispositivo restituisce un esito alla volta, e per confrontare le prime con i secondi occorre un procedimento statistico: si prepara molte volte lo stesso stato, si ripete la misura e si confrontano le frequenze con le previsioni. Questa lezione esamina la quantità che più spesso si vuole stimare, il valore medio di un’osservabile, e il numero di ripetizioni che la stima richiede.
 
 ## Il valore atteso {#atteso}
 
@@ -73,7 +73,7 @@ Per Z e X la differenza fra i due prodotti è $2iY$, e il secondo membro diventa
 
 ## Il corrispettivo classico {#classico}
 
-La stima di una media mediante campioni casuali è un procedimento classico, noto come **metodo Monte Carlo** da quando Nicholas Metropolis e Stanislaw Ulam lo descrissero nel 1949, sulla base del lavoro svolto con von Neumann a Los Alamos. L’errore segue la medesima legge $1/\sqrt{N}$, e un calcolatore quantistico impiegato soltanto come generatore di campioni non offre in questo alcun beneficio: il suo contributo consiste nell’accesso a distribuzioni che una macchina classica produrrebbe con grande fatica.
+La stima di una media mediante campioni casuali è un procedimento classico, noto come **metodo Monte Carlo** da quando Nicholas Metropolis e Stanislaw Ulam lo descrissero nel 1949, sulla base del lavoro svolto con von Neumann a Los Alamos. L’errore segue la medesima legge $1/\sqrt{N}$, e un calcolatore quantistico impiegato soltanto come generatore di campioni non offre in questo alcun beneficio, se non quello di dare accesso a distribuzioni che una macchina classica produrrebbe a un costo proibitivo.
 
 L’andamento dell’errore si può tuttavia migliorare con un procedimento quantistico. Se il circuito che prepara lo stato si può eseguire anche all’inverso, la tecnica dell’amplificazione di ampiezza, esposta nel modulo 6, permette di stimare un valore atteso con un errore proporzionale a $1/N$, dove $N$ è il numero delle esecuzioni del circuito. Il vantaggio è quadratico, come quello dell’algoritmo di Grover, e ha la stessa origine.
 

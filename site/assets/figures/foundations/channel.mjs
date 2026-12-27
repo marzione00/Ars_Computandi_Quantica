@@ -49,7 +49,7 @@ export function figure() {
     it`Il codificatore aggiunge ridondanza: ripete il bit tre volte.`,
     it`Il canale altera una delle copie. Il destinatario ignora se sia accaduto e quale copia sia stata colpita.`,
     it`Il decodificatore riceve 101 e decide a maggioranza: un solo errore su tre copie viene corretto.`,
-    it`La destinazione riceve il valore originario. Il prezzo è la velocità, ridotta a un terzo; Shannon dimostrò che esistono codici molto più economici.`,
+    it`La destinazione riceve il valore originario. La velocità di trasmissione si riduce però a un terzo; Shannon dimostrò che esistono codici molto più economici.`,
   ];
   function show(k, t) {
     const [now, before] = [MOMENTS[k], MOMENTS[Math.max(0, k - 1)]];

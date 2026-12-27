@@ -38,7 +38,7 @@ export function waves() {
   const steps = [
     it`Due onde con la stessa fase si sommano cresta con cresta: l’ampiezza raddoppia, e l’intensità, che ne è il quadrato, è quattro volte quella di una sola.`,
     it`Con uno sfasamento di un quarto di lunghezza d’onda l’intensità è ${number(intensity(phases[1]), 0)} volte quella di una sola onda, la semplice somma delle due.`,
-    it`Con uno sfasamento di mezza lunghezza d’onda le creste coincidono con i ventri, e le due onde si annullano. Luce aggiunta a luce produce oscurità.`,
+    it`Con uno sfasamento di mezza lunghezza d’onda le creste coincidono con i ventri, e le due onde si annullano. In quei punti l’intensità è nulla, benché vi giungano entrambe.`,
   ];
   function show(k, t) {
     const phase = between(phases, k, t);

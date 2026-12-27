@@ -118,7 +118,7 @@ Una modifica in apparenza lieve del problema lo rende intrattabile: si chieda la
 ```esperimento nome=disturbo
 ```
 
-L’eliminazione somma le equazioni fra loro, e con esse gli errori: un solo termine noto sbagliato altera molte incognite. La ricerca di tutte le possibilità resiste al disturbo e ha un costo esponenziale. Nessun algoritmo quantistico efficiente è noto per questo problema, benché Bernstein e Vazirani, nel modulo 4, ne risolvano con una sola interrogazione una versione priva di errori, nella quale la funzione si può valutare su una sovrapposizione. Dai sistemi disturbati modulo un numero maggiore di 2 nascono i cifrari del modulo 8, e dai codici un secondo gruppo di candidati, fra cui quello scelto dal NIST nel 2025 come alternativa ai reticoli.
+L’eliminazione somma le equazioni fra loro, e con esse gli errori: un solo termine noto sbagliato altera molte incognite. La ricerca esaustiva è insensibile al disturbo, ma ha un costo esponenziale. Nessun algoritmo quantistico efficiente è noto per questo problema, benché Bernstein e Vazirani, nel modulo 4, ne risolvano con una sola interrogazione una versione priva di errori, nella quale la funzione si può valutare su una sovrapposizione. Dai sistemi disturbati modulo un numero maggiore di 2 derivano i cifrari del modulo 8, e dai codici un secondo gruppo di candidati, fra cui quello scelto dal NIST nel 2025 come alternativa ai reticoli.
 
 ## Problema: Quante equazioni bastano {#quante}
 
@@ -153,7 +153,7 @@ Una parola con un solo 1 richiederebbe una colonna nulla, una parola con due 1 d
 
 Attorno a ogni parola si considerino la parola stessa e le sette stringhe che se ne ottengono alterando un bit. Per la distanza 3 questi insiemi di otto elementi sono disgiunti, e ne contengono in tutto $16 \cdot 8 = 128 = 2^7$, cioè tutte le stringhe. Un codice con questa proprietà si dice perfetto.
 
-Lo spazio $C^\perp$ è generato dalle righe di $H$. Ciascuna ha quattro 1, ed è ortogonale a sé stessa; due righe diverse hanno due 1 in comune, e sono ortogonali fra loro. Ogni riga soddisfa perciò le equazioni $Hx = 0$, e appartiene a $C$. Per i vettori reali un sottospazio e il suo ortogonale hanno in comune soltanto lo zero; qui il secondo sta dentro il primo.
+Lo spazio $C^\perp$ è generato dalle righe di $H$. Ciascuna ha quattro 1, ed è ortogonale a sé stessa; due righe diverse hanno due 1 in comune, e sono ortogonali fra loro. Ogni riga soddisfa perciò le equazioni $Hx = 0$, e appartiene a $C$. Per i vettori reali un sottospazio e il suo ortogonale hanno in comune soltanto lo zero, mentre in questo caso il secondo è contenuto nel primo.
 ```
 
 ## Problema: Un circuito dalle righe {#circuito}

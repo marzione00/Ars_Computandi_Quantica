@@ -4,7 +4,7 @@ obiettivo: Define the state of a classical system and distinguish the determinis
 simbolo: moto
 fonti: I. Newton, Philosophiae Naturalis Principia Mathematica, 1687 | J.-L. Lagrange, Méchanique analitique, 1788 | P.-S. Laplace, Essai philosophique sur les probabilités, 1814 | W. R. Hamilton, On a General Method in Dynamics, 1834 | H. Poincaré, Science et méthode, 1908 | K. R. Popper, The Open Universe, 1982 | J. Earman, A Primer on Determinism, 1986 | J. D. Norton, Causation as Folk Science, 2003 | C. Hoefer, Causal Determinism, Stanford Encyclopedia of Philosophy
 ---
-Quantum mechanics is usually presented by contrast with classical mechanics, whose certainty, causality and objective description it is said to have abandoned. A judgement of this kind presupposes that it is clear what classical physics asserted, and the presupposition needs examination: many of the theses attributed to it were formulated by philosophers, others were refuted by nineteenth-century physicists, and others still do not follow from its equations. The first three lessons of this part therefore examine the theory from which the passage began. The present one concerns the concept of state, which quantum mechanics kept while changing its content, and the relation between the state, the law and the prediction.
+Quantum mechanics is usually presented by contrast with classical mechanics, whose certainty, causality and objective description it is said to have abandoned. A judgement of this kind presupposes that it is clear what classical physics asserted, and the presupposition needs examination: many of the theses attributed to it were formulated by philosophers, others were refuted by nineteenth-century physicists, and others still do not follow from its equations. The first three lessons of this part therefore examine the theory from which the passage originated, and the present one concerns the concept of state, which quantum mechanics was to retain while changing its content, and the relation between the state, the law and prediction.
 
 ## From forces to the state {#leggi}
 
@@ -38,7 +38,7 @@ The classical state has a further character, which appears obvious until one mee
 
 In 1814 Pierre-Simon Laplace opened his essay on probabilities by describing an intelligence that knew, at one instant, all the forces of nature and the position of all the beings that compose it. If it were vast enough to submit the data to analysis, it would embrace in a single formula the movements of the largest bodies and those of the lightest atom, and the future would be present to it as much as the past. The passage is usually cited as a programmatic statement of classical physics, but it stands at the beginning of a treatise on probability, and serves to show that the latter expresses the limits of our knowledge, very far from that of the hypothetical intelligence.
 
-It is useful to separate three claims that the passage brings together.
+The passage brings together three distinct statements.
 
 | Claim | Object | What it requires |
 |---|---|---|
@@ -48,7 +48,7 @@ It is useful to separate three claims that the passage brings together.
 
 Determinism is a mathematical property of the equations, the existence and uniqueness of the solution, and can be ascertained without reference to any observer. Predictability depends instead on the precision of the instruments and on computing power. Karl Popper, in a work published in 1982, defined determinism by means of predictability with a prescribed degree of precision, and later criticism has objected that he merged two concepts whose independence is shown by the following example.
 
-## Determinism and predictability {#previsione}
+## The limits of prediction {#previsione}
 
 Consider a system whose state is a number $x$ between 0 and 1, and whose law, applied at regular intervals, doubles the number and subtracts its whole part. The state 0.3 becomes 0.6, then 0.2, then 0.4. The law is deterministic in the strictest sense, and each step can be computed in one’s head. Written in base two, the state is a sequence of digits, and the doubling moves its point one place to the right, eliminating the first of them.
 

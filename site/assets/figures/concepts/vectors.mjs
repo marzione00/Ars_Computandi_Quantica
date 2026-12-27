@@ -67,7 +67,7 @@ export function bases() {
   const told = turned.map(basis => inBasis(SLOPE, basis).map(p => percent(p, 0)));
   const steps = [
     it`Lo stato ha ampiezze 3/5 e 4/5. Nella base di |0⟩ e |1⟩ le sue proiezioni danno le probabilità ${told[0][0]} e ${told[0][1]}.`,
-    it`Nella base di |+⟩ e |−⟩ la stessa freccia dà ${told[1][0]} e ${told[1][1]}. Lo stato è rimasto fermo, ed è cambiata la domanda.`,
+    it`Nella base di |+⟩ e |−⟩ la stessa freccia dà ${told[1][0]} e ${told[1][1]}. Lo stato è lo stesso, e cambia soltanto la base nella quale viene misurato.`,
   ];
   function show(k, t) {
     axes.forEach((pair, b) => pair.forEach(axis => axis.fade(b === k ? 1 : 0.15)));

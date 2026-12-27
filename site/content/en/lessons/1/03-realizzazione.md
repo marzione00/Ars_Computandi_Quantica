@@ -4,7 +4,7 @@ obiettivo: Recognise the requirements of a quantum computer and the way in which
 simbolo: criostato
 fonti: J. I. Cirac, P. Zoller, Quantum Computations with Cold Trapped Ions, 1995 | Y. Nakamura, Yu. A. Pashkin, J. S. Tsai, Coherent Control of Macroscopic Quantum States in a Single-Cooper-Pair Box, 1999 | D. P. DiVincenzo, The Physical Implementation of Quantum Computation, 2000 | Haroche, Raimond, §§3.3, 8.4, 8.6
 ---
-The theory of quantum computing disregards the physical system that hosts its states, as that of classical computing disregards transistors. The passage from the theory to the device nevertheless meets a difficulty unknown to digital electronics, because it requires systems so isolated as to preserve the amplitudes and, at the same time, so accessible that they can be manipulated and read. The available technologies differ in the compromise that they strike between these two needs.
+The theory of quantum computing disregards the physical system that hosts its states, as that of classical computing disregards transistors. The passage from theory to device meets, however, a difficulty absent from digital electronics, because it requires systems isolated enough to preserve the amplitudes and, at the same time, accessible enough to be manipulated and read, two requirements between which each of the available technologies realises a different compromise.
 
 ## The requirements {#requisiti}
 

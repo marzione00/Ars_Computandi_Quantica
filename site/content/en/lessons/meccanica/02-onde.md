@@ -62,7 +62,7 @@ The energy of a stretch of string is the sum of the kinetic one, $\frac{1}{2}\mu
 
 $$E = \sum_{n=1}^{\infty} \frac{\mu L}{4}\,\omega_n^2\,b_n^2.$$
 
-The total energy is the sum of the energies of the single modes, each constant in time. A string is therefore equivalent to a collection of independent harmonic oscillators, one for every value of $n$, and its state is reduced to the list of the respective complex variables $a_n$ introduced in the preceding lesson. The same argument holds for the electromagnetic field in a cavity: Planck computed its spectrum by attributing a mean energy to every oscillator, and the quantum theory of the field assigns to each of them discrete levels, whose ordinal number is the number of photons.
+The total energy is the sum of the energies of the single modes, each constant in time, so that a string is equivalent to a collection of independent harmonic oscillators, one for each value of $n$, and its state reduces to the list of the respective complex variables $a_n$ introduced in the previous lesson. The same argument holds for the electromagnetic field in a cavity: Planck computed its spectrum by attributing a mean energy to every oscillator, and the quantum theory of the field assigns to each of them discrete levels, whose ordinal number is the number of photons.
 
 ## Dispersion {#dispersione}
 

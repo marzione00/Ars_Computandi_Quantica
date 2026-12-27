@@ -733,8 +733,8 @@ export default {
   secondo: 'second',
   'Lo stato ha ampiezze 3/5 e 4/5. Nella base di |0⟩ e |1⟩ le sue proiezioni danno le probabilità {0} e {1}.':
     'The state has amplitudes 3/5 and 4/5. In the basis of |0⟩ and |1⟩ its projections give the probabilities {0} and {1}.',
-  'Nella base di |+⟩ e |−⟩ la stessa freccia dà {0} e {1}. Lo stato è rimasto fermo, ed è cambiata la domanda.':
-    'In the basis of |+⟩ and |−⟩ the same arrow gives {0} and {1}. The state has stayed still, and the question has changed.',
+  'Nella base di |+⟩ e |−⟩ la stessa freccia dà {0} e {1}. Lo stato è lo stesso, e cambia soltanto la base nella quale viene misurato.':
+    'In the basis of |+⟩ and |−⟩ the same arrow gives {0} and {1}. The state is the same, and only the basis in which it is measured changes.',
   'Due stati nel piano delle ampiezze, il loro prodotto scalare e la possibilità di distinguerli':
     'Two states in the plane of the amplitudes, their inner product and the possibility of distinguishing them',
   prodotto: 'product',
@@ -812,8 +812,8 @@ export default {
     'The channel alters one of the copies. The receiver does not know whether this has happened, nor which copy was hit.',
   'Il decodificatore riceve 101 e decide a maggioranza: un solo errore su tre copie viene corretto.':
     'The decoder receives 101 and decides by majority: a single error in three copies is corrected.',
-  'La destinazione riceve il valore originario. Il prezzo è la velocità, ridotta a un terzo; Shannon dimostrò che esistono codici molto più economici.':
-    'The destination receives the original value. The price is the rate, reduced to one third; Shannon proved that far more economical codes exist.',
+  'La destinazione riceve il valore originario. La velocità di trasmissione si riduce però a un terzo; Shannon dimostrò che esistono codici molto più economici.':
+    'The destination receives the original value. The rate of transmission, however, is reduced to one third; Shannon proved that far more economical codes exist.',
   // figures/foundations/diagonal.mjs
   T: 'H',
   C: 'R',
@@ -897,8 +897,8 @@ export default {
     'Heisenberg formulates the uncertainty relations, Bohr complementarity; in Brussels the interpretation remains controversial.',
   'Bell trasforma una discussione sulla realtà e sulla località in una disuguaglianza che si può sottoporre a esperimento.':
     'Bell turns a discussion on reality and locality into an inequality that can be submitted to experiment.',
-  'Deutsch definisce il calcolatore quantistico universale: ciò che era apparso un limite diventa una risorsa.':
-    'Deutsch defines the universal quantum computer: what had appeared as a limit becomes a resource.',
+  'Deutsch definisce il calcolatore quantistico universale, fondato sulle stesse proprietà che erano apparse come limiti della teoria.':
+    'Deutsch defines the universal quantum computer, founded on the same properties that had appeared as limits of the theory.',
   'Otto tappe del passaggio dalla fisica classica al calcolo quantistico':
     'Eight stages of the passage from classical physics to quantum computing',
   // figures/foundations/pad.mjs
@@ -1167,8 +1167,8 @@ export default {
     'The third level of a well computed on 3, 7 and 15 points',
   'Con tre soli punti la spezzata segue a stento le tre semionde, e l’energia calcolata è il {0} di quella esatta.':
     'With only three points the broken line hardly follows the three half-waves, and the computed energy is {0} of the exact one.',
-  'Con sette punti si arriva al {0}. Le perline della lezione di Algebra e i punti della griglia obbediscono alla stessa matrice.':
-    'With seven points one arrives at {0}. The beads of the lesson of Algebra and the points of the grid obey the same matrix.',
+  'Con sette punti si arriva al {0}. Le perline della lezione di Algebra e i punti della griglia sono descritti dalla stessa matrice.':
+    'With seven points one arrives at {0}. The beads of the lesson of Algebra and the points of the grid are described by the same matrix.',
   'Con quindici punti il risultato è il {0} del valore esatto, e la spezzata si distingue appena dalla sinusoide.':
     'With fifteen points the result is {0} of the exact value, and the broken line is hardly distinguishable from the sinusoid.',
   'La densità di probabilità di una particella che oscilla fra due pareti':
@@ -1776,8 +1776,8 @@ export default {
     'Two waves with the same phase are added crest to crest: the amplitude doubles, and the intensity, which is its square, is four times that of a single one.',
   'Con uno sfasamento di un quarto di lunghezza d’onda l’intensità è {0} volte quella di una sola onda, la semplice somma delle due.':
     'With a phase difference of a quarter of a wavelength the intensity is {0} times that of a single wave, the simple sum of the two.',
-  'Con uno sfasamento di mezza lunghezza d’onda le creste coincidono con i ventri, e le due onde si annullano. Luce aggiunta a luce produce oscurità.':
-    'With a phase difference of half a wavelength the crests coincide with the troughs, and the two waves cancel out. Light added to light produces darkness.',
+  'Con uno sfasamento di mezza lunghezza d’onda le creste coincidono con i ventri, e le due onde si annullano. In quei punti l’intensità è nulla, benché vi giungano entrambe.':
+    'With a phase difference of half a wavelength the crests coincide with the troughs, and the two waves cancel out. At those points the intensity is zero, although both of them arrive there.',
   'Un’onda elettromagnetica, con il campo elettrico e quello magnetico perpendicolari':
     'An electromagnetic wave, with the electric and the magnetic field perpendicular',
   'Campo elettrico': 'Electric field',
@@ -1823,8 +1823,8 @@ export default {
   frange: 'fringes',
   Cammino: 'Path',
   cammino: 'path',
-  'Se nulla distingue i due cammini le frange hanno contrasto massimo, e sul cammino percorso si può soltanto tirare a indovinare.':
-    'If nothing distinguishes the two paths the fringes have the greatest contrast, and the path travelled can only be guessed.',
+  'Se nulla distingue i due cammini le frange hanno contrasto massimo, e un’ipotesi sul cammino percorso è corretta in metà dei casi.':
+    'If nothing distinguishes the two paths the fringes have the greatest contrast, and a guess at the path travelled is correct in half of the cases.',
   'Una traccia parziale offre una conoscenza parziale: qui il {0} di quella possibile, con frange ancora visibili al {1}. I quadrati delle due quantità sommano a 1.':
     'A partial trace offers partial knowledge: here {0} of what is possible, with fringes still visible at {1}. The squares of the two quantities add up to 1.',
   'Quando la traccia identifica il cammino con certezza le frange scompaiono. Fra i due estremi il passaggio è continuo.':
@@ -1949,12 +1949,12 @@ export default {
   distanza: 'distance',
   'Ogni passo raddoppia un numero compreso fra 0 e 1 e ne toglie la parte intera. I due stati iniziali hanno le prime dieci cifre uguali: con dieci cifre di precisione sono lo stesso stato.':
     'Every step doubles a number between 0 and 1 and removes its whole part. The two initial states have the first ten digits equal: with ten digits of precision they are the same state.',
-  'In base due un passo elimina la prima cifra e ne porta alla luce una nuova. Dopo quattro passi le cifre che distinguono i due stati, in ambra, sono entrate nella finestra.':
-    'In base two a step eliminates the first digit and brings a new one to light. After four steps the digits that distinguish the two states, in amber, have entered the window.',
+  'In base due un passo elimina la prima cifra e ne fa comparire una nuova. Dopo quattro passi le cifre che distinguono i due stati, in ambra, sono entrate nella finestra.':
+    'In base two a step eliminates the first digit and makes a new one appear. After four steps the digits that distinguish the two states, in amber, have entered the window.',
   'Dopo otto passi le cifre comuni sono due, e la distanza è {0}.':
     'After eight steps the common digits are two, and the distance is {0}.',
-  'Dopo dieci passi delle cifre note all’inizio non ne rimane alcuna. La legge ha determinato ogni passaggio, e la previsione è diventata impossibile.':
-    'After ten steps none of the digits known at the beginning remains. The law has determined every passage, and the forecast has become impossible.',
+  'Dopo dieci passi delle cifre note all’inizio non ne rimane alcuna. Ogni passaggio è stato determinato dalla legge, e tuttavia lo stato non è più prevedibile.':
+    'After ten steps none of the digits known at the beginning remains. Every step has been determined by the law, and yet the state can no longer be predicted.',
   // glossary/entry.mjs
   'Esegui nel laboratorio': 'Run in the laboratory',
   Lezioni: 'Lessons',
@@ -2424,8 +2424,8 @@ export default {
     'The distribution of keys and the impossibility of copying, dense coding and teleportation, the codes that protect quantum information from errors.',
   'Resistere a un calcolatore quantistico': 'Resisting a quantum computer',
   'Cifrari esposti, reticoli, equazioni con errori.': 'Exposed ciphers, lattices, equations with errors.',
-  'Gli effetti degli algoritmi quantistici sui cifrari in uso, i problemi sui reticoli su cui poggiano i nuovi standard e un bilancio conclusivo sulla tesi di Church–Turing.':
-    'The effects of quantum algorithms on the ciphers in use, the problems on lattices on which the new standards rest and a concluding assessment of the Church–Turing thesis.',
+  'Gli effetti degli algoritmi quantistici sui cifrari in uso, i problemi relativi ai reticoli, sui quali si fondano i nuovi standard, e un bilancio conclusivo sulla tesi di Church–Turing.':
+    'The effects of quantum algorithms on the ciphers in use, the problems on lattices, on which the new standards are founded, and a concluding assessment of the Church–Turing thesis.',
   Premesse: 'Premises',
   Teoria: 'Theory',
   'Calcolo quantistico': 'Quantum computing',

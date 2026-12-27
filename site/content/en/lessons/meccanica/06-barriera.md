@@ -133,7 +133,7 @@ The transmission through $N$ stretches requires the product of $N$ matrices of o
 
 It has also been proposed as a procedure of computation. Many problems consist in seeking the minimum of a function of $n$ bits, which can be imagined as a potential energy with numerous valleys. The classical algorithm called simulated annealing surmounts a barrier of height $V_0$ with probability $e^{-V_0/k\Theta}$, where $\Theta$ is a fictitious temperature that decreases slowly. Tadashi Kadowaki and Hidetoshi Nishimori studied in 1998 a procedure in which the passage occurs by tunnelling, **quantum annealing**. Since the exponent of (9) contains the root of the height and the thickness, the method is favoured by high and thin barriers, and disfavoured by low and wide ones.
 
-From this favour there does not follow an advantage with respect to all classical algorithms. Sergei Isakov and his collaborators compared in 2016 the time of crossing with that taken by a classical simulation of Monte Carlo type, which follows the possible histories of the system. In the case examined the two times grow in the same way with the size of the problem. Tunnelling is therefore not enough to establish a superiority, which for this class of machines remains to be proved case by case.
+This does not imply that quantum annealing is superior to all classical algorithms. Sergei Isakov and his collaborators compared in 2016 the time of crossing with that taken by a classical simulation of Monte Carlo type, which follows the possible histories of the system. In the case examined the two times grow in the same way with the size of the problem. Tunnelling is therefore not enough to establish a superiority, which for this class of machines remains to be proved case by case.
 
 ## Problem: A symmetric barrier {#simmetrica}
 
@@ -156,7 +156,7 @@ $$\frac{1}{4}\left(\frac{\kappa}{k} + \frac{k}{\kappa}\right)^2 = \frac{(\kappa^
 
 With $T = 0.00285$ one has $\theta/2 = \text{arcsin}\sqrt{T} = 0.0534$ radians. The probability $\sin^2(n\theta/2)$ is greatest when $n\theta/2$ is close to $\pi/2$, that is for $n = 29$, and is more than 0.999. With classical probabilities, after 29 collisions the small ball would be on the right with probability $(1 - (1 - 2T)^{29})/2$, about 0.076.
 
-The pair $1/\sqrt{T}$ and $1/T$ will reappear in module 6. Grover’s algorithm increases a small amplitude with successive rotations by the same angle, and the saving that it obtains has the same origin.
+The pair $1/\sqrt{T}$ and $1/T$ will occur again in module 6, where Grover’s algorithm increases a small amplitude with successive rotations by the same angle, and obtains the same saving for the same reason.
 ```
 
 ## Problem: The life of nuclei {#alfa}

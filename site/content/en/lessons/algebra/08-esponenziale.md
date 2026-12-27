@@ -30,7 +30,7 @@ Apply the result to Schrödinger’s equation, where the matrix is $-iH/\hbar$ w
 
 $$U(t) = e^{-iHt/\hbar} = \sum_k e^{-iE_kt/\hbar}\,\ket{k}\bra{k},$$
 
-and its effect is simple to describe: every coordinate in the basis of the energy keeps its modulus and acquires a phase proportional to the time and to the energy. Since the numbers $e^{-iE_kt/\hbar}$ have modulus 1, $U(t)$ is unitary.
+and its effect is easily described in the energy basis, where every coordinate keeps its modulus and acquires a phase proportional to the time and to the energy. Since the numbers $e^{-iE_kt/\hbar}$ have modulus 1, $U(t)$ is unitary.
 
 ```figura nome=avvolgimento
 Three values of the energy and the corresponding phases. The energies are 1, 2 and 3.5, in units in which ħ is 1; the circle shows the phase factors.

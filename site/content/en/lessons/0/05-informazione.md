@@ -77,7 +77,7 @@ c = measure m;
 11 1/4
 ```
 
-Shannon also proved that perfect secrecy demands a key at least as long as the message, and this condition moves the difficulty without removing it, since the key must reach both parties by a secure route.
+Shannon also proved that perfect secrecy demands a key at least as long as the message, which must in its turn reach both parties by a secure route.
 
 ## Computational secrecy {#computazionale}
 

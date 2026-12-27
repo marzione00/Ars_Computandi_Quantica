@@ -4,7 +4,7 @@ obiettivo: Compute the expected value of an observable and the precision with wh
 simbolo: misura
 fonti: M. Born, Zur Quantenmechanik der Stoßvorgänge, 1926 | W. Heisenberg, Über den anschaulichen Inhalt der quantentheoretischen Kinematik und Mechanik, 1927 | H. P. Robertson, The Uncertainty Principle, 1929 | N. Metropolis, S. Ulam, The Monte Carlo Method, 1949 | Haroche, Raimond, §2.1
 ---
-The theory provides the probabilities of the outcomes, while a device returns one outcome at a time. The connection between the two is entrusted to statistics: the same state is prepared many times, the measurement is repeated and the frequencies are compared with the predictions. This lesson examines the quantity that one most often wants to estimate, the mean value of an observable, and the number of repetitions that the estimate requires.
+The theory provides the probabilities of the outcomes, while a device returns one outcome at a time, and to compare the former with the latter a statistical procedure is needed: the same state is prepared many times, the measurement is repeated and the frequencies are compared with the predictions. This lesson examines the quantity that one most often wants to estimate, the mean value of an observable, and the number of repetitions that the estimate requires.
 
 ## The expected value {#atteso}
 
@@ -73,7 +73,7 @@ For Z and X the difference between the two products is $2iY$, and the right-hand
 
 ## The classical counterpart {#classico}
 
-The estimate of a mean by means of random samples is a classical procedure, known as the **Monte Carlo method** since Nicholas Metropolis and Stanislaw Ulam described it in 1949, on the basis of the work done with von Neumann at Los Alamos. The error follows the same law $1/\sqrt{N}$, and a quantum computer used only as a generator of samples offers no benefit in this: its contribution consists in the access to distributions that a classical machine would produce with great effort.
+The estimate of a mean by means of random samples is a classical procedure, known as the **Monte Carlo method** since Nicholas Metropolis and Stanislaw Ulam described it in 1949, on the basis of the work done with von Neumann at Los Alamos. The error follows the same law $1/\sqrt{N}$, and a quantum computer employed only as a generator of samples offers no benefit in this respect, except that of giving access to distributions that a classical machine would produce at a prohibitive cost.
 
 The behaviour of the error can nevertheless be improved by a quantum procedure. If the circuit that prepares the state can also be run in reverse, the technique of amplitude amplification, presented in module 6, makes it possible to estimate an expectation value with an error proportional to $1/N$, where $N$ is the number of runs of the circuit. The advantage is quadratic, like that of Grover’s algorithm, and has the same origin.
 

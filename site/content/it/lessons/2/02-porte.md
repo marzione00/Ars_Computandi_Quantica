@@ -91,7 +91,7 @@ c[0] = measure b;
 
 ## Il corrispettivo classico {#classico}
 
-La trasformazione elementare di una macchina probabilistica è una matrice stocastica, con elementi non negativi e colonne di somma 1. Il confronto con le matrici unitarie si può condurre su due piani.
+La trasformazione elementare di una macchina probabilistica è una matrice stocastica, con elementi non negativi e colonne di somma 1. Il confronto con le matrici unitarie si può condurre sotto due aspetti.
 
 Il primo riguarda l’invertibilità: una matrice stocastica che descriva una scelta casuale non possiede un’inversa stocastica, perché nessun procedimento può restituire la certezza a un bit reso casuale, e le sole matrici appartenenti a entrambe le famiglie sono le permutazioni, cioè i calcoli deterministici reversibili. Il secondo riguarda la radice di una trasformazione. L’inversione di un bit, rappresentata dalla matrice X, non è il quadrato di alcuna matrice stocastica, sicché nessun procedimento classico, applicato due volte, la produce, mentre è il quadrato della matrice unitaria
 

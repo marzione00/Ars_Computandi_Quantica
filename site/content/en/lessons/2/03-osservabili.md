@@ -77,7 +77,7 @@ and the components of the spin are therefore incompatible. There are on the othe
 
 Eigenvalues and eigenvectors also appear in the theory of probabilistic machines. A distribution $p$ that remains unchanged under the action of a stochastic matrix, $Sp = p$, is an eigenvector with eigenvalue 1, and for Markov chains whose states communicate with one another without periodicity it is unique and is reached whatever the initial distribution, at a rate set by the second eigenvalue in order of magnitude. On these facts rest the algorithms that explore very large sets by means of random walks and the ranking of web pages introduced by Google.
 
-Unitary matrices have eigenvalues of modulus 1, no component is damped, and an isolated quantum system does not converge towards an equilibrium. Its eigenvalues are phases, and determining them is the purpose of the phase estimation algorithm, which in module 5 will be the core of factoring.
+Unitary matrices have eigenvalues of modulus 1, no component is damped, and an isolated quantum system does not converge towards an equilibrium. Its eigenvalues are phases, and their determination is the purpose of the phase estimation algorithm, on which factorisation will depend in module 5.
 
 ## Exercise: An eigenvector of Y {#autovettore_y}
 

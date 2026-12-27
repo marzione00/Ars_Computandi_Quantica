@@ -5,7 +5,7 @@ simbolo: busta
 slide: 46
 fonti: C. H. Bennett, S. J. Wiesner, Communication via One- and Two-Particle Operators on Einstein–Podolsky–Rosen States, 1992 | K. Mattle e altri, Dense Coding in Experimental Quantum Communication, 1996 | Mermin, §6.4 | Wilde, §§6.2, 11.4
 ---
-Il teorema di Holevo, ricordato nel modulo 1, stabilisce che un qubit trasmesso da un mittente a un destinatario comunica al più un bit. Nel 1992 Charles Bennett e Stephen Wiesner mostrarono che il limite raddoppia quando i due possiedono in anticipo una coppia di qubit entangled. Il risultato, denominato **codifica superdensa** e realizzato con fotoni nel 1996, attribuì per la prima volta all’entanglement il ruolo di una risorsa che si può accumulare, misurare e consumare.
+Il teorema di Holevo, ricordato nel modulo 1, stabilisce che un qubit trasmesso da un mittente a un destinatario comunica al più un bit. Nel 1992 Charles Bennett e Stephen Wiesner mostrarono che il limite raddoppia quando i due possiedono in anticipo una coppia di qubit entangled. Il risultato, denominato **codifica superdensa** e realizzato con fotoni nel 1996, indusse per la prima volta a considerare l’entanglement come una risorsa, cioè come una quantità che si può accumulare, misurare e consumare.
 
 ## Quattro stati ortogonali {#quattro}
 
@@ -101,7 +101,7 @@ La scheda **Legami** indica $S(A|B) \approx -0{,}45$, e la (3) una capacità di 
 
 ## Il corrispettivo classico {#classico}
 
-Una coppia di bit casuali identici, distribuita in anticipo ad Alice e a Bob, è la risorsa classica più simile a una coppia di Bell. Essa è molto utile per la segretezza, poiché costituisce una chiave per il cifrario di Vernam, e del tutto inutile per la capacità: un canale che trasporti un bit per volta continua a trasportarne uno, qualunque informazione i due abbiano condiviso prima di conoscere il messaggio. L’entanglement accresce la capacità del canale quantistico, e svolge al tempo stesso la funzione di chiave.
+Una coppia di bit casuali identici, distribuita in anticipo ad Alice e a Bob, è la risorsa classica più simile a una coppia di Bell. Essa è molto utile per la segretezza, poiché costituisce una chiave per il cifrario di Vernam, e del tutto inutile per la capacità: un canale che trasporti un bit per volta continua a trasportarne uno, qualunque informazione i due abbiano condiviso prima di conoscere il messaggio. L’entanglement accresce invece la capacità del canale quantistico, e svolge al tempo stesso la funzione di chiave.
 
 Il raddoppio non contraddice i principi della teoria dell’informazione, giacché i qubit che raggiungono Bob sono complessivamente due. Uno di essi può tuttavia essere inviato prima che il messaggio esista, in un momento in cui il canale è libero, e in questo consiste il vantaggio.
 

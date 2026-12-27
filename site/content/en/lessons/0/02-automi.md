@@ -4,7 +4,7 @@ obiettivo: Order the machines by the memory they have and compare their power.
 simbolo: automa
 fonti: S. C. Kleene, Representation of Events in Nerve Nets and Finite Automata, 1956 | N. Chomsky, Three Models for the Description of Language, 1956 | M. O. Rabin, D. Scott, Finite Automata and Their Decision Problems, 1959
 ---
-The Turing machine describes everything that is computable, and for this reason it is ill suited to distinguishing simple problems from complex ones. In the nineteen-fifties, while electronic computers were coming into use, attention turned to weaker machines, born of interests far removed from one another: the model of neurons proposed by Warren McCulloch and Walter Pitts in 1943, which Stephen Kleene translated into the theory of automata, and the mathematical study of languages undertaken by Noam Chomsky. The two strands converged in a classification in which every type of grammar corresponds to a type of machine, characterised by the memory at its disposal.
+The Turing machine describes everything that is computable, and for this reason it is ill suited to distinguishing simple problems from complex ones. In the nineteen-fifties, while electronic computers were coming into use, attention turned to weaker machines, born of interests far removed from one another: the model of neurons proposed by Warren McCulloch and Walter Pitts in 1943, which Stephen Kleene translated into the theory of automata, and the mathematical study of languages undertaken by Noam Chomsky. The two lines of research led to a common classification, in which to every type of grammar there corresponds a type of machine, characterised by the memory at its disposal.
 
 ## Problems and languages {#linguaggi}
 
@@ -38,7 +38,7 @@ Above the Turing machine the hierarchy stops, because the enrichments that have 
 
 ## Choice and chance {#nondeterminismo}
 
-Two extensions deserve a separate examination, because they prepare the comparison with quantum computing. In 1959 Michael Rabin and Dana Scott introduced **nondeterministic** machines, in which the same configuration may have several successors, and established that a word is accepted when at least one of the possible paths leads to acceptance. A deterministic Turing machine can simulate them by examining the paths one after the other, but their number generally grows exponentially with the length of the computation.
+Two extensions of the Turing machine prepare the comparison with quantum computation. The first is due to Michael Rabin and Dana Scott, who in 1959 introduced **nondeterministic** machines, in which one and the same configuration can have several successors, and established that a word is accepted when at least one of the possible paths leads to acceptance. A deterministic Turing machine can simulate them by examining the paths one after the other, but their number generally grows exponentially with the length of the computation.
 
 A **probabilistic** machine also allows several successors, each of which is however assigned a probability. The distribution of the configurations is a vector $p$ of non-negative numbers with sum 1, and a step of the computation transforms it by means of a matrix $S$ whose columns have sum 1:
 

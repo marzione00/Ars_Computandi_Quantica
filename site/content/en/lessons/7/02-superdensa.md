@@ -5,7 +5,7 @@ simbolo: busta
 slide: 46
 fonti: C. H. Bennett, S. J. Wiesner, Communication via One- and Two-Particle Operators on Einstein–Podolsky–Rosen States, 1992 | K. Mattle and others, Dense Coding in Experimental Quantum Communication, 1996 | Mermin, §6.4 | Wilde, §§6.2, 11.4
 ---
-Holevo’s theorem, recalled in module 1, establishes that a qubit transmitted from a sender to a receiver communicates at most one bit. In 1992 Charles Bennett and Stephen Wiesner showed that the limit doubles when the two possess in advance a pair of entangled qubits. The result, called **dense coding** and realised with photons in 1996, gave entanglement for the first time the role of a resource that can be accumulated, measured and consumed.
+Holevo’s theorem, recalled in module 1, establishes that a qubit transmitted from a sender to a receiver communicates at most one bit. In 1992 Charles Bennett and Stephen Wiesner showed that the limit doubles when the two possess in advance a pair of entangled qubits. The result, called **dense coding** and realised with photons in 1996, led for the first time to entanglement being regarded as a resource, that is, as a quantity that can be accumulated, measured and consumed.
 
 ## Four orthogonal states {#quattro}
 
@@ -101,7 +101,7 @@ The panel **Bonds** indicates $S(A|B) \approx -0.45$, and (3) a capacity of abou
 
 ## The classical counterpart {#classico}
 
-A pair of identical random bits, distributed in advance to Alice and to Bob, is the classical resource most similar to a Bell pair. It is very useful for secrecy, since it constitutes a key for the Vernam cipher, and wholly useless for capacity: a channel that carries one bit at a time goes on carrying one, whatever information the two have shared before knowing the message. Entanglement increases the capacity of the quantum channel, and performs at the same time the function of a key.
+A pair of identical random bits, distributed in advance to Alice and to Bob, is the classical resource most similar to a Bell pair. It is very useful for secrecy, since it constitutes a key for the Vernam cipher, and wholly useless for capacity: a channel that carries one bit at a time goes on carrying one, whatever information the two have shared before knowing the message. Entanglement, by contrast, increases the capacity of the quantum channel, and performs at the same time the function of a key.
 
 The doubling does not contradict the principles of information theory, since the qubits that reach Bob are two altogether. One of them can however be sent before the message exists, at a time when the channel is free, and the advantage consists in this.
 

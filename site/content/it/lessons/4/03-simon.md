@@ -122,7 +122,7 @@ La struttura matematica che rende possibile il procedimento si riconosce osserva
 | ricerca del periodo, modulo 5 | numeri interi con l’addizione | multipli del periodo $r$ |
 | logaritmo discreto | coppie di interi modulo l’ordine | retta di pendenza incognita |
 
-In tutti questi casi il gruppo è commutativo, e la trasformata di Fourier permette di estrarre vincoli sul sottogruppo. Per i gruppi non commutativi non si conosce un metodo generale altrettanto efficace, e la difficoltà ha un riflesso pratico, poiché a uno di essi, il gruppo diedrale, è collegato il problema dei vettori corti nei reticoli su cui si fondano gli standard del modulo 8.
+In tutti questi casi il gruppo è commutativo, e la trasformata di Fourier permette di estrarre vincoli sul sottogruppo. Per i gruppi non commutativi non si conosce un metodo generale altrettanto efficace, circostanza che ha conseguenze pratiche, poiché a uno di essi, il gruppo diedrale, è collegato il problema dei vettori corti nei reticoli su cui si fondano gli standard del modulo 8.
 
 Un’applicazione alla crittografia, estranea alle intenzioni originarie, emerse molti anni più tardi. A partire dal 2010 si è osservato che alcune costruzioni della crittografia simmetrica, sicure contro ogni avversario classico, contengono un periodo del tipo (1), e possono essere violate con il procedimento di Simon qualora l’avversario sia in grado di interrogare il cifrario in sovrapposizione. L’ipotesi è molto forte, e i cifrari di uso corrente non ne risultano compromessi; se ne deduce tuttavia che la sicurezza di uno schema dipende dal modello di accesso concesso all’avversario oltre che dalla lunghezza della chiave.
 

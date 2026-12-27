@@ -12,7 +12,7 @@ In 1965 Juris Hartmanis and Richard Stearns proposed to classify problems by the
 
 $$T(n) \leq c\,g(n) \quad \text{for every}\; n \geq n_0.$$
 
-Alan Cobham and Jack Edmonds indicated the threshold that was to prevail: a problem is considered tractable when it admits an algorithm of polynomial cost, $O(n^k)$ for some fixed $k$. The criterion has an evident defect, since a polynomial of high degree is as prohibitive as an exponential, and two merits that justify it: the resulting class **P** does not depend on the model of machine, and it is stable under the composition of algorithms.
+Alan Cobham and Jack Edmonds indicated the threshold that was to prevail: a problem is considered tractable when it admits an algorithm of polynomial cost, $O(n^k)$ for some fixed $k$. A polynomial of high degree is as prohibitive as an exponential, and the criterion is therefore partly conventional, but it is justified by two properties of the resulting class **P**: its independence of the model of machine and its stability under the composition of algorithms.
 
 ```figura nome=crescita
 Three laws of growth, drawn in proportion. For very small inputs the differences are modest, then the exponential trend overtakes every other.

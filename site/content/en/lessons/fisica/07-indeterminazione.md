@@ -4,7 +4,7 @@ obiettivo: Distinguish the meanings of Heisenberg’s principle and define Bohr�
 simbolo: onda
 fonti: W. Heisenberg, Über den anschaulichen Inhalt der quantentheoretischen Kinematik und Mechanik, 1927 | E. H. Kennard, Zur Quantenmechanik einfacher Bewegungstypen, 1927 | N. Bohr, The Quantum Postulate and the Recent Development of Atomic Theory, 1928 | H. P. Robertson, The Uncertainty Principle, 1929 | W. Heisenberg, Physics and Philosophy, 1958 | W. K. Wootters, W. H. Zurek, Complementarity in the Double-Slit Experiment, 1979 | B.-G. Englert, Fringe Visibility and Which-Way Information, 1996 | M. Ozawa, Universally Valid Reformulation of the Heisenberg Uncertainty Principle, 2003 | D. Howard, Who Invented the “Copenhagen Interpretation”?, 2004 | G. Bacciagaluppi, A. Valentini, Quantum Theory at the Crossroads, 2009 | P. Busch, P. Lahti, R. F. Werner, Proof of Heisenberg’s Error-Disturbance Relation, 2013 | J. Hilgevoord, J. Uffink, The Uncertainty Principle, Stanford Encyclopedia of Philosophy
 ---
-In 1927 quantum mechanics had an almost complete formalism and lacked an agreement on what it means for an experiment. Did the term position, applied to an electron, keep its ordinary meaning or had it lost a part of it? In the course of the year Heisenberg and Bohr gave two answers, connected and different, which later tradition fused under the name of Copenhagen interpretation. The lesson separates them, since the uncertainty relation has at least three meanings, complementarity is an idea distinct from it, and the formulation that has remained in research practice is an inequality that can be verified with two qubits.
+In 1927 quantum mechanics had an almost complete formalism and lacked an agreement on what it means for an experiment. It was uncertain, in particular, whether the term position, applied to an electron, retained its ordinary meaning or had lost a part of it. In the course of the year Heisenberg and Bohr gave two answers, connected and different, which later tradition fused under the name of Copenhagen interpretation. The lesson separates them, since the uncertainty relation has at least three meanings, complementarity is an idea distinct from it, and the formulation that has remained in research practice is an inequality that can be verified with two qubits.
 
 ## Heisenberg’s microscope {#microscopio}
 
@@ -12,7 +12,7 @@ In the article of March 1927 Heisenberg starts from a question about meaning: wh
 
 $$\Delta q\, \Delta p \sim h.$$
 
-Heisenberg connected (1) to the non-commutativity of matrices, and drew from it a conclusion on causality. In the statement that, once the present is known, the future can be computed, it is the premise that is false: the present cannot be known in all its elements. The reader will recognise the structure of Laplace’s argument, with an impediment that now derives from the laws.
+Heisenberg connected (1) to the non-commutativity of matrices, and drew from it a conclusion on causality. In the statement that, once the present is known, the future can be computed, it is the premise that is false: the present cannot be known in all its elements. The argument has the same structure as Laplace’s, with the difference that the impediment now derives from the laws.
 
 Bohr raised objections while the article was in press, and Heisenberg acknowledged them in an addition to the proofs. The reasoning of the microscope attributed the uncertainty to the discontinuity of the impact; Bohr observed that an impact of known size could be subtracted, and that the ignorance depends on the aperture of the lens, that is, on the wave character of the light that forms the image. The ideal experiment thus requires both descriptions, the corpuscular and the wave one.
 
@@ -62,7 +62,7 @@ with the equality sign when the second system is in a pure state.
 The contrast of the fringes and the distinguishability of the paths for three traces of different sharpness.
 ```
 
-William Wootters and Wojciech Zurek gave a first quantitative version of it in 1979, and Daniel Greenberger and Allaine Yasin obtained in 1988 a related inequality, which concerns the possibility of predicting the path without any trace; the form (3) was obtained in 1995 by Gregg Jaeger, Abner Shimony and Lev Vaidman, and in 1996 by Berthold-Georg Englert. It turns a principle, stated in terms of all or nothing, into a law that admits intermediate degrees.
+William Wootters and Wojciech Zurek gave a first quantitative version of it in 1979, and Daniel Greenberger and Allaine Yasin obtained in 1988 a related inequality, which concerns the possibility of predicting the path without any trace; the form (3) was obtained in 1995 by Gregg Jaeger, Abner Shimony and Lev Vaidman, and in 1996 by Berthold-Georg Englert. While the original principle admitted only the two extreme cases, the inequality also covers the intermediate ones.
 
 The program checks one case of it, in which the qubit `q` represents the path and the qubit `m` the trace. A controlled rotation takes `m` from $\ket{0}$ to a state that has with it inner product 3/5; one expects $V = 3/5$ and $D = 4/5$.
 

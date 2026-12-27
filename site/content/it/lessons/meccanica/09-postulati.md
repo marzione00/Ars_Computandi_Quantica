@@ -30,7 +30,7 @@ $$\ket{\psi_k} = \frac{P_k\ket{\psi}}{\sqrt{p_k}}.$$
 
 **6. Sistemi composti.** Lo spazio degli stati di un sistema formato da due parti è il prodotto tensoriale dei loro spazi, costruito nella lezione 9 di Algebra.
 
-Il confronto con la meccanica classica mostra dove cada la novità.
+La tabella confronta ciascun enunciato con il corrispondente della meccanica classica.
 
 | | Meccanica classica | Meccanica quantistica |
 |---|---|---|
@@ -110,7 +110,7 @@ Il quarto e il quinto enunciato descrivono due modi di evolvere, e la loro alter
 
 $$P_n = \left(\cos^2\frac{\pi}{2n}\right)^n \approx 1 - \frac{\pi^2}{4n}.$$
 
-Tende a 1 al crescere di $n$: osservato di continuo, il sistema non si muove. La ragione è l’andamento quadratico delle probabilità per tempi brevi, che dividendo il tempo in $n$ parti riduce ciascun termine di $n^2$ volte. Una transizione a velocità costante, come quella di un bit classico disturbato dal calore, non risentirebbe delle osservazioni.
+Tende a 1 al crescere di $n$, cosicché un sistema osservato con frequenza sempre maggiore rimane nello stato iniziale. La ragione è l’andamento quadratico delle probabilità per tempi brevi, che dividendo il tempo in $n$ parti riduce ciascun termine di $n^2$ volte. Una transizione a velocità costante, come quella di un bit classico disturbato dal calore, non risentirebbe delle osservazioni.
 
 ```figura nome=zenone
 La probabilità che un sistema sia rimasto nello stato iniziale, con 1, 2, 4 e 16 misure. In ciascuna si suppone che il risultato sia stato 0.
@@ -153,7 +153,7 @@ $$P = \frac{\sin^2\theta}{1 + \cos\theta} = 1 - \cos\theta = 1 - |\braket{\phi_0
 
 È il valore ottimo, trovato fra il 1987 e il 1988 da Igor Ivanovic, Dennis Dieks e Asher Peres. Per gli stati $\ket{0}$ e $\ket{+}$ vale $1 - 1/\sqrt{2}$, circa 0,293.
 
-Con una misura ordinaria a due risultati, scelta nella base degli autovettori di uno dei due stati a caso, si ottiene una risposta certa con probabilità $\frac{1}{2}\sin^2\theta$, cioè 0,25 nello stesso esempio. È ciò che accade nella crittografia quantistica, nel modulo 7, quando il ricevente legge una cifra in una base scelta a caso. La misura che sbaglia il meno possibile, ma che talvolta sbaglia, indovina invece con probabilità $\frac{1}{2}(1 + \sin\theta)$, 0,854. I tre numeri rispondono a domande diverse, e quale sia la misura migliore dipende dal costo di un errore e da quello di un silenzio.
+Con una misura ordinaria a due risultati, scelta nella base degli autovettori di uno dei due stati a caso, si ottiene una risposta certa con probabilità $\frac{1}{2}\sin^2\theta$, cioè 0,25 nello stesso esempio. È ciò che accade nella crittografia quantistica, nel modulo 7, quando il ricevente legge una cifra in una base scelta a caso. La misura che sbaglia il meno possibile, ma che talvolta sbaglia, indovina invece con probabilità $\frac{1}{2}(1 + \sin\theta)$, 0,854. Quale delle tre misure sia preferibile dipende dal costo che si attribuisce a un errore e da quello che si attribuisce a una mancata risposta.
 ```
 
 ## Problema: Sorvegliare un passaggio {#sorvegliare}

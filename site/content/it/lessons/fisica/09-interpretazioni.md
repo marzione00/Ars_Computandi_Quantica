@@ -4,7 +4,7 @@ obiettivo: Formulare il problema della misura e confrontare ciò che le principa
 simbolo: bivio
 fonti: E. Schrödinger, Die gegenwärtige Situation in der Quantenmechanik, 1935 | D. Bohm, A Suggested Interpretation of the Quantum Theory in Terms of “Hidden” Variables, 1952 | H. Everett, “Relative State” Formulation of Quantum Mechanics, 1957 | E. P. Wigner, Remarks on the Mind-Body Question, 1961 | G. C. Ghirardi, A. Rimini, T. Weber, Unified Dynamics for Microscopic and Macroscopic Systems, 1986 | T. Maudlin, Three Measurement Problems, 1995 | C. Rovelli, Relational Quantum Mechanics, 1996 | D. Deutsch, The Fabric of Reality, 1997 | C. M. Caves, C. A. Fuchs, R. Schack, Quantum Probabilities as Bayesian Probabilities, 2002 | A. M. Steane, A Quantum Computer Only Needs One Universe, 2003 | M. F. Pusey, J. Barrett, T. Rudolph, On the Reality of the Quantum State, 2012 | D. Frauchiger, R. Renner, Quantum Theory Cannot Consistently Describe the Use of Itself, 2018
 ---
-Una teoria fisica è composta di equazioni e di una spiegazione di che cosa esse rappresentino. Per la meccanica quantistica le equazioni sono concordate dal 1932, e la spiegazione rimane controversa. Le proposte sono numerose, e una parte di esse modifica le equazioni, cosicché il termine interpretazione è applicato con larghezza. Questa lezione espone il problema da cui nascono e le confronta secondo uno schema uniforme, senza esprimere una preferenza. Lo scopo è mettere il lettore in condizione di riconoscere, in un’affermazione sulla fisica quantistica, quale interpretazione vi sia presupposta.
+Una teoria fisica è composta di equazioni e di una spiegazione di che cosa esse rappresentino. Per la meccanica quantistica le equazioni sono concordate dal 1932, mentre la spiegazione rimane controversa, e poiché una parte delle numerose proposte modifica le stesse equazioni il termine interpretazione è applicato con larghezza. Questa lezione espone il problema dal quale le interpretazioni hanno origine e le confronta secondo uno schema uniforme, senza esprimere una preferenza. Lo scopo è mettere il lettore in condizione di riconoscere, in un’affermazione sulla fisica quantistica, quale interpretazione vi sia presupposta.
 
 ## Il problema della misura {#misura}
 
@@ -40,7 +40,7 @@ La (2) è deterministica, e la probabilità rappresenta di nuovo l’ignoranza d
 
 Le teorie del **collasso** modificano invece l’equazione: nella versione di GianCarlo Ghirardi, Alberto Rimini e Tullio Weber, del 1986, ogni particella subisce a caso, in media una volta ogni $10^{16}$ secondi, una localizzazione entro circa $10^{-7}$ metri. Per un atomo isolato l’evento è trascurabile, giacché l’attesa media è di centinaia di milioni di anni, mentre in un corpo di $10^{23}$ particelle ne avviene uno ogni $10^{-7}$ secondi, e poiché le posizioni sono entangled la localizzazione di una sola trascina le altre. Una stessa legge rende conto in questo modo della differenza fra microscopico e macroscopico.
 
-La proposta è la più esposta alla smentita, e nel senso di Popper ciò costituisce un pregio. Le sue previsioni differiscono da quelle ordinarie: l’interferenza dovrebbe scomparire per oggetti sufficientemente grandi, e la materia dovrebbe emettere una debole radiazione spontanea. Gli esperimenti hanno finora ristretto l’intervallo dei parametri ammissibili senza rilevare deviazioni. Un calcolatore quantistico di grandi dimensioni che funzionasse come previsto aggiungerebbe un vincolo.
+La proposta è più esposta delle altre alla smentita, il che secondo il criterio di Popper costituisce un pregio. Le sue previsioni differiscono da quelle ordinarie: l’interferenza dovrebbe scomparire per oggetti sufficientemente grandi, e la materia dovrebbe emettere una debole radiazione spontanea. Gli esperimenti hanno finora ristretto l’intervallo dei parametri ammissibili senza rilevare deviazioni. Un vincolo ulteriore verrebbe da un calcolatore quantistico di grandi dimensioni il cui funzionamento fosse conforme alle previsioni.
 
 ## L’interpretazione di Everett {#everett}
 
@@ -138,5 +138,5 @@ La decoerenza rende conto in primo luogo del fatto che l’interferenza fra stat
 
 Dall’identità delle due matrici non segue però che esse ammettano la stessa interpretazione. Una mescolanza ordinaria descrive un sistema che si trova in uno degli stati, ignoto; la matrice ottenuta trascurando l’ambiente descrive una parte di un insieme che contiene ancora tutti i termini. Il passaggio da un termine e l’altro a un termine oppure l’altro richiede un’ipotesi ulteriore.
 
-La decoerenza risolve quindi una parte della questione, quella relativa all’assenza di interferenza, e lascia all’interpretazione il compito di spiegare l’unicità dell’esito.
+La decoerenza rende conto quindi dell’assenza di interferenza, mentre per l’unicità dell’esito occorre un’interpretazione.
 ```

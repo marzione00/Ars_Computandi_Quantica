@@ -140,7 +140,7 @@ I due stati inferiori di una doppia buca, con la barriera di mezzo nanometro, e 
 
 Friedrich Hund descrisse questo meccanismo nel 1927, in uno studio sugli spettri delle molecole che contiene la prima applicazione dell’effetto tunnel. L’esempio più noto è l’ammoniaca, nella quale l’atomo di azoto può stare dall’una o dall’altra parte del piano dei tre atomi di idrogeno. La distanza fra i due livelli corrisponde a una frequenza prossima a 24 gigahertz, misurata da Claud Cleeton e Neal Williams nel 1934, e a un tempo di passaggio di 21 picosecondi; su questa coppia di livelli funzionò nel 1954 il primo maser. Nel 2003 Toshiaki Hayashi e i suoi collaboratori realizzarono la doppia buca con due punti quantici, piccole regioni di un semiconduttore nelle quali si può confinare un elettrone, e ne comandarono il passaggio con impulsi di tensione, assegnando ai due stati localizzati la funzione di 0 e 1.
 
-La sola differenza rispetto a un qubit del laboratorio è il nome degli stati. L’evoluzione generata dalla (13) è, a meno di una fase comune, una rotazione attorno all’asse X di un angolo $\Delta t/\hbar$, che il programma riproduce per un terzo del tempo di passaggio.
+Rispetto a un qubit del laboratorio cambia soltanto il nome degli stati. L’evoluzione generata dalla (13) è, a meno di una fase comune, una rotazione attorno all’asse X di un angolo $\Delta t/\hbar$, che il programma riproduce per un terzo del tempo di passaggio.
 
 ```esempio vista=spheres
 // Simula una particella in una doppia buca: 0 indica la buca di sinistra, 1 quella di destra.

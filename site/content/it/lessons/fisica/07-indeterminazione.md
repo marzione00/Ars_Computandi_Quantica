@@ -4,7 +4,7 @@ obiettivo: Distinguere i significati del principio di Heisenberg e definire la c
 simbolo: onda
 fonti: W. Heisenberg, Über den anschaulichen Inhalt der quantentheoretischen Kinematik und Mechanik, 1927 | E. H. Kennard, Zur Quantenmechanik einfacher Bewegungstypen, 1927 | N. Bohr, The Quantum Postulate and the Recent Development of Atomic Theory, 1928 | H. P. Robertson, The Uncertainty Principle, 1929 | W. Heisenberg, Physics and Philosophy, 1958 | W. K. Wootters, W. H. Zurek, Complementarity in the Double-Slit Experiment, 1979 | B.-G. Englert, Fringe Visibility and Which-Way Information, 1996 | M. Ozawa, Universally Valid Reformulation of the Heisenberg Uncertainty Principle, 2003 | D. Howard, Who Invented the “Copenhagen Interpretation”?, 2004 | G. Bacciagaluppi, A. Valentini, Quantum Theory at the Crossroads, 2009 | P. Busch, P. Lahti, R. F. Werner, Proof of Heisenberg’s Error-Disturbance Relation, 2013 | J. Hilgevoord, J. Uffink, The Uncertainty Principle, Stanford Encyclopedia of Philosophy
 ---
-Nel 1927 la meccanica quantistica possedeva un formalismo quasi completo e mancava di un accordo su che cosa esso significhi per un esperimento. Il termine posizione, applicato a un elettrone, conservava il significato ordinario oppure ne aveva perduto una parte? Heisenberg e Bohr diedero nel corso dell’anno due risposte, legate e differenti, che la tradizione successiva ha fuso sotto il nome di interpretazione di Copenaghen. La lezione le separa, poiché la relazione di indeterminazione ha almeno tre significati, la complementarità è un’idea distinta da essa, e la formulazione che ne è rimasta nella pratica della ricerca è una disuguaglianza che si può verificare con due qubit.
+Nel 1927 la meccanica quantistica possedeva un formalismo quasi completo e mancava di un accordo su che cosa esso significhi per un esperimento. Era incerto, in particolare, se il termine posizione, applicato a un elettrone, conservasse il significato ordinario o ne avesse perduto una parte. Heisenberg e Bohr diedero nel corso dell’anno due risposte, legate e differenti, che la tradizione successiva ha fuso sotto il nome di interpretazione di Copenaghen. La lezione le separa, poiché la relazione di indeterminazione ha almeno tre significati, la complementarità è un’idea distinta da essa, e la formulazione che ne è rimasta nella pratica della ricerca è una disuguaglianza che si può verificare con due qubit.
 
 ## Il microscopio di Heisenberg {#microscopio}
 
@@ -12,7 +12,7 @@ Nell’articolo del marzo 1927 Heisenberg parte da una domanda sul significato: 
 
 $$\Delta q\, \Delta p \sim h.$$
 
-Heisenberg collegò la (1) alla non commutatività delle matrici, e ne trasse una conclusione sulla causalità. Nell’enunciato secondo cui, conosciuto il presente, si può calcolare il futuro, è falsa la premessa: il presente non si può conoscere in tutti i suoi elementi. Il lettore riconoscerà la struttura dell’argomento di Laplace, con un impedimento che ora deriva dalle leggi.
+Heisenberg collegò la (1) alla non commutatività delle matrici, e ne trasse una conclusione sulla causalità. Nell’enunciato secondo cui, conosciuto il presente, si può calcolare il futuro, è falsa la premessa: il presente non si può conoscere in tutti i suoi elementi. L’argomento ha la stessa struttura di quello di Laplace, con la differenza che l’impedimento deriva ora dalle leggi.
 
 Bohr sollevò obiezioni mentre l’articolo era in corso di stampa, e Heisenberg le riconobbe in un’aggiunta alle bozze. Il ragionamento del microscopio attribuiva l’indeterminazione alla discontinuità dell’urto; Bohr osservò che un urto di entità nota si potrebbe sottrarre, e che l’ignoranza dipende dall’apertura della lente, vale a dire dal carattere ondulatorio della luce che forma l’immagine. L’esperimento ideale richiede quindi entrambe le descrizioni, quella corpuscolare e quella ondulatoria.
 
@@ -62,7 +62,7 @@ con il segno di uguaglianza quando il secondo sistema si trova in uno stato puro
 Il contrasto delle frange e la distinguibilità dei cammini per tre tracce di diversa nettezza.
 ```
 
-William Wootters e Wojciech Zurek ne diedero nel 1979 una prima versione quantitativa, e Daniel Greenberger e Allaine Yasin ottennero nel 1988 una disuguaglianza affine, che riguarda la possibilità di prevedere il cammino senza alcuna traccia; la forma (3) fu ottenuta nel 1995 da Gregg Jaeger, Abner Shimony e Lev Vaidman, e nel 1996 da Berthold-Georg Englert. Essa trasforma un principio, enunciato in termini di tutto o niente, in una legge che ammette gradi intermedi.
+William Wootters e Wojciech Zurek ne diedero nel 1979 una prima versione quantitativa, e Daniel Greenberger e Allaine Yasin ottennero nel 1988 una disuguaglianza affine, che riguarda la possibilità di prevedere il cammino senza alcuna traccia; la forma (3) fu ottenuta nel 1995 da Gregg Jaeger, Abner Shimony e Lev Vaidman, e nel 1996 da Berthold-Georg Englert. Mentre il principio originario ammetteva soltanto i due casi estremi, la disuguaglianza comprende anche quelli intermedi.
 
 Il programma ne verifica un caso, nel quale il qubit `q` rappresenta il cammino e il qubit `m` la traccia. Una rotazione controllata porta `m` da $\ket{0}$ a uno stato che ha con esso prodotto scalare 3/5; ci si attende $V = 3/5$ e $D = 4/5$.
 

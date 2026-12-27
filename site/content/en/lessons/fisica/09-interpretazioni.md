@@ -4,7 +4,7 @@ obiettivo: State the measurement problem and compare what the main interpretatio
 simbolo: bivio
 fonti: E. Schrödinger, Die gegenwärtige Situation in der Quantenmechanik, 1935 | D. Bohm, A Suggested Interpretation of the Quantum Theory in Terms of “Hidden” Variables, 1952 | H. Everett, “Relative State” Formulation of Quantum Mechanics, 1957 | E. P. Wigner, Remarks on the Mind-Body Question, 1961 | G. C. Ghirardi, A. Rimini, T. Weber, Unified Dynamics for Microscopic and Macroscopic Systems, 1986 | T. Maudlin, Three Measurement Problems, 1995 | C. Rovelli, Relational Quantum Mechanics, 1996 | D. Deutsch, The Fabric of Reality, 1997 | C. M. Caves, C. A. Fuchs, R. Schack, Quantum Probabilities as Bayesian Probabilities, 2002 | A. M. Steane, A Quantum Computer Only Needs One Universe, 2003 | M. F. Pusey, J. Barrett, T. Rudolph, On the Reality of the Quantum State, 2012 | D. Frauchiger, R. Renner, Quantum Theory Cannot Consistently Describe the Use of Itself, 2018
 ---
-A physical theory is composed of equations and of an explanation of what they represent. For quantum mechanics the equations have been agreed since 1932, and the explanation remains controversial. The proposals are numerous, and a part of them modifies the equations, so that the term interpretation is applied broadly. This lesson sets out the problem from which they arise and compares them according to a uniform scheme, without expressing a preference. The aim is to enable the reader to recognise, in a statement about quantum physics, which interpretation is presupposed in it.
+A physical theory is composed of equations and of an explanation of what they represent. For quantum mechanics the equations have been agreed upon since 1932, while the explanation remains controversial, and since some of the numerous proposals modify the equations themselves the term interpretation is applied loosely. This lesson sets out the problem from which the interpretations originate and compares them according to a uniform scheme, without expressing a preference. The aim is to enable the reader to recognise, in a statement about quantum physics, which interpretation is presupposed in it.
 
 ## The measurement problem {#misura}
 
@@ -40,7 +40,7 @@ Equation (2) is deterministic, and probability again represents ignorance of the
 
 The **collapse** theories instead modify the equation: in the version of GianCarlo Ghirardi, Alberto Rimini and Tullio Weber, of 1986, every particle undergoes at random, on average once every $10^{16}$ seconds, a localisation within about $10^{-7}$ metres. For an isolated atom the event is negligible, since the mean waiting time is hundreds of millions of years, while in a body of $10^{23}$ particles one occurs every $10^{-7}$ seconds, and since the positions are entangled the localisation of a single one draws the others along. One and the same law accounts in this way for the difference between the microscopic and the macroscopic.
 
-The proposal is the most exposed to refutation, and in Popper’s sense this is a merit. Its predictions differ from the ordinary ones: interference should disappear for sufficiently large objects, and matter should emit a weak spontaneous radiation. Experiments have so far narrowed the interval of the admissible parameters without detecting deviations. A large quantum computer that worked as predicted would add a constraint.
+The proposal is more exposed to refutation than the others, which according to Popper’s criterion is a merit. Its predictions differ from the ordinary ones: interference should disappear for sufficiently large objects, and matter should emit a weak spontaneous radiation. Experiments have so far narrowed the interval of the admissible parameters without detecting deviations. A further constraint would come from a large quantum computer whose operation agreed with the predictions.
 
 ## Everett’s interpretation {#everett}
 
@@ -138,5 +138,5 @@ Decoherence accounts in the first place for the fact that interference between m
 
 From the identity of the two matrices, however, it does not follow that they admit the same interpretation. An ordinary mixture describes a system that is in one of the states, unknown; the matrix obtained by disregarding the environment describes a part of a whole that still contains all the terms. The passage from one term and the other to one term or the other requires a further hypothesis.
 
-Decoherence thus solves a part of the question, the one relating to the absence of interference, and leaves to the interpretation the task of explaining the uniqueness of the outcome.
+Decoherence therefore accounts for the absence of interference, while for the uniqueness of the outcome an interpretation is needed.
 ```

@@ -175,7 +175,7 @@ The same ciphertext corresponds, with another key, to a different message.
 rinvii: 0/05-informazione#computazionale | 8/01-minaccia#famiglie
 vedi: pubblica | rsa | shor
 
-Function that is easy to compute and hard to invert. An example is exponentiation modulo a prime number, whose inverse is called the discrete logarithm and supports the key exchange of Diffie and Hellman. The existence of one-way functions is a hypothesis never proved, on which all public-key cryptography rests, and which fails for the discrete logarithm and for factorisation when the adversary has Shor’s algorithm available.
+Function that is easy to compute and hard to invert. An example is exponentiation modulo a prime number, whose inverse is called the discrete logarithm and is the basis of the key exchange of Diffie and Hellman. The existence of one-way functions is a hypothesis never proved, on which all public-key cryptography rests, and which fails for the discrete logarithm and for factorisation when the adversary has Shor’s algorithm available.
 
 ```figura nome=potenze momento=3
 The remainders of 3ˣ modulo 17: computing one is quick, going back to the exponent requires a search.
@@ -205,7 +205,7 @@ Two states with the first ten digits equal, after eight steps of a deterministic
 rinvii: fisica/02-campo#campo | fisica/02-campo#gradi
 vedi: interferenza | spazio-fasi
 
-A physical entity extended in space, whose state consists of one or more values for every point. The electromagnetic field, described by Maxwell’s equations, has energy and momentum of its own, and propagates without need of a medium. In a bounded volume it is decomposed into elementary oscillations, the modes, each with a frequency. Classical waves and quantum states obey the same linear superposition; the difference lies in the number of amplitudes, $2n$ for $n$ waves with two components and $2^n$ for $n$ qubits.
+A physical entity extended in space, whose state consists of one or more values for every point. The electromagnetic field, described by Maxwell’s equations, has energy and momentum of its own, and propagates without need of a medium. In a bounded volume it is decomposed into elementary oscillations, the modes, each with a frequency. Classical waves and quantum states follow the same principle of linear superposition; the difference lies in the number of amplitudes, $2n$ for $n$ waves with two components and $2^n$ for $n$ qubits.
 
 ```figura nome=campo momento=2
 An electromagnetic wave, with the electric and the magnetic field.
@@ -585,7 +585,7 @@ The lowest level of an electron in a well with walls of finite height.
 rinvii: meccanica/05-indeterminazione#libera | meccanica/02-onde#gruppo
 vedi: velocita-gruppo | indeterminazione | coerente
 
-Superposition of waves with close momenta, concentrated in a region of space. The centre moves with the group velocity, equal to that of a classical particle. In the absence of forces the width increases, the more rapidly the narrower the packet was, because its components have different velocities. For an electron the effect is immediate, for a grain of dust imperceptible.
+Superposition of waves with close momenta, concentrated in a region of space. The centre moves with the group velocity, equal to that of a classical particle. In the absence of forces the width increases, the more rapidly the narrower the packet was, because its components have different velocities. The effect is extremely rapid for an electron and imperceptible for a grain of dust.
 
 ```figura nome=allargamento momento=3
 Two packets with the same velocity: the one initially narrower becomes the wider.
@@ -1324,7 +1324,7 @@ Three gates H, three controlled phases and a final exchange.
 rinvii: 5/01-fourier#frequenza | 5/02-periodo#schema | 6/03-amplificazione#stima
 vedi: qft | autovettore | shor
 
-Algorithm that determines the phase $\phi$ of the eigenvalue $e^{2\pi i\phi}$ of a unitary operator, given one of its eigenvectors. The powers of the operator, controlled by the qubits of a register, deposit the phase in it by means of phase kickback; the inverse Fourier transform converts it into a binary number. With $n$ qubits the reading is exact if $\phi$ is a multiple of $2^{-n}$, otherwise it supplies with high probability one of the nearest multiples.
+Algorithm that determines the phase $\phi$ of the eigenvalue $e^{2\pi i\phi}$ of a unitary operator, given one of its eigenvectors. The powers of the operator, controlled by the qubits of a register, transfer the phase to it by means of phase kickback; the inverse Fourier transform converts it into a binary number. With $n$ qubits the reading is exact if $\phi$ is a multiple of $2^{-n}$, otherwise it supplies with high probability one of the nearest multiples.
 
 ```circuito
 // Reads the phase of the gate T, an eighth of a turn.
@@ -1449,7 +1449,7 @@ At each iteration the angle increases by twice the initial one.
 rinvii: 7/01-bb84#clonazione | 3/02-reversibile#ausiliari
 vedi: prodotto-scalare | bb84 | teletrasporto
 
-Theorem according to which no operation can copy an unknown quantum state. A unitary transformation preserves inner products, while a copy would square them: the two conditions are compatible only for equal or orthogonal states. A CNOT therefore duplicates the values 0 and 1, and applied to a superposition produces an entangled state. The theorem supports the security of quantum key distribution and complicates the correction of errors.
+Theorem according to which no operation can copy an unknown quantum state. A unitary transformation preserves inner products, while a copy would square them: the two conditions are compatible only for equal or orthogonal states. A CNOT therefore duplicates the values 0 and 1, and applied to a superposition produces an entangled state. On the theorem depends the security of quantum key distribution, while the correction of errors is made more difficult by it.
 
 ```figura nome=copia momento=3
 The CNOT copies 0 and 1; from |+⟩ it obtains a Bell pair, different from two copies.

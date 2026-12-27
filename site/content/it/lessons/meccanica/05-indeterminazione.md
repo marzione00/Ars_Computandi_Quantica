@@ -4,7 +4,7 @@ obiettivo: Calcolare come si allarga l’onda di una particella libera, dimostra
 simbolo: crescita
 fonti: E. H. Kennard, Zur Quantenmechanik einfacher Bewegungstypen, 1927 | C. G. Darwin, Free Motion in the Wave Mechanics, 1927 | H. P. Robertson, The Uncertainty Principle, 1929 | E. Wigner, On the Quantum Correction for Thermodynamic Equilibrium, 1932 | R. L. Hudson, When is the Wigner Quasi-Probability Density Non-Negative?, 1974 | H. Maassen, J. B. M. Uffink, Generalized Entropic Uncertainty Relations, 1988 | D. L. Donoho, P. B. Stark, Uncertainty Principles and Signal Recovery, 1989 | S. D. Bartlett, B. C. Sanders, S. L. Braunstein, K. Nemoto, Efficient Classical Simulation of Continuous Variable Quantum Information Processes, 2002 | O. Nairz, M. Arndt, A. Zeilinger, Experimental Verification of the Heisenberg Uncertainty Principle for Fullerene Molecules, 2002 | Halliday, Resnick, Walker, §38.7 | Haroche, Raimond, §2.1
 ---
-La settima lezione della parte storica ha distinto i significati che furono attribuiti alla relazione di Heisenberg, e ha riportato senza dimostrazione la disuguaglianza di Earle Kennard. Nell’articolo del 1927 in cui essa compare, l’autore studiava un problema più concreto: come evolva nel tempo l’onda di una particella libera, o soggetta a forze semplici. Nello stesso anno Charles Galton Darwin, nipote del naturalista, dedicò al moto libero una lunga memoria. Entrambi trovarono che il centro dell’onda si muove come una particella classica e che la sua larghezza aumenta senza limite.
+La settima lezione della parte storica ha distinto i significati che furono attribuiti alla relazione di Heisenberg, e ha riportato senza dimostrazione la disuguaglianza di Earle Kennard. L’articolo del 1927 in cui questa compare affrontava un problema più concreto, l’evoluzione nel tempo dell’onda di una particella libera, o soggetta a forze semplici. Nello stesso anno Charles Galton Darwin, nipote del naturalista, dedicò al moto libero una lunga memoria. Entrambi trovarono che il centro dell’onda si muove come una particella classica e che la sua larghezza aumenta senza limite.
 
 Il calcolo viene svolto prima di enunciare il principio, e mostrerà che l’allargamento e la disuguaglianza hanno la stessa origine, e che la parte propriamente quantistica del fenomeno è diversa da quella che di solito viene sottolineata.
 
@@ -72,7 +72,7 @@ Dalla dimostrazione si ricava il significato esatto della (6). Le due grandezze 
 
 ## Una fenditura {#fenditura}
 
-La diffrazione è il caso in cui la relazione si osserva più direttamente. Uno schermo con una fenditura larga $a$ lascia passare soltanto la parte dell’onda che vi incide, e localizza la particella, nella direzione trasversale, entro la distanza $a$. L’intensità a grande distanza è il quadrato della trasformata di Fourier di una funzione costante sull’intervallo, e si annulla per la prima volta nella direzione
+La relazione si osserva nel modo più diretto nella diffrazione. Uno schermo con una fenditura larga $a$ lascia passare soltanto la parte dell’onda che vi incide, e localizza la particella, nella direzione trasversale, entro la distanza $a$. L’intensità a grande distanza è il quadrato della trasformata di Fourier di una funzione costante sull’intervallo, e si annulla per la prima volta nella direzione
 
 $$\sin\theta = \frac{\lambda}{a}.$$
 
@@ -124,7 +124,7 @@ L’esperimento segue un pacchetto libero e permette di sceglierne la larghezza 
 
 ## Il corrispettivo classico {#classico}
 
-Le osservazioni sulla funzione di Wigner hanno una conseguenza per il calcolo. Se tutti gli stati sono gaussiani e le hamiltoniane sono al più quadratiche nelle posizioni e nelle quantità di moto, un programma classico può estrarre i punti di una nuvola, spostarli secondo le leggi classiche e riprodurre la statistica di ogni misura dello stesso tipo. Stephen Bartlett e i suoi collaboratori dimostrarono nel 2002 che la simulazione è efficiente per qualunque numero di particelle. È l’analogo, per le variabili continue, del teorema di Gottesman e Knill sui circuiti composti di porte H, S e CNOT. Il solo allargamento dei pacchetti, e la stessa indeterminazione, non procurano quindi alcun vantaggio, che richiede stati con funzione di Wigner negativa.
+Le osservazioni sulla funzione di Wigner hanno una conseguenza per il calcolo. Se tutti gli stati sono gaussiani e le hamiltoniane sono al più quadratiche nelle posizioni e nelle quantità di moto, un programma classico può estrarre i punti di una nuvola, spostarli secondo le leggi classiche e riprodurre la statistica di ogni misura dello stesso tipo. Stephen Bartlett e i suoi collaboratori dimostrarono nel 2002 che la simulazione è efficiente per qualunque numero di particelle. Si tratta dell’analogo, per le variabili continue, del teorema di Gottesman e Knill sui circuiti composti di porte H, S e CNOT. Un vantaggio di calcolo richiede quindi stati con funzione di Wigner negativa, e non può derivare dal solo allargamento dei pacchetti né dall’indeterminazione.
 
 La disuguaglianza ha un corrispettivo discreto, utile nell’elaborazione dei segnali. David Donoho e Philip Stark dimostrarono nel 1989 che se una successione di $N$ numeri ha $N_f$ elementi diversi da zero, e la sua trasformata discreta ne ha $N_{\hat{f}}$, allora
 

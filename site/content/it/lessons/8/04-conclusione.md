@@ -4,7 +4,7 @@ obiettivo: Riconsiderare i limiti del calcolo e distinguere ciò che è dimostra
 simbolo: nastro
 fonti: A. M. Turing, On Computable Numbers, 1936 | R. P. Feynman, Simulating Physics with Computers, 1982 | D. Deutsch, Quantum Theory, the Church–Turing Principle and the Universal Quantum Computer, 1985 | F. Arute e altri, Quantum Supremacy Using a Programmable Superconducting Processor, 2019 | R. Raz, A. Tal, Oracle Separation of BQP and PH, 2019
 ---
-Il corso è cominciato con una definizione, quella di procedimento effettivo, e con una tesi che la dichiarava completa. Le lezioni successive hanno introdotto un modello di calcolo fondato su leggi fisiche diverse da quelle presupposte da Turing, e ne hanno esaminato gli algoritmi, i dispositivi e le conseguenze. È ora possibile tornare alla questione iniziale e stabilire che cosa sia mutato.
+Il corso è cominciato con la definizione di procedimento effettivo e con la tesi che la dichiara completa. Poiché le lezioni successive hanno introdotto un modello di calcolo fondato su leggi fisiche diverse da quelle presupposte da Turing, e ne hanno esaminato gli algoritmi, i dispositivi e le conseguenze, è ora possibile tornare alla questione iniziale e stabilire che cosa sia mutato.
 
 ```figura nome=storia
 Sette tappe del percorso, dalla definizione di calcolabilità agli standard post-quantum.

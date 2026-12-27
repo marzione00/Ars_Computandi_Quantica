@@ -48,11 +48,11 @@ where $\varepsilon_0$ and $\mu_0$ are two constants determined by experiments on
 An electromagnetic wave advancing to the right. The arrows show the value of the two fields at the points of the axis.
 ```
 
-Heinrich Hertz produced and detected waves of this kind between 1886 and 1888. The convergence of two independent domains, optics and electromagnetism, was a more convincing proof than any single experiment, and follows the same pattern as the constants that Planck obtained from radiation. In the course of the same research Hertz noticed that ultraviolet light made it easier for a spark to pass between two conductors, a phenomenon that he recorded without explaining it. It was the photoelectric effect, from which the theory that he was confirming would receive its first refutation.
+Heinrich Hertz produced and detected waves of this kind between 1886 and 1888. The fact that two independent domains, optics and electromagnetism, led to the same value was a more convincing proof than any single experiment, and an agreement of the same kind will be met, in the fourth lesson, with regard to the constants obtained by Planck. In the course of the same research Hertz noticed that ultraviolet light made it easier for a spark to pass between two conductors, a phenomenon that he recorded without explaining it. This was the photoelectric effect, which within a few years would prove inexplicable by the wave theory that those investigations were confirming.
 
 ## The abandonment of the ether {#etere}
 
-For Maxwell and his contemporaries a wave was necessarily the motion of something, and the ether remained indispensable. The Earth, travelling along its orbit, should have been crossing it, and the velocity of light should have appeared different in different directions. Albert Michelson, alone in 1881 and with Edward Morley in 1887, compared with an interferometer the travel times along two perpendicular arms, and found a difference much smaller than the one predicted. The instrument is the same that, with a single photon, realises an H gate followed by a phase and by a second H gate.
+For Maxwell and for his contemporaries a wave was necessarily the motion of something, and the existence of the ether therefore appeared indispensable. The Earth, travelling along its orbit, should have been crossing it, and the velocity of light should have appeared different in different directions. Albert Michelson, alone in 1881 and with Edward Morley in 1887, compared with an interferometer the travel times along two perpendicular arms, and found a difference much smaller than the one predicted. The instrument is the same that, with a single photon, realises an H gate followed by a phase and by a second H gate.
 
 In 1905 Einstein rebuilt kinematics on two postulates, the equivalence of reference systems in uniform motion and the constancy of the velocity of light, and observed that the ether became superfluous. The electromagnetic field ceased to be the state of a medium and became an autonomous entity. Maxwell’s equations remained intact, while the answer to the question of what they described changed, and a similar separation between formalism and interpretation will recur in quantum mechanics.
 
@@ -85,7 +85,7 @@ The result, a lower velocity in water, is correct and has been confirmed many ti
 
 The error lies in the next step, from the falsity of one theory to the truth of the other. The step would be legitimate if the alternatives were only two, and in 1850 the supposition was reasonable, since nobody had conceived a third. It is to this situation that Duhem’s observation refers: the list of available hypotheses reflects the state of research, and an experiment chooses within it.
 
-Note that light quanta have not restored Newton’s corpuscles. Quantum theory predicts for the velocity in water the same value as the wave theory.
+It should be noted that the introduction of light quanta is not equivalent to a return to Newton’s corpuscles, since the quantum theory predicts for the speed in water the same value as the wave theory.
 ```
 
 ## Question: The ether and the quantum state {#etere_stato}
@@ -97,7 +97,7 @@ In favour one may observe that in both cases the equations reached their final f
 
 Against the analogy one can point to a difference of content. Once the ether was removed, there remained a field with a value at every point, measurable and endowed with energy, and the theory indicated clearly what existed, whereas the state of $n$ quantum particles is a function defined on a space of dimension $3n$, and the theory, in its ordinary formulation, assigns a particular role to measurement without defining it. The ether was moreover eliminated by a new theory, which explained why it was superfluous, while those who today reject the question often propose to leave the theory as it is.
 
-The analogy thus shows that the question might prove ill posed, and does not prove that it is.
+From the analogy it follows, then, that the question might prove to be ill posed, without this being demonstrated.
 ```
 
 ## Question: The disc and the prediction {#disco}

@@ -82,11 +82,11 @@ c[0] = measure b;
 The oracle queried with one input at a time, then with a superposition, and finally read.
 ```
 
-After the oracle the state contains the four values of $f$, but the measurement returns only one of them, relating to an input drawn at random, and a classical procedure would obtain the same information by choosing $x$ at random before querying the function. So-called quantum parallelism is therefore, taken in isolation, of no use: the advantage of the procedures that follow arises from the operations performed between the oracle and the measurement, which make the terms of the superposition interfere so that the outcome depends on a global property of the function.
+After the oracle the state contains the four values of $f$, but the measurement returns only one of them, relating to an input drawn at random, and a classical procedure would obtain the same information by choosing $x$ at random before querying the function. So-called quantum parallelism is therefore, taken in isolation, of no use, and the advantage of the procedures that follow derives from the operations performed between the oracle and the measurement, which make the terms of the superposition interfere in such a way that the outcome depends on a global property of the function.
 
 ## What an oracle proves {#relativizzazione}
 
-The use of oracles entails a limit that the classical theory has clarified exactly. In 1975 Theodore Baker, John Gill and Robert Solovay built two oracles $A$ and $B$ such that
+The conclusions that can be drawn from oracles are limited, as classical theory has made precisely clear. In 1975 Theodore Baker, John Gill and Robert Solovay constructed two oracles $A$ and $B$ such that
 
 $$\mathrm{P}^A = \mathrm{NP}^A, \quad \mathrm{P}^B \neq \mathrm{NP}^B,$$
 

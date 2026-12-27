@@ -30,7 +30,7 @@ Boltzmann rispose a Loschmidt nel 1877 mutando il significato del teorema. L’e
 
 $$S = k \ln W,$$
 
-nella forma che Planck avrebbe scritto nel 1900 e che fu incisa sulla tomba di Boltzmann, il quale non la espresse mai in questi termini. Il passaggio da uno stato ordinato a uno disordinato è allora il passaggio da un macrostato con pochi microstati a uno che ne comprende un numero immensamente maggiore. L’evoluzione opposta è possibile, e tanto improbabile da non essere mai osservata.
+nella forma che Planck avrebbe scritto nel 1900 e che fu incisa sulla tomba di Boltzmann, il quale non la espresse mai in questi termini. Il passaggio da uno stato ordinato a uno disordinato è allora il passaggio da un macrostato con pochi microstati a uno che ne comprende un numero immensamente maggiore, mentre l’evoluzione opposta, benché possibile, è tanto improbabile da non essere mai osservata.
 
 ```figura nome=urna
 Il modello dell’urna, proposto nel 1907 da Paul e Tatiana Ehrenfest. Le estrazioni sono generate da una successione fissata, e il percorso rosso ripete le stesse mosse in ordine inverso.
@@ -101,7 +101,7 @@ Una moneta coperta mostra testa o croce con probabilità 1/2. Un qubit si trova 
 ```risposta
 Una misura nella base computazionale dà nei due casi esiti equiprobabili. Applicando al qubit una porta H prima della misura si ottiene sempre 0, perché i contributi dei due termini interferiscono. Nessuna operazione sulla moneta coperta, che non dipenda dalla faccia, può produrre un esito certo.
 
-Se il qubit avesse posseduto un valore, 0 oppure 1, soltanto ignorato, la porta H avrebbe agito su $\ket{0}$ o su $\ket{1}$, e in entrambi i casi l’esito successivo sarebbe risultato casuale. L’ipotesi più semplice di ignoranza è quindi smentita da un solo programma di due istruzioni.
+Se il qubit avesse posseduto un valore, 0 oppure 1, soltanto ignorato, la porta H avrebbe agito su $\ket{0}$ o su $\ket{1}$, e in entrambi i casi l’esito successivo sarebbe risultato casuale. L’ipotesi più semplice di ignoranza è quindi confutata da un programma di due sole istruzioni.
 
 Dal risultato non segue che ogni interpretazione in termini di ignoranza sia esclusa, giacché lo stato $\ket{+}$ potrebbe rappresentare una conoscenza incompleta di variabili diverse dal valore 0 o 1, come accade nella teoria di de Broglie e Bohm, dove la variabile ignorata è la posizione. Le condizioni che ipotesi di questo genere devono soddisfare sono l’oggetto della lezione sulla realtà.
 ```

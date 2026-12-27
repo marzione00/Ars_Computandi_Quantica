@@ -10,7 +10,7 @@ Per il calcolo quantistico lo spin è il caso di riferimento, essendo il sistema
 
 ## Un giroscopio magnetico {#giroscopio}
 
-Una trottola inclinata non cade: il suo asse descrive un cono attorno alla verticale. Il peso esercita infatti un momento perpendicolare all’asse, e il momento angolare, invece di diminuire, cambia direzione. Un magnete che possieda un momento angolare $\mathbf{s}$ e un momento magnetico proporzionale, $\boldsymbol{\mu} = \gamma\mathbf{s}$, si comporta allo stesso modo in un campo magnetico $\mathbf{B}$:
+L’asse di una trottola inclinata descrive un cono attorno alla verticale, perché il peso esercita un momento perpendicolare all’asse, e il momento angolare, invece di diminuire, cambia direzione. Un magnete che possieda un momento angolare $\mathbf{s}$ e un momento magnetico proporzionale, $\boldsymbol{\mu} = \gamma\mathbf{s}$, si comporta allo stesso modo in un campo magnetico $\mathbf{B}$:
 
 $$\frac{d\mathbf{s}}{dt} = \gamma\,\mathbf{s} \times \mathbf{B}.$$
 
@@ -119,9 +119,9 @@ La precisione dipende soltanto dalla durata dell’attesa, e con questo procedim
 
 ## Il corrispettivo classico {#classico}
 
-La (1) è un’equazione classica, e uno spin isolato si simula con tre numeri. Per $N$ spin che non interagiscano ne bastano $3N$; se interagiscono, lo stato può diventare entangled, e il postulato dei sistemi composti ne richiede $2^N$. La differenza fra i due casi ebbe una parte nella storia dei primi calcolatori quantistici.
+La (1) è un’equazione classica, e uno spin isolato si simula con tre numeri. Per $N$ spin che non interagiscano ne bastano $3N$; se interagiscono, lo stato può diventare entangled, e il postulato dei sistemi composti ne richiede $2^N$. Di questa differenza si discusse a proposito dei primi calcolatori quantistici.
 
-Fra il 1998 e il 2001 gli algoritmi con pochi qubit, fino alla fattorizzazione di 15, furono eseguiti con la risonanza magnetica su molecole in soluzione. A temperatura ambiente i due livelli di un nucleo sono occupati quasi in ugual misura: per un protone in 3 tesla la differenza fra le probabilità è di due centomillesimi. Nel 1999 Samuel Braunstein e altri cinque autori dimostrarono che stati così vicini al disordine completo si possono sempre descrivere come miscele di spin indipendenti, sicché in quegli esperimenti l’entanglement era assente a ogni istante. La dinamica era quella prevista dalle porte, e per simularla con un gran numero di nuclei non si conosceva un metodo classico efficiente; restava dubbio se si potesse parlare di calcolo quantistico in senso pieno. La questione di quale risorsa sia responsabile del vantaggio, aperta in quell’occasione, attraversa tutti i moduli seguenti.
+Fra il 1998 e il 2001 gli algoritmi con pochi qubit, fino alla fattorizzazione di 15, furono eseguiti con la risonanza magnetica su molecole in soluzione. A temperatura ambiente i due livelli di un nucleo sono occupati quasi in ugual misura: per un protone in 3 tesla la differenza fra le probabilità è di due centomillesimi. Nel 1999 Samuel Braunstein e altri cinque autori dimostrarono che stati così vicini al disordine completo si possono sempre descrivere come miscele di spin indipendenti, sicché in quegli esperimenti l’entanglement era assente a ogni istante. La dinamica era quella prevista dalle porte, e per simularla con un gran numero di nuclei non si conosceva un metodo classico efficiente; restava dubbio se si potesse parlare di calcolo quantistico in senso pieno. La questione di quale risorsa sia responsabile del vantaggio, che si pose in quell’occasione, verrà ripresa più volte nei moduli seguenti.
 
 ## Problema: I valori possibili di un momento angolare {#momento}
 
