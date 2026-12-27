@@ -35,7 +35,7 @@ Verifica del 27 dicembre 2026, con Node.js, Python e Chromium in Linux. Prima de
 
 ## Limiti noti e parti non verificate
 
-- La revisione della prosa della 1.9.1 è stata controllata automaticamente su programmi, formule isolate, tabelle, fonti e anni, che coincidono con quelli della 1.9.0, e riletta per intero durante la stesura e a campione dopo; i testi attendono la lettura dell’autore.
+- La revisione della prosa della 1.9.1 è stata controllata automaticamente su programmi, formule isolate, tabelle, fonti e anni, che coincidono con quelli della 1.9.0, e i passi riscritti sono stati riletti a campione. Circa metà dei paragrafi non è stata riletta per esteso: è stata soltanto esaminata con una ricerca automatica delle espressioni stereotipate. I testi attendono la lettura dell’autore.
 - La parte storica è fondata sulle opere indicate fra le fonti di ogni lezione, consultate in parte direttamente e in parte attraverso le voci della Stanford Encyclopedia of Philosophy, riassunti e rassegne storiografiche. Le posizioni degli storici su Planck provengono dalla rassegna di Olivier Darrigol; i libri di Klein, Kuhn, Bachelard e Lakatos non sono stati letti.
 - Per «Origini» e per i moduli da 0 a 8 il controllo delle voci bibliografiche e delle notizie, con ciò che resta senza riscontro, è in [fonti/storia.md](../fonti/storia.md).
 - Delle 77 opere della bibliografia sono stati controllati autori, titolo, anno e pagine, per le 65 che hanno un DOI sui dati di Crossref. I commenti si fondano sulle lezioni, sui riassunti e sulla conoscenza generale delle opere: la maggior parte non è stata riletta per intero, e i giudizi attendono la lettura dell’autore.
