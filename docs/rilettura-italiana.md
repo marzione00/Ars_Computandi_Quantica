@@ -21,7 +21,7 @@ Le sigle O, A e M indicano rispettivamente le sezioni [Origini](../site/content/
 | 01 | 0.1–0.2 | Distinzione fra validità e dimostrabilità, argomento diagonale, memoria degli automi e lettura dei risultati | Completata |
 | 02 | 0.3–0.5 ed esempi del modulo 0 | Passaggio dal singolo circuito al costo del calcolo, uso dei termini informazione ed entropia | Completata |
 | 03 | O.1–O.3 | Accezioni di stato, campo e distribuzione nelle tre teorie classiche | Completata |
-| 04 | O.4–O.5 | Nesso fra dati sperimentali, ipotesi e interpretazioni successive | Da fare |
+| 04 | O.4–O.5 | Nesso fra dati sperimentali, ipotesi e interpretazioni successive | Completata |
 | 05 | O.6–O.7 | Passaggio dalla ricostruzione storica alla notazione moderna | Da fare |
 | 06 | O.8–O.10 ed esempi di Origini | Attribuzione delle diverse posizioni e significato del limite classico | Da fare |
 | 07 | A.1–A.3 | Introduzione di simboli, definizioni geometriche e primi esempi | Da fare |
@@ -92,4 +92,16 @@ Sono state rilette le prime tre lezioni di Origini, comprese le sette didascalie
 
 Il confronto con la 1.9.7 conferma che le 57 espressioni matematiche in linea, le 11 formule isolate, i 27 identificatori di sezione e le fonti coincidono nello stesso ordine. Sono state superate 114 prove automatiche e le verifiche di integrità. In Chromium, a 360 e 1366 pixel di larghezza, sono state controllate le sette figure e l’apertura e chiusura delle nove risposte. Sono stati provati anche i due comandi dell’esperimento sui pendoli. In entrambe le lingue si è verificato che i rinvii dell’indice analitico all’esperimento cruciale e al diavoletto di Maxwell aprano le sezioni corrispondenti.
 
-La tappa 04 riprende il problema dell’equipartizione nei modi della cavità in [Il corpo nero e la costante di Planck](../site/content/it/lessons/fisica/04-corpo-nero.md) e prosegue con [Quanti di luce e modelli atomici](../site/content/it/lessons/fisica/05-quanti.md). I testi dei fotogrammi restano assegnati alla tappa 27 e le istruzioni interne all’esperimento alla tappa 29.
+I testi dei fotogrammi restano assegnati alla tappa 27 e le istruzioni interne all’esperimento alla tappa 29.
+
+### Tappa 04 · Lo spettro del corpo nero, i quanti di luce e l’atomo di Bohr
+
+Sono state rilette le lezioni O.4 e O.5, comprese due tabelle, otto didascalie e sei domande con le relative risposte. Sono stati rivisti diciassette titoli di sezione.
+
+- In [Il corpo nero e la costante di Planck](../site/content/it/lessons/fisica/04-corpo-nero.md) si distingue il problema dell’equipartizione, introdotto nella lezione precedente, da quello che le misure di Rubens e Kurlbaum ponevano nel 1900. Per confrontare le formule gli studenti calcolano gli scarti a due temperature diverse da quella scelta per fissare la scala delle previsioni. Il testo che precede l’esperimento spiega il passaggio dalla densità per unità di frequenza a quella per unità di lunghezza d’onda. L’esempio delle dieci complessioni distingue l’entropia della distribuzione uniforme dalla lunghezza di una parola binaria in un codice a lunghezza fissa.
+- In [Quanti di luce e modelli atomici](../site/content/it/lessons/fisica/05-quanti.md) il confronto fra la misura di Millikan e le coincidenze di Bothe e Geiger chiarisce quali ipotesi si potessero verificare in ciascun esperimento. L’analisi dello spettro dell’idrogeno distingue la frequenza orbitale da quella della radiazione emessa. L’ultima domanda riprende l’obiezione di Rutherford considerando due transizioni con lo stesso livello di partenza.
+- Nell’indice analitico il solo cognome Simon faceva comparire fra i rinvii all’algoritmo anche l’esperimento di Compton e Alfred Simon. La ricerca usa ora le espressioni «di Simon» e «Daniel Simon». Il controllo ha riguardato entrambe le lingue, che condividono i criteri di indicizzazione.
+
+Il confronto con la tappa 03 conferma che le 81 espressioni matematiche in linea, le 16 formule isolate, i 19 identificatori di sezione, i dati numerici della tabella e le fonti sono invariati. Sono state superate 114 prove automatiche e le verifiche di integrità. In Chromium, a 360 e 1366 pixel di larghezza, si sono controllate le otto figure e l’apertura e la chiusura delle sei risposte. Nell’esperimento sullo spettro si sono variate la temperatura e la lunghezza d’onda. Sono stati seguiti cinque rinvii dell’indice in ciascuna lingua.
+
+La tappa 05 comprende [Meccanica delle matrici e meccanica ondulatoria](../site/content/it/lessons/fisica/06-matrici-onde.md) e [Indeterminazione e complementarità](../site/content/it/lessons/fisica/07-indeterminazione.md). I testi dei fotogrammi e le istruzioni interne all’esperimento restano assegnati rispettivamente alle tappe 27 e 29.
