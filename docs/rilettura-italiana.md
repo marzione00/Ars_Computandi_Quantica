@@ -22,7 +22,7 @@ Le sigle O, A e M indicano rispettivamente le sezioni [Origini](../site/content/
 | 02 | 0.3–0.5 ed esempi del modulo 0 | Passaggio dal singolo circuito al costo del calcolo, uso dei termini informazione ed entropia | Completata |
 | 03 | O.1–O.3 | Accezioni di stato, campo e distribuzione nelle tre teorie classiche | Completata |
 | 04 | O.4–O.5 | Nesso fra dati sperimentali, ipotesi e interpretazioni successive | Completata |
-| 05 | O.6–O.7 | Passaggio dalla ricostruzione storica alla notazione moderna | Da fare |
+| 05 | O.6–O.7 | Passaggio dalla ricostruzione storica alla notazione moderna | Completata |
 | 06 | O.8–O.10 ed esempi di Origini | Attribuzione delle diverse posizioni e significato del limite classico | Da fare |
 | 07 | A.1–A.3 | Introduzione di simboli, definizioni geometriche e primi esempi | Da fare |
 | 08 | A.4–A.6 | Continuità del discorso fra somme, integrali e sviluppi in serie | Da fare |
@@ -104,4 +104,16 @@ Sono state rilette le lezioni O.4 e O.5, comprese due tabelle, otto didascalie e
 
 Il confronto con la tappa 03 conferma che le 81 espressioni matematiche in linea, le 16 formule isolate, i 19 identificatori di sezione, i dati numerici della tabella e le fonti sono invariati. Sono state superate 114 prove automatiche e le verifiche di integrità. In Chromium, a 360 e 1366 pixel di larghezza, si sono controllate le otto figure e l’apertura e la chiusura delle sei risposte. Nell’esperimento sullo spettro si sono variate la temperatura e la lunghezza d’onda. Sono stati seguiti cinque rinvii dell’indice in ciascuna lingua.
 
-La tappa 05 comprende [Meccanica delle matrici e meccanica ondulatoria](../site/content/it/lessons/fisica/06-matrici-onde.md) e [Indeterminazione e complementarità](../site/content/it/lessons/fisica/07-indeterminazione.md). I testi dei fotogrammi e le istruzioni interne all’esperimento restano assegnati rispettivamente alle tappe 27 e 29.
+I testi dei fotogrammi e le istruzioni interne all’esperimento restano assegnati rispettivamente alle tappe 27 e 29.
+
+### Tappa 05 · Le due formulazioni della meccanica quantistica e il significato della misura
+
+Sono state rilette le lezioni O.6 e O.7, comprese le quattro didascalie, la tabella sull’indeterminazione, i commenti ai due programmi e le sei domande con le relative risposte. Sono stati rivisti sedici titoli di sezione.
+
+- In [Meccanica delle matrici e meccanica ondulatoria](../site/content/it/lessons/fisica/06-matrici-onde.md) la regola di Ritz spiega la presenza di un indice intermedio nel prodotto di matrici. Il circuito con le porte X e Z mostra come un segno comune a tutte le ampiezze del bersaglio diventi una fase relativa per il controllo. Si distingue la prima memoria di Schrödinger, inviata in gennaio e pubblicata nel marzo 1926, dalla quarta, che introduce l’equazione dipendente dal tempo. La descrizione moderna del passaggio dagli operatori alle matrici precede il confronto fra le interpretazioni storiche di Muller e Perovic.
+- In [Indeterminazione e complementarità](../site/content/it/lessons/fisica/07-indeterminazione.md) si precisa quali operazioni sperimentali corrispondano ai simboli usati nella stima di Heisenberg e nella disuguaglianza di Kennard. La trattazione delle due fenditure distingue il rinculo del diaframma discusso da Bohr dalla descrizione moderna del marcatore di cammino. L’esempio chiarisce la differenza fra la probabilità di ciascuna uscita dell’interferometro e la probabilità di riconoscere il cammino con una misura sul marcatore.
+- Nell’indice dei nomi la ricerca di «Howard» associava allo storico Don Howard anche i passi sul fisico Howard Robertson. Il criterio di indicizzazione distingue ora i due autori in entrambe le lingue.
+
+Il confronto con la tappa 04 conferma che restano invariati le 38 espressioni matematiche in linea, le otto formule isolate, i 17 identificatori di sezione, le fonti, le istruzioni eseguibili e i risultati attesi. Sono state superate 114 prove automatiche e le verifiche di integrità. In Chromium, a 360 e 1366 pixel di larghezza, si sono controllate le quattro figure e le sei risposte e si sono eseguiti i due programmi. In O.6 la misura del controllo ha dato 1 con certezza. In O.7 le probabilità di 0 e 1 sono risultate rispettivamente dell’80% e del 20%. Sono stati verificati sei rinvii degli indici in ciascuna lingua.
+
+La tappa 06 conclude la sezione Origini con [Completezza e realtà](../site/content/it/lessons/fisica/08-realta.md), [Le interpretazioni a confronto](../site/content/it/lessons/fisica/09-interpretazioni.md), [Il limite classico e le applicazioni della teoria quantistica](../site/content/it/lessons/fisica/10-ritorno.md) e i [tre esempi della raccolta](../site/content/it/examples/fisica.md). La lettura dei singoli fotogrammi resta assegnata alla tappa 27.
