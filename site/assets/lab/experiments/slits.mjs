@@ -25,7 +25,7 @@ export function distribution(set, bins = BINS) {
   const total = p.reduce((a, b) => a + b, 0);
   return p.map(value => value / total);
 }
-export const title = it`Due fenditure`;
+export const title = it`Interferenza da due fenditure`;
 export function mount(host) {
   const set = { wave: 550, width: 20, gap: 80, overlap: 1 };
   const [W, H] = [800, 190];
@@ -123,7 +123,7 @@ export function mount(host) {
     el(
       'p',
       {},
-      it`Ogni particella lascia un segno in un solo punto, e la distribuzione prevista diventa riconoscibile dopo molti arrivi. Un rivelatore accanto alle fenditure registra il cammino percorso: quanto più i suoi due stati sono distinguibili, tanto più le frange si attenuano.`,
+      it`I singoli punti di arrivo delle particelle formano progressivamente la distribuzione prevista dalla teoria. Il contrasto delle frange diminuisce al crescere della distinguibilità degli stati del rivelatore che registra il passaggio attraverso le due fenditure.`,
     ),
     canvas,
     svg(

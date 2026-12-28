@@ -1,12 +1,12 @@
 ---
 titolo: Completezza e realtà
-obiettivo: Ricostruire il percorso che dalla questione della completezza condusse ai teoremi di Bell e di Kochen e Specker, con le ipotesi di ciascuno.
+obiettivo: Individuare le ipotesi dei teoremi di Bell e di Kochen e Specker e discuterne le conseguenze per la completezza della teoria quantistica.
 simbolo: legami
 fonti: J. von Neumann, Mathematische Grundlagen der Quantenmechanik, 1932 | A. Einstein, B. Podolsky, N. Rosen, Can Quantum-Mechanical Description of Physical Reality Be Considered Complete?, 1935 | N. Bohr, Can Quantum-Mechanical Description of Physical Reality Be Considered Complete?, 1935 | G. Hermann, Die naturphilosophischen Grundlagen der Quantenmechanik, 1935 | D. Bohm, A Suggested Interpretation of the Quantum Theory in Terms of “Hidden” Variables, 1952 | J. S. Bell, On the Einstein Podolsky Rosen Paradox, 1964 | J. S. Bell, On the Problem of Hidden Variables in Quantum Mechanics, 1966 | S. Kochen, E. P. Specker, The Problem of Hidden Variables in Quantum Mechanics, 1967 | J. F. Clauser, M. A. Horne, A. Shimony, R. A. Holt, Proposed Experiment to Test Local Hidden-Variable Theories, 1969 | N. D. Mermin, Simple Unified Form for the Major No-Hidden-Variables Theorems, 1990 | B. Hensen e altri, Loophole-free Bell Inequality Violation Using Electron Spins Separated by 1.3 Kilometres, 2015 | S. Bravyi, D. Gosset, R. König, Quantum Advantage with Shallow Circuits, 2018
 ---
-La relazione di indeterminazione limita ciò che si può conoscere di un sistema. Rimaneva da stabilire se il limite appartenesse alla nostra conoscenza o al sistema stesso, vale a dire se una particella possieda proprietà che la teoria tralascia. Per trent’anni la domanda fu ritenuta filosofica, nel senso di estranea all’esperimento. La lezione espone come essa sia stata trasformata in un problema matematico, e in seguito in una misura. Il modulo 2 contiene la derivazione della disuguaglianza e il relativo programma; qui interessano le ipotesi, poiché da esse dipende ciò che gli esperimenti permettono di concludere.
+Nel 1935 Einstein, Podolsky e Rosen sostennero che alla descrizione quantistica di un sistema potessero sfuggire alcune proprietà fisiche determinate. La possibilità di sottoporre a verifica sperimentale una tesi di questo genere dipende dalle ipotesi che si formulano sulla relazione fra sistemi lontani. Il teorema di Bell consente di ricavarne vincoli quantitativi sulle correlazioni fra i risultati delle misure. Alla derivazione della disuguaglianza e alla sua simulazione è dedicato il modulo 2.
 
-## L’argomento del 1935 {#epr}
+## L’argomento di Einstein, Podolsky e Rosen {#epr}
 
 Albert Einstein, Boris Podolsky e Nathan Rosen esaminarono due sistemi che hanno interagito e si sono separati. Si consideri la versione proposta da David Bohm nel 1951, equivalente a una coppia di qubit nello stato
 
@@ -29,7 +29,7 @@ Se ne ricava una cautela di metodo: una dimostrazione stabilisce che certe preme
 Si può chiedere meno di quanto chiedesse von Neumann: che i valori rispettino le relazioni fra grandezze misurabili insieme. Simon Kochen ed Ernst Specker dimostrarono nel 1967 che anche questa richiesta è impossibile, impiegando 117 direzioni nello spazio tridimensionale. Una versione molto più breve, dovuta ad Asher Peres e a David Mermin nel 1990, si serve di nove osservabili di due qubit.
 
 ```figura nome=quadrato
-Le nove osservabili, il prodotto di ogni riga e di ogni colonna, e una delle 512 assegnazioni possibili di valori.
+Per una delle 512 assegnazioni di valori alle nove osservabili si confrontano i prodotti ottenuti lungo ciascuna riga e ciascuna colonna.
 ```
 
 Le tre osservabili di ogni riga e di ogni colonna commutano, e si possono quindi misurare insieme. Il prodotto delle matrici di ogni riga è l’identità, e lo stesso vale per le prime due colonne. Nella terza si ha
@@ -85,19 +85,19 @@ Il teorema non esclude che il valore di un’osservabile dipenda dal **contesto*
 
 ## Le ipotesi di Bell {#bell}
 
-Si considerino due laboratori lontani, nei quali vengono scelte le misure $a$ e $b$ e ottenuti gli esiti $A$ e $B$. Sia $\lambda$ l’insieme di tutte le circostanze passate che possono influire sugli esiti, qualunque sia la loro natura. Le ipotesi sono due. La prima, la **località** nella forma di Bell, afferma che, fissato $\lambda$, l’esito in un laboratorio è indipendente dalla scelta e dall’esito nell’altro:
+Si considerino due laboratori lontani, nei quali vengono scelte le misure $a$ e $b$ e ottenuti gli esiti $A$ e $B$. Sia $\lambda$ l’insieme di tutte le circostanze passate che possono influire sugli esiti, qualunque sia la loro natura. La prima delle due ipotesi di Bell, detta di **località**, stabilisce che, fissato $\lambda$, l’esito in un laboratorio è indipendente dalla scelta e dall’esito nell’altro:
 
 $$P(A, B \mid a, b, \lambda) = P(A \mid a, \lambda)\, P(B \mid b, \lambda).$$
 
 La seconda, l’**indipendenza delle scelte**, afferma che $\lambda$ non è correlato con $a$ e $b$. Dalle due segue che è compresa fra $-2$ e $2$ la combinazione $S$ di quattro medie che il modulo 2 definirà, relative a due scelte di $a$ e a due di $b$.
 
 ```figura nome=piani
-I valori di S per i sedici modi di fissare in anticipo gli esiti, e il valore di una coppia di Bell.
+Il confronto fra i sedici valori di S ottenuti fissando in anticipo gli esiti e quello di una coppia di Bell evidenzia la violazione della disuguaglianza.
 ```
 
 Il determinismo è assente dall’elenco, poiché la (3) ammette esiti casuali; il ragionamento della figura vale per loro in quanto ogni strategia casuale è una mescolanza di piani determinati. L’opinione frequente che gli esperimenti obblighino a scegliere fra località e *realismo* è perciò imprecisa. Chi la difende chiama realismo l’esistenza di valori prestabiliti; altri, seguendo Bell, osservano che nella (3) quei valori non sono assunti, e che nell’argomento del 1935 essi venivano dedotti dalla località. La questione se fra le premesse vi sia una tesi separata sulla realtà è tuttora controversa, e chi legge un’affermazione di questo tipo deve chiedere quale definizione vi sia sottintesa.
 
-## Gli esperimenti {#esperimenti}
+## Le verifiche sperimentali delle disuguaglianze di Bell {#esperimenti}
 
 John Clauser, Michael Horne, Abner Shimony e Richard Holt diedero nel 1969 alla disuguaglianza una forma adatta al laboratorio. Stuart Freedman e Clauser ne riferirono una violazione nel 1972; Alain Aspect e i suoi collaboratori, nel 1982, cambiarono le direzioni di misura durante il volo dei fotoni. Restavano aperte due obiezioni: se una parte dei fotoni sfugge ai rivelatori, il campione osservato potrebbe non essere rappresentativo, e se le stazioni sono troppo vicine, un segnale potrebbe collegarle. Nel 2015 tre gruppi le superarono entrambe, ciascuno in un solo esperimento. Quello di Delft, con spin di elettroni in due diamanti a 1,3 chilometri di distanza, ottenne $S = 2{,}42 \pm 0{,}20$ su 245 prove. Il premio Nobel del 2022 fu assegnato ad Aspect, Clauser e Anton Zeilinger.
 
@@ -105,15 +105,15 @@ I dati escludono la congiunzione delle due ipotesi, e la logica di Duhem ricorda
 
 A questo proposito Shimony ha parlato di metafisica sperimentale, espressione appropriata entro un limite, giacché l’esperimento restringe l’insieme delle concezioni del mondo ammissibili, e non ne seleziona una.
 
-## Il corrispettivo classico {#classico}
+## Il quadrato di Mermin e Peres come problema di soddisfacibilità {#classico}
 
 L’impossibilità di riempire il quadrato si traduce in un problema di soddisfacibilità, nel senso del modulo 0. Si scriva ogni valore come $(-1)^{x}$, con $x$ un bit; le sei condizioni diventano sei equazioni lineari modulo 2 in nove incognite, e la loro somma è $0 = 1$. Il sistema è insoddisfacibile, e l’eliminazione di Gauss lo accerta in tempo polinomiale. La meccanica quantistica offre una soluzione in un senso differente: ogni equazione, verificata da sola con una misura, risulta soddisfatta, e nessuna assegnazione le soddisfa tutte. Un sistema di equazioni può quindi essere coerente in ogni parte che si possa misurare e incoerente considerato nel suo insieme.
 
 Da questi teoremi si ricavano anche vantaggi di calcolo. Due giocatori separati, ai quali un arbitro chieda rispettivamente una riga e una colonna del quadrato, possono vincere sempre se condividono due coppie di Bell, mentre con strategie classiche la probabilità massima è 8/9. Sergey Bravyi, David Gosset e Robert König hanno impiegato nel 2018 un’idea affine per dimostrare che circuiti quantistici di profondità costante risolvono un problema che nessun circuito classico di profondità costante, con porte di un numero limitato di ingressi, può risolvere. Il risultato è uno dei rari vantaggi quantistici dimostrati senza ipotesi di complessità, e discende da una domanda sul significato della teoria.
 
-## Domanda: Località o realismo {#localita_realismo}
+## Domanda: Località e realismo nelle ipotesi di Bell {#localita_realismo}
 
-Un giornale scrive che gli esperimenti di Bell hanno dimostrato che la realtà non esiste finché non la si osserva. Si corregga l’affermazione.
+Si valuti l’affermazione secondo cui gli esperimenti di Bell dimostrerebbero che la realtà dipende dall’osservazione. Si precisino le ipotesi che i risultati sperimentali consentono di escludere congiuntamente.
 
 ```risposta
 Gli esperimenti hanno misurato quattro medie e trovato una combinazione maggiore di 2. Se ne deduce che almeno una delle ipotesi da cui segue il limite è falsa: la fattorizzazione delle probabilità, l’indipendenza delle scelte, l’unicità degli esiti.
@@ -123,7 +123,7 @@ Nessuna di esse coincide con l’esistenza di una realtà indipendente dall’os
 Una formulazione corretta è che i risultati sono incompatibili con ogni teoria nella quale gli esiti dipendano soltanto da circostanze locali e le scelte delle misure ne siano indipendenti. Essa è meno sorprendente di quella del giornale, ma comprende tutto ciò che è stato dimostrato.
 ```
 
-## Domanda: Due guanti {#guanti}
+## Domanda: Correlazioni classiche e variabili preesistenti {#guanti}
 
 Una persona trova nella valigia un solo guanto, il destro, e sa subito che a casa ha lasciato il sinistro. Si dica perché la correlazione fra i qubit di una coppia di Bell sia diversa.
 
@@ -135,7 +135,7 @@ La differenza emerge quando le domande possibili sono almeno due per parte. I gu
 L’argomento del 1935 conduceva correttamente alla conclusione che, se vale la località, i qubit devono comportarsi come guanti, conclusione dalla quale Bell ricavò conseguenze verificabili, che l’esperimento ha smentito.
 ```
 
-## Domanda: Il contesto {#contesto}
+## Domanda: Contestualità e separazione spaziale {#contesto}
 
 Si spieghi perché la dipendenza dal contesto sia più facile da accettare quando le osservabili appartengono allo stesso laboratorio.
 

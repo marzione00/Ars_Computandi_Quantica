@@ -49,7 +49,7 @@ const [LEAST, MOST] = [-8, 1]; // powers of ten on the scale of the distances
 const height = distance =>
   LOW - ((Math.log10(Math.max(distance, 10 ** LEAST)) - LEAST) / (MOST - LEAST)) * LOW;
 
-export const title = it`Due pendoli quasi uguali`;
+export const title = it`Sensibilità del pendolo alle condizioni iniziali`;
 export function mount(host) {
   const set = { push: 1.2, apart: -6 };
   let paths = [];
@@ -111,7 +111,7 @@ export function mount(host) {
     el(
       'p',
       {},
-      it`Due pendoli identici, smorzati e sospinti da una stessa forza periodica, partono da angoli che differiscono pochissimo. Il primo diagramma mostra i due stati, con l’angolo in orizzontale e la velocità in verticale; il secondo la distanza fra di essi al passare del tempo, su una scala in cui ogni tacca vale cento volte la precedente.`,
+      it`Due pendoli identici, soggetti allo stesso smorzamento e alla stessa forza periodica, partono da posizioni angolari leggermente diverse. Nel piano delle fasi l’ascissa indica l’angolo e l’ordinata la velocità angolare. Il secondo grafico riporta la distanza fra i due stati nel tempo su una scala logaritmica in cui ogni intervallo corrisponde a un fattore cento.`,
     ),
     svg(
       'svg',

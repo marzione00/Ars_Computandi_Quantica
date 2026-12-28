@@ -10,7 +10,7 @@ import { figures, slider, trace } from './controls.mjs';
 const [W, H, LOW] = [800, 300, 170];
 const R = 112;
 const MOST = 24;
-export const title = it`Una rotazione a passi`;
+export const title = it`Approssimazione di una rotazione per passi successivi`;
 export function mount(host) {
   const set = { count: 3, angle: 90 };
   const onSheet = plane([W / 2, H / 2 + 4], R);

@@ -1,14 +1,14 @@
 ---
 titolo: L’equazione di Schrödinger
-obiettivo: Formulare l’equazione dell’onda di una particella, dimostrare che conserva la probabilità e ricavarne le leggi del moto dei valori medi.
+obiettivo: Formulare l’equazione di Schrödinger, dimostrare la conservazione della probabilità e ricavare le equazioni del moto dei valori medi.
 simbolo: campo
 fonti: E. Schrödinger, Quantisierung als Eigenwertproblem, Vierte Mitteilung, 1926 | M. Born, Quantenmechanik der Stoßvorgänge, 1926 | E. Madelung, Quantentheorie in hydrodynamischer Form, 1927 | P. Ehrenfest, Bemerkung über die angenäherte Gültigkeit der klassischen Mechanik innerhalb der Quantenmechanik, 1927 | L. Mandelstam, I. Tamm, The Uncertainty Relation between Energy and Time in Non-relativistic Quantum Mechanics, 1945 | J. Crank, P. Nicolson, A Practical Method for Numerical Evaluation of Solutions of Partial Differential Equations of the Heat-Conduction Type, 1947 | D. Bohm, A Suggested Interpretation of the Quantum Theory in Terms of “Hidden” Variables, 1952 | A. Goldberg, H. M. Schey, J. L. Schwartz, Computer-Generated Motion Pictures of One-Dimensional Quantum-Mechanical Transmission and Reflection Phenomena, 1967 | F. Bloch, Heisenberg and the Early Days of Quantum Mechanics, 1976 | C. Zalka, Simulating Quantum Systems on a Quantum Computer, 1998 | N. Margolus, L. B. Levitin, The Maximum Speed of Dynamical Evolution, 1998 | Halliday, Resnick, Walker, §§38.5, 38.6 | Haroche, Raimond, §2.1
 ---
-Felix Bloch, che nel 1925 era studente a Zurigo, raccontò cinquant’anni più tardi come Erwin Schrödinger avesse esposto in un seminario la tesi di Louis de Broglie, e come Peter Debye avesse osservato che per trattare seriamente un’onda occorre un’equazione. Poche settimane dopo Schrödinger annunciò di averla trovata. Benché il ricordo sia tardivo, e non se ne possa garantire ogni parola, esso indica con esattezza ciò che mancava: le relazioni di de Broglie assegnano a una particella libera una lunghezza d’onda e una frequenza, ma non permettono di stabilire che cosa accada quando la particella è soggetta a una forza.
+Le relazioni di de Broglie associano a una particella libera una lunghezza d’onda e una frequenza. Per descrivere l’evoluzione dell’onda in presenza di una forza occorre specificare anche l’equazione del moto. Secondo il racconto di Felix Bloch, nel 1925 studente a Zurigo, Peter Debye sollevò la questione durante un seminario in cui Erwin Schrödinger esponeva la tesi di de Broglie. Poche settimane dopo, sempre secondo la testimonianza che Bloch rese a cinquant’anni di distanza, Schrödinger annunciò di avere trovato l’equazione.
 
 L’equazione che comprende il tempo comparve nella quarta comunicazione, completata nel giugno del 1926. Schrödinger vi giunse per gradi, partendo da un’equazione reale del quarto ordine nelle coordinate, e adottò infine una forma più semplice, che richiede però l’unità immaginaria. Questa lezione segue una via più breve, ne enuncia le ipotesi e ne deduce le conseguenze generali, prima di ogni soluzione particolare.
 
-## La costruzione {#costruzione}
+## Dalle onde piane all’equazione di Schrödinger {#costruzione}
 
 Un’onda che descriva una particella libera con quantità di moto $p$ ed energia $E$ ha, secondo le relazioni $p = \hbar k$ ed $E = \hbar\omega$, la forma
 
@@ -27,10 +27,10 @@ Il passaggio dalla (2) alla (3) è un’ipotesi, resa plausibile dal fatto che d
 A differenza dell’equazione delle onde su una corda, essa è del primo ordine nel tempo, e di conseguenza la sola funzione $\psi$ all’istante iniziale determina tutto il seguito: essa è lo stato, nel senso definito all’inizio di questo libro. Da ciò dipende anche la presenza dell’unità immaginaria, poiché con un coefficiente reale la (2) sarebbe l’equazione che descrive la diffusione del calore, le cui soluzioni si smorzano, mentre con un coefficiente immaginario esse oscillano senza attenuarsi.
 
 ```figura nome=elica
-La funzione d’onda come curva nello spazio: la parte reale è in verticale, quella immaginaria in orizzontale. In ambra la densità di probabilità.
+Nella rappresentazione spaziale della funzione d’onda le componenti verticale e orizzontale corrispondono rispettivamente alla parte reale e a quella immaginaria, mentre la curva in ambra descrive la densità di probabilità.
 ```
 
-## La forma generale {#generale}
+## L’equazione in presenza di un potenziale {#generale}
 
 Il secondo membro della (3) si ottiene dalla funzione di Hamilton $p^2/2m + V(x)$ sostituendo la quantità di moto con l’operatore $P = -i\hbar\,d/dx$ della lezione 6 di Algebra. Indicando con $H$ l’operatore risultante si ha
 
@@ -46,7 +46,7 @@ Sommando e sottraendo le due equazioni si trova che $\psi_0 + \psi_1$ e $\psi_0 
 
 $$\psi_0(t) = \cos\frac{Jt}{\hbar}, \quad \psi_1(t) = i\,\sin\frac{Jt}{\hbar}.$$
 
-La probabilità passa da una posizione all’altra e ritorna, con regolarità. La porta `rx` del laboratorio realizza la stessa evoluzione su un qubit, con un angolo uguale a $-2Jt/\hbar$. Il programma si arresta quando $Jt/\hbar$ è un sesto di $\pi$.
+La probabilità di occupazione delle due posizioni oscilla periodicamente. Per riprodurre la stessa evoluzione su un qubit si applica la porta `rx` con un angolo pari a $-2Jt/\hbar$, scegliendo come istante finale della simulazione quello in cui $Jt/\hbar$ vale un sesto di $\pi$.
 
 ```esempio vista=spheres
 // Segue per un tempo fissato una particella che può trovarsi in due posizioni.
@@ -76,7 +76,7 @@ $$\frac{\partial\rho}{\partial t} + \frac{\partial j}{\partial x} = 0, \quad j =
 Se si integra fra $x_1$ e $x_2$ la (8), nella quale $j$ si chiama **corrente di probabilità**, si vede che la probabilità contenuta nell’intervallo aumenta di quanto entra da un estremo e diminuisce di quanto esce dall’altro. La probabilità si sposta quindi con continuità, come la massa in un fluido, e non può scomparire in un luogo e ricomparire in uno lontano. Per l’onda (1) la corrente è $p/m$ volte la densità, il prodotto della densità per la velocità, mentre per una funzione reale è nulla.
 
 ```figura nome=corrente
-La densità di probabilità e la corrente nella sovrapposizione dei due livelli inferiori di una particella fra due pareti.
+La sovrapposizione dei due livelli più bassi di una particella confinata fra due pareti dà luogo a una densità di probabilità e a una corrente variabili nel tempo.
 ```
 
 ## Gli stati stazionari {#stazionari}
@@ -106,10 +106,10 @@ $$\frac{d\langle X\rangle}{dt} = \frac{\langle P\rangle}{m}, \quad \frac{d\langl
 Il risultato fu pubblicato da Paul Ehrenfest nel 1927 in una nota di due pagine e mezzo. Le due equazioni hanno la stessa forma di quelle di Hamilton, con la differenza che nella seconda compare la media della forza, in luogo della forza calcolata nella posizione media. Le due quantità coincidono se $V'$ è una funzione lineare di $x$, vale a dire per la particella libera, per una forza uniforme e per l’oscillatore armonico. In questi tre casi il centro dell’onda segue esattamente la legge classica. Negli altri la segue con buona approssimazione finché l’onda è molto più stretta della distanza su cui la forza varia.
 
 ```figura nome=caduta
-Un pacchetto d’onda soggetto a una forza uniforme. La sfera segue la legge classica del moto uniformemente accelerato.
+Il moto del pacchetto d’onda soggetto a una forza uniforme si confronta con quello della sfera, che segue la legge classica del moto uniformemente accelerato.
 ```
 
-## L’equazione mancante {#limite}
+## Il limite classico dell’equazione di Schrödinger {#limite}
 
 La tabella della lezione precedente si può ora completare, e si può verificare in quale senso la meccanica classica sia contenuta nella (3). Si scriva la funzione d’onda mediante il modulo e la fase, $\psi = \sqrt{\rho}\,e^{iS/\hbar}$. Separando la parte reale e quella immaginaria della (3) si ottengono due equazioni. Una è la (8), con una corrente uguale a $\rho$ moltiplicata per la velocità $\frac{1}{m}\,\partial S/\partial x$. L’altra è
 
@@ -117,7 +117,7 @@ $$\frac{\partial S}{\partial t} + \frac{1}{2m}\left(\frac{\partial S}{\partial x
 
 Senza l’ultimo termine sarebbe l’equazione di Hamilton e Jacobi, e la fase $S$ la funzione caratteristica di Hamilton. Il termine aggiuntivo è trascurabile dove il modulo varia lentamente rispetto alla lunghezza d’onda, e diventa essenziale dove l’onda ha un nodo, un bordo netto o frange di interferenza. Erwin Madelung propose la riscrittura nell’autunno del 1926, interpretandola come il moto di un fluido; David Bohm la riprese nel 1952, considerando l’ultimo termine un potenziale che agisce su una particella dotata di traiettoria. La lettura di Bohm è stata discussa nella nona lezione della parte storica; le previsioni restano, per entrambe, quelle della (3).
 
-## Il corrispettivo classico {#classico}
+## Integrazione numerica e conservazione della norma {#classico}
 
 Per integrare la (4) con un calcolatore si divide il tempo in passi di durata $h$. Il procedimento più immediato, che calcola il nuovo stato aggiungendo al vecchio la derivata moltiplicata per $h$, aumenta la lunghezza del vettore a ogni passo, e fallisce per la stessa ragione per cui falliva con l’oscillatore classico. La formula che John Crank e Phyllis Nicolson proposero nel 1947 per l’equazione del calore usa la media dello stato all’inizio e alla fine del passo:
 
@@ -149,7 +149,7 @@ $$j = \frac{\hbar k}{m}\left(1 - |r|^2\right).$$
 La corrente è la stessa in ogni posizione, come richiede la (8) per uno stato stazionario, nel quale la densità è costante nel tempo. Il primo termine è la corrente dell’onda incidente, il secondo quella dell’onda riflessa cambiata di segno. Il quadrato $|r|^2$ è dunque la probabilità che la particella venga riflessa. Se $|r| = 1$ la corrente è nulla e la densità si annulla in punti equidistanti: l’onda è stazionaria, come quella di una corda davanti a un estremo fisso.
 ```
 
-## Problema: Un passo unitario {#passo}
+## Problema: Unitarietà dello schema di integrazione {#passo}
 
 Si dimostri che il metodo della (14) conserva la lunghezza dello stato, e che il metodo che pone $\ket{\psi'} = (I - ihH/\hbar)\ket{\psi}$ la aumenta sempre, a meno che lo stato abbia energia nulla.
 
@@ -165,7 +165,7 @@ La fase del rapporto è $-2\,\text{arctan}\,\alpha$, mentre quella esatta è $-E
 Con il secondo metodo la coordinata viene moltiplicata per $1 - 2i\alpha$, il cui modulo è $\sqrt{1 + 4\alpha^2}$, maggiore di 1 se $E$ è diverso da zero. Dopo $N$ passi la lunghezza è cresciuta di un fattore $(1 + 4\alpha^2)^{N/2}$, e le componenti con energia più alta crescono più rapidamente delle altre. Su una griglia fitta l’energia cinetica massima è molto grande, e l’errore diventa visibile dopo pochi passi.
 ```
 
-## Problema: La velocità massima di un cambiamento {#velocita}
+## Problema: Tempo minimo di evoluzione verso uno stato ortogonale {#velocita}
 
 Un sistema si trova nella sovrapposizione con uguali ampiezze di due livelli di energia $E_1$ ed $E_2$. Si calcoli dopo quanto tempo raggiunge uno stato ortogonale a quello iniziale. Si esprima il risultato mediante lo scarto quadratico medio dell’energia, e se ne valuti la conseguenza per un calcolatore.
 

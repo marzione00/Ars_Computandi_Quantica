@@ -1,10 +1,10 @@
 ---
 titolo: I numeri complessi
-obiettivo: Definire i numeri complessi, interpretarne il prodotto come una rotazione e spiegare quale funzione essi svolgano nella descrizione delle onde e delle ampiezze.
+obiettivo: Interpretare geometricamente il prodotto di numeri complessi e descrivere il ruolo del modulo e della fase nella sovrapposizione di onde.
 simbolo: rotazione
 fonti: R. Bombelli, L’Algebra, 1572 | L. Euler, Introductio in analysin infinitorum, 1748 | C. Wessel, Om Directionens analytiske Betegning, 1799 | J.-R. Argand, Essai sur une manière de représenter les quantités imaginaires dans les constructions géométriques, 1806 | W. R. Hamilton, Theory of Conjugate Functions, or Algebraic Couples, 1837 | C. P. Steinmetz, Complex Quantities and Their Use in Electrical Engineering, 1893 | E. Bernstein, U. Vazirani, Quantum Complexity Theory, 1997 | D. Aharonov, A Simple Proof that Toffoli and Hadamard are Quantum Universal, 2003 | M.-O. Renou e altri, Quantum Theory Based on Real Numbers Can Be Experimentally Falsified, 2021 | M.-C. Chen e altri, Ruling Out Real-Valued Standard Formalism of Quantum Theory, 2022 | Lay, app. B, §5.5
 ---
-I numeri complessi entrarono nella matematica attraverso le equazioni di terzo grado, in un caso nel quale il risultato cercato era un numero ordinario. La formula risolutiva pubblicata da Gerolamo Cardano nel 1545 richiede talvolta di estrarre la radice quadrata di un numero negativo, sebbene l’equazione abbia soluzioni reali, e nel 1572 Rafael Bombelli mostrò che si può proseguire il calcolo, a condizione di stabilire regole per operare con quelle radici, le quali furono tuttavia considerate per oltre due secoli un artificio. L’interpretazione geometrica, trovata da Caspar Wessel nel 1797 e, indipendentemente, da Jean-Robert Argand nel 1806, fu accolta soltanto dopo che Carl Friedrich Gauss la ebbe esposta nel 1831; due anni più tardi William Rowan Hamilton propose di definire i numeri complessi come coppie di numeri reali, eliminando ogni riferimento a quantità impossibili.
+Nella formula risolutiva delle equazioni di terzo grado pubblicata da Gerolamo Cardano nel 1545 compaiono, in alcuni casi, radici quadrate di numeri negativi anche quando tutte le soluzioni sono reali. Nel 1572 Rafael Bombelli mostrò come proseguire il calcolo stabilendo regole precise per operare con queste radici, che per oltre due secoli furono tuttavia considerate un artificio algebrico. L’interpretazione geometrica proposta da Caspar Wessel nel 1797 e, indipendentemente, da Jean-Robert Argand nel 1806 si diffuse dopo l’esposizione di Carl Friedrich Gauss del 1831. Due anni più tardi William Rowan Hamilton definì i numeri complessi come coppie di numeri reali.
 
 In meccanica quantistica le ampiezze sono numeri complessi, e il lettore ne ha già incontrato l’effetto nelle figure di interferenza della parte storica. Questa lezione ne espone l’algebra, ne ricava il legame con le oscillazioni e discute, nella parte finale, se la teoria potrebbe farne a meno.
 
@@ -38,7 +38,7 @@ $$|z| = \sqrt{a^2 + b^2}.$$
 
 Se $z$ è diverso da zero il suo inverso è $z^*/|z|^2$, e la divisione è quindi sempre possibile. Il coniugato di un prodotto è uguale al prodotto dei coniugati, e ne segue che $|zw| = |z|\,|w|$. Per quattro numeri interi questa uguaglianza afferma che il prodotto di due somme di due quadrati è ancora una somma di due quadrati, proprietà che era nota agli aritmetici molto tempo prima della definizione dei numeri complessi.
 
-## Il piano e le rotazioni {#piano}
+## Rappresentazione geometrica e rotazioni {#piano}
 
 Alla coppia $(a, b)$ corrisponde un punto del piano, oppure la freccia che congiunge l’origine a quel punto. La somma è allora la composizione delle frecce secondo la regola del parallelogramma. Per interpretare il prodotto conviene descrivere la freccia mediante la sua lunghezza $r = |z|$ e l’angolo $\theta$ che essa forma con l’asse reale, chiamato **argomento** o **fase**:
 
@@ -51,10 +51,10 @@ $$zw = rs\,\left[(\cos\theta\cos\varphi - \sin\theta\sin\varphi) + i\,(\sin\thet
 e le due parentesi sono le espressioni del coseno e del seno di $\theta + \varphi$, sicché in un prodotto i moduli si moltiplicano e le fasi si sommano. La moltiplicazione per un numero di modulo 1 ruota quindi ogni freccia di un angolo fissato senza modificarne la lunghezza, e in particolare $i$ corrisponde a un quarto di giro. La relazione $i^2 = -1$ esprime il fatto che due quarti di giro consecutivi rovesciano la freccia.
 
 ```figura nome=giro
-Il prodotto di due numeri complessi. Il primo ha modulo 0,9 e fase 35°, il secondo modulo 1,2 e fase 70°.
+Nel prodotto di due numeri complessi di moduli 0,9 e 1,2 e di fasi 35° e 70°, i moduli si moltiplicano e le fasi si sommano.
 ```
 
-## L’esponenziale {#esponenziale}
+## L’esponenziale complesso {#esponenziale}
 
 La somma delle fasi in un prodotto ricorda la somma degli esponenti nel prodotto di due potenze, e la somiglianza ha una ragione precisa, che si riconosce considerando la funzione $f(\theta) = \cos\theta + i\sin\theta$. Derivando si ottiene
 
@@ -75,7 +75,7 @@ con le quali le identità trigonometriche si riducono a prodotti di potenze. Ele
 Se la fase cresce uniformemente nel tempo, $\theta = \omega t$, il numero $Ae^{i\omega t}$ percorre una circonferenza di raggio $|A|$, e la sua parte reale compie un’oscillazione. La grandezza $\omega$ è la **pulsazione**, e il periodo è $2\pi/\omega$. Una scrittura siffatta offre un vantaggio di calcolo, perché derivare rispetto al tempo equivale a moltiplicare per $i\omega$; le equazioni differenziali delle oscillazioni si trasformano così in equazioni algebriche. Charles Proteus Steinmetz introdusse nel 1893 il metodo nello studio delle correnti alternate, dove è tuttora in uso.
 
 ```figura nome=ombra
-Un numero complesso di modulo costante che ruota e la sua parte reale, tracciata al crescere del tempo.
+Mentre un numero complesso di modulo costante ruota nel piano, la sua proiezione sull’asse reale descrive un’oscillazione sinusoidale.
 ```
 
 Quando si sommano due oscillazioni con la stessa pulsazione il fattore $e^{i\omega t}$ si raccoglie, e il risultato dipende soltanto dalla somma delle **ampiezze complesse**. Siano $1$ ed $e^{i\varphi}$ le ampiezze di due onde uguali che giungono nello stesso punto con una differenza di fase $\varphi$. Il quadrato del modulo della somma è
@@ -97,7 +97,7 @@ $$\sum_{j=0}^{n-1} \omega^{jk} = 0,$$
 mentre la somma vale $n$ se $k$ è un multiplo di $n$, poiché in tal caso tutti gli addendi sono uguali a 1. Per dimostrare la (13) si osservi che la somma $S$ soddisfa $\omega^k S = S$, perché la moltiplicazione porta ciascun addendo nel successivo e l’ultimo nel primo; essendo $\omega^k$ diverso da 1, deve essere $S = 0$.
 
 ```figura nome=radici
-Le otto radici ottave dell’unità, elevate a una potenza e sommate una dopo l’altra. La scala della somma varia da un momento all’altro.
+La somma parziale delle otto radici ottave dell’unità elevate alla stessa potenza è rappresentata con una scala che varia nel corso del calcolo.
 ```
 
 ## Le fasi di un qubit {#fasi}
@@ -123,7 +123,7 @@ h q;
 
 Dopo la seconda porta H l’ampiezza dello stato 0 è $(1 + e^{i\varphi})/2$, e la sua probabilità è un quarto della (11), cioè $(1 + \cos\varphi)/2$. Per $\varphi = \pi/3$ il coseno vale $1/2$, e si ottengono le frazioni indicate.
 
-## La necessità dei numeri complessi {#necessari}
+## Il ruolo dei numeri complessi nella teoria quantistica {#necessari}
 
 Nella fisica classica l’uso dei numeri complessi è una comodità, poiché alla fine del calcolo si considera la sola parte reale. Erwin Schrödinger avrebbe voluto che la situazione restasse la stessa: in una lettera a Hendrik Lorentz del 6 giugno 1926 definì sgradevole la presenza dei numeri complessi nella propria equazione, e si disse convinto che la funzione d’onda fosse in fondo una funzione reale.
 
@@ -135,7 +135,7 @@ che agisce sul piano come la moltiplicazione per quel numero. Una matrice unitar
 
 Nel 2021 Marc-Olivier Renou e i suoi collaboratori hanno posto la questione in una forma più precisa. Si supponga che gli spazi degli stati siano reali e che due sistemi preparati indipendentemente si compongano, come nella teoria ordinaria, mediante il prodotto tensoriale. Esiste allora un esperimento con due sorgenti indipendenti e tre osservatori per il quale la teoria reale prevede correlazioni inferiori a quelle della teoria complessa, qualunque sia la dimensione degli spazi. Due gruppi hanno eseguito la prova nel 2022 e hanno trovato valori incompatibili con la teoria reale. Il risultato non contraddice il precedente, perché il qubit aggiuntivo del circuito reale è condiviso da tutte le parti, e un elemento condiviso è precisamente ciò che l’ipotesi di indipendenza delle sorgenti esclude. La conclusione riguarda pertanto una teoria reale con una determinata regola di composizione, e chi volesse conservare i numeri reali dovrebbe modificare quella regola.
 
-## Il corrispettivo classico {#classico}
+## Rappresentazione e costo delle operazioni sui numeri complessi {#classico}
 
 Un calcolatore classico rappresenta un numero complesso con due numeri reali in virgola mobile, e la (4) richiede quattro prodotti e due somme. I prodotti si possono ridurre a tre, calcolando $ac$, $bd$ e $(a + b)(c + d)$: la parte reale è la differenza dei primi due, e quella immaginaria si ottiene sottraendoli entrambi dal terzo. L’idea di scambiare una moltiplicazione con alcune somme è la stessa che nel 1960 condusse Anatolij Karacuba a moltiplicare due interi di $n$ cifre con un numero di operazioni proporzionale a $n^{1{,}585}$, invece che a $n^2$.
 
@@ -163,7 +163,7 @@ $$x = 4, \quad x = -2 - \sqrt{3}, \quad x = -2 + \sqrt{3}.$$
 Per controllo si divida il polinomio $x^3 - 15x - 4$ per $x - 4$: il quoziente è $x^2 + 4x + 1$, le cui radici sono appunto $-2 \pm \sqrt{3}$.
 ```
 
-## Problema: Molte fenditure {#fenditure}
+## Problema: Interferenza prodotta da un reticolo di fenditure {#fenditure}
 
 Uno schermo opaco ha $N$ fenditure ugualmente distanziate, e le onde che ne provengono giungono in un punto lontano con ampiezze uguali e con fasi $0, \varphi, 2\varphi, \ldots, (N - 1)\varphi$. Si calcoli l’intensità, prendendo come unità quella di una sola fenditura, e si determinino i valori di $\varphi$ per i quali essa è massima e quelli per i quali si annulla.
 
@@ -187,7 +187,7 @@ Quando $\varphi$ è un multiplo di $2\pi$ tutti gli addendi valgono 1 e $I = N^2
 Il primo zero si trova a $\varphi = 2\pi/N$, cosicché il massimo diventa più stretto al crescere di $N$, mentre la sua altezza cresce come $N^2$. La trasformata di Fourier quantistica si comporta nello stesso modo, e la stima della fase deve a questo fatto la propria precisione.
 ```
 
-## Problema: Eliminare i numeri complessi {#eliminare}
+## Problema: Rappresentazione reale dell’aritmetica complessa {#eliminare}
 
 Si dimostri che la corrispondenza fra $a + ib$ e la matrice reale con righe $(a, -b)$ e $(b, a)$ conserva le somme, i prodotti e la coniugazione, e che, applicata a ogni elemento di una matrice unitaria di ordine $n$, produce una matrice ortogonale di ordine $2n$.
 

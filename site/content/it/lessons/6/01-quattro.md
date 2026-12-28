@@ -1,11 +1,11 @@
 ---
 titolo: La ricerca senza struttura
-obiettivo: Descrivere l’algoritmo di Grover e seguirlo su quattro possibilità.
+obiettivo: Descrivere l’azione dell’oracolo e del diffusore nell’algoritmo di Grover per un insieme di quattro elementi.
 simbolo: ago
 slide: 61
 fonti: L. K. Grover, A Fast Quantum Mechanical Algorithm for Database Search, 1996 | L. K. Grover, Quantum Mechanics Helps in Searching for a Needle in a Haystack, 1997 | Mermin, §§4.2, 4.5
 ---
-Gli algoritmi di Simon e di Shor devono la propria efficacia a una regolarità della funzione esaminata. Nel 1996 Lov Grover, anch’egli ricercatore dei Bell Laboratories, pose la questione opposta: quale vantaggio si possa ottenere quando nulla è noto della funzione, se non che assume il valore 1 in uno o in pochi punti. La risposta fu un algoritmo che trova uno di questi punti con un numero di interrogazioni proporzionale alla radice quadrata di quello delle possibilità. Il vantaggio è più modesto di quello esponenziale, ma il campo di applicazione è molto più esteso, giacché quasi ogni problema di ricerca si può ricondurre a questa forma.
+Nel 1996 Lov Grover, ricercatore ai Bell Laboratories, studiò il costo della ricerca di un elemento che soddisfi una condizione assegnata in un insieme privo di un ordinamento utile alla ricerca. Quando la soluzione è unica, l’algoritmo di Grover la individua con alta probabilità mediante un numero di interrogazioni proporzionale alla radice quadrata della cardinalità dell’insieme. L’ampiezza del campo di applicazione dipende dalle poche ipotesi richieste sulla funzione che verifica la condizione.
 
 ## Il problema e il suo costo classico {#problema}
 
@@ -13,7 +13,7 @@ Sia $f$ una funzione che associa un bit a ciascuno di $N$ elementi, e siano **so
 
 Il titolo dell’articolo originale fa riferimento alla ricerca in un archivio, ma il paragone va inteso con cautela. L’oracolo è un circuito capace di riconoscere una soluzione quando gli viene presentata, per esempio di verificare se una chiave decifra correttamente un messaggio o se un’assegnazione soddisfa una formula. Per un elenco di dati privo di regole il circuito dovrebbe contenere l’elenco stesso, e la sua costruzione avrebbe un costo proporzionale a $N$, sufficiente ad annullare il beneficio.
 
-## Le due operazioni {#operazioni}
+## Oracolo di fase e diffusore {#operazioni}
 
 L’algoritmo parte dalla sovrapposizione uniforme, nella quale tutte le ampiezze valgono $1/\sqrt{N}$, e ripete due operazioni.
 
@@ -28,10 +28,10 @@ $$a_x \mapsto 2\bar{a} - a_x.$$
 L’oracolo rende negativa l’ampiezza della soluzione e lascia la media di poco inferiore alle ampiezze restanti. La riflessione che segue riporta queste ultime quasi al valore precedente e trasferisce alla soluzione circa il doppio della media, facendone aumentare il modulo.
 
 ```figura nome=media
-Due iterazioni dell’algoritmo su otto elementi, con soluzione 101. Le colonne rivolte verso il basso rappresentano ampiezze negative, la linea rossa la media.
+Nelle prime due iterazioni su otto elementi con soluzione 101, la linea rossa indica la media delle ampiezze e le colonne rivolte verso il basso ne rappresentano i valori negativi.
 ```
 
-## Quattro elementi {#quattro}
+## Ricerca in un insieme di quattro elementi {#quattro}
 
 Con $N = 4$ il calcolo si completa in una sola iterazione. Le ampiezze iniziali valgono 1/2; dopo l’oracolo quella della soluzione è $-1/2$, e la media
 
@@ -109,7 +109,7 @@ c = measure q;
 01 1
 ```
 
-## Il corrispettivo classico {#classico}
+## Il costo della ricerca esaustiva {#classico}
 
 La ricerca esaustiva è il procedimento più generale dell’informatica, e il termine di confronto di tutti gli altri. Un algoritmo probabilistico che estragga elementi a caso ha a ogni passo una probabilità di successo $1/N$, e dopo $k$ passi una probabilità prossima a $k/N$, che cresce linearmente con il numero dei tentativi. L’algoritmo di Grover accresce a ogni passo, di una quantità quasi costante, l’**ampiezza** della soluzione, che dopo $k$ passi è dell’ordine di $2k/\sqrt{N}$; la probabilità, che ne è il quadrato, cresce come $4k^2/N$. Il vantaggio quadratico deriva dunque dalla regola di Born, perché a crescere in proporzione al numero dei passi è l’ampiezza, della quale la probabilità è il quadrato.
 

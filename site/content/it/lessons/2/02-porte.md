@@ -5,7 +5,7 @@ simbolo: matrice
 slide: 354
 fonti: A. Cayley, A Memoir on the Theory of Matrices, 1858 | M. H. Stone, Linear Transformations in Hilbert Space, 1930 | M. H. Stone, On One-Parameter Unitary Groups in Hilbert Space, 1932 | J. von Neumann, Mathematische Grundlagen der Quantenmechanik, 1932 | Mermin, §§1.3, 1.6
 ---
-Quando Heisenberg presentò nel 1925 le proprie regole di moltiplicazione, fu Born a riconoscervi il prodotto fra matrici, un argomento che Arthur Cayley aveva sistemato nel 1858 e che pochi fisici conoscevano. Le matrici divennero in seguito lo strumento ordinario per descrivere le trasformazioni degli stati. Questa lezione stabilisce quali matrici corrispondano a trasformazioni fisicamente possibili e in che modo si compongano.
+La successione di due porte quantistiche corrisponde al prodotto delle matrici che ne rappresentano l’azione sugli stati. Questa regola di composizione, studiata da Arthur Cayley nel 1858, fu riconosciuta da Max Born nelle relazioni che Heisenberg introdusse nel 1925. Per caratterizzare le matrici che rappresentano porte quantistiche occorre imporre che l’evoluzione conservi la norma di ogni vettore di stato.
 
 ## La linearità {#linearita}
 
@@ -14,7 +14,7 @@ L’evoluzione di uno stato quantistico è **lineare**: se una trasformazione $U
 $$H = \frac{1}{\sqrt{2}} \pmatrix{1 & 1 \\ 1 & -1}.$$
 
 ```figura nome=prodotto
-La porta H applicata a quattro stati. Ogni colonna della matrice è moltiplicata per l’ampiezza corrispondente, e ogni riga viene sommata.
+Per ciascuno dei quattro stati, l’azione della porta H si ottiene moltiplicando le colonne della matrice per le rispettive ampiezze e sommando i contributi di ogni riga.
 ```
 
 ## L’unitarietà {#unitarieta}
@@ -89,7 +89,7 @@ c[0] = measure b;
 10 1
 ```
 
-## Il corrispettivo classico {#classico}
+## Matrici stocastiche e matrici unitarie {#classico}
 
 La trasformazione elementare di una macchina probabilistica è una matrice stocastica, con elementi non negativi e colonne di somma 1. Il confronto con le matrici unitarie si può condurre sotto due aspetti.
 

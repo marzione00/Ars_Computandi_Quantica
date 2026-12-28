@@ -31,7 +31,7 @@ export function held(terms, count) {
   return sum(squares.slice(0, count)) / sum(squares);
 }
 
-export const title = it`Un’immagine con pochi termini`;
+export const title = it`Approssimazione di un’immagine a rango ridotto`;
 export function mount(host) {
   const set = { name: 'disco', count: 3 };
   let [matrix, terms] = [[], []];

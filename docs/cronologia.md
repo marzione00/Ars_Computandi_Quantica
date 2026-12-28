@@ -2,6 +2,12 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 1.9.6
+
+La revisione dell’edizione italiana riguarda i titoli delle lezioni e dei paragrafi, gli obiettivi, la prosa espositiva, le consegne e le didascalie. I paragrafi di confronto con l’informatica classica indicano ora nell’indice il metodo o il risultato discusso. Restano invariati gli indirizzi delle sezioni, le formule e i programmi.
+
+La pagina iniziale, la guida del laboratorio, la bibliografia e i crediti adottano la stessa terminologia delle lezioni. La [guida di stile](stile.md) esplicita i criteri per la stesura dei titoli e per la revisione dei periodi.
+
 ## 1.9.5
 
 Il laboratorio decide una sola volta quale ramo di un blocco condizionale eseguire, anche quando una misura modifica i bit di controllo. Le porte inverse S e T hanno la stessa descrizione in tutte le viste. Nei circuiti lunghi il motore conserva gli stati a intervalli regolari e ricostruisce i passi intermedi su richiesta. La scheda Ampiezze privilegia gli stati finali più probabili e segnala la probabilità esclusa. Prima di sostituire un programma modificato, il laboratorio permette di conservare il lavoro. La pagina iniziale indica quando la copia senza rete è pronta.

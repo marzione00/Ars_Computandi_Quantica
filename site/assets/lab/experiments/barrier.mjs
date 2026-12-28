@@ -28,7 +28,7 @@ export function small(value) {
 const [W, H, LOW] = [800, 270, 210];
 const REACH = 5; // nanometres on each side
 const [LEAST, MOST, FLOOR] = [0.02, 2, -8]; // energies, and the lowest power of ten of the second diagram
-export const title = it`Un elettrone contro una barriera`;
+export const title = it`Trasmissione attraverso una barriera di potenziale`;
 export function mount(host) {
   const set = { energy: 0.5, thick: 0.5, count: 1 };
   const across = x => ((x + REACH) / (2 * REACH)) * W;
@@ -101,7 +101,7 @@ export function mount(host) {
     el(
       'p',
       {},
-      it`Il primo diagramma mostra la densità dello stato stazionario, con l’elettrone che proviene da sinistra, e il potenziale in ambra; la barriera è alta un elettronvolt. Il secondo mostra la trasmissione per tutte le energie fino a due elettronvolt, in scala logaritmica: ogni linea orizzontale vale un centesimo della precedente.`,
+      it`Per un elettrone incidente da sinistra, il primo grafico confronta la densità di probabilità dello stato stazionario con il profilo della barriera di potenziale, alta un elettronvolt e indicata in ambra. Il secondo riporta il coefficiente di trasmissione per energie fino a due elettronvolt. Sulla scala logaritmica, a ogni intervallo verso il basso corrisponde una riduzione di un fattore cento.`,
     ),
     svg(
       'svg',

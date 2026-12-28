@@ -1,14 +1,14 @@
 ---
 titolo: I postulati
-obiettivo: Riunire le ipotesi della teoria in sei enunciati, distinguere quelle indipendenti da quelle che si possono dedurre e valutare che cosa accadrebbe modificandole.
+obiettivo: Formulare i sei postulati della teoria, esaminarne l’indipendenza e discutere le conseguenze di alcune modifiche alle leggi di evoluzione e di misura.
 simbolo: misura
 fonti: M. Born, Zur Quantenmechanik der Stoßvorgänge, 1926 | P. A. M. Dirac, The Principles of Quantum Mechanics, 1930 | J. von Neumann, Mathematische Grundlagen der Quantenmechanik, 1932 | M. A. Naimark, Spectral Functions of a Symmetric Operator, 1940 | G. Lüders, Über die Zustandsänderung durch den Meßprozeß, 1951 | A. M. Gleason, Measures on the Closed Subspaces of a Hilbert Space, 1957 | B. Misra, E. C. G. Sudarshan, The Zeno’s Paradox in Quantum Theory, 1977 | I. D. Ivanovic, How to Differentiate between Non-Orthogonal States, 1987 | W. M. Itano, D. J. Heinzen, J. J. Bollinger, D. J. Wineland, Quantum Zeno Effect, 1990 | D. S. Abrams, S. Lloyd, Nonlinear Quantum Mechanics Implies Polynomial-Time Solution for NP-Complete and #P Problems, 1998 | S. Aaronson, Is Quantum Mechanics an Island in Theoryspace?, 2004 | S. Aaronson, Quantum Computing, Postselection, and Probabilistic Polynomial-Time, 2005 | Haroche, Raimond, §2.1
 ---
-Le lezioni precedenti hanno introdotto le ipotesi della teoria una alla volta, quando un problema le richiedeva. A raccoglierle in un sistema furono Paul Dirac nel 1930 e John von Neumann nel 1932, il primo con l’intento di fornire ai fisici un formalismo unitario, il secondo con quello di darne una forma matematica ineccepibile. L’esposizione che segue è quella oggi consueta, che accoglie una correzione del 1951 e si limita ai sistemi con un numero finito di stati distinguibili.
+Paul Dirac nel 1930 e John von Neumann nel 1932 organizzarono in forma assiomatica le ipotesi che si erano affermate nello studio dei singoli problemi della meccanica quantistica. Dirac cercava soprattutto un linguaggio comune alle diverse formulazioni della teoria, mentre von Neumann ne studiava i fondamenti matematici. La formulazione adottata qui incorpora una modifica del 1951 e si limita ai sistemi con un numero finito di stati perfettamente distinguibili.
 
-La parte storica ha discusso che cosa questi enunciati significhino e se descrivano la realtà o la nostra conoscenza. Qui se ne esamina la struttura: quali siano indipendenti, quali seguano dagli altri, e perché una modifica in apparenza modesta avrebbe conseguenze estreme, fra le quali alcune che riguardano direttamente la teoria della computazione.
+La distinzione fra postulati indipendenti e conseguenze deducibili dagli altri enunciati consente di precisare quali ipotesi siano necessarie per descrivere l’interferenza e quali vincoli esse impongano ai modelli di calcolo.
 
-## Gli enunciati {#enunciati}
+## I postulati della meccanica quantistica {#enunciati}
 
 **1. Stati.** A un sistema corrisponde uno spazio vettoriale complesso con prodotto scalare. Uno stato è rappresentato da un vettore $\ket{\psi}$ di lunghezza 1, e due vettori che differiscono per un fattore di modulo 1 rappresentano lo stesso stato.
 
@@ -48,10 +48,10 @@ Gli enunciati 1, 2, 5 e 6 hanno un corrispondente classico quasi letterale. Il t
 Il quarto enunciato, nella forma riportata, è dovuto a Gerhart Lüders, e sostituisce quello, differente, di von Neumann, che coincide con la (3) quando ogni autovalore ha un solo autovettore. Se gli autovettori sono più d’uno, von Neumann riteneva che l’apparecchio scegliesse una base del sottospazio e riducesse lo stato a uno dei suoi elementi. Lüders osservò che in tal modo la misura di una grandezza costante, che non fornisce alcuna informazione, altererebbe comunque lo stato, e che la prescrizione corretta consiste nel proiettare sull’intero sottospazio.
 
 ```figura nome=sottospazio
-La misura di una grandezza con due valori in uno spazio di dimensione 3. Un valore corrisponde a un piano, l’altro alla retta verticale.
+Per un’osservabile con due autovalori in uno spazio di dimensione tre, gli autospazi sono rappresentati da un piano e dalla retta a esso perpendicolare.
 ```
 
-Per il calcolo la differenza ha conseguenze pratiche. Si considerino due qubit, ciascuno nello stato $\ket{+}$, e si chieda soltanto se i loro valori siano uguali o diversi. La grandezza ha due valori, a ciascuno dei quali corrisponde un sottospazio di dimensione 2. Se risulta che sono uguali lo stato diventa $(\ket{00} + \ket{11})/\sqrt{2}$, ancora una sovrapposizione, e la risposta non dice quale sia il valore comune.
+Per distinguere una misura di parità dalla misura separata dei singoli qubit si considerino due qubit preparati ciascuno nello stato $\ket{+}$. Ai due valori della parità corrispondono due sottospazi di dimensione 2. Quando la misura segnala che i valori coincidono, il sistema si trova nella sovrapposizione $(\ket{00} + \ket{11})/\sqrt{2}$, dalla quale l’esito della misura di parità non consente di dedurre il valore comune.
 
 Il programma esegue questa misura con l’aiuto di un terzo qubit, e poi verifica con due porte H che la sovrapposizione è rimasta.
 
@@ -99,7 +99,7 @@ Si supponga di sapere soltanto che i risultati di una misura corrispondono a pro
 La somma con i pesi $w_j$ descrive una preparazione incerta, nella quale non si sa quale degli stati sia stato prodotto, ed è stata studiata nella lezione 10 di Algebra. Per una preparazione completa resta la (2). La dimostrazione è lunga e viene omessa; il caso reale di dimensione 3 permette di coglierne il senso. Un proiettore su una retta corrisponde a una direzione, una misura completa a una terna di direzioni perpendicolari, e la condizione sulla somma è il teorema di Pitagora: i quadrati delle proiezioni di un vettore di lunghezza 1 su tre assi perpendicolari hanno sempre somma 1. Il teorema afferma che non vi è altro modo di ottenere lo stesso risultato per tutte le terne.
 
 ```figura nome=terna
-Un vettore fisso e una terna di assi perpendicolari che ruota. Le tre barre sono i quadrati delle proiezioni.
+Al ruotare della terna di assi ortogonali, le tre barre indicano i quadrati delle proiezioni di un vettore fisso sugli assi.
 ```
 
 In dimensione 2 l’enunciato è falso, perché ogni direzione ha una sola perpendicolare, ogni proiettore compare in una sola misura completa, e la seconda condizione è priva di contenuto: si possono fissare le probabilità a piacere su un quarto di circonferenza e completarle altrove. Il teorema mostra dunque quanto pesi l’ipotesi che una probabilità sia indipendente dalle altre domande poste insieme, la stessa che nella parte storica si è chiamata indipendenza dal contesto.
@@ -113,12 +113,12 @@ $$P_n = \left(\cos^2\frac{\pi}{2n}\right)^n \approx 1 - \frac{\pi^2}{4n}.$$
 Tende a 1 al crescere di $n$, cosicché un sistema osservato con frequenza sempre maggiore rimane nello stato iniziale. La ragione è l’andamento quadratico delle probabilità per tempi brevi, che dividendo il tempo in $n$ parti riduce ciascun termine di $n^2$ volte. Una transizione a velocità costante, come quella di un bit classico disturbato dal calore, non risentirebbe delle osservazioni.
 
 ```figura nome=zenone
-La probabilità che un sistema sia rimasto nello stato iniziale, con 1, 2, 4 e 16 misure. In ciascuna si suppone che il risultato sia stato 0.
+La probabilità di permanenza nello stato iniziale si confronta per sequenze di 1, 2, 4 e 16 misure, assumendo che ciascuna abbia dato esito 0.
 ```
 
 Baidyanath Misra e George Sudarshan diedero al fenomeno il nome di Zenone nel 1977. Wayne Itano e i suoi collaboratori lo osservarono nel 1990 con circa cinquemila ioni di berillio, sottoposti a un segnale che li avrebbe trasferiti da un livello a un altro e a un numero di impulsi di luce compreso fra 1 e 64. Le frequenze misurate seguirono la (4), corretta per le imperfezioni dell’apparato.
 
-## Misure più generali {#generali}
+## Misure generalizzate {#generali}
 
 La (1) obbliga il numero dei risultati a non superare la dimensione dello spazio. Nel laboratorio si incontrano misure che ne hanno di più, e il modo di descriverle non richiede nuovi postulati. Si unisce al sistema un qubit ausiliario, si applica una trasformazione unitaria a entrambi e si misura l’ausiliario. Per il sistema ne risultano operatori $M_k$, uno per risultato, con
 
@@ -126,15 +126,15 @@ $$p_k = \bra{\psi}M_k^\dagger M_k\ket{\psi}, \quad \sum_k M_k^\dagger M_k = I,$$
 
 e stati finali proporzionali a $M_k\ket{\psi}$. Viceversa, ogni famiglia di operatori che soddisfi la seconda delle (5) si può realizzare in questo modo, per un teorema che risale a Mark Naimark, del 1940. Il primo esercizio ne dà un’applicazione, nella quale tre risultati su un solo qubit permettono un compito impossibile con due.
 
-## Il corrispettivo classico {#classico}
+## Stati e misure nei modelli probabilistici classici {#classico}
 
 Con gli stessi enunciati, opportunamente modificati, si descrive una macchina probabilistica. Lo stato è una distribuzione, cioè un vettore con componenti non negative di somma 1; l’evoluzione è una matrice stocastica; la lettura produce un valore con la probabilità assegnata, e lo stato successivo è la distribuzione condizionata; due macchine si descrivono con il prodotto delle distribuzioni. Dei sei enunciati cambia in sostanza il primo, poiché a essere conservata è la somma delle componenti e non quella dei loro quadrati.
 
-Scott Aaronson si è chiesto nel 2004 che cosa accadrebbe con altri esponenti. Se si richiede di conservare la somma delle potenze $p$ dei moduli, con $p$ diverso da 1 e da 2, le sole trasformazioni lineari ammesse permutano le componenti e ne cambiano la fase. La teoria che ne risulta non contiene interferenza, e il terzo esercizio lo dimostra in un caso. Anche altre modifiche avrebbero conseguenze difficili da accettare: Daniel Abrams e Seth Lloyd mostrarono nel 1998 che un’evoluzione non lineare, per quanto debole, permetterebbe in quasi tutti i casi di risolvere in tempo polinomiale i problemi NP-completi. Aaronson dimostrò che lo stesso accadrebbe, per una classe ancora più ampia, se la (2) contenesse un esponente diverso da 2, oppure se si potesse scegliere il risultato di una misura invece di affidarlo al caso.
+Nel 2004 Scott Aaronson studiò le trasformazioni lineari ammissibili al variare dell’esponente. Se si richiede di conservare la somma delle potenze $p$ dei moduli, con $p$ diverso da 1 e da 2, le sole trasformazioni lineari ammesse permutano le componenti e ne cambiano la fase. La teoria che ne risulta non contiene interferenza, e il terzo esercizio lo dimostra in un caso. Anche altre modifiche avrebbero conseguenze difficili da accettare: Daniel Abrams e Seth Lloyd mostrarono nel 1998 che un’evoluzione non lineare, per quanto debole, permetterebbe in quasi tutti i casi di risolvere in tempo polinomiale i problemi NP-completi. Aaronson dimostrò che lo stesso accadrebbe, per una classe ancora più ampia, se la (2) contenesse un esponente diverso da 2, oppure se si potesse scegliere il risultato di una misura invece di affidarlo al caso.
 
 Questi risultati non provano che i postulati siano veri, compito che spetta all’esperimento. Mostrano che la classe BQP, che il modulo 4 introdurrà, è legata alla loro forma esatta, e che chi proponga di correggerli deve accettare macchine molto più potenti di quelle che oggi si ritengono possibili.
 
-## Problema: Distinguere senza errori {#senza_errori}
+## Problema: Discriminazione senza errori di stati non ortogonali {#senza_errori}
 
 Un apparecchio produce, con uguale frequenza, uno di due stati reali $\ket{\phi_0}$ e $\ket{\phi_1}$ che formano un angolo $\theta$. Si cerchi una misura che non sbagli mai, e che possa però dichiarare di non sapere. Si calcoli la probabilità di successo e la si confronti con quella di una misura ordinaria.
 
@@ -156,7 +156,7 @@ $$P = \frac{\sin^2\theta}{1 + \cos\theta} = 1 - \cos\theta = 1 - |\braket{\phi_0
 Con una misura ordinaria a due risultati, scelta nella base degli autovettori di uno dei due stati a caso, si ottiene una risposta certa con probabilità $\frac{1}{2}\sin^2\theta$, cioè 0,25 nello stesso esempio. È ciò che accade nella crittografia quantistica, nel modulo 7, quando il ricevente legge una cifra in una base scelta a caso. La misura che sbaglia il meno possibile, ma che talvolta sbaglia, indovina invece con probabilità $\frac{1}{2}(1 + \sin\theta)$, 0,854, secondo la formula dimostrata in un esercizio della lezione 10 di Algebra. Quale delle tre misure sia preferibile dipende dal costo che si attribuisce a un errore e da quello che si attribuisce a una mancata risposta.
 ```
 
-## Problema: Sorvegliare un passaggio {#sorvegliare}
+## Problema: Probabilità di sopravvivenza dopo misure ripetute {#sorvegliare}
 
 Con le ipotesi della (4) si calcoli quante misure occorrono perché il sistema resti nello stato iniziale con probabilità superiore a 0,99. Si calcoli poi la probabilità di trovarlo in $\ket{0}$ al tempo $T$ quando gli esiti intermedi non vengono registrati.
 
@@ -172,7 +172,7 @@ Per $n = 1$ è zero, per $n = 2$ è 1/2, per $n = 16$ è 0,866, e tende a 1 come
 Benché nessuno legga gli esiti intermedi, l’evoluzione è rallentata, perché è sufficiente che il risultato venga registrato da un altro sistema, secondo il processo di decoerenza descritto nella lezione 10 di Algebra.
 ```
 
-## Problema: Conservare un’altra somma {#altra_somma}
+## Problema: Trasformazioni lineari che conservano la norma di ordine quattro {#altra_somma}
 
 Si dimostri che una trasformazione lineare e reale del piano, che conservi la somma delle quarte potenze delle componenti di ogni vettore, può soltanto scambiare le componenti e cambiarne i segni.
 

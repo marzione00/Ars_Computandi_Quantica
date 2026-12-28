@@ -100,7 +100,7 @@ export function mount(host) {
     el(
       'p',
       {},
-      it`La freccia blu è un vettore di lunghezza 1, quella in ambra la sua immagine. La curva riunisce le immagini di tutti i vettori della circonferenza. Si ruoti il vettore finché le due frecce non si trovino sulla stessa retta.`,
+      it`La freccia blu rappresenta un vettore unitario e quella in ambra la sua immagine mediante la matrice. La curva è l’immagine della circonferenza unitaria. Ruotando il vettore fino ad allineare le due frecce si individua una direzione propria.`,
     ),
     svg(
       'svg',

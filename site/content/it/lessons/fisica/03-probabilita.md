@@ -1,10 +1,10 @@
 ---
-titolo: La probabilità come ignoranza
-obiettivo: Comprendere come la fisica classica abbia introdotto la probabilità e quali difficoltà ne siano derivate.
+titolo: Probabilità ed entropia nella meccanica statistica
+obiettivo: Esaminare il ruolo della probabilità nella teoria cinetica e il rapporto fra reversibilità del moto e crescita dell’entropia.
 simbolo: gas
 fonti: J. C. Maxwell, Illustrations of the Dynamical Theory of Gases, 1860 | L. Boltzmann, Weitere Studien über das Wärmegleichgewicht unter Gasmolekülen, 1872 | J. Loschmidt, Über den Zustand des Wärmegleichgewichtes eines Systems von Körpern, 1876 | L. Boltzmann, Über die Beziehung zwischen dem zweiten Hauptsatze der mechanischen Wärmetheorie und der Wahrscheinlichkeitsrechnung, 1877 | E. Zermelo, Ueber einen Satz der Dynamik und die mechanische Wärmetheorie, 1896 | J. W. Gibbs, Elementary Principles in Statistical Mechanics, 1902 | P. e T. Ehrenfest, Über zwei bekannte Einwände gegen das Boltzmannsche H-Theorem, 1907 | L. Szilard, Über die Entropieverminderung in einem thermodynamischen System bei Eingriffen intelligenter Wesen, 1929 | R. Landauer, Irreversibility and Heat Generation in the Computing Process, 1961 | C. H. Bennett, The Thermodynamics of Computation, 1982 | J. Uffink, Boltzmann’s Work in Statistical Physics, Stanford Encyclopedia of Philosophy
 ---
-La probabilità entrò nella fisica molto prima dei quanti, poiché dalla metà dell’Ottocento essa era indispensabile per descrivere i sistemi composti di un gran numero di particelle, e la sua interpretazione aveva suscitato controversie che anticipano, in alcuni punti, quelle della teoria quantistica. L’interpretazione prevalente era quella di Laplace: ogni molecola ha una posizione e una velocità determinate, e la probabilità misura ciò che ignoriamo di esse. La lezione espone il programma che ne risultò, le obiezioni che incontrò e il legame con l’informazione che da una di queste ebbe origine.
+Dalla metà dell’Ottocento la teoria cinetica dei gas descrive il moto di un numero enorme di molecole mediante distribuzioni di probabilità. Secondo l’interpretazione che risale a Laplace, ogni molecola possiede in ciascun istante una posizione e una velocità determinate, delle quali l’osservatore ha soltanto una conoscenza parziale. Le difficoltà che questa concezione incontra nella spiegazione dell’irreversibilità dei processi termici contribuirono a precisare il rapporto fra entropia e informazione.
 
 ## Dalla media alla distribuzione {#distribuzione}
 
@@ -15,12 +15,12 @@ Un esempio elementare mostra perché il numero elevato renda praticabile la teor
 $$W = \frac{n!}{k!\,(n-k)!}.$$
 
 ```figura nome=meta
-La probabilità di ogni ripartizione, calcolata per 10 e per 100 molecole. Ogni colonna raccoglie i valori più vicini alla percentuale indicata.
+Le distribuzioni calcolate per 10 e per 100 molecole raggruppano in ciascuna colonna le ripartizioni più vicine alla percentuale indicata.
 ```
 
 Una descrizione completa delle posizioni è un **microstato**; il solo numero $k$, che è quanto si può osservare dall’esterno, individua un **macrostato**, realizzato da $W$ microstati. Gli scarti dalla metà sono dell’ordine di $\sqrt{n}$, e in proporzione al totale diventano impercettibili quando $n$ è dell’ordine di $10^{23}$. Le leggi della termodinamica, che apparivano esatte, sono in questa prospettiva regolarità statistiche di precisione altissima.
 
-## Il teorema di Boltzmann e due obiezioni {#obiezioni}
+## Il teorema di Boltzmann e le obiezioni di Loschmidt e Zermelo {#obiezioni}
 
 Il secondo principio della termodinamica stabilisce che l’entropia di un sistema isolato non diminuisce. Ludwig Boltzmann cercò di dedurlo dalla meccanica, e nel 1872 dimostrò che una grandezza $H$, calcolata dalla distribuzione delle velocità, può soltanto decrescere per effetto degli urti, fino a raggiungere il minimo in corrispondenza della distribuzione di Maxwell, risultato con il quale l’irreversibilità dei fenomeni termici sembrava ricondotta al moto degli atomi.
 
@@ -33,14 +33,14 @@ $$S = k \ln W,$$
 nella forma che Planck avrebbe scritto nel 1900 e che fu incisa sulla tomba di Boltzmann, il quale non la espresse mai in questi termini. Il passaggio da uno stato ordinato a uno disordinato è allora il passaggio da un macrostato con pochi microstati a uno che ne comprende un numero immensamente maggiore, mentre l’evoluzione opposta, benché possibile, è tanto improbabile da non essere mai osservata.
 
 ```figura nome=urna
-Il modello dell’urna, proposto nel 1907 da Paul e Tatiana Ehrenfest. Le estrazioni sono generate da una successione fissata, e il percorso rosso ripete le stesse mosse in ordine inverso.
+Nel modello delle urne di Paul e Tatiana Ehrenfest (1907), il percorso rosso riproduce in ordine inverso la successione prefissata delle estrazioni.
 ```
 
 Nel modello degli Ehrenfest le due affermazioni si possono verificare insieme. La regola tratta i due versi del tempo allo stesso modo, il ritorno allo stato iniziale è certo in linea di principio, con quaranta palline avviene in media una volta ogni $2^{40}$ estrazioni, circa mille miliardi, e ciononostante chi osservi il sistema vede un avvicinamento all’equilibrio.
 
 La difficoltà non è però eliminata, perché il ragionamento statistico, applicato al passato, conduce alla conclusione che anche ieri l’entropia fosse con ogni probabilità maggiore di oggi, in contrasto con ciò che ricordiamo. Per ottenere l’asimmetria osservata occorre aggiungere un’ipotesi sulle condizioni iniziali, vale a dire che l’universo si trovasse in passato in uno stato di entropia molto bassa. L’ipotesi è ragionevole e indipendente dalle leggi del moto, come Boltzmann riconobbe nel 1895 ammettendo che le sole equazioni della meccanica non bastano a dimostrare la decrescita di $H$, ma quale ne sia la giustificazione è tuttora oggetto di discussione.
 
-## L’insieme e l’ignoranza {#ignoranza}
+## Insiemi statistici e conoscenza dello stato {#ignoranza}
 
 Josiah Willard Gibbs diede alla disciplina il nome di meccanica statistica, che compare nel titolo di una sua comunicazione del 1884, e nel 1902 una formulazione generale. Invece di seguire un sistema, egli considerò un insieme immaginario di copie, distribuite nello spazio delle fasi con una densità $\rho(q, p)$ che dipende da quanto si conosce del sistema. La probabilità è così separata dalla dinamica: ogni copia evolve secondo le equazioni di Hamilton, e $\rho$ viene trasportata dal moto come un fluido incomprimibile. L’entropia è un funzionale della densità,
 
@@ -52,7 +52,7 @@ Il significato della densità rimane però ambiguo, perché, se essa esprime la 
 
 In un punto la teoria entrò in contrasto con l’esperienza, e precisamente nel teorema di **equipartizione**, che assegna a ogni oscillatore, in equilibrio alla temperatura $T$, l’energia media $kT$. I calori specifici dei gas risultavano inferiori al previsto, come se una parte dei moti interni delle molecole non ricevesse la propria quota, e Maxwell vi riconobbe la maggiore difficoltà della teoria. Applicato alla radiazione di una cavità, che possiede infiniti modi, lo stesso teorema prevede un’energia infinita. La lezione seguente mostrerà come da questo dominio provenga il primo quanto.
 
-## Il diavoletto e l’informazione {#diavoletto}
+## Il demone di Maxwell e il costo dell’informazione {#diavoletto}
 
 In una lettera del 1867, e poi in un libro del 1871, Maxwell immaginò un essere capace di osservare le singole molecole, posto accanto a uno sportello fra due recipienti alla stessa temperatura. Aprendolo soltanto alle molecole veloci in un verso e a quelle lente nell’altro, esso scalderebbe un recipiente e raffredderebbe il secondo senza compiere lavoro, in contrasto con il secondo principio. Maxwell intendeva mostrare che il principio ha una validità statistica, e che dipende dalla nostra incapacità di agire sulle singole molecole.
 
@@ -62,15 +62,15 @@ $$L = kT \ln 2.$$
 
 Un bit di informazione si converte quindi in una quantità determinata di energia. Per salvare il secondo principio occorre che da qualche parte il ciclo costi almeno altrettanto. Szilard, e più tardi Léon Brillouin, attribuirono il costo all’acquisizione del dato, cioè alla misura. Rolf Landauer mostrò nel 1961 che un costo inevitabile appartiene alla cancellazione, e Charles Bennett completò l’argomento nel 1982: la misura si può eseguire in modo reversibile, e la spesa di energia ha luogo quando il diavoletto deve liberare la memoria per ricominciare. Il principio di Landauer, esposto nel modulo 0, risolve così un problema posto un secolo prima dalla teoria dei gas.
 
-Una difficoltà sorta all’interno della fisica fu dunque superata trattando l’osservatore come un sistema fisico, dotato di una memoria che occupa stati e che deve essere cancellata. La teoria della misura quantistica affronterà una difficoltà di natura diversa con un procedimento simile, includendo l’apparecchio nella descrizione, ma in quel caso, come si vedrà, il problema non sarà eliminato.
+Nell’analisi del demone di Maxwell occorre dunque includere fra i sistemi fisici anche la memoria dell’osservatore e tenere conto del costo della sua cancellazione. Nella teoria quantistica della misura, l’estensione della descrizione all’apparecchio lascia invece aperta la questione dell’unicità dell’esito, discussa nella lezione 9.
 
-## Il corrispettivo classico {#classico}
+## Analisi del caso medio e algoritmi probabilistici {#classico}
 
 L’informatica teorica impiega la probabilità nei due significati discussi. Nell’analisi del caso medio di un algoritmo gli ingressi sono distribuiti secondo una legge che esprime la nostra ignoranza, e il risultato vale soltanto se l’ipotesi sugli ingressi è appropriata, mentre un algoritmo probabilistico, della classe **BPP** definita nel modulo 0, introduce il caso deliberatamente e fornisce una garanzia per ogni ingresso, qualunque sia. La maggior parte degli studiosi congettura che BPP coincida con P, vale a dire che il caso possa essere sostituito da successioni calcolate in modo deterministico senza perdita sostanziale di efficienza. Se la congettura fosse vera, la casualità classica sarebbe una comodità, in accordo con l’idea di Laplace.
 
 La casualità degli esiti quantistici ha uno statuto differente, che si può enunciare in termini operativi. Un generatore classico produce una successione che chi ne conosca lo stato interno può prevedere, e la sua imprevedibilità è relativa all’ignoranza di un avversario. Quando due dispositivi violano la disuguaglianza di Bell, la violazione certifica che gli esiti non erano fissati in anticipo da alcuna variabile accessibile, sotto le ipotesi che saranno discusse, e lo certifica anche a chi non abbia fiducia nel costruttore. L’ignoranza classica si può in linea di principio colmare, mentre per la probabilità quantistica questa possibilità è precisamente ciò che i teoremi della seconda metà del Novecento hanno sottoposto a vincoli.
 
-## Domanda: L’entropia di chi? {#entropia_di_chi}
+## Domanda: Distinguibilità delle particelle ed entropia di mescolamento {#entropia_di_chi}
 
 Un gas è composto di due varietà di molecole che nessuno strumento disponibile distingue. Un fisico ne ignora l’esistenza, un secondo ha appena costruito uno strumento che le separa. Si dica se l’entropia di mescolamento delle due varietà esista.
 
@@ -82,21 +82,21 @@ L’entropia risulta quindi relativa all’insieme delle grandezze che si decide
 L’esempio risale a Gibbs, ed Edwin Jaynes ne ha fatto un argomento a favore della lettura epistemica. Un sostenitore della lettura oggettiva risponde che esso mostra la dipendenza dell’entropia dalle interazioni disponibili, e che queste sono proprietà fisiche degli strumenti.
 ```
 
-## Domanda: Il verso del tempo {#tempo}
+## Domanda: Reversibilità microscopica e irreversibilità macroscopica {#tempo}
 
 Un film mostra una goccia di inchiostro che si forma spontaneamente in un bicchiere d’acqua colorata. Si spieghi in quale senso il film rappresenti un processo possibile e perché chiunque lo riconosca come proiettato al contrario.
 
 ```risposta
-Il processo rispetta le leggi del moto: è la successione rovesciata di un processo reale, e l’inversione delle velocità trasforma soluzioni in soluzioni. Nessuna legge fondamentale lo vieta.
+Invertendo le velocità si ottiene una nuova soluzione delle equazioni del moto che percorre in ordine inverso la successione degli stati del processo originario. Il processo inverso è quindi compatibile con le leggi microscopiche.
 
 Lo si riconosce come rovesciato perché esso richiederebbe una disposizione iniziale delle molecole di precisione irrealizzabile. Fra i microstati compatibili con l’acqua uniformemente colorata, quelli che conducono alla formazione di una goccia sono una frazione tanto piccola che l’attesa supererebbe l’età dell’universo.
 
 La spiegazione contiene un’ipotesi implicita, vale a dire che gli stati iniziali siano tipici, e che ciò valga per gli stati iniziali e non per quelli finali. L’asimmetria fra passato e futuro è dunque introdotta con questa scelta, e la sua giustificazione riguarda la storia dell’universo.
 ```
 
-## Domanda: Due tipi di mescolanza {#mescolanza}
+## Domanda: Miscela statistica e sovrapposizione coerente {#mescolanza}
 
-Una moneta coperta mostra testa o croce con probabilità 1/2. Un qubit si trova nello stato $\ket{+}$. Si indichi quale esperimento distingue la seconda situazione dalla prima, e che cosa se ne ricavi sull’interpretazione della probabilità.
+Si confrontino una moneta coperta, della quale i due esiti hanno probabilità 1/2, e un qubit preparato nello stato $\ket{+}$. Si descriva un esperimento che distingua le due preparazioni e se ne discutano le implicazioni per l’interpretazione della probabilità.
 
 ```risposta
 Una misura nella base computazionale dà nei due casi esiti equiprobabili. Applicando al qubit una porta H prima della misura si ottiene sempre 0, perché i contributi dei due termini interferiscono. Nessuna operazione sulla moneta coperta, che non dipenda dalla faccia, può produrre un esito certo.

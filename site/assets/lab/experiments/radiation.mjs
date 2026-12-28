@@ -82,7 +82,7 @@ export function mount(host) {
     el(
       'p',
       {},
-      it`L’energia emessa da un corpo nero a ogni lunghezza d’onda, secondo la legge di Planck, secondo quella di Wien e secondo l’equipartizione della fisica classica. La scala verticale si adatta alla temperatura, così che il massimo della curva di Planck conservi la stessa altezza.`,
+      it`Le tre curve confrontano lo spettro di emissione del corpo nero previsto dalla legge di Planck con quelli ricavati dalla legge di Wien e dal principio classico di equipartizione. Al variare della temperatura la scala verticale si adatta in modo da mantenere il massimo della curva di Planck alla stessa altezza.`,
     ),
     svg(
       'svg',

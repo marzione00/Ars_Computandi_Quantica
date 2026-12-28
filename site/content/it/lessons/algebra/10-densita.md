@@ -1,14 +1,14 @@
 ---
 titolo: Matrici densità
-obiettivo: Descrivere con un solo oggetto un sistema preparato in modo incerto e una parte di un sistema più grande, e misurarne l’indeterminazione.
+obiettivo: Descrivere miscele statistiche e sottosistemi mediante la matrice densità e calcolarne la purezza e l’entropia.
 simbolo: ambiente
 fonti: L. Landau, Das Dämpfungsproblem in der Wellenmechanik, 1927 | J. von Neumann, Wahrscheinlichkeitstheoretischer Aufbau der Quantenmechanik, 1927 | J. von Neumann, Thermodynamik quantenmechanischer Gesamtheiten, 1927 | E. Schrödinger, Probability Relations between Separated Systems, 1936 | C. W. Helstrom, Quantum Detection and Estimation Theory, 1976 | L. P. Hughston, R. Jozsa, W. K. Wootters, A Complete Classification of Quantum Ensembles Having a Given Density Matrix, 1993 | B. Schumacher, Quantum Coding, 1995 | N. J. Cerf, C. Adami, Negative Entropy and Information in Quantum Mechanics, 1997 | D. Aharonov, A. Kitaev, N. Nisan, Quantum Circuits with Mixed States, 1998 | E. Knill, R. Laflamme, Power of One Bit of Quantum Information, 1998 | M. Horodecki, J. Oppenheim, A. Winter, Partial Quantum Information, 2005 | A. Duncan, M. Janssen e altri, traduzioni commentate degli articoli di von Neumann del 1927, 2024 | Lay, §§7.1, 7.5 | Wilde, §§4.1–4.3
 ---
-Il vettore di stato presuppone che la preparazione sia nota per intero, condizione che viene meno in due circostanze. La prima è l’ignoranza ordinaria: un apparecchio produce stati diversi, e si conosce soltanto la frequenza di ciascuno. La seconda è propria della teoria quantistica: il sistema è parte di uno più grande, il cui stato è noto e non si scompone in un prodotto. Nel 1927 Lev Landau, che aveva diciannove anni, incontrò il secondo caso studiando un atomo che irradia, e John von Neumann introdusse nello stesso anno il medesimo oggetto matematico partendo dal primo.
+Un apparato può preparare stati puri diversi con probabilità note, senza che sia possibile identificare lo stato prodotto in ciascuna prova. Una descrizione statistica si rende necessaria anche quando si osserva soltanto una parte di un sistema in uno stato puro entangled, del quale si conosce esattamente il vettore di stato. Le due situazioni ammettono la medesima rappresentazione matematica, introdotta nel 1927 da John von Neumann per le miscele e da Lev Landau nello studio di un atomo che emette radiazione.
 
 La lezione dimostra che le due situazioni sono descritte dalla stessa matrice, e che nessuna misura eseguita sul sistema le distingue. Ne derivano la nozione di entropia per gli stati quantistici, che von Neumann definì circa vent’anni prima di quella di Claude Shannon, e gli strumenti con i quali il modulo 1 descriverà la decoerenza.
 
-## Preparazioni incerte {#incerte}
+## Miscele statistiche di stati puri {#incerte}
 
 Un apparecchio fornisca lo stato $\ket{\psi_j}$ con probabilità $w_j$. La probabilità che una misura dia il risultato associato al proiettore $P$ è la media
 
@@ -23,10 +23,10 @@ $$\ket{+}\bra{+} = \frac{1}{2}\pmatrix{1 & 1 \\ 1 & 1}, \quad \frac{\ket{0}\bra{
 La diagonale contiene le probabilità di lettura, che sono uguali. Gli elementi fuori dalla diagonale, chiamati **coerenze**, stabiliscono il risultato delle altre misure: nella base di $\ket{+}$ e $\ket{-}$ la prima matrice dà un risultato certo, la seconda è ancora del tutto casuale.
 
 ```figura nome=coerenze
-Il passaggio da una sovrapposizione a una miscela. Le colonne sulla diagonale sono le probabilità, le altre le coerenze.
+Nel passaggio dalla sovrapposizione alla miscela si annullano le coerenze fuori diagonale, mentre le probabilità sulla diagonale restano invariate.
 ```
 
-## Preparazioni indistinguibili {#indistinguibili}
+## Preparazioni con la stessa matrice densità {#indistinguibili}
 
 La seconda delle (2) è un multiplo dell’identità, e si ottiene ugualmente mescolando in parti uguali $\ket{+}$ e $\ket{-}$. Chi riceva i qubit prodotti da due apparecchi, uno che emette a caso $\ket{0}$ e $\ket{1}$ e uno che emette a caso $\ket{+}$ e $\ket{-}$, non può distinguerli con alcuna misura, poiché ogni previsione dipende soltanto da $\rho$. Affermare che il sistema si trovi in realtà in uno degli stati della miscela equivale dunque ad aggiungere un’informazione sulla preparazione che nel sistema è assente.
 
@@ -43,7 +43,7 @@ $$\rho = \frac{1}{2}\left(I + \mathbf{r} \cdot \boldsymbol{\sigma}\right), \quad
 e gli autovalori sono non negativi quando $\mathbf{r}$ ha lunghezza al più 1. Gli stati puri occupano la superficie della sfera, quelli misti l’interno, e mescolare due stati significa prendere un punto del segmento che li unisce. Per ogni punto interno passano infinite corde, e ciascuna è una preparazione diversa dello stesso stato.
 
 ```figura nome=palla
-Tre corde della sfera che si incontrano nello stesso punto interno. In blu la freccia della matrice densità.
+Le tre corde della sfera individuano altrettante decomposizioni della matrice densità rappresentata dal vettore blu nel loro punto d’incontro.
 ```
 
 ## La matrice densità ridotta {#parte}
@@ -55,7 +55,7 @@ $$\bra{\Psi}(A \otimes I)\ket{\Psi} = \text{Tr}(\rho_AA), \quad \rho_A = CC^\dag
 La matrice $\rho_A$ ha le tre proprietà enunciate sopra, e si chiama matrice densità **ridotta**. Si ottiene dalla matrice complessiva dividendola in blocchi e sostituendo ogni blocco con la sua traccia, operazione detta **traccia parziale**.
 
 ```figura nome=traccia
-A sinistra la matrice densità di due qubit nello stato con tre ampiezze uguali, a destra quella ridotta del primo.
+Dalla matrice densità dello stato a due qubit con tre ampiezze uguali, a sinistra, si ricava per traccia parziale la matrice ridotta del primo qubit, a destra.
 ```
 
 La dimostrazione del teorema di Schmidt, nella lezione precedente, era fondata proprio su $CC^\dagger$. I suoi autovalori sono i quadrati $s_k^2$, e lo stesso vale per il secondo sistema. Due parti di uno stato puro hanno dunque gli stessi autovalori, e la parte è pura soltanto se lo stato è un prodotto. Nel caso opposto, quello di una coppia con due coefficienti uguali, $\rho_A$ è metà dell’identità: ogni misura su un solo qubit ha esito casuale, benché lo stato della coppia sia noto perfettamente.
@@ -105,7 +105,7 @@ $$\rho = \pmatrix{|\alpha|^2 & \alpha\beta^*\braket{e_1}{e_0} \\ \alpha^*\beta\b
 
 Le probabilità sono quelle di prima, le coerenze sono moltiplicate per un fattore di modulo al più 1. Se gli incontri si susseguono con sistemi sempre nuovi i fattori si moltiplicano, e le coerenze decrescono esponenzialmente: con un fattore 0,99, dopo mille incontri ne rimangono quattro centomillesimi. Questo meccanismo, detto decoerenza, sarà esaminato nel modulo 1 in un interferometro. La sovrapposizione si conserva nelle correlazioni fra il qubit e tutti i sistemi incontrati, e per recuperarla occorrerebbe agire su ciascuno di essi.
 
-## L’entropia {#entropia}
+## L’entropia di von Neumann {#entropia}
 
 La quantità di incertezza si misura con l’entropia della distribuzione degli autovalori,
 
@@ -118,9 +118,9 @@ Applicata alla matrice ridotta, l’entropia misura l’entanglement di uno stat
 ```esperimento nome=miscela
 ```
 
-## Il corrispettivo classico {#classico}
+## Distribuzioni classiche e matrici densità diagonali {#classico}
 
-Le matrici densità diagonali sono distribuzioni di probabilità, e la teoria classica è il caso in cui tutte le matrici sono diagonali nella stessa base. A ogni nozione ne corrisponde un’altra.
+Quando tutte le matrici densità considerate sono diagonali nella stessa base, i loro elementi diagonali definiscono distribuzioni di probabilità su un insieme comune di esiti. In queste condizioni le principali operazioni sugli stati ammettono una descrizione probabilistica classica.
 
 | Distribuzioni | Matrici densità |
 |---|---|
@@ -150,7 +150,7 @@ Sulla sfera lo stato è il punto dell’asse verticale ad altezza $3/4 - 1/4 = 1
 Per la seconda domanda si scriva $\rho = q\ket{0}\bra{0} + (1 - q)\rho'$, dove $\rho'$ riunisce gli altri stati emessi. L’elemento $\bra{0}\rho\ket{0} = 3/4$ deve essere uguale a $q$ più una quantità non negativa, e quindi $q \leq 3/4$. Il valore massimo si raggiunge soltanto se $\rho' = \ket{1}\bra{1}$, cioè con l’apparecchio di partenza. Per ogni altro stato $\ket{\phi}$ il peso massimo è $1/\bra{\phi}\rho^{-1}\ket{\phi}$, che per $\ket{+}$ vale $3/8$ e per $\ket{1}$ il minimo possibile, 1/4.
 ```
 
-## Problema: Un messaggio impossibile {#messaggio}
+## Problema: Impossibilità di trasmettere informazione con operazioni locali {#messaggio}
 
 Due persone possiedono ciascuna una parte di un sistema composto. Si dimostri che nessuna operazione eseguita dalla seconda modifica la matrice densità della prima. Si esamini il caso in cui la seconda misuri il proprio qubit di una coppia $(\ket{00} + \ket{11})/\sqrt{2}$ in una base oppure in un’altra.
 
@@ -166,7 +166,7 @@ Nel caso della coppia, se la seconda misura nella base ordinaria la prima si tro
 La correlazione si manifesta quando le due persone confrontano i risultati, e per farlo devono comunicare con mezzi ordinari. Ogni protocollo del modulo 7 che impieghi l’entanglement, dalla codifica superdensa al teletrasporto, richiede l’invio di qualcosa che non superi la velocità della luce.
 ```
 
-## Problema: La risposta con meno errori {#meno_errori}
+## Problema: Discriminazione di due stati con errore minimo {#meno_errori}
 
 Un qubit è stato preparato, con uguale probabilità, nello stato $\rho_0$ o nello stato $\rho_1$. Si trovi la massima probabilità di indovinare quale con una sola misura, e la si esprima mediante la distanza fra i due punti nella sfera. Si applichi il risultato a $\ket{0}$ e $\ket{+}$, e a due spin orientati in versi opposti con la polarizzazione di $10^{-5}$ tipica dei nuclei a temperatura ambiente.
 

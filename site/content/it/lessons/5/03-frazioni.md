@@ -111,14 +111,14 @@ $$\frac{11}{16} = \frac{1}{1 + \frac{5}{11}} = \frac{1}{1 + \frac{1}{2 + \frac{1
 I termini 1, 2, 5 sono i quozienti delle divisioni successive di 16 per 11, di 11 per 5 e di 5 per 1, vale a dire quelli dell’algoritmo di Euclide per il massimo comune divisore. Interrompendo lo sviluppo si ottengono i **convergenti**, nell’ordine 1/1, 2/3 e 11/16, ciascuno dei quali è la migliore approssimazione fra tutte le frazioni con denominatore non superiore al proprio.
 
 ```figura nome=quoziente
-Lo sviluppo di 11/16 rappresentato mediante un rettangolo riempito con quadrati. Il numero dei quadrati di ciascuna misura è un termine della frazione continua.
+Nella rappresentazione geometrica dello sviluppo di 11/16 in frazione continua, ciascun termine indica quanti quadrati della stessa dimensione si dispongono nel rettangolo.
 ```
 
 Se $p_j/q_j$ sono i convergenti e $c_j$ i termini, numeratori e denominatori si calcolano con la regola
 
 $$p_j = c_j\, p_{j-1} + p_{j-2}, \quad q_j = c_j\, q_{j-1} + q_{j-2}.$$
 
-## Il teorema che giustifica il metodo {#teorema}
+## Il teorema di approssimazione razionale {#teorema}
 
 Un teorema classico afferma che, se una frazione $k/r$ ai minimi termini dista da un numero $\phi$ meno di $1/(2r^2)$, essa è uno dei convergenti di $\phi$. Per applicarlo alla lettura $\phi = y/Q$ si confronti l’errore garantito dalla (1) con quello ammesso:
 
@@ -128,7 +128,7 @@ La seconda disuguaglianza vale perché il periodo è minore di $N$. Il registro 
 
 Nell’esempio la lettura 11 dà i convergenti 1/1, 2/3 e 11/16. L’ultimo ha un denominatore maggiore di 7, e va scartato; il denominatore 3 supera la verifica, perché $2^3 = 8$ dà resto 1 nella divisione per 7. La lettura 5 conduce allo stesso risultato, con i convergenti 1/3 e 5/16. Anche 6 e 10, meno probabili, rispettano la condizione del teorema, essendo $|6/16 - 1/3| \approx 0{,}042 < 1/18$, e la probabilità che una sola esecuzione riveli il periodo è complessivamente 0,577. Il registro dell’esempio ha soltanto 16 valori, meno dei 49 richiesti dalla (4): la condizione è sufficiente, e in casi particolari il metodo riesce anche con un registro più corto.
 
-## Il corrispettivo classico {#classico}
+## La ricostruzione razionale nel calcolo classico {#classico}
 
 La ricostruzione di un numero razionale a partire da un’approssimazione è uno strumento ordinario dell’informatica teorica, e si incontra ogni volta che un risultato esatto deve essere ricavato da un calcolo in virgola mobile. La crittografia ne offre un’applicazione significativa: nel 1990 Michael Wiener dimostrò che, se l’esponente segreto di RSA è troppo piccolo, esso si legge fra i convergenti della frazione $e/N$, formata da soli dati pubblici. Il medesimo strumento che completa l’attacco quantistico era dunque servito a un attacco classico, contro chiavi scelte in modo improprio.
 

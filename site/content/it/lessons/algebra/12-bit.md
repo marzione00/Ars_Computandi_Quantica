@@ -1,10 +1,10 @@
 ---
 titolo: Algebra lineare sui bit
-obiettivo: Trasferire ai bit sistemi, basi e ortogonalità, e riconoscervi lo strumento comune all’algoritmo di Simon, ai codici correttori e alla simulazione dei circuiti.
+obiettivo: Risolvere sistemi lineari sul campo a due elementi e utilizzare i sottospazi ortogonali nello studio dei codici correttori e dei circuiti quantistici.
 simbolo: codici
 fonti: G. Boole, An Investigation of the Laws of Thought, 1854 | C. E. Shannon, A Symbolic Analysis of Relay and Switching Circuits, 1938 | R. W. Hamming, Error Detecting and Error Correcting Codes, 1950 | E. R. Berlekamp, R. J. McEliece, H. C. A. van Tilborg, On the Inherent Intractability of Certain Coding Problems, 1978 | D. Gottesman, The Heisenberg Representation of Quantum Computers, 1998 | A. Blum, A. Kalai, H. Wasserman, Noise-Tolerant Learning, the Parity Problem, and the Statistical Query Model, 2003 | K. N. Patel, I. L. Markov, J. P. Hayes, Efficient Synthesis of Linear Reversible Circuits, 2003 | S. Aaronson, D. Gottesman, Improved Simulation of Stabilizer Circuits, 2004 | J. F. Grcar, How Ordinary Elimination Became Gaussian Elimination, 2011 | Lay, §§1.1, 1.2, 1.5, 4.2, 4.6 | Mermin, §§2.5, 5.6
 ---
-Il metodo di eliminazione con cui si risolvono i sistemi di equazioni è molto più antico del nome che porta. Un testo cinese compilato circa duemila anni fa lo applica a problemi con tre, quattro e cinque incognite; in Europa lo descrisse Isaac Newton, e Gauss, che ne perfezionò la notazione per i propri calcoli astronomici, lo considerava un procedimento comune, sempre applicato a coefficienti che sono numeri ordinari. L’algebra dei soli valori 0 e 1 nacque per altra via, con le leggi del pensiero di George Boole, nel 1854, e trovò un impiego tecnico nella tesi di Claude Shannon sui circuiti a relè, presentata nel 1937.
+Un testo cinese compilato circa duemila anni fa descrive già il metodo di eliminazione per sistemi lineari con tre, quattro e cinque incognite. In Europa lo espose Isaac Newton e più tardi Gauss ne perfezionò la notazione per i propri calcoli astronomici. Lo studio delle operazioni sui valori 0 e 1 si sviluppò invece nell’ambito della logica, a partire dall’opera di George Boole sulle leggi del pensiero del 1854. Le applicazioni ai circuiti a relè, presentate da Claude Shannon nella tesi del 1937, ne mostrarono l’interesse per la progettazione dei dispositivi di calcolo.
 
 L’incontro fra le due tradizioni si deve in larga parte alla teoria dei codici, inaugurata da Richard Hamming nel 1950. Un codice lineare è lo spazio delle soluzioni di un sistema di equazioni sui bit, e gli errori si individuano con un prodotto di matrici. Con gli stessi strumenti si conclude l’algoritmo di Simon, si descrivono i circuiti di porte CNOT e si simula un’ampia classe di circuiti quantistici. La lezione li espone, e indica il punto in cui la facilità dell’algebra lineare si interrompe.
 
@@ -16,14 +16,14 @@ Le definizioni della lezione 2 si applicano senza modifiche. Le stringhe di $n$ 
 
 Dalla finitezza dello spazio derivano due vantaggi: le dimensioni si calcolano contando, e gli arrotondamenti, che nei calcoli con i numeri reali rendono incerta la distinzione fra vettori dipendenti e quasi dipendenti, sono assenti.
 
-## L’eliminazione {#eliminazione}
+## L’eliminazione di Gauss {#eliminazione}
 
 Un sistema di $m$ equazioni in $n$ incognite si scrive $Ax = b$, e sostituire un’equazione con la sua somma con un’altra ne conserva le soluzioni. Scelta una riga con un 1 nella prima colonna la si somma a tutte le altre che ne hanno uno, e si passa alla colonna seguente. Si consideri il sistema
 
 $$\pmatrix{1 & 1 & 0 & 1 \\ 1 & 0 & 1 & 1 \\ 0 & 1 & 1 & 1 \\ 1 & 0 & 1 & 0}x = \pmatrix{1 \\ 0 \\ 0 \\ 1}.$$
 
 ```figura nome=eliminazione
-Le equazioni (1), una per riga; l’ultima colonna, separata, contiene i termini noti. In ambra i coefficienti scelti per eliminare gli altri.
+A ciascuna equazione del sistema (1) corrisponde una riga della matrice. L’ultima colonna contiene i termini noti e il colore ambra distingue i coefficienti scelti per l’eliminazione.
 ```
 
 L’ultima riga si annulla, e le equazioni indipendenti sono tre, numero $r$ che si chiama **rango** del sistema. Le incognite prive di un coefficiente scelto, qui la terza, si possono fissare ad arbitrio, e il sistema ha $2^{n-r}$ soluzioni: 1101 e 0011. Se una riga nulla avesse il termine noto uguale a 1 non ve ne sarebbe alcuna.
@@ -40,14 +40,14 @@ Dieci equazioni oltre le $n$ indispensabili riducono il rischio a meno di uno su
 
 Il prodotto $x \cdot y = x_1y_1 + \ldots + x_ny_n$, calcolato modulo 2, vale 0 quando le posizioni in cui entrambe le stringhe hanno un 1 sono in numero pari. Esso ha le proprietà algebriche del prodotto scalare e ne perde il significato geometrico, perché una stringa non nulla con un numero pari di 1 è ortogonale a sé stessa. Le proiezioni della lezione 3 non hanno dunque un equivalente.
 
-Rimane valido il conto delle dimensioni. Dato un sottospazio $S$ di dimensione $k$, l’insieme $S^\perp$ delle stringhe ortogonali a tutti i suoi elementi è lo spazio delle soluzioni di $k$ equazioni indipendenti, e perciò
+Per determinare la dimensione del complemento ortogonale si consideri un sottospazio $S$ di dimensione $k$. L’insieme $S^\perp$ delle stringhe ortogonali a tutti i suoi elementi è lo spazio delle soluzioni di $k$ equazioni indipendenti, e perciò
 
 $$\dim S^\perp = n - k, \quad (S^\perp)^\perp = S.$$
 
 La seconda uguaglianza segue dalla prima: $S$ è contenuto in $(S^\perp)^\perp$, che ha dimensione $n - (n - k) = k$.
 
 ```figura nome=cubo
-Le otto stringhe di tre bit ai vertici di un cubo. In blu un sottospazio, in ambra quello ortogonale, in verde le stringhe comuni.
+Ai vertici del cubo corrispondono le otto stringhe di tre bit, fra le quali si distinguono in blu un sottospazio, in ambra il suo ortogonale e in verde la loro intersezione.
 ```
 
 Le porte H scambiano i due sottospazi. Lo si deduce dalla (7) della lezione precedente, poiché $S$ è un sottogruppo e i suoi caratteri sono $(-1)^{x \cdot y}$:
@@ -83,7 +83,7 @@ h c;
 
 Le quattro stringhe ottenute sono ortogonali a 110, e fra esse compare 110.
 
-## I codici {#codici}
+## Codici lineari {#codici}
 
 Un **codice lineare** è un sottospazio $C$ di $\mathbb{F}_2^n$, definito dalle equazioni $Hx = 0$ di una matrice di controllo con $n - k$ righe indipendenti. Le parole sono $2^k$, e trasportano $k$ bit di informazione. Se durante la trasmissione si altera la parola $x$ sommandole una stringa di errore $e$, il destinatario calcola
 
@@ -94,7 +94,7 @@ la **sindrome**, che dipende soltanto dall’errore ed è la stessa per ogni mes
 La capacità di correggere dipende dalla **distanza**, il minimo numero di posizioni in cui due parole differiscono. Se la distanza è 3, le stringhe che si ottengono da parole diverse alterando un solo bit sono tutte distinte, e ogni errore singolo si corregge ritornando alla parola più vicina.
 
 ```figura nome=intorni
-Il codice con le parole 000 e 111. Ogni altra stringa dista un bit da una sola delle due.
+Nel codice di ripetizione a tre bit, ogni stringa diversa da 000 e 111 dista un solo bit da una sola delle due parole del codice.
 ```
 
 La somma di due parole è una parola, e la distanza è perciò uguale al minimo numero di 1 in una parola non nulla, che è anche il minimo numero di colonne di $H$ a somma zero. Il modulo 7 userà questi strumenti due volte nello stesso codice, per le inversioni e per i cambi di segno, e la seconda applicazione richiederà proprio che $C^\perp$ sia contenuto in $C$.
@@ -109,7 +109,7 @@ $$g \geq \frac{n^2 - 2}{2\log_2 n}.$$
 
 Ketan Patel, Igor Markov e John Hayes trovarono nel 2003 un metodo che raggiunge quest’ordine di grandezza, eliminando più colonne insieme.
 
-## Il corrispettivo classico {#classico}
+## Simulazione dei circuiti di Clifford e sistemi lineari {#classico}
 
 A questa algebra si riduce per intero una parte dei circuiti quantistici. Le porte H, S e CNOT trasformano ogni prodotto delle matrici $X$, $Y$ e $Z$ in un altro prodotto dello stesso tipo, e un prodotto su $n$ qubit si descrive con $2n$ bit e un segno. Lo stato si può seguire aggiornando $n$ righe di bit, e il teorema di Gottesman e Knill ne conclude che questi circuiti si simulano in modo efficiente, per quanto entangled siano gli stati. Scott Aaronson e Daniel Gottesman precisarono nel 2004 che simularli equivale a simulare circuiti classici di porte NOT e CNOT, una classe che si ritiene più debole del calcolo ordinario. Un vantaggio quantistico richiede almeno una porta estranea all’insieme, come T.
 
@@ -120,7 +120,7 @@ Una modifica in apparenza lieve del problema lo rende intrattabile: si chieda la
 
 L’eliminazione somma le equazioni fra loro, e con esse gli errori: un solo termine noto sbagliato altera molte incognite. La ricerca esaustiva è insensibile al disturbo, ma ha un costo esponenziale. Nessun algoritmo quantistico efficiente è noto per questo problema, benché Bernstein e Vazirani, nel modulo 4, ne risolvano con una sola interrogazione una versione priva di errori, nella quale la funzione si può valutare su una sovrapposizione. Dai sistemi disturbati modulo un numero maggiore di 2 derivano i cifrari del modulo 8, e dai codici un secondo gruppo di candidati, fra cui quello scelto dal NIST nel 2025 come alternativa ai reticoli.
 
-## Problema: Quante equazioni bastano {#quante}
+## Problema: Probabilità di indipendenza di righe binarie casuali {#quante}
 
 Si calcoli la probabilità esatta che $n$ righe casuali di $n$ bit siano indipendenti, e se ne trovi il limite per $n$ grande. Si dica quante righe si debbano leggere in media per raggiungere il rango $n$.
 
@@ -138,7 +138,7 @@ $$\sum_{j=1}^{n} \frac{1}{1 - 2^{-j}} = n + \sum_{j=1}^{n} \frac{1}{2^j - 1} < n
 In media si leggono meno di due righe superflue, per ogni $n$. L’ultimo passo è il più lento: metà delle stringhe cade già nel sottospazio, e servono in media due tentativi. Nell’algoritmo di Simon le righe sono tutte ortogonali a $s$, lo spazio che le contiene ha dimensione $n - 1$, e le formule valgono con $n - 1$ al posto di $n$.
 ```
 
-## Problema: Un codice senza sprechi {#hamming}
+## Problema: La proprietà di perfezione del codice di Hamming {#hamming}
 
 Per il codice di Hamming con $n = 7$ si trovino il numero delle parole e la distanza. Si dimostri che ogni stringa di sette bit è una parola oppure ne dista uno, e si verifichi che $C^\perp$ è contenuto in $C$.
 
@@ -156,7 +156,7 @@ Attorno a ogni parola si considerino la parola stessa e le sette stringhe che se
 Lo spazio $C^\perp$ è generato dalle righe di $H$. Ciascuna ha quattro 1, ed è ortogonale a sé stessa; due righe diverse hanno due 1 in comune, e sono ortogonali fra loro. Ogni riga soddisfa perciò le equazioni $Hx = 0$, e appartiene a $C$. Per i vettori reali un sottospazio e il suo ortogonale hanno in comune soltanto lo zero, mentre in questo caso il secondo è contenuto nel primo.
 ```
 
-## Problema: Un circuito dalle righe {#circuito}
+## Problema: Sintesi di un circuito di porte CNOT {#circuito}
 
 Si costruisca un circuito di porte CNOT che porti $x_1, x_2, x_3$ in $x_1 + x_2$, $x_2 + x_3$, $x_1 + x_2 + x_3$. Si dimostri poi che per scambiare due bit servono almeno tre porte CNOT.
 

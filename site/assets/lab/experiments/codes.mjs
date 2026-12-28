@@ -185,7 +185,7 @@ export function mount(host) {
     el(
       'p',
       {},
-      it`L’esperimento permette di scegliere un codice e di alterarne uno o più qubit. I controlli misurano parità, senza rivelare il valore del qubit logico, e la sindrome che ne risulta determina il recupero.`,
+      it`Scelto il codice, si possono introdurre errori su uno o più qubit. Le misure di parità forniscono la sindrome necessaria a individuare l’operazione di recupero senza rivelare il valore del qubit logico.`,
     ),
     el(
       'div',

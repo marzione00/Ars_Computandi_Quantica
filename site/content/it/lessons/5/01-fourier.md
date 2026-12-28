@@ -24,7 +24,7 @@ $$\ket{x} \mapsto \frac{1}{\sqrt{Q}} \sum_{y=0}^{Q-1} e^{2\pi i\, x y / Q} \ket{
 dove $x$ e $y$ sono interi scritti in base due. L’uscita ha ampiezze di uguale modulo, e l’ingresso determina la rapidità con cui la fase varia da un’etichetta alla successiva: lungo l’intero registro essa compie $x$ giri.
 
 ```figura nome=fasori
-Le ampiezze prodotte dalla trasformata di uno stato di base su tre qubit. La direzione della freccia rappresenta la fase.
+Per ciascuna ampiezza prodotta dalla trasformata di uno stato della base di tre qubit, la direzione della freccia indica la fase.
 ```
 
 Il circuito si ricava osservando che la somma (2) è un prodotto. Scrivendo $y = \sum_k y_k 2^k$, l’esponenziale si fattorizza in termini ciascuno dei quali contiene una sola cifra di $y$, e lo stato finale è il prodotto tensoriale di $n$ qubit indipendenti:
@@ -108,7 +108,7 @@ c = measure q;
 
 Se $\phi$ non è un multiplo esatto di $2^{-n}$ la lettura fornisce con probabilità elevata uno dei due multipli più vicini. La probabilità di ottenere il migliore non è mai inferiore a $4/\pi^2 \approx 0{,}405$, e aggiungendo qualche qubit al registro si rende l’errore tanto improbabile quanto si vuole. Si può osservare il fenomeno sostituendo 3/8 con 0.3 nel programma.
 
-## Il corrispettivo classico {#classico}
+## Costo della trasformata e accesso ai coefficienti {#classico}
 
 Il confronto fra $n^2$ porte quantistiche e $n 2^n$ operazioni classiche sembra indicare un vantaggio esponenziale, che va però interpretato con cautela, perché la trasformata rapida restituisce l’elenco dei $2^n$ coefficienti, mentre quella quantistica li conserva nelle ampiezze, dalle quali una misura estrae soltanto un indice, con probabilità uguale al quadrato del modulo. Anche l’ingresso costituisce un ostacolo, giacché il caricamento di $2^n$ dati arbitrari nelle ampiezze di un registro richiede in generale un numero di porte dello stesso ordine. Per l’elaborazione dei segnali la trasformata rapida resta quindi insostituibile, e la QFT è utile quando l’ingresso è prodotto da un circuito breve e il problema si risolve conoscendo la posizione dei massimi, due condizioni che la ricerca di un periodo soddisfa.
 

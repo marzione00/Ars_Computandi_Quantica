@@ -7,7 +7,7 @@ fonti: D. R. Simon, On the Power of Quantum Computation, 1994 e 1997 | P. W. Sho
 ---
 Il problema studiato da Daniel Simon nacque dall’intento di rafforzare la separazione ottenuta da Bernstein e Vazirani, e occupa un posto particolare nella storia della disciplina perché condusse direttamente alla fattorizzazione degli interi. L’articolo fu respinto da un convegno del cui comitato scientifico faceva parte Peter Shor, che ne riconobbe l’importanza e ne riprese la struttura per calcolare i logaritmi discreti e poi per fattorizzare; i due lavori apparvero infine insieme, nel 1994, negli atti dello stesso convegno. Dell’algoritmo di Simon interessa quindi, oltre al risultato, lo schema generale: una sovrapposizione di ingressi legati da una relazione, una trasformata di Fourier che ne estrae un vincolo, un calcolo classico che combina i vincoli raccolti.
 
-## Il problema {#problema}
+## Formulazione del problema di Simon {#problema}
 
 Sia $f$ una funzione definita sulle stringhe di $n$ bit e si sappia che esiste una stringa non nulla $s$ per la quale
 
@@ -33,7 +33,7 @@ $$P_{\text{collisione}} \leq \frac{q(q-1)}{2\,(2^n - 1)}.$$
 Affinché essa raggiunga 1/2 occorre che $q(q-1)$ sia almeno $2^n - 1$, e quindi che $q$ sia dell’ordine di $2^{n/2}$. Il limite è anche raggiungibile, perché un numero di ingressi casuali di quest’ordine contiene con buona probabilità una coppia cercata: è il fenomeno noto in statistica come problema del compleanno, dal quale dipende in crittografia la lunghezza delle funzioni hash. Con $n = 100$ sarebbero necessarie circa $10^{15}$ interrogazioni.
 
 ```figura nome=collisioni
-La ricerca classica di una collisione per la funzione della tabella. Ogni valore ha un colore.
+Nella ricerca classica di una collisione, il colore identifica il valore assunto dalla funzione per ciascun ingresso della tabella.
 ```
 
 ## Il circuito quantistico {#circuito}
@@ -85,7 +85,7 @@ c = measure a;
 
 Per seguire il calcolo in un caso particolare si consideri il valore 10, al quale corrispondono gli ingressi 001 e 100. Il segno di ciascun esito è dato da $(-1)^{y_0}$ per il primo ingresso e da $(-1)^{y_2}$ per il secondo: i due contributi si sommano quando $y_0 = y_2$, cioè per 000, 010, 101 e 111, e si elidono negli altri quattro casi, in accordo con la condizione $s \cdot y = y_2 \oplus y_0 = 0$.
 
-## Dalle letture alla stringa {#equazioni}
+## Il sistema di equazioni associato agli esiti di misura {#equazioni}
 
 Le stringhe $y$ che soddisfano $s \cdot y = 0$ formano uno spazio vettoriale di dimensione $n - 1$ sul campo con due elementi, e la stringa $s$ è determinata quando se ne conoscono $n - 1$ linearmente indipendenti, poiché il sistema ammette allora due sole soluzioni, quella nulla, esclusa per ipotesi, e quella cercata. Nell’esempio le letture hanno il significato seguente.
 
@@ -97,7 +97,7 @@ Le stringhe $y$ che soddisfano $s \cdot y = 0$ formano uno spazio vettoriale di 
 | 111 | $s_2 \oplus s_1 \oplus s_0 = 0$ | somma delle due precedenti |
 
 ```figura nome=candidati
-Le stringhe compatibili con le letture. Ogni equazione indipendente dimezza lo spazio delle soluzioni.
+Ogni nuova equazione indipendente dimezza il numero delle stringhe compatibili con gli esiti delle misure.
 ```
 
 Due letture non nulle e distinte danno $s_1 = 0$ e $s_2 = s_0$, e quindi $s = 101$. Il numero di esecuzioni necessarie è variabile, perché una lettura può risultare dipendente dalle precedenti. Quando si possiedono $k$ equazioni indipendenti, le stringhe che non aggiungono informazione sono $2^k$ su $2^{n-1}$, e la probabilità che la lettura successiva sia utile vale
@@ -110,7 +110,7 @@ $$\sum_{k=0}^{n-2} \frac{1}{p_k} = \sum_{j=1}^{n-1} \frac{1}{1 - 2^{-j}} < n + 1
 
 Per $n = 3$ si ottengono $4/3 + 2 = 10/3$ esecuzioni. La probabilità di essere ancora privi di un sistema completo dopo $r$ prove è inoltre inferiore a $2^{n-1-r}$, sicché dieci esecuzioni oltre le $n - 1$ indispensabili riducono il rischio a meno di uno su mille. La risoluzione del sistema è un calcolo classico, che con l’eliminazione di Gauss richiede un numero di operazioni proporzionale a $n^3$, e la soluzione trovata si controlla confrontando $f(0)$ con $f(s)$.
 
-## Il significato del risultato {#significato}
+## La separazione fra i modelli di interrogazione {#significato}
 
 Il numero medio di interrogazioni dell’algoritmo è proporzionale a $n$, mentre la (2) ne richiede a ogni procedimento classico, anche probabilistico, un numero dell’ordine di $2^{n/2}$. Rispetto all’oracolo che realizza $f$ la classe BQP contiene dunque problemi estranei a BPP, e la distanza fra i due modelli, che nella costruzione di Bernstein e Vazirani superava ogni polinomio, risulta esponenziale. Il limite inferiore è dimostrato senza ipotesi aggiuntive, ma vale per funzioni accessibili soltanto attraverso le loro risposte, con le cautele esposte nella prima lezione di questo modulo.
 

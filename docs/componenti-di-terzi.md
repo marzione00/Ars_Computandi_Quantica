@@ -6,7 +6,7 @@ Il sito non carica librerie: linguaggio, simulatore, viste ed esperimenti sono c
 
 Marzio De Corato, 2026, <https://github.com/marzione00/Ars_Programmandi>, versione 5.0.1, licenza [CC BY-NC-SA 4.0](../LICENSE).
 
-| File | Che cosa cambia |
+| File | Modifiche |
 |---|---|
 | `site/assets/common/theme.css`, `fonts.css`, `signature.css` | colori per la fase, intestazione divisa in tre sezioni |
 | `site/assets/common/markdown.mjs`, `math.mjs` | formule con ket, bra, matrici |

@@ -5,9 +5,9 @@ simbolo: fenditure
 slide: 96
 fonti: M. Planck, Zur Theorie des Gesetzes der Energieverteilung im Normalspectrum, 1900 | M. Born, Zur Quantenmechanik der Stoßvorgänge, 1926 | C. Davisson, L. H. Germer, Diffraction of Electrons by a Crystal of Nickel, 1927 | P. G. Merli, G. F. Missiroli, G. Pozzi, On the Statistical Aspect of Electron Interference Phenomena, 1976 | Mermin, §1.6 | Haroche, Raimond, §2.2
 ---
-Il calcolo quantistico combina le possibilità secondo una regola diversa da quella della teoria classica delle probabilità, che gli esperimenti imposero alla fisica molto prima che se ne immaginasse un impiego nel calcolo. Questa lezione ne ripercorre l’origine e la applica al caso più semplice, quello di un sistema che può seguire due cammini, al quale si ricondurranno in seguito tutti gli algoritmi del libro.
+Quando una particella può raggiungere un rivelatore lungo due cammini indistinguibili, la probabilità di rivelazione dipende dalla fase relativa delle ampiezze associate ai due percorsi. Questo fenomeno, osservato negli esperimenti di interferenza, permette di comprendere come la successione delle operazioni in un circuito quantistico modifichi la probabilità dei diversi esiti.
 
-## Dai quanti alle onde di probabilità {#storia}
+## L’origine dell’interpretazione probabilistica {#storia}
 
 Nell’ottobre del 1900 Max Planck propose una formula corretta per lo spettro della radiazione emessa da un corpo caldo, e in dicembre riuscì a dedurla dividendo l’energia dei corpi che scambiano luce di frequenza $\nu$ in elementi di grandezza $h\nu$, dove $h$ è una costante di natura. Il significato che egli attribuiva a tale divisione è discusso nella parte sulle origini. Cinque anni più tardi Albert Einstein assegnò una struttura discreta alla luce stessa, e spiegò in questo modo l’effetto fotoelettrico. La luce, che per tutto l’Ottocento era stata descritta come un’onda in base alle prove fornite dall’interferenza, si presentava ora anche come un insieme di corpuscoli.
 
@@ -20,7 +20,7 @@ La conferma giunse nel 1927, quando Clinton Davisson e Lester Germer osservarono
 Una verifica diretta di questa lettura richiede particelle inviate una alla volta. Nel 1974 Pier Giorgio Merli, Gian Franco Missiroli e Giulio Pozzi registrarono a Bologna, in un esperimento pubblicato due anni dopo, con un microscopio elettronico, l’arrivo di singoli elettroni che avevano attraversato un dispositivo equivalente a due fenditure: ciascuno lasciava un punto isolato, e le frange si formavano per accumulo.
 
 ```figura nome=frange
-Gli arrivi di singole particelle su uno schermo posto dietro due fenditure. Le posizioni sono estratte dalla distribuzione teorica.
+Le posizioni di arrivo delle singole particelle sullo schermo posto dietro le due fenditure sono estratte dalla distribuzione teorica.
 ```
 
 ## La regola delle ampiezze {#regola}
@@ -48,7 +48,7 @@ L’ampiezza di ciascuna uscita è la somma di due contributi, uno per cammino, 
 $$P(0) = \frac{1 + \cos\varphi}{2}, \quad P(1) = \frac{1 - \cos\varphi}{2}.$$
 
 ```figura nome=interferometro
-Un interferometro percorso con ritardi differenti, e con un cammino chiuso. Le colonne indicano la probabilità di ciascuna uscita.
+Le colonne indicano le probabilità alle due uscite dell’interferometro al variare del ritardo relativo fra i cammini e alla chiusura di uno di essi.
 ```
 
 Il programma seguente realizza l’apparato con un ritardo di 180°. Nella scheda **Interferenza** si possono seguire i due contributi a ciascuna uscita: per l’uscita 0 sono opposti e si elidono, per l’uscita 1 hanno lo stesso verso e si sommano.
@@ -103,17 +103,17 @@ L’esperimento delle due fenditure si descrive con la medesima formula, applica
 ```esperimento nome=fenditure
 ```
 
-## Il corrispettivo classico {#classico}
+## Somma delle probabilità e interferenza delle ampiezze {#classico}
 
-Il confronto con una macchina probabilistica chiarisce che cosa la regola aggiunga alla casualità. Un divisore classico, che invii la particella a caso su uno dei due cammini, trasforma la coppia delle probabilità mediante la matrice stocastica
+Per confrontare l’interferometro con una macchina probabilistica si consideri un divisore classico che invia la particella a caso lungo uno dei due cammini. La coppia delle probabilità si trasforma allora mediante la matrice stocastica
 
 $$S = \frac{1}{2}\pmatrix{1 & 1 \\ 1 & 1},$$
 
 e una seconda applicazione della stessa matrice lascia inalterata la distribuzione $(1/2, 1/2)$. Poiché i suoi elementi sono non negativi, nessuna successione di divisori classici può rendere impossibile un’uscita raggiungibile da almeno uno dei cammini. La matrice della porta H possiede un elemento negativo, e due sue applicazioni consecutive riportano la particella con certezza sul cammino iniziale. La possibilità di sottrarre contributi, assente nella teoria classica delle probabilità, è utilizzata dagli algoritmi quantistici, nei quali le fasi sono disposte in modo che i cammini diretti verso le risposte errate si elidano.
 
-La regola (2) vale finché i cammini restano indistinguibili. Che cosa accada quando il dispositivo, o l’ambiente che lo circonda, conserva una traccia di quello percorso è l’argomento dell’ultima lezione di questo modulo.
+La regola (2) vale finché i cammini restano indistinguibili. L’ultima lezione del modulo esamina la perdita di interferenza dovuta alla registrazione del percorso nel dispositivo di misura o nell’ambiente.
 
-## Esercizio: Tre volte su quattro {#tre_su_quattro}
+## Esercizio: Regolazione della fase in un interferometro {#tre_su_quattro}
 
 Si scelga il ritardo in modo che l’uscita 0 abbia probabilità 3/4.
 

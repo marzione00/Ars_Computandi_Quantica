@@ -26,7 +26,7 @@ I libri servono a controllare definizioni, dimostrazioni, valori numerici e ordi
 
 ## Meccanica
 
-| Lezione | Halliday | Altri | Che cosa resta da costruire |
+| Lezione | Halliday | Altri | Integrazioni necessarie |
 |---|---|---|---|
 | M1 Stato e hamiltoniana | 8.3, curve dell’energia potenziale, p. 196; 15.1–15.4, pp. 436–452 | Zee, III.3, pp. 176–181 | spazio delle fasi, equazioni di Hamilton, parentesi di Poisson |
 | M2 Onde e modi | 16.1–16.7, pp. 468–494 | Lay, 6.8 | analisi di Fourier, pacchetti, velocità di gruppo |

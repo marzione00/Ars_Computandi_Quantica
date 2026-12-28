@@ -11,6 +11,14 @@ Le lezioni compongono un libro online di livello universitario, accompagnato da 
 - Sono escluse le formule stereotipate, in particolare l’antitesi del tipo «non A, ma B» usata come ornamento, le frasi nominali, i periodi di poche parole posti in chiusura e i puntini di sospensione.
 - Una lezione dei moduli comprende di norma da 700 a 1400 parole, esclusi formule, programmi ed esercizi; nelle parti Origini, Algebra e Meccanica da 1500 a 2000. La media attesa è di circa trenta parole per periodo; la misura serve come segnale e la decisione spetta alla rilettura.
 
+## Titoli e continuità del discorso
+
+Il titolo identifica il concetto, il risultato o l’esperimento che il lettore troverà nella sezione. Deve essere comprensibile anche nell’indice, dove manca il contesto del paragrafo precedente. Per esempio, «Controlli di parità nei codici di Hamming» indica il contenuto del confronto con l’informatica classica. Nelle consegne il titolo identifica l’argomento e il testo precisa quale calcolo, dimostrazione o discussione si richiede.
+
+L’introduzione presenta il problema che motiva la trattazione. Una data o una notizia biografica è pertinente quando chiarisce quali dati fossero disponibili, da quali ipotesi muovesse l’autore o perché fossero possibili interpretazioni diverse.
+
+Nella rilettura di un periodo si controlla a quale nome rimandi ciascun pronome e quale passaggio logico giustifichi il connettivo. Quando due frasi descrivono una condizione e la sua conseguenza, conviene esprimerne il legame nella sintassi. Se fra le due cambia l’ipotesi o interviene un nuovo risultato, il punto può rendere più evidente la distinzione. Per valutare la scorrevolezza di una dimostrazione si legge la frase per intero, includendo la formula che ne completa il senso.
+
 ## Impianto di una lezione
 
 1. Il problema, la sua origine storica e il legame con le lezioni precedenti.
@@ -38,7 +46,7 @@ Le formule isolate sono numerate automaticamente, nell’ordine in cui compaiono
 
 ## Figure
 
-- Una figura mostra un meccanismo o una struttura che il testo ha già introdotto, e segue il punto in cui serve. La didascalia dice che cosa rappresenta e quali convenzioni usa.
+- Una figura mostra un meccanismo o una struttura che il testo ha già introdotto, e segue il punto in cui serve. La didascalia precisa come leggere le grandezze raffigurate e quali convenzioni regolano assi, colori e scale. Se l’animazione confronta più casi, indica quale parametro varia.
 - Ogni momento ha una frase compiuta, che si comprende anche senza guardare il disegno.
 - I valori mostrati sono calcolati, e le proporzioni sono quelle vere; quando sono convenzionali la didascalia lo dichiara.
 - Un colore ha lo stesso significato in tutta la figura, e nessuna informazione è affidata al solo colore.

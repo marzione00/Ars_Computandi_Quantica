@@ -4,7 +4,7 @@ obiettivo: Estendere la ricerca a un algoritmo qualsiasi e stimarne la probabili
 simbolo: crescita
 fonti: G. Brassard, P. Høyer, An Exact Quantum Polynomial-Time Algorithm for Simon’s Problem, 1997 | G. Brassard, P. Høyer, M. Mosca, A. Tapp, Quantum Amplitude Amplification and Estimation, 2002 | S. A. Cook, The Complexity of Theorem-Proving Procedures, 1971 | Mermin, §4.4
 ---
-L’algoritmo di Grover parte dalla sovrapposizione uniforme, che corrisponde a una scelta casuale fra tutti gli elementi. In molti casi si dispone già di un procedimento migliore di una scelta casuale, benché riesca soltanto con piccola probabilità. Gilles Brassard e Peter Høyer riconobbero nel 1997 che la stessa costruzione geometrica si applica a qualunque algoritmo quantistico di partenza, e con Michele Mosca e Alain Tapp svilupparono la teoria generale, nota come **amplificazione di ampiezza**.
+Lo stato iniziale dell’algoritmo di Grover assegna la stessa probabilità a ogni elemento. Se si dispone già di un procedimento quantistico che prepara la soluzione con probabilità maggiore, è utile conservare questo vantaggio nella fase di amplificazione. Nel 1997 Gilles Brassard e Peter Høyer mostrarono che la costruzione geometrica si estende agli stati preparati da un algoritmo quantistico arbitrario. Insieme a Michele Mosca e Alain Tapp svilupparono poi la teoria generale dell’**amplificazione di ampiezza**.
 
 ## Dalla ricerca all’amplificazione {#generale}
 
@@ -84,7 +84,7 @@ c = measure a;
 
 Le tre assegnazioni che soddisfano la formula, 010, 100 e 110, hanno ciascuna probabilità 9/32. Una seconda iterazione condurrebbe l’angolo oltre 180° e farebbe diminuire la probabilità, perché $\theta$ è già grande: l’amplificazione è utile quando le soluzioni sono rare.
 
-## Il successo certo {#esatta}
+## Amplificazione con probabilità di successo unitaria {#esatta}
 
 Se $p$ è nota, l’ultimo passo si può correggere in modo che l’angolo finale sia esattamente 90°, diminuendo opportunamente la probabilità di partenza oppure sostituendo ai cambi di segno fasi più piccole, e l’algoritmo diventa esatto. In questo modo Brassard e Høyer resero deterministico l’algoritmo di Simon, e la stessa tecnica si applica a ogni algoritmo quantistico la cui probabilità di successo sia conosciuta.
 
@@ -96,13 +96,13 @@ $$\frac{\sqrt{p\,(1-p)}}{T},$$
 
 mentre con $T$ campioni indipendenti sarebbe $\sqrt{p(1-p)/T}$. Per ottenere una cifra decimale in più bastano dieci volte le operazioni, invece di cento. Quando la probabilità cercata è la frazione $M/N$ delle soluzioni il procedimento le conta, e questa applicazione è nota come conteggio quantistico; in generale esso accelera quadraticamente qualunque metodo Monte Carlo il cui campionamento si possa eseguire in modo reversibile.
 
-## Il corrispettivo classico {#classico}
+## Ripetizioni indipendenti e amplificazione quantistica {#classico}
 
 L’amplificazione classica della probabilità, introdotta nel modulo 0, consiste nella ripetizione: se un algoritmo riesce con probabilità $p$ e il successo è riconoscibile, occorrono in media $1/p$ esecuzioni, contro le $1/\sqrt{p}$ della versione quantistica. Le esecuzioni classiche sono però indipendenti, si possono interrompere e distribuire fra più macchine, mentre le iterazioni quantistiche devono susseguirsi nello stesso stato coerente, sicché la profondità del circuito cresce in proporzione al loro numero.
 
 Il guadagno è limitato, ma il metodo si applica in condizioni molto generali. Gli algoritmi classici per la soddisfacibilità, che esplorano un albero di scelte escludendo in anticipo i rami inutili, oppure partono da un’assegnazione casuale e la correggono a piccoli passi, hanno una probabilità di successo per singola esecuzione molto superiore a $2^{-n}$, e l’amplificazione, applicata a quegli stessi algoritmi, ne dimezza l’esponente. Dal punto di vista pratico bisogna però tenere conto della lentezza delle porte protette dagli errori: un vantaggio soltanto quadratico viene assorbito dalla differenza di velocità fra i due tipi di calcolatore, a meno che il problema sia abbastanza grande da richiedere un tempo di calcolo molto lungo.
 
-## Esercizio: Un’altra formula {#altra_formula}
+## Esercizio: Amplificazione per una formula con due soluzioni {#altra_formula}
 
 Si scriva l’oracolo per la formula $x_2 \wedge \neg x_0$, soddisfatta da due assegnazioni su otto. Con $p = 1/4$ una sola iterazione è sufficiente per ottenere il successo certo.
 

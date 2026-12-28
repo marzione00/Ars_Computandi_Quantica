@@ -8,7 +8,7 @@ import { figures, slider, trace } from './controls.mjs';
 const [SIZE, R] = [420, 176];
 const MOST = 60;
 
-export const title = it`I cicli di una moltiplicazione`;
+export const title = it`Cicli della moltiplicazione modulare`;
 export function mount(host) {
   const set = { n: 21, a: 2 };
   const drawing = svg('g');

@@ -24,7 +24,7 @@ export function steered(p, degrees) {
   });
 }
 
-export const title = it`Una scelta a distanza`;
+export const title = it`Misura locale e stato ridotto`;
 export function mount(host) {
   const set = { p: 0.75, angle: 60 };
   const line = svg('path', { class: 'curve other' });
@@ -72,7 +72,7 @@ export function mount(host) {
     el(
       'p',
       {},
-      it`Due qubit si trovano nello stato che contiene 00 con probabilità p e 11 con probabilità 1 − p. Il secondo viene misurato lungo una direzione a scelta. I due punti in ambra sono gli stati in cui il primo si trova dopo i due esiti, con un’area proporzionale alla probabilità; la freccia blu è la sua matrice densità.`,
+      it`La misura dei due qubit nella base computazionale dà 00 con probabilità p e 11 con probabilità 1 − p. Se si misura il secondo qubit lungo la direzione scelta, i punti in ambra rappresentano gli stati del primo condizionati ai due esiti. Le aree sono proporzionali alle rispettive probabilità e il vettore blu rappresenta lo stato ridotto del primo qubit.`,
     ),
     svg(
       'svg',

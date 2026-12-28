@@ -15,7 +15,7 @@ def entry(page, base):
     expect(page.locator('.choices figure > svg')).to_have_count(12)
     expect(page.locator('.part')).to_have_text(['Premesse', 'Teoria', 'Calcolo quantistico'])
     page.click('.choices a[href$="modulo=3"]')
-    expect(page.locator('#title')).to_have_text('Dal qubit al programma')
+    expect(page.locator('#title')).to_have_text('Circuiti quantistici e calcolo reversibile')
     report(
         'pagina di ingresso: nove moduli e le tre parti introduttive, un disegno per ciascuno, il collegamento apre il laboratorio'
     )

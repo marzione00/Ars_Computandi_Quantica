@@ -1,16 +1,16 @@
 ---
-titolo: La tesi di Church–Turing alla luce del percorso
+titolo: Calcolabilità ed efficienza nella tesi di Church–Turing
 obiettivo: Riconsiderare i limiti del calcolo e distinguere ciò che è dimostrato da ciò che è congetturato.
 simbolo: nastro
 fonti: A. M. Turing, On Computable Numbers, 1936 | R. P. Feynman, Simulating Physics with Computers, 1982 | D. Deutsch, Quantum Theory, the Church–Turing Principle and the Universal Quantum Computer, 1985 | F. Arute e altri, Quantum Supremacy Using a Programmable Superconducting Processor, 2019 | R. Raz, A. Tal, Oracle Separation of BQP and PH, 2019
 ---
-Il libro si è aperto con la definizione di procedimento effettivo e con la tesi che la dichiara completa. Poiché le lezioni successive hanno introdotto un modello di calcolo fondato su leggi fisiche diverse da quelle presupposte da Turing, e ne hanno esaminato gli algoritmi, i dispositivi e le conseguenze, è ora possibile tornare alla questione iniziale e stabilire che cosa sia mutato.
+Il passaggio dalla macchina di Turing al calcolatore quantistico ha conseguenze diverse per le due formulazioni della tesi di Church–Turing. La prima riguarda l’insieme dei problemi risolubili mediante un procedimento effettivo, mentre la seconda riguarda il costo della simulazione di un modello di calcolo mediante un altro.
 
 ```figura nome=storia
-Sette tappe del percorso, dalla definizione di calcolabilità agli standard post-quantum.
+La cronologia raccoglie sette tappe della storia del calcolo, dalla definizione di calcolabilità agli standard post-quantum.
 ```
 
-## Due tesi da distinguere {#tesi}
+## La tesi originaria e la tesi estesa {#tesi}
 
 La **tesi di Church–Turing** afferma che le funzioni calcolabili con un procedimento effettivo sono quelle calcolabili da una macchina di Turing. Il calcolo quantistico la conferma, perché un circuito su $n$ qubit si può simulare conservandone le $2^n$ ampiezze, con la precisione necessaria. L’insieme dei problemi risolubili rimane lo stesso; il problema dell’arresto è indecidibile anche per un calcolatore quantistico.
 
@@ -18,7 +18,7 @@ La versione quantitativa, spesso chiamata **tesi estesa**, afferma che ogni mode
 
 Deutsch propose di sostituirla con un principio di contenuto fisico: ogni sistema fisico finito può essere simulato, con la precisione desiderata, da un calcolatore quantistico universale. Una generalizzazione quantitativa richiederebbe che la simulazione sia anche efficiente, e la sua validità per le teorie che descrivono le interazioni fondamentali, e per la gravità, è un argomento di ricerca attuale.
 
-## La natura dei vantaggi {#vantaggi}
+## Tipi di vantaggio computazionale {#vantaggi}
 
 Gli algoritmi studiati offrono vantaggi di specie differenti, che la tabella riassume.
 
@@ -35,7 +35,7 @@ Le separazioni dimostrate riguardano il numero delle consultazioni di un oracolo
 
 Nella direzione opposta il teorema di Bennett, Bernstein, Brassard e Vazirani indica che la ricerca priva di struttura non ammette guadagni superiori a quello quadratico, e nulla fa ritenere che BQP comprenda i problemi NP-completi. Ne risulta che un calcolatore quantistico è una macchina specializzata, efficace nei problemi dotati di una simmetria che l’interferenza permette di riconoscere.
 
-## La questione sperimentale {#esperimento}
+## Verifiche sperimentali del vantaggio quantistico {#esperimento}
 
 Trattandosi di una congettura sulla fisica, la verifica spetta agli esperimenti. Nel 2019 un gruppo di ricercatori di Google eseguì su un processore di 53 qubit una successione di circuiti casuali, campionandone la distribuzione degli esiti in circa duecento secondi, un compito per il quale stimava necessari diecimila anni su un supercalcolatore. Negli anni seguenti algoritmi classici migliori ridussero drasticamente la seconda cifra, e nuovi esperimenti con un numero maggiore di qubit ristabilirono la distanza. Nel confronto, che prosegue tuttora, anche il termine classico del paragone si modifica quindi con il progresso degli algoritmi.
 
@@ -64,11 +64,11 @@ h q;
 c = measure q;
 ```
 
-## Ciò che rimane aperto {#aperto}
+## Problemi aperti di complessità e di realizzazione fisica {#aperto}
 
 Alcune questioni sono di natura matematica: se BPP sia diversa da BQP, se la fattorizzazione sia davvero difficile per un calcolatore classico, se esistano algoritmi quantistici efficienti per i gruppi non commutativi e, di conseguenza, per i reticoli. Altre sono di natura fisica e tecnica: se la correzione degli errori si possa estendere ai milioni di qubit richiesti, e a quali condizioni. Resta aperta anche la questione dell’utilità, per la quale l’applicazione più promettente è la simulazione di molecole e materiali, da cui Feynman era partito, poiché il calcolatore e il sistema simulato seguono le stesse leggi.
 
-Per alcuni decenni la teoria del calcolo ha potuto considerarsi una parte della matematica, indipendente dalla realizzazione delle macchine. I risultati di Landauer sul costo fisico dell’informazione, di Bell sulle correlazioni che nessun registro classico può riprodurre, e di Shor su un problema aritmetico la cui difficoltà dipende dal modello di calcolo, hanno reso insufficiente questa concezione: stabilire che cosa si possa calcolare, e con quale sforzo, richiede anche la conoscenza delle leggi della natura.
+Lo studio del costo fisico della cancellazione dell’informazione, avviato da Landauer, e quello delle correlazioni fra sistemi lontani, sviluppato da Bell, hanno precisato alcuni dei vincoli che le leggi fisiche impongono all’elaborazione dell’informazione. Il confronto fra gli algoritmi classici e quelli quantistici richiede perciò di specificare, accanto al problema matematico, le operazioni ammesse dal modello e le risorse di cui si misura il consumo.
 
 ## Esercizio: Quattro qubit con profondità minima {#ghz}
 

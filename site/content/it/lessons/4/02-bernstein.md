@@ -5,7 +5,7 @@ simbolo: nascosta
 slide: 3
 fonti: E. Bernstein, U. Vazirani, Quantum Complexity Theory, 1997 | O. Goldreich, L. Levin, A Hard-Core Predicate for All One-Way Functions, 1989 | J. L. Walsh, A Closed Set of Normal Orthogonal Functions, 1923 | Mermin, §2.4
 ---
-Il lavoro che Ethan Bernstein e Umesh Vazirani presentarono nel 1993, e pubblicarono in forma estesa quattro anni dopo, conteneva il primo argomento formale a sostegno dell’idea che le macchine quantistiche violino la versione quantitativa della tesi di Church–Turing discussa nella lezione precedente, purché si ammetta l’uso di un oracolo. Il problema che porta il loro nome costituisce l’elemento di base di quella costruzione, ed è il più semplice nel quale una sola interrogazione quantistica fornisca un’informazione che richiede, con mezzi classici, un numero di interrogazioni crescente con la dimensione dell’ingresso.
+Nel lavoro presentato nel 1993 e pubblicato in forma estesa quattro anni dopo, Ethan Bernstein e Umesh Vazirani esaminarono la versione quantitativa della tesi di Church–Turing nel modello di calcolo con oracolo. Alla base della loro costruzione vi è un problema nel quale una sola interrogazione quantistica fornisce un’informazione per la quale il numero di interrogazioni classiche cresce con la dimensione dell’ingresso.
 
 ## Il problema e il suo costo classico {#problema}
 
@@ -41,7 +41,7 @@ $$A_y = \frac{1}{2^n} \sum_{x} (-1)^{(s \oplus y) \cdot x}.$$
 
 Quando $y = s$ tutti gli addendi valgono 1 e l’ampiezza è uguale a 1. Quando $y \neq s$ la stringa $s \oplus y$ contiene almeno un 1, in una posizione $j$; gli ingressi si possono allora ripartire in coppie che differiscono soltanto per la cifra $j$, e i due addendi di ogni coppia hanno segni opposti, sicché la somma si annulla. La misura restituisce pertanto $s$ con certezza, dopo una sola applicazione dell’oracolo.
 
-## Un caso calcolato per esteso {#caso}
+## Esempio di applicazione del circuito {#caso}
 
 Sia $s = 101$, per cui $f_s(x) = x_2 \oplus x_0$. La tabella riporta, per ciascun ingresso, il segno introdotto dall’oracolo e gli addendi della (6) relativi a due esiti.
 
@@ -57,7 +57,7 @@ Sia $s = 101$, per cui $f_s(x) = x_2 \oplus x_0$. La tabella riporta, per ciascu
 | 111 | 0 | +1 | +1 | −1 |
 
 ```figura nome=segni
-Le ampiezze del registro nel circuito di Bernstein e Vazirani per s = 101. Le colonne rivolte verso il basso rappresentano ampiezze negative.
+Nel circuito di Bernstein e Vazirani con s = 101 le colonne rivolte verso il basso indicano le ampiezze negative del registro.
 ```
 
 Gli addendi della quarta colonna hanno somma 8 e danno $A_{101} = 1$; quelli dell’ultima si elidono e danno $A_{100} = 0$. Il programma seguente realizza il circuito, nel quale l’oracolo si compone di una porta `cx` per ogni 1 della stringa.
@@ -90,7 +90,7 @@ c = measure a;
 101 1
 ```
 
-## Una lettura operatoria {#operatoria}
+## Interpretazione in termini di operatori {#operatoria}
 
 Il medesimo risultato si può ottenere senza sommare le ampiezze, esaminando l’effetto delle porte di Hadamard sulla porta `cx`. Negli stati $\ket{+}$ e $\ket{-}$ il bersaglio di una `cx` resta invariato e il controllo acquista un segno quando il bersaglio è $\ket{-}$; poiché le porte di Hadamard scambiano questi stati con $\ket{0}$ e $\ket{1}$, una `cx` preceduta e seguita da due porte di Hadamard equivale a una `cx` in cui controllo e bersaglio hanno scambiato i ruoli.
 
@@ -122,7 +122,7 @@ Nel circuito di Bernstein e Vazirani le due serie di porte di Hadamard racchiudo
 
 Dalla stessa lettura si ricava un’altra proprietà del circuito, che si può controllare nella scheda **Legami**: in nessun momento i qubit sono entangled, perché lo stato (4) è il prodotto di $n$ stati singoli. Un calcolatore classico che conoscesse la composizione dell’oracolo potrebbe dunque simulare il procedimento senza difficoltà, e il vantaggio quantistico sussiste soltanto nel conteggio delle interrogazioni, in accordo con quanto si è osservato sul significato degli oracoli.
 
-## Il corrispettivo classico {#classico}
+## Le funzioni di Walsh e la trasformata di Hadamard {#classico}
 
 Le funzioni $x \mapsto (-1)^{s \cdot x}$ hanno una storia più antica del calcolo quantistico. I loro valori sono le righe delle matrici che James Joseph Sylvester costruì nel 1867 e che portano oggi il nome di Jacques Hadamard, e corrispondono alle funzioni introdotte da Joseph Walsh nel 1923 come analogo a due valori delle funzioni trigonometriche. La (5) è pertanto una trasformata di Fourier, riferita al gruppo delle stringhe di bit con l’operazione di XOR, e gli stati $\ket{\psi_s}$ ne costituiscono la base ortonormale.
 
@@ -132,7 +132,7 @@ La ricostruzione di una funzione lineare è inoltre un problema centrale della c
 
 Il risultato originario era più ampio. Un rapporto fra $n$ interrogazioni e una sola costituisce infatti una separazione modesta, che Bernstein e Vazirani amplificarono componendo il problema con sé stesso, in modo che la stringa trovata a ciascun livello servisse a formulare la domanda del livello successivo. Con $\ell$ livelli il costo classico diventa dell’ordine di $n^{\ell}$, quello quantistico dell’ordine di $2^{\ell}$, e per $\ell = \log_2 n$ il primo supera ogni polinomio mentre il secondo è uguale a $n$. La separazione divenne esponenziale con il lavoro di Daniel Simon, al quale è dedicata la prossima lezione.
 
-## Esercizio: Un’altra stringa {#stringa}
+## Esercizio: Identificazione della stringa 0110 {#stringa}
 
 Si modifichi l’oracolo in modo che il registro restituisca la stringa 0110, senza intervenire sul registro `a` con altre porte.
 

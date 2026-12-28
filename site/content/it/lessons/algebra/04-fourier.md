@@ -1,6 +1,6 @@
 ---
 titolo: Analisi di Fourier
-obiettivo: Scomporre una funzione in oscillazioni elementari, riconoscerne le ragioni nella simmetria per traslazione e dimostrare che una forma d’onda breve richiede molte frequenze.
+obiettivo: Scomporre una funzione in armoniche e ricavare il vincolo che lega la durata di un segnale alla sua estensione in frequenza.
 simbolo: periodo
 fonti: J. Fourier, Théorie analytique de la chaleur, 1822 | P. G. L. Dirichlet, Sur la convergence des séries trigonométriques, 1829 | H. Wilbraham, On a Certain Periodic Function, 1848 | J. W. Gibbs, Fourier’s Series, 1899 | E. T. Whittaker, On the Functions which are Represented by the Expansions of the Interpolation-Theory, 1915 | H. Nyquist, Certain Topics in Telegraph Transmission Theory, 1928 | C. E. Shannon, Communication in the Presence of Noise, 1949 | J. W. Cooley, J. W. Tukey, An Algorithm for the Machine Calculation of Complex Fourier Series, 1965 | N. Ahmed, T. Natarajan, K. R. Rao, Discrete Cosine Transform, 1974 | H. D. Lüke, The Origins of the Sampling Theorem, 1999 | Lay, §6.8 | Zee, pp. 104, 115–116
 ---
@@ -25,10 +25,10 @@ Che le sinusoidi bastino a rappresentare ogni funzione è invece un teorema da d
 L’esempio meno favorevole è la funzione costante uguale a 1, che non si annulla agli estremi. La (2) fornisce $b_n = 4/(n\pi)$ per $n$ dispari e zero per $n$ pari. Con un solo termine il quadrato medio dell’errore è il 18,9%, con tre termini il 6,7%, e tende a zero al crescere del loro numero. Vicino agli estremi le somme parziali superano però il valore corretto di una quantità che non diminuisce, prossima al 18%, e si addensa in una regione sempre più stretta. Il fenomeno, descritto da Henry Wilbraham nel 1848 in un articolo che passò inosservato, ha preso il nome da Josiah Willard Gibbs, il quale vi richiamò l’attenzione in una lettera del 1899. La convergenza in media quadratica è quindi compatibile con un errore massimo che resta finito.
 
 ```figura nome=armoniche
-Le somme parziali della serie di Fourier di una funzione costante fra 0 e L.
+Le somme parziali della serie di Fourier approssimano la funzione costante nell’intervallo fra 0 e L.
 ```
 
-## Gli esponenziali {#esponenziali}
+## La base degli esponenziali complessi {#esponenziali}
 
 Per funzioni complesse e periodiche, con periodo $L$, conviene la base
 
@@ -36,7 +36,7 @@ $$e_n(x) = \frac{1}{\sqrt{L}}\,e^{2\pi i n x/L}, \quad n = 0, \pm 1, \pm 2, \ldo
 
 che è ortonormale, perché il prodotto $e_m^*e_n$ è un esponenziale che compie un numero intero di giri e ha integrale nullo se $m \neq n$. Le sinusoidi ne sono combinazioni, come mostrano le formule di Euler. Ogni termine è caratterizzato dal **numero d’onda** $k = 2\pi n/L$, che misura la variazione della fase per unità di lunghezza ed è legato alla lunghezza d’onda dalla relazione $\lambda = 2\pi/|k|$. Il segno di $k$ distingue i due versi in cui la fase può crescere, distinzione assente nelle funzioni seno e coseno e necessaria in meccanica quantistica, dove il numero d’onda determina la quantità di moto.
 
-## La trasformata su un numero finito di punti {#finita}
+## La trasformata discreta di Fourier {#finita}
 
 Una successione di $N$ numeri complessi $f_0, \ldots, f_{N-1}$ si può considerare una funzione periodica osservata in $N$ punti equidistanti. Le liste
 
@@ -61,7 +61,7 @@ Ne segue in primo luogo una proprietà delle leggi fisiche. Se una di esse è la
 In secondo luogo si ottiene un risultato utile al calcolo quantistico: dalla (6) si ricava che, spostando una successione di $s$ posti, la coordinata $\hat{f}_y$ viene moltiplicata per $e^{-2\pi i ys/N}$, e il suo modulo rimane invariato. Le probabilità lette dopo una trasformata dipendono soltanto dalla forma della successione, qualunque sia il punto da cui essa comincia. L’algoritmo di Shor si fonda su questa proprietà, perché produce una successione periodica con un punto iniziale casuale e deve ricavarne il periodo.
 
 ```figura nome=traslazione
-Una successione di otto valori e, davanti, le sue coordinate nella base delle onde: le colonne sono i moduli, le lancette le fasi.
+Le colonne in primo piano indicano i moduli dei coefficienti di Fourier della successione di otto valori e le lancette ne indicano le fasi.
 ```
 
 Il programma lo verifica su quattro valori. Il registro contiene le posizioni 1 e 3 con uguale ampiezza, cioè una successione di periodo 2 che parte da 1. La trasformata ne dà i multipli di $4/2$, vale a dire 0 e 2, come avrebbe fatto partendo da 0.
@@ -108,7 +108,7 @@ $$\Delta x\,\Delta k \geq \frac{1}{2},$$
 dimostrata nell’ultimo esercizio, che è un teorema sulle funzioni, valido per i suoni e per i segnali radio come per gli elettroni. Un suono molto breve è privo di un’altezza definita, e la meccanica quantistica vi aggiunge soltanto l’interpretazione del numero d’onda come quantità di moto, divisa per $\hbar$.
 
 ```figura nome=larghezze
-Una forma d’onda gaussiana e la sua trasformata, per tre valori della larghezza.
+Al variare della larghezza della gaussiana nei tre casi illustrati, la larghezza della sua trasformata varia in proporzione inversa.
 ```
 
 L’esperimento permette di comporre alcune forme con un numero variabile di sinusoidi, e di osservare come l’errore si distribuisca.
@@ -121,20 +121,20 @@ L’esperimento permette di comporre alcune forme con un numero variabile di sin
 Un calcolatore riceve una funzione attraverso i valori che essa assume in punti separati da un intervallo $a$. Due onde i cui numeri d’onda differiscono di $2\pi/a$ hanno in quei punti gli stessi valori, perché la loro fase differisce di un numero intero di giri, e il calcolatore non può distinguerle.
 
 ```figura nome=campioni
-Due sinusoidi che assumono gli stessi valori negli stessi dieci punti.
+Nei dieci punti di campionamento le due sinusoidi assumono gli stessi valori, benché abbiano frequenze diverse.
 ```
 
 L’ambiguità scompare se si sa in anticipo che la funzione contiene soltanto numeri d’onda compresi fra $-\pi/a$ e $\pi/a$, un intervallo lungo esattamente $2\pi/a$, poiché in questo caso i valori nei punti determinano la funzione dovunque. Il **teorema del campionamento** ha una storia composita: Edmund Whittaker lo ricavò nel 1915 in uno studio sull’interpolazione, Harry Nyquist ne trovò nel 1928 il corrispettivo per i segnali telegrafici, Vladimir Kotel’nikov lo enunciò nel 1933 per le comunicazioni radio, e Claude Shannon, che lo rese noto nel 1949, lo considerava già patrimonio comune degli ingegneri. I compact disc registrano 44 100 valori al secondo, e possono così riprodurre frequenze fino a 22 050 hertz, poco oltre il limite dell’udito.
 
 Il teorema stabilisce anche quanti numeri indipendenti contenga un segnale di durata $D$ composto di frequenze inferiori a $F$: all’incirca $2FD$. Una funzione continua si riduce così a un vettore di dimensione finita, e la precisione è limitata soltanto da ciò che si trascura al di fuori dei due intervalli.
 
-## Il corrispettivo classico {#classico}
+## Trasformata rapida di Fourier e compressione delle immagini {#classico}
 
 La (5) richiede $N^2$ prodotti se viene calcolata direttamente, e un numero proporzionale a $N\log_2 N$ con l’algoritmo di Cooley e Tukey, del quale tratta il modulo 5. Per un milione di punti il rapporto è di cinquantamila a uno. La stessa trasformata realizza il cambiamento di base annunciato nella lezione 2: i valori di un polinomio nelle radici dell’unità sono, a meno del fattore $\sqrt{N}$ e del segno dell’esponente, la trasformata dei suoi coefficienti, e due polinomi si moltiplicano rapidamente passando ai valori e tornando ai coefficienti.
 
-La compressione delle immagini sfrutta un aspetto diverso. Nel 1974 Nasir Ahmed, T. Natarajan e K. R. Rao proposero una variante della trasformata che usa soltanto coseni, e lo standard JPEG del 1992 la applica a quadrati di otto punti per otto. Le immagini comuni variano lentamente, e in quella base la maggior parte delle coordinate è quasi nulla; arrotondandole si perdono dettagli poco visibili e si riducono di molte volte i numeri da registrare.
+Nel 1974 Nasir Ahmed, T. Natarajan e K. R. Rao proposero la trasformata discreta del coseno, che lo standard JPEG del 1992 applica a blocchi di otto punti per otto. Nelle regioni di un’immagine in cui la luminosità varia lentamente, gran parte dei coefficienti delle frequenze più alte ha un valore prossimo a zero. La quantizzazione di questi coefficienti consente di ridurre il volume dei dati sacrificando dettagli in genere poco percettibili.
 
-Lo scopo della trasformata nel calcolo quantistico è ancora diverso. Il circuito del modulo 5 esegue la (5) su $2^n$ ampiezze con circa $n^2/2$ porte, e tuttavia le coordinate non si possono leggere: una misura ne estrae una sola, con probabilità uguale al quadrato del modulo. Il guadagno si realizza quando poche coordinate portano quasi tutta la probabilità, come accade per una successione periodica, e la posizione di una qualunque di esse basta a risolvere il problema.
+Il circuito del modulo 5 esegue la trasformata (5) su $2^n$ ampiezze con circa $n^2/2$ porte. Una misura restituisce l’indice di un solo coefficiente, con probabilità pari al quadrato del suo modulo. La trasformata risulta quindi particolarmente utile quando la probabilità si concentra su pochi indici dai quali si ricava l’informazione cercata, come nel caso delle successioni periodiche.
 
 ## Problema: Una corda pizzicata {#pizzicata}
 
@@ -156,7 +156,7 @@ In generale manca l’armonica $n$ quando $nc/L$ è un intero, cioè quando la c
 I coefficienti diminuiscono come $1/n^2$, più rapidamente di quelli della funzione costante, che diminuiscono come $1/n$. La differenza dipende dalla regolarità: la forma triangolare è continua e ha uno spigolo, mentre l’altra, prolungata come funzione dispari, ha un salto.
 ```
 
-## Problema: Moltiplicare con le radici dell’unità {#prodotto}
+## Problema: Moltiplicazione di polinomi mediante la trasformata discreta {#prodotto}
 
 Si calcoli il prodotto dei polinomi $1 + 2x$ e $3 + x$ passando attraverso i loro valori nelle quattro radici quarte dell’unità, e si spieghi perché due radici non sarebbero sufficienti.
 
@@ -181,7 +181,7 @@ Il prodotto è $3 + 7x + 2x^2$. Per $x = 10$ i due polinomi valgono 21 e 13, e i
 Con le sole radici 1 e $-1$ si disporrebbe di due valori, insufficienti a determinare un polinomio di secondo grado, che appartiene a uno spazio di dimensione 3. Le potenze $x^0$ e $x^2$ assumono gli stessi valori nei due punti, e il calcolo ne darebbe soltanto la somma, $3 + 2 = 5$: è la stessa ambiguità del campionamento troppo rado.
 ```
 
-## Problema: Il prodotto delle larghezze {#larghezze}
+## Problema: Il principio di indeterminazione di Fourier {#larghezze}
 
 Si dimostri la (9) per una funzione derivabile con integrale di $|f|^2$ uguale a 1, che tenda a zero abbastanza rapidamente all’infinito, supponendo che i valori medi di $x$ e di $k$ siano nulli. Si dica per quali funzioni vale l’uguaglianza.
 

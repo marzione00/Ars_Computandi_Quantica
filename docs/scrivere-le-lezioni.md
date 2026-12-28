@@ -46,7 +46,7 @@ I risultati si scrivono sempre, tranne quando sono troppi per essere letti.
 
 ## Commenti ai programmi
 
-Ogni programma comincia con un commento che dice che cosa fa, seguito da una riga vuota; poi ogni istruzione ha sopra di sé un commento che la spiega a chi non conosce il linguaggio. Restano senza commento le righe che chiudono soltanto un blocco. Un commento ha al massimo 320 caratteri. `tests/unit/notes.test.mjs` lo controlla in lezioni ed esempi, nelle due lingue. Nella pagina i commenti diventano testo accanto al codice; nell’editor si adattano alla larghezza dello schermo.
+Ogni programma comincia con un commento che ne descrive la funzione, seguito da una riga vuota; poi ogni istruzione ha sopra di sé un commento che la spiega a chi non conosce il linguaggio. Restano senza commento le righe che chiudono soltanto un blocco. Un commento ha al massimo 320 caratteri. `tests/unit/notes.test.mjs` lo controlla in lezioni ed esempi, nelle due lingue. Nella pagina i commenti diventano testo accanto al codice; nell’editor si adattano alla larghezza dello schermo.
 
 ````
 ```esempio vista=bonds
@@ -87,7 +87,7 @@ Il messaggio del blocco `regola` spiega il vincolo quando la prova fallisce. Per
 
 La verifica accetta le soluzioni equivalenti che rispettano i vincoli dichiarati. L’attributo `confronta` della soluzione sceglie il confronto:
 
-| Valore | Che cosa deve coincidere |
+| Valore | Criterio di equivalenza |
 |---|---|
 | `stato` | lo stato finale, a meno di una fase comune; è il valore predefinito |
 | `uscita` | la probabilità di ogni risultato classico |

@@ -1,14 +1,14 @@
 ---
 titolo: Spazi di funzioni
-obiettivo: Estendere lunghezza, base e operatore alle funzioni di una variabile continua, e stabilire in quale senso la posizione e la quantità di moto possiedano autovettori.
+obiettivo: Estendere alle funzioni i concetti di norma, base e operatore e precisare il significato degli autovettori generalizzati di posizione e quantità di moto.
 simbolo: spettro
 fonti: F. Riesz, Sur les systèmes orthogonaux de fonctions, 1907 | E. Fischer, Sur la convergence en moyenne, 1907 | E. Schmidt, Über die Auflösung linearer Gleichungen mit unendlich vielen Unbekannten, 1908 | P. A. M. Dirac, The Physical Interpretation of the Quantum Dynamics, 1927 | J. von Neumann, Mathematische Begründung der Quantenmechanik, 1927 | J. von Neumann, Mathematische Grundlagen der Quantenmechanik, 1932 | L. Schwartz, Théorie des distributions, 1950 | R. Bellman, Dynamic Programming, 1957 | F. Kronz, T. Lupher, Quantum Theory and Mathematical Rigor, Stanford Encyclopedia of Philosophy | Lay, §§4.1, 6.7
 ---
-All’inizio del Novecento la teoria delle equazioni integrali aveva condotto David Hilbert a operare con successioni infinite di numeri, soggette alla condizione che la somma dei quadrati sia finita. Nel 1907 Frigyes Riesz ed Ernst Fischer, indipendentemente l’uno dall’altro, dimostrarono che ognuna di queste successioni è l’elenco dei coefficienti di Fourier di una funzione, sicché le due descrizioni sono equivalenti, e l’anno seguente Erhard Schmidt ne trattò l’insieme come uno spazio, con lunghezze e angoli. Vent’anni dopo John von Neumann vide in quel risultato la ragione per la quale la meccanica delle matrici di Heisenberg e quella ondulatoria di Schrödinger fornivano le stesse previsioni: la prima opera sulle successioni, la seconda sulle funzioni, e si tratta dello stesso spazio, che da allora porta il nome di Hilbert.
+All’inizio del Novecento, nello studio delle equazioni integrali, David Hilbert si servì di successioni infinite di numeri a quadrato sommabile. Nel 1907 Frigyes Riesz ed Ernst Fischer dimostrarono indipendentemente che ogni successione di questo tipo si può interpretare come l’insieme ordinato dei coefficienti di Fourier di una funzione a quadrato integrabile. L’anno seguente Erhard Schmidt introdusse nello spazio delle successioni le nozioni di lunghezza e di angolo. Vent’anni più tardi John von Neumann si avvalse dell’equivalenza fra i due spazi per spiegare l’accordo fra la meccanica delle matrici di Heisenberg e la meccanica ondulatoria di Schrödinger, che rappresentano mediante successioni e funzioni gli elementi di uno stesso spazio astratto, lo spazio di Hilbert.
 
 Lo stato di una particella che può trovarsi in qualunque punto di una retta richiede uno spazio di questo tipo. La lezione ne presenta le proprietà necessarie, e indica con precisione i punti in cui l’analogia con i vettori di dimensione finita si interrompe.
 
-## Dalla lista alla funzione {#lista}
+## Dai vettori alle funzioni {#lista}
 
 Si divida un segmento di lunghezza $L$ in $N$ intervalli uguali, di ampiezza $a = L/N$. Se una particella può occupare soltanto questi intervalli il suo stato è una lista di $N$ ampiezze $c_j$, e la probabilità di trovarla nell’intervallo $j$ è $|c_j|^2$. Raddoppiando $N$ le probabilità si dimezzano all’incirca, mentre il loro rapporto con l’ampiezza dell’intervallo si mantiene. Conviene allora porre
 
@@ -19,7 +19,7 @@ cosicché $|\psi(x)|^2$ sia una **densità di probabilità**, cioè una probabil
 $$\braket{\phi}{\psi} = \int \phi(x)^*\,\psi(x)\,dx.$$
 
 ```figura nome=gradini
-Lo stesso stato descritto da 8, 16 e 64 ampiezze. L’altezza di ogni colonna è la probabilità divisa per la larghezza dell’intervallo.
+Nelle tre rappresentazioni dello stesso stato con 8, 16 e 64 ampiezze, l’altezza di ciascuna colonna è il rapporto fra la probabilità dell’intervallo e la sua larghezza.
 ```
 
 Lo spazio $L^2$ è formato dalle funzioni per le quali l’integrale di $|\psi|^2$ è finito. La disuguaglianza di Cauchy assicura che la somma di due di esse appartenga ancora allo spazio, e che il loro prodotto scalare esista. Rispetto alle liste vi è una sola differenza formale: una funzione diversa da zero in un punto isolato ha lunghezza nulla, e affinché valga la condizione che soltanto il vettore nullo abbia lunghezza zero si conviene di considerare uguali due funzioni che differiscano in un insieme privo di lunghezza. La fisica non ne risente, perché nessuna misura determina la densità di probabilità in un solo punto.
@@ -71,7 +71,7 @@ $$\int \delta(x - x_0)\,f(x)\,dx = f(x_0).$$
 Nessuna funzione possiede questa proprietà, e von Neumann, che la giudicò contraddittoria, costruì la propria versione della teoria in modo da farne a meno. Laurent Schwartz, fra il 1945 e il 1950, diede al simbolo un significato rigoroso considerandolo una regola che associa un numero a ogni funzione regolare. Per i calcoli è sufficiente un’interpretazione più elementare. Si prenda una funzione positiva con integrale uguale a 1, concentrata in un intervallo di larghezza $\varepsilon$ intorno a $x_0$: il suo integrale con una funzione continua $f$ è una media dei valori di $f$ in quell’intervallo, e tende a $f(x_0)$ quando $\varepsilon$ tende a zero. La (8) riassume il risultato del passaggio al limite, da eseguire alla fine del calcolo.
 
 ```figura nome=picco
-Tre funzioni gaussiane con area uguale a 1 e larghezza decrescente. In ambra, in una scala diversa, la funzione della quale calcolano la media, il cui valore nel punto centrale è 1/2.
+Tre gaussiane di area unitaria e larghezza decrescente assegnano un peso sempre maggiore ai valori prossimi al centro, dove la funzione in ambra, tracciata su un’altra scala, vale 1/2.
 ```
 
 Con questa convenzione si scrive $\ket{x_0}$ per l’autovettore generalizzato della posizione, e la funzione d’onda diventa l’insieme delle sue coordinate in una base continua:
@@ -93,10 +93,10 @@ $$\bra{\psi}\Pi\ket{\psi} = \int_{x_1}^{x_2} |\psi(x)|^2\,dx.$$
 Dopo un rivelatore che abbia segnalato la presenza nell’intervallo lo stato è $\Pi\ket{\psi}$, diviso per la propria lunghezza. La funzione presenta allora due salti, e la sua trasformata, come quella di ogni funzione con salti, decresce lentamente, sicché la localizzazione della particella ne ha allargato la distribuzione delle quantità di moto.
 
 ```figura nome=intervallo
-Una funzione d’onda, la probabilità di un intervallo e lo stato dopo che la particella vi è stata rivelata.
+La probabilità di rivelare la particella nell’intervallo si ricava dalla funzione d’onda iniziale, mentre lo stato successivo dipende dall’esito della misura.
 ```
 
-## Un registro come retta {#registro}
+## Discretizzazione della posizione su un registro di qubit {#registro}
 
 Su un registro di $n$ qubit la posizione assume $N = 2^n$ valori, e gli autovettori della quantità di moto sono le onde della lezione 4, questa volta di lunghezza 1. La trasformata di Fourier quantistica porta dall’una all’altra base. Il programma prepara su tre qubit l’onda che compie tre giri lungo il registro, nella quale tutte le otto posizioni sono equiprobabili, e applica la trasformata inversa: la quantità di moto risulta determinata, e vale 3.
 
@@ -134,13 +134,13 @@ h q[2];
 
 Il commutatore delle matrici corrispondenti a $X$ e a $P$ su questo registro ha traccia nulla e differisce quindi da $i\hbar I$. La differenza è trascurabile per gli stati che si annullano agli estremi dell’intervallo e contengono soltanto numeri d’onda piccoli rispetto a $\pi/a$, e per gli altri il registro cessa di rappresentare una particella su una retta.
 
-## Il corrispettivo classico {#classico}
+## Approssimazione numerica in spazi di dimensione finita {#classico}
 
 Un calcolatore classico tratta una funzione sostituendo allo spazio infinito un sottospazio di dimensione finita e cercando in esso l’elemento migliore. Il teorema della lezione 3 garantisce che la proiezione è la scelta ottima rispetto alla distanza (3). Il metodo che Boris Galërkin pubblicò nel 1915, preceduto da un procedimento affine di Ivan Bubnov, applica l’idea alle equazioni differenziali richiedendo che l’errore sia ortogonale al sottospazio; il metodo degli elementi finiti, con il quale si progettano ponti e automobili, ne è lo sviluppo.
 
 La difficoltà sorge quando le variabili sono molte, perché con cento intervalli per coordinata una funzione di una variabile richiede 100 numeri, una di tre variabili un milione, una di sei variabili mille miliardi, una crescita che Richard Bellman chiamò maledizione della dimensione. La funzione d’onda di $m$ elettroni dipende da $3m$ coordinate, e la chimica quantistica classica può trattarla soltanto cercando approssimazioni di forma particolare. Un registro quantistico impiega $3mn$ qubit per la stessa griglia con $2^n$ intervalli, un numero che cresce in proporzione a $m$. Restano le difficoltà già ricordate a proposito della trasformata: preparare lo stato iniziale, e ricavare da un numero limitato di letture la grandezza che interessa.
 
-## Problema: Quali potenze appartengono allo spazio {#potenze}
+## Problema: Integrabilità delle funzioni di potenza {#potenze}
 
 Si stabilisca per quali valori di $s$ la funzione $x^{-s}$ appartenga a $L^2$ sull’intervallo fra 0 e 1, sulla semiretta fra 1 e l’infinito, e sull’intera semiretta positiva. Si verifichi che $\psi(x) = 1/\sqrt{\pi(1 + x^2)}$ ha lunghezza 1 sulla retta e che $x\psi$ ha lunghezza infinita.
 

@@ -86,7 +86,7 @@ experiments/   un esperimento per file, caricato quando si apre
 modules.mjs    i nove moduli e le tre parti introduttive, con le sezioni del menu: identificatori, nomi, simboli, slide
 ```
 
-## Che cosa succede quando si esegue un programma
+## Esecuzione di un programma
 
 1. `lab/page/run.mjs` passa il testo a `compile()`, che restituisce qubit, bit e operazioni oppure un errore con la riga e un suggerimento.
 2. `drawCircuit()` disegna le operazioni; premendone una si salta a quel punto.
@@ -98,7 +98,7 @@ modules.mjs    i nove moduli e le tre parti introduttive, con le sezioni del men
 
 La struttura di una pagina e il codice esistono una volta sola; in inglese cambiano i testi.
 
-| Che cosa | Italiano | Inglese |
+| Risorsa | Italiano | Inglese |
 |---|---|---|
 | Pagine | `site/*.html` | `site/en/*.html`, scritte da `tools/english_pages.mjs` con le traduzioni di `tools/english_pages.json` |
 | Testi del codice | nel codice, segnati con `` it`…` `` | `site/assets/common/texts-en.mjs` |

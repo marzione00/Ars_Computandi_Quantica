@@ -1,10 +1,10 @@
 ---
 titolo: Spazi vettoriali e basi
-obiettivo: Riconoscere la struttura comune a frecce, onde e stati quantistici, definire la dimensione e imparare a descrivere uno stesso vettore in basi diverse.
+obiettivo: Definire la dimensione di uno spazio vettoriale e determinare come variano le coordinate di un vettore al cambiare della base.
 simbolo: vettori
 fonti: H. Grassmann, Die lineale Ausdehnungslehre, 1844 | G. Peano, Calcolo geometrico secondo l’Ausdehnungslehre di H. Grassmann, 1888 | P. A. M. Dirac, A New Notation for Quantum Mechanics, 1939 | I. S. Reed, G. Solomon, Polynomial Codes over Certain Finite Fields, 1960 | A. Shamir, How to Share a Secret, 1979 | J.-L. Dorier, A General Outline of the Genesis of Vector Space Theory, 1995 | Lay, §§1.3, 1.7, 4.1, 4.3–4.7 | Zee, pp. 29–31 | Mermin, app. A
 ---
-Due onde che attraversano lo stesso tratto di corda si sommano, e la loro somma è ancora un’onda possibile. Lo stesso accade per le forze applicate a un corpo, per le soluzioni di molte equazioni differenziali e per gli stati di un sistema quantistico. Hermann Grassmann, insegnante a Stettino, riconobbe nel 1844 che questi casi hanno in comune una sola struttura, e ne sviluppò la teoria senza limitare a tre il numero delle dimensioni, in un’opera che la forma inconsueta privò quasi del tutto di lettori. Giuseppe Peano, che ne pubblicò nel 1888 una rielaborazione, vi inserì in un capitolo finale le condizioni che definiscono i sistemi lineari, quasi identiche a quelle che oggi introducono ogni corso di algebra; anche la sua definizione rimase a lungo senza seguito, e divenne di uso comune soltanto fra il 1920 e il 1930.
+Nella teoria lineare delle vibrazioni di una corda, la somma di due soluzioni dell’equazione del moto descrive a sua volta un moto possibile. La stessa proprietà di sovrapposizione ricorre nello studio di numerose equazioni differenziali e, in particolare, dell’equazione di Schrödinger. Una formulazione astratta della struttura algebrica comune a questi problemi risale all’opera di Hermann Grassmann del 1844, nella quale la dimensione dello spazio era arbitraria. Rielaborando il lavoro di Grassmann nel 1888, Giuseppe Peano enunciò gli assiomi degli spazi vettoriali in una forma prossima a quella attuale, entrata nell’uso corrente fra il 1920 e il 1930.
 
 La lezione presenta la definizione, dimostra che ogni spazio di questo tipo ha una dimensione determinata e studia il cambiamento di base, l’operazione della quale le lezioni seguenti si serviranno per ricondurre un problema difficile a uno di soluzione nota.
 
@@ -18,7 +18,7 @@ Se $u$ e $w$ la soddisfano, anche $u + w$ la soddisfa, perché la derivata di un
 
 Per un’equazione che contenga $u^2$ il ragionamento fallisce, poiché $(u + w)^2$ differisce da $u^2 + w^2$. La linearità è quindi una proprietà particolare, che la meccanica classica possiede solo per piccole oscillazioni o per forze di forma speciale. L’equazione di Schrödinger è lineare senza eccezioni conosciute, e da ciò dipende la possibilità di sovrapporre gli stati.
 
-## La definizione {#definizione}
+## Gli assiomi di spazio vettoriale {#definizione}
 
 Uno **spazio vettoriale** è un insieme $V$ di elementi, chiamati **vettori**, per i quali sono definite la somma di due elementi e la moltiplicazione per un numero, con risultati che appartengono ancora a $V$. La somma deve essere commutativa e associativa, deve esistere un vettore nullo e ogni vettore deve avere un opposto. La moltiplicazione deve soddisfare le uguaglianze
 
@@ -35,7 +35,7 @@ Un insieme che non soddisfa la definizione è quello delle distribuzioni di prob
 
 Seguendo la notazione introdotta da Paul Dirac nel 1939, un vettore di stato si scrive $\ket{\psi}$, dove il segno racchiuso nel simbolo è soltanto un nome. Le lezioni di Algebra useranno il carattere grassetto per i vettori qualsiasi e il simbolo di Dirac per gli stati.
 
-## Combinazioni e indipendenza {#indipendenza}
+## Combinazioni lineari e indipendenza {#indipendenza}
 
 Dati i vettori $\mathbf{b}_1, \ldots, \mathbf{b}_m$, ogni espressione della forma
 
@@ -62,12 +62,12 @@ genera ancora lo spazio. Si ripeta il passaggio con $\mathbf{w}_2$, scrivendolo 
 Se due basi hanno $m$ e $n$ elementi, applicando il teorema nei due sensi si ottiene $m \leq n$ e $n \leq m$. Il numero comune si chiama **dimensione**. Lo spazio $\mathbb{C}^n$ ha dimensione $n$, quello delle soluzioni della (1) ha dimensione 2, i polinomi di grado minore o uguale a $d$ formano uno spazio di dimensione $d + 1$.
 
 ```figura nome=dimensione
-Le combinazioni di uno, due e tre vettori indipendenti nello spazio ordinario.
+Le combinazioni lineari di uno, due e tre vettori indipendenti generano rispettivamente una retta, un piano e l’intero spazio tridimensionale.
 ```
 
 Le funzioni definite su un intervallo formano uno spazio che contiene insiemi indipendenti con un numero illimitato di elementi, come le potenze $1, x, x^2, \ldots$, e nessuna base finita. Gli spazi di questo genere richiedono una nozione di convergenza, e saranno trattati nella lezione 6; per un registro di $n$ qubit la dimensione è $2^n$, sempre finita.
 
-## Cambiare base {#cambio}
+## Il cambiamento di base {#cambio}
 
 Un vettore è indipendente dalla base scelta per descriverlo, mentre le sue coordinate ne dipendono. Siano $\mathbf{b}_1, \ldots, \mathbf{b}_n$ una base di $\mathbb{C}^n$ e $B$ la matrice che ha questi vettori per colonne. Se $\mathbf{c}$ è la lista delle coordinate di $\mathbf{v}$ nella nuova base, la (3) si legge
 
@@ -76,7 +76,7 @@ $$\mathbf{v} = B\mathbf{c}, \quad \mathbf{c} = B^{-1}\mathbf{v}.$$
 La matrice $B$ è invertibile, perché ogni vettore ha coordinate e queste sono uniche. Passare da una descrizione all’altra equivale dunque a moltiplicare per una matrice o per la sua inversa. Nel piano, per esempio, il vettore $\mathbf{v} = (4, 5)$ ha coordinate 1 e 2 nella base formata da $(2, 1)$ e $(1, 2)$, come si controlla sommando il primo vettore e il doppio del secondo.
 
 ```figura nome=coordinate
-Lo stesso vettore nella base ordinaria e in una base obliqua. Le linee sottili sono i luoghi in cui una coordinata è intera.
+Nel passaggio dalla base canonica alla base obliqua cambiano le coordinate del vettore. Le linee sottili individuano i punti in cui una delle coordinate è intera.
 ```
 
 Per un qubit la base abituale è quella dei due stati $\ket{0}$ e $\ket{1}$ che la misura distingue. Un’altra è formata dagli stati
@@ -106,7 +106,7 @@ h q;
 
 Lo stato è quasi certo in una base e incerto nell’altra, dal che si deduce che la dispersione dei risultati non è una proprietà del solo vettore, e riguarda il rapporto fra il vettore e la base nella quale si esegue la misura.
 
-## Una base adatta al problema {#adatta}
+## Criteri di scelta della base {#adatta}
 
 Dalla scelta della base può dipendere la difficoltà di un calcolo. Un polinomio di secondo grado $q(x) = a_0 + a_1x + a_2x^2$ è descritto dai tre coefficienti, che sono le sue coordinate nella base $1, x, x^2$, ma è determinato altrettanto bene dai valori che assume in tre punti distinti $x_1$, $x_2$ e $x_3$. Per ciascun punto si costruisca infatti il polinomio che vale 1 in quel punto e 0 negli altri due; per il primo è
 
@@ -115,18 +115,18 @@ $$\ell_1(x) = \frac{(x - x_2)(x - x_3)}{(x_1 - x_2)(x_1 - x_3)},$$
 e gli altri si ottengono scambiando gli indici. I tre polinomi sono indipendenti, perché calcolando una loro combinazione nulla in $x_1$ si trova che il primo coefficiente è zero, e così per gli altri; essendo tre in uno spazio di dimensione tre, formano una base. In essa le coordinate di $q$ sono i valori $q(x_1)$, $q(x_2)$ e $q(x_3)$.
 
 ```figura nome=punti
-Una parabola come somma dei tre polinomi della (8), ciascuno moltiplicato per il valore da assumere nel proprio punto.
+La parabola si ottiene sommando i tre polinomi della (8), ciascuno moltiplicato per il valore prescritto nel rispettivo punto di interpolazione.
 ```
 
 Ciascuna descrizione è conveniente per operazioni diverse. Moltiplicare due polinomi dati mediante i coefficienti richiede tutti i prodotti fra un coefficiente del primo e uno del secondo, circa $d^2$ operazioni per polinomi di grado $d$, mentre, se sono dati i valori negli stessi punti, basta moltiplicare i valori corrispondenti. La lezione 4 mostrerà che, con una scelta opportuna dei punti, anche il passaggio da una base all’altra è rapido.
 
-## Il corrispettivo classico {#classico}
+## Rappresentazione dei polinomi e codici di Reed–Solomon {#classico}
 
 L’equivalenza fra coefficienti e valori ha due applicazioni che appartengono all’informatica classica. Nel 1960 Irving Reed e Gustave Solomon proposero di trasmettere un messaggio di $k$ simboli come i valori, in $n$ punti, del polinomio che ha quei simboli per coefficienti. Poiché $k$ valori qualsiasi determinano il polinomio, il messaggio si ricostruisce anche se ne vanno perduti $n - k$, proprietà sulla quale si fondano i codici che proteggono i dischi ottici e i codici a barre bidimensionali. Nel 1979 Adi Shamir usò la stessa proprietà per dividere un segreto fra $n$ persone in modo che $k$ di esse, comunque scelte, possano ricostruirlo e $k - 1$ non ne ricavino alcuna informazione. In entrambi i casi i numeri complessi sono sostituiti dai resti della divisione per un numero primo, che si possono sommare, moltiplicare e dividere con le stesse regole, e i teoremi di questa lezione restano validi senza modifiche.
 
-La nozione di dimensione permette di precisare in che cosa le due teorie si somiglino e in che cosa differiscano. Lo stato di $n$ bit probabilistici indipendenti è descritto da $n$ numeri, quello di $n$ bit con correlazioni arbitrarie da $2^n - 1$, e per i qubit la dimensione dello spazio è ugualmente $2^n$. La crescita esponenziale del numero dei coefficienti è dunque comune; a distinguere i due casi è il loro segno, sempre positivo per le probabilità, mentre le ampiezze possono annullarsi a vicenda.
+La dimensione dello spazio degli stati consente di confrontare le risorse necessarie per descrivere sistemi classici e quantistici. Per specificare la distribuzione di $n$ bit probabilistici indipendenti bastano $n$ numeri, mentre per $n$ bit con correlazioni arbitrarie occorrono $2^n - 1$ parametri reali. Anche per i qubit la dimensione dello spazio cresce come $2^n$, con una differenza essenziale per il calcolo delle probabilità. Le probabilità classiche sono non negative, mentre le ampiezze complesse possono sommarsi fino ad annullarsi.
 
-## Problema: Tre vettori e due aritmetiche {#tre_vettori}
+## Problema: Dipendenza lineare e scelta del campo {#tre_vettori}
 
 Si dica se i vettori $(1, 1, 0)$, $(0, 1, 1)$ e $(1, 0, 1)$ formino una base dello spazio a tre dimensioni, e si trovino le coordinate di $(1, 0, 0)$. Si ripeta l’esame supponendo che le componenti siano bit e che la somma sia quella modulo 2, nella quale $1 + 1 = 0$.
 
@@ -166,7 +166,7 @@ Per $n = 6$ si trova $(17{,}944 - 0{,}056)/2{,}236 = 8$, come deve essere. Il te
 Nella base dei primi due termini la successione si calcola un passo alla volta; in quella delle progressioni geometriche ogni passo è la moltiplicazione di ciascuna coordinata per un numero fisso. Le due progressioni sono gli autovettori dell’operazione che fa avanzare la successione di un posto, nozione alla quale è dedicata la lezione 7.
 ```
 
-## Problema: Un segreto diviso {#segreto}
+## Problema: Condivisione di un segreto mediante interpolazione {#segreto}
 
 Un segreto $s$, compreso fra 0 e 12, è il valore in $x = 0$ di un polinomio di secondo grado con coefficienti interi, e tutti i calcoli si eseguono prendendo il resto della divisione per 13. Tre persone possiedono le coppie $(1, 10)$, $(2, 6)$ e $(3, 6)$, composte da un punto e dal valore corrispondente. Si ricostruisca il segreto, e si dimostri che due sole persone non ne ricavano alcuna informazione.
 

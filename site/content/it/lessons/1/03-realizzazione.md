@@ -4,9 +4,9 @@ obiettivo: Riconoscere i requisiti di un calcolatore quantistico e il modo in cu
 simbolo: criostato
 fonti: J. I. Cirac, P. Zoller, Quantum Computations with Cold Trapped Ions, 1995 | Y. Nakamura, Yu. A. Pashkin, J. S. Tsai, Coherent Control of Macroscopic Quantum States in a Single-Cooper-Pair Box, 1999 | D. P. DiVincenzo, The Physical Implementation of Quantum Computation, 2000 | Haroche, Raimond, §§3.3, 8.4, 8.6
 ---
-La teoria del calcolo quantistico prescinde dal sistema fisico che ne ospita gli stati, come quella del calcolo classico prescinde dai transistor. Il passaggio dalla teoria al dispositivo incontra però una difficoltà assente nell’elettronica digitale, perché richiede sistemi tanto isolati da conservare le ampiezze e, nello stesso tempo, tanto accessibili da poter essere manipolati e letti, due esigenze fra le quali ciascuna delle tecnologie disponibili realizza un diverso compromesso.
+La realizzazione fisica di un qubit richiede un controllo selettivo delle sue interazioni. L’accoppiamento con l’ambiente può compromettere la coerenza dello stato, mentre quello con gli apparati di controllo è necessario per preparare il qubit, eseguire le operazioni e misurarne l’esito. Le diverse tecnologie si possono confrontare in base alle soluzioni adottate per conciliare queste esigenze.
 
-## I requisiti {#requisiti}
+## Requisiti fisici di un qubit {#requisiti}
 
 Le prime proposte concrete risalgono al 1995, quando Ignacio Cirac e Peter Zoller descrissero un calcolatore costituito da ioni sospesi in una trappola e comandati da impulsi laser; una porta logica fra due qubit fu realizzata nello stesso anno, con un singolo ione, dal gruppo di David Wineland. Nel 2000 David DiVincenzo raccolse in cinque criteri le condizioni che un dispositivo deve soddisfare:
 
@@ -18,7 +18,7 @@ Le prime proposte concrete risalgono al 1995, quando Ignacio Cirac e Peter Zolle
 
 Il terzo criterio si esprime mediante due tempi caratteristici: $T_1$, nel quale il qubit perde energia e passa da $\ket{1}$ a $\ket{0}$, e $T_2$, nel quale si perde la fase relativa. Se una porta dura $\tau$, il numero di operazioni che si possono eseguire prima che lo stato sia compromesso è dell’ordine di $T_2/\tau$, ed è questo rapporto, piuttosto che il valore dei singoli tempi, a misurare la qualità di una tecnologia.
 
-## Il comando di un qubit {#rabi}
+## Controllo dello stato di un qubit {#rabi}
 
 Il metodo con cui si realizzano le porte è comune a quasi tutti i dispositivi, e proviene dalla risonanza magnetica che Isidor Rabi mise a punto negli anni Trenta. Due livelli di energia separati da $\Delta E$ vengono illuminati con una radiazione di frequenza $\nu = \Delta E / h$. Finché la radiazione agisce, lo stato ruota sulla sfera di Bloch attorno a un asse orizzontale con velocità angolare $\Omega$ proporzionale all’intensità del campo, e la probabilità di trovare il sistema nel livello superiore, partendo da quello inferiore, oscilla secondo la legge
 
@@ -56,7 +56,7 @@ $$\bar{n} = \frac{1}{e^{h\nu / kT} - 1},$$
 e scende sotto un milionesimo a 15 millikelvin, ragione per la quale il processore è collocato sul piano più freddo di un refrigeratore a diluizione.
 
 ```figura nome=criostato
-I piani di un refrigeratore a diluizione. Le temperature sono indicative, e variano da un apparecchio all’altro.
+Le temperature indicate per i diversi stadi del refrigeratore a diluizione sono valori di riferimento e variano secondo la configurazione dell’apparecchio.
 ```
 
 ## Altre realizzazioni {#altre}
@@ -71,13 +71,13 @@ I piani di un refrigeratore a diluizione. Le temperature sono indicative, e vari
 
 La varietà delle soluzioni indica che nessuna tecnologia ha finora prevalso, e il modello a circuiti adottato in questo libro è comune a tutte, benché ciascuna disponga di un proprio insieme di porte elementari nel quale il programma deve essere tradotto.
 
-## Il corrispettivo classico {#classico}
+## Stabilità dei bit classici e coerenza dei qubit {#classico}
 
 Un bit di un calcolatore elettronico è rappresentato da una grandezza macroscopica, la carica o la tensione di un nodo, alla quale contribuisce un gran numero di elettroni. Ogni porta riceve in ingresso un segnale imperfetto e ne restituisce uno ripristinato, riportandolo al valore nominale più vicino, e gli errori non si accumulano. John von Neumann, nelle lezioni tenute nel 1952, dimostrò inoltre che un calcolo affidabile si può ottenere da componenti che sbagliano con una probabilità sufficientemente piccola, replicando i segnali e decidendo a maggioranza.
 
 Nessuno dei due rimedi si trasferisce direttamente ai qubit, perché il ripristino richiede di conoscere il segnale, e la lettura di un qubit ne distrugge la sovrapposizione, mentre la replica è vietata dal teorema che verrà dimostrato nel modulo 7, secondo il quale uno stato quantistico ignoto non può essere copiato. La scoperta, avvenuta fra il 1995 e il 1998, che la correzione degli errori è nondimeno possibile anche per gli stati quantistici, purché la probabilità di errore di ciascuna porta sia inferiore a una soglia, ha trasformato la costruzione di un calcolatore quantistico in un problema di ingegneria.
 
-## Esercizio: Un impulso parziale {#impulso}
+## Esercizio: Probabilità di eccitazione in funzione dell’impulso {#impulso}
 
 Si determini l’angolo dell’impulso che porta il qubit nel livello superiore con probabilità 1/4.
 

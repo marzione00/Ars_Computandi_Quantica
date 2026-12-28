@@ -1,6 +1,6 @@
 ---
 titolo: L’oscillatore armonico
-obiettivo: Ricavare i livelli dell’oscillatore con un procedimento algebrico, confrontarne il moto con quello classico e spiegare perché un qubit richiede un oscillatore imperfetto.
+obiettivo: Ricavare lo spettro dell’oscillatore armonico con il metodo algebrico e spiegare il ruolo dell’anarmonicità nella realizzazione di un qubit.
 simbolo: orologio
 fonti: M. Planck, Eine neue Strahlungshypothese, 1911 | R. S. Mulliken, The Band Spectrum of Boron Monoxide, 1924 | W. Heisenberg, Über quantentheoretische Umdeutung kinematischer und mechanischer Beziehungen, 1925 | E. Schrödinger, Quantisierung als Eigenwertproblem, Zweite Mitteilung, 1926 | E. Schrödinger, Der stetige Übergang von der Mikro- zur Makromechanik, 1926 | M. Born, P. Jordan, Elementare Quantenmechanik, 1930 | P. A. M. Dirac, The Principles of Quantum Mechanics, 1930 | R. J. Glauber, Coherent and Incoherent States of the Radiation Field, 1963 | J. M. Martinis, M. H. Devoret, J. Clarke, Energy-Level Quantization in the Zero-Voltage State of a Current-Biased Josephson Junction, 1985 | J. Koch e altri, Charge-Insensitive Qubit Design Derived from the Cooper Pair Box, 2007 | H. Kragh, Preludes to Dark Energy: Zero-Point Energy and Vacuum Speculations, 2011 | M. Rushka, J. K. Freericks, A Completely Algebraic Solution of the Simple Harmonic Oscillator, 2020 | R. Babbush, D. W. Berry, R. Kothari, R. D. Somma, N. Wiebe, Exponential Quantum Speedup in Simulating Coupled Classical Oscillators, 2023 | Halliday, Resnick, Walker, §§15.1–15.6, 31.1 | Zee, §IV.2 | Haroche, Raimond, §3.1
 ---
@@ -8,7 +8,7 @@ L’oscillatore ebbe un ruolo nella teoria dei quanti fin dall’origine, poich�
 
 I livelli si possono dunque ricavare in due modi, e questa lezione segue il primo, nella forma algebrica che Max Born e Pascual Jordan, e poco dopo Paul Dirac, esposero nei loro trattati del 1930. Il procedimento evita di risolvere un’equazione differenziale del secondo ordine e rende manifesto che i livelli dipendono soltanto dal commutatore di posizione e quantità di moto. L’interesse per il calcolo quantistico è diretto: un circuito superconduttore è un oscillatore, e la condizione che permette di farne un qubit si comprende a partire dai suoi livelli.
 
-## Due operatori {#operatori}
+## Operatori di creazione e di annichilazione {#operatori}
 
 L’hamiltoniana è quella classica, con $X$ e $P$ al posto delle variabili:
 
@@ -43,14 +43,14 @@ $$\varphi_0' = -\frac{m\omega}{\hbar}\,x\varphi_0, \quad \varphi_0(x) = \left(\f
 Il suo scarto quadratico medio è $\sqrt{\hbar/2m\omega}$, e il prodotto con quello della quantità di moto è $\hbar/2$. È lo stato che raggiunge il limite dimostrato in un esercizio della lezione 5. Gli altri si ottengono applicando $a^\dagger$, che a ogni passo moltiplica il polinomio davanti all’esponenziale per un’espressione di primo grado, ne aumenta il grado di uno e aggiunge un nodo. Poiché ogni livello discende da $\varphi_0$, che è unico, non ve ne sono altri.
 
 ```figura nome=livelli
-I primi quattro livelli dell’oscillatore e le rispettive funzioni d’onda. I segmenti tratteggiati terminano dove una particella classica con la stessa energia invertirebbe il moto.
+Per i primi quattro livelli dell’oscillatore, le funzioni d’onda sono affiancate da segmenti tratteggiati i cui estremi indicano i punti di inversione del moto classico alla stessa energia.
 ```
 
 I livelli sono equidistanti, diversamente da quelli della buca, che si allontanano. La distanza è proporzionale alla frequenza, e per gli oggetti ordinari è trascurabile: un pendolo di un chilogrammo e di un metro, che oscilli con ampiezza di un centimetro, si trova a un livello con $n$ prossimo a $1{,}5 \cdot 10^{30}$. L’energia del livello inferiore, detta **energia di punto zero**, non può essere ceduta, poiché nessuno stato ne possiede una minore. Essa dipende dalla massa attraverso $\omega$, e ciò spiega l’osservazione di Mulliken: due isotopi hanno energie di punto zero diverse, e le righe dei loro spettri risultano spostate.
 
-## Il moto {#moto}
+## Evoluzione degli stati coerenti {#moto}
 
-In uno stato stazionario nulla oscilla. Hendrik Lorentz fece notare a Schrödinger, nella primavera del 1926, che le sue funzioni non presentavano alcun movimento simile a quello classico, e la risposta fu un pacchetto che si muove nella parabola conservando la propria forma. Esso si costruisce chiedendo che $a$ si comporti come il numero complesso di cui ha preso il posto. Per ogni $\alpha$ complesso si cerchi un vettore tale che
+Nella primavera del 1926 Hendrik Lorentz osservò che la densità di probabilità di uno stato stazionario dell’oscillatore è indipendente dal tempo e quindi non riproduce il moto oscillatorio classico. In risposta a Lorentz, Schrödinger costruì un pacchetto che oscilla nel potenziale parabolico conservando la propria forma. Esso si costruisce chiedendo che $a$ si comporti come il numero complesso di cui ha preso il posto. Per ogni $\alpha$ complesso si cerchi un vettore tale che
 
 $$a\ket{\alpha} = \alpha\ket{\alpha}, \quad \ket{\alpha} = e^{-|\alpha|^2/2}\sum_{n = 0}^{\infty} \frac{\alpha^n}{\sqrt{n!}}\,\ket{n}.$$
 
@@ -63,7 +63,7 @@ $$\ket{\psi(t)} = e^{-i\omega t/2}\,\ket{\alpha e^{-i\omega t}}.$$
 Lo stato resta coerente, e il suo parametro ruota come la variabile classica. La posizione media è $\sqrt{2\hbar/m\omega}\,|\alpha|\cos(\omega t - \gamma)$, dove $\gamma$ è l’argomento di $\alpha$; la larghezza è in ogni istante quella dello stato inferiore, perché anche la condizione $a\varphi = \alpha\varphi$ ha per soluzione una gaussiana con lo stesso esponente quadratico.
 
 ```figura nome=coerente
-Due pacchetti nella stessa parabola. Quello in blu ha la larghezza del livello inferiore, quello in ambra è inizialmente due volte più stretto.
+Nel medesimo potenziale parabolico il pacchetto blu ha la larghezza dello stato fondamentale e quello in ambra ha inizialmente una larghezza dimezzata.
 ```
 
 Schrödinger sperava che pacchetti di questo genere rappresentassero le particelle in ogni circostanza. Il risultato dipende invece dall’equidistanza dei livelli, per la quale tutte le fasi relative tornano al valore iniziale dopo un periodo, e nella maggior parte dei sistemi un pacchetto si disperde. La stessa proprietà fa dell’oscillatore un orologio esatto, come si può verificare con un programma che ne rappresenta i primi quattro livelli con due cifre binarie, prepara una sovrapposizione uniforme, lascia passare un quarto di periodo e lo rilegge con la trasformata di Fourier.
@@ -105,17 +105,17 @@ In un circuito composto di un condensatore e di un induttore l’energia è $Q^2
 
 Per usarlo come qubit occorre limitarsi ai primi due livelli, e l’equidistanza lo impedisce. Un segnale oscillante alla pulsazione $\omega$ equivale a una forza esterna, che aggiunge ad $a$ un numero dipendente dal tempo. Lo stato resta allora un autovettore di $a$: a partire da $\ket{0}$ il segnale produce uno stato coerente, distribuito su molti livelli, e in nessun istante lo stato $\ket{1}$.
 
-A questo inconveniente si rimedia rendendo diverse le distanze. Una giunzione Josephson sostituisce all’energia dell’induttore, proporzionale al quadrato di una variabile $\varphi$, l’espressione $-E_J\cos\varphi$. Per oscillazioni piccole la differenza è una correzione, calcolata nel secondo esercizio, e
+Per rendere selettiva l’eccitazione si modifica la spaziatura fra i livelli introducendo una giunzione Josephson, che sostituisce all’energia dell’induttore, proporzionale al quadrato di una variabile $\varphi$, l’espressione $-E_J\cos\varphi$. Per oscillazioni piccole la differenza è una correzione, calcolata nel secondo esercizio, e
 
 $$E_n - E_{n-1} \approx \sqrt{8E_JE_C} - nE_C,$$
 
 dove $E_C$ è l’energia di carica di un elettrone sul condensatore. Con $E_J/h = 14$ gigahertz ed $E_C/h = 0{,}25$ il primo salto è a 5,04 gigahertz e il secondo a 4,79. Un segnale accordato sul primo, purché duri molto più del reciproco di 0,25 gigahertz, cioè di 4 nanosecondi, lascia quasi vuoto il terzo livello. John Martinis, Michel Devoret e John Clarke osservarono livelli distinti in una giunzione nel 1985; il dispositivo descritto qui è il **transmon**, proposto nel 2007 da Jens Koch e dai suoi collaboratori a Yale.
 
 ```figura nome=salita
-Le probabilità dei livelli durante lo stesso segnale. A sinistra un oscillatore esatto, a destra un circuito del quale il segnale collega soltanto i primi due livelli.
+Lo stesso segnale modifica le probabilità di occupazione dei livelli di un oscillatore armonico, a sinistra, e di un circuito in cui accoppia soltanto i primi due livelli, a destra.
 ```
 
-## Il corrispettivo classico {#classico}
+## Simulazione di sistemi di oscillatori accoppiati {#classico}
 
 Un insieme di oscillatori classici collegati fra loro è descritto dall’equazione $\ddot{\mathbf{u}} = -\omega_0^2K\mathbf{u}$, come le perline della lezione 7 di Algebra. La matrice $K$ si può scrivere come $BB^{T}$, dove $B$ ha una riga per ogni massa e una colonna per ogni tratto di filo, con 1 e $-1$ ai due estremi del tratto. Posto $\mathbf{v} = \dot{\mathbf{u}}$ e $\mathbf{y} = \omega_0B^{T}\mathbf{u}$, che rappresenta gli allungamenti, il sistema diventa
 

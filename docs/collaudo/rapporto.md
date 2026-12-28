@@ -1,4 +1,4 @@
-# 1.9.5 · Stato delle verifiche
+# 1.9.6 · Stato delle verifiche
 
 Verifica locale del 28 dicembre 2026 con Node.js 24.24, Python 3.12, Playwright 1.62 e Chromium 158 su Linux. Le verifiche riguardano il ramo di revisione. Il controllo della versione pubblicata resta da eseguire dopo il rilascio.
 
@@ -18,6 +18,14 @@ Verifica locale del 28 dicembre 2026 con Node.js 24.24, Python 3.12, Playwright 
 | Uso senza rete | `tests/browser/offline.py`, su HTTPS locale: apertura senza rete dopo la prima visita, copie alterate sostituite, passaggio a una versione nuova. |
 | Sito pubblicato | Da verificare dopo la pubblicazione, aprendo la pagina iniziale e una lezione per lingua e confrontando il numero di versione. |
 | Integrità | SHA-256 di 394 file pubblicati e SRI di 98 risorse locali verificati. |
+
+## Revisione dell’edizione italiana nella 1.9.6
+
+Il confronto con la 1.9.5 ha riguardato i 68 file delle lezioni, le 12 raccolte di esempi, la guida e il glossario. Nei 753 titoli e sottotitoli di questi file sono comprese le voci del glossario e le intestazioni degli esercizi. La revisione ha modificato 258 titoli nelle lezioni e 15 nelle raccolte di esempi. Le 59 sezioni dedicate al confronto con l’informatica classica hanno ora titoli specifici.
+
+La revisione delle didascalie ha interessato tutte le 142 figure delle lezioni e 90 figure del glossario. Per le animazioni, una stessa didascalia accompagna le diverse fasi. Le brevi indicazioni sui singoli fotogrammi e i commenti del codice restano distinti dal testo espositivo.
+
+Nel confronto fra i sorgenti delle due versioni coincidono, file per file e nello stesso ordine, le formule in linea, le 544 formule isolate, i 669 identificatori di sezione e le fonti delle lezioni. Sono rimasti invariati i blocchi di codice e i risultati attesi. Gli indici sono stati rigenerati a partire dai testi aggiornati. Il controllo si riferisce all’edizione italiana. L’edizione inglese conserva la propria redazione.
 
 ## Prove di regressione della 1.9.5
 

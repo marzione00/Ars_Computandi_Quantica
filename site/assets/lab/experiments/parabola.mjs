@@ -23,7 +23,7 @@ export const mean = ({ away, width }) => away ** 2 / 2 + (width ** 2 + width ** 
 const [W, H, LOW] = [800, 260, 150];
 const REACH = 7;
 const TURN = 2 * Math.PI;
-export const title = it`Un pacchetto nella parabola`;
+export const title = it`Evoluzione di un pacchetto nel potenziale armonico`;
 export function mount(host) {
   const set = { away: 3, width: 1 };
   let angle = 0;

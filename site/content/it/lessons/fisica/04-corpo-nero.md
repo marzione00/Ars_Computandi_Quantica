@@ -1,12 +1,12 @@
 ---
 titolo: Il corpo nero e la costante di Planck
-obiettivo: Ricostruire l’origine della formula di Planck e discutere che cosa significhi attribuire una scoperta a una data e a una persona.
+obiettivo: Ricostruire la derivazione della legge di Planck e confrontare i criteri con cui gli storici datano l’introduzione del quanto di energia.
 simbolo: spettro
 fonti: G. Kirchhoff, Über das Verhältniss zwischen dem Emissionsvermögen und dem Absorptionsvermögen der Körper für Wärme und Licht, 1860 | Lord Rayleigh, Remarks upon the Law of Complete Radiation, 1900 | M. Planck, Zur Theorie des Gesetzes der Energieverteilung im Normalspectrum, 1900 | H. Rubens, F. Kurlbaum, On the Heat-Radiation of Long Wave-Length Emitted by Black Bodies at Different Temperatures, 1901 | A. Einstein, Zur Theorie der Lichterzeugung und Lichtabsorption, 1906 | M. J. Klein, Max Planck and the Beginnings of the Quantum Theory, 1962 | T. S. Kuhn, Historical Structure of Scientific Discovery, 1962 | T. S. Kuhn, Black-Body Theory and the Quantum Discontinuity, 1978 | J. D. Norton, The Logical Inconsistency of the Old Quantum Theory of Black Body Radiation, 1987 | J. D. Norton, The Determination of Theory by Evidence, 1993 | O. Darrigol, The Historians’ Disagreements over the Meaning of Planck’s Quantum, 2001 | D. Hoffmann, On the Experimental Context of Planck’s Foundation of Quantum Theory, 2001 | A. Duncan, M. Janssen, Quantization Conditions, 2020
 ---
-La teoria cinetica, esposta nella lezione precedente, aveva ricondotto il calore al moto disordinato delle molecole, e la probabilità vi interveniva come espressione di una conoscenza incompleta. Un corpo caldo scambia però energia anche con la luce, e intorno alla metà dell’Ottocento rimaneva da stabilire se la radiazione possedesse, al pari di un gas, uno stato di equilibrio descrivibile in termini generali. La questione, che apparteneva alla termodinamica e sembrava estranea alla costituzione della materia, condusse nell’arco di quarant’anni alla prima costante della teoria quantistica, in un modo che è ancora oggetto di discussione fra gli storici. Questa lezione ricostruisce sia l’origine della formula sia quella della sua interpretazione.
+Un corpo caldo scambia energia con la radiazione elettromagnetica che lo circonda. Verso la metà dell’Ottocento, quando la teoria cinetica aveva già ricondotto il calore al moto disordinato delle molecole, restava da stabilire se anche la radiazione in equilibrio termico obbedisse a una legge indipendente dalla natura dei corpi. Dallo studio di questa legge emerse la costante di Planck, la cui introduzione nel calcolo dello spettro e la cui interpretazione fisica appartengono a momenti distinti della storia della teoria quantistica.
 
-## Una funzione universale {#universale}
+## L’universalità dello spettro di corpo nero {#universale}
 
 Ogni corpo emette radiazione e assorbe una parte di quella che riceve. Fra il 1859 e il 1860 Gustav Kirchhoff dimostrò che il rapporto fra le due capacità è lo stesso per tutti i corpi, a parità di frequenza e di temperatura. Se così non fosse, due corpi di materiale diverso, racchiusi in un recipiente e inizialmente alla stessa temperatura, potrebbero scambiarsi calore fino a creare un dislivello termico senza che alcun lavoro venga compiuto, in contrasto con il secondo principio della termodinamica. Il rapporto è dunque una funzione universale della frequenza $\nu$ e della temperatura $T$.
 
@@ -23,7 +23,7 @@ Conoscere lo spettro a una temperatura equivale dunque a conoscerlo a tutte, ma 
 La misura presupponeva un corpo nero, che in natura non esiste. Il problema fu affrontato alla Physikalisch-Technische Reichsanstalt di Berlino, l’istituto di metrologia fondato nel 1887, dove la ricerca di un campione affidabile di intensità luminosa portò a studiare la radiazione termica con una precisione prima sconosciuta. Nel 1895 Wien e Otto Lummer proposero di realizzare il corpo nero come una cavità dalle pareti a temperatura uniforme, osservata attraverso un piccolo foro, secondo un’idea contenuta già nel lavoro di Kirchhoff.
 
 ```figura nome=cavita
-Una cavità con un foro. La parte assorbita a ogni incontro con la parete, l’80%, è scelta come esempio.
+A ogni riflessione nella cavità la parete assorbe, nell’esempio, l’80% dell’energia incidente.
 ```
 
 Nel 1896 Wien propose per la funzione incognita una forma esponenziale, che nella notazione attuale si scrive
@@ -49,10 +49,10 @@ Fra il febbraio e il novembre dello stesso anno Lummer ed Ernst Pringsheim segna
 | 1500 °C | 196,8 | 147,5 | 202 | 198 | 200 |
 
 ```figura nome=isocromatica
-Le misure a 51,2 micrometri e tre previsioni, ricalcolate con il valore attuale delle costanti; le differenze rispetto alla tabella originale sono di pochi millimetri.
+Per confrontare le tre previsioni con le misure a 51,2 micrometri si sono utilizzati i valori attuali delle costanti, ottenendo scarti di pochi millimetri rispetto alla tabella originale.
 ```
 
-## L’interpolazione di ottobre {#ottobre}
+## La legge di Planck dell’ottobre 1900 {#ottobre}
 
 Secondo un ricordo di Georg Hettner, allievo di Rubens, Planck apprese il risultato in occasione di una visita ricevuta il 7 ottobre, e trovò la nuova formula in pochi giorni. La presentò il 19 ottobre, nella stessa seduta in cui Kurlbaum riferì sulle misure. Il ragionamento riguardava l’entropia $S$ di un risonatore, legata all’energia dalla relazione $dS/dU = 1/T$. Alla legge di Wien corrisponde una derivata seconda inversamente proporzionale a $U$; alle grandi lunghezze d’onda, dove l’energia risulta proporzionale alla temperatura, una derivata inversamente proporzionale a $U^2$. L’espressione più semplice che comprenda i due casi è
 
@@ -63,7 +63,7 @@ la quale si riduce alla prima forma quando $U$ è piccola rispetto a $h\nu$ e al
 $$U = \frac{h\nu}{e^{h\nu/kT} - 1}, \quad u(\nu, T) = \frac{8\pi h\nu^3}{c^3}\, \frac{1}{e^{h\nu/kT} - 1}.$$
 
 ```figura nome=spettro
-La densità di energia, in unità proporzionali al cubo della temperatura. Le tre leggi hanno la stessa scala.
+Per confrontare le tre leggi sulla stessa scala, la densità di energia è espressa in unità proporzionali al cubo della temperatura.
 ```
 
 La formula nacque pertanto come interpolazione fra due comportamenti noti. La tabella precedente mostra che un’espressione differente, quella di Lummer ed Eugen Jahnke, rappresentava i dati altrettanto bene, e Rubens e Kurlbaum motivarono la preferenza per Planck con la maggiore semplicità. È un esempio della condizione che i filosofi della scienza chiamano sottodeterminazione, per la quale un insieme finito di misure, ciascuna con il proprio errore, è compatibile con più leggi, e la scelta richiede criteri ulteriori, fra i quali la semplicità, che da sola non assicura la verità della legge prescelta. Per Planck la formula conservava il carattere di una congettura fortunata finché non se ne fosse trovata la ragione.
@@ -73,14 +73,14 @@ L’esperimento confronta le tre leggi a una temperatura qualsiasi.
 ```esperimento nome=radiazione
 ```
 
-## Il calcolo di dicembre {#dicembre}
+## Il conteggio statistico del dicembre 1900 {#dicembre}
 
 La ragione fu cercata nel metodo che Planck aveva fino ad allora evitato. Boltzmann aveva identificato l’entropia di uno stato con il logaritmo del numero $W$ delle configurazioni microscopiche che lo realizzano, $S = k \ln W$, e per eseguire il conteggio aveva talvolta diviso l’energia in parti finite, da rendere infinitamente piccole alla fine del calcolo. Nella comunicazione del 14 dicembre 1900 Planck considera $N$ risonatori della stessa frequenza, che possiedono insieme un’energia composta di $P$ elementi uguali di grandezza $\varepsilon$. Ogni ripartizione degli elementi fra i risonatori è una **complessione**, e il loro numero è
 
 $$W = \frac{(N + P - 1)!}{P!\,(N - 1)!}.$$
 
 ```figura nome=complessioni
-Il conteggio nel caso di tre risonatori.
+Il conteggio distingue tutte le possibili ripartizioni degli elementi di energia fra tre risonatori.
 ```
 
 Quando $N$ e $P$ sono grandi i fattoriali si approssimano con la formula di Stirling. Posto $x = P/N = U/\varepsilon$, l’entropia di un singolo risonatore risulta
@@ -93,19 +93,19 @@ $$U = \frac{\varepsilon}{e^{\varepsilon/kT} - 1}.$$
 
 La (3) e la legge di Wien (1) richiedono che $U$ sia il prodotto della frequenza per una funzione di $\nu/T$, e ciò accade soltanto se l’elemento di energia è proporzionale alla frequenza, $\varepsilon = h\nu$. Si ritrova così la formula di ottobre.
 
-Tutto dipende dall’avere mantenuto finito l’elemento $\varepsilon$, poiché, se lo si facesse tendere a zero, come prescriveva il procedimento di Boltzmann, la (8) darebbe $U = kT$ per ogni frequenza. Questa è la previsione della meccanica statistica classica, secondo la quale l’energia si distribuisce in parti uguali fra tutti gli oscillatori; poiché le frequenze possibili sono illimitate, l’energia complessiva della radiazione risulterebbe infinita.
+La derivazione richiede che l’elemento di energia $\varepsilon$ rimanga finito. Nel limite in cui esso tende a zero, previsto dal procedimento di Boltzmann, la (8) darebbe $U = kT$ per ogni frequenza. Questa è la previsione della meccanica statistica classica, secondo la quale l’energia si distribuisce in parti uguali fra tutti gli oscillatori; poiché le frequenze possibili sono illimitate, l’energia complessiva della radiazione risulterebbe infinita.
 
 ```figura nome=risonatori
-L’energia media di un risonatore, in rapporto a kT, per cinque valori della frequenza.
+L’altezza delle cinque colonne indica l’energia media dei risonatori in unità di kT al crescere della frequenza.
 ```
 
-Della derivazione esisteva inoltre un controllo indipendente. Dalle misure di radiazione Planck ricavò $h = 6{,}55 \cdot 10^{-27}$ erg·s e $k = 1{,}346 \cdot 10^{-16}$ erg/K. La costante $k$ è il rapporto fra la costante dei gas, nota dalla chimica, e il numero di molecole contenute in una mole, che risultava quindi
+Una verifica indipendente della derivazione era possibile grazie ai valori delle due costanti che Planck ricavò dalle misure di radiazione, $h = 6{,}55 \cdot 10^{-27}$ erg·s e $k = 1{,}346 \cdot 10^{-16}$ erg/K. La costante $k$ è il rapporto fra la costante dei gas, nota dalla chimica, e il numero di molecole contenute in una mole, che risultava quindi
 
 $$\frac{8{,}31 \cdot 10^{7}}{1{,}346 \cdot 10^{-16}} \approx 6{,}17 \cdot 10^{23}.$$
 
 Dividendo per questo numero la carica trasportata da una mole nell’elettrolisi si otteneva la carica elementare, $4{,}69 \cdot 10^{-10}$ unità elettrostatiche, inferiore di poco più del 2% al valore attuale. Le stime che Planck cita, di Franz Richarz e di Joseph John Thomson, erano 1,29 e 6,5 nelle stesse unità, ed egli rivendicò per il proprio valore una precisione molto superiore a ogni determinazione precedente. Lo spettro di una cavità forniva dunque la carica dell’elettrone, e la convergenza di fenomeni tanto lontani costituiva un argomento a favore della teoria assai più forte dell’accordo con lo spettro dal quale essa era stata ricavata.
 
-## Che cosa fu scoperto, e da chi {#scoperta}
+## Le origini dell’ipotesi dei quanti nella storiografia {#scoperta}
 
 I manuali indicano spesso nel 14 dicembre 1900 la nascita della teoria quantistica, e attribuiscono a Planck l’ipotesi che l’energia dei risonatori possa assumere soltanto valori multipli di $h\nu$. Il testo della comunicazione è meno esplicito, giacché Planck chiama l’introduzione di elementi finiti il punto essenziale del calcolo, ma aggiunge che, se il rapporto fra l’energia totale ed $\varepsilon$ non è intero, si prenderà per $P$ un intero vicino, avvertenza difficile da conciliare con l’idea che i valori intermedi siano vietati. Gli storici ne hanno proposto interpretazioni diverse, riassunte di seguito.
 
@@ -118,13 +118,13 @@ I manuali indicano spesso nel 14 dicembre 1900 la nascita della teoria quantisti
 
 La classificazione è quella proposta da Darrigol, e vi sfugge la posizione di Jochen Büttner, Jürgen Renn e Matthias Schemmel, secondo i quali è mal posta la domanda stessa se nel 1900 Planck avesse oltrepassato la fisica classica.
 
-La divergenza riguarda in parte i documenti e in parte il concetto stesso di scoperta. In un articolo del 1962 Kuhn aveva distinto le scoperte di un oggetto già previsto, che si lasciano datare, da quelle in cui l’osservazione precede i concetti necessari a descriverla: queste ultime comprendono sia il riconoscere *che* qualcosa esiste sia il comprendere *che cosa* sia, e si estendono perciò nel tempo e fra più persone. L’esempio che egli discute è l’ossigeno, isolato da Joseph Priestley e interpretato da Antoine Lavoisier. Applicata al quanto, la distinzione ordina i fatti in modo plausibile: nel 1899 compare la costante, nell’ottobre del 1900 la legge, in dicembre un calcolo che richiede elementi finiti, e soltanto in seguito il significato fisico di quella finitezza.
+La divergenza fra gli storici riguarda anche i criteri con cui si attribuisce una scoperta. In un articolo del 1962 Kuhn osservò che, quando l’esistenza di un oggetto è già prevista dalla teoria, se ne può spesso datare la scoperta al momento dell’osservazione. Se invece mancano i concetti necessari a interpretare il fenomeno, l’osservazione e la spiegazione possono spettare a studiosi diversi, come avvenne per l’ossigeno, isolato da Joseph Priestley e interpretato da Antoine Lavoisier. Nel caso del quanto, alla comparsa della costante nel 1899 seguirono la legge spettrale nell’ottobre del 1900 e il calcolo mediante elementi finiti di energia in dicembre. Il significato fisico della discretizzazione si precisò negli anni successivi.
 
 La portata dell’ipotesi fu riconosciuta gradualmente, a partire da Albert Einstein, che nel 1905 attribuì alla radiazione stessa una struttura discreta, e l’anno successivo osservò che la teoria di Planck la presupponeva senza dichiararlo. Egli ne indicò anche l’incoerenza: la relazione (3) è dedotta dall’elettromagnetismo, nel quale l’energia di un risonatore varia con continuità, mentre la (6) la suppone composta di elementi finiti. Planck accettò la quantizzazione dei risonatori nel 1908, e la modificò di nuovo nel 1911. Fra il 1911 e il 1912 Paul Ehrenfest e Henri Poincaré dimostrarono, indipendentemente, un risultato più forte: con ipotesi assai deboli, la finitezza dell’energia totale e la forma dello spettro osservato impongono una discontinuità. Mentre nel 1900 il quanto era un’ipotesi sufficiente a dedurre la legge, dopo il 1912 si sapeva che, ammesse quelle premesse, nessuna teoria priva di discontinuità avrebbe potuto riprodurla.
 
-Il racconto più diffuso presenta un ordine diverso, secondo il quale Planck avrebbe risolto la «catastrofe ultravioletta», cioè l’energia infinita prevista dalla fisica classica, ma la cronologia lo esclude. La nota che Lord Rayleigh pubblicò nel giugno del 1900 conteneva un fattore esponenziale che eliminava la divergenza; la previsione classica completa fu formulata nel 1905, da Rayleigh, James Jeans ed Einstein; l’espressione si deve a Ehrenfest, nel 1911. Una ricostruzione di questo genere dispone gli eventi secondo la loro connessione logica, ed è legittima come esposizione della teoria. Se la si prende per una descrizione dei fatti, si attribuiscono agli autori problemi che non si erano ancora posti, e si trascura che una legge corretta fu dedotta da premesse in reciproco contrasto, e che la comprensione di che cosa fosse stato dimostrato seguì la dimostrazione di alcuni anni.
+La cronologia esclude che Planck avesse formulato la sua legge per risolvere la «catastrofe ultravioletta», ossia la divergenza dell’energia totale prevista dalla teoria classica. Nella nota del giugno 1900 Lord Rayleigh aveva introdotto un fattore esponenziale che eliminava la divergenza. La previsione classica completa risale ai lavori di Rayleigh, James Jeans ed Einstein del 1905 e l’espressione fu coniata da Ehrenfest nel 1911. Anteporre la divergenza alla legge di Planck può essere utile nell’esposizione della teoria, purché si tenga conto che Planck ricavò la legge da premesse fra loro incompatibili e che il significato della derivazione si chiarì soltanto alcuni anni più tardi.
 
-## Il corrispettivo classico {#classico}
+## Il conteggio di Planck nella teoria dell’informazione {#classico}
 
 Il conteggio di Planck si può esprimere per intero in termini di teoria dell’informazione. Una complessione si descrive con una stringa di $N + P - 1$ cifre, che contiene una cifra 1 per ogni elemento di energia e una cifra 0 per ogni passaggio al risonatore successivo, e la (6) è il numero di tali stringhe. Per indicare quale complessione si sia realizzata occorrono $\log_2 W$ bit; nel caso di tre risonatori e tre elementi sono circa 3,3. L’entropia
 
@@ -132,9 +132,9 @@ $$S = k \ln W = (k \ln 2)\, \log_2 W$$
 
 è la stessa quantità espressa in unità termodinamiche, e il fattore $k \ln 2$ è quello che compare nel principio di Landauer, esposto nel modulo 0.
 
-Ne risulta anche il significato della finitezza di $\varepsilon$ per l’informazione. Se l’energia di un oscillatore variasse con continuità, il numero dei suoi stati sarebbe infinito, e lo stesso varrebbe per l’informazione necessaria a specificarne uno; la meccanica statistica classica evitava la difficoltà considerando soltanto differenze di entropia, mentre con elementi finiti gli stati sotto un’energia assegnata si possono contare. Un qubit superconduttore dipende da questa circostanza: a 15 millikelvin e a una frequenza di 5 gigahertz il rapporto $h\nu/kT$ vale circa 16, la (5) dà un’energia termica trascurabile, e i due livelli inferiori restano distinti abbastanza da rappresentare 0 e 1, come si vedrà nel modulo 1.
+La scelta di un elemento di energia finito $\varepsilon$ consente di contare gli stati dell’oscillatore al di sotto di un’energia assegnata. Nel modello classico, in cui l’energia varia con continuità, la specificazione esatta di un suo valore richiederebbe una quantità illimitata di informazione. Nella meccanica statistica classica si considerano infatti differenze di entropia. Un’applicazione della quantizzazione è offerta dal qubit superconduttore del modulo 1. A 15 millikelvin e alla frequenza di 5 gigahertz il rapporto $h\nu/kT$ vale circa 16, sicché la (5) prevede un contributo termico trascurabile rispetto alla separazione dei due livelli utilizzati per rappresentare 0 e 1.
 
-## Domanda: La costante prima del quanto {#costante}
+## Domanda: Il significato della costante di Planck nel 1899 {#costante}
 
 La costante $h$ compare con un valore numerico quasi esatto nel maggio del 1899. Si spieghi in quale senso essa fosse già nota e in quale senso non lo fosse, e si dica se la sua comparsa possa essere considerata la data di nascita della teoria quantistica.
 
@@ -144,7 +144,7 @@ Nel 1899 la costante era nota come numero: fissava la scala delle frequenze nell
 Considerare quella data come l’inizio della teoria significherebbe identificare un concetto con il valore di un parametro. Lo stesso simbolo fu infatti conservato mentre cambiava la teoria che lo contiene, e con essa ciò a cui il simbolo si riferisce. Una risposta alternativa è difendibile: chi ritenga che una costante universale possieda un significato indipendente dalla teoria può sostenere che Planck l’avesse scoperta, e ne ignorasse le conseguenze.
 ```
 
-## Domanda: Due formule per gli stessi dati {#semplicita}
+## Domanda: Il confronto fra le leggi di Planck e di Lummer e Jahnke {#semplicita}
 
 Le formule di Planck e di Lummer e Jahnke rappresentavano le misure con precisione paragonabile. Si indichi quali ragioni giustificassero la scelta della prima nell’ottobre del 1900 e quali si aggiunsero in seguito.
 
@@ -154,7 +154,7 @@ In ottobre il solo argomento disponibile era la semplicità, invocata esplicitam
 In dicembre se ne aggiunsero altri due. La formula di Planck si deduceva da un’ipotesi generale, mentre l’altra rimaneva una regola empirica, e le sue costanti determinavano grandezze estranee alla radiazione, il numero di Avogadro e la carica elementare, che si potevano misurare in altro modo. L’accordo con determinazioni indipendenti, che si consolidò nel decennio successivo, distingue una legge fondata da una buona interpolazione.
 ```
 
-## Domanda: Premesse in contrasto {#contrasto}
+## Domanda: La coerenza delle ipotesi di Planck {#contrasto}
 
 La derivazione del 1900 combina una relazione che presuppone un’energia continua con un conteggio che la suppone divisa in elementi. Da premesse contraddittorie si può dedurre qualunque conclusione. Si spieghi perché il risultato conservi ciononostante un valore.
 

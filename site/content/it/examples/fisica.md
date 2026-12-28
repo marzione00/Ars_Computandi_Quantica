@@ -2,9 +2,9 @@
 titolo: Origini
 obiettivo: Verificare con tre programmi le differenze fra probabilità classica e ampiezze discusse nella parte storica.
 ---
-## La moneta coperta e la sovrapposizione {#moneta}
+## Miscela statistica e sovrapposizione {#moneta}
 
-Una moneta coperta e un qubit nello stato $\ket{+}$ danno gli stessi esiti in una lettura diretta, e si distinguono applicando a entrambi una porta H prima della lettura. Il programma realizza la moneta con un qubit già misurato, il cui valore è determinato e ignoto a chi non legga il primo bit. Dopo la porta H l’esito della moneta è casuale, quello della sovrapposizione è sempre 0, perché i contributi delle due alternative interferiscono.
+Una misura nella base computazionale dà esiti equiprobabili sia per una miscela in parti uguali degli stati della base sia per lo stato puro $\ket{+}$. Per preparare la miscela il programma misura un qubit e trascura l’esito della prima lettura. Applicando H prima della misura finale, la miscela conserva la distribuzione uniforme, mentre per la sovrapposizione l’interferenza delle ampiezze rende certo l’esito 0.
 
 ```esempio vista=results
 // Confronta una moneta coperta con una sovrapposizione.
@@ -37,9 +37,9 @@ c[0] = measure q;
 110 1/4
 ```
 
-## Una traccia registrata e poi cancellata {#cancellatore}
+## Cancellazione dell’informazione sul cammino {#cancellatore}
 
-La registrazione completa del cammino elimina le frange, e la lezione sulla complementarità dimostra che a eliminarle è l’esistenza della traccia. L’esempio esamina che cosa accada se questa viene letta in una base che non fornisce informazioni sul cammino. L’uscita dell’interferometro, considerata da sola, rimane casuale; suddividendo le esecuzioni secondo l’esito della traccia si ritrovano due gruppi, in ciascuno dei quali l’uscita è certa. L’interferenza era dunque presente nelle correlazioni, e la si recupera confrontando i due elenchi di esiti.
+La registrazione del cammino elimina le frange osservabili all’uscita dell’interferometro. Se si misura il registro in una base che non distingue i cammini, gli esiti dell’interferometro, considerati nel loro insieme, rimangono casuali. Raggruppando le prove in base al risultato della misura del registro si ottengono però due distribuzioni, ciascuna con un’uscita determinata. Il confronto fra gli esiti delle due misure rende così osservabile l’interferenza nelle correlazioni.
 
 ```esempio vista=results
 // Registra il cammino e legge la traccia in una base che non lo rivela.
@@ -68,7 +68,7 @@ c[0] = measure q;
 11 1/2
 ```
 
-## L’ambiente che registra poco alla volta {#ambiente}
+## Perdita progressiva della coerenza {#ambiente}
 
 Un corpo macroscopico perde le proprie sovrapposizioni perché un gran numero di particelle ne registra lo stato, ciascuna in modo imperfetto. Nel programma tre qubit d’ambiente ruotano di 60 gradi quando il sistema vale 1, e ognuno riduce il contrasto di un fattore $\cos 30° \approx 0{,}866$. Con tre registrazioni il contrasto è $0{,}866^3 \approx 0{,}650$, e la probabilità dell’esito 0 è $(1 + 0{,}650)/2 \approx 0{,}825$. La diminuzione è esponenziale nel numero delle particelle: con cento esso sarebbe inferiore a un milionesimo.
 

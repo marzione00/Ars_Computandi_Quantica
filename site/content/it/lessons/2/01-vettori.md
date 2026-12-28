@@ -5,7 +5,7 @@ simbolo: vettori
 slide: 319
 fonti: W. Heisenberg, Über quantentheoretische Umdeutung, 1925 | E. Schrödinger, Quantisierung als Eigenwertproblem, 1926 | P. A. M. Dirac, The Principles of Quantum Mechanics, 1930 | P. A. M. Dirac, A New Notation for Quantum Mechanics, 1939 | J. von Neumann, Mathematische Grundlagen der Quantenmechanik, 1932 | Mermin, app. A
 ---
-La meccanica quantistica fu formulata due volte nell’arco di pochi mesi, dapprima nel 1925 da Werner Heisenberg, con Max Born e Pascual Jordan, che rappresentarono le grandezze fisiche mediante tabelle di numeri il cui prodotto dipende dall’ordine dei fattori, cioè matrici, e poi nel 1926 da Erwin Schrödinger, che descrisse gli stessi fenomeni con un’equazione per le onde. Le due teorie davano risultati identici nonostante la diversità del formalismo, e la spiegazione fu trovata nella struttura che hanno in comune, poiché in entrambe gli stati sono vettori e le grandezze sono operatori lineari che agiscono su di essi. Paul Dirac ne trasse nel 1930 una formulazione unitaria, John von Neumann la rese rigorosa nel 1932, e la notazione che Dirac propose nel 1939 è quella tuttora in uso.
+Nel 1925 Werner Heisenberg, Max Born e Pascual Jordan rappresentarono le grandezze fisiche mediante matrici. L’anno successivo Erwin Schrödinger descrisse gli stessi fenomeni mediante un’equazione d’onda. L’accordo fra le previsioni delle due teorie si spiega con la struttura matematica che hanno in comune, nella quale gli stati sono rappresentati da vettori e le grandezze fisiche da operatori lineari. A questa struttura Paul Dirac diede nel 1930 una formulazione unitaria, della quale John von Neumann precisò nel 1932 i fondamenti matematici. La notazione impiegata nel seguito risale a un lavoro di Dirac del 1939.
 
 Per il calcolo quantistico sono sufficienti spazi con un numero finito di dimensioni, e la matematica necessaria si riduce all’algebra lineare. Questo modulo la espone nella forma richiesta dal seguito, e si può leggere senza altri preliminari. Le dimostrazioni complete, le dimensioni superiori a 2 e la storia delle nozioni si trovano nella parte dedicata all’Algebra, alla quale le lezioni rinviano; chi l’abbia già studiata troverà qui gli stessi strumenti applicati ai qubit e verificati con i programmi.
 
@@ -30,7 +30,7 @@ $$P(k) = |\braket{e_k}{\psi}|^2.$$
 Che le probabilità abbiano somma 1 è una conseguenza del teorema di Pitagora, valido in ogni dimensione: il quadrato della lunghezza di un vettore è la somma dei quadrati delle sue proiezioni su assi ortogonali.
 
 ```figura nome=quadrati
-Uno stato con ampiezze reali nel piano dei vettori |0⟩ e |1⟩. Le aree dei quadrati costruiti sulle proiezioni sono le probabilità.
+Per uno stato con ampiezze reali, le aree dei quadrati costruiti sulle proiezioni del vettore lungo gli assi |0⟩ e |1⟩ coincidono con le probabilità dei due esiti.
 ```
 
 ## Lo stesso vettore in due basi {#base}
@@ -68,7 +68,7 @@ $$P_{\text{max}} = \frac{1}{2}\left(1 + \sqrt{1 - |\braket{\phi}{\psi}|^2}\right
 
 Il limite vale 1 per stati ortogonali e 1/2, cioè la risposta a caso, per stati coincidenti. L’impossibilità di distinguere stati non ortogonali è il principio su cui si fonda la distribuzione quantistica delle chiavi del modulo 7.
 
-## Il corrispettivo classico {#classico}
+## Vettori di probabilità e vettori di stato {#classico}
 
 Anche lo stato di una macchina probabilistica è un vettore, le cui componenti sono le probabilità delle configurazioni, e la differenza rispetto al caso quantistico riguarda la quantità che si conserva.
 

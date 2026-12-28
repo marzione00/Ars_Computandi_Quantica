@@ -6,7 +6,7 @@ fonti: C. H. Bennett e altri, Teleporting an Unknown Quantum State via Dual Clas
 ---
 Si supponga che Alice possieda un qubit in uno stato a lei ignoto, e debba consegnarlo a Bob disponendo soltanto di un canale classico. Se lo misurasse ne ricaverebbe un bit e distruggerebbe le ampiezze, mentre la copia è impossibile per il teorema dimostrato nella prima lezione di questo modulo. Nel 1993 Charles Bennett, Gilles Brassard, Claude Crépeau, Richard Jozsa, Asher Peres e William Wootters dimostrarono che il trasferimento riesce se i due condividono una coppia entangled. I primi esperimenti furono compiuti con fotoni nel 1997, a Innsbruck dal gruppo di Anton Zeilinger e a Roma da quello di Francesco De Martini, e il **teletrasporto** è oggi un’operazione ordinaria nelle architetture dei calcolatori quantistici.
 
-## Il protocollo {#protocollo}
+## Il protocollo di teletrasporto {#protocollo}
 
 Sia $\ket{\psi} = \alpha\ket{0} + \beta\ket{1}$ lo stato del qubit `m`, e siano `a` e `b` i qubit della coppia di Bell, il primo di Alice e il secondo di Bob. Lo stato complessivo si può scrivere, senza che alcuna operazione sia stata compiuta, raggruppando i primi due qubit secondo gli stati di Bell $\ket{B_{ij}}$ della lezione precedente:
 
@@ -15,7 +15,7 @@ $$\ket{\psi}_m \ket{B_{00}}_{ab} = \frac{1}{2} \sum_{i,j} \ket{B_{ij}}_{ma} \oti
 L’identità si verifica sviluppando i due membri. Essa mostra che, se Alice misura i propri qubit nella base degli stati di Bell, ottiene uno dei quattro esiti con probabilità 1/4, e il qubit di Bob si trova in $X^j Z^i \ket{\psi}$: lo stato originario, modificato da un’operazione che dipende dall’esito. Alice comunica i due bit $i$ e $j$; Bob applica $X$ se $j = 1$, poi $Z$ se $i = 1$, e ottiene $\ket{\psi}$.
 
 ```figura nome=teletrasporto
-Il protocollo nel caso in cui la misura di Alice dia l’esito 10. I due bit viaggiano su un canale ordinario.
+Quando la misura di Alice dà esito 10, i due bit corrispondenti raggiungono il destinatario attraverso il canale classico.
 ```
 
 La misura nella base di Bell si realizza come nella codifica superdensa, con una porta CNOT e una porta H seguite dalla lettura dei due qubit. Nel programma l’ultima parte serve da controllo: Bob applica al proprio qubit l’inversa della preparazione, e l’esito deve essere 0 in ogni caso.
@@ -67,7 +67,7 @@ r = measure b;
 
 La scheda **Sfere** mostra la freccia di `m` ricomparire su `b` dopo le correzioni, qualunque sia l’esito estratto. Il qubit `m` è rimasto in uno stato di base, poiché la misura ha distrutto l’originale, in accordo con il teorema che vieta la copia.
 
-## La funzione dei due bit {#due_bit}
+## Il ruolo della comunicazione classica {#due_bit}
 
 Prima di ricevere la comunicazione Bob possiede uno dei quattro stati della (1) con uguale probabilità, e la loro mescolanza è il qubit completamente casuale, indipendente da $\ket{\psi}$. Nessuna misura gli permette di ricavarne alcunché, e il trasferimento si completa quando arrivano i due bit, che non possono viaggiare più rapidamente della luce. Il protocollo è quindi compatibile con la teoria della relatività, giacché l’entanglement, senza un canale classico, non trasmette informazioni.
 
@@ -86,7 +86,7 @@ Se il qubit teletrasportato è a sua volta entangled con un altro, il legame si 
 
 Nel calcolo protetto dagli errori il teletrasporto permette inoltre di applicare porte difficili. Si prepara separatamente uno stato ausiliario, lo si controlla scartandolo quando è difettoso, e si trasferisce l’effetto della porta sui dati mediante una misura e una correzione. Le porte T, necessarie all’universalità, vengono realizzate in questo modo nella maggior parte dei progetti.
 
-## Il corrispettivo classico {#classico}
+## Informazione condivisa e cifrario di Vernam {#classico}
 
 L’analogo classico del teletrasporto è il cifrario di Vernam, nel quale Alice somma al proprio bit $m$ un bit $k$ di una coppia di bit casuali identici e comunica pubblicamente $m \oplus k$, e Bob ricostruisce $m$ sommando il proprio $k$. In entrambi i casi una correlazione preparata in anticipo viene consumata, la comunicazione pubblica è casuale e priva di informazioni sul dato, e la correzione finale dipende da essa. La (1) è, sotto questo aspetto, la versione quantistica della relazione $m = (m \oplus k) \oplus k$, nella quale due bit di comunicazione sostituiscono uno, perché gli errori possibili su un qubit sono di due specie, l’inversione e il cambio di segno. Su questa analogia si fonda la cifratura degli stati quantistici, che richiede due bit di chiave per ciascun qubit.
 

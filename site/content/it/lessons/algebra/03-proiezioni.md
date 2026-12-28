@@ -1,10 +1,10 @@
 ---
 titolo: Prodotto scalare e proiezioni
-obiettivo: Definire lunghezze e angoli in uno spazio complesso, trovare il vettore di un sottospazio più vicino a uno dato e ricavarne la forma geometrica della regola della misura.
+obiettivo: Definire la norma e l’ortogonalità in uno spazio complesso e applicare il teorema di proiezione ai minimi quadrati e alla misura quantistica.
 simbolo: misura
 fonti: A.-M. Legendre, Nouvelles méthodes pour la détermination des orbites des comètes, 1805 | C. F. Gauss, Theoria motus corporum coelestium, 1809 | A.-L. Cauchy, Cours d’analyse, 1821 | V. Bunjakovskij, Sur quelques inégalités concernant les intégrales, 1859 | E. Schmidt, Zur Theorie der linearen und nichtlinearen Integralgleichungen, 1907 | Å. Björck, Solving Linear Least Squares Problems by Gram-Schmidt Orthogonalization, 1967 | G. Salton, A. Wong, C. S. Yang, A Vector Space Model for Automatic Indexing, 1975 | S. M. Stigler, Gauss and the Invention of Least Squares, 1981 | S. J. Leon, Å. Björck, W. Gander, Gram-Schmidt Orthogonalization: 100 Years and More, 2013 | Lay, §§6.1–6.4, 6.7 | Zee, pp. 22–23
 ---
-Chi osserva la posizione di una cometa in molte notti ottiene più dati di quanti siano i parametri dell’orbita, e poiché ogni osservazione contiene un errore nessuna orbita li soddisfa tutti. Adrien-Marie Legendre propose nel 1805, nell’appendice di un’opera sulle comete, di scegliere i parametri che rendono minima la somma dei quadrati degli scarti. Carl Friedrich Gauss pubblicò lo stesso metodo nel 1809, sostenendo di servirsene dal 1795, e ne nacque una controversia sulla priorità che gli storici hanno esaminato fino a tempi recenti. Un secolo dopo Erhard Schmidt, allievo di Hilbert, parlò di lunghezza e di perpendicolarità per successioni infinite e per funzioni. In questi termini il metodo di Legendre riceve un’interpretazione elementare: la soluzione è il piede della perpendicolare condotta da un punto a un piano.
+Le osservazioni della posizione di una cometa raccolte nel corso di molte notti forniscono in genere più dati di quanti siano i parametri dell’orbita. Per tenere conto degli errori di misura, Adrien-Marie Legendre propose nel 1805 di scegliere i parametri che minimizzano la somma dei quadrati degli scarti. Nel pubblicare lo stesso metodo nel 1809, Carl Friedrich Gauss dichiarò di servirsene fin dal 1795, dando origine a una controversia sulla priorità. L’estensione delle nozioni di lunghezza e ortogonalità alle successioni e alle funzioni, dovuta un secolo più tardi a Erhard Schmidt, consente di interpretare geometricamente il problema dei minimi quadrati lineari come proiezione su un sottospazio.
 
 Lo stesso problema, posto per lo stato di un sistema quantistico, conduce alla regola che assegna le probabilità ai risultati di una misura. La lezione definisce lo strumento comune ai due problemi, il prodotto scalare, e ne ricava entrambe le applicazioni.
 
@@ -39,7 +39,7 @@ $$P\ket{\psi} = \ket{e}\braket{e}{\psi}$$
 si chiama **proiezione** di $\ket{\psi}$ sulla direzione di $\ket{e}$, e la matrice $P = \ket{e}\bra{e}$ che lo produce è un **proiettore**. Applicarla due volte equivale ad applicarla una volta sola, $P^2 = P$, perché un vettore che appartiene già alla direzione viene lasciato invariato.
 
 ```figura nome=proiezione
-La distanza fra un vettore e i multipli di una direzione. Il vettore ha componenti 3 e 2, la direzione è quella del primo asse.
+La proiezione ortogonale del vettore di componenti 3 e 2 sul primo asse individua il punto dell’asse più vicino all’estremo del vettore.
 ```
 
 ## La disuguaglianza di Cauchy {#cauchy}
@@ -65,10 +65,10 @@ $$\ket{r_k} = \ket{b_k} - \sum_{j=1}^{k-1} \ket{e_j}\braket{e_j}{b_k}, \quad \ke
 Il resto è ortogonale a tutti i vettori precedenti, ed è diverso da zero perché $\ket{b_k}$ non è una loro combinazione. A ogni passo i vettori trovati generano lo stesso sottospazio dei vettori di partenza, e lo spazio generato dai primi $k$ si conserva.
 
 ```figura nome=ortogonali
-L’ortogonalizzazione di due vettori del piano: il secondo viene privato della componente lungo il primo.
+Per ottenere due vettori ortogonali nel piano si sottrae al secondo la sua proiezione sul primo.
 ```
 
-## Il vettore più vicino {#vicino}
+## La proiezione ortogonale e i minimi quadrati {#vicino}
 
 Sia $W$ un sottospazio con base ortonormale $\ket{e_1}, \ldots, \ket{e_m}$, e sia $P$ la somma dei proiettori sulle sue direzioni. Il ragionamento svolto per una sola direzione si ripete senza modifiche.
 
@@ -76,14 +76,14 @@ Sia $W$ un sottospazio con base ortonormale $\ket{e_1}, \ldots, \ket{e_m}$, e si
 
 Per un vettore $\ket{w}$ di $W$ si ha infatti $\ket{\psi} - \ket{w} = (\ket{\psi} - P\ket{\psi}) + (P\ket{\psi} - \ket{w})$. Il primo addendo è ortogonale a tutti i vettori della base di $W$, e quindi al secondo addendo, che appartiene a $W$. Il quadrato della distanza è la somma dei quadrati delle due lunghezze, e il secondo termine si annulla soltanto per $\ket{w} = P\ket{\psi}$.
 
-Ne è un’applicazione il metodo dei minimi quadrati. Si vogliano accordare quattro misure $y = (1, 2, 2, 4)$, eseguite agli istanti $x = 0, 1, 2, 3$, con una legge $y = a + bx$. I valori previsti formano il vettore $a\mathbf{u} + b\mathbf{x}$, con $\mathbf{u} = (1, 1, 1, 1)$ e $\mathbf{x} = (0, 1, 2, 3)$, e al variare di $a$ e $b$ percorrono un piano nello spazio a quattro dimensioni. Il vettore delle misure è fuori dal piano, e il punto del piano che gli è più vicino si riconosce dal fatto che la differenza è ortogonale a $\mathbf{u}$ e a $\mathbf{x}$, condizioni che si scrivono
+Per applicare il teorema al problema dei minimi quadrati si considerino quattro misure $y = (1, 2, 2, 4)$, eseguite agli istanti $x = 0, 1, 2, 3$, da approssimare mediante la legge $y = a + bx$. I valori previsti formano il vettore $a\mathbf{u} + b\mathbf{x}$, con $\mathbf{u} = (1, 1, 1, 1)$ e $\mathbf{x} = (0, 1, 2, 3)$, e al variare di $a$ e $b$ percorrono un piano nello spazio a quattro dimensioni. Poiché il vettore delle misure è esterno al piano, il minimo si ottiene proiettandolo ortogonalmente su di esso. Il residuo deve quindi essere ortogonale sia a $\mathbf{u}$ sia a $\mathbf{x}$, da cui si ricava
 
 $$4a + 6b = 9, \quad 6a + 14b = 18.$$
 
 La soluzione è $a = 0{,}9$ e $b = 0{,}9$. I coefficienti sono i prodotti scalari fra i vettori in gioco: $4$ e $14$ sono i quadrati delle lunghezze di $\mathbf{u}$ e $\mathbf{x}$, $6$ è il loro prodotto, $9$ e $18$ quelli con le misure.
 
 ```figura nome=retta
-Quattro misure e la retta che rende minima la somma dei quadrati degli scarti verticali.
+Fra tutte le rette del piano, quella tracciata minimizza la somma dei quadrati degli scarti verticali rispetto alle quattro misure.
 ```
 
 ## La misura come proiezione {#misura}
@@ -113,7 +113,7 @@ ry(-pi/6) q;
 
 Due stati si possono distinguere con certezza soltanto se sono ortogonali, perché esiste allora una base che li contiene entrambi, e la misura corrispondente dà sempre il risultato corretto. Se il prodotto scalare è diverso da zero, ogni direzione che escluda il primo stato attribuisce comunque una probabilità minore di 1 al riconoscimento del secondo. La crittografia quantistica del modulo 7 deriva da questa impossibilità la propria sicurezza.
 
-## Il corrispettivo classico {#classico}
+## Confronto fra vettori nella ricerca documentale {#classico}
 
 L’idea di confrontare oggetti mediante l’angolo fra due vettori è comune nell’informatica classica. Nel sistema di ricerca descritto nel 1975 da Gerard Salton, A. Wong e C. S. Yang ogni documento è un vettore con una componente per ciascun termine dell’indice, e la somiglianza fra un documento e una richiesta si misura con il prodotto scalare diviso per le lunghezze. I modelli linguistici odierni usano lo stesso criterio, con vettori ricavati dall’addestramento.
 
@@ -143,7 +143,7 @@ $$P\ket{\psi} = \frac{2}{3}\left(\frac{1}{2}, -\frac{i}{2}, 1\right) = \left(\fr
 La differenza $(-1/3, i/3, 1/3)$ è ortogonale a entrambi i vettori di partenza: con $\ket{b_1}$ il prodotto è $-\frac{1}{3} + (-i)\frac{i}{3} = -\frac{1}{3} + \frac{1}{3} = 0$, con $\ket{b_2}$ è $-\frac{1}{3} + \frac{1}{3} = 0$. Il quadrato della distanza è $3 \cdot \frac{1}{9} = \frac{1}{3}$, e sommato al quadrato della lunghezza della proiezione, $2/3$, dà 1.
 ```
 
-## Problema: La parabola più vicina a un angolo {#parabola}
+## Problema: Approssimazione quadratica del valore assoluto {#parabola}
 
 Fra le funzioni della forma $a + bx^2$ si trovi quella che rende minimo l’integrale di $(|x| - a - bx^2)^2$ fra $-1$ e 1.
 
@@ -163,7 +163,7 @@ La funzione cercata è $(3 + 15x^2)/16$. Il quadrato della distanza è uguale al
 Il risultato non dipende dal fatto che $|x|$ sia priva di derivata nell’origine. La proiezione richiede soltanto che gli integrali esistano, e per questa ragione la nozione di distanza qui usata si presta alle funzioni irregolari meglio della serie di Taylor.
 ```
 
-## Problema: Le lunghezze determinano gli angoli {#lunghezze}
+## Problema: L’identità di polarizzazione {#lunghezze}
 
 Si dimostri che il prodotto scalare di due vettori si può ricavare da sole lunghezze, e se ne deduca che una matrice che conserva la lunghezza di ogni vettore conserva anche tutti i prodotti scalari.
 

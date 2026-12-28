@@ -27,7 +27,7 @@ Un gruppo è un insieme con un’operazione che soddisfa quattro condizioni: il 
 Un **sottogruppo** è una parte del gruppo che forma a sua volta un gruppo con la stessa operazione. In un gruppo finito le potenze di un elemento $a$ si ripetono, e poiché si può dividere per $a$ la prima ripetizione è l’elemento neutro. Se $r$ è il più piccolo esponente positivo con $a^r = 1$, detto **ordine** di $a$, le potenze $1, a, \ldots, a^{r-1}$ sono distinte e costituiscono un sottogruppo di $r$ elementi.
 
 ```figura nome=orbita
-I resti modulo 21 disposti su una circonferenza. Le potenze di 2 formano un sottogruppo, i loro multipli per 5 occupano i posti rimanenti fra i resti invertibili.
+Sulla circonferenza dei resti modulo 21, le potenze di 2 formano un sottogruppo e i loro multipli per 5 occupano le posizioni rimanenti fra i resti invertibili.
 ```
 
 ## Il teorema di Lagrange {#lagrange}
@@ -58,7 +58,7 @@ $$\mathbb{Z}_{pq} \cong \mathbb{Z}_p \times \mathbb{Z}_q, \quad \phi(pq) = \phi(
 Il nome ricorda un problema del matematico cinese Sun Zi, che chiedeva un numero conoscendone i resti per 3, per 5 e per 7. La conseguenza più importante per la fattorizzazione riguarda le radici quadrate. Modulo un primo dispari l’equazione $x^2 \equiv 1$ ha due soluzioni, 1 e $-1$, perché $p$ deve dividere uno dei fattori del prodotto $(x - 1)(x + 1)$. Modulo $pq$ le soluzioni sono quattro, una per ogni scelta di segno nelle due componenti.
 
 ```figura nome=quadro
-I 21 resti disposti secondo i resti per 3 e per 7. In ambra le quattro radici quadrate di 1.
+La disposizione dei 21 resti secondo i rispettivi residui modulo 3 e modulo 7 evidenzia in ambra le quattro radici quadrate di 1.
 ```
 
 Dalle due radici in cui i segni sono diversi, 8 e 13 nel caso di 21, si ricavano i fattori: $8 - 1$ è un multiplo di 7 e $8 + 1$ di 3, e due massimi comuni divisori li estraggono. L’algoritmo di Shor produce una di queste radici come $a^{r/2}$, dopo avere trovato l’ordine $r$. Il terzo esercizio dimostra che la scelta casuale di $a$ riesce almeno una volta su due.
@@ -82,7 +82,7 @@ $$\frac{1}{\sqrt{|G|\,|H|}} \sum_{x \in H} \chi(c + x) = \frac{\chi(c)}{\sqrt{|G
 La classe compare soltanto nella fase $\chi(c)$, e scompare dalle probabilità. Si osservano perciò con uguale frequenza i caratteri che valgono 1 su $H$, e nessun altro, sicché alcune letture bastano a individuare $H$.
 
 ```figura nome=duale
-Il gruppo dei resti modulo 8. In blu gli elementi sovrapposti, in ambra le probabilità dopo la trasformata di Fourier.
+Nel gruppo dei resti modulo 8, il blu contraddistingue gli elementi della sovrapposizione iniziale e l’ambra le probabilità dopo la trasformata di Fourier.
 ```
 
 ```esempio vista=amplitudes
@@ -122,7 +122,7 @@ swap a, c;
 
 Gli esiti sono i numeri $k$ per i quali $e^{2\pi i \cdot 4k/8} = 1$, e identificano il sottogruppo $\{0, 4\}$. Partendo da 2 e 6 si otterrebbero le medesime frequenze.
 
-## Il corrispettivo classico {#classico}
+## Costo delle operazioni nei gruppi finiti {#classico}
 
 Nei gruppi dell’aritmetica un calcolatore ordinario esegue rapidamente prodotti, inversi e potenze. Per trovare l’ordine di un elemento non si conosce invece un metodo classico efficiente, sebbene il teorema di Lagrange ne limiti i valori: per usarlo occorrerebbe $\phi(N)$, e chi conosce $\phi(pq) = pq - p - q + 1$ ricava subito somma e prodotto dei due primi, e con essi i fattori.
 
