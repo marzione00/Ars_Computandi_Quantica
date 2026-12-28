@@ -23,7 +23,7 @@ Le sigle O, A e M indicano rispettivamente le sezioni [Origini](../site/content/
 | 03 | O.1–O.3 | Accezioni di stato, campo e distribuzione nelle tre teorie classiche | Completata |
 | 04 | O.4–O.5 | Nesso fra dati sperimentali, ipotesi e interpretazioni successive | Completata |
 | 05 | O.6–O.7 | Passaggio dalla ricostruzione storica alla notazione moderna | Completata |
-| 06 | O.8–O.10 ed esempi di Origini | Attribuzione delle diverse posizioni e significato del limite classico | Da fare |
+| 06 | O.8–O.10 ed esempi di Origini | Attribuzione delle diverse posizioni e significato del limite classico | Completata |
 | 07 | A.1–A.3 | Introduzione di simboli, definizioni geometriche e primi esempi | Da fare |
 | 08 | A.4–A.6 | Continuità del discorso fra somme, integrali e sviluppi in serie | Da fare |
 | 09 | A.7–A.9 | Ipotesi degli enunciati e passaggi fra basi e rappresentazioni | Da fare |
@@ -116,4 +116,19 @@ Sono state rilette le lezioni O.6 e O.7, comprese le quattro didascalie, la tabe
 
 Il confronto con la tappa 04 conferma che restano invariati le 38 espressioni matematiche in linea, le otto formule isolate, i 17 identificatori di sezione, le fonti, le istruzioni eseguibili e i risultati attesi. Sono state superate 114 prove automatiche e le verifiche di integrità. In Chromium, a 360 e 1366 pixel di larghezza, si sono controllate le quattro figure e le sei risposte e si sono eseguiti i due programmi. In O.6 la misura del controllo ha dato 1 con certezza. In O.7 le probabilità di 0 e 1 sono risultate rispettivamente dell’80% e del 20%. Sono stati verificati sei rinvii degli indici in ciascuna lingua.
 
-La tappa 06 conclude la sezione Origini con [Completezza e realtà](../site/content/it/lessons/fisica/08-realta.md), [Le interpretazioni a confronto](../site/content/it/lessons/fisica/09-interpretazioni.md), [Il limite classico e le applicazioni della teoria quantistica](../site/content/it/lessons/fisica/10-ritorno.md) e i [tre esempi della raccolta](../site/content/it/examples/fisica.md). La lettura dei singoli fotogrammi resta assegnata alla tappa 27.
+La lettura dei singoli fotogrammi resta assegnata alla tappa 27.
+
+### Tappa 06 · Completezza, misura e limite classico
+
+Con le lezioni O.8, O.9 e O.10 e la raccolta di tre esempi si conclude la rilettura di Origini. La revisione ha compreso sette didascalie, tre tabelle, i commenti a cinque programmi e nove domande con le relative risposte. Sono stati modificati trenta titoli di sezione.
+
+- In [Completezza e realtà](../site/content/it/lessons/fisica/08-realta.md) si distinguono l’argomento di Einstein, Podolsky e Rosen, la versione di Bohm con due spin e lo stato usato nel calcolo. La lettura delle parità del quadrato di Mermin e Peres prepara il confronto fra strategie classiche e quantistiche. Per la disuguaglianza CHSH si precisa come intervengano la fattorizzazione e l’indipendenza delle scelte, distinguendo il limite sulle medie teoriche dalla stima su un campione finito.
+- In [Le interpretazioni a confronto](../site/content/it/lessons/fisica/09-interpretazioni.md) la descrizione dell’apparato segue l’evoluzione dei qubit ausiliari della lezione precedente. Nell’esempio dell’amico di Wigner si confronta il circuito eseguito dal laboratorio, in cui la seconda porta CNOT annulla la registrazione, con la variante in cui si legge la memoria fra le due porte e si trascura l’esito.
+- In [Il limite classico e le applicazioni della teoria quantistica](../site/content/it/lessons/fisica/10-ritorno.md) l’oscillatore armonico permette di distinguere l’equazione esatta per la posizione media dall’accordo approssimato fra le probabilità di osservare la posizione in un intervallo. La parte sul calcolo chiarisce il costo della rappresentazione esplicita di uno stato e le condizioni in cui è sufficiente una simulazione a precisione finita.
+- Nei [tre esempi di Origini](../site/content/it/examples/fisica.md) la lettura delle stringhe di bit permette di confrontare una miscela con una sovrapposizione, di riconoscere l’interferenza nelle correlazioni con il marcatore e di calcolare la diminuzione del contrasto in seguito a tre interazioni con l’ambiente.
+
+Il confronto con la tappa 05 conferma che restano invariati le 66 espressioni matematiche in linea, le sei formule isolate, i 31 identificatori di sezione, le fonti, le istruzioni eseguibili e i risultati attesi. Sono state superate 114 prove automatiche e le verifiche di integrità. In Chromium, a 360 e 1366 pixel di larghezza, si sono aperte e richiuse le nove risposte e si sono eseguiti i cinque programmi. Si sono seguiti sei rinvii degli indici per lingua.
+
+Nella [figura dei sedici piani](../site/assets/figures/transition/reality.mjs) l’etichetta del limite superiore di S sporgeva dalla cornice sugli schermi stretti. Si è ampliato il margine superiore e si è verificato che tutti i fotogrammi delle sette figure rientrino nelle rispettive cornici a 320, 360, 390 e 1366 pixel di larghezza. La revisione dei testi dei fotogrammi resta assegnata alla tappa 27.
+
+La tappa 07 apre la sezione di Algebra con [I numeri complessi](../site/content/it/lessons/algebra/01-complessi.md), [Spazi vettoriali e basi](../site/content/it/lessons/algebra/02-spazi-basi.md) e [Prodotto scalare e proiezioni](../site/content/it/lessons/algebra/03-proiezioni.md).

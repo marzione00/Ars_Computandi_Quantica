@@ -91,6 +91,7 @@ export function plans() {
   const label = scene.text([561, 65, level(2 * Math.SQRT2) + 24], number(2 * Math.SQRT2, 2));
   scene.text([4, 65, level(2) + 8], '2');
   scene.text([4, 65, level(-2) - 12], '−2');
+  scene.room([4, 65, level(2) + 18]);
   scene.engrave([280, 122, 0], it`I sedici piani`, { size: 18 });
   const steps = [
     it`Se i risultati sono fissati in anticipo, ciascuno dei due osservatori dispone di due risposte, una per ogni domanda. I piani possibili sono sedici, e la somma S vale sempre 2 oppure −2.`,

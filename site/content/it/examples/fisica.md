@@ -1,33 +1,35 @@
 ---
 titolo: Origini
-obiettivo: Verificare con tre programmi le differenze fra probabilità classica e ampiezze discusse nella parte storica.
+obiettivo: Confrontare una miscela con una sovrapposizione e calcolare come la registrazione del cammino influisca sull’interferenza.
 ---
-## Miscela statistica e sovrapposizione {#moneta}
+## Le statistiche di una miscela e di una sovrapposizione {#moneta}
 
-Una misura nella base computazionale dà esiti equiprobabili sia per una miscela in parti uguali degli stati della base sia per lo stato puro $\ket{+}$. Per preparare la miscela il programma misura un qubit e trascura l’esito della prima lettura. Applicando H prima della misura finale, la miscela conserva la distribuzione uniforme, mentre per la sovrapposizione l’interferenza delle ampiezze rende certo l’esito 0.
+Il programma prepara due qubit nello stato $\ket{+}$ e misura soltanto il primo nella base computazionale. Per chi ignora l’esito di questa misura, il primo qubit è descritto da una miscela in parti uguali degli stati 0 e 1. Se si misurassero ora entrambi i qubit nella base computazionale, per ciascuno si troverebbero 0 e 1 con uguale probabilità.
+
+Per distinguere le due preparazioni si applica invece a ciascun qubit una porta H prima della lettura. Nelle stringhe dei risultati, la cifra a sinistra riporta l’esito della misura iniziale e quella al centro la seconda lettura dello stesso qubit. A ciascun valore della prima cifra corrispondono con uguale probabilità i due valori della seconda. La cifra a destra, che riguarda il qubit rimasto in sovrapposizione, vale sempre 0 perché le due ampiezze che contribuirebbero all’esito 1 si annullano.
 
 ```esempio vista=results
-// Confronta una moneta coperta con una sovrapposizione.
+// Il circuito confronta due preparazioni mediante la stessa misura finale.
 
-// Il primo qubit rappresenta la moneta.
+// Il qubit m viene misurato anche durante la preparazione.
 qubit m;
-// Il secondo resterà in sovrapposizione.
+// Il qubit q conserva la coerenza fino alla seconda porta H.
 qubit q;
-// Il primo bit conserva la faccia della moneta, gli altri due gli esiti finali.
+// Il registro conserva la prima lettura di m e i due esiti finali.
 bit[3] c;
-// Mette la moneta in uno stato con facce equiprobabili.
+// La porta H prepara m nello stato più.
 h m;
-// Prepara il secondo qubit allo stesso modo.
+// Il qubit q viene preparato nello stesso stato.
 h q;
-// Lancia la moneta: da qui in avanti il suo valore è determinato.
+// La misura di m prepara con uguale probabilità lo stato zero o lo stato uno.
 c[2] = measure m;
-// Applica una porta H alla moneta.
+// La porta H rende equiprobabili gli esiti finali per entrambi i valori registrati in c[2].
 h m;
-// Applica la stessa porta alla sovrapposizione.
+// La stessa porta riporta q nello stato zero.
 h q;
-// L’esito della moneta è casuale.
+// Il bit centrale registra la seconda lettura di m.
 c[1] = measure m;
-// L’esito della sovrapposizione è sempre 0.
+// Il bit a destra registra la lettura di q, che dà sempre 0.
 c[0] = measure q;
 ```
 ```uscita
@@ -37,30 +39,32 @@ c[0] = measure q;
 110 1/4
 ```
 
-## Cancellazione dell’informazione sul cammino {#cancellatore}
+## L’interferenza nelle correlazioni fra marcatore e uscita {#cancellatore}
 
-La registrazione del cammino elimina le frange osservabili all’uscita dell’interferometro. Se si misura il registro in una base che non distingue i cammini, gli esiti dell’interferometro, considerati nel loro insieme, rimangono casuali. Raggruppando le prove in base al risultato della misura del registro si ottengono però due distribuzioni, ciascuna con un’uscita determinata. Il confronto fra gli esiti delle due misure rende così osservabile l’interferenza nelle correlazioni.
+Nel secondo programma il qubit m funge da marcatore dei due cammini rappresentati dal qubit q. Dopo la porta CNOT, una misura di m nella base computazionale permetterebbe di distinguere i cammini. Il programma misura invece il marcatore nella base degli stati più e meno, in cui ciascun esito è ugualmente probabile per entrambi i cammini.
+
+Per osservare l’effetto di questa scelta, detta cancellazione quantistica, si confrontino le due cifre di ogni stringa. Considerando soltanto la cifra a destra si trovano due uscite equiprobabili. Separando le prove secondo l’esito del marcatore, riportato a sinistra, si riconoscono due distribuzioni complementari. Quando il marcatore dà il risultato più, le ampiezze interferiscono costruttivamente all’uscita 0 e si annullano all’uscita 1. Per il risultato meno le due uscite si scambiano, cosicché le sole stringhe osservate sono 00 e 11.
 
 ```esempio vista=results
-// Registra il cammino e legge la traccia in una base che non lo rivela.
+// Il circuito mette in relazione la lettura del marcatore con l’uscita dell’interferometro.
 
-// Il cammino della particella.
+// I due stati della base di q rappresentano i cammini.
 qubit q;
-// La traccia del cammino.
+// Il qubit m registra il cammino.
 qubit m;
-// Il primo bit conserva l’esito della traccia, il secondo l’uscita.
+// Da sinistra a destra si leggono il marcatore e l’uscita.
 bit[2] c;
-// Divide la particella fra i due cammini.
+// La porta H prepara i due cammini con ampiezze uguali.
 h q;
-// Copia nella traccia il valore del cammino.
+// La CNOT associa a ciascun cammino uno stato distinto del marcatore.
 cx q, m;
-// Ricongiunge i cammini.
+// La seconda porta H su q ricombina le ampiezze dei cammini.
 h q;
-// Sceglie per la traccia la base degli stati più e meno.
+// La porta H su m permette di leggere il marcatore nella base degli stati più e meno.
 h m;
-// Legge la traccia: l’esito non dice quale cammino sia stato percorso.
+// La lettura del marcatore dà 0 per lo stato più e 1 per lo stato meno.
 c[1] = measure m;
-// Legge l’uscita, che coincide sempre con l’esito della traccia.
+// L’uscita coincide in ogni prova con il valore registrato in c[1].
 c[0] = measure q;
 ```
 ```uscita
@@ -68,30 +72,32 @@ c[0] = measure q;
 11 1/2
 ```
 
-## Perdita progressiva della coerenza {#ambiente}
+## Il contrasto delle frange dopo interazioni successive con l’ambiente {#ambiente}
 
-Un corpo macroscopico perde le proprie sovrapposizioni perché un gran numero di particelle ne registra lo stato, ciascuna in modo imperfetto. Nel programma tre qubit d’ambiente ruotano di 60 gradi quando il sistema vale 1, e ognuno riduce il contrasto di un fattore $\cos 30° \approx 0{,}866$. Con tre registrazioni il contrasto è $0{,}866^3 \approx 0{,}650$, e la probabilità dell’esito 0 è $(1 + 0{,}650)/2 \approx 0{,}825$. La diminuzione è esponenziale nel numero delle particelle: con cento esso sarebbe inferiore a un milionesimo.
+Nel terzo programma ciascuno dei tre qubit dell’ambiente interagisce una sola volta con il sistema. Al cammino 0 corrisponde lo stato iniziale del qubit d’ambiente, al cammino 1 lo stato ottenuto con una rotazione di 60 gradi. Il grado di sovrapposizione fra questi due stati determina quanto si riduce il contrasto delle frange. Per ogni qubit che si lascia inosservato, il contrasto si moltiplica per il prodotto scalare fra i due stati, pari in questo caso a $\cos 30° \approx 0{,}866$.
+
+Poiché i tre qubit sono preparati indipendentemente, dopo la terza interazione il contrasto è $0{,}866^3 \approx 0{,}650$. Con le fasi scelte nel circuito, la probabilità di osservare 0 è la semisomma di uno e del contrasto, cioè $(1 + 0{,}650)/2 \approx 0{,}825$. Il simulatore, che conserva più cifre nei calcoli intermedi, indica per questa uscita l’82,48%. Con cento interazioni dello stesso tipo il contrasto scenderebbe sotto un milionesimo e le due uscite sarebbero quasi equiprobabili.
 
 ```esempio vista=results
-// Tre particelle dell’ambiente registrano in parte lo stato di un qubit.
+// Il circuito calcola le probabilità di uscita dopo tre interazioni con l’ambiente.
 
-// Il sistema osservato.
+// Il qubit q rappresenta i due cammini del sistema.
 qubit q;
-// L’ambiente, formato da tre qubit.
+// I tre qubit dell’ambiente partono tutti dallo stato zero.
 qubit[3] e;
-// Il bit conserva l’esito del sistema.
+// Il bit c registra l’uscita dell’interferometro.
 bit c;
-// Prepara la sovrapposizione.
+// La porta H prepara una sovrapposizione con ampiezze uguali.
 h q;
-// La prima particella ruota di 60 gradi se il sistema vale 1.
+// Per il cammino 1 lo stato di e[2] ruota di 60 gradi.
 cry(pi/3) q, e[2];
-// La seconda subisce lo stesso effetto.
+// La stessa rotazione condizionata agisce su e[1].
 cry(pi/3) q, e[1];
-// La terza completa la registrazione.
+// Con la rotazione di e[0] si completa la terza interazione.
 cry(pi/3) q, e[0];
-// Verifica quanto resta della sovrapposizione: senza ambiente l’esito sarebbe sempre 0.
+// La porta H ricombina le ampiezze senza agire sull’ambiente.
 h q;
-// Legge il sistema.
+// Si misura soltanto q, lasciando inosservati i tre qubit dell’ambiente.
 c = measure q;
 ```
 ```uscita
