@@ -1,135 +1,151 @@
 ---
 titolo: Onde e modi
-obiettivo: Ricavare l’equazione delle onde, risolverla come somma di onde viaggianti e di modi stazionari, e distinguere la velocità di una cresta da quella di un pacchetto.
+obiettivo: Ricavare l’equazione delle onde per una corda tesa, descriverne il moto mediante onde viaggianti e modi stazionari e determinare la velocità di gruppo dalla relazione di dispersione.
 simbolo: onda
 fonti: J. le Rond d’Alembert, Recherches sur la courbe que forme une corde tenduë mise en vibration, 1747 | D. Bernoulli, Réflexions et éclaircissemens sur les nouvelles vibrations des cordes, 1753 | W. R. Hamilton, Researches Respecting Vibration, Connected with the Theory of Light, 1839 | Lord Rayleigh, On Progressive Waves, 1877 | T. H. Havelock, The Propagation of Disturbances in Dispersive Media, 1914 | R. Courant, K. Friedrichs, H. Lewy, Über die partiellen Differenzengleichungen der mathematischen Physik, 1928 | K. Karplus, A. Strong, Digital Synthesis of Plucked-String and Drum Timbres, 1983 | G. F. Wheeler, W. P. Crummett, The Vibrating String Controversy, 1987 | Halliday, Resnick, Walker, §§16.1–16.7 | Lay, §6.8
 ---
-Per specificare lo stato di una particella vincolata a una retta bastano due numeri, mentre per una corda vibrante occorre assegnare lo spostamento e la velocità di ogni suo punto. Nel 1747 Jean le Rond d’Alembert formulò l’equazione del moto della corda e ne espresse la soluzione come somma di due onde che si propagano in versi opposti. Pochi anni dopo Daniel Bernoulli propose una rappresentazione in termini di modi stazionari. La controversia sulla generalità di questa seconda rappresentazione, ricordata nella lezione 4 di Algebra, riguardava le condizioni di equivalenza fra le due soluzioni.
+Quando si pizzica una corda, la deformazione iniziale si propaga verso i due estremi e si riflette a ciascuno di essi. Il timbro del suono dipende dalle frequenze di oscillazione della corda e dalle ampiezze relative delle diverse componenti. Per seguire la propagazione della deformazione conviene descrivere il moto mediante onde viaggianti, mentre per individuarne le frequenze conviene scomporlo in oscillazioni stazionarie.
 
-Entrambe le descrizioni si conservano nella meccanica quantistica, dove i modi stazionari diventano gli stati di energia definita, e i gruppi di onde che viaggiano rappresentano particelle in movimento. Quale sia la velocità di un gruppo, questione che gli studiosi dell’ottica avevano affrontato nell’Ottocento, divenne perciò un problema di primo piano quando Louis de Broglie associò un’onda all’elettrone.
+Nelle memorie dell’Accademia di Berlino per il 1747, pubblicate nel 1749, Jean le Rond d’Alembert ricavò l’equazione del moto della corda e ne espresse la soluzione come somma di due onde che viaggiano in versi opposti. Pochi anni dopo Daniel Bernoulli propose la rappresentazione in modi stazionari. La controversia ricordata nella lezione 4 di Algebra riguardava in particolare la possibilità di rappresentare con una serie di sinusoidi una deformazione iniziale arbitraria.
 
-## Il limite continuo di una catena di masse {#corda}
+Le due rappresentazioni hanno un impiego anche in meccanica quantistica. Negli esempi di confinamento che si studieranno nella lezione 7, ai modi stazionari corrispondono gli stati di energia definita. Per descrivere una particella libera localizzata in una regione limitata dello spazio occorre invece sovrapporre onde di diversa lunghezza. La velocità con cui si muove il pacchetto così formato può differire da quella delle singole creste.
 
-La lezione 7 di Algebra studia un filo teso che porta alcune perline di massa $m$ a distanza $a$. Se $\tau$ è la tensione e $u_j$ lo spostamento trasversale della perlina $j$, la legge di Newton per piccoli spostamenti è
+## Equazione delle onde per una corda tesa {#corda}
+
+Per specificare lo stato della corda occorre assegnare lo spostamento trasversale e la velocità di ogni suo punto. Si consideri dapprima, come nella lezione 7 di Algebra, un filo teso di massa trascurabile su cui sono fissate perline di massa $m$ a intervalli regolari di lunghezza $a$. Indicando con $\tau$ la tensione del filo e con $u_j$ lo spostamento trasversale della perlina $j$, dalla legge di Newton per piccole pendenze del filo si ricava
 
 $$m\,\frac{d^2u_j}{dt^2} = \frac{\tau}{a}\,(u_{j-1} - 2u_j + u_{j+1}).$$
 
-Si facciano ora diminuire insieme la distanza e la massa, mantenendo costante la densità $\mu = m/a$. Gli spostamenti diventano i valori di una funzione $u(x, t)$ in punti sempre più vicini, e la differenza fra parentesi, divisa per $a^2$, tende alla derivata seconda rispetto a $x$. Dalla (1) si ottiene l’**equazione delle onde**
+Si riducano la distanza fra le perline e la massa di ciascuna mantenendo costante la densità lineare $\mu = m/a$. Se gli spostamenti delle perline sono i valori di una funzione regolare $u(x, t)$ nei punti della catena, la differenza fra parentesi nella (1), divisa per $a^2$, tende alla derivata seconda rispetto a $x$. Nel limite continuo si ottiene l’**equazione delle onde**
 
 $$\frac{\partial^2u}{\partial t^2} = v^2\,\frac{\partial^2u}{\partial x^2}, \quad v = \sqrt{\frac{\tau}{\mu}}.$$
 
-La stessa equazione descrive il suono in un tubo e il campo elettromagnetico nel vuoto, con un significato diverso di $u$ e di $v$. È lineare e omogenea, e le sue soluzioni formano uno spazio vettoriale.
+La (2) descrive anche, nell’approssimazione unidimensionale, la propagazione del suono in un tubo e di un’onda elettromagnetica piana nel vuoto. Cambiano la grandezza fisica rappresentata da $u$ e il valore della velocità $v$. Poiché l’equazione è lineare e omogenea, le sue soluzioni formano uno spazio vettoriale.
 
-## Onde viaggianti {#viaggianti}
+## Soluzione di d’Alembert e riflessione a un estremo fisso {#viaggianti}
 
-Una forma qualsiasi $f$ che si sposti rigidamente verso destra con velocità $v$ è descritta da $u(x, t) = f(x - vt)$. Derivando due volte rispetto al tempo si ottiene $v^2f''$, e rispetto alla posizione $f''$: la (2) è soddisfatta, e lo stesso vale per una forma che si muova verso sinistra. La soluzione di d’Alembert è la somma delle due,
+Su una corda illimitata un profilo $f$ che si propaghi verso destra con velocità $v$ senza deformarsi ha equazione $u(x, t) = f(x - vt)$. La derivata seconda rispetto al tempo è $v^2f''$ e quella rispetto alla posizione è $f''$, per cui il profilo soddisfa la (2). Lo stesso calcolo vale per un’onda che si propaghi verso sinistra. Per sovrapposizione si ottiene la soluzione di d’Alembert,
 
 $$u(x, t) = f(x - vt) + g(x + vt),$$
 
-ed è la più generale, perché con una scelta opportuna di $f$ e $g$ si soddisfano condizioni iniziali arbitrarie. Se per esempio la corda viene lasciata andare da ferma nella forma $u_0(x)$, si ha $f = g = u_0/2$: la deformazione si divide in due metà uguali che si allontanano.
+nella quale le funzioni $f$ e $g$ si determinano, a meno di due costanti additive opposte, assegnando la forma e la velocità iniziali della corda. Infatti, all’istante iniziale la derivata spaziale dello spostamento dà la somma delle derivate dei due profili, mentre la velocità trasversale divisa per la velocità di propagazione ne dà la differenza. Le due condizioni permettono quindi di ricavare separatamente le derivate dei profili.
 
-In un estremo fisso, posto in $x = 0$, lo spostamento deve essere sempre nullo. La (3) impone allora $f(-vt) + g(vt) = 0$ per ogni $t$, cioè
+Se la corda viene lasciata andare da ferma nella configurazione $u_0(x)$, le derivate dei profili sono uguali e si può scegliere $f = g = u_0/2$. Si propagano così in versi opposti due copie della deformazione iniziale, ciascuna di ampiezza dimezzata.
+
+Se la corda ha un estremo fisso in $x = 0$, lo spostamento in quel punto deve annullarsi a ogni istante. Dalla (3) segue $f(-vt) + g(vt) = 0$ per ogni $t$, ossia
 
 $$g(s) = -f(-s).$$
 
-L’onda riflessa ha la forma di quella incidente, rovesciata sia nel verso di propagazione sia nel segno. L’inversione del segno equivale a uno sfasamento di mezzo giro, e uno sfasamento analogo si incontrerà nella lezione 6, quando un’ampiezza quantistica viene riflessa da un gradino di potenziale.
+La riflessione inverte il verso di propagazione e cambia il segno dello spostamento. Per una sinusoide il cambiamento di segno equivale a uno sfasamento di mezzo periodo. Il primo problema estende il calcolo alla giunzione fra due corde, dove soltanto una parte dell’energia incidente viene riflessa.
 
 ```figura nome=viaggio
-Le equazioni (3) e (4) descrivono la propagazione dell’impulso lungo la corda e la sua riflessione all’estremo fisso.
+L’impulso si propaga verso il vincolo di sinistra. Durante la riflessione i contributi delle due onde si compensano all’estremo fisso, come richiede la (4). L’impulso riflesso si allontana dal vincolo con lo spostamento di segno opposto.
 ```
 
-## Modi stazionari {#stazionari}
+## Frequenze proprie e modi stazionari della corda {#stazionari}
 
-Una corda di lunghezza $L$ fissata a entrambi gli estremi rimanda indietro ogni onda, e dopo il tempo $2L/v$ la forma iniziale si ripresenta identica. Fra tutti i moti ve ne sono alcuni nei quali la forma non cambia affatto e ne varia soltanto l’ampiezza. Si ottengono sommando due onde sinusoidali uguali che viaggiano in versi opposti,
+Su una corda di lunghezza $L$ fissata a entrambi gli estremi, dopo due riflessioni ogni onda ritrova il verso di propagazione e il segno iniziali. In assenza di dissipazione, trascorso il tempo $2L/v$, si riproduce lo stato iniziale. Un *modo stazionario* è un moto nel quale il profilo spaziale rimane invariato a meno di un fattore che dipende dal tempo. Per esempio, la somma di due sinusoidi di uguale ampiezza e frequenza che viaggiano in versi opposti si può scrivere nella forma
 
 $$\frac{1}{2}\sin(kx - \omega t) + \frac{1}{2}\sin(kx + \omega t) = \sin kx\,\cos\omega t, \quad \omega = kv,$$
 
-e soddisfano la condizione agli estremi se $k = n\pi/L$, con $n$ intero positivo. Le frequenze corrispondenti sono multiple della prima. Il moto generale di una corda lasciata andare da ferma si scrive, con i coefficienti di Fourier $b_n$ della forma iniziale,
+che si annulla al primo estremo e, per $k = n\pi/L$ con $n$ intero positivo, anche al secondo. Le frequenze proprie della corda sono dunque multipli interi della frequenza fondamentale. Per una corda rilasciata da ferma, indicando con $b_n$ i coefficienti della serie di Fourier in seni del profilo iniziale, si ottiene
 
 $$u(x, t) = \sum_{n=1}^{\infty} b_n\,\sin\frac{n\pi x}{L}\,\cos\frac{n\pi vt}{L}.$$
 
-Ogni termine evolve per conto proprio, e ricomporre la somma a un istante successivo richiede soltanto di aggiornare i coseni.
+La dipendenza dal tempo è interamente contenuta nei coseni. Ciascun modo oscilla quindi alla propria frequenza, indipendentemente da tutti gli altri.
 
 ```figura nome=pizzico
-Il moto della corda pizzicata a un terzo della sua lunghezza è rappresentato per mezzo periodo in assenza di attrito.
+La linea tratteggiata indica il profilo iniziale della corda, sollevata a un terzo della lunghezza. Dopo mezzo periodo della fondamentale il vertice si trova a due terzi della lunghezza, dalla parte opposta rispetto alla posizione di equilibrio.
 ```
 
-Il moto di una corda pizzicata è assai diverso da quello di una sinusoide. La forma triangolare perde la punta, che si divide in due spigoli diretti verso gli estremi, e fra di essi la corda si mantiene parallela a sé stessa. La (3) lo spiega senza calcoli, perché la somma di due triangoli traslati è composta di segmenti; la (6) produce lo stesso risultato mediante una somma di infiniti termini. La prima descrizione è vantaggiosa quando interessa la forma in un istante, la seconda quando interessano le frequenze.
+La (3) permette di seguire il moto del vertice del profilo triangolare. I due profili di ampiezza dimezzata traslano in versi opposti, per cui al posto del vertice iniziale compaiono due spigoli. Fino alla prima riflessione il tratto compreso fra gli spigoli si sposta mantenendo la stessa pendenza, data dalla media delle pendenze dei due lati del triangolo.
 
-## L’energia dei modi {#energia}
+La serie (6) descrive lo stesso moto mediante un’infinità di modi stazionari. Dalla formula per i coefficienti ricavata nella lezione 4 di Algebra si vede che, pizzicando la corda a un terzo della lunghezza, si annullano le armoniche di indice multiplo di tre. Il terzo problema considera invece la corda pizzicata nel punto medio.
 
-L’energia di un tratto di corda è la somma di quella cinetica, $\frac{1}{2}\mu(\partial u/\partial t)^2$ per unità di lunghezza, e di quella dovuta all’allungamento, $\frac{1}{2}\tau(\partial u/\partial x)^2$. Sostituendo la (6) e integrando, i prodotti fra modi diversi danno contributo nullo per l’ortogonalità delle sinusoidi, e si trova
+## Distribuzione dell’energia fra i modi normali {#energia}
+
+Per unità di lunghezza, l’energia cinetica della corda vale $\frac{1}{2}\mu(\partial u/\partial t)^2$ e l’energia potenziale associata all’allungamento vale $\frac{1}{2}\tau(\partial u/\partial x)^2$. Sostituendo la (6) e integrando lungo la corda, i termini che contengono indici diversi si annullano per l’ortogonalità delle funzioni di base in ciascuna delle due serie. Per ciascun indice i contributi cinetico e potenziale hanno lo stesso coefficiente, moltiplicato nel primo caso per il quadrato del seno e nel secondo per il quadrato del coseno della stessa fase. Sommandoli si ottiene l’energia totale
 
 $$E = \sum_{n=1}^{\infty} \frac{\mu L}{4}\,\omega_n^2\,b_n^2.$$
 
-L’energia complessiva è la somma delle energie dei singoli modi, ciascuna costante nel tempo, sicché una corda equivale a una collezione di oscillatori armonici indipendenti, uno per ogni valore di $n$, e il suo stato si riduce all’elenco delle rispettive variabili complesse $a_n$ introdotte nella lezione precedente. Lo stesso argomento vale per il campo elettromagnetico in una cavità: Planck ne calcolò lo spettro attribuendo a ogni oscillatore un’energia media, e la teoria quantistica del campo assegna a ciascuno di essi livelli discreti, il cui numero d’ordine è il numero dei fotoni.
+Ciascun addendo è costante nel tempo e coincide con l’energia di un oscillatore armonico. Si può quindi specificare lo stato della corda assegnando a ciascun modo di indice $n$ la variabile complessa $a_n$ definita per l’oscillatore nella lezione precedente.
 
-## La dispersione {#dispersione}
+Anche il campo elettromagnetico in una cavità si scompone in modi normali. Nel calcolo dello spettro di corpo nero si moltiplica la densità dei modi per l’energia media di un oscillatore alla frequenza considerata. Nella teoria quantistica del campo i livelli di energia di ciascun modo sono discreti e il numero di eccitazioni del modo coincide con il numero di fotoni che lo occupano.
 
-Che nell’equazione (2) ogni onda sinusoidale viaggi con la stessa velocità è una conseguenza dell’approssimazione continua. Cercando nella (1) una soluzione della forma $e^{i(kja - \omega t)}$ e indicando con $\omega_0$ la quantità $\sqrt{\tau/ma}$, si ottiene la **relazione di dispersione**
+## Relazione di dispersione della catena discreta {#dispersione}
+
+La velocità di propagazione della (2) è indipendente dalla lunghezza d’onda. Per valutare l’effetto della distanza finita fra le perline si cerchi nella (1) una soluzione proporzionale a $e^{i(kja - \omega t)}$. Le perline adiacenti contribuiscono con due fattori di fase complessi coniugati, la cui somma è il doppio del coseno dello sfasamento fra perline successive. Indicando con $\omega_0$ la quantità $\sqrt{\tau/ma}$ si ricava la **relazione di dispersione**
 
 $$\omega(k) = 2\omega_0\left|\sin\frac{ka}{2}\right|.$$
 
-Per lunghezze d’onda molto maggiori di $a$ il seno si confonde con il proprio argomento, e si ha $\omega = \omega_0ak = vk$. Quando la lunghezza d’onda diventa confrontabile con la distanza fra le perline la pulsazione cresce più lentamente di $k$, e non supera mai $2\omega_0$. Ogni mezzo reale possiede una propria relazione $\omega(k)$. Per le onde sulla superficie dell’acqua profonda è $\omega = \sqrt{gk}$, per la luce nel vetro la deviazione dalla proporzionalità produce i colori del prisma, e per un elettrone libero la lezione 4 troverà $\omega = \hbar k^2/2m$.
+Per numeri d’onda positivi e lunghezze d’onda molto maggiori di $a$ si può sostituire al seno il suo argomento. Si ritrova così, al primo ordine, la relazione $\omega = \omega_0ak = vk$ della corda continua. Quando la lunghezza d’onda diventa confrontabile con la distanza fra le perline, la pulsazione cresce più lentamente del numero d’onda $k$ fino a raggiungere il massimo $2\omega_0$.
+
+La relazione $\omega(k)$ dipende dal sistema fisico. Per le onde di gravità sulla superficie di acque profonde si ha $\omega = \sqrt{gk}$. Nel vetro la dipendenza della velocità della luce dalla frequenza determina la separazione dei colori prodotta da un prisma. Per un elettrone libero nel regime non relativistico si ricaverà nella lezione 4 la relazione $\omega = \hbar k^2/2m$.
 
 ## Velocità di fase e velocità di gruppo {#gruppo}
 
-La cresta di un’onda sinusoidale si sposta con la **velocità di fase** $\omega/k$. Un’onda di questo tipo è però estesa a tutto lo spazio e identica in ogni punto, e non può trasportare un segnale né rappresentare un oggetto localizzato, per il quale occorre sovrapporre onde con numeri d’onda diversi. Il caso più semplice è la somma di due onde uguali con numeri d’onda $k \pm \kappa$ e pulsazioni $\omega \pm \epsilon$:
+Una cresta di un’onda sinusoidale è individuata da un valore costante della fase. La velocità con cui si sposta, detta **velocità di fase**, vale $\omega/k$. Per localizzare una perturbazione occorre sovrapporre sinusoidi di numeri d’onda diversi. Già con due sole componenti di uguale ampiezza si può distinguere il moto delle creste da quello del profilo che ne modula l’ampiezza. Indicando con $k \pm \kappa$ i due numeri d’onda, fra loro vicini, e con $\omega \pm \epsilon$ le corrispondenti pulsazioni, si ha
 
 $$\cos[(k + \kappa)x - (\omega + \epsilon)t] + \cos[(k - \kappa)x - (\omega - \epsilon)t] = 2\cos(\kappa x - \epsilon t)\,\cos(kx - \omega t).$$
 
-Il secondo fattore è un’oscillazione rapida che avanza con la velocità di fase. Il primo la racchiude in un profilo più lento, che avanza con velocità $\epsilon/\kappa$. Per un gruppo composto di molte onde con numeri d’onda vicini a $k$ il rapporto diventa la derivata
+Nella (9) il secondo coseno descrive le oscillazioni rapide, mentre il primo ne modula l’ampiezza. I massimi della modulazione si spostano con velocità $\epsilon/\kappa$, pari al rapporto fra la differenza delle pulsazioni e la differenza dei numeri d’onda. Quando i due numeri d’onda tendono allo stesso valore $k$, il rapporto tende alla derivata della pulsazione in quel punto,
 
 $$v_g = \frac{d\omega}{dk},$$
 
-la **velocità di gruppo**. Per giustificarla si scriva il gruppo come un integrale di onde $e^{i(kx - \omega(k)t)}$ con ampiezze concentrate intorno a $k_0$, e si sviluppi la pulsazione al primo ordine, $\omega(k) \approx \omega_0 + v_g(k - k_0)$. L’integrale si riduce al prodotto dell’onda con numero d’onda $k_0$ per una funzione della sola combinazione $x - v_gt$, che si sposta quindi senza deformarsi. I termini del secondo ordine, trascurati in questo calcolo, provocano un allargamento graduale, che la lezione 5 esaminerà per l’elettrone.
+detta **velocità di gruppo**. Per interpretare la (10) si rappresenti un pacchetto come un integrale di onde $e^{i(kx - \omega(k)t)}$ con ampiezze concentrate in un piccolo intervallo intorno a $k_0$. Sviluppando la pulsazione al primo ordine si ha $\omega(k) \approx \omega_0 + v_g(k - k_0)$, dove il termine costante è ora la pulsazione centrale del pacchetto.
+
+Raccogliendo nell’integrale l’onda di numero d’onda $k_0$, rimane una funzione della sola variabile $x - v_gt$. A quest’ordine l’inviluppo si propaga dunque con la velocità di gruppo senza deformarsi. Se la curvatura della relazione di dispersione è apprezzabile nell’intervallo considerato, le componenti si sfasano progressivamente e il profilo cambia. Nella lezione 5 si calcolerà l’allargamento di un pacchetto che descrive un elettrone libero.
 
 ```figura nome=gruppo
-La sfera segue la cresta di un’onda in acqua profonda, dove la velocità di fase è doppia rispetto alla velocità di gruppo.
+La sfera segue una cresta di un’onda di gravità in acqua profonda. La cresta, inizialmente a sinistra del centro del pacchetto, lo supera perché la velocità di fase è doppia della velocità di gruppo.
 ```
 
-Nel suo studio sulla velocità di gruppo Hamilton trattò la propagazione di un gruppo in un mezzo dispersivo nel 1839, e ne pubblicò soltanto brevi riassunti, che rimasero senza seguito. George Gabriel Stokes assegnò la questione come tema d’esame a Cambridge nel 1876, Lord Rayleigh ne sviluppò la teoria a partire dal 1877, e il lavoro di Hamilton tornò alla luce nel 1914, quando Thomas Havelock lo segnalò in una monografia.
+Hamilton affrontò il problema della propagazione di un gruppo di onde in un mezzo dispersivo in una comunicazione del 1839 alla Royal Irish Academy, pubblicata negli atti del 1841. George Gabriel Stokes propose un problema analogo sulle onde in acqua come tema d’esame a Cambridge nel 1876. Dal 1877 Lord Rayleigh sviluppò la teoria della velocità di gruppo. Nella monografia del 1914 sulla propagazione delle perturbazioni nei mezzi dispersivi, Thomas Havelock richiamò l’attenzione sul precedente di Hamilton.
 
-Per una particella libera la relazione $\omega = \hbar k^2/2m$ fornisce una velocità di gruppo $\hbar k/m$, doppia di quella di fase. Poiché la quantità di moto è $\hbar k$, la velocità di gruppo coincide con quella della particella classica, e l’altra è priva di significato diretto. Il risultato è una delle ragioni per le quali l’idea di de Broglie apparve plausibile.
+Per una particella libera non relativistica, derivando $\omega = \hbar k^2/2m$ rispetto al numero d’onda si ottiene la velocità di gruppo $\hbar k/m$, doppia della velocità di fase. Poiché nella relazione di de Broglie la quantità di moto vale $\hbar k$, il centro di un pacchetto a banda stretta si muove alla velocità della particella classica di pari quantità di moto. Le singole creste si spostano invece, rispetto al centro del pacchetto, in verso opposto a quello osservato nella figura.
 
-## Simulazione delle onde mediante modi normali e differenze finite {#classico}
+## Calcolo del profilo della corda e condizione di Courant, Friedrichs e Lewy {#classico}
 
-Alle due rappresentazioni del moto della corda corrispondono algoritmi con costi diversi. Il metodo dei modi normali determina i coefficienti mediante la trasformata di Fourier, li moltiplica per i rispettivi fattori cosinusoidali e ricostruisce il profilo della corda in un istante assegnato con un numero di operazioni proporzionale a $N\log N$. Il metodo basato sulla (3) utilizza una memoria circolare di $2N$ celle nella quale lo scorrimento dei valori, con inversione di segno agli estremi, richiede a ogni passo il solo aggiornamento di un indice. Nel 1983 Kevin Karplus e Alex Strong impiegarono un procedimento di questo tipo per sintetizzare il suono in tempo reale con i microprocessori dell’epoca, simulando lo smorzamento mediante una media fra celle adiacenti.
+Il costo del calcolo dipende sia dalla rappresentazione del moto sia dai dati che si vogliono ottenere. Per ricostruire a un istante assegnato l’intero profilo della corda rilasciata da ferma si possono calcolare i coefficienti della (6), moltiplicarli per i corrispondenti coseni e tornare ai valori dello spostamento nei punti della griglia. Su una griglia di N intervalli l’impiego della trasformata rapida di Fourier per l’analisi e la sintesi richiede un numero di operazioni dell’ordine di $N\log N$.
 
-Un terzo programma sostituisce le derivate con differenze, e calcola il valore in un punto al tempo successivo dai valori nel punto stesso e nei due adiacenti. Richard Courant, Kurt Friedrichs e Hans Lewy dimostrarono nel 1928 che un procedimento siffatto può convergere soltanto se in un passo di durata $h$ l’onda percorre una distanza non superiore a quella fra due punti, $vh \leq a$. La ragione è che il valore esatto dipende dai dati contenuti in un intervallo di ampiezza $2vt$, sicché un programma che consulti un intervallo minore trascura una parte dei dati necessari. Una limitazione simile vale per un circuito quantistico composto di porte fra qubit adiacenti, nel quale dopo $d$ strati una misura può dipendere soltanto dai qubit che distano al più $d$ posti.
+Per seguire nel tempo lo spostamento di un solo punto conviene usare la (3). Prolungando il profilo per riflessione dispari a ciascun estremo, si ottiene una sequenza periodica che si può conservare in una memoria circolare di $2N$ celle. Se a ogni passo l’onda avanza di una cella, bastano due letture e l’aggiornamento degli indici per ricavare il nuovo spostamento nel punto scelto. Per ricostruire tutto il profilo occorre ripetere il calcolo in ciascun punto. Una memoria circolare e una media fra campioni adiacenti intervengono anche nel procedimento proposto nel 1983 da Kevin Karplus e Alex Strong per simulare una corda smorzata.
 
-## Problema: Riflessione e trasmissione alla giunzione fra due corde {#giunzione}
+Un terzo metodo sostituisce le derivate della (2) con differenze finite centrate. Lo spostamento in un punto si ricava da quello al passo precedente e dai valori correnti nel punto e nei due adiacenti. Come mostrarono Richard Courant, Kurt Friedrichs e Hans Lewy nel 1928, una condizione necessaria per la convergenza di questo schema è che in un passo di durata $h$ l’onda percorra al più la distanza fra due punti consecutivi, ossia $vh \leq a$.
 
-Una corda di densità $\mu_1$ è annodata nell’origine a una di densità $\mu_2$, con la stessa tensione. Un’onda di ampiezza 1 giunge dalla prima. Si calcolino le ampiezze dell’onda riflessa e di quella trasmessa, e si verifichi la conservazione dell’energia.
+Infatti, al tempo considerato la soluzione della (2) può dipendere dai dati iniziali su un intervallo di lunghezza $2vt$. Lo schema numerico amplia l’intervallo da cui riceve informazioni di una sola cella per lato a ogni passo. Se tale intervallo rimane più corto di quello richiesto dalla soluzione esatta, dati iniziali distinti possono produrre lo stesso risultato numerico e soluzioni esatte diverse. Un vincolo analogo vale per una catena di qubit in cui le porte agiscono soltanto su singoli qubit o su coppie adiacenti. Dopo $d$ strati, le statistiche di una misura su un solo qubit dipendono unicamente dallo stato iniziale ridotto ai qubit che distano da esso al più $d$ posizioni.
+
+## Problema: Riflessione e trasmissione fra corde di densità diversa {#giunzione}
+
+Due corde di densità lineari $\mu_1$ e $\mu_2$, soggette alla stessa tensione, sono unite nell’origine da un nodo di massa trascurabile. Sulla prima incide un’onda sinusoidale di ampiezza unitaria. Si determinino le ampiezze dell’onda riflessa e di quella trasmessa e si verifichi il bilancio delle potenze medie alla giunzione.
 
 ```svolgimento
-La pulsazione $\omega$ è la stessa nelle due corde, perché il nodo si muove con una sola frequenza. I numeri d’onda sono $k_1 = \omega/v_1$ e $k_2 = \omega/v_2$. Si usino onde complesse e si ometta il fattore comune $e^{-i\omega t}$:
+In regime sinusoidale il nodo oscilla alla pulsazione $\omega$ dell’onda incidente, comune alle tre onde. Nelle due corde i numeri d’onda valgono rispettivamente $k_1 = \omega/v_1$ e $k_2 = \omega/v_2$. Omettendo il fattore temporale comune $e^{-i\omega t}$ e indicando con la lettera t l’ampiezza di trasmissione si ha
 
 $$u = e^{ik_1x} + r\,e^{-ik_1x} \text{ per } x < 0, \quad u = t\,e^{ik_2x} \text{ per } x > 0.$$
 
-Nel nodo lo spostamento è lo stesso dalle due parti, e anche la derivata deve essere continua: la forza trasversale è la tensione moltiplicata per la pendenza, e una differenza finita, agendo su un nodo privo di massa, produrrebbe un’accelerazione infinita. Le due condizioni sono
+Nel nodo lo spostamento deve avere lo stesso valore sui due lati. Inoltre, poiché la massa del nodo è trascurabile, le componenti trasversali delle tensioni si devono equilibrare. Per piccole pendenze il modulo di ciascuna componente è il prodotto della tensione per il valore assoluto della pendenza. Dall’uguaglianza delle tensioni e dalla condizione di equilibrio segue la continuità della derivata spaziale. Si ottiene così il sistema
 
 $$1 + r = t, \quad k_1(1 - r) = k_2t,$$
 
-e hanno per soluzione
+da cui si ricavano le ampiezze
 
 $$r = \frac{k_1 - k_2}{k_1 + k_2}, \quad t = \frac{2k_1}{k_1 + k_2}.$$
 
-L’energia trasportata nell’unità di tempo da un’onda di ampiezza $A$ è proporzionale a $\mu v\omega^2|A|^2$. Poiché $\mu v = \tau/v = \tau k/\omega$, a parità di tensione e di pulsazione essa è proporzionale a $k|A|^2$. Si calcoli
+La potenza media trasportata da un’onda sinusoidale di ampiezza $A$ si ottiene moltiplicando la densità lineare media di energia per la velocità di propagazione ed è proporzionale a $\mu v\omega^2|A|^2$. Poiché $\mu v = \tau/v = \tau k/\omega$, a tensione e pulsazione fissate il fattore che dipende dalla corda e dall’ampiezza è $k|A|^2$. Per le onde riflessa e trasmessa la somma dei due contributi vale, a meno del fattore comune,
 
 $$k_1r^2 + k_2t^2 = \frac{k_1(k_1 - k_2)^2 + 4k_1^2k_2}{(k_1 + k_2)^2} = \frac{k_1(k_1 + k_2)^2}{(k_1 + k_2)^2} = k_1,$$
 
-che è l’energia incidente.
+che coincide con il valore relativo all’onda incidente. L’ampiezza trasmessa può dunque superare l’unità quando la seconda corda è meno densa, senza che la potenza trasmessa superi quella incidente.
 
-Se la seconda corda è molto più pesante, $k_2$ cresce e $r$ tende a $-1$, e il nodo si comporta come un estremo fisso; se le corde sono uguali la riflessione scompare. Le stesse due condizioni, continuità della funzione e della derivata, si imporranno alla funzione d’onda di un elettrone che incontra un gradino di potenziale, e daranno le stesse formule.
+Aumentando la densità della seconda corda a tensione costante, $k_2$ cresce e il coefficiente di riflessione $r$ tende a $-1$, come per un estremo fisso. Per corde di uguale densità la riflessione si annulla. Nella lezione 6 si ritroveranno le stesse condizioni di continuità per la funzione d’onda di un elettrone che incontra un gradino finito di potenziale, se la massa dell’elettrone è la stessa nelle due regioni.
 ```
 
-## Problema: Velocità di fase e di gruppo in tre mezzi {#mezzi}
+## Problema: Velocità di fase e di gruppo per tre leggi di dispersione {#mezzi}
 
-Si calcolino le velocità di fase e di gruppo per la catena di perline con $ka = \pi/2$ e con $ka = \pi$, per le onde del mare aperto con lunghezza d’onda di 100 metri, e per una relazione della forma $\omega = Ck^2$.
+Si calcolino le velocità di fase e di gruppo per la catena di perline nei casi $ka = \pi/2$ e $ka = \pi$, per onde di gravità di lunghezza d’onda pari a 100 metri in acqua profonda e per onde con relazione di dispersione $\omega = Ck^2$.
 
 ```svolgimento
-Per la catena la velocità di fase è $2\omega_0\sin(ka/2)/k$, e quella di gruppo, derivando la (8), è $\omega_0a\cos(ka/2)$. Con $v = \omega_0a$:
+Per la catena, fra il limite delle grandi lunghezze d’onda e il primo massimo della (8), la velocità di fase è $2\omega_0\sin(ka/2)/k$. Derivando la (8) si ottiene la velocità di gruppo $\omega_0a\cos(ka/2)$. La tabella riporta le due velocità in unità di $v = \omega_0a$, con i valori limite nella prima riga.
 
 | $ka$ | Velocità di fase | Velocità di gruppo |
 |---|---|---|
@@ -137,35 +153,35 @@ Per la catena la velocità di fase è $2\omega_0\sin(ka/2)/k$, e quella di grupp
 | $\pi/2$ | $0{,}900\,v$ | $0{,}707\,v$ |
 | $\pi$ | $0{,}637\,v$ | $0$ |
 
-Per $ka = \pi$ perline vicine oscillano in versi opposti, l’onda è stazionaria, e un gruppo formato intorno a questo numero d’onda resta fermo.
+Per $ka = \pi$ ogni coppia di perline adiacenti oscilla in opposizione di fase. La pulsazione è massima e la derivata rispetto al numero d’onda si annulla. Un pacchetto centrato su questo valore ha quindi velocità di gruppo nulla, pur potendosi deformare per effetto della dispersione.
 
-Per l’acqua profonda $\omega = \sqrt{gk}$, e
+Per le onde di gravità in acqua profonda la relazione $\omega = \sqrt{gk}$ dà
 
 $$\frac{\omega}{k} = \sqrt{\frac{g}{k}}, \quad \frac{d\omega}{dk} = \frac{1}{2}\sqrt{\frac{g}{k}}.$$
 
-Con $k = 2\pi/100$ per metro e $g = 9{,}81$ metri al secondo quadrato, la velocità di fase è 12,5 metri al secondo e quella di gruppo 6,2. Chi osserva un treno di onde al largo vede le creste nascere dietro il gruppo, attraversarlo e svanire sul davanti. L’energia, e con essa la mareggiata, giunge a riva con la velocità minore.
+Ponendo $k = 2\pi/100$ per metro e $g = 9{,}81$ metri al secondo quadrato, si ottengono rispettivamente 12,5 e 6,2 metri al secondo. Una cresta attraversa quindi il pacchetto dalla parte posteriore a quella anteriore. In acqua profonda, per un pacchetto a banda stretta, l’energia si propaga alla velocità di gruppo.
 
-Se $\omega = Ck^2$, la velocità di fase è $Ck$ e quella di gruppo $2Ck$: il profilo sorpassa le creste. È il caso dell’elettrone libero, con $C = \hbar/2m$.
+Se $\omega = Ck^2$, la velocità di fase vale $Ck$ e quella di gruppo $2Ck$. In questo caso il centro del pacchetto supera le singole creste, come accade per un elettrone libero con $C = \hbar/2m$.
 ```
 
-## Problema: L’energia di una corda pizzicata {#energia_corda}
+## Problema: Energia delle armoniche di una corda pizzicata al centro {#energia_corda}
 
-Una corda viene tirata nel punto medio di una quantità $h$ piccola rispetto a $L$ e lasciata andare. Si calcoli l’energia iniziale e si mostri che è uguale alla somma delle energie dei modi. Si determini quale parte appartenga al primo.
+Una corda tesa fra due estremi fissi viene sollevata nel punto medio di un’altezza $h$ piccola rispetto alla lunghezza $L$ e rilasciata da ferma. Si calcoli l’energia iniziale a partire dall’allungamento della corda e la si confronti con la somma delle energie dei modi. Si determini infine la frazione di energia che spetta al modo fondamentale.
 
 ```svolgimento
-All’inizio la corda è ferma e l’energia è dovuta al solo allungamento. La pendenza vale $2h/L$ nella prima metà e $-2h/L$ nella seconda, e quindi
+All’istante del rilascio l’energia cinetica è nulla. Il profilo triangolare ha pendenza $2h/L$ nella prima metà della corda e $-2h/L$ nella seconda. L’energia potenziale vale dunque
 
 $$E = \frac{\tau}{2}\int_0^L\left(\frac{\partial u}{\partial x}\right)^2dx = \frac{\tau}{2}\,\frac{4h^2}{L^2}\,L = \frac{2\tau h^2}{L}.$$
 
-I coefficienti di Fourier, calcolati nella lezione 4 di Algebra, sono $b_n = 8h/(\pi^2n^2)$ in valore assoluto per $n$ dispari, e zero per $n$ pari. Le pulsazioni sono $\omega_n = n\pi v/L$, con $v^2 = \tau/\mu$. L’energia del modo $n$ è
+Come si è ricavato nella lezione 4 di Algebra, i coefficienti di Fourier del profilo iniziale hanno modulo $b_n = 8h/(\pi^2n^2)$ per $n$ dispari e si annullano per $n$ pari. Sostituendo nella (7) le pulsazioni $\omega_n = n\pi v/L$ e usando $v^2 = \tau/\mu$, per ciascun modo di indice $n$ dispari si ottiene
 
 $$E_n = \frac{\mu L}{4}\,\frac{n^2\pi^2\tau}{\mu L^2}\,\frac{64h^2}{\pi^4n^4} = \frac{16\,\tau h^2}{\pi^2L}\,\frac{1}{n^2}.$$
 
-La somma degli inversi dei quadrati degli interi dispari è $\pi^2/8$, e si ottiene
+Gli indici pari non contribuiscono alla somma. Poiché la somma dei reciproci dei quadrati degli interi dispari positivi è $\pi^2/8$, si ha
 
 $$\sum_{n} E_n = \frac{16\,\tau h^2}{\pi^2L}\,\frac{\pi^2}{8} = \frac{2\tau h^2}{L},$$
 
-in accordo con il calcolo diretto. La parte del primo modo è $8/\pi^2$, circa l’81%, e quella del terzo il 9%.
+in accordo con il calcolo dell’energia di allungamento. Dividendo il contributo del modo fondamentale per l’energia totale si ottiene $8/\pi^2$, circa l’81%. Il terzo modo contribuisce per un nono di questa frazione, circa il 9% del totale.
 
-Il risultato è un caso della relazione di Parseval, applicata alla derivata di $u$. In meccanica quantistica la stessa somma darà l’energia media di uno stato composto di più livelli, con le probabilità al posto dei quadrati dei coefficienti.
+L’uguaglianza dei due risultati esprime la relazione di Parseval per la derivata spaziale di $u$ all’istante del rilascio. La scomposizione in modi ha un analogo nel calcolo dell’energia media di uno stato quantistico. In quel caso si sommano le energie dei livelli, ciascuna moltiplicata per la probabilità di ottenere il valore corrispondente in una misura.
 ```

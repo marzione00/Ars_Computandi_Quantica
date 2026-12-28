@@ -2,6 +2,12 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 1.9.11
+
+Le [tappe 11–16 della rilettura italiana](rilettura-italiana.md) comprendono le dieci lezioni di Meccanica, le quattro di Fenomeni, le cinque di Matematica e le rispettive raccolte di esempi. Dall’interferometro alla misura di due qubit si segue il passaggio dalle ampiezze alle probabilità, distinguendo le misure successive sullo stesso sistema dalle prove su sistemi preparati indipendentemente.
+
+In Meccanica sono stati corretti la stima della soglia nell’effetto Zenone e l’arrotondamento del campo magnetico nell’esempio sullo spin del neutrone. Gli indici delle due lingue distinguono gli usi di uno stesso termine in contesti diversi. Sugli schermi più stretti il titolo della lezione può occupare l’intera riga sotto il simbolo.
+
 ## 1.9.10
 
 La [tappa 10 della rilettura italiana](rilettura-italiana.md) comprende la lezione sulle matrici densità, i tre esempi di Algebra e una parte delle lezioni sui gruppi e sull’algebra lineare sui bit. Il confronto fra due sorgenti che producono le stesse statistiche di misura introduce la distinzione fra lo stato di un sottosistema e quello che si ottiene conoscendo l’esito di una misura sull’altro. Sono stati aggiornati i rinvii degli indici in entrambe le lingue.

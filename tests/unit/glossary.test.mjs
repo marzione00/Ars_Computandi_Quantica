@@ -77,6 +77,44 @@ test('gli indici sono quelli ricavati dalle lezioni', () => {
   }
   assert.ok(read('index.html').includes(`${entries.it.length} voci, ciascuna con una figura`));
 });
+test('gli indici distinguono i termini della meccanica dagli omonimi di algebra e informatica', () => {
+  for (const language of LANGUAGES) {
+    const references = (id, lesson) =>
+      made[language].terms.find(term => term.id === id).places.some(([name]) => name === lesson);
+    assert.ok(references('velocita-gruppo', 'meccanica/02-onde'));
+    assert.ok(!references('gruppo', 'meccanica/02-onde'));
+    assert.ok(references('fermat', 'meccanica/03-ottica'));
+    assert.ok(!references('profondita', 'meccanica/03-ottica'));
+    assert.ok(references('hamiltoniana', 'meccanica/04-schroedinger'));
+    assert.ok(!references('equazioni-binarie', 'meccanica/04-schroedinger'));
+    assert.ok(references('indeterminazione', 'meccanica/05-indeterminazione'));
+    assert.ok(!references('fenditure', 'meccanica/05-indeterminazione'));
+    assert.ok(references('tunnel', 'meccanica/06-barriera'));
+    assert.ok(references('tunnel', 'meccanica/07-buca'));
+    for (const id of ['periodo', 'profondita', 'rabi']) assert.ok(!references(id, 'meccanica/07-buca'));
+    assert.ok(references('coerente', 'meccanica/08-oscillatore'));
+    for (const id of ['periodo', 'modello-bohr']) assert.ok(!references(id, 'meccanica/08-oscillatore'));
+    assert.ok(references('spin', 'meccanica/10-spin'));
+    assert.ok(!references('gruppo', 'meccanica/10-spin'));
+    for (const lesson of ['meccanica/01-stato', 'meccanica/02-onde', 'meccanica/03-ottica'])
+      assert.ok(!references('periodo', lesson));
+  }
+});
+test('gli indici distinguono autovalori e codici degeneri, Scott Aaronson e Dana Scott', () => {
+  for (const language of LANGUAGES) {
+    const { subjects, people } = made[language];
+    const lessons = (list, title) => list.find(item => item.title === title).places.map(([name]) => name);
+    const code = lessons(subjects, language === 'it' ? 'Codice degenere' : 'Degenerate code');
+    assert.ok(code.includes('7/05-codici'));
+    assert.ok(!code.includes('meccanica/09-postulati'));
+    const scott = lessons(people, 'Scott, Dana');
+    assert.ok(scott.includes('0/02-automi'));
+    for (const name of ['algebra/12-bit', 'meccanica/09-postulati']) {
+      assert.ok(lessons(people, 'Aaronson, Scott').includes(name));
+      assert.ok(!scott.includes(name));
+    }
+  }
+});
 test('un titolo che contiene un nome sta nell’indice sotto quel nome', () => {
   for (const [title, heading] of [
     ['Algoritmo di Grover', 'Grover, algoritmo di'],

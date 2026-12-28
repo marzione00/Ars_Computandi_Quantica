@@ -1,4 +1,4 @@
-# 1.9.10 · Stato delle verifiche
+# 1.9.11 · Stato delle verifiche
 
 Verifica locale del 28 dicembre 2026 con Node.js 24.24, Python 3.12, Playwright 1.62 e Chromium 158 su Linux. Il rapporto documenta il collaudo del ramo di revisione prima della pubblicazione su GitHub Pages.
 
@@ -7,7 +7,7 @@ Verifica locale del 28 dicembre 2026 con Node.js 24.24, Python 3.12, Playwright 
 | Verifica | Esito e perimetro |
 |---|---|
 | Forma del codice | Prettier, ESLint e Ruff senza segnalazioni. |
-| Prove unitarie | 114 superate: linguaggio, porte, risultati esatti, esperimenti, figure, parte storica, Algebra e Meccanica, contenuti, glossario e indici, bibliografia, traduzioni, pagine, dipendenze fra moduli, robustezza. |
+| Prove unitarie | 116 superate: linguaggio, porte, risultati esatti, esperimenti, figure, parte storica, Algebra e Meccanica, contenuti, glossario e indici, bibliografia, traduzioni, pagine, dipendenze fra moduli, robustezza. |
 | Lezioni ed esempi | 103 programmi e 35 esercizi per ciascuna lingua. I risultati scritti nel testo coincidono con quelli calcolati; ogni soluzione è accettata, ogni testo di partenza e ogni risposta sbagliata sono respinti. In tre esempi i risultati sono troppi per essere scritti: viene controllata la sola esecuzione. |
 | Laboratorio | `tests/browser/laboratory.py`: tutte le lezioni aperte, tutti i programmi eseguiti dalla pagina, passi in cinque viste, editor, file, collegamenti, esercizi, 30 domande con risposta, 66 esercizi teorici con lo svolgimento, 19 esperimenti, larghezza di telefono. |
 | Figure | `tests/browser/figures.py`: 142 figure e 559 momenti per ciascuna lingua, disegnati per intero dentro la cornice; avvio, pausa e ripresa. |
@@ -18,6 +18,16 @@ Verifica locale del 28 dicembre 2026 con Node.js 24.24, Python 3.12, Playwright 
 | Uso senza rete | `tests/browser/offline.py`, su HTTPS locale: apertura senza rete dopo la prima visita, copie alterate sostituite, passaggio a una versione nuova. |
 | Sito pubblicato | Il controllo successivo alla pubblicazione comprende la pagina iniziale, una lezione per lingua e il numero della versione nei crediti. |
 | Integrità | SHA-256 di 394 file pubblicati e SRI di 98 risorse locali verificati. |
+
+## Meccanica, Fenomeni e Matematica nella 1.9.11
+
+Le [tappe 11–16 della rilettura italiana](../rilettura-italiana.md) comprendono 19 lezioni e tre raccolte con sette esempi. Dei 151 titoli di sezione ne sono cambiati 137. Il confronto con la 1.9.10 conferma che gli identificatori di sezione, le fonti, le istruzioni dei programmi e i risultati attesi sono invariati.
+
+Su 1.431 espressioni in linea sono cambiate la disuguaglianza per la stima della soglia nell’effetto Zenone in M.9 e le parentesi di due rapporti in M.10. Delle 214 formule isolate è cambiato soltanto l’arrotondamento del campo magnetico in M.10. Nel registro delle singole tappe sono indicati i passi della traduzione inglese che conservano la formulazione precedente.
+
+La prova su telefono controlla che a 320 pixel di larghezza il titolo di M.5 e il testo della lezione rientrino nella pagina. Le prove degli indici verificano anche la distinzione fra Scott Aaronson e Dana Scott e fra la degenerazione degli autovalori e quella dei codici.
+
+Le sette suite in Chromium sono state eseguite in tre gruppi. Alla chiusura del processo di controllo, dopo il completamento delle prove, Playwright ha segnalato una connessione ancora in fase di inizializzazione. I processi hanno restituito il codice di uscita zero.
 
 ## Ultime lezioni ed esempi di Algebra nella 1.9.10
 

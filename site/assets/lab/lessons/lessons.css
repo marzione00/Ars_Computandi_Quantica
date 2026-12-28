@@ -54,6 +54,7 @@
 }
 .lesson-head {
   display: flex;
+  flex-wrap: wrap;
   gap: 18px;
   align-items: center;
   padding: 16px 18px;
@@ -65,6 +66,11 @@
   width: 76px;
   height: 76px;
   box-shadow: 0 0 24px var(--glow);
+}
+.lesson-head > div {
+  flex: 1;
+  max-width: 100%;
+  overflow-wrap: break-word;
 }
 .lesson-head h2 {
   margin: 2px 0 6px;

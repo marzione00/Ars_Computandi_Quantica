@@ -1,116 +1,124 @@
 ---
 titolo: Operatori unitari
-obiettivo: Rappresentare le porte con matrici, dimostrare che sono unitarie e comporle.
+obiettivo: Ricavare la condizione di unitarietà dalla conservazione della norma e calcolare l’azione di una successione di porte.
 simbolo: matrice
 slide: 354
 fonti: A. Cayley, A Memoir on the Theory of Matrices, 1858 | M. H. Stone, Linear Transformations in Hilbert Space, 1930 | M. H. Stone, On One-Parameter Unitary Groups in Hilbert Space, 1932 | J. von Neumann, Mathematische Grundlagen der Quantenmechanik, 1932 | Mermin, §§1.3, 1.6
 ---
-La successione di due porte quantistiche corrisponde al prodotto delle matrici che ne rappresentano l’azione sugli stati. Questa regola di composizione, studiata da Arthur Cayley nel 1858, fu riconosciuta da Max Born nelle relazioni che Heisenberg introdusse nel 1925. Per caratterizzare le matrici che rappresentano porte quantistiche occorre imporre che l’evoluzione conservi la norma di ogni vettore di stato.
+La porta H che precede la lettura nella lezione 2.1 trasforma le ampiezze del qubit lasciando invariata la somma dei quadrati dei loro moduli. La stessa condizione deve valere per ogni porta di un registro isolato, qualunque sia lo stato iniziale. Per stabilire quali matrici la soddisfino conviene esaminare anzitutto come si ricava la matrice di una porta dalla sua azione sui vettori di base.
 
-## La linearità {#linearita}
+## Linearità e matrice di una porta {#linearita}
 
-L’evoluzione di uno stato quantistico è **lineare**: se una trasformazione $U$ porta $\ket{\psi_1}$ in $U\ket{\psi_1}$ e $\ket{\psi_2}$ in $U\ket{\psi_2}$, essa porta ogni combinazione dei due nella stessa combinazione dei risultati. È quindi sufficiente conoscerne l’effetto sui vettori della base: disponendo $U\ket{0}$ e $U\ket{1}$ come colonne si ottiene la matrice della trasformazione, e l’azione su uno stato qualsiasi è il prodotto della matrice per il vettore. Per la porta H, che trasforma $\ket{0}$ in $\ket{+}$ e $\ket{1}$ in $\ket{-}$, risulta
+Fra due misure, una porta ideale agisce sul vettore di stato mediante una trasformazione **lineare**. Ciò significa che, se $U$ manda $\ket{\psi_1}$ in $U\ket{\psi_1}$ e $\ket{\psi_2}$ in $U\ket{\psi_2}$, l’immagine di una combinazione lineare dei due vettori si ottiene combinando le rispettive immagini con gli stessi coefficienti.
+
+Per un qubit basta dunque disporre nelle colonne di una matrice le coordinate di $U\ket{0}$ e di $U\ket{1}$. Moltiplicando la matrice per la colonna delle ampiezze dello stato iniziale si ottiene la combinazione lineare richiesta. Poiché la porta H manda $\ket{0}$ in $\ket{+}$ e $\ket{1}$ in $\ket{-}$, la sua matrice nella base di calcolo è
 
 $$H = \frac{1}{\sqrt{2}} \pmatrix{1 & 1 \\ 1 & -1}.$$
 
 ```figura nome=prodotto
-Per ciascuno dei quattro stati, l’azione della porta H si ottiene moltiplicando le colonne della matrice per le rispettive ampiezze e sommando i contributi di ogni riga.
+Per ciascuno dei quattro stati in ingresso, le ampiezze in uscita si ottengono sommando le colonne della matrice H moltiplicate per le rispettive ampiezze iniziali.
 ```
 
-## L’unitarietà {#unitarieta}
+## Conservazione della norma e unitarietà {#unitarieta}
 
-Una trasformazione ammissibile deve conservare la normalizzazione di tutti gli stati. Per esprimere il requisito si indichi con $U^\dagger$ la matrice **aggiunta**, ottenuta trasponendo e coniugando $U$; il bra di $U\ket{\psi}$ è allora $\bra{\psi}U^\dagger$, e la condizione diventa
+Poiché una porta conserva il numero di qubit, gli spazi di ingresso e di uscita hanno la stessa dimensione e la matrice della porta è quadrata. Si indichi con $U^\dagger$ la matrice **aggiunta** di $U$, ossia la sua trasposta coniugata. Al ket $U\ket{\psi}$ corrisponde il bra $\bra{\psi}U^\dagger$. Limitandosi a vettori iniziali di norma uno, si può quindi esprimere la conservazione della norma nella forma
 
 $$\bra{\psi} U^\dagger U \ket{\psi} = 1 \quad \text{per ogni}\; \ket{\psi}.$$
 
-Essa equivale a $U^\dagger U = I$. Che questa uguaglianza sia sufficiente è evidente; per dimostrare che è necessaria si ponga $M = U^\dagger U$: applicando la (2) a $\ket{0}$ e a $\ket{1}$ si trova che gli elementi diagonali di $M$ valgono 1; applicandola a $(\ket{0} + \ket{1})/\sqrt{2}$ e a $(\ket{0} + i\ket{1})/\sqrt{2}$ si trova che la somma dei due elementi fuori diagonale e la loro differenza sono nulle, e quindi che $M$ è la matrice identica. Il ragionamento si estende a dimensioni superiori, considerando le coppie di vettori della base.
+Se $U^\dagger U = I$, il primo membro della (2) si riduce al quadrato della norma iniziale e vale pertanto uno. Per dimostrare l’implicazione inversa si ponga $M = U^\dagger U$ e si applichi la (2) prima a $\ket{0}$ e poi a $\ket{1}$. Le due uguaglianze così ottenute stabiliscono che entrambi gli elementi diagonali di $M$ valgono uno.
 
-Le matrici che soddisfano $U^\dagger U = I$ si dicono **unitarie**, e godono di tre proprietà equivalenti: le loro colonne sono vettori ortonormali, i prodotti scalari fra gli stati si conservano, e l’inversa è l’aggiunta, sicché ogni porta si può annullare. La formulazione originaria della teoria giunge allo stesso risultato per un’altra via, poiché le soluzioni dell’equazione di Schrödinger per un sistema con energia $W$ costante si scrivono
+Per la sovrapposizione $(\ket{0} + \ket{1})/\sqrt{2}$, gli elementi diagonali contribuiscono ciascuno per metà al primo membro della (2). Deve quindi annullarsi la somma dei due elementi fuori diagonale, mentre per $(\ket{0} + i\ket{1})/\sqrt{2}$ gli stessi elementi compaiono con coefficienti immaginari opposti, per cui anche la loro differenza è nulla. Entrambi sono dunque nulli e $M$ coincide con l’identità. In dimensione superiore si ripete l’argomento per ogni coppia di vettori della base.
+
+Una matrice quadrata che soddisfa $U^\dagger U = I$ si dice **unitaria**. Poiché gli elementi del prodotto a sinistra sono i prodotti scalari fra le colonne della matrice, l’uguaglianza equivale all’ortonormalità delle colonne. Inserendo lo stesso prodotto fra il bra e il ket di due stati qualsiasi, si vede che la porta ne conserva il prodotto scalare. Inoltre, l’aggiunta coincide con l’inversa e consente quindi di ripristinare lo stato iniziale.
+
+In un sistema isolato, se l’hamiltoniana $W$, ossia l’operatore che rappresenta l’energia, è indipendente dal tempo, la soluzione dell’equazione di Schrödinger si scrive
 
 $$\ket{\psi(t)} = e^{-i W t / \hbar}\ket{\psi(0)},$$
 
-e l’esponenziale è un operatore unitario. Un teorema che Marshall Stone formulò nel 1930 e dimostrò per esteso nel 1932 assicura che ogni evoluzione unitaria continua nel tempo possiede questa forma; la lezione 8 di Algebra ne dà la dimostrazione in dimensione finita. Costruire una porta significa quindi disporre di un’energia adatta e farla agire per la durata corretta, come accade con gli impulsi descritti nel modulo 1.
+dove l’esponenziale è unitario per l’hermiticità dell’hamiltoniana. In questo caso due evoluzioni successive, ciascuna dipendente soltanto dalla durata dell’intervallo, si compongono per addizione dei tempi.
 
-## La composizione {#comporre}
+Il teorema di Stone, annunciato nel 1930 e pubblicato nel 1932, stabilisce che ogni gruppo a un parametro di operatori unitari con questa legge di composizione ammette la rappresentazione (3), purché l’evoluzione di ciascun vettore sia continua in norma. La lezione A.8 dimostra il risultato in dimensione finita sotto l’ipotesi di derivabilità. Per gli impulsi risonanti della lezione 1.3, quando nel sistema di riferimento rotante l’hamiltoniana resta costante durante l’impulso, la (3) permette di calcolare l’angolo di rotazione conoscendo la frequenza di Rabi e la durata dell’impulso.
 
-Applicando a uno stato prima $U$ e poi $V$ si ottiene $V(U\ket{\psi}) = (VU)\ket{\psi}$. Nel prodotto agisce per primo il fattore più a destra, mentre in un circuito il tempo scorre da sinistra a destra: i due ordini di scrittura sono opposti.
+## Composizione e ordine delle porte {#comporre}
 
-Una successione che ricorre spesso è H, Z, H, il cui effetto si ricava moltiplicando le matrici:
+Applicando a uno stato prima $U$ e poi $V$ si ottiene $V(U\ket{\psi}) = (VU)\ket{\psi}$. La prima porta del circuito, disegnata a sinistra, corrisponde dunque al fattore più a destra del prodotto. È la regola di composizione delle matrici che Arthur Cayley studiò nel 1858 e che Max Born riconobbe nelle formule di Heisenberg del 1925.
+
+Per la successione di porte H, Z, H si trova
 
 $$H Z H = \frac{1}{2}\pmatrix{1 & 1 \\ 1 & -1}\pmatrix{1 & 0 \\ 0 & -1}\pmatrix{1 & 1 \\ 1 & -1} = \pmatrix{0 & 1 \\ 1 & 0} = X.$$
 
-La porta Z modifica soltanto un segno, le due porte H trasformano quel segno in uno scambio fra 0 e 1. Il programma ne dà la verifica sullo stato $\ket{0}$, e la scheda **Matrice** mostra a ogni passo la matrice della porta applicata.
+L’uguaglianza fra le matrici dimostra che la successione scambia le due ampiezze di qualunque stato iniziale. Il programma illustra il caso in cui il qubit parte da $\ket{0}$. Nella scheda **Matrice** si può seguire l’azione di ciascuna porta sulle ampiezze calcolate al passo precedente.
 
 ```esempio vista=matrix
-// Verifica che le porte H, Z, H equivalgono alla porta X.
+// Il circuito applica la successione H, Z, H a un qubit nello stato 0.
 
 // Il qubit si trova nello stato 0.
 qubit q;
 // La prima porta H rende uguali le due ampiezze.
 h q;
-// La porta Z cambia il segno della seconda.
+// La porta Z cambia il segno della seconda ampiezza.
 z q;
-// La seconda porta H traduce la differenza di segno nel valore 1.
+// Dopo la seconda porta H i due contributi all’ampiezza di 0 si annullano.
 h q;
 ```
 ```uscita
 1 1
 ```
 
-Il prodotto di matrici non è commutativo, e il risultato dipende in generale dall’ordine delle porte. Nel programma seguente due qubit ricevono le stesse due porte in ordine opposto, e una lettura finale nella base di $\ket{+}$ e $\ket{-}$ permette di riconoscere che gli stati ottenuti sono ortogonali.
+L’ordine dei fattori è essenziale perché, in generale, due matrici non commutano. A partire dallo stato zero, la successione H, Z prepara lo stato meno, mentre nella successione Z, H la prima porta lascia invariato il qubit e la seconda prepara lo stato più. Nella base di calcolo entrambi gli stati danno esiti equiprobabili. Per distinguerli il secondo programma misura i due qubit nella base formata da $\ket{+}$ e $\ket{-}$. Il primo esito occupa la cifra di sinistra del registro, per cui si legge 10 con certezza.
 
 ```esempio vista=spheres
-// Applica le stesse due porte in ordine opposto a due qubit.
+// Il circuito confronta le successioni H, Z e Z, H a parità di stato iniziale.
 
 // Il primo qubit riceve prima H e poi Z.
 qubit a;
 // Il secondo qubit riceve prima Z e poi H.
 qubit b;
-// Il bit c[1] riceve l’esito di a, il bit c[0] quello di b.
+// Il registro conserva l’esito di a in c[1] e quello di b in c[0].
 bit[2] c;
-// Porta il primo qubit nello stato più.
+// La porta H prepara il primo qubit nello stato più.
 h a;
-// Lo trasforma nello stato meno.
+// La porta Z trasforma lo stato più nello stato meno.
 z a;
-// Lascia invariato il secondo qubit, che si trova nello stato 0.
+// La porta Z lascia il secondo qubit nello stato 0.
 z b;
-// Lo porta nello stato più.
+// La porta H prepara il secondo qubit nello stato più.
 h b;
-// Riconduce il primo qubit alla base della lettura: lo stato meno diventa 1.
+// Prima della lettura, H trasforma lo stato meno in 1.
 h a;
-// Riconduce il secondo qubit alla base della lettura: lo stato più diventa 0.
+// Sul secondo qubit H trasforma lo stato più in 0.
 h b;
-// Legge il primo qubit.
+// La lettura di a determina la cifra di sinistra.
 c[1] = measure a;
-// Legge il secondo qubit.
+// La lettura di b determina la cifra di destra.
 c[0] = measure b;
 ```
 ```uscita
 10 1
 ```
 
-## Matrici stocastiche e matrici unitarie {#classico}
+## Radice quadrata dell’inversione di un bit {#classico}
 
-La trasformazione elementare di una macchina probabilistica è una matrice stocastica, con elementi non negativi e colonne di somma 1. Il confronto con le matrici unitarie si può condurre sotto due aspetti.
+In una matrice al tempo stesso stocastica e unitaria, gli elementi di ciascuna colonna sono compresi fra zero e uno. Il quadrato di ciascun elemento è quindi minore o uguale all’elemento stesso, con uguaglianza soltanto agli estremi. Poiché sia gli elementi sia i loro quadrati hanno somma uno, ogni colonna contiene un unico elemento diverso da zero, di valore uno. Per l’ortogonalità delle colonne, le posizioni degli elementi non nulli devono essere diverse. Si ottiene dunque una matrice di permutazione, come X nel caso dell’inversione di un bit.
 
-Il primo riguarda l’invertibilità: una matrice stocastica che descriva una scelta casuale non possiede un’inversa stocastica, perché nessun procedimento può restituire la certezza a un bit reso casuale, e le sole matrici appartenenti a entrambe le famiglie sono le permutazioni, cioè i calcoli deterministici reversibili. Il secondo riguarda la radice di una trasformazione. L’inversione di un bit, rappresentata dalla matrice X, non è il quadrato di alcuna matrice stocastica, sicché nessun procedimento classico che operi su quel solo bit, applicato due volte, la produce, mentre è il quadrato della matrice unitaria
+Si cerchi ora un’operazione su un solo bit che, ripetuta due volte, ne inverta il valore. Il determinante di X vale −1, mentre il determinante del quadrato di una matrice reale è il quadrato di un numero reale e quindi è non negativo. Si esclude così l’esistenza di una radice quadrata stocastica di X. Fra le matrici unitarie complesse si trova invece la radice
 
 $$\sqrt{X} = \frac{1}{2}\pmatrix{1 + i & 1 - i \\ 1 - i & 1 + i},$$
 
-come si controlla moltiplicandola per sé stessa. Applicata una volta sola a $\ket{0}$, tale porta produce uno stato che dà 0 e 1 con uguale probabilità, e che un’applicazione ulteriore trasforma con certezza in $\ket{1}$.
+come si verifica calcolando il quadrato e il prodotto con l’aggiunta. Applicando una sola volta questa porta a $\ket{0}$ si ottengono due ampiezze di uguale modulo, per cui una misura darebbe esiti equiprobabili. Se si applica la porta una seconda volta senza misurare il qubit, la fase relativa delle ampiezze determina la cancellazione della prima componente e si ottiene con certezza $\ket{1}$.
 
-## Esercizio: La porta Z da H e X {#z_senza_z}
+## Esercizio: Composizione di H e X per ottenere Z {#z_senza_z}
 
-Si costruisca una successione equivalente alla porta Z impiegando soltanto `h` e `x`. La verifica controlla l’effetto su tutti gli ingressi.
+Si realizzi la porta Z impiegando soltanto le istruzioni `h` e `x`. La verifica confronta l’azione del circuito con quella di Z su tutti gli ingressi.
 
 ```inizio
 qubit q;
-// Le porte che equivalgono a Z.
+// Si inserisca una successione di porte equivalente a Z.
 
 ```
 ```soluzione confronta=trasformazione
 qubit q;
-// Moltiplicando la (4) per H da entrambi i lati, e ricordando che il quadrato di H è l’identità, si ottiene HXH = Z.
+// Moltiplicando la (4) a sinistra e a destra per H e usando il fatto che H è la propria inversa si ottiene HXH = Z.
 h q;
 x q;
 h q;
@@ -130,5 +138,5 @@ sdg q;
 Sono ammesse soltanto le porte h e x.
 ```
 ```suggerimento
-Il quadrato della matrice H è la matrice identica.
+Si moltiplichino entrambi i membri della (4) a sinistra e a destra per H, tenendo conto che il quadrato di H è l’identità.
 ```
