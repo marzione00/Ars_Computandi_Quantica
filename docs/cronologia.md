@@ -2,6 +2,12 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 1.9.8
+
+Le [tappe 03–06 della rilettura italiana](rilettura-italiana.md) comprendono le dieci lezioni di Origini della meccanica quantistica e i tre esempi della raccolta. La revisione distingue le osservazioni sperimentali dalle ipotesi avanzate per spiegarle e segnala i passaggi in cui si adotta la notazione moderna. Le didascalie e i commenti ai programmi precisano come leggere le figure e confrontare le probabilità calcolate con i risultati del laboratorio.
+
+Gli indici distinguono Alfred Simon dall’algoritmo di Daniel Simon e lo storico Don Howard dal fisico Howard Robertson. Nella figura sulla disuguaglianza di Bell il margine superiore lascia spazio all’etichetta del valore 2 anche sugli schermi più stretti.
+
 ## 1.9.7
 
 La [rilettura integrale dell’edizione italiana](rilettura-italiana.md) inizia dalle cinque lezioni e dai due esempi dei Fondamenti classici. La revisione chiarisce i passaggi delle dimostrazioni, raccorda fra loro gli esempi sulla parità e sulla decisione a maggioranza e spiega come leggere i risultati dei circuiti. Comprende i titoli delle sezioni, le didascalie, i commenti ai programmi e le consegne degli esercizi.

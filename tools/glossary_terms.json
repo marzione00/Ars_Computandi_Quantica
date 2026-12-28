@@ -119,7 +119,7 @@
     "oracolo": ["oracol[oi]"],
     "bqp": ["BQP"],
     "bernstein-vazirani": ["Bernstein–Vazirani"],
-    "simon": ["Simon"],
+    "simon": ["di Simon", "Daniel Simon"],
     "equazioni-binarie": ["equazion[ei] lineari?", "eliminazione di Gauss", "equazioni indipendenti"],
     "sottogruppo": ["sottogrupp[oi]"],
     "vantaggio": [
@@ -1385,7 +1385,7 @@
     },
     {
       "name": "Howard, Don",
-      "forms": ["Howard"]
+      "forms": ["Don Howard"]
     },
     {
       "name": "Hudson, Robin",

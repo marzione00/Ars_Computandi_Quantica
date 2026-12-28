@@ -20,10 +20,10 @@ Le sigle O, A e M indicano rispettivamente le sezioni [Origini](../site/content/
 | --- | --- | --- | --- |
 | 01 | 0.1–0.2 | Distinzione fra validità e dimostrabilità, argomento diagonale, memoria degli automi e lettura dei risultati | Completata |
 | 02 | 0.3–0.5 ed esempi del modulo 0 | Passaggio dal singolo circuito al costo del calcolo, uso dei termini informazione ed entropia | Completata |
-| 03 | O.1–O.3 | Accezioni di stato, campo e distribuzione nelle tre teorie classiche | Da fare |
-| 04 | O.4–O.5 | Nesso fra dati sperimentali, ipotesi e interpretazioni successive | Da fare |
-| 05 | O.6–O.7 | Passaggio dalla ricostruzione storica alla notazione moderna | Da fare |
-| 06 | O.8–O.10 ed esempi di Origini | Attribuzione delle diverse posizioni e significato del limite classico | Da fare |
+| 03 | O.1–O.3 | Accezioni di stato, campo e distribuzione nelle tre teorie classiche | Completata |
+| 04 | O.4–O.5 | Nesso fra dati sperimentali, ipotesi e interpretazioni successive | Completata |
+| 05 | O.6–O.7 | Passaggio dalla ricostruzione storica alla notazione moderna | Completata |
+| 06 | O.8–O.10 ed esempi di Origini | Attribuzione delle diverse posizioni e significato del limite classico | Completata |
 | 07 | A.1–A.3 | Introduzione di simboli, definizioni geometriche e primi esempi | Da fare |
 | 08 | A.4–A.6 | Continuità del discorso fra somme, integrali e sviluppi in serie | Da fare |
 | 09 | A.7–A.9 | Ipotesi degli enunciati e passaggi fra basi e rappresentazioni | Da fare |
@@ -80,4 +80,55 @@ Con la revisione delle lezioni 0.3–0.5 e dei due esempi della raccolta si conc
 
 Il confronto con la tappa 01 conferma che le espressioni matematiche, le fonti, gli identificatori delle sezioni, le istruzioni eseguibili e i risultati attesi sono invariati. Sono state superate 114 prove automatiche e le verifiche di integrità. In Chromium i cinque programmi hanno restituito le distribuzioni previste a 360 e 1366 pixel di larghezza, senza scorrimento orizzontale delle pagine. Per i tre esercizi si è verificato a 1366 pixel che il laboratorio respingesse il programma incompleto, mostrasse il suggerimento e accettasse la soluzione.
 
-La tappa 03 inizia con [Stato ed evoluzione nella meccanica classica](../site/content/it/lessons/fisica/01-stato.md) e prosegue con [Il campo e l’onda](../site/content/it/lessons/fisica/02-campo.md) e [Probabilità ed entropia nella meccanica statistica](../site/content/it/lessons/fisica/03-probabilita.md). I testi dei fotogrammi del modulo 0 restano assegnati alla tappa 27.
+Le tappe 01 e 02 sono confluite nella [versione 1.9.7](https://github.com/marzione00/Ars_Computandi_Quantica/pull/4). I testi dei singoli fotogrammi del modulo 0 restano assegnati alla tappa 27.
+
+### Tappa 03 · Stato, campo e distribuzione di probabilità
+
+Sono state rilette le prime tre lezioni di Origini, comprese le sette didascalie, la tabella sui concetti di determinismo, prevedibilità e causalità e le nove domande con le relative risposte. Sono stati modificati undici titoli di sezione.
+
+- In [Stato ed evoluzione nella meccanica classica](../site/content/it/lessons/fisica/01-stato.md) il passaggio del pendolo per la verticale introduce la scelta delle variabili di stato. Il confronto fra il pendolo forzato e la cupola di Norton distingue l’incertezza della previsione dalla mancanza di unicità della soluzione. La domanda su Laplace precisa quali aspetti della sua concezione si discutono nella risposta.
+- Nella lezione [Il campo e l’onda](../site/content/it/lessons/fisica/02-campo.md) la ricostruzione dell’esperimento di Arago distingue il resoconto del 1819 dalle successive interpretazioni del valore della prova. Per la misura di Foucault sono esplicitate le ipotesi da cui dipendeva la previsione sulla velocità della luce nell’acqua.
+- In [Probabilità ed entropia nella meccanica statistica](../site/content/it/lessons/fisica/03-probabilita.md) la ripartizione delle molecole fra le due metà di un recipiente introduce la distinzione fra microstato e macrostato. Nell’ultima domanda il lancio della moneta seleziona la preparazione del qubit, così che si possa confrontare la miscela statistica con la sovrapposizione coerente eseguendo la stessa misura in entrambi i casi.
+
+Il confronto con la 1.9.7 conferma che le 57 espressioni matematiche in linea, le 11 formule isolate, i 27 identificatori di sezione e le fonti coincidono nello stesso ordine. Sono state superate 114 prove automatiche e le verifiche di integrità. In Chromium, a 360 e 1366 pixel di larghezza, sono state controllate le sette figure e l’apertura e chiusura delle nove risposte. Sono stati provati anche i due comandi dell’esperimento sui pendoli. In entrambe le lingue si è verificato che i rinvii dell’indice analitico all’esperimento cruciale e al diavoletto di Maxwell aprano le sezioni corrispondenti.
+
+I testi dei fotogrammi restano assegnati alla tappa 27 e le istruzioni interne all’esperimento alla tappa 29.
+
+### Tappa 04 · Lo spettro del corpo nero, i quanti di luce e l’atomo di Bohr
+
+Sono state rilette le lezioni O.4 e O.5, comprese due tabelle, otto didascalie e sei domande con le relative risposte. Sono stati rivisti diciassette titoli di sezione.
+
+- In [Il corpo nero e la costante di Planck](../site/content/it/lessons/fisica/04-corpo-nero.md) si distingue il problema dell’equipartizione, introdotto nella lezione precedente, da quello che le misure di Rubens e Kurlbaum ponevano nel 1900. Per confrontare le formule gli studenti calcolano gli scarti a due temperature diverse da quella scelta per fissare la scala delle previsioni. Il testo che precede l’esperimento spiega il passaggio dalla densità per unità di frequenza a quella per unità di lunghezza d’onda. L’esempio delle dieci complessioni distingue l’entropia della distribuzione uniforme dalla lunghezza di una parola binaria in un codice a lunghezza fissa.
+- In [Quanti di luce e modelli atomici](../site/content/it/lessons/fisica/05-quanti.md) il confronto fra la misura di Millikan e le coincidenze di Bothe e Geiger chiarisce quali ipotesi si potessero verificare in ciascun esperimento. L’analisi dello spettro dell’idrogeno distingue la frequenza orbitale da quella della radiazione emessa. L’ultima domanda riprende l’obiezione di Rutherford considerando due transizioni con lo stesso livello di partenza.
+- Nell’indice analitico il solo cognome Simon faceva comparire fra i rinvii all’algoritmo anche l’esperimento di Compton e Alfred Simon. La ricerca usa ora le espressioni «di Simon» e «Daniel Simon». Il controllo ha riguardato entrambe le lingue, che condividono i criteri di indicizzazione.
+
+Il confronto con la tappa 03 conferma che le 81 espressioni matematiche in linea, le 16 formule isolate, i 19 identificatori di sezione, i dati numerici della tabella e le fonti sono invariati. Sono state superate 114 prove automatiche e le verifiche di integrità. In Chromium, a 360 e 1366 pixel di larghezza, si sono controllate le otto figure e l’apertura e la chiusura delle sei risposte. Nell’esperimento sullo spettro si sono variate la temperatura e la lunghezza d’onda. Sono stati seguiti cinque rinvii dell’indice in ciascuna lingua.
+
+I testi dei fotogrammi e le istruzioni interne all’esperimento restano assegnati rispettivamente alle tappe 27 e 29.
+
+### Tappa 05 · Le due formulazioni della meccanica quantistica e il significato della misura
+
+Sono state rilette le lezioni O.6 e O.7, comprese le quattro didascalie, la tabella sull’indeterminazione, i commenti ai due programmi e le sei domande con le relative risposte. Sono stati rivisti sedici titoli di sezione.
+
+- In [Meccanica delle matrici e meccanica ondulatoria](../site/content/it/lessons/fisica/06-matrici-onde.md) la regola di Ritz spiega la presenza di un indice intermedio nel prodotto di matrici. Il circuito con le porte X e Z mostra come un segno comune a tutte le ampiezze del bersaglio diventi una fase relativa per il controllo. Si distingue la prima memoria di Schrödinger, inviata in gennaio e pubblicata nel marzo 1926, dalla quarta, che introduce l’equazione dipendente dal tempo. La descrizione moderna del passaggio dagli operatori alle matrici precede il confronto fra le interpretazioni storiche di Muller e Perovic.
+- In [Indeterminazione e complementarità](../site/content/it/lessons/fisica/07-indeterminazione.md) si precisa quali operazioni sperimentali corrispondano ai simboli usati nella stima di Heisenberg e nella disuguaglianza di Kennard. La trattazione delle due fenditure distingue il rinculo del diaframma discusso da Bohr dalla descrizione moderna del marcatore di cammino. L’esempio chiarisce la differenza fra la probabilità di ciascuna uscita dell’interferometro e la probabilità di riconoscere il cammino con una misura sul marcatore.
+- Nell’indice dei nomi la ricerca di «Howard» associava allo storico Don Howard anche i passi sul fisico Howard Robertson. Il criterio di indicizzazione distingue ora i due autori in entrambe le lingue.
+
+Il confronto con la tappa 04 conferma che restano invariati le 38 espressioni matematiche in linea, le otto formule isolate, i 17 identificatori di sezione, le fonti, le istruzioni eseguibili e i risultati attesi. Sono state superate 114 prove automatiche e le verifiche di integrità. In Chromium, a 360 e 1366 pixel di larghezza, si sono controllate le quattro figure e le sei risposte e si sono eseguiti i due programmi. In O.6 la misura del controllo ha dato 1 con certezza. In O.7 le probabilità di 0 e 1 sono risultate rispettivamente dell’80% e del 20%. Sono stati verificati sei rinvii degli indici in ciascuna lingua.
+
+La lettura dei singoli fotogrammi resta assegnata alla tappa 27.
+
+### Tappa 06 · Completezza, misura e limite classico
+
+Con le lezioni O.8, O.9 e O.10 e la raccolta di tre esempi si conclude la rilettura di Origini. La revisione ha compreso sette didascalie, tre tabelle, i commenti a cinque programmi e nove domande con le relative risposte. Sono stati modificati trenta titoli di sezione.
+
+- In [Completezza e realtà](../site/content/it/lessons/fisica/08-realta.md) si distinguono l’argomento di Einstein, Podolsky e Rosen, la versione di Bohm con due spin e lo stato usato nel calcolo. La lettura delle parità del quadrato di Mermin e Peres prepara il confronto fra strategie classiche e quantistiche. Per la disuguaglianza CHSH si precisa come intervengano la fattorizzazione e l’indipendenza delle scelte, distinguendo il limite sulle medie teoriche dalla stima su un campione finito.
+- In [Le interpretazioni a confronto](../site/content/it/lessons/fisica/09-interpretazioni.md) la descrizione dell’apparato segue l’evoluzione dei qubit ausiliari della lezione precedente. Nell’esempio dell’amico di Wigner si confronta il circuito eseguito dal laboratorio, in cui la seconda porta CNOT annulla la registrazione, con la variante in cui si legge la memoria fra le due porte e si trascura l’esito.
+- In [Il limite classico e le applicazioni della teoria quantistica](../site/content/it/lessons/fisica/10-ritorno.md) l’oscillatore armonico permette di distinguere l’equazione esatta per la posizione media dall’accordo approssimato fra le probabilità di osservare la posizione in un intervallo. La parte sul calcolo chiarisce il costo della rappresentazione esplicita di uno stato e le condizioni in cui è sufficiente una simulazione a precisione finita.
+- Nei [tre esempi di Origini](../site/content/it/examples/fisica.md) la lettura delle stringhe di bit permette di confrontare una miscela con una sovrapposizione, di riconoscere l’interferenza nelle correlazioni con il marcatore e di calcolare la diminuzione del contrasto in seguito a tre interazioni con l’ambiente.
+
+Il confronto con la tappa 05 conferma che restano invariati le 66 espressioni matematiche in linea, le sei formule isolate, i 31 identificatori di sezione, le fonti, le istruzioni eseguibili e i risultati attesi. Sono state superate 114 prove automatiche e le verifiche di integrità. In Chromium, a 360 e 1366 pixel di larghezza, si sono aperte e richiuse le nove risposte e si sono eseguiti i cinque programmi. Si sono seguiti sei rinvii degli indici per lingua.
+
+Nella [figura dei sedici piani](../site/assets/figures/transition/reality.mjs) l’etichetta del limite superiore di S sporgeva dalla cornice sugli schermi stretti. Si è ampliato il margine superiore e si è verificato che tutti i fotogrammi delle sette figure rientrino nelle rispettive cornici a 320, 360, 390 e 1366 pixel di larghezza. La revisione dei testi dei fotogrammi resta assegnata alla tappa 27.
+
+La tappa 07 apre la sezione di Algebra con [I numeri complessi](../site/content/it/lessons/algebra/01-complessi.md), [Spazi vettoriali e basi](../site/content/it/lessons/algebra/02-spazi-basi.md) e [Prodotto scalare e proiezioni](../site/content/it/lessons/algebra/03-proiezioni.md).

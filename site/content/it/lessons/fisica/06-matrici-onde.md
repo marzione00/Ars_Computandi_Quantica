@@ -4,136 +4,166 @@ obiettivo: Confrontare la meccanica delle matrici e la meccanica ondulatoria, pr
 simbolo: matrice
 fonti: W. Heisenberg, Über quantentheoretische Umdeutung kinematischer und mechanischer Beziehungen, 1925 | M. Born, P. Jordan, Zur Quantenmechanik, 1925 | P. A. M. Dirac, The Fundamental Equations of Quantum Mechanics, 1925 | W. Pauli, Über das Wasserstoffspektrum vom Standpunkt der neuen Quantenmechanik, 1926 | E. Schrödinger, Quantisierung als Eigenwertproblem, 1926 | E. Schrödinger, Über das Verhältnis der Heisenberg-Born-Jordanschen Quantenmechanik zu der meinen, 1926 | M. Born, Zur Quantenmechanik der Stoßvorgänge, 1926 | J. von Neumann, Mathematische Grundlagen der Quantenmechanik, 1932 | W. Heisenberg, Der Teil und das Ganze, 1969 | F. A. Muller, The Equivalence Myth of Quantum Mechanics, 1997 | D. Gottesman, The Heisenberg Representation of Quantum Computers, 1998 | S. Perovic, Why Were Matrix Mechanics and Wave Mechanics Considered Equivalent?, 2008
 ---
-Fra l’estate del 1925 e il gennaio del 1926 presero forma due formulazioni della meccanica quantistica. Heisenberg descriveva le transizioni atomiche mediante tabelle di grandezze osservabili, mentre Schrödinger studiava le soluzioni di un’equazione differenziale per le onde. Entrambi i procedimenti riproducevano lo spettro dell’idrogeno. L’equivalenza matematica sostenuta da Schrödinger nella primavera del 1926 lasciava tuttavia aperta la controversia sul significato fisico delle grandezze impiegate nelle due teorie.
+Nella teoria di Bohr, una volta note le energie di due stati stazionari, la loro differenza determina la frequenza della luce emessa nella transizione. Rimaneva da spiegare come calcolare le energie ammesse e le intensità delle righe senza introdurre regole di quantizzazione particolari per ciascun sistema atomico.
 
-## La reinterpretazione di Heisenberg {#heisenberg}
+Fra il 1925 e il 1926 Werner Heisenberg affrontò il problema a partire dalle frequenze delle transizioni, mentre Erwin Schrödinger cercò un’equazione per le onde di materia. Poiché con entrambi i metodi si ricavavano gli stessi livelli di energia dell’idrogeno, si pose la questione di stabilire in quale senso le due formulazioni fossero equivalenti.
 
-Il titolo dell’articolo che Werner Heisenberg completò nel luglio del 1925 annuncia una reinterpretazione, *Umdeutung*, delle relazioni cinematiche e meccaniche. L’autore, ventitreenne, vi dichiara di voler fondare la meccanica quantistica soltanto su relazioni fra grandezze osservabili in linea di principio. Le orbite degli elettroni non erano mai state osservate; lo erano invece le frequenze e le intensità della luce emessa. Heisenberg conservò le equazioni del moto e cambiò il significato dei simboli che vi compaiono.
+## Le ampiezze di transizione e il prodotto di matrici {#heisenberg}
 
-In meccanica classica la posizione di un elettrone su un’orbita periodica è una somma di oscillazioni, ciascuna con frequenza multipla di quella dell’orbita. Nella teoria di Bohr ogni frequenza $\nu(n, m)$ è associata a due stati, e Heisenberg sostituì alla posizione l’insieme di tutte le ampiezze $q(n, m)$, una per ogni coppia. Per esprimere il quadrato della posizione nella nuova rappresentazione occorreva definire una regola di moltiplicazione delle ampiezze. Le frequenze osservate obbediscono alla regola di combinazione, enunciata da Walther Ritz nel 1908,
+Le frequenze e le intensità delle righe si misurano con uno spettroscopio, mentre le orbite che l’elettrone descriverebbe attorno al nucleo nel modello di Bohr sfuggono all’osservazione diretta. Nel titolo dell’articolo del luglio 1925 Heisenberg indicò con il termine *Umdeutung*, «reinterpretazione», il proposito di conservare la forma delle equazioni del moto esprimendole mediante grandezze osservabili almeno in linea di principio.
+
+Nella descrizione classica di un moto periodico, lo sviluppo della posizione dell’elettrone in una serie di oscillazioni armoniche associa un’ampiezza a ciascun multiplo della frequenza fondamentale. Poiché nella teoria di Bohr la frequenza $\nu(n, m)$ di una transizione dipende dagli stati iniziale e finale, Heisenberg associò un’ampiezza $q(n, m)$ a ciascuna coppia di stati. La posizione risultava così rappresentata da una tabella a due indici.
+
+Per impiegare queste tabelle nelle equazioni del moto occorreva definire il prodotto di due grandezze. Nel prodotto di due oscillazioni espresse mediante esponenziali complessi le frequenze si sommano. Per le frequenze delle transizioni vale la regola di combinazione enunciata da Walther Ritz nel 1908,
 
 $$\nu(n, m) = \nu(n, k) + \nu(k, m),$$
 
-e affinché il prodotto oscilli con le frequenze corrette esso deve avere la forma
+dove le frequenze si intendono con il loro segno. Per ottenere la frequenza della transizione da *n* a *m* si possono quindi combinare due termini con un indice intermedio *k* comune. Sommando su tutti i valori di questo indice, per il prodotto della posizione *q* e della quantità di moto *p* si ottiene
 
 $$(qp)(n, m) = \sum_k q(n, k)\, p(k, m).$$
 
-La (2) comportava una conseguenza che Heisenberg annotò con disagio: il prodotto di due grandezze dipende dall’ordine. Max Born, al quale egli affidò il manoscritto, riconobbe dopo alcuni giorni la regola con cui si moltiplicano le matrici, appresa da studente e quasi sconosciuta ai fisici del tempo. Con Pascual Jordan, in un articolo completato in settembre, egli diede alla condizione quantistica la forma
+Max Born riconobbe nella (2) la regola di moltiplicazione delle matrici. Poiché si moltiplica una riga della prima matrice per una colonna della seconda, invertendo l’ordine dei fattori si può ottenere un risultato diverso. Nel settembre del 1925 Born e Pascual Jordan espressero la condizione di quantizzazione mediante la differenza fra i prodotti nei due ordini,
 
 $$qp - pq = \frac{ih}{2\pi}\, I,$$
 
-dove $I$ è la matrice identità. Paul Dirac vi giunse per proprio conto a Cambridge, notando la somiglianza fra il primo membro e un’espressione della meccanica di Hamilton, la parentesi di Poisson: le due teorie possiedono la stessa struttura algebrica, e la (3) prescrive come passare dall’una all’altra.
+dove $I$ è la matrice identità e la differenza a primo membro è il **commutatore** della posizione e della quantità di moto. A Cambridge, Paul Dirac giunse indipendentemente alla (3) studiando l’analogia fra il commutatore e la parentesi di Poisson, mediante la quale si esprimono le equazioni del moto nella meccanica di Hamilton.
 
 ```figura nome=ordine
-Dalle matrici di posizione e quantità di moto dell’oscillatore, limitate ai primi livelli, si ricavano gli elementi diagonali di qp − pq, rappresentati dalle altezze in unità di ih/2π.
+Le colonne indicano gli elementi diagonali di qp − pq, in unità di ih/2π, quando si conservano i primi quattro, sei oppure otto livelli dell’oscillatore. L’ultima colonna, rivolta verso il basso, compensa la somma di tutte le precedenti.
 ```
 
-La figura illustra una proprietà della (3) che interessa da vicino il calcolo quantistico. La somma degli elementi diagonali di $AB$ è uguale a quella di $BA$ per ogni coppia di matrici finite, cosicché la differenza ha somma nulla, mentre quella dell’identità è positiva. Nessuna coppia di matrici finite soddisfa quindi la (3), e nessun insieme di qubit può contenere una posizione e una quantità di moto in senso proprio. Fra le matrici di un qubit la dipendenza dall’ordine assume la forma $XZ = -ZX$. Il programma applica nell’ordine Z, X, Z e X quando un qubit di controllo vale 1: se le porte commutassero l’effetto complessivo sarebbe nullo, e il segno negativo si trasferisce invece al controllo, dove una porta H lo rende misurabile.
+Quando si conservano soltanto quattro livelli dell’oscillatore, i primi tre elementi diagonali del commutatore valgono uno, nelle unità della figura, e il quarto vale meno tre. La somma degli elementi diagonali, detta *traccia*, è dunque nulla.
+
+Per due matrici quadrate finite dello stesso ordine, la traccia di $AB$ è uguale a quella di $BA$, perché le due somme contengono gli stessi prodotti con gli indici scambiati. Il commutatore ha quindi traccia nulla, mentre la traccia del secondo membro della (3) è diversa da zero. Ne segue che in un registro finito di qubit si possono rappresentare la posizione e la quantità di moto di una particella solo in modo approssimato.
+
+Per osservare come l’ordine delle operazioni influisca sul risultato di un calcolo, si considerino le matrici di Pauli X e Z, per le quali $XZ = -ZX$. Nella sequenza Z, X, Z, X lo scambio delle due operazioni centrali introduce un fattore meno uno e accosta le porte uguali. Poiché ciascuna porta applicata due volte dà l’identità, il prodotto iniziale è l’opposto dell’identità.
+
+Il segno comune a tutte le ampiezze di uno stato è inosservabile. Nel programma si prepara perciò un qubit di controllo in una sovrapposizione di 0 e 1 e si eseguono le quattro operazioni sul bersaglio soltanto nella componente in cui il controllo vale 1. Il bersaglio ritorna allo stato iniziale, mentre le due componenti del controllo acquistano segno opposto. Dopo l’ultima porta H, l’interferenza annulla l’ampiezza dell’esito 0 e si misura 1 con certezza. Se X e Z commutassero, le due componenti conserverebbero lo stesso segno e la misura darebbe sempre 0.
 
 ```esempio vista=interference
-// Verifica con un solo esito che le porte X e Z non commutano.
+// Il circuito rivela il segno relativo introdotto dal prodotto delle quattro porte controllate.
 
-// Il controllo raccoglierà il segno del prodotto.
+// Il qubit a controlla l’applicazione delle quattro porte.
 qubit a;
-// Il qubit su cui agiscono le due porte parte da uno stato qualsiasi, qui 0.
+// Il circuito usa come bersaglio il qubit q, inizialmente nello stato 0.
 qubit q;
-// Il bit conserva l’esito del controllo.
+// Il bit c registra il risultato della misura di a.
 bit c;
-// Pone il controllo in una sovrapposizione di 0 e 1.
+// La prima porta H prepara le due componenti del controllo con la stessa ampiezza.
 h a;
-// Applica Z al secondo qubit, se il controllo vale 1.
+// La porta Z agisce su q nella componente in cui a vale 1.
 cz a, q;
-// Applica X nelle stesse condizioni.
+// La porta X scambia 0 e 1 nella stessa componente.
 cx a, q;
-// Applica di nuovo Z.
+// La seconda porta Z cambia il segno della componente in cui entrambi i qubit valgono 1.
 cz a, q;
-// Applica di nuovo X: il prodotto delle quattro porte è l’identità cambiata di segno.
+// La seconda porta X riporta q a 0 e conserva il segno acquisito.
 cx a, q;
-// Trasforma il segno in un valore leggibile.
+// Dopo la porta H le ampiezze che contribuirebbero all’esito 0 si annullano.
 h a;
-// Legge il controllo: l’esito è sempre 1.
+// La misura del controllo restituisce 1 con certezza.
 c = measure a;
 ```
 ```uscita
 1 1
 ```
 
-Nel gennaio del 1926 Wolfgang Pauli ricavò dalla teoria delle matrici lo spettro dell’idrogeno, con un calcolo di grande difficoltà che offrì alla nuova meccanica la prima conferma importante.
+Nel lavoro del gennaio 1926 sullo spettro dell’idrogeno, Wolfgang Pauli mostrò come ricavare le energie degli stati stazionari dalla meccanica delle matrici senza assegnare un’orbita all’elettrone.
 
-## L’equazione di Schrödinger {#schroedinger}
+## L’equazione di Schrödinger e gli stati stazionari {#schroedinger}
 
-Nello stesso mese Erwin Schrödinger pubblicò la prima di quattro comunicazioni sulla quantizzazione come problema agli autovalori. Egli aveva preso sul serio l’onda di de Broglie, e ne cercò l’equazione sviluppando l’analogia di Hamilton: come l’ottica dei raggi è un’approssimazione di quella delle onde, valida quando la lunghezza d’onda è piccola, così la meccanica ordinaria approssimerebbe una meccanica ondulatoria. L’equazione, nella forma dipendente dal tempo, è
+Sempre nel gennaio del 1926 Schrödinger inviò agli *Annalen der Physik* la prima delle quattro memorie sulla quantizzazione come problema agli autovalori. Riprendendo l’analogia di Hamilton fra meccanica e ottica, considerò la possibilità che la meccanica classica approssimasse una teoria ondulatoria fondata sull’ipotesi di de Broglie, così come l’ottica dei raggi approssima l’ottica ondulatoria nel limite delle piccole lunghezze d’onda.
+
+Nella prima memoria, pubblicata in marzo, Schrödinger cercò i valori dell’energia per i quali l’equazione d’onda dell’atomo di idrogeno ammette soluzioni fisicamente accettabili. Nella quarta, inviata in giugno, introdusse l’equazione che descrive l’evoluzione temporale della funzione d’onda e che in notazione moderna si scrive
 
 $$\frac{ih}{2\pi}\,\frac{\partial \psi}{\partial t} = H\psi,$$
 
-dove $H$ è l’operatore che si ottiene dall’energia di Hamilton. I livelli discreti risultano dalle condizioni al contorno, senza che occorra postularli: una particella chiusa fra due pareti distanti $L$ ammette soltanto le onde che si annullano agli estremi, e le energie corrispondenti sono
+dove $H$ è l’operatore hamiltoniano, che rappresenta l’energia del sistema. Quando l’hamiltoniana è indipendente dal tempo, a ogni suo autovalore corrisponde almeno uno stato stazionario, nel quale la funzione d’onda acquista nel corso dell’evoluzione soltanto un fattore di fase.
+
+Si consideri, per esempio, una particella di massa *m* libera di muoversi in un intervallo di lunghezza $L$ delimitato da pareti impenetrabili. Poiché la parte spaziale della funzione d’onda deve annullarsi a entrambi gli estremi, nella lunghezza dell’intervallo deve essere contenuto un numero intero positivo di semilunghezze d’onda. Dalla relazione di de Broglie e dall’espressione dell’energia cinetica si ricavano allora i livelli
 
 $$E_n = \frac{n^2 h^2}{8 m L^2}.$$
 
 ```figura nome=scatola
-Per i primi tre stati stazionari della particella confinata fra due pareti, l’energia è espressa in unità dell’energia dello stato fondamentale.
+Fra le pareti si dispongono una, due e tre semionde. Le energie corrispondenti valgono 1, 4 e 9 in unità dell’energia dello stato fondamentale. Nell’ultimo caso alla funzione d’onda in blu si sovrappone in ambra il quadrato del suo modulo.
 ```
 
-La teoria usava strumenti familiari a ogni fisico e sembrava restituire una descrizione continua nello spazio e nel tempo. Schrödinger propose inizialmente che $|\psi|^2$ rappresenti la densità della carica elettrica, distribuita come una nube. L’interpretazione si dimostrò insostenibile, sia perché un’onda libera si allarga con il tempo, mentre ogni elettrone viene rivelato in un punto, sia perché l’onda di due particelle è una sola funzione di sei coordinate, e per $n$ particelle di $3n$, che non si può scomporre in onde distinte nello spazio ordinario. Schrödinger ne era consapevole, e vide più tardi in questa proprietà il tratto caratteristico della teoria, al quale diede il nome di entanglement.
+Schrödinger propose inizialmente di interpretare $|\psi|^2$, moltiplicato per la carica dell’elettrone, come una densità di carica nello spazio ordinario. Restava allora da spiegare come un pacchetto d’onde che si allarga durante la propagazione libera potesse dar luogo a una rivelazione localizzata.
 
-## L’interpretazione probabilistica di Born {#born}
+Per due particelle la funzione d’onda dipende dalle sei coordinate che ne specificano la configurazione e per $n$ particelle ne richiede $3n$. Solo in casi particolari si può scriverla come prodotto di funzioni d’onda individuali definite nello spazio ordinario. Per descrivere l’inseparabilità dello stato composto Schrödinger introdusse nel 1935 il termine *entanglement*.
 
-Nel giugno del 1926 Born applicò l’equazione di Schrödinger all’urto di una particella contro un atomo. L’onda diffusa si propaga in tutte le direzioni, e la particella viene trovata in una sola. Born scrisse che l’ampiezza determina la probabilità di ogni direzione, e in una nota aggiunta durante la correzione delle bozze precisò che la probabilità è proporzionale al quadrato. La regola che nel modulo 1 converte le ampiezze in probabilità fu dunque enunciata per la prima volta in una nota a piè di pagina.
+## La regola di Born per la diffusione di una particella {#born}
 
-Nella lettura proposta da Born la teoria assegna una probabilità ai diversi esiti dell’urto, lasciando indeterminato l’esito del singolo evento. Born si dichiarò per questo incline ad abbandonare il determinismo nella descrizione dei fenomeni atomici, precisando tuttavia che la scelta dipendeva anche da considerazioni filosofiche. Rispetto alla probabilità classica della terza lezione cambia l’origine della distribuzione, che si ricava da ampiezze soggette a un’evoluzione deterministica e capaci di interferire fra loro. La teoria non specifica ulteriori variabili la cui conoscenza consentirebbe di prevedere l’esito individuale.
+Nel giugno del 1926 Max Born applicò l’equazione di Schrödinger alla diffusione di una particella da parte di un atomo. Benché a grande distanza dall’atomo la soluzione assegni un’ampiezza a un insieme continuo di direzioni, in ciascuna prova si registra la particella in un solo rivelatore.
 
-## L’equivalenza dei due formalismi {#equivalenza}
+Born propose di collegare le ampiezze alle frequenze relative con cui, ripetendo l’esperimento nelle stesse condizioni, si ottengono i diversi esiti. In una nota aggiunta durante la correzione delle bozze precisò che la probabilità è proporzionale al quadrato del modulo dell’ampiezza, secondo la regola che nel modulo 1 si applica alla misura di un qubit.
 
-Nel marzo del 1926 Schrödinger presentò una dimostrazione del rapporto fra le due teorie. Data una famiglia completa di onde $\psi_n$, a ogni operatore corrisponde una matrice, i cui elementi si calcolano mediante integrali, e il prodotto degli operatori diventa il prodotto delle matrici. Carl Eckart e Pauli raggiunsero conclusioni simili. I manuali affermano di solito che da quel momento le due formulazioni furono riconosciute come la stessa teoria.
+La funzione d’onda evolve in modo deterministico, ma dalla conoscenza dello stato iniziale si ricava soltanto la distribuzione degli esiti dell’urto. La differenza rispetto alle distribuzioni classiche della lezione 3 emerge quando più processi indistinguibili contribuiscono allo stesso esito. Poiché in tal caso si sommano le ampiezze prima di calcolare il quadrato del modulo, nella probabilità compaiono termini di interferenza.
 
-Il filosofo della fisica Fred Muller ha sostenuto nel 1997 che si tratta di un mito. Nel 1926 la costruzione inversa, dalle matrici alle onde, rimaneva incompleta; le due teorie differivano inoltre nel contenuto, poiché la meccanica delle matrici descriveva atomi in stati stazionari e mancava di uno stato che evolve nel tempo. L’equivalenza divenne un teorema quando entrambe furono modificate e inserite nello spazio di Hilbert, opera che John von Neumann completò nel 1932. Slobodan Perovic ha risposto che la dimostrazione di Schrödinger va giudicata in rapporto allo scopo per cui fu scritta, vale a dire mostrare l’accordo delle due teorie con gli stati stazionari del modello di Bohr, e che entro questi limiti essa era riuscita.
+Born si dichiarò incline a rinunciare al determinismo per i singoli processi atomici, precisando che in questo giudizio intervenivano anche considerazioni filosofiche. Rimaneva aperta la possibilità che una descrizione più dettagliata di quella fornita dalla funzione d’onda consentisse di prevedere l’esito di ciascun urto.
 
-La controversia dipende dal significato che si attribuisce all’equivalenza, poiché si possono chiamare equivalenti due teorie che forniscono le stesse previsioni, oppure richiedere una corrispondenza fra le loro strutture matematiche, oppure esigere che descrivano la stessa realtà. Le due meccaniche soddisfecero i tre requisiti in momenti diversi, e per il terzo la discussione è ancora aperta.
+## La dimostrazione di Schrödinger e l’equivalenza delle due meccaniche {#equivalenza}
 
-## Osservabilità e rappresentazione fisica {#visualizzazione}
+Nel marzo del 1926 Schrödinger mostrò come ricavare le matrici di Heisenberg dalle soluzioni dell’equazione d’onda. In termini moderni, se si sceglie una base ortonormale completa di funzioni $\psi_n$ e si applica un operatore a una di esse, i coefficienti dello sviluppo del risultato nella stessa base formano una colonna della matrice dell’operatore. Applicando in successione due operatori si ritrova per i coefficienti la regola di moltiplicazione (2).
 
-I fondatori furono divisi da un disaccordo sullo scopo della fisica più che sui risultati. Schrödinger riteneva che comprendere un fenomeno significasse rappresentarlo nello spazio e nel tempo, e scrisse di essere stato respinto dall’algebra trascendente dei rivali e dalla mancanza di intuitività, *Anschaulichkeit*. Heisenberg, a sua volta, scrisse a Pauli del proprio disgusto per la parte fisica della teoria delle onde. Per il primo la discontinuità dei salti era un difetto da eliminare, per il secondo un fatto da accettare.
+Carl Eckart e Pauli giunsero indipendentemente a risultati analoghi. La costruzione consentiva di confrontare le previsioni delle due meccaniche per gli stati stazionari, ma sulla portata della dimostrazione gli storici hanno espresso giudizi diversi.
 
-Il criterio di osservabilità, con cui Heisenberg aveva giustificato il proprio procedimento, fu messo alla prova in una conversazione con Einstein. L’incontro avvenne a Berlino nella primavera del 1926, e ne possediamo soltanto il resoconto che Heisenberg pubblicò nel 1969. Heisenberg invocava l’esempio della relatività, costruita eliminando il tempo assoluto perché inosservabile; Einstein avrebbe risposto che la teoria stessa determina quali grandezze siano osservabili. La traccia di un elettrone in una camera a nebbia, per esempio, è una successione di gocce, e per considerarla una traiettoria occorre già una teoria. L’argomento coglie un punto debole del criterio, dal momento che la nozione di grandezza osservabile dipende dalle leggi che si ammettono. Gli storici concordano nel ritenere che il principio ebbe una funzione di guida e di giustificazione, e che da solo non avrebbe condotto alla nuova meccanica.
+Nel 1997 Fred Muller ha contestato la tesi secondo cui Schrödinger avrebbe dimostrato già nel 1926 la piena equivalenza matematica delle due teorie. La costruzione inversa, dalle matrici alle funzioni d’onda, rimaneva incompleta e nella meccanica delle matrici dell’epoca mancava un concetto di stato in evoluzione paragonabile a quello della meccanica ondulatoria. Secondo Muller, per stabilire l’equivalenza occorse riformulare entrambe le teorie nel linguaggio degli spazi di Hilbert, a cui John von Neumann diede una trattazione sistematica nel 1932.
 
-Secondo la testimonianza di Heisenberg, fu ripensando a questa osservazione di Einstein che all’inizio del 1927 egli affrontò il problema dei limiti imposti dalla teoria alla determinazione simultanea della posizione e della velocità di un elettrone.
+Slobodan Perovic ha proposto di giudicare la dimostrazione in rapporto al problema che si intendeva risolvere nel 1926. Nella sua lettura, Schrödinger riuscì a spiegare perché i due procedimenti concordassero nella descrizione degli stati stazionari del modello di Bohr.
 
-## Equivalenza dei modelli di calcolo {#classico}
+L’accordo fra i livelli di energia calcolati per l’idrogeno costituisce quindi un risultato più circoscritto dell’equivalenza matematica fra le due formulazioni. Anche una corrispondenza completa fra i rispettivi stati e osservabili lascerebbe aperta la questione del significato fisico della funzione d’onda.
 
-Dieci anni più tardi una pluralità analoga di formulazioni si presentò nell’informatica teorica. Nel 1936 la nozione di funzione calcolabile ricevette, da Alonzo Church, da Turing e da Emil Post, definizioni di aspetto molto diverso, delle quali fu dimostrata l’equivalenza. Church operava su espressioni simboliche che si riscrivono, Turing su una macchina che percorre un nastro, e Kurt Gödel, insoddisfatto delle definizioni precedenti, si dichiarò persuaso da quella di Turing. L’equivalenza estensionale, l’identità delle funzioni calcolate, conviveva con una differenza di forza esplicativa, come era accaduto fra matrici e onde.
+## Il criterio di osservabilità e le traiettorie degli elettroni {#visualizzazione}
 
-Nel calcolo quantistico la scelta della descrizione influisce sul costo della simulazione. Nella rappresentazione di Schrödinger un circuito trasforma lo stato, e per simularlo si aggiornano $2^n$ ampiezze, mentre in quella di Heisenberg lo stato rimane fisso e si trasformano gli osservabili. Daniel Gottesman ed Emanuel Knill mostrarono nel 1998 che, per i circuiti composti di porte H, S e CNOT con misure nella base computazionale, è sufficiente seguire $n$ prodotti di matrici di Pauli, ciascuno descritto da $2n + 1$ bit, e la simulazione richiede un tempo polinomiale. Le due rappresentazioni prevedono gli stessi esiti per ogni circuito, e hanno costi enormemente diversi per alcuni. L’entanglement prodotto da quei circuiti può essere massimo, e la loro simulabilità dimostra che esso, da solo, non garantisce un vantaggio di calcolo.
+Alla meccanica delle matrici Schrödinger rimproverava la mancanza di *Anschaulichkeit*, ossia della possibilità di rappresentare intuitivamente un processo nello spazio e nel tempo. Mentre Schrödinger sperava di ricondurre le transizioni fra stati stazionari all’evoluzione continua delle onde, Heisenberg ne considerava essenziale la discontinuità ed espresse in una lettera a Pauli forti riserve sull’interpretazione fisica della meccanica ondulatoria.
 
-## Domanda: Il ruolo delle grandezze osservabili {#osservabili}
+Nelle memorie pubblicate nel 1969 Heisenberg riferisce di aver discusso con Einstein a Berlino, nella primavera del 1926, il criterio di osservabilità da cui era partito. A Heisenberg, che invocava come precedente l’abbandono del tempo assoluto nella relatività, Einstein avrebbe obiettato che per stabilire quali grandezze si possano osservare occorre già disporre di una teoria.
 
-Si valuti il principio secondo cui una teoria deve contenere soltanto grandezze osservabili, alla luce del fatto che l’ampiezza $\psi$ non è direttamente osservabile.
+Nella fotografia scattata in una camera a nebbia, per esempio, si vede una successione di goccioline. Per inferirne il percorso di un elettrone occorre sapere come una particella carica ionizzi il gas lungo la traiettoria e come la ionizzazione favorisca la condensazione del vapore.
+
+Heisenberg attribuì al ricordo di quella conversazione la scelta di affrontare, all’inizio del 1927, il problema della precisione con cui la meccanica quantistica consente di determinare insieme posizione e quantità di moto.
+
+## Rappresentazioni equivalenti e costo della simulazione {#classico}
+
+Come si è visto nel modulo 0, anche in teoria della calcolabilità l’equivalenza si stabilisce rispetto a una proprietà determinata. Nel 1936 Alonzo Church descriveva il calcolo mediante la riscrittura di espressioni simboliche, Alan Turing mediante le operazioni di una macchina su un nastro. Nello stesso anno Emil Post propose un ulteriore modello di esecuzione per istruzioni. Questi modelli sono equivalenti in senso *estensionale*, poiché permettono di calcolare le stesse funzioni. Kurt Gödel, pur avendo espresso riserve sulle prime definizioni di calcolabilità, trovò particolarmente convincente l’analisi di Turing delle operazioni elementari di chi esegue un calcolo.
+
+Nel calcolo quantistico due metodi di simulazione che prevedono le stesse probabilità per gli esiti di un circuito possono differire considerevolmente per il tempo e la memoria richiesti. Nella rappresentazione di Schrödinger le porte trasformano lo stato del registro, la cui descrizione esplicita richiede $2^n$ ampiezze per *n* qubit. Nella rappresentazione di Heisenberg si tiene fisso lo stato iniziale e si descrive l’evoluzione degli osservabili.
+
+Si consideri un registro preparato nella base computazionale sul quale si eseguano soltanto porte H, S e CNOT e misure nella stessa base. Per il teorema di Daniel Gottesman ed Emanuel Knill, esposto da Gottesman nel 1998, la simulazione classica di un circuito di questo tipo richiede un tempo polinomiale. Il metodo sfrutta il fatto che, per coniugazione con una qualunque delle porte ammesse, un prodotto di matrici di Pauli si trasforma in un prodotto dello stesso tipo, a meno del segno.
+
+Per specificare lo stato bastano allora $n$ prodotti indipendenti che lasciano invariato il vettore di stato. Per ciascun prodotto occorrono $2n + 1$ bit, poiché due bit per qubit identificano la matrice fra I, X, Y e Z e un solo bit indica il segno complessivo. Fra gli stati così descritti figurano anche le coppie di Bell, esempio di come l’entanglement massimo fra due qubit sia compatibile con una simulazione efficiente.
+
+## Domanda: Osservabilità delle ampiezze e fase globale {#osservabili}
+
+Si esamini la richiesta di Heisenberg di fondare la teoria su grandezze osservabili. Si confrontino le informazioni sulla funzione d’onda $\psi$ che si possono ricavare da una singola misura con quelle ottenibili da misure diverse su sistemi preparati nello stesso stato.
 
 ```risposta
-Preso alla lettera, il principio escluderebbe la formulazione oggi più usata. L’ampiezza si ricostruisce da misure ripetute su copie preparate allo stesso modo, a meno di un fattore di fase comune, mentre da un singolo sistema nessuna misura permette di ricavarla. Anche gli elementi $q(n, m)$ di Heisenberg sono osservabili soltanto attraverso il loro modulo quadrato.
+Una singola rivelazione localizza la particella, mentre ripetendo la misura di posizione su altri esemplari si può stimare la densità di probabilità. Questa distribuzione permette di risalire al modulo della funzione d’onda e lascia indeterminata la fase. Anche per le ampiezze di transizione $q(n, m)$, la misura dell’intensità di una singola riga spettrale dà accesso al modulo, a parità delle altre condizioni.
 
-Una versione più debole è difendibile: una teoria non dovrebbe contenere differenze che non corrispondano ad alcuna differenza osservabile, almeno in linea di principio. In questa forma il criterio raccomanda di considerare identici due stati che differiscano per una fase globale, e di diffidare del tempo assoluto.
+Gli esperimenti di interferenza permettono di risalire alle fasi relative. Con un insieme sufficiente di misure su copie preparate allo stesso modo si può ricostruire lo stato puro con precisione crescente. Rimane arbitraria una fase comune a tutte le ampiezze, poiché nessuna scelta della misura permette di distinguerla.
 
-L’argomento attribuito a Einstein aggiunge che l’elenco delle grandezze osservabili si modifica con la teoria. Il principio è quindi applicabile come criterio di revisione, quando una teoria esiste già, ma non fornisce una regola per costruirne una.
+Se si richiedesse che ogni simbolo della teoria rappresentasse il risultato di una singola misura, si dovrebbe escludere la funzione d’onda. Un criterio meno restrittivo consiste nell’identificare due descrizioni quando ogni esperimento possibile dà le stesse probabilità per entrambe. È in questo senso che due vettori diversi soltanto per una fase globale rappresentano lo stesso stato.
 ```
 
-## Domanda: La portata della dimostrazione di Schrödinger {#due_o_una}
+## Domanda: La portata della dimostrazione del 1926 {#due_o_una}
 
-Un manuale afferma che nel 1926 Schrödinger dimostrò l’identità delle due meccaniche. Si riscriva l’affermazione in modo storicamente difendibile.
+Un manuale attribuisce a Schrödinger la dimostrazione, nel 1926, dell’identità fra meccanica delle matrici e meccanica ondulatoria. Si riformuli il passo precisando il risultato della costruzione di Schrödinger e il punto sul quale divergono le letture di Muller e Perovic.
 
 ```risposta
-Una formulazione accettabile potrebbe essere la seguente. Nel marzo del 1926 Schrödinger mostrò come associare a ogni operatore della propria teoria una matrice che soddisfa le regole di Heisenberg, Born e Jordan, e ne concluse che i due metodi forniscono gli stessi stati stazionari. Una teoria unica, della quale matrici e onde sono due rappresentazioni, fu costruita negli anni seguenti da Dirac, da Jordan e soprattutto da von Neumann, che nel 1932 ne diede la formulazione matematica completa.
+Nel marzo del 1926 Schrödinger mostrò come ottenere, dalle funzioni d’onda degli stati stazionari, matrici che soddisfano la regola di moltiplicazione di Heisenberg, Born e Jordan. La costruzione spiegava perché si potessero ritrovare con il calcolo ondulatorio i risultati ottenuti con le matrici per lo spettro dell’idrogeno.
 
-La versione corretta è più lunga, e aggiunge un’informazione assente nell’altra, vale a dire che per dimostrare l’equivalenza fu necessario modificare le teorie di partenza, sicché l’identità fra le due è il risultato di una costruzione successiva.
+Secondo Perovic, questo accordo rispondeva alla questione che i fisici cercavano di risolvere. Muller osserva che per parlare di identità delle teorie occorrerebbe giustificare anche il passaggio inverso e precisare la corrispondenza fra i rispettivi concetti di stato. La formulazione comune oggi adottata deve molto ai lavori successivi di Dirac, Jordan e von Neumann.
 ```
 
-## Domanda: Rappresentazione matematica e interpretazione fisica {#comprensione}
+## Domanda: La rappresentazione geometrica di un registro di qubit {#comprensione}
 
-Schrödinger sosteneva che una teoria priva di immagini nello spazio e nel tempo non fa comprendere i fenomeni. Si discuta l’affermazione con riferimento allo stato di $n$ qubit.
+Si discuta l’esigenza di una rappresentazione intuitiva dei fenomeni, avanzata da Schrödinger, confrontando due costruzioni geometriche per un registro di $n$ qubit. Si esaminino la rappresentazione di ciascun qubit sulla sfera di Bloch e quella delle iterazioni dell’algoritmo di Grover in un piano.
 
 ```risposta
-Lo stato di un qubit ammette un’immagine, la sfera di Bloch. Per $n$ qubit entangled nessuna collezione di sfere è sufficiente, e lo stato appartiene a uno spazio di $2^n$ dimensioni che nessuno raffigura. Se la visualizzazione fosse necessaria, la comprensione si arresterebbe a un qubit.
+Mentre lo stato di un singolo qubit si può rappresentare nella sfera di Bloch, lo stato puro di un registro di $n$ qubit è descritto da un vettore in uno spazio complesso di $2^n$ dimensioni. Rappresentando separatamente i qubit del registro si perdono le correlazioni fra loro. Per ciascuno dei quattro stati di Bell, per esempio, entrambi i qubit presi singolarmente sono rappresentati dal centro della sfera.
 
-La pratica degli algoritmi mostra che si può comprendere in un altro senso, quello di saper prevedere il comportamento di un sistema in modo qualitativo prima di eseguire il calcolo. Chi conosce l’algoritmo di Grover sa che un numero eccessivo di iterazioni riduce la probabilità di successo, e lo deduce da una figura nel piano che rappresenta una parte dello spazio.
+Nell’algoritmo di Grover, se vi sono sia soluzioni sia casi sfavorevoli, le rispettive sovrapposizioni uniformi individuano un piano. A partire dalla sovrapposizione uniforme di tutti gli ingressi, ogni iterazione agisce come una rotazione in questo piano. Se si prosegue oltre il primo massimo, la rotazione può allontanare lo stato dalla direzione delle soluzioni e ridurre la probabilità di successo.
 
-L’esigenza di una rappresentazione intuitiva, alla quale Schrödinger attribuiva grande importanza, conserva dunque una funzione nella teoria quantistica, purché si precisi per ciascuna immagine quali proprietà del sistema essa lascia fuori dalla descrizione.
+Il piano di Grover rappresenta una proprietà dell’evoluzione di tutto il registro che le immagini dei singoli qubit non conservano. La possibilità di una descrizione geometrica dipende dunque anche dal problema che si vuole esaminare.
 ```
