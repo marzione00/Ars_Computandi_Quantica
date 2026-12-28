@@ -134,5 +134,5 @@ cx a[0], b;
 The XOR coincides with the disjunction in three cases out of four.
 ```
 ```suggerimento
-One can also proceed with one of De Morgan’s laws, negating the inputs before and after the Toffoli gate.
+To apply De Morgan’s law, invert both controls before the Toffoli gate and restore them afterwards. Invert the target once to negate the conjunction.
 ```

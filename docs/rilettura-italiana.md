@@ -34,7 +34,7 @@ Le sigle O, A e M indicano rispettivamente le sezioni [Origini](../site/content/
 | 14 | M.8–M.10 ed esempi di Meccanica | Rapporto fra casi già svolti, postulati e terminologia dello spin | Completata |
 | 15 | 1.1–1.4 ed esempi del modulo 1 | Passaggio dalle premesse fisiche al qubit e al ruolo dell’ambiente | Completata |
 | 16 | 2.1–2.5 ed esempi del modulo 2 | Concordanza con l’Algebra e precisione dei riferimenti a stati e misure | Completata |
-| 17 | 3.1–3.3 ed esempi del modulo 3 | Ordine delle operazioni nel disegno, nella prosa e nei commenti | Da fare |
+| 17 | 3.1–3.3 ed esempi del modulo 3 | Ordine delle operazioni nel disegno, nella prosa e nei commenti | Completata |
 | 18 | 4.1–4.3 ed esempi del modulo 4 | Enunciazione delle ipotesi, denominazione delle risorse e rinvii ai fondamenti | Da fare |
 | 19 | 5.1–5.4 ed esempi del modulo 5 | Sintassi dei periodi che includono formule, antecedenti e rinvii fra sezioni | Da fare |
 | 20 | 6.1–6.3 ed esempi del modulo 6 | Lessico geometrico e corrispondenza fra testo e figure | Da fare |
@@ -276,4 +276,21 @@ In Chromium si sono seguiti 20 rinvii per lingua. A 320, 360, 390 e 1366 pixel d
 
 La traduzione inglese conserva le formulazioni precedenti sul teorema di Stone, sugli autovalori degeneri e sulla stima dell’ampiezza. Questi passi restano da riallineare in sede di revisione dell’edizione inglese.
 
-La tappa 17 comprende [Il modello a circuiti](../site/content/it/lessons/3/01-leggere.md), [Il calcolo reversibile nei circuiti quantistici](../site/content/it/lessons/3/02-reversibile.md), [Gli algoritmi di Deutsch e di Deutsch–Jozsa](../site/content/it/lessons/3/03-deutsch.md) e gli [esempi del modulo 3](../site/content/it/examples/3.md).
+### Tappa 17 · Circuiti, calcolo reversibile e interferenza
+
+Si sono rilette le tre lezioni del modulo 3 e i tre esempi della raccolta. Sono stati rivisti i quattro obiettivi, 19 dei 20 titoli di sezione, la tabella dei simboli, le tre didascalie, i commenti dei nove programmi e i tre esercizi con i rispettivi suggerimenti e svolgimenti.
+
+- In [Il modello a circuiti](../site/content/it/lessons/3/01-leggere.md) si segue la preparazione di una coppia di Bell nel disegno, nelle istruzioni OpenQASM e nella scrittura dello stato. Con due coppie indipendenti si può distinguere il numero di porte dal numero di strati. L’esempio del ritorno di fase prepara il calcolo delle ampiezze in 3.3.
+- In [Il calcolo reversibile nei circuiti quantistici](../site/content/it/lessons/3/02-reversibile.md) si spiega quali coppie di ingressi possano ancora interferire quando il registro di lavoro conserva i risultati intermedi. Nel procedimento di Bennett si distinguono le porte del circuito booleano da quelle del blocco reversibile, che si esegue prima in un verso e poi nell’altro.
+- In [Gli algoritmi di Deutsch e di Deutsch–Jozsa](../site/content/it/lessons/3/03-deutsch.md) si ricavano dai segni delle ampiezze i quattro esiti del programma a tre bit. Il confronto con il campionamento classico precisa quanto incida sul numero di interrogazioni la richiesta di una risposta certa.
+- Negli [esempi del modulo 3](../site/content/it/examples/3.md) si calcola l’informazione mutua per due qubit dello stato GHZ e si leggono le ultime due cifre del semisommatore come un unico numero binario. Per ricostruire la porta di Toffoli si segue il contributo di ciascuna porta di fase, distinguendo le due X di preparazione dalle quindici operazioni della scomposizione.
+
+In entrambe le lingue il suggerimento di 3.2 sulla legge di De Morgan precisa che occorre invertire anche il bersaglio. In 3.3 entrambe le funzioni costanti danno 00. Il precedente controllo sulla presenza delle istruzioni X accettava due inversioni consecutive nell’oracolo e respingeva la sequenza H, Z, H equivalente a X. La nuova regola verifica l’azione sul bersaglio, comprese le fasi relative, mantenendo fisse la preparazione e la lettura. Nell’edizione inglese gli interventi sul testo sono circoscritti a questi due esercizi.
+
+Rispetto alla versione 1.9.11 sono invariati le 57 espressioni in linea, le 11 formule isolate, i 20 identificatori di sezione, le fonti, le istruzioni dei programmi e i risultati attesi. Sono state superate 120 prove automatiche, comprese quattro nuove prove sui due esercizi, e le verifiche di integrità. Si sono controllate le ampiezze complesse della scomposizione di Toffoli per ciascuno degli otto ingressi della base di calcolo e quelle dei due programmi di 3.3 prima della misura.
+
+In Chromium si sono seguiti 16 rinvii per lingua. A 320, 360, 390 e 1366 pixel di larghezza si sono controllati i 12 fotogrammi delle tre figure italiane e l’apertura dei suggerimenti e delle soluzioni in entrambe le lingue. A 360 e 1366 pixel si sono provate le tre soluzioni e le quattro risposte errate per lingua, oltre alle tre varianti dell’oracolo di 3.3.
+
+Alle stesse due larghezze si sono verificate le distribuzioni dei nove programmi italiani. In 3.2 l’entropia dell’ausiliario scende da un bit a zero dopo le due CNOT di ripristino. In 3.3, al passo 10, alle otto probabilità di 1/8 della scheda *Ampiezze* corrispondono quattro esiti equiprobabili del registro d’ingresso. Nella preparazione dello stato GHZ la scheda *Legami* mostra dapprima una coppia con due bit di informazione mutua, poi tre coppie con un bit ciascuna.
+
+La tappa 18 comprende [Oracoli, interrogazioni e complessità](../site/content/it/lessons/4/01-oracoli.md), [L’algoritmo di Bernstein–Vazirani](../site/content/it/lessons/4/02-bernstein.md), [L’algoritmo di Simon](../site/content/it/lessons/4/03-simon.md) e gli [esempi del modulo 4](../site/content/it/examples/4.md).

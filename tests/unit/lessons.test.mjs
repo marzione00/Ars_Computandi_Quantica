@@ -99,6 +99,24 @@ for (const language of ['it', 'en']) {
     assert.ok(check('qubit[4] q; h q[0]; cx q[0],q[2]; cx q[0],q[3]; cx q[2],q[1];', ghz).passed);
     assert.ok(!check('qubit[4] q; h q[0]; cx q[0],q[2]; cx q[0],q[3]; barrier q; cx q[2],q[1];', ghz).passed);
   });
+  test(`${language}: la disgiunzione con la legge di De Morgan richiede anche la negazione del bersaglio`, () => {
+    const disjunction = exercise('3/02-reversibile');
+    const circuit = 'qubit[2] a; qubit b; x a; ccx a[1], a[0], b; x a;';
+    assert.ok(!check(circuit, disjunction).passed);
+    assert.ok(check(circuit + ' x b;', disjunction).passed);
+  });
+  test(`${language}: Deutsch–Jozsa distingue gli oracoli costanti anche se entrambi danno 00`, () => {
+    const oracle = exercise('3/03-deutsch');
+    const insert = gates => oracle.solution.replace(/x b;(?=\s*h a;)/, gates);
+    assert.ok(check(insert('h b; z b; h b;'), oracle).passed);
+    for (const gates of ['x b; x b;', 'x b; z b;']) {
+      const wrong = insert(gates);
+      const [[label, p]] = outcomes(compile(wrong)).table;
+      assert.equal(label, '00');
+      assert.ok(p > 1 - 1e-9);
+      assert.ok(!check(wrong, oracle).passed);
+    }
+  });
   test(`${language}: codifica e correzioni equivalenti, senza sostituire il protocollo`, () => {
     const pair = exercise('7/02-superdensa');
     const transfer = exercise('7/03-teletrasporto');
