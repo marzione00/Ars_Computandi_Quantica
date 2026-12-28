@@ -1,32 +1,36 @@
 ---
 titolo: Il qubit e la sfera di Bloch
-obiettivo: Rappresentare lo stato puro di un qubit mediante due ampiezze complesse e individuare il punto corrispondente sulla sfera di Bloch.
+obiettivo: Rappresentare lo stato puro di un qubit sulla sfera di Bloch e ricavare le probabilità di misura lungo assi diversi.
 simbolo: sfera
 slide: 169
 fonti: F. Bloch, Nuclear Induction, 1946 | R. P. Feynman, F. L. Vernon, R. W. Hellwarth, Geometrical Representation of the Schrödinger Equation for Solving Maser Problems, 1957 | A. S. Holevo, Bounds for the Quantity of Information Transmitted by a Quantum Communication Channel, 1973 | B. Schumacher, Quantum Coding, 1995 | Mermin, §§1.5, 1.8 | Haroche, Raimond, §§2.1, 3.3
 ---
-I due cammini dell’interferometro, due polarizzazioni ortogonali di un fotone e due livelli di energia di un atomo ammettono la stessa descrizione matematica. A ciascuna di queste coppie di stati distinguibili si può associare l’unità elementare dell’informazione quantistica, il **qubit**. Il termine, nato in una conversazione fra Benjamin Schumacher e William Wootters, si affermò con l’articolo presentato da Schumacher nel 1993 e pubblicato nel 1995, nel quale l’autore dimostrò l’analogo quantistico del primo teorema di Shannon.
+Fra i divisori dell’interferometro della lezione precedente, i due cammini sono equiprobabili sia per uno sfasamento nullo sia per uno sfasamento di 180°. Nel primo caso la particella raggiunge con certezza l’uscita 0, nel secondo l’uscita 1. Per prevedere l’esito della ricombinazione occorre dunque conoscere anche la fase relativa delle due ampiezze.
 
-## Le ampiezze {#ampiezze}
+I due cammini, due polarizzazioni ortogonali di un fotone o due livelli di energia di un atomo possono rappresentare gli stati di base di un **qubit**, l’unità elementare dell’informazione quantistica. Il termine nacque in una conversazione fra Benjamin Schumacher e William Wootters. Nel lavoro inviato a *Physical Review A* nel 1993 e pubblicato nel 1995, Schumacher espresse in qubit il limite di compressione di una sorgente quantistica, stabilendo così l’analogo del teorema di Shannon sulla codifica di sorgente.
 
-Lo stato di un qubit è una combinazione
+## Stato puro e misura nella base di calcolo {#ampiezze}
+
+Nello spazio vettoriale complesso di dimensione due che descrive il qubit si fissa una base ortonormale, detta *base di calcolo*. Rispetto a questa base ogni stato puro si scrive nella forma
 
 $$\ket{\psi} = \alpha\ket{0} + \beta\ket{1}, \quad |\alpha|^2 + |\beta|^2 = 1,$$
 
-nella quale $\alpha$ e $\beta$ sono numeri complessi. Una lettura restituisce 0 con probabilità $|\alpha|^2$ e 1 con probabilità $|\beta|^2$, secondo la regola di Born, e la condizione di normalizzazione esprime la certezza che si ottenga uno dei due esiti. Dopo la lettura il qubit si trova nello stato corrispondente al risultato, sicché una seconda lettura immediata lo conferma. L’operazione è irreversibile: da un singolo esito è impossibile risalire alle ampiezze, che si possono soltanto stimare preparando molte volte lo stesso stato.
+dove $\alpha$ e $\beta$ sono le ampiezze complesse dei due stati di base. Per la regola di Born, una misura in questa base dà zero con probabilità $|\alpha|^2$ e uno con probabilità $|\beta|^2$. La normalizzazione assicura che la somma delle due probabilità sia uno.
 
-Il programma seguente prepara lo stato di ampiezze 3/5 e 4/5 mediante la porta RY, che ruota lo stato $\ket{0}$ in $\cos(\theta/2)\ket{0} + \sin(\theta/2)\ket{1}$.
+Dopo una misura proiettiva ideale il qubit si trova nello stato di base corrispondente all’esito osservato. Ripetendo subito la misura nella stessa base si ottiene quindi lo stesso risultato. Per stimare le ampiezze dello stato originario, a meno di una fase comune, occorre invece ripetere la preparazione ed eseguire misure in più basi, come nell’esempio di tomografia del laboratorio.
+
+Nel programma la porta RY trasforma lo stato $\ket{0}$ in $\cos(\theta/2)\ket{0} + \sin(\theta/2)\ket{1}$. Per ottenere ampiezze reali positive pari a 3/5 e 4/5 si sceglie un angolo di rotazione il cui semiangolo abbia coseno 3/5 e seno 4/5. Le probabilità previste dalla (1) sono quindi 9/25 e 16/25.
 
 ```esempio vista=amplitudes
-// Prepara un qubit con ampiezze 3/5 e 4/5 e lo legge.
+// Prepara un qubit con ampiezze reali 3/5 e 4/5 e lo misura nella base di calcolo.
 
-// Il qubit si trova inizialmente nello stato 0.
+// Il qubit parte dallo stato 0.
 qubit q;
-// Il bit conserva l’esito.
+// Il bit registra l’esito della misura.
 bit c;
-// L’angolo è scelto in modo che il coseno della sua metà valga 3/5.
+// La rotazione assegna allo stato 0 un’ampiezza pari al coseno del semiangolo, cioè 3/5.
 ry(2 * arccos(0.6)) q;
-// L’esito è 0 con probabilità 9/25 e 1 con probabilità 16/25.
+// La misura dà 0 con probabilità 9/25 e 1 con probabilità 16/25.
 c = measure q;
 ```
 ```uscita
@@ -34,78 +38,84 @@ c = measure q;
 1 16/25
 ```
 
-## La sfera di Bloch {#sfera}
+## Coordinate dello stato sulla sfera di Bloch {#sfera}
 
-La (1) contiene quattro numeri reali, ma due di essi sono superflui. La normalizzazione ne elimina uno; l’altro si elimina osservando che due stati che differiscono per un fattore comune $e^{i\gamma}$ danno le stesse probabilità in qualunque misura, poiché il fattore scompare nel quadrato del modulo, e che si può quindi scegliere $\alpha$ reale e non negativo. Lo stato risulta così determinato da due angoli:
+Le due ampiezze complesse della (1) dipendono da quattro parametri reali, legati da una condizione di normalizzazione. Un secondo grado di libertà si elimina osservando che la moltiplicazione di entrambe le ampiezze per $e^{i\gamma}$ lascia invariate le probabilità di qualunque misura. Il fattore di fase comune si può dunque scegliere in modo che $\alpha$ sia reale e non negativo. I due parametri rimanenti si esprimono mediante gli angoli della rappresentazione
 
 $$\ket{\psi} = \cos\frac{\theta}{2}\ket{0} + e^{i\varphi}\sin\frac{\theta}{2}\ket{1}, \quad 0 \leq \theta \leq \pi, \quad 0 \leq \varphi < 2\pi.$$
 
-Essi individuano un punto su una sfera di raggio unitario, con $\theta$ misurato dal polo superiore e $\varphi$ attorno all’asse verticale. La rappresentazione deriva dal lavoro con cui Felix Bloch descrisse, nel 1946, il moto dei momenti magnetici nucleari in un campo esterno, e fu estesa nel 1957 a ogni sistema con due livelli da Richard Feynman, Frank Vernon e Robert Hellwarth. I poli corrispondono a $\ket{0}$ e $\ket{1}$, e le probabilità della lettura dipendono dalla sola altezza $z = \cos\theta$:
+Sulla **sfera di Bloch**, di raggio unitario, l’angolo polare $\theta$ si misura a partire dal semiasse verticale positivo, mentre l’azimut $\varphi$ indica la fase relativa. I poli corrispondono agli stati $\ket{0}$ e $\ket{1}$. In ciascuno di essi una delle due ampiezze si annulla e l’azimut è indeterminato.
+
+Questa rappresentazione deriva dallo studio del moto dei momenti magnetici nucleari pubblicato da Felix Bloch nel 1946. Richard Feynman, Frank Vernon e Robert Hellwarth la estesero nel 1957 a qualunque sistema a due livelli. Nella base di calcolo le probabilità di misura dipendono dalla sola coordinata verticale $z = \cos\theta$, secondo le identità
 
 $$P(0) = \cos^2\frac{\theta}{2} = \frac{1 + z}{2}, \quad P(1) = \frac{1 - z}{2}.$$
 
-Gli angoli della (2) sono dimezzati rispetto a quelli della sfera, e due punti diametralmente opposti rappresentano perciò stati ortogonali, cioè distinguibili con certezza mediante una misura opportuna. Ogni porta su un solo qubit corrisponde a una rotazione della sfera attorno a un asse: la porta X compie mezzo giro attorno all’asse $x$, le porte S e Z ruotano di 90° e di 180° attorno all’asse verticale, la porta H di 180° attorno alla bisettrice degli assi $x$ e $z$.
+Nella (2) il seno e il coseno dipendono dalla metà dell’angolo polare, mentre la fase relativa coincide con l’intero azimut. Due punti diametralmente opposti rappresentano stati ortogonali, distinguibili con certezza mediante una misura nella base che essi formano.
+
+Ogni porta unitaria su un qubit induce una rotazione della sfera. La porta X compie mezzo giro attorno all’asse $x$, mentre S e Z producono rispettivamente un quarto di giro e mezzo giro attorno all’asse verticale. Alla porta H corrisponde una rotazione di 180° attorno alla bisettrice dei semiassi positivi $x$ e $z$.
 
 ```figura nome=sfera
-Sulla sfera di Bloch la traiettoria dello stato si compone delle rotazioni indotte, nell’ordine, dalle porte H, S, S e H.
+Per effetto della prima porta H, il vettore di Bloch si sposta dal polo nord all’equatore. Le due porte S ne aumentano l’azimut di 90° ciascuna, a quota costante. Con l’ultima porta H il vettore raggiunge il polo sud.
 ```
 
-## Stati con le stesse probabilità {#equatore}
+## Distinzione di due stati equatoriali mediante la porta H {#equatore}
 
-Tutti i punti dell’equatore danno 0 e 1 con probabilità 1/2, e una misura diretta è incapace di distinguerli. I due stati $\ket{+} = (\ket{0} + \ket{1})/\sqrt{2}$ e $\ket{-} = (\ket{0} - \ket{1})/\sqrt{2}$ occupano tuttavia due punti opposti dell’equatore. La porta H sposta il primo al polo nord e il secondo al polo sud. Una misura permette così di distinguerli con certezza. Infatti
+Tutti gli stati rappresentati sull’equatore danno zero e uno con uguale probabilità nella base di calcolo. Fra questi, gli stati $\ket{+} = (\ket{0} + \ket{1})/\sqrt{2}$ e $\ket{-} = (\ket{0} - \ket{1})/\sqrt{2}$ hanno fasi relative che differiscono di 180° e occupano due punti diametralmente opposti. Per distinguerli si applica la porta H prima della misura. Dalle relazioni della lezione 1 si ricava infatti
 
 $$H\ket{+} = \ket{0}, \quad H\ket{-} = \ket{1}.$$
 
 ```esempio vista=spheres
-// Distingue con certezza due stati che danno le stesse probabilità.
+// Distingue gli stati + e − mediante una rotazione seguita dalla misura nella base di calcolo.
 
-// Il primo qubit verrà preparato nello stato più.
+// Il qubit a serve per preparare lo stato +.
 qubit a;
-// Il secondo qubit verrà preparato nello stato meno.
+// Il qubit b serve per preparare lo stato −.
 qubit b;
-// Il bit c[1] riceve l’esito di a, il bit c[0] quello di b.
+// La cifra di sinistra registra l’esito di a e quella di destra l’esito di b.
 bit[2] c;
-// Porta il primo qubit nello stato più.
+// La porta H prepara lo stato + sul primo qubit.
 h a;
-// Porta il secondo qubit nello stesso stato.
+// La stessa porta prepara lo stato + sul secondo qubit.
 h b;
-// Cambia il segno dell’ampiezza di 1 nel secondo qubit: una lettura diretta non rivelerebbe la differenza.
+// Sul secondo qubit la porta Z cambia il segno dell’ampiezza di 1 e produce lo stato −.
 z b;
-// Ruota il primo qubit dall’equatore al polo superiore.
+// Sul primo qubit la porta H trasforma lo stato + nello stato 0.
 h a;
-// La stessa rotazione porta il secondo qubit al polo inferiore.
+// Sul secondo qubit la stessa rotazione trasforma lo stato − nello stato 1.
 h b;
-// Legge il primo qubit, che vale sempre 0.
+// La misura del primo qubit dà 0 con certezza.
 c[1] = measure a;
-// Legge il secondo qubit, che vale sempre 1.
+// La misura del secondo qubit dà 1 con certezza.
 c[0] = measure b;
 ```
 ```uscita
 01 1
 ```
 
-L’informazione ottenibile da un qubit dipende dunque dalla misura prescelta, e una rotazione che precede la lettura equivale a scegliere un’altra misura. Il modulo 2 darà a questa osservazione la forma generale, mediante la nozione di osservabile.
+Nella stringa 01 lo zero identifica lo stato + e l’uno lo stato −. Applicare H e poi misurare nella base di calcolo equivale dunque a misurare direttamente nella base formata dai due stati equatoriali della (4). Nel modulo 2 questa equivalenza sarà formulata in termini di osservabili.
 
-## Stati di un bit probabilistico e stati di un qubit {#classico}
+## Stati misti e informazione classica accessibile {#classico}
 
-L’analogo classico della (1) è un bit casuale, descritto dalle probabilità $p$ e $1 - p$. Il suo insieme di stati è un segmento, i cui estremi sono i due valori certi; il segmento si ritrova nella sfera come diametro verticale, e ogni punto interno di quest’ultima rappresenta un qubit di cui si possiede una conoscenza incompleta. Lo spazio degli stati certi, che per il bit si riduce a due punti, è per il qubit una superficie continua.
+La distribuzione di un bit classico è determinata dalle probabilità $p$ e $1 - p$ dei valori zero e uno. Al variare della prima probabilità fra zero e uno si percorre il segmento che congiunge i due esiti certi. Nella sfera di Bloch questo segmento corrisponde al diametro verticale, i cui punti rappresentano miscele dei due stati della base di calcolo.
 
-La continuità potrebbe suggerire che un qubit contenga una quantità illimitata di informazione, dato che l’angolo $\varphi$ ha infinite cifre. Un teorema dimostrato da Alexander Holevo nel 1973 lo esclude: l’informazione che si può ricavare con qualunque misura da $n$ qubit, preparati in stati scelti dal mittente, è al massimo di $n$ bit. Le ampiezze determinano il calcolo e rimangono in gran parte inaccessibili alla lettura; la progettazione degli algoritmi quantistici consiste perciò soprattutto nel disporle in modo che i pochi bit ricavabili contengano la risposta cercata.
+Più in generale, il vettore di Bloch di una miscela di stati puri è la media dei rispettivi vettori, ponderata con le probabilità di preparazione. I punti interni alla sfera rappresentano stati misti, che si incontrano anche nella descrizione di un qubit appartenente a un sistema più ampio, come si vedrà nella lezione 4.
 
-## Esercizio: Preparazione di uno stato equatoriale {#equatore_i}
+La precisione con cui si può specificare un angolo come $\varphi$ va distinta dalla quantità di informazione che una misura permette di ricavare sul messaggio codificato. Si supponga che un mittente scelga, in funzione del messaggio, lo stato di $n$ qubit e che il destinatario disponga soltanto dei qubit ricevuti. Per il teorema di Alexander Holevo del 1973, l’informazione mutua fra il messaggio e l’esito di qualunque misura, anche collettiva, è al più di $n$ bit. Nella tomografia la precisione della stima aumenta con il numero di preparazioni indipendenti, sulle quali si eseguono le misure.
 
-Si prepari lo stato $(\ket{0} + i\ket{1})/\sqrt{2}$, indicato con +i nella figura.
+## Esercizio: Preparazione dello stato equatoriale +i {#equatore_i}
+
+A partire dallo stato iniziale del qubit, si prepari lo stato $(\ket{0} + i\ket{1})/\sqrt{2}$, contrassegnato nella figura con +i.
 
 ```inizio
 qubit q;
-// Le porte che preparano lo stato.
+// Si inseriscano le porte necessarie a raggiungere il punto +i.
 
 ```
 ```soluzione confronta=stato
 qubit q;
-// Porta lo stato sull’equatore, nel punto più.
+// La porta H prepara lo stato + sull’equatore.
 h q;
-// Aggiunge una fase di 90 gradi al termine 1.
+// La porta S aumenta di 90 gradi la fase relativa dell’ampiezza di 1.
 s q;
 ```
 ```sbagliata
@@ -113,8 +123,8 @@ qubit q;
 h q;
 ```
 ```suggerimento
-La porta `h` conduce da $\ket{0}$ al punto $\ket{+}$, che appartiene all’equatore.
+Applicando `h` allo stato $\ket{0}$ si ottiene lo stato equatoriale $\ket{+}$.
 ```
 ```suggerimento
-Dal punto $\ket{+}$ al punto cercato la distanza è un quarto di giro attorno all’asse verticale.
+Per raggiungere il punto +i a partire da $\ket{+}$ occorre una rotazione di 90 gradi in senso positivo attorno all’asse verticale.
 ```

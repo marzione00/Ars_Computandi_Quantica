@@ -32,7 +32,7 @@ Le sigle O, A e M indicano rispettivamente le sezioni [Origini](../site/content/
 | 12 | M.4–M.5 | Raccordo fra equazioni, condizioni iniziali e interpretazione fisica | Completata |
 | 13 | M.6–M.7 | Successione dei casi e riferimenti a intervalli, grafici e condizioni al contorno | Completata |
 | 14 | M.8–M.10 ed esempi di Meccanica | Rapporto fra casi già svolti, postulati e terminologia dello spin | Completata |
-| 15 | 1.1–1.4 ed esempi del modulo 1 | Passaggio dalle premesse fisiche al qubit e al ruolo dell’ambiente | Da fare |
+| 15 | 1.1–1.4 ed esempi del modulo 1 | Passaggio dalle premesse fisiche al qubit e al ruolo dell’ambiente | Completata |
 | 16 | 2.1–2.5 ed esempi del modulo 2 | Concordanza con l’Algebra e precisione dei riferimenti a stati e misure | Da fare |
 | 17 | 3.1–3.3 ed esempi del modulo 3 | Ordine delle operazioni nel disegno, nella prosa e nei commenti | Da fare |
 | 18 | 4.1–4.3 ed esempi del modulo 4 | Enunciazione delle ipotesi, denominazione delle risorse e rinvii ai fondamenti | Da fare |
@@ -243,4 +243,20 @@ In Chromium si sono seguiti 17 rinvii per lingua e si sono eseguiti i sei progra
 
 La traduzione inglese di M.9 conserva la precedente stima della soglia. Nella tappa 28, dedicata anche alle figure di Meccanica, occorrerà precisare nei fotogrammi dell’effetto Zenone che la curva rappresenta la probabilità della sequenza di soli zeri.
 
-La tappa 15 comprende [Dai quanti all’ampiezza di probabilità](../site/content/it/lessons/1/01-cammini.md), [Il qubit e la sfera di Bloch](../site/content/it/lessons/1/02-qubit.md), [La realizzazione fisica dei qubit](../site/content/it/lessons/1/03-realizzazione.md), [L’ambiente e la decoerenza](../site/content/it/lessons/1/04-ambiente.md) e gli [esempi del modulo 1](../site/content/it/examples/1.md).
+### Tappa 15 · Interferenza, qubit e decoerenza
+
+La rilettura ha compreso le quattro lezioni del modulo *Fenomeni* e i due esempi della raccolta. Sono stati rivisti i cinque obiettivi, i 23 titoli di sezione, le cinque didascalie, la tabella delle tecnologie, i commenti dei programmi, le consegne dei quattro esercizi, i sei suggerimenti e le spiegazioni delle soluzioni.
+
+- In [Dai quanti all’ampiezza di probabilità](../site/content/it/lessons/1/01-cammini.md) si distingue la previsione delle direzioni dei massimi di diffrazione dall’interpretazione statistica delle intensità. Per valutare il segno del termine di interferenza si confronta la probabilità di uscita con la somma dei contributi dei due cammini. La chiusura di un cammino comporta anche l’assorbimento di metà del fascio.
+- In [Il qubit e la sfera di Bloch](../site/content/it/lessons/1/02-qubit.md) si riprende il confronto fra due regolazioni dell’interferometro. Il semiangolo che compare nei moduli delle ampiezze è la metà dell’angolo polare, mentre la fase relativa coincide con l’azimut. La lettura ripetuta di un qubit dopo una misura proiettiva è distinta dalle misure su più esemplari preparati nello stesso stato.
+- In [La realizzazione fisica dei qubit](../site/content/it/lessons/1/03-realizzazione.md) si distinguono il rilassamento delle popolazioni e il decadimento della coerenza. La durata dell’impulso fissa l’angolo di rotazione a parità di ampiezza del campo, mentre la fase seleziona l’asse nel piano equatoriale. Si è verificato che dieci impulsi di inversione identici, ciascuno più lungo del 5% rispetto al valore previsto, rendono equiprobabili gli esiti per un qubit inizialmente nel livello inferiore.
+- In [L’ambiente e la decoerenza](../site/content/it/lessons/1/04-ambiente.md) si ricava il contrasto delle frange dagli estremi della probabilità di rivelazione al variare della fase. Il confronto con un processo probabilistico classico precisa l’ipotesi di decoerenza completa dopo ogni porta e distingue questo caso dal problema aperto della separazione fra BPP e BQP.
+- Negli [esempi di Fenomeni](../site/content/it/examples/1.md) si ricostruiscono le componenti del vettore di Bloch nell’ordine indicato dalle cifre del registro. Per le otto fasi dell’interferometro si passa dalla distribuzione congiunta mostrata dal simulatore alla probabilità di uscita condizionata alla fase e si spiegano le due righe assenti dalla tabella.
+
+Rispetto alla tappa 14 restano invariati le 80 espressioni in linea, le 16 formule isolate, i 23 identificatori di sezione, le fonti, le istruzioni dei programmi e i risultati attesi. Sono state superate 116 prove automatiche e le verifiche di integrità.
+
+In Chromium si sono seguiti 20 rinvii per lingua. A 320, 360, 390 e 1366 pixel di larghezza si sono controllati i 25 fotogrammi delle cinque figure italiane e l’apertura dei suggerimenti e delle soluzioni in entrambe le lingue. A 360 e 1366 pixel si sono verificati anche il rifiuto delle risposte errate e l’accettazione delle quattro soluzioni in italiano e in inglese.
+
+Alle stesse due larghezze si sono eseguiti i nove programmi italiani e l’esperimento delle fenditure. Per ciascuna delle tre regolazioni del rivelatore, a 0°, 45° e 90°, si sono simulati 10 000 arrivi. I valori teorici del contrasto indicati dal laboratorio sono rispettivamente 1, 0,71 e 0. Dopo la rotazione controllata della lezione 1.4, la scheda *Sfere* mostra un vettore di Bloch di lunghezza 0,71 e la scheda *Legami* riporta un’entropia di 0,601 bit per ciascun qubit.
+
+La tappa 16 comprende [Stati e vettori](../site/content/it/lessons/2/01-vettori.md), [Operatori unitari](../site/content/it/lessons/2/02-porte.md), [Autovalori e osservabili](../site/content/it/lessons/2/03-osservabili.md), [Misure e valori medi](../site/content/it/lessons/2/04-misura.md), [Prodotto tensoriale ed entanglement](../site/content/it/lessons/2/05-tensore.md) e gli [esempi del modulo 2](../site/content/it/examples/2.md).
