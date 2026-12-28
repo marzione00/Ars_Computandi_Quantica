@@ -4,70 +4,80 @@ obiettivo: Confrontare le classi di linguaggi che un automa riconosce al variare
 simbolo: automa
 fonti: S. C. Kleene, Representation of Events in Nerve Nets and Finite Automata, 1956 | N. Chomsky, Three Models for the Description of Language, 1956 | M. O. Rabin, D. Scott, Finite Automata and Their Decision Problems, 1959
 ---
-Per riconoscere una parola di un linguaggio formale occorre in generale conservare alcune informazioni sui simboli già letti. La quantità di memoria disponibile e le modalità di accesso a tale memoria permettono di classificare gli automi in base ai linguaggi che riconoscono. A questa classificazione contribuirono negli anni Cinquanta due ricerche indipendenti, lo studio matematico delle lingue intrapreso da Noam Chomsky e la teoria degli automi che Stephen Kleene elaborò a partire dal modello dei neuroni proposto nel 1943 da Warren McCulloch e Walter Pitts.
+Per verificare la divisibilità di un numero binario per 3 si possono leggere le cifre da sinistra a destra, conservando della parte già letta il solo resto della divisione. Per stabilire in una sola lettura se a una sequenza di zeri seguano altrettanti uni occorre invece ricordare quanti zeri si sono incontrati, senza poter fissare in anticipo un limite al loro numero.
+
+Il rapporto fra la memoria disponibile e i linguaggi che una macchina può riconoscere fu oggetto, negli anni Cinquanta, di due ricerche indipendenti. Noam Chomsky studiò le proprietà matematiche delle grammatiche, mentre Stephen Kleene sviluppò la teoria degli automi a partire dal modello di neurone proposto nel 1943 da Warren McCulloch e Walter Pitts.
 
 ## Problemi e linguaggi {#linguaggi}
 
-Il confronto fra macchine diverse si svolge su problemi la cui risposta sia affermativa o negativa. Fissato un alfabeto $\Sigma$, si indica con $\Sigma^*$ l’insieme delle parole finite che se ne possono formare; un problema di decisione si identifica allora con il **linguaggio** $L \subseteq \Sigma^*$ delle parole per le quali la risposta è affermativa, e risolverlo significa riconoscere se una parola assegnata vi appartenga. I multipli di 3 scritti in base due, le espressioni con parentesi bilanciate e i programmi che terminano sono, in questo senso, tre linguaggi.
+Fissato un alfabeto $\Sigma$, si chiama parola ogni sequenza finita di simboli dell’alfabeto e si indica con $\Sigma^*$ l’insieme di tutte le parole, compresa quella vuota. Se si codificano come parole gli ingressi di un problema di decisione, quelli per cui la risposta è affermativa formano un **linguaggio** $L \subseteq \Sigma^*$. Decidere il problema equivale a stabilire, per ogni parola, se appartenga al linguaggio.
+
+Sono linguaggi in questo senso l’insieme delle scritture binarie dei multipli di 3, quello delle espressioni con parentesi bilanciate e quello delle codifiche di coppie formate da un programma e da un ingresso su cui il programma termina.
 
 ## Gli automi finiti {#automi}
 
-La macchina più semplice è priva di nastro ausiliario: legge la parola da sinistra a destra, un simbolo alla volta, e conserva come unica memoria lo stato in cui si trova. Un **automa finito** è determinato da un insieme finito $Q$ di stati, da una funzione di transizione $\delta : Q \times \Sigma \to Q$, da uno stato iniziale e da un insieme di stati accettanti; la parola appartiene al linguaggio se la lettura si conclude in uno di questi ultimi.
+Un **automa finito** legge una parola da sinistra a destra e conserva nello stato corrente tutta l’informazione di cui dispone sui simboli già letti. Per descrivere un automa deterministico si assegnano un insieme finito $Q$ di stati e una funzione di transizione $\delta : Q \times \Sigma \to Q$, che determina lo stato successivo in base a quello corrente e al simbolo letto. Si specificano inoltre lo stato iniziale e gli stati accettanti, nei quali deve concludersi la lettura perché l’automa accetti la parola.
 
-Ne è un esempio il riconoscimento dei multipli di 3, che si fonda su una proprietà della scrittura binaria: aggiungere una cifra $b$ in fondo a un numero $m$ lo trasforma in $2m + b$, e il resto della divisione per 3 si aggiorna secondo la regola
+Aggiungendo una cifra $b$ a destra della scrittura binaria di un numero $m$ si ottiene il numero $2m + b$. Il resto della divisione per 3 si aggiorna quindi secondo la regola
 
 $$r' = (2r + b) \bmod 3,$$
 
-che dipende soltanto dal resto precedente e dalla cifra letta. Tre stati, uno per ogni resto, sono dunque sufficienti per numeri di lunghezza qualsiasi.
+che dipende soltanto dal resto precedente e dalla cifra appena letta. Qualunque sia la lunghezza del numero, bastano dunque tre stati, uno per ciascun resto possibile. Lo stato 0, da cui ha inizio la lettura, è anche l’unico stato accettante.
 
 ```figura nome=automa
-A ogni cifra letta l’automa aggiorna il resto della divisione per 3 seguendo la freccia che corrisponde alla cifra e allo stato corrente.
+Durante la lettura di 10010 l’automa segue a ogni passo la freccia che reca la cifra letta. Il ritorno finale allo stato 0 indica che il numero rappresentato, 18, è divisibile per 3.
 ```
 
-Dalla limitatezza della memoria segue che alcuni linguaggi, anche di struttura elementare, sono inaccessibili a ogni automa finito. Ne fornisce la dimostrazione il linguaggio delle parole formate da $k$ zeri seguiti da $k$ uni. Un automa con $N$ stati che legga $N + 1$ zeri attraversa due volte lo stesso stato, dopo averne letti $i$ e dopo averne letti $j$, con $i \neq j$; da quel momento si comporta nello stesso modo nei due casi, e se accetta la parola con $i$ zeri e $i$ uni accetta necessariamente anche quella con $j$ zeri e $i$ uni, che non appartiene al linguaggio. Nessun automa finito può quindi riconoscerlo, perché per farlo dovrebbe contare senza limite.
+Si consideri ora il linguaggio delle parole formate da $k$ zeri seguiti da $k$ uni. Se un automa con $N$ stati legge $N + 1$ zeri consecutivi, almeno uno stato deve ripresentarsi, per esempio dopo la lettura di $i$ zeri e dopo quella di $j$ zeri, con $i \neq j$. Da quello stato la lettura del medesimo suffisso ha necessariamente lo stesso esito.
+
+Si scelga come suffisso una sequenza di $i$ uni. Se l’automa accetta la parola formata da $i$ zeri seguiti da questo suffisso, deve accettare anche quella formata da $j$ zeri e $i$ uni. Poiché soltanto la prima appartiene al linguaggio, nessun automa finito può riconoscerlo.
 
 ## La gerarchia di Chomsky {#gerarchia}
 
-L’aggiunta di memoria amplia progressivamente la classe dei linguaggi riconosciuti. Una pila, dalla quale si può leggere soltanto l’ultimo simbolo depositato, consente di trattare i linguaggi liberi dal contesto, che descrivono la struttura annidata delle espressioni aritmetiche e dei programmi; un nastro di lunghezza proporzionale all’ingresso conduce ai linguaggi dipendenti dal contesto, e un nastro illimitato alla macchina di Turing. Le inclusioni fra i quattro livelli sono tutte proprie.
+Per riconoscere il linguaggio appena descritto basta dotare l’automa di una pila, una memoria dalla quale si può estrarre soltanto l’ultimo simbolo inserito. L’automa deposita un simbolo per ogni zero e, quando comincia a leggere gli uni, ne estrae uno per ogni cifra letta. Purché da quel momento non incontri altri zeri e riesca a compiere tutte le estrazioni, l’automa accetta la parola se e soltanto se alla fine della lettura la pila è vuota.
+
+Nella gerarchia di Chomsky i linguaggi riconosciuti dagli automi finiti si chiamano regolari. Se si ammettono più transizioni possibili da una stessa configurazione, gli automi a pila riconoscono i linguaggi liberi dal contesto, fra i quali rientra quello delle parentesi bilanciate. Sotto la stessa ipotesi, le macchine che dispongono di un nastro di lunghezza proporzionale a quella dell’ingresso riconoscono i linguaggi dipendenti dal contesto. A un nastro illimitato corrisponde la classe dei linguaggi ricorsivamente enumerabili, riconosciuti dalle macchine di Turing.
 
 ```figura nome=linguaggi
-Ai quattro livelli della gerarchia di Chomsky corrispondono automi che si distinguono per il tipo di memoria di cui dispongono.
+Ciascun livello della figura comprende tutti i linguaggi del livello immediatamente superiore e ne contiene altri, come mostra il passaggio dall’automa finito all’automa a pila.
 ```
 
-Al di sopra della macchina di Turing la gerarchia si arresta, perché gli arricchimenti proposti non estendono la classe delle funzioni calcolabili: più nastri, un nastro bidimensionale o una memoria ad accesso diretto, come quella dei calcolatori reali, definiscono modelli che si simulano a vicenda con un aumento polinomiale del tempo.
+Una macchina di Turing che riconosce un linguaggio può proseguire il calcolo indefinitamente sulle parole che non vi appartengono, mentre per decidere il linguaggio deve arrestarsi su ogni parola. L’impiego di più nastri, di un nastro bidimensionale o di una memoria ad accesso diretto lascia invariate sia la classe dei linguaggi riconoscibili sia quella dei linguaggi decidibili. Nei modelli usuali una macchina con un solo nastro può simulare queste varianti con un aumento al più polinomiale del tempo di calcolo.
 
 ## Nondeterminismo e calcolo probabilistico {#nondeterminismo}
 
-Due estensioni della macchina di Turing preparano il confronto con il calcolo quantistico. La prima ha origine in un lavoro del 1959, nel quale Michael Rabin e Dana Scott definirono gli automi finiti **non deterministici**; trasferita alla macchina di Turing, essa ammette che una stessa configurazione abbia più successori, e stabilisce che una parola è accettata quando almeno uno dei cammini possibili conduce all’accettazione. Una macchina deterministica può simulare quella così estesa esaminando i cammini uno dopo l’altro, ma il loro numero cresce in generale in modo esponenziale con la lunghezza del calcolo.
+Nel 1959 Michael Rabin e Dana Scott studiarono gli automi finiti **non deterministici**, nei quali, a parità di stato e di simbolo letto, possono essere ammesse più transizioni. Anche in una macchina di Turing non deterministica il calcolo può seguire cammini diversi a partire da una data configurazione. La macchina accetta la parola se almeno un cammino conduce a uno stato accettante.
 
-Una macchina **probabilistica** ammette anch’essa più successori, a ciascuno dei quali è però assegnata una probabilità. La distribuzione delle configurazioni è un vettore $p$ di numeri non negativi con somma 1, e un passo del calcolo lo trasforma mediante una matrice $S$ le cui colonne hanno somma 1:
+Una macchina deterministica può simulare il calcolo esplorando prima tutti i cammini di un passo, poi quelli di due passi e così via. In questo modo un cammino infinito non impedisce di trovarne uno che conduca all’accettazione. Il numero di cammini da esaminare può tuttavia crescere esponenzialmente con il numero di passi.
+
+In una macchina **probabilistica** ogni transizione ha una probabilità assegnata. Se più cammini conducono alla stessa configurazione in un dato numero di passi, la probabilità di raggiungerla è la somma delle probabilità dei singoli cammini. La distribuzione sulle configurazioni si rappresenta con un vettore colonna $p$ di componenti non negative la cui somma è 1. Un passo del calcolo è descritto dalla matrice stocastica $S$, in cui ciascuna colonna riporta le probabilità di transizione a partire da una data configurazione. Il nuovo vettore è quindi dato da
 
 $$p' = S\,p, \quad \sum_i S_{ij} = 1.$$
 
-Una macchina quantistica sostituisce al vettore delle probabilità un vettore di numeri complessi e alla matrice stocastica una matrice unitaria, che conserva la somma dei quadrati dei moduli. Le tre nozioni differiscono quindi nel modo in cui si combinano i contributi dei cammini che conducono alla stessa configurazione: nella macchina non deterministica è sufficiente che ne esista uno, in quella probabilistica i contributi si sommano senza potersi elidere, in quella quantistica possono interferire.
+Nel calcolo quantistico a ogni cammino è associato un numero complesso, detto ampiezza. Per determinare la probabilità di osservare una configurazione si sommano dapprima le ampiezze dei cammini che vi conducono e si calcola poi il quadrato del modulo della somma. Due ampiezze opposte possono dunque annullarsi per interferenza. Fra una misura e l’altra il vettore delle ampiezze evolve per effetto di una matrice unitaria, che conserva la somma dei quadrati dei moduli.
 
-Nel circuito seguente la seconda applicazione della porta H a `q[1]` ripristina lo stato iniziale, poiché le ampiezze dei due cammini che conducono a 1 si annullano per interferenza. Su `q[0]` la misura intermedia elimina la coerenza fra i due cammini e le due misure successive danno la stessa distribuzione di esiti di due lanci indipendenti di una moneta equa.
+Nel circuito seguente entrambi i qubit, inizialmente nello stato 0, sono sottoposti due volte alla porta H. Su `q[1]` le due applicazioni si susseguono senza misure intermedie e le ampiezze dei due cammini che conducono all’esito 1 si annullano. Su `q[0]` la misura fra le due applicazioni elimina la coerenza fra i cammini. Qualunque sia il primo esito, dopo la seconda porta H si ottiene 0 oppure 1 con uguale probabilità. Le due misure sono dunque indipendenti, come due lanci di una moneta equa.
 
 ```esempio vista=results
-// Confronta due porte H consecutive con due lanci di una moneta.
+// Su uno dei due qubit si esegue una misura fra le due porte H.
 
-// q[1] segue le regole quantistiche, q[0] viene letto a metà del calcolo.
+// Entrambi i qubit partono dallo stato 0.
 qubit[2] q;
-// I due bit conservano i risultati.
+// Il registro c conserva i due esiti finali.
 bit[2] c;
-// Esegue il primo passo della macchina quantistica.
+// La prima porta H prepara una sovrapposizione.
 h q[1];
-// Esegue il secondo passo, nel quale i cammini interferiscono.
+// La seconda porta H riporta q[1] nello stato iniziale.
 h q[1];
-// Esegue il primo lancio della moneta.
+// Anche su q[0] la prima porta H prepara una sovrapposizione.
 h q[0];
-// La lettura del primo lancio elimina la sovrapposizione.
+// La misura intermedia registra in c[0] il primo esito.
 c[0] = measure q[0];
-// Esegue il secondo lancio.
+// Con la seconda porta H i due esiti tornano equiprobabili.
 h q[0];
-// Legge il risultato della macchina quantistica, che è sempre 0.
+// La misura di q[1] dà sempre 0.
 c[1] = measure q[1];
-// Legge il secondo lancio, che dà 0 e 1 con uguale probabilità.
+// Il risultato della misura finale sostituisce in c[0] quello della misura intermedia.
 c[0] = measure q[0];
 ```
 ```uscita
@@ -75,18 +85,18 @@ c[0] = measure q[0];
 01 1/2
 ```
 
-L’opinione diffusa secondo la quale un calcolatore quantistico esaminerebbe tutte le possibilità e sceglierebbe quella giusta confonde la terza nozione con la prima.
+Nella tabella compaiono soltanto gli esiti 00 e 01, ciascuno con probabilità 1/2. A destra si legge il risultato dell’ultima misura, che nel registro ha preso il posto di quello intermedio. A sinistra si legge sempre 0, poiché per ciascuno degli esiti 10 e 11 le ampiezze dei cammini si annullano a vicenda. L’esistenza di un cammino, sufficiente per l’accettazione in un automa non deterministico, non garantisce quindi che il corrispondente esito quantistico abbia probabilità positiva.
 
 ## Esercizio: Un automa per la parità {#parita}
 
-Un automa con due stati accetta le parole che contengono un numero dispari di 1: lo stato cambia quando la cifra letta è 1 e rimane invariato quando è 0. Si completi il circuito, nel quale il qubit `m` rappresenta lo stato e il registro `a` la parola, letta da `a[2]` ad `a[0]`.
+Un automa a due stati riconosce le parole che contengono un numero dispari di cifre 1. Partendo dallo stato 0, cambia stato ogni volta che legge 1, lo conserva quando legge 0 e accetta la parola se termina nello stato 1. Si completi il circuito in cui il qubit `m` rappresenta lo stato dell’automa e le cifre del registro `a` si leggono da `a[2]` a `a[0]`.
 
 ```inizio
 qubit[3] a;
 qubit m;
-// La lettura della prima cifra.
+// La prima porta aggiorna lo stato in base alla cifra più significativa.
 cx a[2], m;
-// La lettura delle altre due.
+// Si aggiungano le porte per le due cifre rimanenti.
 
 ```
 ```soluzione confronta=trasformazione
@@ -105,5 +115,5 @@ cx a[2], m;
 ccx a[1], a[0], m;
 ```
 ```suggerimento
-La funzione di transizione è $\delta(s, b) = s \oplus b$, e la stessa regola vale a ogni lettura.
+La funzione di transizione $\delta(s, b) = s \oplus b$ si applica a ciascuna delle tre cifre, con lo stato aggiornato al passo precedente.
 ```

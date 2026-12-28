@@ -1,0 +1,70 @@
+# Rilettura integrale dell’edizione italiana
+
+La revisione parte dalla [versione 1.9.6](https://github.com/marzione00/Ars_Computandi_Quantica/tree/9c25b445da668a89db41980e44ab2339e82168ab). Nei testi didattici italiani si contano circa 127.000 parole, distribuite fra 68 lezioni, 12 raccolte con 29 esempi, la guida e 141 voci di glossario. La stima comprende le didascalie e i commenti didattici ai programmi. Le pagine del sito, i testi delle animazioni, i messaggi del laboratorio e la documentazione hanno tappe proprie.
+
+La [guida di stile](stile.md) resta il riferimento comune. Ogni tappa comprende la lettura per intero dei testi assegnati, compresi i brani già rivisti nella versione precedente. La lunghezza dei periodi e la frequenza di una locuzione possono segnalare un problema. Per decidere se intervenire si considera il passo nel suo contesto.
+
+## Criteri di lettura
+
+1. **Sviluppo dell’argomento.** Leggere la sezione prima di emendarla, individuando il problema da cui muove, le premesse di cui il lettore dispone e il risultato a cui deve poter giungere. Riprendere anche il capoverso che precede la sezione e quello che la segue.
+2. **Sintassi e ritmo.** Ricomporre i periodi spezzati quando una frase contiene la condizione o la ragione di quella successiva. Aprire un nuovo capoverso quando cambia l’ipotesi, inizia una dimostrazione o si passa dalla definizione al caso concreto. Conservare una frase breve se rende inequivocabile una conclusione.
+3. **Lessico e titoli.** Preferire il verbo che descrive l’operazione, nominare il soggetto quando un pronome ha più antecedenti, mantenere il termine tecnico già definito. Leggere i titoli anche nell’indice. Un titolo deve permettere di ritrovare un argomento senza ricorrere a domande generiche, metafore o anticipazioni a effetto.
+4. **Dimostrazioni ed esempi.** Leggere le formule come parte del periodo, controllando reggenze e punteggiatura. Accostare la spiegazione alla figura, al programma e all’esito che il lettore vede. Rivedere anche obiettivi, tabelle, didascalie, commenti, esercizi, suggerimenti, risposte e svolgimenti inizialmente nascosti.
+5. **Seconda lettura.** Rileggere la lezione di seguito, con le modifiche già incorporate. Eliminare riprese superflue e raccordi di maniera. Confrontare il testo con la versione iniziale, prestando particolare attenzione alle ipotesi, alle attribuzioni storiche e al grado di certezza delle affermazioni.
+
+## Ordine di lavoro
+
+Le sigle O, A e M indicano rispettivamente le sezioni [Origini](../site/content/it/lessons/fisica), [Algebra](../site/content/it/lessons/algebra) e [Meccanica](../site/content/it/lessons/meccanica). La numerazione segue l’ordine delle [lezioni](../site/content/it/lessons). Ogni [raccolta di esempi](../site/content/it/examples) si legge al termine della parte corrispondente. I numeri delle voci del [glossario](../site/content/it/glossario.md) si riferiscono all’ordine del testo sorgente.
+
+| Tappa | Testi da rileggere | Aspetto da verificare con particolare cura | Stato |
+| --- | --- | --- | --- |
+| 01 | 0.1–0.2 | Distinzione fra validità e dimostrabilità, argomento diagonale, memoria degli automi e lettura dei risultati | Completata |
+| 02 | 0.3–0.5 ed esempi del modulo 0 | Passaggio dal singolo circuito al costo del calcolo, uso dei termini informazione ed entropia | Da fare |
+| 03 | O.1–O.3 | Accezioni di stato, campo e distribuzione nelle tre teorie classiche | Da fare |
+| 04 | O.4–O.5 | Nesso fra dati sperimentali, ipotesi e interpretazioni successive | Da fare |
+| 05 | O.6–O.7 | Passaggio dalla ricostruzione storica alla notazione moderna | Da fare |
+| 06 | O.8–O.10 ed esempi di Origini | Attribuzione delle diverse posizioni e significato del limite classico | Da fare |
+| 07 | A.1–A.3 | Introduzione di simboli, definizioni geometriche e primi esempi | Da fare |
+| 08 | A.4–A.6 | Continuità del discorso fra somme, integrali e sviluppi in serie | Da fare |
+| 09 | A.7–A.9 | Ipotesi degli enunciati e passaggi fra basi e rappresentazioni | Da fare |
+| 10 | A.10–A.12 ed esempi di Algebra | Cambiamenti di notazione e di dominio nelle operazioni | Da fare |
+| 11 | M.1–M.3 | Significato delle grandezze fisiche e limiti delle analogie fra ottica e meccanica | Da fare |
+| 12 | M.4–M.5 | Raccordo fra equazioni, condizioni iniziali e interpretazione fisica | Da fare |
+| 13 | M.6–M.7 | Successione dei casi e riferimenti a intervalli, grafici e condizioni al contorno | Da fare |
+| 14 | M.8–M.10 ed esempi di Meccanica | Rapporto fra casi già svolti, postulati e terminologia dello spin | Da fare |
+| 15 | 1.1–1.4 ed esempi del modulo 1 | Passaggio dalle premesse fisiche al qubit e al ruolo dell’ambiente | Da fare |
+| 16 | 2.1–2.5 ed esempi del modulo 2 | Concordanza con l’Algebra e precisione dei riferimenti a stati e misure | Da fare |
+| 17 | 3.1–3.3 ed esempi del modulo 3 | Ordine delle operazioni nel disegno, nella prosa e nei commenti | Da fare |
+| 18 | 4.1–4.3 ed esempi del modulo 4 | Enunciazione delle ipotesi, denominazione delle risorse e rinvii ai fondamenti | Da fare |
+| 19 | 5.1–5.4 ed esempi del modulo 5 | Sintassi dei periodi che includono formule, antecedenti e rinvii fra sezioni | Da fare |
+| 20 | 6.1–6.3 ed esempi del modulo 6 | Lessico geometrico e corrispondenza fra testo e figure | Da fare |
+| 21 | 7.1–7.5 ed esempi del modulo 7 | Soggetto delle operazioni, successione temporale e terminologia | Da fare |
+| 22 | 8.1–8.4 ed esempi del modulo 8 | Uniformità linguistica, qualificazioni delle affermazioni e richiamo alla tesi di Church–Turing | Da fare |
+| 23 | Voci 1–49, da Macchina di Turing a Codice lineare | Autonomia delle definizioni e rapporto con le prime occorrenze nelle lezioni | Da fare |
+| 24 | Voci 50–101, da Hamiltoniana ad Algoritmo di Deutsch–Jozsa | Coerenza fra lessico fisico e matematico, didascalie e simboli | Da fare |
+| 25 | Voci 102–141, da Oracolo e interrogazioni a ML-KEM | Terminologia, rinvii incrociati e leggibilità delle voci isolate | Da fare |
+| 26 | Guida, pagina iniziale, laboratorio, glossario, bibliografia e crediti | Presentazioni, indice, metadati, testi alternativi e 77 note bibliografiche | Da fare |
+| 27 | Figure nelle cartelle `foundations`, `transition`, `algebra` e `concepts` | Lettura consecutiva dei fotogrammi e confronto con le didascalie | Da fare |
+| 28 | Tutte le altre cartelle di `site/assets/figures`, compresa `mechanics` | Variazioni fra fotogrammi, descrizioni accessibili, legende e unità | Da fare |
+| 29 | Testi dinamici del sito e del laboratorio, compresi i 19 esperimenti | Lessico delle azioni, parametri inseriti nelle frasi, messaggi di esito, errore e aiuto | Da fare |
+| 30 | README, documentazione in `docs` e altre istruzioni italiane del repository | Corrispondenza con i nomi dell’interfaccia, chiarezza delle istruzioni e integrità delle citazioni | Da fare |
+| 31 | Rilettura trasversale e collaudo | Raccordi fra tutte le lezioni, indice dei titoli, terminologia comune e riscontro sul sito | Da fare |
+
+## Verifica e registro
+
+Alla fine di ogni tappa si indicano i testi letti, i passi modificati, le ragioni delle modifiche, le verifiche svolte e le questioni ancora aperte. Se una parte resta da leggere, la tappa rimane in corso e il registro indica da dove riprendere. I dubbi scientifici o documentari si annotano separatamente, conservando il contenuto originale finché non siano chiariti. Citazioni, licenze e documenti storici mantengono la formulazione originale.
+
+Per le pagine modificate si confrontano formule, fonti, ancore, comandi e risultati attesi. Dopo la rigenerazione degli indici con `npm run refresh` si esegue `python3 tools/check.py --style` e si verificano nel browser le parti interessate. I file generati si aggiornano a partire dai sorgenti. Le correzioni dell’edizione italiana restano distinte da una revisione della traduzione inglese.
+
+Nella tappa 31 si leggono in successione la chiusa di ogni lezione e l’apertura della successiva. Si seguono anche i termini che ricorrono a distanza, fra cui «stato» in 0.2, O.1 e 1.2, «ampiezza» in A.1, 1.1 e 2.1, «coerenza» in 1.4 e 7.4 e la tesi di Church–Turing in 0.1, 4.1 e 8.4. Si verifica infine che ogni testo dell’inventario abbia una tappa conclusa e si esegue il collaudo completo con `python3 tools/check.py --style --browser`. La pubblicazione è un’operazione separata.
+
+### Tappa 01 · Fondamenti classici
+
+Sono state rilette e riviste [Il calcolo come problema matematico](../site/content/it/lessons/0/01-decisione.md) e [Automi, linguaggi e modelli di calcolo](../site/content/it/lessons/0/02-automi.md), comprese quattro didascalie, i commenti ai due programmi e i due esercizi con i relativi suggerimenti. I titoli identificavano già gli argomenti delle sezioni e sono rimasti invariati.
+
+- In 0.1 il testo distingueva solo in chiusura di periodo la dimostrabilità in una teoria dalla validità in ogni interpretazione. Il confronto occupa ora un capoverso autonomo. Nella dimostrazione per assurdo la frase «La prima copia identifica la macchina $M$ da esaminare e la seconda ne costituisce l’ingresso» chiarisce il duplice uso della descrizione.
+- In 0.2 il confronto fra la divisibilità per 3 e il conteggio degli zeri introduce il problema della memoria. Per seguire la dimostrazione si esamina prima la ripetizione di uno stato e poi la scelta del suffisso comune alle due parole. Il commento ai risultati del circuito spiega perché la prima misura non compare nella tabella finale.
+
+Il confronto con la versione 1.9.6 conferma che formule, fonti, ancore, istruzioni eseguibili e risultati attesi sono invariati. Sono state superate 114 prove automatiche e le verifiche di integrità. In Chromium, a 360 e 1366 pixel di larghezza, le due lezioni si leggono senza scorrimento orizzontale. Il primo programma restituisce 100 con certezza, il secondo 00 e 01 con probabilità 1/2 ciascuno.
+
+Si riprende dalla [lezione 0.3](../site/content/it/lessons/0/03-circuiti.md), confrontando anzitutto il circuito per la parità con la definizione di porta logica. I testi dei singoli fotogrammi delle quattro figure restano assegnati alla tappa 27.
