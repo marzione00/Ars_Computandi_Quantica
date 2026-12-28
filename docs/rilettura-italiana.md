@@ -19,7 +19,7 @@ Le sigle O, A e M indicano rispettivamente le sezioni [Origini](../site/content/
 | Tappa | Testi da rileggere | Aspetto da verificare con particolare cura | Stato |
 | --- | --- | --- | --- |
 | 01 | 0.1–0.2 | Distinzione fra validità e dimostrabilità, argomento diagonale, memoria degli automi e lettura dei risultati | Completata |
-| 02 | 0.3–0.5 ed esempi del modulo 0 | Passaggio dal singolo circuito al costo del calcolo, uso dei termini informazione ed entropia | Da fare |
+| 02 | 0.3–0.5 ed esempi del modulo 0 | Passaggio dal singolo circuito al costo del calcolo, uso dei termini informazione ed entropia | Completata |
 | 03 | O.1–O.3 | Accezioni di stato, campo e distribuzione nelle tre teorie classiche | Da fare |
 | 04 | O.4–O.5 | Nesso fra dati sperimentali, ipotesi e interpretazioni successive | Da fare |
 | 05 | O.6–O.7 | Passaggio dalla ricostruzione storica alla notazione moderna | Da fare |
@@ -67,4 +67,17 @@ Sono state rilette e riviste [Il calcolo come problema matematico](../site/conte
 
 Il confronto con la versione 1.9.6 conferma che formule, fonti, ancore, istruzioni eseguibili e risultati attesi sono invariati. Sono state superate 114 prove automatiche e le verifiche di integrità. In Chromium, a 360 e 1366 pixel di larghezza, le due lezioni si leggono senza scorrimento orizzontale. Il primo programma restituisce 100 con certezza, il secondo 00 e 01 con probabilità 1/2 ciascuno.
 
-Si riprende dalla [lezione 0.3](../site/content/it/lessons/0/03-circuiti.md), confrontando anzitutto il circuito per la parità con la definizione di porta logica. I testi dei singoli fotogrammi delle quattro figure restano assegnati alla tappa 27.
+I testi dei singoli fotogrammi delle quattro figure restano assegnati alla tappa 27.
+
+### Tappa 02 · Circuiti, complessità e informazione
+
+Con la revisione delle lezioni 0.3–0.5 e dei due esempi della raccolta si conclude la lettura delle cinque lezioni dei Fondamenti classici. Sono stati rivisti undici titoli di sezione, sette didascalie, i commenti ai cinque programmi e i tre esercizi, compresi suggerimenti e soluzioni.
+
+- In [Circuiti booleani, energia e reversibilità](../site/content/it/lessons/0/03-circuiti.md) la regola di transizione dell’automa per la parità introduce la costruzione del circuito. Nel semisommatore si spiega perché il registro restituisca 101 quando la somma, scritta in base due, è 10.
+- Nella lezione [La complessità del calcolo](../site/content/it/lessons/0/04-complessita.md) la crescita del numero di porte fornisce il primo esempio di costo in funzione della lunghezza dell’ingresso. La didascalia del grafico confronta le altezze delle colonne. Nella sezione sugli algoritmi probabilistici si distingue la decisione a maggioranza dalla ricerca che si conclude al primo esito favorevole.
+- In [Informazione e segretezza](../site/content/it/lessons/0/05-informazione.md) si distingue il costo medio della codifica di un blocco dal costo per simbolo. Il codice a ripetizione riprende la regola di maggioranza e ne chiarisce il costo in termini di velocità di trasmissione.
+- Nei [due esempi del modulo 0](../site/content/it/examples/0.md) si segue la formazione dei riporti nell’addizione binaria e si riconosce nella decodifica di tre copie di un bit la stessa funzione di maggioranza che determina il riporto del sommatore completo.
+
+Il confronto con la tappa 01 conferma che le espressioni matematiche, le fonti, gli identificatori delle sezioni, le istruzioni eseguibili e i risultati attesi sono invariati. Sono state superate 114 prove automatiche e le verifiche di integrità. In Chromium i cinque programmi hanno restituito le distribuzioni previste a 360 e 1366 pixel di larghezza, senza scorrimento orizzontale delle pagine. Per i tre esercizi si è verificato a 1366 pixel che il laboratorio respingesse il programma incompleto, mostrasse il suggerimento e accettasse la soluzione.
+
+La tappa 03 inizia con [Stato ed evoluzione nella meccanica classica](../site/content/it/lessons/fisica/01-stato.md) e prosegue con [Il campo e l’onda](../site/content/it/lessons/fisica/02-campo.md) e [Probabilità ed entropia nella meccanica statistica](../site/content/it/lessons/fisica/03-probabilita.md). I testi dei fotogrammi del modulo 0 restano assegnati alla tappa 27.

@@ -4,74 +4,86 @@ obiettivo: Confrontare il costo della ricerca di una soluzione con quello della 
 simbolo: crescita
 fonti: J. Hartmanis, R. E. Stearns, On the Computational Complexity of Algorithms, 1965 | J. Edmonds, Paths, Trees, and Flowers, 1965 | S. A. Cook, The Complexity of Theorem-Proving Procedures, 1971 | R. M. Karp, Reducibility Among Combinatorial Problems, 1972 | J. Gill, Computational Complexity of Probabilistic Turing Machines, 1977
 ---
-In una lettera del 1956 a John von Neumann, Kurt Gödel pose il problema del tempo necessario a stabilire se una formula ammetta una dimostrazione entro un limite assegnato di lunghezza. L’interesse della domanda risiedeva nella dipendenza del tempo di calcolo da quel limite, poiché una crescita sufficientemente lenta avrebbe permesso di affidare a una macchina una parte del lavoro del matematico. La lettera rimase sconosciuta per decenni e la teoria della complessità computazionale si sviluppò per via indipendente negli anni Sessanta.
+Nel circuito per la parità il numero di porte cresce linearmente con la lunghezza dell’ingresso, poiché ogni cifra aggiunta alla parola richiede una sola porta in più. Per studiare la complessità di un algoritmo eseguito da una macchina di Turing si procede in modo analogo, esprimendo il numero dei passi in funzione della lunghezza dell’ingresso.
 
-## Il tempo di esecuzione e la dimensione dell’ingresso {#tempo}
+In una lettera del 1956 a John von Neumann, Kurt Gödel considerò il tempo necessario per stabilire se una formula ammetta una dimostrazione di lunghezza non superiore a un limite assegnato. Per ogni limite fissato le sequenze di simboli da esaminare sono in numero finito, ma la possibilità di affidare a una macchina questa parte del lavoro del matematico dipende da quanto rapidamente cresca il tempo di ricerca quando si aumenta il limite. La lettera rimase sconosciuta per decenni e la teoria della complessità computazionale si sviluppò per via indipendente negli anni Sessanta.
 
-Nel 1965 Juris Hartmanis e Richard Stearns proposero di classificare i problemi in base al numero $T(n)$ dei passi che una macchina di Turing compie, nel caso peggiore, su ingressi di lunghezza $n$, e dimostrarono che un tempo sufficientemente maggiore permette di risolvere un numero maggiore di problemi. Poiché il valore esatto di $T(n)$ dipende dal modello di macchina, interessa il suo andamento, che si esprime trascurando i fattori costanti: si scrive $T(n) = O(g(n))$ quando esistono due costanti $c$ e $n_0$ tali che
+## Il tempo di esecuzione e la classe P {#tempo}
+
+Nel 1965 Juris Hartmanis e Richard Stearns proposero di classificare i problemi in base al tempo necessario per risolverli su una macchina di Turing. Data una macchina che esegue un certo algoritmo, si indica con $T(n)$ il massimo numero di passi che essa compie sugli ingressi di lunghezza $n$. Hartmanis e Stearns dimostrarono che un aumento sufficiente del tempo a disposizione amplia la classe dei problemi risolubili.
+
+Poiché il valore esatto di $T(n)$ dipende anche dal modello di macchina, nel confronto fra algoritmi interessa soprattutto l’ordine di crescita del tempo di esecuzione. Si scrive $T(n) = O(g(n))$ se esistono due costanti positive $c$ e $n_0$ tali che
 
 $$T(n) \leq c\,g(n) \quad \text{per ogni}\; n \geq n_0.$$
 
-Alan Cobham e Jack Edmonds indicarono la soglia che si sarebbe imposta: un problema è considerato trattabile quando ammette un algoritmo di costo polinomiale, $O(n^k)$ per qualche $k$ fisso. Un polinomio di grado elevato è proibitivo quanto un esponenziale, e il criterio è perciò in parte convenzionale, ma lo giustificano due proprietà della classe **P** che ne risulta: l’indipendenza dal modello di macchina e la stabilità rispetto alla composizione degli algoritmi.
+La classe **P** comprende i problemi di decisione che una macchina di Turing deterministica risolve in tempo polinomiale, ossia in tempo $O(n^k)$ per qualche esponente $k$ fissato. Il criterio di trattabilità proposto da Alan Cobham e Jack Edmonds si presta al confronto fra modelli classici di calcolo, poiché due modelli che si simulano a vicenda con un aumento al più polinomiale del tempo individuano la stessa classe P. Anche la composizione di due algoritmi polinomiali richiede un tempo polinomiale nella lunghezza dell’ingresso iniziale. In pratica, il grado del polinomio e le costanti trascurate nella stima asintotica possono rendere proibitivo anche il costo di un algoritmo polinomiale.
 
 ```figura nome=crescita
-Le tre curve, tracciate nella stessa scala, mostrano come al crescere della dimensione dell’ingresso il costo esponenziale superi progressivamente gli altri due.
+Le tre file di colonne indicano, sulla stessa scala, il numero di operazioni richieste per ingressi di lunghezza crescente. Per una lunghezza pari a 8 si contano 8 operazioni nel caso lineare, 64 in quello quadratico e 256 in quello esponenziale.
 ```
 
-## Ricerca e verifica delle soluzioni {#np}
+## Verifica dei certificati e problemi NP-completi {#np}
 
-Per molti problemi di grande interesse si conoscono soltanto algoritmi di costo esponenziale, benché una soluzione, una volta proposta, si possa controllare rapidamente. La **soddisfacibilità** ne è il modello: data una formula booleana, stabilire se esista un’assegnazione delle variabili che la renda vera. Le assegnazioni sono $2^n$, ma il controllo di una sola richiede la semplice valutazione della formula. La classe **NP** raccoglie i problemi di decisione che possiedono questa proprietà: un linguaggio $L$ vi appartiene se esiste un algoritmo polinomiale $V$ tale che
+Il problema della **soddisfacibilità** consiste nello stabilire se esista un’assegnazione di valori alle variabili di una formula booleana che la renda vera. Se le variabili sono *n*, una ricerca esaustiva può richiedere l’esame di tutte le $2^n$ assegnazioni. Per verificare un’assegnazione proposta basta invece sostituire i valori delle variabili e valutare la formula.
+
+L’assegnazione che rende vera la formula è un esempio di certificato, ossia di un dato che permette di verificare la correttezza di una risposta affermativa. La classe **NP** comprende i linguaggi $L$ per i quali esistono un verificatore deterministico $V$ in tempo polinomiale e un esponente fisso tali che
 
 $$x \in L \quad \Leftrightarrow \quad \text{esiste}\; w,\; |w| \leq |x|^k,\; \text{per cui}\; V(x, w) = 1,$$
 
-dove la stringa $w$, detta certificato, ha lunghezza polinomiale. Ogni problema di P appartiene a NP, perché il verificatore può ignorare il certificato; se valga anche l’inclusione opposta è la questione **P = NP**, tuttora aperta.
+dove la stringa $w$ è il certificato e la sua lunghezza è limitata da un polinomio nella lunghezza dell’ingresso. Poiché per un problema della classe P il verificatore può ignorare il certificato e decidere direttamente se accettare l’ingresso, P è contenuta in NP. Stabilire se valga anche l’inclusione inversa è il problema, tuttora aperto, dell’uguaglianza **P = NP**.
 
-Nel 1971 Stephen Cook dimostrò che la soddisfacibilità è rappresentativa dell’intera classe: ogni problema di NP si può trasformare in tempo polinomiale in un problema di soddisfacibilità, sicché un algoritmo efficiente per questo solo problema ne fornirebbe uno per tutti gli altri. Problemi con tale proprietà si dicono **NP-completi**. Leonid Levin giunse a un risultato analogo in Unione Sovietica, e nel 1972 Richard Karp mostrò che sono NP-completi ventuno problemi classici della combinatoria e dell’ottimizzazione, studiati fino ad allora separatamente e risultati equivalenti, a meno di una trasformazione polinomiale.
+Nel 1971 Stephen Cook dimostrò che ogni problema di NP si può ridurre in tempo polinomiale alla soddisfacibilità. La riduzione associa a ciascun ingresso una formula che si può rendere vera se e soltanto se per quell’ingresso la risposta è affermativa. Componendo la riduzione con un eventuale algoritmo polinomiale per la soddisfacibilità si risolverebbe quindi in tempo polinomiale ogni problema di NP.
+
+Si dicono **NP-completi** i problemi che appartengono a NP e ai quali si può ridurre in tempo polinomiale ogni problema della classe. Leonid Levin giunse in Unione Sovietica a un risultato analogo a quello di Cook. Nel 1972 Richard Karp dimostrò la completezza per ventuno problemi della combinatoria e dell’ottimizzazione, stabilendo così l’equivalenza, rispetto alle riduzioni polinomiali, di problemi fino ad allora studiati separatamente.
 
 ```figura nome=classi
-Poiché EXP contiene problemi che non appartengono a P, almeno una delle tre inclusioni fra P, NP, PSPACE ed EXP è propria, anche se non si è ancora stabilito quale.
+PSPACE comprende i problemi decidibili con memoria polinomiale ed EXP quelli decidibili in tempo esponenziale. Poiché P è strettamente contenuta in EXP, almeno una delle tre inclusioni rappresentate è propria, anche se non si sa quale.
 ```
 
-La posizione del calcolo quantistico rispetto a queste classi è conosciuta soltanto in parte. La fattorizzazione degli interi, che l’algoritmo di Shor esegue in tempo polinomiale, appartiene a NP, ma vi sono buone ragioni per ritenere che non sia NP-completa; per i problemi NP-completi non si conosce alcun algoritmo quantistico efficiente, e l’algoritmo di Grover offre un miglioramento soltanto quadratico rispetto all’esame di tutti i certificati.
+La posizione del calcolo quantistico rispetto a queste classi è nota solo in parte. Per la fattorizzazione degli interi si dispone dell’algoritmo quantistico di Shor, che opera in tempo polinomiale. La versione decisionale del problema appartiene a NP e si ritiene che non sia NP-completa. Per i problemi NP-completi in generale non si conosce un algoritmo quantistico polinomiale e la ricerca con l’algoritmo di Grover offre un vantaggio quadratico rispetto all’esame di tutti i certificati.
 
-## Algoritmi probabilistici {#caso}
+## Algoritmi probabilistici e amplificazione {#caso}
 
-Negli anni Settanta si scoprì che un algoritmo può trarre vantaggio da scelte casuali. Robert Solovay e Volker Strassen, e indipendentemente Michael Rabin, trovarono procedimenti che stabiliscono se un numero sia primo con una probabilità di errore piccola a piacere, in un’epoca in cui nessun algoritmo deterministico polinomiale era noto; uno fu trovato soltanto nel 2002. John Gill diede alla nozione una forma generale, definendo la classe BPP dei problemi risolubili in tempo polinomiale con probabilità di errore non superiore a 1/3.
+Fra i primi esempi di algoritmi probabilistici di tempo polinomiale figurano i test di primalità proposti negli anni Settanta da Robert Solovay e Volker Strassen e, indipendentemente, da Michael Rabin. Con questi procedimenti era possibile rendere la probabilità di errore piccola a piacere, mentre il primo algoritmo deterministico polinomiale per la primalità sarebbe stato presentato soltanto nel 2002.
 
-La soglia può essere ridotta mediante **amplificazione**: si ripete il calcolo un numero dispari $m$ di volte e si adotta la risposta più frequente. Se ogni esecuzione sbaglia con probabilità al più 1/3, la probabilità che sbagli la maggioranza è limitata da
+Nella classificazione introdotta da John Gill, la classe BPP comprende i problemi di decisione per i quali esiste un algoritmo probabilistico che opera in tempo polinomiale e, per ogni ingresso, dà una risposta errata con probabilità al più 1/3.
+
+Il procedimento di **amplificazione** consiste nell’eseguire l’algoritmo sullo stesso ingresso un numero dispari $m$ di volte, con scelte casuali indipendenti, per poi adottare la risposta più frequente. Se la probabilità di errore di ciascuna esecuzione è al più 1/3, la probabilità che la maggioranza delle risposte sia errata soddisfa la disuguaglianza
 
 $$P_{\text{errore}} \leq \left(\frac{8}{9}\right)^{m/2},$$
 
-e diminuisce esponenzialmente con $m$. Il programma seguente realizza un passo di un procedimento probabilistico: sceglie a caso i valori di tre variabili e verifica la formula $(x_2 \vee x_1) \wedge \neg x_0$. La porta H seguita da una misura fornisce il lancio di una moneta, e il resto del circuito è classico.
+il cui secondo membro decresce esponenzialmente con $m$.
+
+Si consideri ora l’impiego di scelte casuali nella ricerca di un’assegnazione che renda vera la formula $(x_2 \vee x_1) \wedge \neg x_0$. Le porte H preparano una sovrapposizione uniforme delle otto assegnazioni, sulle quali le porte successive eseguono la verifica. La misura del solo qubit che contiene il valore della formula dà la stessa distribuzione di esiti che si otterrebbe scegliendo i valori delle variabili con tre lanci indipendenti di una moneta equa.
 
 ```esempio vista=results
-// Estrae un’assegnazione casuale e verifica la formula (x2 OR x1) AND NOT x0.
+// Il circuito valuta la formula (x2 OR x1) AND NOT x0 sulle otto assegnazioni possibili.
 
 // Il registro contiene le tre variabili della formula.
 qubit[3] a;
-// Il qubit riceve il valore della disgiunzione x2 OR x1.
+// In w si calcola la disgiunzione x2 OR x1.
 qubit w;
-// Il qubit riceve il valore della formula.
+// Il qubit v è destinato al valore della formula.
 qubit v;
 // Il bit conserva il risultato della verifica.
 bit c;
-// Estrae a sorte il valore di ciascuna variabile.
+// Le tre porte H preparano una sovrapposizione uniforme delle assegnazioni.
 h a;
-// Nega x2 e x1, secondo la legge di De Morgan.
+// Per applicare la legge di De Morgan si negano x2 e x1.
 x a[{2, 1}];
-// Calcola l’AND delle negazioni.
+// La porta di Toffoli scrive in w la congiunzione delle due negazioni.
 ccx a[2], a[1], w;
-// Ne nega il risultato e ottiene la disgiunzione.
+// Negando la congiunzione si ottiene x2 OR x1.
 x w;
-// Ripristina x2 e x1.
+// Le variabili x2 e x1 riprendono i valori iniziali.
 x a[{2, 1}];
-// Nega x0 per la verifica della seconda parte.
+// La negazione di x0 è il secondo termine della congiunzione finale.
 x a[0];
-// Calcola il valore della formula.
+// La porta di Toffoli scrive in v la congiunzione di x2 OR x1 con NOT x0.
 ccx w, a[0], v;
-// Ripristina x0.
+// La variabile x0 riprende il valore iniziale.
 x a[0];
-// Legge 1 quando l’assegnazione soddisfa la formula.
+// La misura dà 1 se la formula è vera e 0 se è falsa.
 c = measure v;
 ```
 ```uscita
@@ -79,11 +91,13 @@ c = measure v;
 1 3/8
 ```
 
-Tre assegnazioni su otto soddisfano la formula, e un’estrazione casuale ne trova una con probabilità 3/8. Quando le assegnazioni favorevoli sono rare il metodo diventa inefficace, e la frazione $M/N$ delle soluzioni determina il numero di tentativi, in media $N/M$. L’algoritmo di Grover, nel modulo 6, partirà dallo stesso circuito di verifica e ridurrà tale numero a un multiplo di $\sqrt{N/M}$.
+Perché la formula sia vera, l’ultima variabile deve valere 0 e almeno una delle prime due deve valere 1. Ciò accade in tre delle otto assegnazioni, da cui la probabilità 3/8 di leggere 1. Nel procedimento classico il primo esito favorevole conclude la ricerca, mentre un esito negativo esclude soltanto l’assegnazione appena esaminata.
+
+Se la frazione di assegnazioni favorevoli è $M/N$ e vi è almeno una soluzione, il numero medio di estrazioni indipendenti necessarie per trovarne una è $N/M$. Nel modulo 6 si vedrà come, utilizzando lo stesso circuito di verifica, l’algoritmo di Grover riduca il numero di applicazioni del circuito a un multiplo di $\sqrt{N/M}$.
 
 ## Esercizio: Una formula con una sola soluzione {#formula}
 
-Si modifichi la verifica in modo che `c` valga 1 soltanto per l’assegnazione $x_2 = 1$, $x_1 = 1$, $x_0 = 0$. La probabilità di trovarla per caso deve risultare 1/8.
+Si modifichi il circuito affinché il bit `c` valga 1 se e soltanto se $x_2 = 1$, $x_1 = 1$ e $x_0 = 0$. Si verifichi che, con le otto assegnazioni equiprobabili, la probabilità di ottenere 1 sia 1/8.
 
 ```inizio
 qubit[3] a;
@@ -91,7 +105,7 @@ qubit w;
 qubit v;
 bit c;
 h a;
-// Si calcoli in w la congiunzione di x2 e x1, e in v il valore della formula.
+// Si scriva in w la congiunzione di x2 e x1 e in v il valore della formula.
 
 c = measure v;
 ```
@@ -101,7 +115,7 @@ qubit w;
 qubit v;
 bit c;
 h a;
-// La congiunzione delle prime due variabili.
+// La porta di Toffoli calcola in w la congiunzione di x2 e x1.
 ccx a[2], a[1], w;
 // La seconda congiunzione richiede la negazione di x0.
 x a[0];
@@ -121,5 +135,5 @@ ccx w, a[0], v;
 c = measure v;
 ```
 ```suggerimento
-La formula richiesta è $x_2 \wedge x_1 \wedge \neg x_0$, e si calcola con due porte di Toffoli.
+Per calcolare $x_2 \wedge x_1 \wedge \neg x_0$ si possono usare due porte di Toffoli, una per ciascuna congiunzione.
 ```
