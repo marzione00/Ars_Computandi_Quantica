@@ -30,7 +30,7 @@ Le sigle O, A e M indicano rispettivamente le sezioni [Origini](../site/content/
 | 10 | A.10–A.12 ed esempi di Algebra | Cambiamenti di notazione e di dominio nelle operazioni | Parziale |
 | 11 | M.1–M.3 | Significato delle grandezze fisiche e limiti delle analogie fra ottica e meccanica | Completata |
 | 12 | M.4–M.5 | Raccordo fra equazioni, condizioni iniziali e interpretazione fisica | Completata |
-| 13 | M.6–M.7 | Successione dei casi e riferimenti a intervalli, grafici e condizioni al contorno | Da fare |
+| 13 | M.6–M.7 | Successione dei casi e riferimenti a intervalli, grafici e condizioni al contorno | Completata |
 | 14 | M.8–M.10 ed esempi di Meccanica | Rapporto fra casi già svolti, postulati e terminologia dello spin | Da fare |
 | 15 | 1.1–1.4 ed esempi del modulo 1 | Passaggio dalle premesse fisiche al qubit e al ruolo dell’ambiente | Da fare |
 | 16 | 2.1–2.5 ed esempi del modulo 2 | Concordanza con l’Algebra e precisione dei riferimenti a stati e misure | Da fare |
@@ -213,4 +213,17 @@ Gli indici distinguono le equazioni del moto fra due siti dalle equazioni binari
 
 A 320 pixel il titolo di M.5 superava di 18 pixel il bordo del pannello. Quando manca lo spazio accanto al simbolo, il titolo e l’obiettivo occupano ora la riga sottostante. Si è verificato l’ingombro delle 136 intestazioni italiane e inglesi a 320, 360, 375, 390 e 1366 pixel. A 320, 360, 390 e 1366 pixel si sono controllati anche i 21 fotogrammi delle sei figure italiane e l’apertura e la chiusura dei sei svolgimenti in entrambe le lingue.
 
-La tappa 13 comprende [Gradino e barriera](../site/content/it/lessons/meccanica/06-barriera.md) e [La buca e i livelli di energia](../site/content/it/lessons/meccanica/07-buca.md).
+### Tappa 13 · Raccordo delle soluzioni e livelli di energia
+
+La rilettura ha compreso i due obiettivi, i 19 titoli di sezione, il testo delle lezioni, le cinque tabelle, le otto didascalie, i commenti dei due programmi, le consegne degli esperimenti e i sei problemi con i relativi svolgimenti.
+
+- In [Gradino e barriera](../site/content/it/lessons/meccanica/06-barriera.md) le condizioni agli estremi della regione classicamente proibita spiegano perché nella barriera finita si mantengano entrambe le soluzioni esponenziali. Il confronto fra densità e correnti chiarisce la differenza fra ampiezza e coefficiente di trasmissione. Si distinguono il primo massimo della probabilità dopo urti coerenti e il limite per urti indipendenti. Nel problema sul decadimento α si esplicitano l’inversione degli estremi di integrazione e la sensibilità dei tempi di dimezzamento alla distanza di contatto.
+- In [La buca e i livelli di energia](../site/content/it/lessons/meccanica/07-buca.md) si confrontano le condizioni sulle pareti impenetrabili e quelle di raccordo in una buca di profondità finita. Per la doppia buca si ricava l’accoppiamento del modello a due siti della lezione 4 e si precisa la convenzione di fase che permette di usare nel circuito un angolo positivo. Si distingue la probabilità di proiezione sullo stato localizzato a destra dall’integrale della densità sulla metà destra dello spazio.
+
+Rispetto alla tappa 12 restano invariati le 307 espressioni in linea, le 41 formule isolate, i 19 identificatori di sezione, i dati numerici delle tabelle, le fonti, le istruzioni dei programmi e i risultati attesi. Si sono ricalcolati i valori delle tabelle, i tempi di dimezzamento, le probabilità di trasferimento della carica, la penetrazione dell’onda oltre le pareti e le probabilità nei due semispazi. Le 115 prove automatiche e le verifiche di integrità sono state superate.
+
+Gli indici distinguono la profondità di una buca da quella di un circuito e il periodo di oscillazione dall’ordine di un numero. La menzione degli impulsi di tensione nella doppia buca non genera più un rinvio alle oscillazioni di Rabi. In Chromium si sono seguiti 14 rinvii per lingua. A 320, 360, 390 e 1366 pixel di larghezza si sono verificati i 28 fotogrammi delle otto figure italiane e l’apertura e la chiusura dei sei svolgimenti in entrambe le lingue.
+
+A 360 e 1366 pixel si sono eseguiti i due programmi e gli esperimenti. A 0,190 elettronvolt la trasmissione misurata nel laboratorio passa da 0,024 per una barriera a 0,935 per due barriere. Per la doppia buca simmetrica, aumentando lo spessore della barriera da 0,5 a un nanometro, il tempo di passaggio aumenta da 111 femtosecondi a 1,11 picosecondi. Alzando di 10 millielettronvolt il fondo della buca sinistra, la probabilità massima a destra scende a circa il 4%.
+
+La tappa 14 comprende [L’oscillatore armonico](../site/content/it/lessons/meccanica/08-oscillatore.md), [I postulati](../site/content/it/lessons/meccanica/09-postulati.md), [Lo spin](../site/content/it/lessons/meccanica/10-spin.md) e gli [esempi di Meccanica](../site/content/it/examples/meccanica.md).

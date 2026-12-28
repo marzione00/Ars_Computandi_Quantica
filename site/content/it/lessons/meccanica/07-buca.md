@@ -1,62 +1,62 @@
 ---
 titolo: La buca e i livelli di energia
-obiettivo: Ricavare i livelli discreti di una particella confinata, dalla corda vibrante alla doppia buca che realizza un sistema a due stati.
+obiettivo: Determinare le energie ammesse in una buca a pareti impenetrabili e in una buca di profondità finita, quindi ricavare il tempo di passaggio fra due buche dalla separazione dei livelli inferiori.
 simbolo: onda
 fonti: E. Schrödinger, Quantisierung als Eigenwertproblem, 1926 | F. Hund, Zur Deutung der Molekelspektren, 1927 | C. E. Cleeton, N. H. Williams, Electromagnetic Waves of 1.1 cm Wave-Length and the Absorption Spectrum of Ammonia, 1934 | J. P. Gordon, H. J. Zeiger, C. H. Townes, Molecular Microwave Oscillator and New Hyperfine Structure in the Microwave Spectrum of NH₃, 1954 | R. Landauer, Irreversibility and Heat Generation in the Computing Process, 1961 | R. Dingle, W. Wiegmann, C. H. Henry, Quantum States of Confined Carriers in Very Thin AlGaAs–GaAs–AlGaAs Heterostructures, 1974 | E. Merzbacher, The Early History of Quantum Tunneling, 2002 | T. Hayashi e altri, Coherent Manipulation of Electronic States in a Double Quantum Dot, 2003 | Halliday, Resnick, Walker, §§16.7, 39.1–39.3
 ---
-Nella memoria del gennaio 1926 Erwin Schrödinger paragonò l’origine dei livelli discreti dell’atomo a quella dei modi di vibrazione di una corda. In entrambi i casi le condizioni al contorno selezionano gli autovalori ammessi dall’equazione differenziale, dando ragione della comparsa di numeri interi nella descrizione del sistema. Il confronto è particolarmente diretto per una particella confinata fra due pareti impenetrabili. Passando a buche di profondità finita e accostandone due si possono poi calcolare i parametri del sistema a due stati introdotto nelle lezioni 4 e 6 come modello di un qubit.
+Nella prima memoria del 1926 Erwin Schrödinger paragonò la comparsa di numeri interi nello spettro dell’atomo alla successione dei modi di vibrazione di una corda. Per la corda fissata agli estremi e per la particella confinata fra due pareti impenetrabili, le funzioni che descrivono i modi spaziali soddisfano la stessa equazione con le stesse condizioni al contorno. Dalla diversa dipendenza dal tempo si ricavano due leggi distinte per le frequenze della corda e per le energie della particella.
 
-L’equazione di Schrödinger è quella introdotta nella lezione 4; l’attraversamento di una barriera è stato studiato nella lezione 6, e la matrice che servirà per i calcoli numerici nella lezione 7 di Algebra.
+In una buca di profondità finita la funzione d’onda penetra nella regione esterna come nel gradino della lezione precedente. Se si accostano due buche, le code delle autofunzioni si sovrappongono nella barriera che le separa. Dalla differenza fra le due energie più basse si può allora ricavare l’accoppiamento fra i due siti introdotto nella lezione 4.
 
-## La corda fissata agli estremi {#corda}
+## Condizioni agli estremi e frequenze proprie della corda {#corda}
 
-Una corda tesa di lunghezza $L$, fissata agli estremi, si sposta trasversalmente di una quantità $u(x, t)$ che soddisfa l’equazione ricavata nella lezione 2,
+Per una corda tesa di lunghezza $L$ con gli estremi fissi, lo spostamento trasversale $u(x, t)$ soddisfa l’equazione delle onde della lezione 2,
 
 $$\frac{\partial^2 u}{\partial t^2} = v^2\,\frac{\partial^2 u}{\partial x^2}, \quad u(0, t) = u(L, t) = 0,$$
 
-dove $v$ è la velocità con cui le onde percorrono la corda. Come per le perline, si cercano i moti nei quali ogni punto oscilla con la stessa frequenza, $u(x, t) = \varphi(x)\,\cos\omega t$. Sostituendo si trova che la forma $\varphi$ deve soddisfare
+dove $v$ è la velocità di propagazione. Poiché in un modo normale tutti i punti della corda tranne i nodi oscillano alla stessa frequenza, con un’opportuna scelta dell’origine dei tempi si può porre $u(x, t) = \varphi(x)\,\cos\omega t$. La (1) dà per il profilo spaziale $\varphi$ il problema agli autovalori
 
 $$-\frac{d^2\varphi}{dx^2} = \frac{\omega^2}{v^2}\,\varphi, \quad \varphi(0) = \varphi(L) = 0.$$
 
-L’operazione che a una funzione associa l’opposto della sua derivata seconda è lineare, e la (2) chiede di trovarne gli autovettori fra le funzioni nulle agli estremi. Le soluzioni che si annullano per $x = 0$ sono proporzionali a $\sin(\omega x/v)$; l’annullamento per $x = L$ impone che $\omega L/v$ sia un multiplo intero di $\pi$, e si ottengono i modi
+L’operatore che associa a ogni funzione l’opposto della sua derivata seconda agisce qui su funzioni nulle agli estremi. Per una pulsazione positiva, la condizione in $x = 0$ seleziona le soluzioni proporzionali a $\sin(\omega x/v)$. Perché la soluzione si annulli anche in $x = L$ senza essere identicamente nulla, $\omega L/v$ deve essere un multiplo intero positivo di $\pi$. Si ottengono così i modi
 
 $$\varphi_n(x) = \sin\frac{n\pi x}{L}, \quad \omega_n = n\,\frac{\pi v}{L}, \quad n = 1, 2, 3, \ldots$$
 
-Sono i modi stazionari della lezione 2, ottenuti qui come autovettori. L’equazione differenziale ammette ogni frequenza, e a selezionare i valori discreti sono le due condizioni agli estremi.
+L’intero che conta le semionde comprese fra gli estremi fissi della corda individua anche il livello di energia della particella confinata fra due pareti.
 
-## La particella fra due pareti {#pareti}
+## Livelli di energia fra due pareti impenetrabili {#pareti}
 
-Si consideri ora una particella di massa $m$, libera di muoversi per $0 < x < L$ e trattenuta da pareti che non può oltrepassare. In uno stato di energia definita la funzione d’onda è il prodotto di una parte spaziale $\varphi(x)$ per il fattore $e^{-iEt/\hbar}$, dove $\hbar = h/2\pi$, e l’equazione di Schrödinger diventa
+Per una particella di massa $m$ che si muove fra due pareti impenetrabili con potenziale nullo in $0 < x < L$, si separi la parte spaziale $\varphi(x)$ dal fattore temporale $e^{-iEt/\hbar}$, con $\hbar = h/2\pi$. Dall’equazione di Schrödinger si ottiene
 
 $$-\frac{\hbar^2}{2m}\,\frac{d^2\varphi}{dx^2} = E\varphi, \quad \varphi(0) = \varphi(L) = 0.$$
 
-A parte le costanti è la (2). L’energia è necessariamente positiva: moltiplicando per $\varphi^*$ e integrando per parti fra le due pareti, dove la funzione si annulla, si trova che $E$ è uguale a $\hbar^2/2m$ volte l’integrale di $|d\varphi/dx|^2$. Le soluzioni, normalizzate in modo che la probabilità complessiva sia 1, sono
+Se si moltiplica la (4) per $\varphi^*$ e si integra per parti, i termini al bordo si annullano e, per una funzione normalizzata, $E$ risulta uguale a $\hbar^2/2m$ volte l’integrale di $|d\varphi/dx|^2$. Un’energia nulla richiederebbe una funzione costante, necessariamente nulla per le condizioni agli estremi. Le energie sono dunque positive e, normalizzando le soluzioni della (2), si trova
 
 $$\varphi_n(x) = \sqrt{\frac{2}{L}}\,\sin\frac{n\pi x}{L}, \quad E_n = \frac{\pi^2\hbar^2}{2mL^2}\,n^2.$$
 
-Le forme coincidono con quelle della corda, mentre è diversa la scala dei valori, perché le frequenze della corda crescono come $n$ e le energie della particella come $n^2$. La differenza proviene dalla dipendenza dal tempo, che nell’equazione della corda è del secondo ordine e in quella di Schrödinger del primo: l’autovalore dell’operazione spaziale, uguale a $(n\pi/L)^2$ in entrambi i casi, è proporzionale al quadrato della frequenza nella prima e alla frequenza nella seconda. È diverso anche ciò che oscilla, uno spostamento misurabile per la corda e un’ampiezza di probabilità per la particella.
+Le frequenze della corda crescono come $n$ e le energie della particella come $n^2$ perché la derivata temporale è del secondo ordine nell’equazione delle onde e del primo in quella di Schrödinger. L’autovalore spaziale $(n\pi/L)^2$ è infatti proporzionale al quadrato della pulsazione nella (2) e all’energia nella (4). La sinusoide rappresenta per la corda uno spostamento, per la particella un’ampiezza di probabilità.
 
 ```figura nome=scale
-Il confronto fra le prime quattro frequenze della corda e le prime quattro energie della particella assume come unità, per ciascuna successione, il valore più basso.
+I valori sono espressi in unità della frequenza fondamentale per la corda e dell’energia fondamentale per la particella. Al quarto modo la colonna verde raggiunge quattro volte il valore iniziale e quella blu sedici volte.
 ```
 
-Che il livello inferiore abbia un’energia diversa da zero è una conseguenza della relazione di indeterminazione della lezione 5, poiché una particella ferma avrebbe una quantità di moto determinata esattamente, e ciò è incompatibile con il fatto che la sua posizione sia nota a meno di $L$.
+Anche la relazione di indeterminazione della lezione 5 esclude che l’energia cinetica media sia nulla, poiché una quantità di moto sempre uguale a zero sarebbe incompatibile con il confinamento in un intervallo di larghezza $L$.
 
-La possibilità di distinguere sperimentalmente due livelli consecutivi dipende dalla massa della particella e dalle dimensioni della regione in cui è confinata. Per un elettrone in una buca larga un nanometro $E_1$ vale 0,376 elettronvolt, e il passaggio dal secondo livello al primo libera 1,13 elettronvolt, che corrispondono a una radiazione infrarossa di 1,1 micrometri. Un granello di un microgrammo, che si muova alla velocità di un millimetro al secondo in una scatola larga un millimetro, si trova invece a un livello con $n$ dell’ordine di $3 \cdot 10^{18}$, e la distanza relativa dal successivo, circa $2/n$, è fuori della portata di ogni strumento.
+Per un elettrone fra pareti distanti un nanometro, $E_1$ vale 0,376 elettronvolt e alla transizione dal secondo livello al primo corrisponde un fotone infrarosso di energia 1,13 elettronvolt e lunghezza d’onda 1,1 micrometri. Per un granello di un microgrammo che si muove a un millimetro al secondo fra pareti distanti un millimetro, dalla (5) si ricava un indice $n$ dell’ordine di $3 \cdot 10^{18}$. La separazione relativa fra livelli consecutivi, circa $2/n$, è allora così piccola che lo spettro appare continuo.
 
-Buche di questo tipo si possono costruire, come dimostrarono nel 1974 Raymond Dingle, William Wiegmann e Charles Henry, dei Bell Laboratories, i quali racchiusero uno strato sottilissimo di arseniuro di gallio fra due strati di un composto nel quale gli elettroni hanno un’energia maggiore, e nello spettro di assorbimento della luce distinsero fino a otto transizioni fra livelli confinati.
+Nel 1974 Raymond Dingle, William Wiegmann e Charles Henry studiarono un sottile strato di arseniuro di gallio interposto fra due strati di arseniuro di alluminio e gallio. Nelle buche di profondità finita così formate distinsero, mediante misure di assorbimento ottico, fino a otto transizioni associate agli stati confinati di elettroni e lacune.
 
-## Il calcolo numerico dei livelli {#griglia}
+## Approssimazione dei livelli con il metodo delle differenze finite {#griglia}
 
-Il legame con la lezione 7 di Algebra diventa esplicito quando si calcolano i livelli con un programma. Si divida la buca in $N + 1$ intervalli di lunghezza $a = L/(N+1)$, e sia $\varphi_j$ il valore della funzione nel punto $x_j = ja$. La derivata seconda si approssima confrontando il valore centrale con i due vicini,
+Si divida la buca in $N + 1$ intervalli di lunghezza $a = L/(N+1)$ e si indichi con $\varphi_j$ il valore della funzione nel punto $x_j = ja$. In ciascun punto interno si approssima la derivata seconda con la differenza fra le pendenze dei due tratti adiacenti divisa per il passo,
 
 $$\frac{d^2\varphi}{dx^2} \approx \frac{\varphi_{j-1} - 2\varphi_j + \varphi_{j+1}}{a^2},$$
 
-e la (4) si trasforma nel sistema di equazioni
+e, fissati a zero i valori agli estremi, per le incognite interne si ottiene
 
 $$\frac{\hbar^2}{2ma^2}\,K\boldsymbol{\varphi} = E\boldsymbol{\varphi},$$
 
-dove $K$ è la matrice delle perline, con 2 sulla diagonale e $-1$ accanto. I suoi autovettori sono sinusoidi campionate negli $N$ punti, e i suoi autovalori $4\sin^2(n\pi/(2(N+1)))$. Il rapporto fra l’energia approssimata e quella esatta dipende dal solo angolo $\theta = n\pi/(2(N+1))$, ed è uguale a $(\sin\theta/\theta)^2$.
+dove $K$ è la matrice della catena di perline della lezione 7 di Algebra, con 2 sulla diagonale principale e $-1$ sulle due adiacenti. Gli autovettori sono le sinusoidi campionate negli $N$ punti interni e gli autovalori della matrice valgono $4\sin^2(n\pi/(2(N+1)))$. Dal confronto con la (5) risulta che, posto $\theta = n\pi/(2(N+1))$, il rapporto fra energia approssimata ed energia esatta è $(\sin\theta/\theta)^2$.
 
 | Punti interni | Primo livello | Secondo livello | Terzo livello |
 |---|---|---|---|
@@ -66,88 +66,96 @@ dove $K$ è la matrice delle perline, con 2 sulla diagonale e $-1$ accanto. I su
 | 63 | 0,9998 | 0,9992 | 0,9982 |
 
 ```figura nome=griglia
-Le tre approssimazioni del terzo livello, ottenute con 3, 7 e 15 punti, si confrontano con la soluzione esatta tracciata in ambra.
+La spezzata blu unisce i valori del terzo modo nei punti della griglia, compresi gli estremi fissi. Passando da 3 a 7 e poi a 15 punti interni, la spezzata si avvicina alla sinusoide in ambra.
 ```
 
-Tre perline riproducono quindi il primo livello con un errore del 5%, e raddoppiando il numero degli intervalli l’errore si riduce a circa un quarto. Se dentro la buca agisce un potenziale $V(x)$, i suoi valori $V(x_j)$ si aggiungono alla diagonale. La matrice resta simmetrica, il teorema spettrale assicura che gli autovettori formano una base, e il procedimento è quello con cui si calcolano i livelli quando una soluzione in formule è impossibile. Il passaggio al limite per $N$ infinito richiede tuttavia la forma generale del teorema, dovuta a von Neumann, che vale per gli operatori autoaggiunti incontrati nella lezione 6 di Algebra.
+Con tre punti interni si sottostima l’energia del primo livello di circa il 5% e quella del terzo del 39%. A indice fissato, raddoppiare il numero degli intervalli dimezza l’angolo e riduce a circa un quarto l’errore relativo, come mostra lo sviluppo del seno attorno allo zero.
 
-## Evoluzione di un pacchetto d’onda nella buca {#moto}
+Per un potenziale reale $V(x)$ si aggiungono i valori $V(x_j)$ alla diagonale dell’hamiltoniana della (7). La matrice resta simmetrica e ammette una base ortonormale di autovettori. Per controllare la convergenza di ciascun livello si ripete il calcolo aumentando $N$.
 
-In uno stato di energia definita la densità di probabilità $|\varphi_n(x)|^2$ è costante nel tempo, e nessuna misura di posizione rileva un movimento, che si manifesta soltanto nelle sovrapposizioni. Si prepari la particella in quella, con pesi uguali, dei primi due livelli. La densità al tempo $t$ è
+## Oscillazioni della posizione media e ricorrenza dello stato iniziale {#moto}
+
+La densità $|\varphi_n(x)|^2$ di un autostato dell’energia è indipendente dal tempo. Per la sovrapposizione dei primi due autostati con uguali ampiezze iniziali, invece, le due componenti acquistano fasi diverse e la densità all’istante $t$ è
 
 $$|\psi(x, t)|^2 = \frac{\varphi_1^2 + \varphi_2^2}{2} + \varphi_1\varphi_2\,\cos\frac{(E_2 - E_1)\,t}{\hbar},$$
 
-e il suo ultimo termine, dovuto all’interferenza, ha segno opposto nelle due metà della buca. La posizione media oscilla attorno al centro con ampiezza $16L/(9\pi^2)$, circa il 18% della larghezza, e con frequenza $(E_2 - E_1)/h$. Per l’elettrone dell’esempio il periodo è di 3,7 femtosecondi.
+dove il prodotto delle autofunzioni cambia segno al centro della buca. L’aumento di probabilità in una metà compensa così esattamente la diminuzione nell’altra. Integrando la posizione pesata con la densità (8) si trova che il valore medio oscilla attorno al centro con ampiezza $16L/(9\pi^2)$, circa il 18% della larghezza, e frequenza $(E_2 - E_1)/h$. Per l’elettrone dell’esempio il periodo è di 3,7 femtosecondi.
 
 ```figura nome=oscillazione
-Durante un periodo di oscillazione della sovrapposizione dei primi due livelli, l’area sotto la curva della densità di probabilità si mantiene uguale a 1.
+La posizione media, indicata in ambra, passa dal 32% al 68% della larghezza in mezzo periodo. Dopo un quarto di periodo il termine di interferenza si annulla e la densità in blu è simmetrica rispetto al centro.
 ```
 
-Poiché le energie sono multipli interi di $E_1$, dopo il tempo $h/E_1$ ogni fattore $e^{-iE_nt/\hbar}$ è tornato a 1, e qualunque stato iniziale si ricompone esattamente. La proprietà è comune alla corda, che ritorna alla forma di partenza dopo il tempo $2L/v$, e in entrambi i casi dipende dalla particolare successione degli autovalori. Le tre perline, le cui frequenze hanno rapporti irrazionali, ne sono prive.
+Poiché tutte le energie sono multipli interi di $E_1$, dopo un tempo $h/E_1$ ciascun fattore $e^{-iE_nt/\hbar}$ torna a uno e qualunque funzione d’onda iniziale si ricompone. Analogamente, nella corda il profilo si ripete dopo un tempo $2L/v$ perché tutte le frequenze sono multipli della fondamentale. Nella catena di tre perline, invece, i rapporti fra le frequenze sono irrazionali e manca un periodo comune.
 
-## Una buca di profondità finita {#finita}
+## Stati pari e dispari in una buca di profondità finita {#finita}
 
-Nei sistemi reali le pareti hanno un’altezza finita. Per descriverle si assuma che il potenziale sia nullo per $|x| < a$, con $a = L/2$, e uguale a $V_0$ altrove, e si cerchino gli stati con energia minore di $V_0$. All’interno la soluzione è ancora una sinusoide, di numero d’onda $k$; all’esterno, come nella barriera della lezione 6, è un’esponenziale decrescente con costante $\kappa$, dove
+Si sposti l’origine al centro della buca e si scelga il potenziale nullo per $|x| < a$, con $a = L/2$, e uguale a $V_0$ altrove. Per uno stato legato di energia inferiore a $V_0$ la soluzione interna è sinusoidale, con numero d’onda $k$. All’esterno la normalizzabilità impone su ciascun lato un decadimento esponenziale con costante $\kappa$. I due parametri sono
 
 $$k = \frac{\sqrt{2mE}}{\hbar}, \quad \kappa = \frac{\sqrt{2m(V_0 - E)}}{\hbar}.$$
 
-La simmetria del potenziale permette di considerare separatamente le funzioni pari, proporzionali a $\cos kx$ nella buca, e quelle dispari, proporzionali a $\sin kx$. Per $x = a$ devono raccordarsi sia la funzione sia la derivata prima. Dividendo la seconda condizione per la prima la costante di proporzionalità si elimina, e per gli stati pari resta $k\,\tan ka = \kappa$. Posto
+Per simmetria le soluzioni interne si possono scegliere pari, proporzionali a $\cos kx$, oppure dispari, proporzionali a $\sin kx$. Basta raccordare la funzione e la derivata prima in $x = a$, poiché la parità assicura il raccordo anche all’altro estremo. Uguagliando i rapporti fra derivata e funzione si eliminano le costanti di ampiezza e per la soluzione pari si ottiene $k\,\tan ka = \kappa$. Introducendo le variabili adimensionali
 
 $$z = ka, \quad z_0 = \frac{a\sqrt{2mV_0}}{\hbar},$$
 
-le condizioni per i due tipi di stato sono
+le condizioni di raccordo per gli stati pari e dispari diventano rispettivamente
 
 $$z\,\tan z = \sqrt{z_0^2 - z^2}, \quad -\frac{z}{\tan z} = \sqrt{z_0^2 - z^2}.$$
 
-Nel parametro $z_0$ sono riunite larghezza, profondità e massa. Il primo membro della condizione pari cresce da zero all’infinito mentre $z$ va da 0 a $\pi/2$, il secondo membro decresce da $z_0$, e un punto d’incontro esiste sempre, sicché una buca simmetrica, per quanto poco profonda, possiede almeno un livello. Un livello ulteriore si aggiunge ogni volta che $z_0$ supera un multiplo di $\pi/2$.
+Il parametro $z_0$ dipende dalla massa, dalla larghezza e dalla profondità della buca. Nel primo intervallo della condizione pari, il membro di sinistra cresce da zero al crescere di $z$ verso $\pi/2$, mentre quello di destra decresce dal valore $z_0$. L’intersezione è unica, sia che si raggiunga prima lo zero della radice, sia che si raggiunga prima il polo della tangente.
 
-Per un elettrone in una buca larga un nanometro e profonda un elettronvolt $z_0$ vale 2,56, e i livelli sono due, con energie di 0,191 e 0,703 elettronvolt, mentre fra pareti invalicabili il primo sarebbe a 0,376. La riduzione ha una causa evidente nella forma della funzione, che non è più costretta ad annullarsi sulle pareti e prosegue oltre di esse per una distanza dell’ordine di $1/\kappa$, qui di 0,22 nanometri. Nel livello inferiore la probabilità di trovare l’elettrone fuori della buca, dove la sua energia è minore di quella potenziale e una particella classica non può entrare, è del 5,8%.
+Anche una buca arbitrariamente poco profonda possiede quindi uno stato legato pari. Nei successivi intervalli si alternano stati dispari e pari, con un nuovo livello ogni volta che $z_0$ supera un multiplo positivo di $\pi/2$.
+
+Per un elettrone in una buca larga un nanometro e profonda un elettronvolt, $z_0$ vale 2,56 e i due livelli legati hanno energie di 0,191 e 0,703 elettronvolt rispetto al fondo. La penetrazione dell’onda oltre i bordi abbassa l’energia fondamentale da 0,376 a 0,191 elettronvolt. Per questo stato $1/\kappa$ vale 0,22 nanometri e la probabilità di trovare l’elettrone all’esterno della buca è del 5,8%.
 
 ```figura nome=pareti
-Per un elettrone nello stato fondamentale di una buca larga un nanometro si confrontano tre profondità, mantenendo in scala le altezze delle pareti e scegliendo liberamente la scala dell’ampiezza dell’onda.
+A larghezza fissa di un nanometro, la profondità della buca scende da 2 a 1 e poi a 0,25 elettronvolt. La linea tratteggiata indica l’energia fondamentale, mentre la curva blu rappresenta l’autofunzione in scala convenzionale. Al diminuire della profondità si allungano le code esterne.
 ```
 
-## Due buche e un sistema a due stati {#doppia}
+## Separazione dei livelli e tempo di passaggio nella doppia buca {#doppia}
 
-Si pongano due buche uguali alla precedente l’una accanto all’altra, separate da una barriera di spessore $b$. Se la barriera è molto spessa, i livelli inferiori sono due e hanno la stessa energia, uno per ciascuna buca. Per uno spessore finito le code esponenziali si sovrappongono, e la simmetria impone che gli stati di energia definita siano pari o dispari rispetto al centro. I due livelli si separano: quello pari, $\ket{+}$, si abbassa, quello dispari, $\ket{-}$, si alza, e la loro distanza $\Delta$ dipende dallo spessore della barriera.
+Fra due buche uguali a quella dell’esempio precedente si interponga una barriera di spessore $b$. Nel limite di separazione infinita i due stati fondamentali hanno la stessa energia. A distanza finita la sovrapposizione delle code nella barriera dà luogo a due livelli distinti.
 
-| Spessore della barriera | Distanza fra i livelli | Tempo di passaggio |
+Lo stato inferiore, $\ket{+}$, è pari rispetto al centro della barriera, mentre quello superiore, $\ket{-}$, è dispari e ha un nodo al centro. La tabella riporta la separazione $\Delta$ fra le energie, calcolata raccordando la funzione e la derivata alle quattro interfacce, e il tempo di passaggio fra le buche.
+
+| Spessore della barriera | Separazione dei livelli | Tempo di passaggio |
 |---|---|---|
 | 0,5 nm | 18,6 meV | 0,111 ps |
 | 1,0 nm | 1,86 meV | 1,11 ps |
 | 1,5 nm | 0,186 meV | 11,1 ps |
 | 2,0 nm | 0,0186 meV | 111 ps |
 
-Ogni mezzo nanometro aggiunto divide la distanza per dieci, un fattore uguale a $e^{\kappa b}$ con $b$ di mezzo nanometro, e dato quindi dalla stessa esponenziale che governa l’effetto tunnel.
+Un aumento di mezzo nanometro nello spessore della barriera riduce la separazione dei livelli di un fattore prossimo a dieci, come prevede la dipendenza esponenziale della lezione 6. Il fattore $e^{\kappa b}$ vale infatti circa dieci per uno spessore aggiuntivo $b$ di mezzo nanometro e per la costante di attenuazione della buca isolata.
 
-Finché le energie in gioco sono piccole rispetto alla distanza dai livelli superiori, lo stato della particella resta una combinazione dei due inferiori. Conviene allora adottare come base le loro somma e differenza,
+Finché la popolazione dei livelli superiori è trascurabile, bastano i due autostati inferiori per descrivere il moto. Scegliendo il segno dell’autofunzione dispari in modo che le due autofunzioni si rinforzino a sinistra, si ottengono le combinazioni ortonormali
 
 $$\ket{s} = \frac{\ket{+} + \ket{-}}{\sqrt{2}}, \quad \ket{d} = \frac{\ket{+} - \ket{-}}{\sqrt{2}},$$
 
-che rappresentano la particella localizzata nella buca di sinistra e in quella di destra. Identificando i due stati localizzati con $\ket{0}$ e $\ket{1}$, quelli di energia definita sono gli stati $\ket{+}$ e $\ket{-}$ della lezione 2 di Algebra, e la notazione è stata scelta per questo. Indicando con $E_0$ la media delle due energie, l’operatore dell’energia ha in questa base la matrice
+localizzate prevalentemente a sinistra e a destra, rispettivamente. Nella base che identifica questi vettori con $\ket{0}$ e $\ket{1}$, gli autostati dell’energia corrispondono alle combinazioni $\ket{+}$ e $\ket{-}$ della lezione 2 di Algebra. Indicando con $E_0$ la media delle due energie, si ottiene l’hamiltoniana
 
 $$H = \pmatrix{E_0 & -\Delta/2 \\ -\Delta/2 & E_0} = E_0 I - \frac{\Delta}{2}X,$$
 
-dove $X$ è la matrice che scambia i due stati. Se la particella si trova inizialmente a sinistra, dopo un tempo $t$ i due termini di $\ket{s}$ hanno acquistato fasi che differiscono di $\Delta t/\hbar$, e la probabilità di trovarla a destra è
+dove $X$ scambia i due vettori di base. Per confronto con la (5) della lezione 4, il parametro di accoppiamento è metà della separazione dei livelli. Dopo un tempo $t$ le componenti dello stato iniziale $\ket{s}$ hanno accumulato una differenza di fase pari a $\Delta t/\hbar$. Proiettando lo stato evoluto sul vettore localizzato a destra si ottiene la probabilità
 
 $$P_d(t) = \left|\frac{1 - e^{-i\Delta t/\hbar}}{2}\right|^2 = \sin^2\frac{\Delta t}{2\hbar}.$$
 
-Trascorso il tempo $h/(2\Delta)$, riportato nell’ultima colonna della tabella, il passaggio è completo, e poi si ripete in senso inverso.
+Al tempo di passaggio $h/(2\Delta)$ riportato nella tabella, la fase relativa raggiunge mezzo giro e lo stato coincide, a meno di una fase globale, con il vettore localizzato a destra. Poiché questo vettore conserva una piccola coda nella buca opposta, l’integrale della densità sulla metà destra resta leggermente inferiore a uno.
 
 ```figura nome=doppia
-La sovrapposizione dei due stati di energia più bassa descrive il moto della particella fra le due buche separate da una barriera spessa mezzo nanometro.
+Per una barriera spessa 0,5 nanometri, le curve blu e verde rappresentano le autofunzioni pari e dispari. La curva in ambra mostra la densità della sovrapposizione. Quando la fase relativa varia di mezzo giro, la probabilità nella metà destra passa da circa lo 0,38% al 99,62%.
 ```
 
-Friedrich Hund, già ricordato nella lezione 6, descrisse questo meccanismo nel 1927, in uno studio sugli spettri delle molecole che contiene la prima applicazione dell’effetto tunnel. L’esempio più noto è l’ammoniaca, nella quale l’atomo di azoto può stare dall’una o dall’altra parte del piano dei tre atomi di idrogeno. La distanza fra i due livelli corrisponde a una frequenza prossima a 24 gigahertz, misurata da Claud Cleeton e Neal Williams nel 1934, e a un tempo di passaggio di 21 picosecondi; su questa coppia di livelli funzionò nel 1954 il primo maser. Nel 2003 Toshiaki Hayashi e i suoi collaboratori realizzarono la doppia buca con due punti quantici, piccole regioni di un semiconduttore nelle quali si può confinare un elettrone, e ne comandarono il passaggio con impulsi di tensione, assegnando ai due stati localizzati la funzione di 0 e 1.
+Fra i sistemi molecolari ai quali si applica il meccanismo studiato da Friedrich Hund nel 1927 vi è l’ammoniaca, in cui l’atomo di azoto può trovarsi da una parte o dall’altra del piano dei tre atomi di idrogeno. La banda di assorbimento osservata da Claud Cleeton e Neal Williams nel 1934 corrisponde a una frequenza di inversione prossima a 24 gigahertz, da cui si ricava un tempo di passaggio di circa 21 picosecondi. Nel 1954 il primo maser sfruttò una transizione fra livelli di inversione dell’ammoniaca.
 
-Rispetto a un qubit del laboratorio cambia soltanto il nome degli stati. L’evoluzione generata dalla (13) è, a meno di una fase comune, una rotazione attorno all’asse X di un angolo $\Delta t/\hbar$, che il programma riproduce per un terzo del tempo di passaggio.
+Nel 2003 Toshiaki Hayashi e collaboratori controllarono con impulsi di tensione il moto di un elettrone fra due punti quantici, piccole regioni di un semiconduttore che confinano la carica. I due stati localizzati costituivano la base di un qubit.
+
+Nella base della (13) l’evoluzione, a meno di una fase globale, è una rotazione attorno all’asse X di angolo opposto a $\Delta t/\hbar$. Nel circuito si sceglie come vettore di base per lo stato 1 l’opposto del vettore di destra della (12). Il cambio di base inverte il segno degli elementi fuori diagonale e quello dell’angolo senza alterare le probabilità di occupazione. A un terzo del tempo di passaggio corrisponde allora una rotazione di 60°.
 
 ```esempio vista=spheres
-// Simula una particella in una doppia buca: 0 indica la buca di sinistra, 1 quella di destra.
+// Il circuito calcola le probabilità di occupazione delle due buche.
 
-// La particella si trova inizialmente a sinistra.
+// Lo stato 0 rappresenta la particella a sinistra e lo stato 1 la particella a destra.
 qubit buca;
-// Lascia agire l’energia della (13) per un terzo del tempo di passaggio.
+// La rotazione riproduce un terzo del tempo di passaggio nella convenzione di fase del circuito.
 rx(pi / 3) buca;
 ```
 ```uscita
@@ -155,53 +163,55 @@ rx(pi / 3) buca;
 1 1/4
 ```
 
-L’esperimento calcola i livelli di una doppia buca con la matrice della (7), e mostra il moto di una particella collocata a sinistra.
+Nell’esperimento, con i fondi delle buche alla stessa quota, si aumenti lo spessore della barriera da 0,5 a un nanometro e si confrontino i tempi calcolati sulla griglia con quelli della tabella. Si alzi poi il fondo della buca sinistra di 10 millielettronvolt e si osservi come varia la massima probabilità di trovare l’elettrone a destra.
 
 ```esperimento nome=buche
 ```
 
-## La doppia buca come modello di memoria {#classico}
+## Memoria classica ed evoluzione coerente in una doppia buca {#classico}
 
-Una doppia buca è anche il modello con cui Rolf Landauer rappresentò, nell’articolo del 1961 citato nel modulo 0, un elemento di memoria: una particella in un potenziale con due minimi vale 0 se si trova a sinistra e 1 se si trova a destra. Il medesimo sistema fisico può dunque conservare un bit o realizzare un qubit, e la distinzione dipende dal regime in cui viene fatto funzionare.
+Nel modello di memoria proposto da Rolf Landauer nel 1961 e discusso nel modulo 0, la posizione di una particella in un potenziale a due minimi distingue i valori 0 e 1 del bit. La durata della memorizzazione dipende dagli scambi di energia con l’ambiente.
 
-Nel caso classico la particella è a contatto con un ambiente caldo, e può superare la barriera in modo casuale. Sia $\gamma$ la probabilità di passaggio nell’unità di tempo, uguale nei due versi. La probabilità $p$ di trovarla a destra soddisfa $dp/dt = \gamma(1 - p) - \gamma p$, e partendo da sinistra si ha
+Se i passaggi indotti dalle fluttuazioni termiche sono indipendenti dalla storia precedente del sistema e avvengono con lo stesso tasso $\gamma$ nei due versi, la probabilità $p$ di occupare la buca destra varia secondo il bilancio fra flusso entrante e uscente. Risolvendo $dp/dt = \gamma(1 - p) - \gamma p$ con la particella inizialmente a sinistra si trova
 
 $$p(t) = \frac{1 - e^{-2\gamma t}}{2}.$$
 
-Per tempi brevi la probabilità classica cresce come $\gamma t$ e quella quantistica come $(\Delta t/2\hbar)^2$; in seguito la prima si assesta sul valore 1/2, che equivale alla perdita del bit, mentre la seconda raggiunge 1 e torna a zero. Nel linguaggio degli autovalori, la matrice stocastica che descrive il caso classico ha autovalori 1 e $e^{-2\gamma t}$, il secondo dei quali tende a zero, e quella unitaria ha due autovalori di modulo 1. Una memoria richiede che $1/\gamma$ sia di anni, e perciò barriere alte; un qubit richiede che $\Delta$ sia regolabile dall’esterno e che il contatto con l’ambiente sia trascurabile per il tempo del calcolo, due esigenze il cui contrasto sarà esaminato nel modulo 1.
+Per tempi brevi la probabilità di passaggio cresce come $\gamma t$ nel modello termico e come $(\Delta t/2\hbar)^2$ nel modello coerente. A tempi lunghi la prima tende a un mezzo, qualunque fosse il valore scritto, mentre nella (14) la probabilità continua a oscillare fra zero e uno.
 
-Il procedimento numerico della lezione permette anche di riconoscere quando la simulazione classica diventi onerosa. Per una particella su $N$ punti la matrice ha pochi elementi diversi da zero, e i livelli si calcolano rapidamente. Per $q$ particelle la funzione d’onda dipende da $q$ coordinate, i punti della griglia diventano $N^q$, e con cento punti e dieci particelle sono già $10^{20}$. Di questa difficoltà si servì Richard Feynman nel 1981 per proporre un calcolatore che fosse esso stesso un sistema quantistico.
+La matrice di transizione del modello termico ha autovalori 1 ed $e^{-2\gamma t}$. Il secondo moltiplica la differenza fra le probabilità di occupazione, che tende a zero. Nell’evoluzione unitaria entrambi gli autovalori hanno modulo uno e l’oscillazione dipende dalla fase relativa. Per conservare un bit si richiede che $1/\gamma$ superi di molto la durata prevista per la memorizzazione, mentre per controllare l’oscillazione del qubit occorre regolare la separazione $\Delta$ fra i livelli e limitare la perdita di coerenza durante il calcolo.
 
-## Problema: Probabilità di localizzazione in un terzo della buca {#terzo}
+Su una griglia di $N$ punti l’hamiltoniana di una particella ha al più tre elementi non nulli per riga. Per $q$ particelle in una dimensione, la funzione d’onda dipende da $q$ coordinate e la griglia completa comprende $N^q$ configurazioni, cioè $10^{20}$ per dieci particelle e cento punti per coordinata. Questa crescita motivò la proposta di Richard Feynman del 1981 di simulare la dinamica quantistica mediante un altro sistema quantistico.
 
-Una particella si trova al livello $n$ di una buca di larghezza $L$ con pareti invalicabili. Si calcoli la probabilità di trovarla nel primo terzo della buca, si esaminino i casi $n = 1$, $2$ e $3$, e si confronti il risultato per $n$ grande con quello di una particella classica.
+## Problema: Probabilità nel primo terzo della buca e limite classico {#terzo}
+
+Una particella occupa il livello $n$ di una buca larga $L$ con pareti impenetrabili. Si calcoli la probabilità di trovarla nel terzo di sinistra per $n = 1$, $2$ e $3$. Si determini a quale valore tende questa probabilità per $n$ grande e lo si confronti con la frazione di tempo che una particella classica trascorre nello stesso intervallo.
 
 ```svolgimento
-La probabilità è l’integrale della densità fra 0 e $L/3$:
+Riprendendo l’origine delle coordinate sulla parete sinistra, si integra il quadrato dell’autofunzione (5) fra zero e $L/3$,
 
 $$P_n = \frac{2}{L}\int_0^{L/3} \sin^2\frac{n\pi x}{L}\,dx.$$
 
-Si usa l’identità $\sin^2\alpha = (1 - \cos 2\alpha)/2$. Il primo termine dà $1/3$. Il secondo è
+Per l’identità $\sin^2\alpha = (1 - \cos 2\alpha)/2$, il termine costante dell’integrando contribuisce alla probabilità per $1/3$. Dal termine oscillante si ottiene il contributo
 
 $$-\frac{1}{L}\int_0^{L/3}\cos\frac{2n\pi x}{L}\,dx = -\frac{1}{2n\pi}\,\sin\frac{2n\pi}{3},$$
 
-e quindi
+che, sommato a quello costante, dà
 
 $$P_n = \frac{1}{3} - \frac{1}{2n\pi}\,\sin\frac{2n\pi}{3}.$$
 
-Per $n = 1$ il seno vale $\sqrt{3}/2$, e $P_1 = 1/3 - \sqrt{3}/(4\pi)$, circa 0,196: nel livello inferiore la particella sta di preferenza al centro. Per $n = 2$ il seno vale $-\sqrt{3}/2$, e $P_2 = 1/3 + \sqrt{3}/(8\pi)$, circa 0,402, perché uno dei due massimi, a $L/4$, cade nel primo terzo. Per $n = 3$ il seno si annulla e $P_3 = 1/3$; la densità ha tre massimi uguali, uno per ogni terzo.
+Per $n = 1$ il seno vale $\sqrt{3}/2$ e si ottiene $P_1 = 1/3 - \sqrt{3}/(4\pi)$, circa 0,196. Il massimo della densità cade al centro della buca, fuori dall’intervallo di integrazione. Per $n = 2$ il seno vale $-\sqrt{3}/2$ e la probabilità sale a $P_2 = 1/3 + \sqrt{3}/(8\pi)$, circa 0,402, poiché il massimo di sinistra, situato in $L/4$, cade nel primo terzo. Per $n = 3$ ciascun terzo contiene un’intera semionda, per cui il termine oscillante ha integrale nullo e $P_3 = 1/3$.
 
-Una particella classica che rimbalzi fra le pareti a velocità costante trascorre in ogni tratto un tempo proporzionale alla sua lunghezza, e la probabilità è $1/3$. Lo scarto della formula quantistica è al più $1/(2n\pi)$, e tende a zero al crescere di $n$. L’accordo riguarda la media su un intervallo di lunghezza fissata; la densità nei singoli punti continua a oscillare fra 0 e $2/L$.
+Una particella classica che si muove a velocità di modulo costante fra le pareti trascorre nel primo terzo una frazione $1/3$ di ogni periodo. Lo scarto fra la probabilità quantistica e questa frazione è al più $1/(2n\pi)$ e tende quindi a zero al crescere di $n$. La convergenza riguarda la probabilità integrata su un intervallo fissato, mentre il profilo della densità continua a oscillare fra zero e $2/L$ su scale spaziali sempre più piccole.
 ```
 
-## Problema: Una buca poco profonda {#poco_profonda}
+## Problema: Energia di legame in una buca poco profonda {#poco_profonda}
 
-Si calcoli l’energia dell’unico livello di un elettrone in una buca larga un nanometro e profonda 0,1 elettronvolt, sapendo che $\sqrt{2m \cdot 1\,\text{eV}}/\hbar = 5{,}123$ nm⁻¹. Si mostri poi che, quando $z_0$ è molto piccolo, il livello si trova sotto il bordo della buca di una quantità prossima a $V_0 z_0^2$.
+Per un elettrone in una buca larga un nanometro e profonda 0,1 elettronvolt si calcoli l’energia dell’unico stato legato, usando $\sqrt{2m \cdot 1\,\text{eV}}/\hbar = 5{,}123$ nm⁻¹. Si mostri poi che, nel limite di $z_0$ piccolo, l’energia di legame, misurata dal livello fino al bordo superiore della buca, è approssimativamente $V_0 z_0^2$.
 
 ```svolgimento
-Con $a = 0{,}5$ nanometri si ha $z_0 = 0{,}5 \cdot 5{,}123 \cdot \sqrt{0{,}1} = 0{,}810$, minore di $\pi/2$. Vi è dunque un solo livello, pari, che risolve $z\,\tan z = \sqrt{z_0^2 - z^2}$ con $z_0^2 = 0{,}656$.
+Alla semilarghezza $a = 0{,}5$ nanometri corrisponde $z_0 = 0{,}5 \cdot 5{,}123 \cdot \sqrt{0{,}1} = 0{,}810$. Poiché questo valore è inferiore a $\pi/2$, l’unico stato legato ha un’autofunzione pari e la sua energia si ricava risolvendo $z\,\tan z = \sqrt{z_0^2 - z^2}$ con $z_0^2 = 0{,}656$.
 
-Si procede per tentativi, restringendo l’intervallo in cui la differenza fra i due membri cambia segno.
+La differenza fra i due membri cresce nell’intervallo ammesso. I primi due valori della tabella delimitano un intervallo in cui la differenza cambia segno e i tre successivi consentono di restringerlo.
 
 | $z$ | $z\,\tan z$ | $\sqrt{z_0^2 - z^2}$ |
 |---|---|---|
@@ -211,37 +221,37 @@ Si procede per tentativi, restringendo l’intervallo in cui la differenza fra i
 | 0,650 | 0,494 | 0,483 |
 | 0,647 | 0,489 | 0,487 |
 
-La soluzione è $z \approx 0{,}6466$. Poiché l’energia è proporzionale al quadrato di $z$, e $z = z_0$ corrisponderebbe a $V_0$,
+Proseguendo il calcolo fra 0,640 e 0,647 si trova $z \approx 0{,}6466$. Poiché l’energia è proporzionale al quadrato di $z$ e per $z = z_0$ raggiunge il valore $V_0$ al bordo della buca, si ottiene
 
 $$E = V_0\,\frac{z^2}{z_0^2} = 0{,}1 \cdot \frac{0{,}4181}{0{,}6562} \approx 0{,}0637\,\text{eV}.$$
 
-Quando $z_0$ è molto piccolo anche $z$ lo è, e la tangente si può sostituire con il suo argomento. L’equazione diventa $z^4 = z_0^2 - z^2$. Il primo membro è molto minore di $z^2$, sicché in prima approssimazione $z^2 = z_0^2$; sostituendo questo valore nel primo membro si ha $z_0^2 - z^2 \approx z_0^4$. La distanza del livello dal bordo è allora
+Quando $z_0$ è molto piccolo, anche $z$ lo è e si può approssimare la tangente con il suo argomento. Elevando al quadrato l’equazione di raccordo si ottiene allora $z^4 = z_0^2 - z^2$. Poiché il primo membro è trascurabile rispetto a $z^2$, al primo ordine si ha $z^2 = z_0^2$. Sostituendo questa stima nel termine di quarto grado si ricava $z_0^2 - z^2 \approx z_0^4$, da cui segue l’energia di legame
 
 $$V_0 - E = V_0\,\frac{z_0^2 - z^2}{z_0^2} \approx V_0 z_0^2.$$
 
-Il livello esiste per ogni profondità, e si avvicina al bordo come il quadrato di $V_0$, poiché $z_0^2$ è a sua volta proporzionale a $V_0$. Nella buca del problema $z_0$ non è piccolo, e l’approssimazione, che darebbe 0,066 elettronvolt sotto il bordo invece di 0,036, è inadeguata.
+A larghezza fissata, quando la profondità $V_0$ tende a zero l’energia di legame diminuisce come il quadrato della profondità, poiché $z_0^2$ è proporzionale a $V_0$. Per la buca dell’esempio, dove $z_0$ è circa 0,81, la formula asintotica dà un’energia di legame di 0,066 elettronvolt, quasi doppia rispetto ai 0,036 elettronvolt ricavati dalla soluzione numerica.
 ```
 
-## Problema: Livelli energetici di una doppia buca asimmetrica {#diverse}
+## Problema: Separazione dei livelli e probabilità di passaggio fra buche asimmetriche {#diverse}
 
-Le due buche abbiano profondità leggermente differenti, così che la particella possieda a sinistra un’energia maggiore di $\varepsilon$ rispetto a destra. Si scriva l’operatore dell’energia nella base degli stati localizzati, se ne trovino gli autovalori e si calcoli la massima probabilità di passaggio.
+Si alzi il fondo della buca sinistra in modo che l’energia dello stato localizzato a sinistra superi di $\varepsilon$ quella dello stato localizzato a destra. Mantenendo invariato l’accoppiamento, si scriva l’hamiltoniana nella base degli stati localizzati, se ne determinino gli autovalori e si calcoli la massima probabilità di passaggio da sinistra a destra.
 
 ```svolgimento
-Trascurando la media delle energie, che produce una fase comune, la matrice è
+Sottraendo dall’hamiltoniana l’energia media dei due stati localizzati moltiplicata per l’identità, si elimina una fase comune alle due componenti. Nella convenzione della (13) rimane la matrice
 
 $$H = \frac{1}{2}\pmatrix{\varepsilon & -\Delta \\ -\Delta & -\varepsilon}.$$
 
-La traccia è nulla e il determinante è $-(\varepsilon^2 + \Delta^2)/4$. Posto $\Omega = \sqrt{\varepsilon^2 + \Delta^2}$, gli autovalori sono $\pm\Omega/2$: la distanza fra i livelli è $\Omega$, e non può scendere sotto $\Delta$.
+La matrice ha traccia nulla e determinante $-(\varepsilon^2 + \Delta^2)/4$. Posto $\Omega = \sqrt{\varepsilon^2 + \Delta^2}$, gli autovalori rispetto all’energia media sono $\pm\Omega/2$ e la loro separazione $\Omega$ raggiunge il minimo $\Delta$ quando i fondi delle buche sono alla stessa quota.
 
-Per l’evoluzione si osservi che $H^2 = (\Omega^2/4)\,I$, come si verifica con un prodotto. Nella serie dell’esponenziale $e^{-iHt/\hbar}$ le potenze pari sono allora multipli della matrice identica e le dispari multipli di $H$, e sommando le due parti si trova
+Moltiplicando la matrice per se stessa si trova $H^2 = (\Omega^2/4)\,I$. Nello sviluppo in serie dell’esponenziale $e^{-iHt/\hbar}$ si possono quindi raccogliere le potenze pari come multipli dell’identità e le dispari come multipli di $H$. Le due serie si sommano rispettivamente mediante il coseno e il seno, ottenendo
 
 $$e^{-iHt/\hbar} = \cos\frac{\Omega t}{2\hbar}\,I - i\,\frac{2H}{\Omega}\,\sin\frac{\Omega t}{2\hbar}.$$
 
-L’ampiezza del passaggio da sinistra a destra è l’elemento della seconda riga e della prima colonna, che vale $i(\Delta/\Omega)\,\sin(\Omega t/2\hbar)$. La probabilità è quindi
+Per una particella preparata a sinistra, l’ampiezza di passaggio a destra è l’elemento della seconda riga e della prima colonna, pari a $i(\Delta/\Omega)\,\sin(\Omega t/2\hbar)$. Il quadrato del suo modulo dà
 
 $$P_d(t) = \frac{\Delta^2}{\varepsilon^2 + \Delta^2}\,\sin^2\frac{\Omega t}{2\hbar},$$
 
-e il suo massimo è $\Delta^2/(\varepsilon^2 + \Delta^2)$. Con $\varepsilon = 0$ si ritrova la (14) della lezione. Con $\varepsilon = \Delta$ il massimo è $1/2$; con $\varepsilon = 10\Delta$ è $1/101$, meno dell’1%, e la particella resta in pratica dove si trova.
+il cui massimo è $\Delta^2/(\varepsilon^2 + \Delta^2)$. Per $\varepsilon = 0$ si ritrova la (14), mentre per $\varepsilon = \Delta$ il massimo si riduce a $1/2$. Quando $\varepsilon = 10\Delta$ la probabilità di passaggio non supera $1/101$, ossia poco meno dell’1%.
 
-Se ne ricava il modo di comandare il passaggio. Per la barriera di un nanometro $\Delta$ vale 1,86 millielettronvolt, e una differenza di 18,6 millielettronvolt fra le due buche, ottenibile con un campo elettrico, basta a bloccarlo; annullandola per il tempo $h/(2\Delta)$ si trasferisce la particella. L’esperimento del 2003 si svolse secondo questo schema, e la stessa espressione ricomparirà nella lezione 10 per uno spin in un campo magnetico rotante.
+Per una barriera spessa un nanometro, con $\Delta$ pari a 1,86 millielettronvolt, una differenza di energia di 18,6 millielettronvolt mantiene la probabilità di passaggio sotto l’1%. Azzerando la differenza per un intervallo $h/(2\Delta)$ si ottiene il trasferimento completo fra i due stati localizzati. Su questo principio si basa il controllo mediante impulsi di tensione nell’esperimento di Hayashi e collaboratori. Nella lezione 10, per uno spin in un campo magnetico rotante, lo scarto dalla frequenza di risonanza avrà un ruolo analogo a quello dell’asimmetria fra le buche.
 ```
