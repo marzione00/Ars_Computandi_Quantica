@@ -5,7 +5,7 @@ simbolo: circuito
 slide: 3
 fonti: R. P. Feynman, Quantum Mechanical Computers, 1985 | D. Deutsch, Quantum Computational Networks, 1989 | A. C.-C. Yao, Quantum Circuit Complexity, 1993 | A. Barenco e altri, Elementary Gates for Quantum Computation, 1995 | Mermin, §§1.7, 6.1
 ---
-La prima definizione completa di un calcolatore quantistico, quella data da David Deutsch nel 1985, aveva la forma di una macchina di Turing. Nello stesso anno Richard Feynman rappresentò il calcolo mediante una successione di porte reversibili, con un disegno a linee orizzontali prossimo a quello attuale, e nel 1989 Deutsch definì in modo sistematico le reti quantistiche. Nel 1993 Andrew Yao dimostrò che i due modelli si simulano a vicenda con un aumento polinomiale delle risorse, a condizione che le reti siano costruite da un procedimento efficiente, e da allora il **modello a circuiti** è la descrizione ordinaria del calcolo quantistico, come le reti logiche di Shannon lo sono per l’elettronica digitale.
+Nel 1985 David Deutsch formulò un modello universale di calcolatore quantistico sullo schema della macchina di Turing. Nello stesso anno Richard Feynman rappresentò un calcolo mediante una successione di porte reversibili disposte lungo linee orizzontali. La teoria delle reti quantistiche, sviluppata sistematicamente da Deutsch nel 1989, ricevette nel 1993 una giustificazione in termini di complessità. Andrew Yao dimostrò che la macchina di Turing quantistica e il **modello a circuiti** si simulano reciprocamente con un aumento polinomiale delle risorse, purché la famiglia di circuiti sia generata da un procedimento efficiente.
 
 ## La lettura di un circuito {#lettura}
 
@@ -21,7 +21,7 @@ In un circuito ogni linea orizzontale rappresenta un qubit e ogni simbolo un’o
 
 I programmi di questo sito sono scritti in **OpenQASM 3**, il linguaggio più diffuso per descrivere circuiti. Un programma dichiara i qubit, che partono dallo stato $\ket{0}$, e i bit classici, quindi elenca le operazioni.
 
-## Un esempio seguito per esteso {#coppia}
+## Preparazione e misura di una coppia di Bell {#coppia}
 
 Il circuito che prepara e misura una coppia di Bell contiene tutti gli elementi del modello. Partendo da $\ket{00}$ si ha
 
@@ -30,7 +30,7 @@ $$\ket{00} \mapsto \frac{\ket{00} + \ket{10}}{\sqrt{2}} \mapsto \frac{\ket{00} +
 dove la prima trasformazione è dovuta alla porta H sul primo qubit, la seconda alla CNOT.
 
 ```figura nome=coppia
-La preparazione di una coppia di Bell, rappresentata mediante le ampiezze dei quattro stati di base, e la misura del primo qubit.
+Le ampiezze dei quattro stati di base descrivono la preparazione di una coppia di Bell e la successiva misura del primo qubit.
 ```
 
 ```esempio vista=amplitudes
@@ -104,7 +104,7 @@ c = measure a;
 1 1
 ```
 
-## Il corrispettivo classico {#classico}
+## Circuiti reversibili e simulazione dei circuiti di Clifford {#classico}
 
 Un circuito quantistico contiene quelli classici come caso particolare, quando le porte trasformano stati di base in stati di base. In questa circostanza ogni passo è una permutazione delle $2^n$ configurazioni, e il calcolo si segue conservando $n$ bit. Esiste una famiglia intermedia, formata dai circuiti composti di sole porte H, S e CNOT, che produce stati fortemente entangled e può tuttavia essere simulata in tempo polinomiale da un calcolatore classico, come Daniel Gottesman ed Emanuel Knill dimostrarono alla fine degli anni Novanta. L’entanglement è quindi insufficiente ad assicurare un vantaggio, benché per gli stati puri sia necessario a ottenerne uno esponenziale; occorre inoltre almeno una porta estranea a quella famiglia, per esempio la T, la cui realizzazione protetta dagli errori è l’operazione più costosa dei progetti attuali.
 

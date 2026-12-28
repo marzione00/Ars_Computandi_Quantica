@@ -36,7 +36,7 @@ $$y = k\,\frac{Q}{r}, \quad k = 0, 1, \ldots, r - 1,$$
 ciascuno con probabilità $1/r$. Come nell’algoritmo di Simon, la misura del secondo registro si può omettere senza modificare le probabilità.
 
 ```figura nome=pettine
-Il registro degli esponenti per a = 2 e N = 15, con Q = 16. I colori indicano il resto; le colonne rosse sono i moduli dopo la trasformata.
+Nel registro degli esponenti per a = 2, N = 15 e Q = 16, i colori distinguono i resti e le colonne rosse indicano i moduli delle ampiezze dopo la trasformata.
 ```
 
 ## Un circuito per la moltiplicazione modulo 15 {#moltiplicare}
@@ -122,7 +122,7 @@ Il valore trovato si controlla immediatamente, verificando la (1). Se il control
 
 L’esempio è favorevole sotto due aspetti, poiché il periodo divide $Q$ e la moltiplicazione è un semplice scorrimento. La prima condizione verrà abbandonata nella prossima lezione; quanto alla seconda, per un modulo generico occorre un circuito aritmetico completo, che con i metodi elementari impiega un numero di porte dell’ordine di $n^3$ per numeri di $n$ bit, e che costituisce quasi per intero il costo dell’algoritmo.
 
-## Il corrispettivo classico {#classico}
+## Il costo della ricerca classica del periodo {#classico}
 
 Il migliore procedimento generale per trovare un periodo consultando la funzione come una scatola chiusa cerca una collisione, e richiede un numero di valutazioni dell’ordine di $\sqrt{r}$: con numeri di 600 cifre esso è fuori questione. Il problema di Shor si distingue tuttavia da quello di Simon in un aspetto essenziale, perché la funzione $a^x \bmod N$ è assegnata mediante una formula, e un algoritmo classico può sfruttarne la struttura. Il vantaggio quantistico non è quindi dimostrato: si fonda sull’assenza di un procedimento classico efficiente, cercato senza successo da quando la questione assunse importanza pratica, e dal quale, per la riduzione che la quarta lezione esporrà, si otterrebbe anche un metodo rapido di fattorizzazione.
 

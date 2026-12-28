@@ -1,10 +1,10 @@
 ---
 titolo: Operatori unitari ed esponenziale
-obiettivo: Dimostrare che ogni evoluzione reversibile e uniforme nel tempo è l’esponenziale di un operatore hermitiano, e calcolarla come rotazione o come successione di passi.
+obiettivo: Ricavare l’evoluzione unitaria dal suo generatore hermitiano e confrontare la soluzione esatta con l’approssimazione per passi successivi.
 simbolo: rotazione
 fonti: L. Euler, Formulae generales pro translatione quacunque corporum rigidorum, 1775 | O. Rodrigues, Des lois géométriques qui régissent les déplacements d’un système solide dans l’espace, 1840 | E. Laguerre, Sur le calcul des systèmes linéaires, 1867 | G. Peano, Intégration par séries des équations différentielles linéaires, 1888 | M. H. Stone, On One-Parameter Unitary Groups in Hilbert Space, 1932 | H. F. Trotter, On the Product of Semi-Groups of Operators, 1959 | C. Moler, C. Van Loan, Nineteen Dubious Ways to Compute the Exponential of a Matrix, 1978 e 2003 | S. Lloyd, Universal Quantum Simulators, 1996 | E. Luciano, At the Origins of Functional Analysis: G. Peano and M. Gramegna on Ordinary Differential Equations, 2006 | A. M. Childs, Y. Su, M. C. Tran, N. Wiebe, S. Zhu, Theory of Trotter Error with Commutator Scaling, 2021 | Lay, §§5.7, 6.2 | Zee, pp. 27, 70–88
 ---
-L’equazione $u' = au$ ha per soluzione $e^{at}u(0)$, e un sistema di equazioni lineari $\mathbf{u}' = A\mathbf{u}$ si scrive allo stesso modo, con una matrice al posto del numero, il che induce a chiedersi se anche la soluzione conservi la propria forma. Edmond Laguerre definì nel 1867 l’esponenziale di una matrice mediante la serie delle potenze, e Giuseppe Peano dimostrò nel 1888 che i sistemi lineari si risolvono con una serie di integrazioni successive, la quale si riduce a quella dell’esponenziale quando i coefficienti sono costanti. Negli stessi anni Sophus Lie faceva di questa corrispondenza il fondamento della teoria dei gruppi continui: una trasformazione che dipende da un parametro è determinata da ciò che accade per valori infinitesimi del parametro.
+Per estendere la soluzione dell’equazione $u' = au$, data da $e^{at}u(0)$, a un sistema lineare a coefficienti costanti $\mathbf{u}' = A\mathbf{u}$ occorre definire l’esponenziale di una matrice. Edmond Laguerre ne diede nel 1867 una definizione mediante serie di potenze. Nel 1888 Giuseppe Peano ricavò la soluzione dei sistemi lineari per integrazioni successive, ottenendo nel caso dei coefficienti costanti proprio la serie dell’esponenziale. Negli stessi anni Sophus Lie pose al centro della teoria dei gruppi continui il legame fra un gruppo di trasformazioni a un parametro e il suo generatore infinitesimo.
 
 Le due linee di ricerca si congiunsero nella meccanica quantistica, quando Marshall Stone dimostrò, in una nota del 1930 e in un articolo del 1932, che ogni evoluzione unitaria e uniforme nel tempo è l’esponenziale di un operatore hermitiano. La lezione ne dà la dimostrazione in dimensione finita, e ne ricava due strumenti: la descrizione delle porte su un qubit come rotazioni, e la scomposizione di un’evoluzione complicata in passi semplici.
 
@@ -33,7 +33,7 @@ $$U(t) = e^{-iHt/\hbar} = \sum_k e^{-iE_kt/\hbar}\,\ket{k}\bra{k},$$
 e il suo effetto si descrive facilmente nella base dell’energia, dove ogni coordinata conserva il modulo e acquista una fase proporzionale al tempo e all’energia. Poiché i numeri $e^{-iE_kt/\hbar}$ hanno modulo 1, $U(t)$ è unitaria.
 
 ```figura nome=avvolgimento
-Tre valori dell’energia e le fasi corrispondenti. Le energie sono 1, 2 e 3,5, in unità nelle quali ħ vale 1; il cerchio mostra i fattori di fase.
+Sul cerchio si segue l’evoluzione dei fattori di fase corrispondenti alle energie 1, 2 e 3,5, in unità tali che ħ valga 1.
 ```
 
 Vale anche il risultato inverso, perché una matrice unitaria $U$ possiede una base ortonormale di autovettori, come ha dimostrato l’ultimo esercizio della lezione 7. Vi si giunge anche ripetendo l’argomento del teorema spettrale: se $U\ket{v} = \lambda\ket{v}$ si ha $|\lambda| = 1$, perché le lunghezze sono conservate, e $U$ trasforma in sé l’insieme dei vettori ortogonali a $\ket{v}$, perché conserva gli angoli; si procede poi per induzione. Scrivendo gli autovalori nella forma $e^{-i\theta_k}$ si conclude che ogni matrice unitaria è l’esponenziale $e^{-iK}$ di una matrice hermitiana $K$. Le fasi $\theta_k$ sono definite a meno di giri interi, e $K$ non è quindi unica.
@@ -61,12 +61,12 @@ $$\frac{d\mathbf{r}}{d\theta} = \mathbf{n} \times \mathbf{r}.$$
 È l’equazione di un corpo che ruota attorno all’asse $\mathbf{n}$, e $\theta$ è l’angolo percorso. Lo stato di un qubit è rappresentato da un vettore di questo tipo, le cui componenti sono i valori medi di $X$, $Y$ e $Z$, e ogni porta su un qubit è quindi una rotazione, a meno di una fase comune. La porta H, per esempio, è la rotazione di mezzo giro attorno all’asse a metà fra $x$ e $z$.
 
 ```figura nome=cono
-La rotazione attorno all’asse a metà fra x e z, applicata allo stato 0. In verde l’asse.
+Lo stato iniziale 0 ruota attorno all’asse verde, che biseca l’angolo fra gli assi x e z.
 ```
 
 Dopo un giro completo il vettore $\mathbf{r}$ è tornato al punto di partenza, mentre la (5) con $\theta = 2\pi$ dà $-I$. Il segno è una fase comune, inosservabile finché il qubit è isolato; la lezione 10 di Meccanica mostrerà come renderlo visibile.
 
-## Somme e prodotti {#prodotti}
+## L’esponenziale di una somma e la formula di Trotter {#prodotti}
 
 Se $A$ e $B$ commutano si ha $e^{A + B} = e^Ae^B$, come per i numeri. In caso contrario l’uguaglianza è falsa, e uno sviluppo al secondo ordine ne misura lo scarto: $e^{hA}e^{hB}$ differisce da $e^{h(A+B)}$ di $\frac{1}{2}h^2[A, B]$, a meno di termini in $h^3$. Dividendo il tempo in $n$ parti lo scarto di ciascun passo diminuisce come $1/n^2$, i passi sono $n$, e quello complessivo diminuisce come $1/n$. Si ottiene la formula che porta i nomi di Lie, che la incontrò nello studio dei gruppi, e di Hale Trotter, che nel 1959 la estese agli operatori illimitati:
 
@@ -108,7 +108,7 @@ rx(pi / (2 * sqrt(2))) q;
 | 16 | 0,499 | 0,049 | 0,077 |
 
 ```figura nome=passi
-Il percorso dello stato sulla sfera con 1, 2, 4 e 8 passi, in ambra, e quello della rotazione esatta, in verde.
+Le traiettorie in ambra, calcolate con 1, 2, 4 e 8 passi, approssimano sulla sfera la rotazione esatta tracciata in verde.
 ```
 
 L’esperimento permette di scegliere l’angolo fra i due assi e il numero dei passi.
@@ -116,7 +116,7 @@ L’esperimento permette di scegliere l’angolo fra i due assi e il numero dei 
 ```esperimento nome=passi
 ```
 
-## Il corrispettivo classico {#classico}
+## Calcolo numerico dell’esponenziale di matrice {#classico}
 
 Il calcolo numerico dell’esponenziale di una matrice presenta difficoltà che la (1) non lascia prevedere: Cleve Moler e Charles Van Loan esaminarono nel 1978 diciannove metodi, e la somma diretta della serie risultò fra i peggiori, per la ragione che il terzo esercizio illustra. Il procedimento oggi più diffuso divide la matrice per una potenza di 2, così che pochi termini bastino, e poi eleva più volte al quadrato, servendosi della seconda delle (2).
 
@@ -124,7 +124,7 @@ Per un registro di $n$ qubit la difficoltà è un’altra, giacché la matrice h
 
 L’esponenziale descrive anche le macchine probabilistiche che operano nel tempo continuo: se $Q$ è una matrice con elementi non negativi fuori dalla diagonale e colonne a somma nulla, $e^{Qt}$ è una matrice stocastica per ogni $t \geq 0$. L’assenza dell’unità immaginaria distingue questa famiglia dalla precedente. Gli autovalori di $Q$ hanno parte reale negativa o nulla, le componenti corrispondenti si smorzano, e l’evoluzione non si può invertire conservando le probabilità; quelli di $-iH$ sono immaginari, e l’inversa di $U(t)$ è $U(-t)$, un’evoluzione dello stesso genere.
 
-## Problema: L’errore di un passo {#passo_singolo}
+## Problema: Errore locale di approssimazione {#passo_singolo}
 
 Si dimostri che per un solo passo di durata $h$ l’errore è al più $\frac{1}{2}h^2\Vert [A, B]\Vert$, e che gli errori di $n$ passi al più si sommano. Se ne deduca la (9).
 
@@ -152,7 +152,7 @@ nella quale tutti i termini tranne il primo e l’ultimo si elidono. Poiché $S$
 La seconda parte vale per qualunque circuito. Se ciascuna di $n$ porte viene realizzata con un errore $\varepsilon$, l’errore complessivo non supera $n\varepsilon$: gli errori delle trasformazioni unitarie si accumulano al più in proporzione al loro numero, senza amplificarsi.
 ```
 
-## Problema: Comporre due rotazioni {#due_rotazioni}
+## Problema: Composizione di due rotazioni {#due_rotazioni}
 
 Si trovino l’asse e l’angolo della rotazione che si ottiene eseguendo prima un quarto di giro attorno a $x$ e poi un quarto di giro attorno a $z$. Si ripeta il calcolo nell’ordine inverso, e si scriva la formula generale.
 
@@ -174,7 +174,7 @@ $$\sin\frac{\gamma}{2}\,\mathbf{c} = \sin\frac{\alpha}{2}\cos\frac{\beta}{2}\,\m
 Che la composizione di due rotazioni sia una rotazione era stato stabilito da Leonhard Euler nel 1775. Le formule con gli angoli dimezzati sono di Olinde Rodrigues, che le pubblicò nel 1840, tre anni prima che William Rowan Hamilton scoprisse i quaternioni, dei quali esse contengono la regola di moltiplicazione. Le matrici $-iX$, $-iY$ e $-iZ$ soddisfano le stesse relazioni delle tre unità di Hamilton.
 ```
 
-## Problema: Una serie che inganna {#serie_inganna}
+## Problema: Cancellazione numerica nella serie esponenziale {#serie_inganna}
 
 Si calcoli $e^{-20}$ sommando la serie con numeri di sedici cifre significative, e si spieghi il risultato. Si proponga un procedimento migliore.
 

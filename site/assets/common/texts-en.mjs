@@ -1973,13 +1973,13 @@ export default {
   '{0} voci': '{0} entries',
   'Lettera {0}': 'Letter {0}',
   // lab/experiments/barrier.mjs
-  'Un elettrone contro una barriera': 'An electron against a barrier',
+  'Trasmissione attraverso una barriera di potenziale': 'An electron against a barrier',
   Trasmissione: 'Transmission',
   Riflessione: 'Reflection',
   'Densità massima': 'Greatest density',
   'Distanza 1/κ': 'Distance 1/κ',
   'Onda sulla barriera': 'Wave on the barrier',
-  'Il primo diagramma mostra la densità dello stato stazionario, con l’elettrone che proviene da sinistra, e il potenziale in ambra; la barriera è alta un elettronvolt. Il secondo mostra la trasmissione per tutte le energie fino a due elettronvolt, in scala logaritmica: ogni linea orizzontale vale un centesimo della precedente.':
+  'Per un elettrone incidente da sinistra, il primo grafico confronta la densità di probabilità dello stato stazionario con il profilo della barriera di potenziale, alta un elettronvolt e indicata in ambra. Il secondo riporta il coefficiente di trasmissione per energie fino a due elettronvolt. Sulla scala logaritmica, a ogni intervallo verso il basso corrisponde una riduzione di un fattore cento.':
     'The first diagram shows the density of the stationary state, with the electron coming from the left, and the potential in amber; the barrier is one electronvolt high. The second shows the transmission for all the energies up to two electronvolts, on a logarithmic scale: every horizontal line is a hundredth of the preceding one.',
   'La densità di probabilità e il potenziale': 'The probability density and the potential',
   'La trasmissione al variare dell’energia': 'The transmission as the energy varies',
@@ -2053,14 +2053,14 @@ export default {
     'The three-qubit code controls only the parities of the bits. A change of sign does not modify the syndrome, and alters the logical qubit without being detected.',
   'La sindrome coincide con quella di un errore singolo diverso da quello avvenuto. Il recupero applica la correzione corrispondente, e sul qubit logico rimane un’operazione {0}.':
     'The syndrome coincides with that of a single error different from the one that occurred. The recovery applies the corresponding correction, and an operation {0} remains on the logical qubit.',
-  'L’esperimento permette di scegliere un codice e di alterarne uno o più qubit. I controlli misurano parità, senza rivelare il valore del qubit logico, e la sindrome che ne risulta determina il recupero.':
+  'Scelto il codice, si possono introdurre errori su uno o più qubit. Le misure di parità forniscono la sindrome necessaria a individuare l’operazione di recupero senza rivelare il valore del qubit logico.':
     'The experiment makes it possible to choose a code and to alter one or more of its qubits. The controls measure parities, without revealing the value of the logical qubit, and the resulting syndrome determines the recovery.',
   Codice: 'Code',
   'Togli gli errori': 'Remove the errors',
   'Sono indicate in rosso le lettere che anticommutano con l’errore: un controllo dà 1 quando il loro numero è dispari. Le posizioni seguono l’indice crescente da sinistra a destra, come nelle slide.':
     'The letters that anticommute with the error are shown in red: a control gives 1 when their number is odd. The positions follow the increasing index from left to right, as in the slides.',
   // lab/experiments/congruences.mjs
-  'I cicli di una moltiplicazione': 'The cycles of a multiplication',
+  'Cicli della moltiplicazione modulare': 'The cycles of a multiplication',
   'Resti invertibili': 'Invertible remainders',
   Ordine: 'Order',
   'Classi laterali': 'Cosets',
@@ -2085,7 +2085,7 @@ export default {
   'Il vettore e la sua immagine hanno direzioni diverse. Le due rette sottili sono quelle degli autovettori.':
     'The vector and its image have different directions. The two thin lines are those of the eigenvectors.',
   'Direzione del vettore': 'Direction of the vector',
-  'La freccia blu è un vettore di lunghezza 1, quella in ambra la sua immagine. La curva riunisce le immagini di tutti i vettori della circonferenza. Si ruoti il vettore finché le due frecce non si trovino sulla stessa retta.':
+  'La freccia blu rappresenta un vettore unitario e quella in ambra la sua immagine mediante la matrice. La curva è l’immagine della circonferenza unitaria. Ruotando il vettore fino ad allineare le due frecce si individua una direzione propria.':
     'The blue arrow is a vector of length 1, the amber one its image. The curve gathers the images of all the vectors of the circle. Rotate the vector until the two arrows lie on the same line.',
   'Un vettore e la sua immagine': 'A vector and its image',
   'Primo autovettore': 'First eigenvector',
@@ -2100,7 +2100,7 @@ export default {
   Costante: 'Constant',
   Rampa: 'Ramp',
   Impulso: 'Pulse',
-  'Comporre una forma con le sinusoidi': 'Composing a form with sinusoids',
+  'Sintesi di un segnale mediante serie di Fourier': 'Composing a form with sinusoids',
   'Quadrato medio dell’errore': 'Mean square of the error',
   'Ultimo coefficiente': 'Last coefficient',
   'Massimo della somma': 'Maximum of the sum',
@@ -2159,12 +2159,12 @@ export default {
     'With four unknowns and modulus 97 the secret is found also by examining all the possibilities, and the experiment has an illustrative value only. ML-KEM applies the same principle to polynomials, with dimensions from 512 to 1024 and modulus 3329.',
   'Risultato {0}: bit {1}': 'Result {0}: bit {1}',
   // lab/experiments/mixture.mjs
-  'Una scelta a distanza': 'A choice at a distance',
+  'Misura locale e stato ridotto': 'A choice at a distance',
   'Probabilità dei due esiti': 'Probabilities of the two outcomes',
   'Lunghezza della freccia': 'Length of the arrow',
   'Entropia del primo qubit': 'Entropy of the first qubit',
   'Entropia della coppia': 'Entropy of the pair',
-  'Due qubit si trovano nello stato che contiene 00 con probabilità p e 11 con probabilità 1 − p. Il secondo viene misurato lungo una direzione a scelta. I due punti in ambra sono gli stati in cui il primo si trova dopo i due esiti, con un’area proporzionale alla probabilità; la freccia blu è la sua matrice densità.':
+  'La misura dei due qubit nella base computazionale dà 00 con probabilità p e 11 con probabilità 1 − p. Se si misura il secondo qubit lungo la direzione scelta, i punti in ambra rappresentano gli stati del primo condizionati ai due esiti. Le aree sono proporzionali alle rispettive probabilità e il vettore blu rappresenta lo stato ridotto del primo qubit.':
     'Two qubits are in the state that contains 00 with probability p and 11 with probability 1 − p. The second is measured along a direction that can be chosen. The two amber points are the states in which the first is after the two outcomes, with an area proportional to the probability; the blue arrow is its density matrix.',
   'Una sezione della sfera, con la freccia della matrice densità e la corda dei due esiti':
     'A section of the sphere, with the arrow of the density matrix and the chord of the two outcomes',
@@ -2173,7 +2173,7 @@ export default {
   'Cambiando la direzione della misura la corda ruota attorno alla punta della freccia, che resta immobile. Con p = 1 lo stato è un prodotto, e la misura sul secondo qubit è senza effetto sul primo.':
     'When the direction of the measurement is changed the chord rotates around the tip of the arrow, which remains motionless. With p = 1 the state is a product, and the measurement on the second qubit has no effect on the first.',
   // lab/experiments/noise.mjs
-  'Un sistema con equazioni errate': 'A system with wrong equations',
+  'Sistemi lineari binari in presenza di errori': 'A system with wrong equations',
   esatta: 'exact',
   '{0} incognite errate': '{0} wrong unknowns',
   'Equazioni errate': 'Wrong equations',
@@ -2188,12 +2188,12 @@ export default {
   'Con il 5% di errori l’eliminazione fallisce già in più di un terzo dei casi, mentre la ricerca riesce quasi sempre. Con duecento incognite l’eliminazione sarebbe ancora rapida e la ricerca impossibile.':
     'With 5% of errors elimination already fails in more than a third of the cases, while the search almost always succeeds. With two hundred unknowns elimination would still be rapid and the search impossible.',
   // lab/experiments/packets.mjs
-  'Un elettrone libero': 'A free electron',
+  'Dispersione del pacchetto d’onda di un elettrone libero': 'A free electron',
   Tempo: 'Time',
   'Larghezza Δx': 'Width Δx',
   'Larghezza Δp': 'Width Δp',
   Ferma: 'Stop',
-  'Il primo diagramma mostra settanta nanometri della retta, con la densità di probabilità in blu e la parte reale della funzione d’onda tratteggiata; la linea verticale segue la particella classica. Il secondo mostra la distribuzione dei numeri d’onda fra −8 e 8 per nanometro.':
+  'Nel primo grafico, esteso su settanta nanometri, la curva blu rappresenta la densità di probabilità e quella tratteggiata la parte reale della funzione d’onda. La linea verticale segue la posizione della particella classica. Il secondo grafico riporta la distribuzione dei numeri d’onda fra −8 e 8 per nanometro.':
     'The first diagram shows seventy nanometres of the line, with the probability density in blue and the real part of the wave function dashed; the vertical line follows the classical particle. The second shows the distribution of the wave numbers between −8 and 8 per nanometre.',
   'La densità di probabilità dell’elettrone': 'The probability density of the electron',
   'La distribuzione dei numeri d’onda': 'The distribution of the wave numbers',
@@ -2202,7 +2202,7 @@ export default {
   'Durante il moto la parte reale presenta oscillazioni più fitte davanti e più rade dietro: le componenti veloci hanno preceduto le altre. La distribuzione dei numeri d’onda resta identica, perché nessuna forza agisce sull’elettrone.':
     'During the motion the real part has closer oscillations in front and more widely spaced ones behind: the fast components have preceded the others. The distribution of the wave numbers remains identical, because no force acts on the electron.',
   // lab/experiments/parabola.mjs
-  'Un pacchetto nella parabola': 'A packet in the parabola',
+  'Evoluzione di un pacchetto nel potenziale armonico': 'A packet in the parabola',
   periodi: 'periods',
   'Quanti in media': 'Mean number of quanta',
   'Il primo diagramma mostra la densità di probabilità e la parabola; il punto segue la particella classica. Il secondo mostra la probabilità di trovare 0, 1, 2 e più quanti, fino a {0}. Le lunghezze sono misurate in unità di √(ħ/mω), le quantità di moto in unità di √(ħmω).':
@@ -2214,13 +2214,13 @@ export default {
   'Durante il moto la distribuzione dei quanti resta identica, perché l’energia si conserva. Con la larghezza naturale lo stato è coerente, e la distribuzione è quella di Poisson. Con una larghezza diversa e spostamento nullo compaiono soltanto i numeri pari, poiché la funzione d’onda è simmetrica.':
     'During the motion the distribution of the quanta remains identical, because the energy is conserved. With the natural width the state is coherent, and the distribution is Poisson’s. With a different width and zero displacement only the even numbers appear, since the wave function is symmetric.',
   // lab/experiments/pendulums.mjs
-  'Due pendoli quasi uguali': 'Two almost equal pendulums',
+  'Sensibilità del pendolo alle condizioni iniziali': 'Two almost equal pendulums',
   'Tempo trascorso': 'Time elapsed',
   'Distanza fra i due stati': 'Distance between the two states',
   'Distanza maggiore di 1': 'Distance greater than 1',
   mai: 'never',
   'dal tempo {0}': 'from time {0}',
-  'Due pendoli identici, smorzati e sospinti da una stessa forza periodica, partono da angoli che differiscono pochissimo. Il primo diagramma mostra i due stati, con l’angolo in orizzontale e la velocità in verticale; il secondo la distanza fra di essi al passare del tempo, su una scala in cui ogni tacca vale cento volte la precedente.':
+  'Due pendoli identici, soggetti allo stesso smorzamento e alla stessa forza periodica, partono da posizioni angolari leggermente diverse. Nel piano delle fasi l’ascissa indica l’angolo e l’ordinata la velocità angolare. Il secondo grafico riporta la distanza fra i due stati nel tempo su una scala logaritmica in cui ogni intervallo corrisponde a un fattore cento.':
     'Two identical pendulums, damped and driven by the same periodic force, start from angles that differ very slightly. The first diagram shows the two states, with the angle horizontally and the velocity vertically; the second the distance between them as time passes, on a scale in which every notch is a hundred times the previous one.',
   'Le traiettorie dei due pendoli': 'The trajectories of the two pendulums',
   'La distanza fra i due stati nel tempo': 'The distance between the two states over time',
@@ -2234,7 +2234,7 @@ export default {
   'Energia nella luce visibile': 'Energy in visible light',
   'Wien rispetto a Planck': 'Wien compared with Planck',
   'Equipartizione rispetto a Planck': 'Equipartition compared with Planck',
-  'L’energia emessa da un corpo nero a ogni lunghezza d’onda, secondo la legge di Planck, secondo quella di Wien e secondo l’equipartizione della fisica classica. La scala verticale si adatta alla temperatura, così che il massimo della curva di Planck conservi la stessa altezza.':
+  'Le tre curve confrontano lo spettro di emissione del corpo nero previsto dalla legge di Planck con quelli ricavati dalla legge di Wien e dal principio classico di equipartizione. Al variare della temperatura la scala verticale si adatta in modo da mantenere il massimo della curva di Planck alla stessa altezza.':
     'The energy emitted by a black body at every wavelength, according to Planck’s law, to Wien’s and to the equipartition of classical physics. The vertical scale adapts to the temperature, so that the maximum of Planck’s curve keeps the same height.',
   'Lo spettro previsto dalle tre leggi': 'The spectrum predicted by the three laws',
   Temperatura: 'Temperature',
@@ -2242,7 +2242,7 @@ export default {
   'La banda chiara indica la luce visibile. La curva dell’equipartizione cresce senza limite verso le lunghezze d’onda minori ed esce dal diagramma; alle maggiori si avvicina a quella di Planck, dalla quale invece la legge di Wien si allontana.':
     'The light band indicates visible light. The curve of equipartition grows without limit towards the shorter wavelengths and leaves the diagram; at the longer ones it approaches Planck’s, from which Wien’s law instead moves away.',
   // lab/experiments/ranks.mjs
-  'Un’immagine con pochi termini': 'An image with few terms',
+  'Approssimazione di un’immagine a rango ridotto': 'An image with few terms',
   'Probabilità conservata': 'Probability preserved',
   'Rango dell’immagine': 'Rank of the image',
   'Numeri da conservare': 'Numbers to be kept',
@@ -2258,12 +2258,12 @@ export default {
   'Ogni termine richiede i {0} valori di una colonna e i {1} di una riga. La rappresentazione conviene quando i termini necessari sono meno di {2}.':
     'Every term requires the {0} values of a column and the {1} of a row. The representation is convenient when the necessary terms are fewer than {2}.',
   // lab/experiments/resonance.mjs
-  'Uno spin in risonanza': 'A spin in resonance',
+  'Risonanza di uno spin in un campo magnetico': 'A spin in resonance',
   'Probabilità di 1': 'Probability of 1',
   'Massimo raggiungibile': 'Greatest attainable',
   'Velocità della rotazione': 'Speed of the rotation',
   'Angolo percorso': 'Angle travelled',
-  'Uno spin parte dal livello 0 e riceve un segnale di intensità Ω. Il primo diagramma mostra la probabilità di trovarlo nel livello 1 al trascorrere del tempo, fino a 4π/Ω; il secondo la mostra alla fine del segnale scelto, per tutte le differenze di frequenza fra −6Ω e 6Ω.':
+  'Uno spin preparato nel livello 0 è sottoposto a un impulso di intensità Ω. Il primo grafico mostra la probabilità di occupazione del livello 1 fino all’istante 4π/Ω. Il secondo riporta la stessa probabilità al termine dell’impulso per scarti di frequenza compresi fra −6Ω e 6Ω.':
     'A spin starts from level 0 and receives a signal of intensity Ω. The first diagram shows the probability of finding it in level 1 as time passes, up to 4π/Ω; the second shows it at the end of the chosen signal, for all the differences of frequency between −6Ω and 6Ω.',
   'La probabilità del livello 1 nel tempo': 'The probability of level 1 in time',
   'La probabilità del livello 1 al variare della frequenza':
@@ -2273,12 +2273,13 @@ export default {
   'Alla risonanza una durata di π/Ω rovescia lo spin, una di 2π/Ω lo riporta al livello iniziale. Allungando il segnale il massimo centrale del secondo diagramma si restringe, e la frequenza dello spin viene determinata con maggiore precisione.':
     'At resonance a duration of π/Ω reverses the spin, one of 2π/Ω brings it back to the initial level. When the signal is lengthened the central maximum of the second diagram narrows, and the frequency of the spin is determined with greater precision.',
   // lab/experiments/slits.mjs
+  'Interferenza da due fenditure': 'Double-slit interference',
   'Schermo con i singoli arrivi': 'Screen with the single arrivals',
   Arrivi: 'Arrivals',
   'Distanza fra le frange': 'Distance between the fringes',
   'Contrasto delle frange': 'Contrast of the fringes',
   'Un arrivo alla volta': 'One arrival at a time',
-  'Ogni particella lascia un segno in un solo punto, e la distribuzione prevista diventa riconoscibile dopo molti arrivi. Un rivelatore accanto alle fenditure registra il cammino percorso: quanto più i suoi due stati sono distinguibili, tanto più le frange si attenuano.':
+  'I singoli punti di arrivo delle particelle formano progressivamente la distribuzione prevista dalla teoria. Il contrasto delle frange diminuisce al crescere della distinguibilità degli stati del rivelatore che registra il passaggio attraverso le due fenditure.':
     'Every particle leaves a mark at a single point, and the expected distribution becomes recognisable after many arrivals. A detector next to the slits records the path followed: the more distinguishable its two states are, the more the fringes fade.',
   'Conteggi e distribuzione prevista': 'Counts and expected distribution',
   Azzera: 'Clear',
@@ -2289,7 +2290,7 @@ export default {
   'Il modello descrive un’onda piana osservata a grande distanza, su uno schermo a 1 metro. A 0° il rivelatore non distingue i cammini; a 90° i suoi due stati sono ortogonali, e il cammino è registrato per intero anche se nessuno legge il risultato.':
     'The model describes a plane wave observed at a great distance, on a screen at 1 metre. At 0° the detector does not distinguish the paths; at 90° its two states are orthogonal, and the path is recorded in full even if nobody reads the result.',
   // lab/experiments/steps.mjs
-  'Una rotazione a passi': 'A rotation by steps',
+  'Approssimazione di una rotazione per passi successivi': 'A rotation by steps',
   Distanza: 'Distance',
   'Limite teorico': 'Theoretical limit',
   'Probabilità di 0': 'Probability of 0',
@@ -2304,7 +2305,7 @@ export default {
   'Quando i due assi sono quasi paralleli le rotazioni quasi commutano, e un solo passo è già accurato. La distanza decresce in ogni caso come l’inverso del numero dei passi.':
     'When the two axes are almost parallel the rotations almost commute, and a single step is already accurate. The distance decreases in every case as the inverse of the number of steps.',
   // lab/experiments/wells.mjs
-  'Una particella in due buche': 'A particle in two wells',
+  'Dinamica di una particella in una doppia buca': 'A particle in two wells',
   'Distanza fra i due livelli': 'Distance between the two levels',
   'Tempo di passaggio': 'Time of passage',
   'Probabilità a destra': 'Probability on the right',
@@ -2373,65 +2374,65 @@ export default {
   Esempi: 'Examples',
   // lab/modules.mjs
   Fondamenti: 'Foundations',
-  'I fondamenti classici': 'The classical foundations',
+  'Teoria classica della computazione': 'The classical foundations',
   'Macchine, linguaggi, complessità, informazione.': 'Machines, languages, complexity, information.',
-  'La teoria classica del calcolo da cui muove quella quantistica: la macchina di Turing e i suoi limiti, i circuiti e il costo dell’irreversibilità, le classi di complessità, l’entropia e il segreto.':
+  'Il modello di Turing delimita la classe dei problemi decidibili. Lo studio dei circuiti e della complessità consente di valutare il costo del calcolo, mentre la teoria di Shannon quantifica l’informazione trasmessa.':
     'The classical theory of computation, from which the quantum one moves: the Turing machine and its limits, circuits and the cost of irreversibility, complexity classes, entropy and secrecy.',
   Origini: 'Origins',
-  'Dalla meccanica classica alla meccanica quantistica': 'From classical mechanics to quantum mechanics',
+  'Origini della meccanica quantistica': 'From classical mechanics to quantum mechanics',
   'Stato, campo, probabilità, quanti, interpretazioni.':
     'State, field, probability, quanta, interpretations.',
-  'Come la fisica classica è giunta a quella quantistica, dal 1687 al 1985: i problemi, gli esperimenti e le ipotesi di ogni passaggio, e le questioni epistemologiche che esso ha posto, alcune delle quali restano aperte.':
+  'Le controversie sulla natura della luce e sull’equilibrio termico della radiazione chiariscono l’origine dell’ipotesi dei quanti. Le fonti storiche documentano la formazione della teoria e il dibattito sulla sua interpretazione.':
     'How classical physics arrived at quantum physics, from 1687 to 1985: the problems, the experiments and the hypotheses of every passage, and the epistemological questions that it raised, some of which remain open.',
   Algebra: 'Algebra',
-  'L’algebra della teoria quantistica': 'The algebra of quantum theory',
+  'Algebra lineare e teoria dei gruppi': 'The algebra of quantum theory',
   'Numeri complessi, operatori, prodotto tensoriale, gruppi.':
     'Complex numbers, operators, tensor product, groups.',
-  'La matematica del libro, con le dimostrazioni e la storia delle idee: numeri complessi, spazi vettoriali, analisi di Fourier, teorema spettrale, prodotto tensoriale, matrici densità, gruppi e algebra lineare sui bit.':
+  'Gli spazi vettoriali complessi forniscono il linguaggio per descrivere gli stati quantistici. Le dimostrazioni del teorema spettrale e della decomposizione di Schmidt ne illustrano le applicazioni alle misure e ai sistemi composti.':
     'The mathematics of the book, with the proofs and the history of the ideas: complex numbers, vector spaces, Fourier analysis, the spectral theorem, the tensor product, density matrices, groups and linear algebra on bits.',
   Meccanica: 'Mechanics',
-  'Dalle onde ai livelli di energia': 'From waves to energy levels',
+  'Dinamica e quantizzazione dei sistemi fisici': 'From waves to energy levels',
   'Equazione di Schrödinger, barriere, livelli, spin.': 'Schrödinger’s equation, barriers, levels, spin.',
-  'Dalle onde classiche ai postulati della meccanica quantistica. Il percorso passa per l’hamiltoniana, l’equazione di Schrödinger, l’indeterminazione, l’effetto tunnel, l’oscillatore e lo spin, fino ai sistemi a due stati che realizzano un qubit.':
+  'Il confronto fra le onde classiche e le soluzioni dell’equazione di Schrödinger chiarisce l’origine dei livelli discreti di energia. Lo studio dello spin introduce il modello fisico di un qubit.':
     'From classical waves to the postulates of quantum mechanics. The course covers the Hamiltonian, Schrödinger’s equation, uncertainty, tunnelling, the oscillator and spin, leading to the two-state systems that realise a qubit.',
   Fenomeni: 'Phenomena',
-  'Dai fenomeni al qubit': 'From phenomena to the qubit',
+  'Il qubit e i fenomeni di interferenza': 'From phenomena to the qubit',
   'Onde, cammini e ambiente.': 'Waves, paths and environment.',
-  'L’interferenza fra due cammini, la definizione di qubit, l’effetto dell’ambiente sulle sovrapposizioni e i dispositivi con cui un qubit viene realizzato.':
+  'In un interferometro a due cammini la probabilità di ciascun esito dipende dalla fase relativa delle ampiezze. Il modello permette di studiare gli effetti dell’interazione di un qubit con l’ambiente.':
     'The interference between two paths, the definition of qubit, the effect of the environment on superpositions and the devices with which a qubit is realised.',
   Matematica: 'Mathematics',
-  'Gli strumenti matematici': 'The mathematical tools',
+  'Stati, operatori e misure': 'The mathematical tools',
   'Vettori, matrici, prodotto tensoriale.': 'Vectors, matrices, tensor product.',
-  'Gli strumenti di algebra lineare necessari al resto del percorso, ciascuno verificato con un programma: vettori, matrici unitarie, autovalori, osservabili e prodotto tensoriale.':
+  'La rappresentazione matriciale delle porte permette di calcolare le probabilità di misura e di confrontarle con i risultati simulati. Il prodotto tensoriale estende la descrizione ai sistemi di più qubit.':
     'The tools of linear algebra necessary for the rest of the course, each verified with a program: vectors, unitary matrices, eigenvalues, observables and the tensor product.',
   Circuiti: 'Circuits',
-  'Dal qubit al programma': 'From the qubit to the program',
+  'Circuiti quantistici e calcolo reversibile': 'From the qubit to the program',
   'Circuiti, reversibilità, Deutsch–Jozsa.': 'Circuits, reversibility, Deutsch–Jozsa.',
-  'La lettura e la scrittura di un circuito, la reversibilità richiesta a ogni calcolo quantistico e il primo problema risolto con una sola interrogazione.':
+  'Per valutare una funzione su una sovrapposizione di ingressi occorre realizzarla con porte reversibili. Gli algoritmi di Deutsch e di Deutsch–Jozsa mostrano come ricavarne una proprietà con una sola interrogazione.':
     'The reading and writing of a circuit, the reversibility required of every quantum computation and the first problem solved with a single query.',
   'Stringhe nascoste': 'Hidden strings',
-  'L’informazione nascosta in una funzione': 'Information hidden in a function',
+  'Complessità degli algoritmi a oracolo': 'Information hidden in a function',
   'Bernstein–Vazirani e Simon.': 'Bernstein–Vazirani and Simon.',
-  'La nozione di oracolo e due problemi nei quali una funzione dipende da una stringa ignota: il primo richiede una sola interrogazione, il secondo un sistema di equazioni.':
+  'Il numero di interrogazioni a un oracolo fornisce un criterio per confrontare algoritmi classici e quantistici. I problemi di Bernstein e Vazirani e di Simon illustrano due forme di vantaggio quantistico.':
     'The notion of oracle and two problems in which a function depends on an unknown string: the first requires a single query, the second a system of equations.',
   'Fourier e Shor': 'Fourier and Shor',
-  'Dalla periodicità a Shor': 'From periodicity to Shor',
+  'Trasformata di Fourier e algoritmo di Shor': 'From periodicity to Shor',
   'Trasformata di Fourier, periodo, frazioni continue, RSA.':
     'Fourier transform, period, continued fractions, RSA.',
-  'Il circuito della trasformata di Fourier, la ricerca di un periodo, le frazioni continue che lo ricavano dalla lettura e la decifrazione di un messaggio RSA, con numeri abbastanza piccoli da seguire ogni passo.':
+  'Lo studio della trasformata di Fourier quantistica e delle frazioni continue introduce gli strumenti matematici impiegati nell’algoritmo di Shor. Gli esempi numerici riguardano il caso di RSA.':
     'The circuit of the Fourier transform, the search for a period, the continued fractions that derive it from the reading and the decryption of an RSA message, with numbers small enough to follow every step.',
   'La ricerca quantistica': 'Quantum search',
   'Ricerca e amplificazione di ampiezza.': 'Search and amplitude amplification.',
-  'Una ricerca che impiega un numero di interrogazioni proporzionale alla radice quadrata delle possibilità, la sua interpretazione geometrica, la dimostrazione che il vantaggio è il massimo e l’estensione a un algoritmo qualsiasi.':
+  'L’interpretazione geometrica dell’algoritmo di Grover permette di determinare il numero di iterazioni che massimizza la probabilità di successo e di estendere il procedimento ad altri algoritmi.':
     'A search that employs a number of queries proportional to the square root of the possibilities, its geometric interpretation, the proof that the advantage is the greatest possible and the extension to any algorithm.',
   Protocolli: 'Protocols',
-  'Comunicare e proteggere': 'Communicating and protecting',
+  'Comunicazione quantistica e correzione degli errori': 'Communicating and protecting',
   'BB84, codifica superdensa, teletrasporto, codici.': 'BB84, superdense coding, teleportation, codes.',
-  'La distribuzione delle chiavi e l’impossibilità di copiare, la codifica superdensa e il teletrasporto, i codici che proteggono un’informazione quantistica dagli errori.':
+  'I protocolli di comunicazione mostrano il ruolo delle misure e dell’entanglement nella trasmissione dell’informazione. I codici quantistici permettono di rilevare e correggere errori senza misurare direttamente lo stato protetto.':
     'The distribution of keys and the impossibility of copying, dense coding and teleportation, the codes that protect quantum information from errors.',
-  'Resistere a un calcolatore quantistico': 'Resisting a quantum computer',
+  'Crittografia post-quantistica': 'Resisting a quantum computer',
   'Cifrari esposti, reticoli, equazioni con errori.': 'Exposed ciphers, lattices, equations with errors.',
-  'Gli effetti degli algoritmi quantistici sui cifrari in uso, i problemi relativi ai reticoli, sui quali si fondano i nuovi standard, e un bilancio conclusivo sulla tesi di Church–Turing.':
+  'La transizione agli standard post-quantistici richiede di distinguere gli impieghi dei diversi sistemi crittografici. Il modulo introduce le costruzioni basate sui reticoli e riprende la discussione sulla tesi di Church–Turing.':
     'The effects of quantum algorithms on the ciphers in use, the problems on lattices, on which the new standards are founded, and a concluding assessment of the Church–Turing thesis.',
   Premesse: 'Premises',
   Teoria: 'Theory',

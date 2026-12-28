@@ -1,10 +1,10 @@
 ---
 titolo: Particella libera e indeterminazione
-obiettivo: Calcolare come si allarga l’onda di una particella libera, dimostrare la relazione di indeterminazione per due grandezze qualsiasi e valutarne le conseguenze.
+obiettivo: Determinare la dispersione di un pacchetto d’onda libero e dimostrare la relazione di indeterminazione per una coppia di osservabili.
 simbolo: crescita
 fonti: E. H. Kennard, Zur Quantenmechanik einfacher Bewegungstypen, 1927 | C. G. Darwin, Free Motion in the Wave Mechanics, 1927 | H. P. Robertson, The Uncertainty Principle, 1929 | E. Wigner, On the Quantum Correction for Thermodynamic Equilibrium, 1932 | R. L. Hudson, When is the Wigner Quasi-Probability Density Non-Negative?, 1974 | H. Maassen, J. B. M. Uffink, Generalized Entropic Uncertainty Relations, 1988 | D. L. Donoho, P. B. Stark, Uncertainty Principles and Signal Recovery, 1989 | S. D. Bartlett, B. C. Sanders, S. L. Braunstein, K. Nemoto, Efficient Classical Simulation of Continuous Variable Quantum Information Processes, 2002 | O. Nairz, M. Arndt, A. Zeilinger, Experimental Verification of the Heisenberg Uncertainty Principle for Fullerene Molecules, 2002 | Halliday, Resnick, Walker, §38.7 | Haroche, Raimond, §2.1
 ---
-La settima lezione della parte storica ha distinto i significati che furono attribuiti alla relazione di Heisenberg, e ha riportato senza dimostrazione la disuguaglianza di Earle Kennard. L’articolo del 1927 in cui questa compare affrontava un problema più concreto, l’evoluzione nel tempo dell’onda di una particella libera, o soggetta a forze semplici. Nello stesso anno Charles Galton Darwin, nipote del naturalista, dedicò al moto libero una lunga memoria. Entrambi trovarono che il centro dell’onda si muove come una particella classica e che la sua larghezza aumenta senza limite.
+Nel lavoro del 1927 in cui dimostrò la disuguaglianza di indeterminazione discussa nella settima lezione storica, Earle Kennard studiò l’evoluzione di un pacchetto d’onda sia nel moto libero sia in presenza di alcune semplici leggi di forza. Nello stesso anno Charles Galton Darwin giunse per il moto libero al medesimo risultato. Mentre il centro del pacchetto segue la traiettoria della particella classica, la sua larghezza cresce nel tempo senza limite.
 
 Il calcolo viene svolto prima di enunciare il principio, e mostrerà che l’allargamento e la disuguaglianza hanno la stessa origine, e che la parte propriamente quantistica del fenomeno è diversa da quella che di solito viene sottolineata.
 
@@ -27,12 +27,12 @@ $$|\psi(x, t)|^2 = \frac{1}{\sqrt{2\pi}\,\Delta x(t)}\,e^{-(x - p_0t/m)^2/2\Delt
 Il centro si muove con velocità $p_0/m$, che è la velocità di gruppo. La larghezza cresce dapprima lentamente, e per tempi lunghi in proporzione al tempo, con velocità $\hbar/2m\sigma$, cioè $\Delta p/m$. Un’onda inizialmente più stretta si allarga più in fretta, e finisce per superare quella che all’inizio era più larga.
 
 ```figura nome=allargamento
-Due pacchetti con larghezze iniziali nel rapporto di 1 a 3 e la stessa velocità media.
+I due pacchetti si muovono con la stessa velocità media e hanno larghezze iniziali nel rapporto di 1 a 3.
 ```
 
-Gli ordini di grandezza variano enormemente con la massa. Un elettrone localizzato entro un nanometro raggiunge una larghezza maggiore di un fattore $\sqrt{2}$ in 17 femtosecondi, e dopo un picosecondo è distribuito su 58 nanometri. Per un granello di un microgrammo, localizzato entro un micrometro, lo stesso aumento richiederebbe circa seicentomila anni.
+La rapidità della dispersione dipende sensibilmente dalla massa della particella. Per un elettrone localizzato entro un nanometro, la larghezza del pacchetto aumenta di un fattore $\sqrt{2}$ in 17 femtosecondi, e dopo un picosecondo raggiunge 58 nanometri. Per un granello di un microgrammo, localizzato entro un micrometro, lo stesso aumento richiederebbe circa seicentomila anni.
 
-## Quanto vi è di classico {#classico_nuvola}
+## Confronto con una distribuzione classica nello spazio delle fasi {#classico_nuvola}
 
 La (3) si può scrivere nella forma
 
@@ -43,7 +43,7 @@ Si consideri ora una nuvola di particelle classiche, con posizioni e velocità i
 La corrispondenza si estende all’intero piano delle fasi. Eugene Wigner associò nel 1932 a ogni stato quantistico una funzione $W(x, p)$ che ha come distribuzioni marginali $|\psi(x)|^2$ e $|\hat{\psi}(p)|^2$. Per uno stato gaussiano essa è una gaussiana in due variabili, positiva, e durante il moto libero viene trasportata dal flusso classico: ogni punto si sposta orizzontalmente in proporzione alla propria quantità di moto, e l’area si conserva, come stabilisce il teorema di Liouville.
 
 ```figura nome=nuvola
-La regione del piano delle fasi occupata da un pacchetto durante il moto libero. I due segmenti sono le larghezze in posizione e in quantità di moto.
+I due segmenti misurano le dispersioni in posizione e in quantità di moto del pacchetto, del quale si segue l’evoluzione nel piano delle fasi.
 ```
 
 Le due teorie differiscono invece per l’area che uno stato può occupare. Una nuvola classica può essere ristretta a piacere, e in linea di principio ridotta a un solo punto, mentre quella quantistica ha un’area minima, dell’ordine di $\hbar$. Per stati diversi dai gaussiani, inoltre, la funzione di Wigner assume valori negativi, e nessuna nuvola di particelle la può rappresentare. Robin Hudson dimostrò nel 1974 che fra gli stati descritti da una funzione d’onda le gaussiane sono le sole eccezioni.
@@ -79,7 +79,7 @@ $$\sin\theta = \frac{\lambda}{a}.$$
 Poiché la quantità di moto è $h/\lambda$, la sua componente trasversale in quella direzione è $h/a$, e il prodotto della larghezza della fenditura per la semilarghezza del massimo centrale è $h$. Olaf Nairz, Markus Arndt e Anton Zeilinger verificarono la relazione nel 2002 con molecole di fullerene composte di settanta atomi di carbonio, che uscivano da un forno a 900 kelvin e attraversavano una fenditura regolabile: restringendola, il fascio si allargava nella proporzione prevista.
 
 ```figura nome=fenditura
-L’intensità diffratta da una fenditura larga 8, 4 e 2 lunghezze d’onda. Ogni curva è riferita al proprio massimo.
+Le curve di intensità della radiazione diffratta, normalizzate ciascuna al proprio massimo, corrispondono a fenditure larghe 8, 4 e 2 lunghezze d’onda.
 ```
 
 Per una fenditura con bordi netti lo scarto quadratico medio della quantità di moto è tuttavia infinito, perché la trasformata di una funzione con salti decresce troppo lentamente, e la (7) è soddisfatta senza fornire alcuna informazione utile. La semilarghezza del massimo centrale è una misura diversa della dispersione, più vicina a ciò che si osserva. La scelta della misura non è dunque indifferente, e ha suggerito forme alternative della relazione.
@@ -122,7 +122,7 @@ L’esperimento segue un pacchetto libero e permette di sceglierne la larghezza 
 ```esperimento nome=pacchetto
 ```
 
-## Il corrispettivo classico {#classico}
+## Simulazione degli stati gaussiani e indeterminazione discreta {#classico}
 
 Le osservazioni sulla funzione di Wigner hanno una conseguenza per il calcolo. Se tutti gli stati sono gaussiani e le hamiltoniane sono al più quadratiche nelle posizioni e nelle quantità di moto, un programma classico può estrarre i punti di una nuvola, spostarli secondo le leggi classiche e riprodurre la statistica di ogni misura dello stesso tipo. Stephen Bartlett e i suoi collaboratori dimostrarono nel 2002 che la simulazione è efficiente per qualunque numero di particelle. Si tratta dell’analogo, per le variabili continue, del teorema di Gottesman e Knill sui circuiti composti di porte H, S e CNOT. Un vantaggio di calcolo richiede quindi stati con funzione di Wigner negativa, e non può derivare dal solo allargamento dei pacchetti né dall’indeterminazione.
 
@@ -132,7 +132,7 @@ $$N_f\,N_{\hat{f}} \geq N.$$
 
 Un segnale con pochi valori diversi da zero ha perciò una trasformata estesa, e se una parte della trasformata va perduta è spesso possibile ricostruirla, perché due segnali con pochi valori differiscono per un segnale che ne ha ancora pochi. L’uguaglianza vale per le successioni periodiche uguali a zero tranne che in un punto per periodo. Di questo tipo sono gli stati che l’algoritmo di Shor produce, la cui trasformata è perciò concentrata in un numero di punti uguale al periodo.
 
-## Problema: La migliore localizzazione {#localizzazione}
+## Problema: Localizzazione ottimale di un elettrone libero {#localizzazione}
 
 Si vuole che un elettrone libero risulti localizzato nel modo migliore possibile un nanosecondo dopo la preparazione. Si determini la larghezza iniziale più conveniente e quella finale.
 
@@ -152,7 +152,7 @@ Preparare un’onda più stretta peggiora il risultato. Con $\sigma = 1$ nanomet
 La quantità $\sqrt{\hbar t/m}$ limita la precisione con cui si può prevedere la posizione di un corpo libero conoscendone una misura precedente. Nei rivelatori di onde gravitazionali, dove si confrontano posizioni di specchi pesanti decine di chilogrammi, essa costituisce un limite di cui il progetto deve tenere conto.
 ```
 
-## Problema: Perché gli atomi non collassano {#atomi}
+## Problema: Stabilità dell’atomo e indeterminazione {#atomi}
 
 Si dimostri che l’energia media di un oscillatore armonico non può essere inferiore a $\hbar\omega/2$. Si stimi poi il raggio dell’atomo di idrogeno, supponendo che un elettrone confinato entro la distanza $r$ dal nucleo abbia una quantità di moto dell’ordine di $\hbar/r$.
 
@@ -174,7 +174,7 @@ $$r = \frac{4\pi\varepsilon_0\hbar^2}{me^2} = 0{,}0529 \text{ nanometri}, \quad 
 I due valori coincidono con il raggio di Bohr e con l’energia dello stato fondamentale, ma la coincidenza numerica dipende dall’avere scelto esattamente $\hbar/r$ come scarto della quantità di moto, e soltanto l’ordine di grandezza è significativo. Il contenuto fisico è invece indipendente dalla scelta: un elettrone classico potrebbe perdere energia senza limite avvicinandosi al nucleo, mentre qui l’energia possiede un minimo, e la materia ha una dimensione determinata da $\hbar$.
 ```
 
-## Problema: Successioni con pochi elementi {#pochi}
+## Problema: Supporto di una successione e della sua trasformata discreta {#pochi}
 
 Si dimostri la (10) usando la disuguaglianza di Cauchy, e si verifichi l’uguaglianza per la successione che vale 1 nei multipli di $r$ e 0 altrove, dove $r$ è un divisore di $N$.
 

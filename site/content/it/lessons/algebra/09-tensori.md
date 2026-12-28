@@ -1,14 +1,14 @@
 ---
 titolo: Prodotto tensoriale
-obiettivo: Costruire lo spazio di un sistema composto, dimostrare la decomposizione di Schmidt e misurare quanto uno stato si discosti da un prodotto.
+obiettivo: Costruire il prodotto tensoriale di due spazi di stati e applicare la decomposizione di Schmidt allo studio dell’entanglement.
 simbolo: legami
 fonti: G. Zehfuss, Über eine gewisse Determinante, 1858 | E. Beltrami, Sulle funzioni bilineari, 1873 | C. Jordan, Mémoire sur les formes bilinéaires, 1874 | E. Schmidt, Zur Theorie der linearen und nichtlinearen Integralgleichungen, 1907 | J. von Neumann, Mathematische Grundlagen der Quantenmechanik, 1932 | E. Schrödinger, Discussion of Probability Relations between Separated Systems, 1935 | C. Eckart, G. Young, The Approximation of One Matrix by Another of Lower Rank, 1936 | H. V. Henderson, F. Pukelsheim, S. R. Searle, On the History of the Kronecker Product, 1983 | G. W. Stewart, On the Early History of the Singular Value Decomposition, 1993 | D. Loss, D. P. DiVincenzo, Quantum Computation with Quantum Dots, 1998 | R. Jozsa, N. Linden, On the Role of Entanglement in Quantum Computational Speed-Up, 2003 | G. Vidal, Efficient Classical Simulation of Slightly Entangled Quantum Computations, 2003 | J. R. Petta e altri, Coherent Manipulation of Coupled Electron Spins in Semiconductor Quantum Dots, 2005 | Lay, §§2.4, 7.4 | Zee, pp. 29, 98–99 | Wilde, §§3.5–3.8
 ---
-Due sistemi classici si descrivono con una coppia di stati, e per $n$ sistemi la descrizione è un elenco di $n$ elementi. Nella teoria quantistica la regola è diversa: gli stati di un sistema composto formano uno spazio la cui dimensione è il prodotto delle dimensioni, e in esso le coppie sono casi particolari. La costruzione algebrica precede di molto la sua applicazione alla fisica. Georg Zehfuss studiò nel 1858 i determinanti delle matrici che oggi si chiamano prodotti di Kronecker, un’attribuzione nata più tardi dalle lezioni berlinesi di Leopold Kronecker e giudicata impropria dagli storici.
+In meccanica classica lo stato di un sistema di $n$ particelle si specifica assegnando gli stati delle $n$ particelle. Nella teoria quantistica lo spazio degli stati di un sistema composto ha dimensione pari al prodotto delle dimensioni dei singoli spazi e contiene vettori che non si possono ottenere assegnando uno stato puro a ciascuna parte. Una prima applicazione della costruzione algebrica corrispondente risale al 1858, quando Georg Zehfuss studiò i determinanti delle matrici oggi dette prodotti di Kronecker. La denominazione si diffuse più tardi attraverso le lezioni berlinesi di Leopold Kronecker.
 
-Anche il risultato principale della lezione precede la meccanica quantistica. Eugenio Beltrami nel 1873 e Camille Jordan nel 1874 dimostrarono che ogni matrice si riduce a una forma diagonale scegliendo separatamente una base per le righe e una per le colonne, ed Erhard Schmidt estese il teorema alle funzioni nel 1907. John von Neumann lo applicò ai sistemi composti nel 1932, e su di esso Erwin Schrödinger fondò nel 1935 l’analisi del fenomeno al quale diede il nome di **entanglement**.
+Eugenio Beltrami nel 1873 e Camille Jordan nel 1874 dimostrarono che ogni matrice si riduce a una forma diagonale scegliendo separatamente una base per le righe e una per le colonne, ed Erhard Schmidt estese il teorema alle funzioni nel 1907. John von Neumann lo applicò ai sistemi composti nel 1932, e su di esso Erwin Schrödinger fondò nel 1935 l’analisi del fenomeno al quale diede il nome di **entanglement**.
 
-## La costruzione {#costruzione}
+## Definizione del prodotto tensoriale {#costruzione}
 
 Siano $\ket{j}$ gli elementi di una base ortonormale del primo spazio, di dimensione $m$, e $\ket{k}$ quelli del secondo, di dimensione $n$. Il **prodotto tensoriale** dei due spazi ha per base le $mn$ coppie, scritte $\ket{jk}$ o $\ket{j}\ket{k}$, e il prodotto di due vettori è
 
@@ -22,7 +22,7 @@ La costruzione non dipende dalle basi scelte: con altre due basi ortonormali si 
 
 La stessa regola vale per le distribuzioni di probabilità, e due dadi truccati in modo diverso sono descritti dal prodotto delle rispettive tabelle. La crescita esponenziale della dimensione è quindi comune ai due casi. La differenza sta nei coefficienti, che per le distribuzioni sono positivi e per gli stati possono cancellarsi.
 
-## Operatori su una parte {#operatori}
+## Operatori locali sui sottosistemi {#operatori}
 
 Se $A$ agisce sul primo sistema e $B$ sul secondo, il loro prodotto agisce su entrambi, e la composizione si esegue separatamente nelle due parti:
 
@@ -31,7 +31,7 @@ $$(A \otimes B)\ket{jk} = A\ket{j} \otimes B\ket{k}, \quad (A \otimes B)(C \otim
 Ordinando le coppie come numeri di due cifre, la matrice di $A \otimes B$ si compone di blocchi: al posto di ogni elemento $a_{ij}$ si scrive la matrice $B$ moltiplicata per $a_{ij}$.
 
 ```figura nome=blocchi
-La matrice di una porta H sul primo qubit e di una rotazione sul secondo. Le altezze sono i valori assoluti, il colore indica il segno.
+Nella matrice che descrive l’azione di H sul primo qubit e di una rotazione sul secondo, le altezze indicano il valore assoluto degli elementi e i colori ne distinguono il segno.
 ```
 
 Un’operazione sul solo primo sistema è $A \otimes I$, una sul solo secondo è $I \otimes B$, e per la (3) i loro prodotti nei due ordini coincidono. Operazioni su parti distinte commutano sempre, ed è indifferente quale si esegua per prima. Se due sistemi non interagiscono l’energia è $H_A \otimes I + I \otimes H_B$, i livelli sono le somme di quelli dei singoli sistemi, e poiché i due termini commutano la lezione 8 dà
@@ -75,7 +75,7 @@ $$\ket{\Psi} = \frac{\ket{00} + \ket{01} + \ket{10}}{\sqrt{3}}, \quad C = \frac{
 Il determinante è $-1/3$, e poiché $s_1s_2 = |\det C|$ e $s_1^2 + s_2^2 = 1$ risulta $s_{1,2}^2 = (3 \pm \sqrt{5})/6$, cioè 0,873 e 0,127. Le basi adatte si ottengono ruotando quelle di partenza di 31,7 gradi.
 
 ```figura nome=schmidt
-I coefficienti dello stato (8) mentre le due basi ruotano insieme. In ambra i valori negativi.
+Durante la rotazione simultanea delle due basi variano i coefficienti dello stato (8), fra i quali sono evidenziati in ambra quelli negativi.
 ```
 
 Il programma percorre il calcolo in senso inverso. Prepara i due termini della (7) con una rotazione e una porta CNOT, e poi ruota le basi: i termini diventano tre.
@@ -104,7 +104,7 @@ ry(arctan(2)) b;
 
 Per tre o più sistemi una decomposizione di questo genere in generale manca. Lo stato $(\ket{000} + \ket{111})/\sqrt{2}$ la possiede; quello che contiene con ampiezze uguali $\ket{001}$, $\ket{010}$ e $\ket{100}$ ne è privo, e i due rappresentano tipi diversi di entanglement.
 
-## L’approssimazione con pochi termini {#pochi_termini}
+## Approssimazione a rango ridotto {#pochi_termini}
 
 La decomposizione risolve anche un problema di approssimazione, come trovò Schmidt per le funzioni e come Carl Eckart e Gale Young dimostrarono per le matrici nel 1936. Se si vuole sostituire $C$ con una matrice che abbia soltanto $q$ termini, la scelta migliore consiste nel conservare i $q$ valori $s_k$ più grandi, e l’errore quadratico è la somma dei quadrati di quelli trascurati. L’esperimento applica il risultato a un’immagine, considerata come la matrice dei coefficienti di uno stato: le righe corrispondono al primo sistema, le colonne al secondo.
 
@@ -113,19 +113,19 @@ La decomposizione risolve anche un problema di approssimazione, come trovò Schm
 
 Un’immagine composta di bande orizzontali e verticali si riproduce con pochi termini; una diagonale ne richiede quanti sono i suoi punti. La compressione riesce quando le due parti sono poco correlate.
 
-## Il corrispettivo classico {#classico}
+## Simulazione classica e rango di Schmidt {#classico}
 
 Il medesimo principio permette di stabilire quando un calcolatore quantistico si possa simulare. Si dispongano $n$ qubit in fila, in modo che a ogni taglio della fila corrisponda una decomposizione di Schmidt, con un certo rango. Se nessun rango supera $\chi$, applicando la (7) un taglio dopo l’altro ogni ampiezza si scrive come prodotto di matrici di ordine $\chi$, una per qubit, scelta secondo il valore della cifra, e i numeri necessari sono al più $2n\chi^2$ in luogo di $2^n$.
 
 ```figura nome=catena
-Otto qubit in fila. L’altezza di ogni colonna è proporzionale al logaritmo del rango di Schmidt del taglio, indicato dal numero.
+A ogni taglio della catena di otto qubit corrisponde una colonna di altezza proporzionale al logaritmo del rango di Schmidt, il cui valore è indicato in cifre.
 ```
 
 Con 50 qubit e $\chi = 16$ bastano 25 600 numeri, mentre uno stato generico ne richiede più di un milione di miliardi. Guifré Vidal dimostrò nel 2003 che anche l’applicazione di una porta si esegue con un numero di operazioni che cresce come una potenza di $\chi$, e che un calcolo quantistico con stati puri può superare esponenzialmente quello classico soltanto se l’entanglement aumenta con le dimensioni del problema. Richard Jozsa e Noah Linden giunsero nello stesso periodo a una conclusione affine.
 
 La condizione è necessaria ma insufficiente, giacché i circuiti composti di porte H, S e CNOT producono stati con il massimo rango possibile, e per il teorema di Gottesman e Knill si simulano ugualmente, con un metodo diverso. Il rango di Schmidt misura il costo di una rappresentazione particolare, quella per prodotti di matrici, e per la simulazione in generale fornisce soltanto un limite superiore.
 
-## Problema: Riconoscere un prodotto {#riconoscere}
+## Problema: Criterio di separabilità degli stati puri {#riconoscere}
 
 Per i seguenti stati di due qubit si dica quali siano prodotti, e per ciascuno si calcolino i coefficienti di Schmidt: $\frac{1}{5}(3\ket{00} + 4\ket{11})$; $\frac{1}{5}(3\ket{00} + 4\ket{01})$; $\frac{1}{5}(2\ket{00} + 2\ket{01} + 4\ket{10} - \ket{11})$.
 
@@ -163,7 +163,7 @@ Partendo da $\ket{01}$ si trova $\cos\frac{Jt}{2\hbar}\ket{01} - i\sin\frac{Jt}{
 Daniel Loss e David DiVincenzo ne fecero nel 1998 la porta fondamentale di un calcolatore con gli spin di elettroni racchiusi in punti quantici, dove $J$ si regola abbassando la barriera fra due buche vicine. Nel 2005 un gruppo di Harvard eseguì la radice dello scambio in 180 picosecondi, un valore che corrisponde a $J = \pi\hbar/2t$, circa 5,7 microelettronvolt.
 ```
 
-## Problema: Il prodotto più vicino {#piu_vicino}
+## Problema: Massima sovrapposizione con uno stato prodotto {#piu_vicino}
 
 Si dimostri che il massimo di $|\bra{\Psi}(\ket{\phi} \otimes \ket{\chi})|^2$, al variare degli stati prodotto, è il quadrato del più grande coefficiente di Schmidt. Si calcoli il valore per lo stato (8) e per la coppia $(\ket{00} + \ket{11})/\sqrt{2}$.
 

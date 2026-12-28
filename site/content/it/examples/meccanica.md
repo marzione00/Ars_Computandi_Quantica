@@ -2,9 +2,9 @@
 titolo: Meccanica
 obiettivo: Seguire con tre programmi il moto libero su una griglia, l’effetto delle osservazioni ripetute e il segno di uno spin dopo un giro.
 ---
-## Il moto libero su quattro posizioni {#griglia}
+## Evoluzione libera su quattro posizioni {#griglia}
 
-Una particella occupa la prima di quattro posizioni disposte in cerchio, rappresentate da due qubit. Per farla evolvere in assenza di forze si passa alla base delle quantità di moto con una trasformata di Fourier, si moltiplica ogni componente per una fase proporzionale al quadrato della quantità di moto e si ritorna alle posizioni, secondo il metodo della lezione 4. Le quattro quantità di moto sono 0, 1, −2 e −1, i loro quadrati 0, 1, 4 e 1. Per un tempo che assegna al quadrato 1 una fase di un quarto di giro il quadrato 4 riceve un giro intero, e la particella si trova con uguale probabilità nel punto di partenza e in quello opposto.
+Una particella si trova inizialmente nella prima di quattro posizioni disposte lungo una circonferenza e codificate mediante due qubit. Per simularne l’evoluzione libera si passa con la trasformata di Fourier alla base delle quantità di moto, si applica a ogni componente un fattore di fase e si ritorna alla base delle posizioni, secondo il metodo della lezione 4. Alle quantità di moto 0, 1, −2 e −1 corrispondono i quadrati 0, 1, 4 e 1, ai quali sono proporzionali gli angoli di fase. Se al valore 1 corrisponde un quarto di giro, al valore 4 corrisponde un giro completo. La misura della posizione dà allora con uguale probabilità il punto di partenza e quello diametralmente opposto.
 
 ```esempio vista=interference
 // Fa evolvere una particella libera su quattro posizioni disposte in cerchio.
@@ -29,7 +29,7 @@ h r[1];
 10 1/2
 ```
 
-## Osservare tre volte {#osservare}
+## Effetto di tre misure successive {#osservare}
 
 Un segnale porta un qubit da 0 a 1 con una rotazione di mezzo giro. Se la rotazione è interrotta da tre letture a intervalli uguali, ciascuna trova ancora 0 con probabilità $\cos^2 30°$, cioè 3/4, e la probabilità che tutte diano 0 è 27/64, circa 0,42, mentre senza le letture intermedie sarebbe nulla. È l’effetto Zenone della lezione 9, con $n = 3$.
 
@@ -64,9 +64,9 @@ c[0] = measure q;
 111 9/64
 ```
 
-## Uno spin dopo un giro {#giro}
+## Lo spin dopo una rotazione di 360° {#giro}
 
-Una rotazione di 360 gradi moltiplica per −1 lo stato di uno spin. Il segno è inosservabile finché riguarda l’intero stato, e lo si rileva facendo avvenire la rotazione in uno soltanto dei due cammini di un interferometro, qui rappresentati da un altro qubit. Senza rotazione l’uscita sarebbe 0 con certezza; dopo un giro è 1, e il fascio dell’esperimento della lezione 10 si spegne. Sostituendo nel programma `2 * pi` con `4 * pi` si torna a 0.
+Una rotazione di 360 gradi moltiplica per −1 il vettore di stato di uno spin. Per rendere osservabile questo cambiamento di segno si applica la rotazione lungo uno solo dei due cammini di un interferometro, rappresentati nel circuito da un secondo qubit. La differenza di fase sposta l’uscita certa da 0 a 1, in accordo con l’estinzione del fascio nell’esperimento della lezione 10. Sostituendo `2 * pi` con `4 * pi` nel programma si ripristina l’uscita 0.
 
 ```esempio vista=interference
 // Rivela con un interferometro il segno acquistato da uno spin dopo un giro completo.

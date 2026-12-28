@@ -21,7 +21,7 @@ Due problemi sui reticoli interessano la crittografia. Il primo chiede il **vett
 Un metodo semplice per il secondo problema, dovuto a László Babai, consiste nello scrivere il punto nelle coordinate della base e nell’arrotondarle agli interi. La sua efficacia dipende dalla forma della cella: se i vettori sono corti e quasi perpendicolari l’arrotondamento conduce al punto corretto, purché il disturbo sia piccolo; se sono lunghi e quasi paralleli la cella è una striscia sottile, uno spostamento minimo ne attraversa il bordo, e il risultato è lontano.
 
 ```figura nome=reticolo
-Lo stesso reticolo descritto da due basi, e l’arrotondamento eseguito con ciascuna di esse.
+Le due rappresentazioni dello stesso reticolo permettono di confrontare i risultati dell’arrotondamento nelle rispettive basi.
 ```
 
 Una base corta può dunque svolgere la funzione di chiave segreta e una lunga quella di chiave pubblica. Chiunque è in grado di scegliere un punto e aggiungervi un disturbo; soltanto chi possiede la base corta sa eliminarlo. Il passaggio dalla prima alla seconda è elementare, perché è sufficiente combinare i vettori con una matrice intera scelta a caso, e quello inverso è il problema difficile. L’esperimento permette di modificare il disturbo e di confrontare le due basi.
@@ -51,6 +51,6 @@ nel grado $n$ dell’anello. Gli stessi autori precisano che il risultato ha car
 
 Se ne ricava che la sicurezza di un cifrario è una conoscenza provvisoria, e che sono giustificate due indicazioni ricorrenti fra gli specialisti: scegliere parametri con un margine ampio e disporre di alternative fondate su problemi diversi.
 
-## Il corrispettivo classico {#classico}
+## Ottimizzazione e complessità sui reticoli {#classico}
 
 Il rapporto fra ottimizzazione e complessità si presenta nei reticoli in tutta la sua varietà, poiché lo stesso oggetto geometrico, secondo la dimensione e la precisione richiesta, dà luogo a problemi risolubili in tempo polinomiale, a problemi NP-difficili e a problemi di difficoltà intermedia. Con dimensione fissata si ottiene la programmazione lineare intera in un numero costante di variabili, che Hendrik Lenstra dimostrò trattabile nel 1983 proprio mediante i reticoli; con dimensione variabile, la programmazione intera generale, che è NP-completa. La crittografia utilizza la zona intermedia, nella quale la difficoltà appare sufficiente a proteggere un segreto e la struttura è abbastanza ricca da consentirne l’uso a chi lo possiede.

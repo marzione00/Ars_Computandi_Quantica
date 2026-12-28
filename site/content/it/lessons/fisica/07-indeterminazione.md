@@ -4,11 +4,11 @@ obiettivo: Distinguere i significati del principio di Heisenberg e definire la c
 simbolo: onda
 fonti: W. Heisenberg, Über den anschaulichen Inhalt der quantentheoretischen Kinematik und Mechanik, 1927 | E. H. Kennard, Zur Quantenmechanik einfacher Bewegungstypen, 1927 | N. Bohr, The Quantum Postulate and the Recent Development of Atomic Theory, 1928 | H. P. Robertson, The Uncertainty Principle, 1929 | W. Heisenberg, Physics and Philosophy, 1958 | W. K. Wootters, W. H. Zurek, Complementarity in the Double-Slit Experiment, 1979 | B.-G. Englert, Fringe Visibility and Which-Way Information, 1996 | M. Ozawa, Universally Valid Reformulation of the Heisenberg Uncertainty Principle, 2003 | D. Howard, Who Invented the “Copenhagen Interpretation”?, 2004 | G. Bacciagaluppi, A. Valentini, Quantum Theory at the Crossroads, 2009 | P. Busch, P. Lahti, R. F. Werner, Proof of Heisenberg’s Error-Disturbance Relation, 2013 | J. Hilgevoord, J. Uffink, The Uncertainty Principle, Stanford Encyclopedia of Philosophy
 ---
-Nel 1927 la meccanica quantistica possedeva un formalismo quasi completo e mancava di un accordo su che cosa esso significhi per un esperimento. Era incerto, in particolare, se il termine posizione, applicato a un elettrone, conservasse il significato ordinario o ne avesse perduto una parte. Heisenberg e Bohr diedero nel corso dell’anno due risposte, legate e differenti, che la tradizione successiva ha fuso sotto il nome di interpretazione di Copenaghen. La lezione le separa, poiché la relazione di indeterminazione ha almeno tre significati, la complementarità è un’idea distinta da essa, e la formulazione che ne è rimasta nella pratica della ricerca è una disuguaglianza che si può verificare con due qubit.
+Nel 1927 il significato sperimentale di alcune grandezze della meccanica quantistica era ancora controverso. Nel caso della posizione di un elettrone, per esempio, occorreva precisare le condizioni in cui fosse possibile determinarla e le conseguenze di tale operazione sulla misura della quantità di moto. Da questo problema presero avvio le riflessioni di Heisenberg sull’indeterminazione e quelle di Bohr sulla complementarità, che la storiografia successiva ha spesso riunito sotto il nome di interpretazione di Copenaghen.
 
 ## Il microscopio di Heisenberg {#microscopio}
 
-Nell’articolo del marzo 1927 Heisenberg parte da una domanda sul significato: che cosa si deve intendere con le parole «posizione di un elettrone»? La risposta richiede di indicare gli esperimenti con cui la si misura. Per localizzare un elettrone con precisione $\Delta q$ occorre illuminarlo con luce di lunghezza d’onda dello stesso ordine, e il quanto diffuso gli trasmette una quantità di moto che, per la relazione di de Broglie, varia in modo incontrollabile di circa $h/\Delta q$. Ne segue
+Nell’articolo del marzo 1927 Heisenberg definisce il significato fisico della «posizione di un elettrone» mediante le operazioni necessarie a misurarla. Per localizzare l’elettrone con precisione $\Delta q$ occorre illuminarlo con luce di lunghezza d’onda dello stesso ordine. In base alla relazione di de Broglie, la diffusione del quanto di luce comporta allora una variazione incontrollabile della quantità di moto dell’elettrone dell’ordine di $h/\Delta q$. Ne segue
 
 $$\Delta q\, \Delta p \sim h.$$
 
@@ -16,7 +16,7 @@ Heisenberg collegò la (1) alla non commutatività delle matrici, e ne trasse un
 
 Bohr sollevò obiezioni mentre l’articolo era in corso di stampa, e Heisenberg le riconobbe in un’aggiunta alle bozze. Il ragionamento del microscopio attribuiva l’indeterminazione alla discontinuità dell’urto; Bohr osservò che un urto di entità nota si potrebbe sottrarre, e che l’ignoranza dipende dall’apertura della lente, vale a dire dal carattere ondulatorio della luce che forma l’immagine. L’esperimento ideale richiede quindi entrambe le descrizioni, quella corpuscolare e quella ondulatoria.
 
-## Tre significati di una disuguaglianza {#significati}
+## Dispersione, precisione della misura e disturbo {#significati}
 
 Nello stesso anno Earle Kennard dimostrò, a partire dal formalismo, una relazione esatta, che Howard Robertson estese nel 1929 a ogni coppia di osservabili. Per la posizione e la quantità di moto essa è
 
@@ -25,18 +25,18 @@ $$\Delta q\, \Delta p \geq \frac{h}{4\pi},$$
 dove $\Delta q$ e $\Delta p$ sono gli scarti quadratici medi. La lezione 5 di Meccanica dimostra la disuguaglianza, e il modulo 2 ne espone la forma relativa ai qubit.
 
 ```figura nome=pacchetto
-Le due distribuzioni di uno stato di minima indeterminazione. Le unità sono scelte in modo che h/2π valga 1.
+Le distribuzioni della posizione e della quantità di moto si riferiscono a uno stato di minima indeterminazione, in unità tali che h/2π valga 1.
 ```
 
-La (2) differisce dalla (1) nel significato. Nel teorema di Kennard nessuna misura disturba alcunché: si preparano molte copie dello stesso stato, su metà di esse si misura la posizione, sull’altra metà la quantità di moto, e la disuguaglianza vincola la dispersione dei due insiemi di esiti. Sotto il nome di indeterminazione vengono dunque riuniti tre enunciati diversi.
+Nel teorema di Kennard la posizione e la quantità di moto si misurano su due gruppi distinti di sistemi preparati nello stesso stato. La (2) pone quindi un limite alle dispersioni delle due distribuzioni di esiti, anche quando ciascuna misura è eseguita con precisione arbitraria. Per confrontarla con la (1) conviene distinguere i tre enunciati che nella letteratura ricorrono sotto il nome di principio di indeterminazione.
 
-| Enunciato | Che cosa afferma | Stato attuale |
+| Enunciato | Contenuto | Stato attuale |
 |---|---|---|
 | preparazione | nessuno stato ha entrambe le distribuzioni strette | teorema, dal 1927 |
 | misura congiunta e disturbo | una misura precisa dell’una altera l’altra | teoremi diversi secondo la definizione di errore e di disturbo |
 | definizione | le due grandezze non possiedono insieme valori precisi | dipende dall’interpretazione |
 
-Il secondo è quello del microscopio. Masanao Ozawa dimostrò nel 2003 che il prodotto dell’errore e del disturbo, definiti in un certo modo, può scendere sotto il limite della (2), e lo sostituì con una relazione più ampia; nel 2013 Paul Busch, Pekka Lahti e Reinhard Werner ristabilirono una disuguaglianza della forma originale adottando definizioni diverse. I due risultati sono entrambi corretti, e mostrano che l’enunciato del 1927 era incompleto, perché impiegava le parole errore e disturbo senza definirle. Il terzo enunciato eccede invece il contenuto del teorema: nella teoria di de Broglie e Bohm una particella possiede in ogni istante posizione e velocità, e la (2) resta valida come limite a ciò che se ne può conoscere.
+Il secondo enunciato, illustrato dall’esperimento del microscopio, dipende dalle definizioni di errore e di disturbo che Heisenberg aveva lasciato implicite nel 1927. Con le definizioni adottate da Masanao Ozawa nel 2003 il prodotto delle due grandezze può scendere sotto il limite della (2) e occorre una disuguaglianza più generale. Nel 2013 Paul Busch, Pekka Lahti e Reinhard Werner ottennero una disuguaglianza della forma originaria con definizioni diverse. Il terzo enunciato introduce invece un’ipotesi ulteriore, come mostra la teoria di de Broglie e Bohm, nella quale ogni particella possiede in ogni istante una posizione e una velocità determinate pur restando valida la (2).
 
 ## La complementarità {#complementarita}
 
@@ -44,11 +44,11 @@ Bohr presentò la propria concezione a Como nel settembre del 1927, in occasione
 
 Nella fisica atomica il loro uso è però soggetto a una condizione. L’interazione fra l’oggetto e l’apparecchio non si può rendere piccola a piacere né determinare separatamente, sicché il fenomeno comprende l’intera disposizione sperimentale, e le descrizioni che nella fisica classica si combinavano in una sola rappresentazione richiedono ora disposizioni che si escludono a vicenda. Bohr chiama **complementari** due descrizioni di questo genere, quando ciascuna è necessaria per esaurire le informazioni ottenibili e l’applicazione simultanea di entrambe è impossibile. A Como la coppia principale era formata dalla localizzazione nello spazio e nel tempo e dalla descrizione causale, fondata sulla conservazione dell’energia e della quantità di moto; dopo il 1935 Bohr insistette sulla posizione e sulla quantità di moto, ciascuna definita soltanto in presenza dell’apparecchio adatto.
 
-La dottrina è spesso esposta in forme che Bohr non sostenne. Egli non affermò che la coscienza dell’osservatore intervenga nei fenomeni, né parlò di riduzione del pacchetto d’onda; considerava la funzione $\psi$ uno strumento simbolico, privo di riferimento diretto. Heisenberg, al contrario, descrisse la misura come una transizione dal possibile all’attuale, e attribuì all’osservatore un ruolo maggiore. L’espressione *interpretazione di Copenaghen* comparve negli anni Cinquanta, e secondo lo storico Don Howard fu Heisenberg, in scritti del 1955 e del 1958, a presentare come una posizione unitaria ciò che era stato un insieme di opinioni divergenti. Il quinto congresso Solvay, tenuto a Bruxelles nell’ottobre del 1927 e ricordato come la vittoria di quella interpretazione, si concluse senza accordo: gli atti, studiati da Guido Bacciagaluppi e Antony Valentini, documentano tre programmi in discussione, quello di de Broglie, quello di Schrödinger e quello di Born e Heisenberg.
+Bohr non affermò che la coscienza dell’osservatore intervenga nei fenomeni, né parlò di riduzione del pacchetto d’onda; considerava la funzione $\psi$ uno strumento simbolico, privo di riferimento diretto. Heisenberg, al contrario, descrisse la misura come una transizione dal possibile all’attuale, e attribuì all’osservatore un ruolo maggiore. L’espressione *interpretazione di Copenaghen* comparve negli anni Cinquanta, e secondo lo storico Don Howard fu Heisenberg, in scritti del 1955 e del 1958, a presentare come una posizione unitaria ciò che era stato un insieme di opinioni divergenti. Il quinto congresso Solvay, tenuto a Bruxelles nell’ottobre del 1927 e ricordato come la vittoria di quella interpretazione, si concluse senza accordo: gli atti, studiati da Guido Bacciagaluppi e Antony Valentini, documentano tre programmi in discussione, quello di de Broglie, quello di Schrödinger e quello di Born e Heisenberg.
 
 ## Einstein e le due fenditure {#fenditure}
 
-A Bruxelles Einstein discusse con Bohr un esperimento ideale. Uno schermo con una fenditura, sospeso a molle, riceve un urto quando devia una particella; misurandone il rinculo si potrebbe stabilire verso quale delle due fenditure successive essa sia diretta, conservando le frange. Bohr rispose che lo schermo stesso è soggetto alla (2). Per conoscerne il rinculo con la precisione necessaria occorre ignorarne la posizione in una misura pari alla distanza fra le frange, che di conseguenza scompaiono.
+Nell’esperimento ideale discusso con Bohr a Bruxelles, Einstein propose di sospendere a molle uno schermo munito di una fenditura. Dal rinculo dello schermo al passaggio di una particella si sarebbe potuto dedurre verso quale delle due fenditure successive fosse diretta, pur conservando le frange di interferenza. Bohr osservò che, applicando la (2) allo schermo, la precisione necessaria per misurarne il rinculo comportava un’indeterminazione della sua posizione paragonabile alla distanza fra le frange, sufficiente a renderle indistinguibili.
 
 La risposta salva la coerenza della teoria, e al tempo stesso ne estende l’applicazione a un corpo macroscopico, che secondo la dottrina di Bohr andrebbe descritto in termini classici. Il confine fra oggetto e apparecchio può dunque essere spostato, e la teoria non stabilisce dove collocarlo. Heisenberg lo chiamò taglio, *Schnitt*, e su questa indeterminatezza si concentrerà la critica successiva.
 
@@ -59,7 +59,7 @@ $$D^2 + V^2 \leq 1,$$
 con il segno di uguaglianza quando il secondo sistema si trova in uno stato puro.
 
 ```figura nome=dualita
-Il contrasto delle frange e la distinguibilità dei cammini per tre tracce di diversa nettezza.
+Le tre diverse registrazioni del cammino permettono di confrontare la distinguibilità dei percorsi con il contrasto delle frange.
 ```
 
 William Wootters e Wojciech Zurek ne diedero nel 1979 una prima versione quantitativa, e Daniel Greenberger e Allaine Yasin ottennero nel 1988 una disuguaglianza affine, che riguarda la possibilità di prevedere il cammino senza alcuna traccia; la forma (3) fu ottenuta nel 1995 da Gregg Jaeger, Abner Shimony e Lev Vaidman, e nel 1996 da Berthold-Georg Englert. Mentre il principio originario ammetteva soltanto i due casi estremi, la disuguaglianza comprende anche quelli intermedi.
@@ -91,15 +91,15 @@ c = measure q;
 
 Senza traccia l’esito sarebbe sempre 0, con una traccia perfetta i due esiti sarebbero equiprobabili. La differenza fra le due probabilità è $V = 3/5$, e nessuno ha letto il qubit `m`. A distruggere le frange è sufficiente che la traccia esista, e la conoscenza da parte di un osservatore non svolge alcun ruolo.
 
-## Il corrispettivo classico {#classico}
+## Il limite di risoluzione in tempo e frequenza {#classico}
 
 La disuguaglianza (2) ha un antecedente nella teoria dei segnali. Un suono di durata $\Delta t$ occupa una banda di frequenze di larghezza almeno $1/(4\pi\Delta t)$, e nessuna registrazione breve possiede un’altezza precisa. La matematica è la stessa, quella della trasformata di Fourier, e la quantità di moto è legata alla frequenza spaziale dalla relazione $p = h/\lambda$. Il contenuto fisico è però differente, giacché l’ampiezza di un segnale classico si può misurare per intero in una sola registrazione, e la larghezza della banda ne descrive la forma, mentre per una particella ogni misura fornisce un solo punto della distribuzione, e la misura successiva sulla stessa particella parte da uno stato mutato. L’indeterminazione quantistica risulta dall’unione della relazione di Fourier con la regola di Born.
 
 L’informazione classica si può leggere e copiare senza alterarla, e nessun principio impedisce a chi intercetta un messaggio di farlo senza lasciare traccia. Il protocollo BB84, esposto nel modulo 7, converte la complementarità in uno strumento: un bit scritto nella base $\{\ket{0}, \ket{1}\}$ oppure nella base $\{\ket{+}, \ket{-}\}$ non può essere letto da chi ignori la base senza produrre errori nell’altra. La limitazione enunciata nel 1927 acquistò così, quasi sessant’anni più tardi, la funzione di una garanzia. Il cifrario perfetto di Shannon richiedeva una chiave segreta distribuita in anticipo, e la fisica quantistica offre un modo per verificare che la distribuzione sia rimasta segreta.
 
-## Domanda: Il disturbo e la definizione {#disturbo}
+## Domanda: Disturbo della misura e indeterminazione dello stato {#disturbo}
 
-Un testo divulgativo spiega il principio di indeterminazione affermando che osservare una particella significa urtarla. Si indichi che cosa la spiegazione coglie e che cosa omette.
+Secondo una diffusa spiegazione del principio di indeterminazione, l’osservazione della particella ne perturberebbe il moto. Se ne valuti la pertinenza rispetto all’esperimento del microscopio e alla disuguaglianza di Kennard.
 
 ```risposta
 La spiegazione riproduce il ragionamento originale di Heisenberg, e riguarda il secondo dei tre enunciati. Essa è tuttavia incompleta per due motivi, il primo dei quali è che un urto di entità conosciuta si potrebbe correggere con il calcolo, cosicché occorre spiegare perché esso sia incontrollabile, e la spiegazione rimanda al carattere ondulatorio della luce impiegata.
@@ -109,7 +109,7 @@ Il secondo motivo, più importante, è l’idea implicita che prima dell’urto 
 Il programma della lezione offre un terzo argomento: la traccia registrata nel qubit `m` cancella in parte le frange senza alcuno scambio di quantità di moto.
 ```
 
-## Domanda: Concetti classici {#concetti}
+## Domanda: Il ruolo dei concetti classici nella teoria di Bohr {#concetti}
 
 Bohr riteneva necessario descrivere gli apparecchi in termini classici. Si dica se l’esistenza di calcolatori quantistici, che comprendono centinaia di qubit controllati, confuti la sua tesi.
 
@@ -121,7 +121,7 @@ La tesi riguarda però la comunicazione dei risultati, e sotto questo aspetto il
 Resta senza risposta la domanda su quale condizione fisica renda un sistema adatto a fungere da apparecchio. La tesi indica dove il linguaggio classico è necessario, e non spiega perché in quel punto esso sia applicabile.
 ```
 
-## Domanda: Una bandiera comune {#bandiera}
+## Domanda: La pluralità delle posizioni della scuola di Copenaghen {#bandiera}
 
 Si spieghi quale differenza produca, nella valutazione di una critica alla interpretazione di Copenaghen, sapere che l’espressione risale agli anni Cinquanta.
 

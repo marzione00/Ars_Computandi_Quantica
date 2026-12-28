@@ -4,14 +4,14 @@ obiettivo: Descrivere un calcolo mediante porte logiche e valutarne il costo fis
 simbolo: reversibile
 fonti: H. M. Sheffer, A Set of Five Independent Postulates for Boolean Algebras, 1913 | C. E. Shannon, A Symbolic Analysis of Relay and Switching Circuits, 1938 | R. Landauer, Irreversibility and Heat Generation in the Computing Process, 1961 | C. H. Bennett, Logical Reversibility of Computation, 1973 | T. Toffoli, Reversible Computing, 1980
 ---
-Accanto alla macchina di Turing esiste una seconda descrizione del calcolo, più vicina ai dispositivi e adottata dal calcolo quantistico come proprio modello principale. Essa trae origine dalla tesi di master che Claude Shannon presentò nel 1937 e pubblicò l’anno seguente, nella quale l’algebra della logica elaborata da George Boole a metà dell’Ottocento veniva applicata alle reti di interruttori: a ogni circuito corrisponde una formula, e la semplificazione della seconda equivale a un risparmio di componenti nel primo.
+Nella tesi presentata nel 1937 e pubblicata l’anno successivo, Claude Shannon applicò alle reti di interruttori l’algebra della logica elaborata da George Boole a metà dell’Ottocento. La corrispondenza fra lo stato di un interruttore e il valore di verità di una proposizione consentiva di descrivere il funzionamento di una rete mediante una formula e, in molti casi, di ridurre il numero dei componenti semplificando l’espressione algebrica. Il modello di calcolo a circuiti che ne deriva è oggi il più usato anche per descrivere gli algoritmi quantistici.
 
 ## Porte e circuiti {#porte}
 
 Un **circuito booleano** è una rete priva di cicli, composta da porte che ricevono uno o due bit e ne restituiscono uno. Con le porte AND, OR e NOT si realizza qualunque funzione $f$ da $n$ bit a un bit, poiché basta costruire, per ogni ingresso $x$ su cui $f(x) = 1$, un prodotto di negazioni e di variabili che valga 1 soltanto in $x$, e unire i risultati con porte OR. Si dice per questo che il loro insieme è **universale**; Henry Sheffer aveva mostrato già nel 1913 che una sola operazione è sufficiente, e questa può essere tanto la NOR, la negazione dell’OR, quanto la NAND, la negazione dell’AND. Charles Sanders Peirce era giunto alla stessa conclusione nel 1880, in uno scritto pubblicato soltanto nel 1933.
 
 ```figura nome=sommatore
-Il semisommatore. Due porte sono sufficienti a sommare due cifre binarie: l’XOR ne calcola la cifra delle unità, l’AND il riporto.
+Nel semisommatore la porta XOR calcola la cifra delle unità della somma di due bit e la porta AND ne determina il riporto.
 ```
 
 La costruzione generale impiega un numero di porte che può crescere esponenzialmente con $n$, e un argomento di Shannon mostra che per la maggior parte delle funzioni non esiste alternativa. Le funzioni da $n$ bit a uno sono infatti
@@ -31,10 +31,10 @@ $$Q \geq k T \ln 2,$$
 dove $k$ è la costante di Boltzmann e $T$ la temperatura assoluta. A 300 kelvin il limite vale circa $2{,}9 \cdot 10^{-21}$ joule, una quantità di alcuni ordini di grandezza inferiore a quella dissipata dai dispositivi attuali, che un esperimento del 2012 ha potuto avvicinare con una singola particella.
 
 ```figura nome=cancellazione
-La cancellazione di un bit rappresentato dalla posizione di una particella. Il pistone porta entrambi i valori iniziali nello stesso stato finale, e il lavoro compiuto viene ceduto all’ambiente.
+Per cancellare il bit codificato nella posizione della particella, il pistone la porta nello stesso stato finale da entrambe le posizioni iniziali, dissipando energia nell’ambiente.
 ```
 
-## Calcolare senza cancellare {#reversibile}
+## Il principio del calcolo reversibile {#reversibile}
 
 Il principio di Landauer pone un limite alla sola cancellazione, e ci si può chiedere se questa sia indispensabile. Charles Bennett dimostrò nel 1973 che non lo è: ogni macchina di Turing può essere trasformata in una macchina reversibile, che conserva traccia dei passi compiuti, copia il risultato e percorre poi il calcolo a ritroso, restituendo al nastro ausiliario il valore iniziale. Tommaso Toffoli individuò in seguito una porta reversibile universale, che nega il terzo bit quando i primi due valgono 1:
 

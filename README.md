@@ -1,33 +1,33 @@
-# Ars Computandi Quantica 1.9.5
+# Ars Computandi Quantica 1.9.6
 
 **Sito: <https://marzione00.github.io/Ars_Computandi_Quantica/>** · **In English: <https://marzione00.github.io/Ars_Computandi_Quantica/en/>**
 
-Libro online sul calcolo quantistico e sulla crittografia post-quantum, con un laboratorio nel browser, su computer, tablet e telefono. Chi lo usa scrive un circuito in OpenQASM 3 e lo segue una porta alla volta: ampiezze, interferenza, sfere di Bloch, matrici, legami fra i qubit. I calcoli avvengono sul dispositivo, senza account e senza installazioni. Il sito è in italiano e in inglese: pagine, lezioni, programmi e commenti.
+*Ars Computandi Quantica* è un volume di calcolo quantistico e crittografia post-quantistica corredato da un laboratorio interattivo. I circuiti descritti in OpenQASM 3 si possono eseguire porta per porta, seguendo l’evoluzione delle ampiezze e delle correlazioni fra qubit. Le lezioni e il laboratorio sono disponibili in italiano e in inglese. La simulazione avviene nel browser su computer, tablet e telefono, senza registrazione né installazione.
 
-*Ars Computandi Quantica is an online book on quantum computing and post-quantum cryptography, with a laboratory in the browser. The whole site is available in Italian and in English: pages, lessons, programs and comments. The documents of the project are in Italian.*
+*Ars Computandi Quantica is a textbook on quantum computing and post-quantum cryptography with an interactive laboratory. The book and laboratory are available in Italian and English. Project documentation is in Italian.*
 
 | Modulo | Argomenti |
 |---|---|
-| 0. I fondamenti classici | macchina di Turing, automi, circuiti booleani, complessità, informazione |
-| Origini. Dalla meccanica classica alla meccanica quantistica | stato, campo, probabilità, quanti, indeterminazione, interpretazioni |
-| Algebra. L’algebra della teoria quantistica | numeri complessi, basi, Fourier, teorema spettrale, prodotto tensoriale, matrici densità, gruppi, bit |
-| Meccanica. Dalle onde ai livelli di energia | hamiltoniana, equazione di Schrödinger, effetto tunnel, oscillatore, postulati, spin |
-| 1. Dai fenomeni al qubit | ampiezze, sfera di Bloch, realizzazione fisica dei qubit, decoerenza |
-| 2. Gli strumenti matematici | vettori, matrici unitarie, osservabili, misura, entanglement |
-| 3. Dal qubit al programma | circuiti, calcolo reversibile, Deutsch–Jozsa |
-| 4. L’informazione nascosta in una funzione | oracoli, Bernstein–Vazirani, Simon |
-| 5. Dalla periodicità a Shor | trasformata di Fourier, periodo, frazioni continue, RSA |
+| 0. Teoria classica della computazione | macchina di Turing, automi, circuiti booleani, complessità, informazione |
+| O. Origini della meccanica quantistica | stato, campo, probabilità, quanti, indeterminazione, interpretazioni |
+| A. Algebra lineare e teoria dei gruppi | numeri complessi, basi, Fourier, teorema spettrale, prodotto tensoriale, matrici densità, gruppi, bit |
+| M. Dinamica e quantizzazione dei sistemi fisici | hamiltoniana, equazione di Schrödinger, effetto tunnel, oscillatore, postulati, spin |
+| 1. Il qubit e i fenomeni di interferenza | ampiezze, sfera di Bloch, realizzazione fisica dei qubit, decoerenza |
+| 2. Stati, operatori e misure | vettori, matrici unitarie, osservabili, misura, entanglement |
+| 3. Circuiti quantistici e calcolo reversibile | circuiti, calcolo reversibile, Deutsch–Jozsa |
+| 4. Complessità degli algoritmi a oracolo | oracoli, Bernstein–Vazirani, Simon |
+| 5. Trasformata di Fourier e algoritmo di Shor | trasformata di Fourier, periodo, frazioni continue, RSA |
 | 6. La ricerca quantistica | Grover, amplificazione di ampiezza |
-| 7. Comunicare e proteggere | BB84, codifica superdensa, teletrasporto, codici di correzione |
-| 8. Resistere a un calcolatore quantistico | effetto di Shor e di Grover sui cifrari, reticoli, equazioni con errori, tesi di Church–Turing |
+| 7. Comunicazione quantistica e correzione degli errori | BB84, codifica superdensa, teletrasporto, codici di correzione |
+| 8. Crittografia post-quantistica | effetto di Shor e di Grover sui cifrari, reticoli, equazioni con errori, tesi di Church–Turing |
 
-- **Lezioni.** 68 lezioni in nove moduli e tre parti introduttive, con 35 esercizi e 29 esempi, ai quali si aggiungono 66 esercizi teorici con lo svolgimento completo. Ogni programma ha una spiegazione iniziale e un commento per ogni istruzione.
-- **Glossario e indici.** 141 voci illustrate, con figure animate e circuiti, l’indice analitico e l’indice dei nomi.
-- **Figure animate.** Scene isometriche che mostrano come funziona ciò di cui la lezione parla, dalla macchina di Turing all’interferenza delle ampiezze, un momento alla volta.
-- **Al rallentatore.** Qualunque circuito, anche scritto da chi usa il sito, si segue un passo alla volta, con una frase che dice che cosa è cambiato. Dopo una misura si può seguire anche l’altro esito.
-- **Esperimenti.** Diciannove, fra cui due fenditure con un rivelatore, un elettrone contro una barriera, uno spin in risonanza, gli autovettori di una matrice, BB84 con un intercettatore, un reticolo e la cifratura con errori.
+Il volume comprende 68 lezioni in nove moduli e tre parti introduttive, con 35 esercizi e 29 esempi, ai quali si aggiungono 66 esercizi teorici con svolgimento completo. Il glossario raccoglie 141 voci illustrate ed è affiancato dall’indice analitico e dall’indice dei nomi.
 
-I moduli da 1 a 7 seguono le slide del corso «Quantum e post-quantum computing» dell’Università degli Studi di Milano, di Marzio De Corato e Danilo Bruschi. I fondamenti classici, le parti Origini, Algebra e Meccanica, il teletrasporto e il modulo 8 sono aggiunte di questo sito.
+Le figure animate permettono di esaminare le fasi di un procedimento, dalla lettura del nastro della macchina di Turing alla formazione delle frange di interferenza. Nel laboratorio il comando **Al rallentatore** mostra l’effetto di ciascuna porta anche nei circuiti scritti dal lettore. Dopo una misura si può confrontare l’evoluzione del sistema nei due rami del calcolo.
+
+I 19 esperimenti interattivi comprendono la diffrazione da due fenditure con un rivelatore, il passaggio di un elettrone attraverso una barriera, la risonanza di uno spin e lo studio degli autovettori di una matrice.
+
+I moduli da 1 a 7 seguono le dispense del corso «Quantum e post-quantum computing» di Marzio De Corato e Danilo Bruschi, Università degli Studi di Milano. Il volume integra il programma del corso con i moduli 0 e 8, le parti dedicate alle origini della teoria, all’algebra e alla meccanica e la lezione sul teletrasporto.
 
 ## Struttura
 
@@ -38,7 +38,7 @@ I moduli da 1 a 7 seguono le slide del corso «Quantum e post-quantum computing�
 | [`tests/`](tests) | prove automatiche |
 | [`tools/`](tools) | comandi per controllare e aggiornare |
 
-[Il linguaggio](docs/laboratorio/linguaggio.md) · [Che cosa calcola il laboratorio](docs/laboratorio/calcoli.md) · [Struttura del codice](docs/struttura.md) · [Guida allo sviluppo](docs/sviluppo.md) · [Pubblicazione e controlli](docs/pubblicazione.md) · [Scrivere le lezioni](docs/scrivere-le-lezioni.md) · [Cronologia](docs/cronologia.md) · [Collaudo](docs/collaudo/rapporto.md)
+[Il linguaggio](docs/laboratorio/linguaggio.md) · [Modello di simulazione e limiti del laboratorio](docs/laboratorio/calcoli.md) · [Struttura del codice](docs/struttura.md) · [Guida allo sviluppo](docs/sviluppo.md) · [Pubblicazione e controlli](docs/pubblicazione.md) · [Scrivere le lezioni](docs/scrivere-le-lezioni.md) · [Cronologia](docs/cronologia.md) · [Collaudo](docs/collaudo/rapporto.md)
 
 Per provarlo sul proprio computer:
 

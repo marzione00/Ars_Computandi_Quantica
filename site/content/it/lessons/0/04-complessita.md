@@ -1,12 +1,12 @@
 ---
 titolo: La complessità del calcolo
-obiettivo: Distinguere i problemi trattabili da quelli per i quali si conoscono soltanto procedimenti di costo proibitivo.
+obiettivo: Confrontare il costo della ricerca di una soluzione con quello della sua verifica e definire le classi P e NP.
 simbolo: crescita
 fonti: J. Hartmanis, R. E. Stearns, On the Computational Complexity of Algorithms, 1965 | J. Edmonds, Paths, Trees, and Flowers, 1965 | S. A. Cook, The Complexity of Theorem-Proving Procedures, 1971 | R. M. Karp, Reducibility Among Combinatorial Problems, 1972 | J. Gill, Computational Complexity of Probabilistic Turing Machines, 1977
 ---
-Un problema risolubile in linea di principio può essere inaccessibile in pratica. Kurt Gödel ne aveva colto le implicazioni già nel 1956, quando in una lettera a John von Neumann domandò quanto rapidamente crescesse il numero dei passi necessari a trovare la dimostrazione di una formula al crescere della sua lunghezza, osservando che una risposta favorevole avrebbe permesso di affidare a una macchina il lavoro del matematico. La lettera rimase sconosciuta per decenni, e la teoria che ne avrebbe reso precisa la domanda si sviluppò indipendentemente nel decennio successivo.
+In una lettera del 1956 a John von Neumann, Kurt Gödel pose il problema del tempo necessario a stabilire se una formula ammetta una dimostrazione entro un limite assegnato di lunghezza. L’interesse della domanda risiedeva nella dipendenza del tempo di calcolo da quel limite, poiché una crescita sufficientemente lenta avrebbe permesso di affidare a una macchina una parte del lavoro del matematico. La lettera rimase sconosciuta per decenni e la teoria della complessità computazionale si sviluppò per via indipendente negli anni Sessanta.
 
-## Il tempo come misura {#tempo}
+## Il tempo di esecuzione e la dimensione dell’ingresso {#tempo}
 
 Nel 1965 Juris Hartmanis e Richard Stearns proposero di classificare i problemi in base al numero $T(n)$ dei passi che una macchina di Turing compie, nel caso peggiore, su ingressi di lunghezza $n$, e dimostrarono che un tempo sufficientemente maggiore permette di risolvere un numero maggiore di problemi. Poiché il valore esatto di $T(n)$ dipende dal modello di macchina, interessa il suo andamento, che si esprime trascurando i fattori costanti: si scrive $T(n) = O(g(n))$ quando esistono due costanti $c$ e $n_0$ tali che
 
@@ -15,10 +15,10 @@ $$T(n) \leq c\,g(n) \quad \text{per ogni}\; n \geq n_0.$$
 Alan Cobham e Jack Edmonds indicarono la soglia che si sarebbe imposta: un problema è considerato trattabile quando ammette un algoritmo di costo polinomiale, $O(n^k)$ per qualche $k$ fisso. Un polinomio di grado elevato è proibitivo quanto un esponenziale, e il criterio è perciò in parte convenzionale, ma lo giustificano due proprietà della classe **P** che ne risulta: l’indipendenza dal modello di macchina e la stabilità rispetto alla composizione degli algoritmi.
 
 ```figura nome=crescita
-Tre leggi di crescita, disegnate in proporzione. Fino a ingressi molto piccoli le differenze sono modeste, poi l’andamento esponenziale supera ogni altro.
+Le tre curve, tracciate nella stessa scala, mostrano come al crescere della dimensione dell’ingresso il costo esponenziale superi progressivamente gli altri due.
 ```
 
-## Trovare e verificare {#np}
+## Ricerca e verifica delle soluzioni {#np}
 
 Per molti problemi di grande interesse si conoscono soltanto algoritmi di costo esponenziale, benché una soluzione, una volta proposta, si possa controllare rapidamente. La **soddisfacibilità** ne è il modello: data una formula booleana, stabilire se esista un’assegnazione delle variabili che la renda vera. Le assegnazioni sono $2^n$, ma il controllo di una sola richiede la semplice valutazione della formula. La classe **NP** raccoglie i problemi di decisione che possiedono questa proprietà: un linguaggio $L$ vi appartiene se esiste un algoritmo polinomiale $V$ tale che
 
@@ -29,12 +29,12 @@ dove la stringa $w$, detta certificato, ha lunghezza polinomiale. Ogni problema 
 Nel 1971 Stephen Cook dimostrò che la soddisfacibilità è rappresentativa dell’intera classe: ogni problema di NP si può trasformare in tempo polinomiale in un problema di soddisfacibilità, sicché un algoritmo efficiente per questo solo problema ne fornirebbe uno per tutti gli altri. Problemi con tale proprietà si dicono **NP-completi**. Leonid Levin giunse a un risultato analogo in Unione Sovietica, e nel 1972 Richard Karp mostrò che sono NP-completi ventuno problemi classici della combinatoria e dell’ottimizzazione, studiati fino ad allora separatamente e risultati equivalenti, a meno di una trasformazione polinomiale.
 
 ```figura nome=classi
-Le classi P, NP, PSPACE ed EXP. L’ultima contiene certamente problemi estranei alla prima, ma non si sa quale delle tre inclusioni sia propria.
+Poiché EXP contiene problemi che non appartengono a P, almeno una delle tre inclusioni fra P, NP, PSPACE ed EXP è propria, anche se non si è ancora stabilito quale.
 ```
 
 La posizione del calcolo quantistico rispetto a queste classi è conosciuta soltanto in parte. La fattorizzazione degli interi, che l’algoritmo di Shor esegue in tempo polinomiale, appartiene a NP, ma vi sono buone ragioni per ritenere che non sia NP-completa; per i problemi NP-completi non si conosce alcun algoritmo quantistico efficiente, e l’algoritmo di Grover offre un miglioramento soltanto quadratico rispetto all’esame di tutti i certificati.
 
-## Il caso come risorsa {#caso}
+## Algoritmi probabilistici {#caso}
 
 Negli anni Settanta si scoprì che un algoritmo può trarre vantaggio da scelte casuali. Robert Solovay e Volker Strassen, e indipendentemente Michael Rabin, trovarono procedimenti che stabiliscono se un numero sia primo con una probabilità di errore piccola a piacere, in un’epoca in cui nessun algoritmo deterministico polinomiale era noto; uno fu trovato soltanto nel 2002. John Gill diede alla nozione una forma generale, definendo la classe BPP dei problemi risolubili in tempo polinomiale con probabilità di errore non superiore a 1/3.
 

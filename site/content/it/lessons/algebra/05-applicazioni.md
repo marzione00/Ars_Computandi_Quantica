@@ -1,10 +1,10 @@
 ---
 titolo: Applicazioni lineari e commutatori
-obiettivo: Descrivere una trasformazione lineare con una matrice, distinguere ciò che dipende dalla base da ciò che ne è indipendente e misurare quanto conti l’ordine di due operazioni.
+obiettivo: Rappresentare un operatore lineare in basi diverse, individuarne gli invarianti e caratterizzare la dipendenza di un prodotto dall’ordine dei fattori.
 simbolo: circuito
 fonti: J. J. Sylvester, Additions to the Articles «On a New Class of Theorems», 1850 | A. Cayley, A Memoir on the Theory of Matrices, 1858 | M. Born, P. Jordan, Zur Quantenmechanik, 1925 | A. Wintner, The Unboundedness of Quantum-Mechanical Matrices, 1947 | H. Wielandt, Über die Unbeschränktheit der Operatoren der Quantenmechanik, 1949 | V. Strassen, Gaussian Elimination is Not Optimal, 1969 | N. J. Higham, Cayley, Sylvester, and Early Matrix Theory, 2008 | M. Shapiro, N. Preguiça, C. Baquero, M. Zawirski, Conflict-free Replicated Data Types, 2011 | Lay, §§1.8, 1.9, 2.1–2.4, 3.1–3.3, 5.4 | Zee, pp. 9–19, 25
 ---
-Il termine matrice fu introdotto da James Joseph Sylvester nel 1850 per indicare una tabella dalla quale si ricavano determinanti. Otto anni più tardi Arthur Cayley, che con Sylvester condivideva la professione legale e gli interessi matematici, trattò le tabelle come quantità autonome, da sommare e da moltiplicare, e ne ricavò la regola del prodotto dalla composizione di due sostituzioni lineari. Fin dalle prime pagine della memoria egli avvertì che due matrici, in generale, non si possono scambiare, circostanza che per molti decenni apparve una particolarità del calcolo. Nel 1925 essa assunse un’importanza primaria in una teoria fisica, quando Max Born riconobbe nelle regole di Werner Heisenberg il prodotto di matrici, e nella dipendenza dall’ordine la condizione che sostituiva quelle di Bohr.
+Nel 1850 James Joseph Sylvester introdusse il termine *matrice* per indicare una tabella dalla quale si ricavano determinanti. Otto anni più tardi Arthur Cayley definì la somma e il prodotto di matrici, deducendo la regola di moltiplicazione dalla composizione di due sostituzioni lineari. Già nelle prime pagine della sua memoria Cayley osservava che il prodotto dipende in generale dall’ordine dei fattori. Il significato fisico della mancata commutatività emerse nel 1925, quando Max Born riconobbe nelle regole di Werner Heisenberg il prodotto matriciale e ricondusse a una relazione di commutazione la nuova condizione di quantizzazione.
 
 La lezione espone la corrispondenza fra trasformazioni e matrici, e giunge al commutatore, la grandezza che misura la differenza fra i due ordini. Se ne trarrà, alla fine, che la relazione fra posizione e quantità di moto non può essere realizzata con matrici finite, e che occorre passare agli spazi di funzioni della lezione successiva.
 
@@ -37,7 +37,7 @@ La regola del prodotto riga per colonna è dunque una conseguenza della composiz
 Il prodotto è associativo, mentre lo scambio dei fattori conduce di solito a un risultato diverso. Una rotazione di un quarto di giro seguita da un allungamento in direzione orizzontale produce una figura alta e larga in proporzioni differenti da quelle che si ottengono allungando prima e ruotando poi.
 
 ```figura nome=successione
-Una rotazione di 90° e un allungamento orizzontale nel rapporto 1,8, applicati allo stesso triangolo nei due ordini.
+L’immagine del triangolo dipende dall’ordine in cui si eseguono la rotazione di 90° e la dilatazione orizzontale di fattore 1,8.
 ```
 
 ## Il determinante {#determinante}
@@ -49,12 +49,12 @@ $$\det\pmatrix{a & b \\ c & d} = ad - bc.$$
 Poiché ogni figura si può suddividere in quadrati piccoli a piacere, tutte le aree vengono moltiplicate per lo stesso fattore. Ne segue che $\det(BA) = \det B\,\det A$, proprietà che si estende a matrici di ordine qualsiasi, dove il determinante esprime il rapporto fra i volumi; la definizione generale e la dimostrazione si trovano in Lay, §§3.1–3.3.
 
 ```figura nome=determinante
-Il quadrato unitario e la sua immagine per tre matrici. L’area dell’immagine è il determinante.
+Per ciascuna delle tre matrici l’area dell’immagine del quadrato unitario è pari al valore assoluto del determinante.
 ```
 
 Quando il determinante si annulla l’immagine si riduce a un segmento, vettori diversi hanno la stessa immagine, e la trasformazione non si può invertire; nel caso contrario l’inversa esiste, ed è essa stessa lineare. La condizione $\det(A - \lambda I) = 0$, sulla quale si fonda la lezione 7, esprime perciò il fatto che $A - \lambda I$ annulla qualche vettore diverso da zero.
 
-## Ciò che dipende dalla base {#base}
+## Cambiamenti di base e invarianti {#base}
 
 Una stessa trasformazione è rappresentata da matrici diverse in basi diverse. Se $B$ è la matrice che ha per colonne i vettori della nuova base, le coordinate vecchie si ottengono dalle nuove moltiplicando per $B$, e la trasformazione diventa
 
@@ -99,7 +99,7 @@ Confrontando queste relazioni con quelle ricavate nella lezione 1 di Meccanica p
 Con le porte Z e H l’effetto dell’ordine si può riconoscere geometricamente, perché entrambe sono riflessioni: la prima lascia invariata la direzione di $\ket{0}$, la seconda quella inclinata di 22,5°. La composizione di due riflessioni è una rotazione di un angolo doppio di quello compreso fra i due assi, percorso dal primo asse verso il secondo, e scambiandole si ruota nel verso opposto. A partire da $\ket{0}$ si raggiunge in un caso $\ket{+}$, nell’altro $\ket{-}$.
 
 ```figura nome=specchi
-Due riflessioni applicate allo stesso vettore nei due ordini. Gli assi sono a 0° e a 22,5°.
+Invertendo l’ordine delle riflessioni rispetto agli assi inclinati di 0° e 22,5° si inverte il verso della rotazione risultante.
 ```
 
 ```esempio vista=spheres
@@ -126,7 +126,7 @@ h b;
 01 1
 ```
 
-## Un limite delle matrici finite {#limite}
+## Il commutatore canonico in dimensione finita {#limite}
 
 Nello spazio di tutti i polinomi si considerino la derivazione $D$ e la moltiplicazione per la variabile, indicata con $M$. Per ogni polinomio $q$ la regola della derivata di un prodotto dà
 
@@ -138,19 +138,19 @@ Se si tronca lo spazio ai polinomi di grado minore di $n$, ponendo uguale a zero
 
 Aurel Wintner nel 1947 e Helmut Wielandt nel 1949 dimostrarono un risultato più forte. Anche in dimensione infinita la relazione $[A, B] = cI$, con $c$ diverso da zero, è impossibile se entrambe le trasformazioni sono limitate, cioè se nessuna delle due può allungare un vettore oltre un multiplo fissato della sua lunghezza. L’argomento di Wielandt occupa poche righe ed è riportato nell’ultimo esercizio. Se ne conclude che nella meccanica quantistica la posizione e la quantità di moto debbono poter assumere valori arbitrariamente grandi, e che un registro di qubit può soltanto approssimarle in un intervallo.
 
-## Il corrispettivo classico {#classico}
+## Moltiplicazione di matrici e riordinamento delle operazioni {#classico}
 
 Il prodotto di due matrici di ordine $n$ calcolato con la (4) richiede $n^3$ moltiplicazioni. Volker Strassen mostrò nel 1969 che due matrici di ordine 2 si possono moltiplicare con sette prodotti invece di otto, e che applicando il procedimento ai blocchi il costo diventa proporzionale a $n^{2{,}81}$; da allora l’esponente è stato ridotto più volte, e si ignora quale sia il minimo. L’associatività ha un’importanza pratica anche maggiore, perché per applicare a un vettore il prodotto di molte matrici conviene procedere da destra a sinistra, con $n^2$ operazioni per ogni fattore, invece di moltiplicare fra loro le matrici. Un simulatore di circuiti quantistici opera in questo modo, e poiché ogni porta agisce su pochi qubit il costo per porta si riduce a un multiplo di $2^q$, dove $q$ è il numero dei qubit.
 
 La commutatività trova impiego anche nei sistemi distribuiti. Quando le copie di uno stesso documento ricevono modifiche da più persone, i messaggi possono arrivare in ordini diversi, e per ottenere lo stesso risultato occorre un accordo preventivo oppure la certezza che le operazioni si possano scambiare. Marc Shapiro e i suoi collaboratori definirono nel 2011 strutture di dati nelle quali tutte le modifiche simultanee commutano, e le copie convergono senza coordinamento. Nei circuiti quantistici si può scambiare l’ordine di due porte consecutive che commutano. I compilatori sfruttano questa libertà per ridurre la profondità del circuito. Nel modello a strati della lezione 3.1 si possono eseguire nello stesso passo soltanto porte che agiscono su qubit disgiunti. Per esempio, Z e S sullo stesso qubit commutano e si possono fondere in una sola porta, ma come operazioni distinte occupano due passi.
 
-## Problema: Due riflessioni {#riflessioni}
+## Problema: Composizione di due riflessioni {#riflessioni}
 
 La riflessione del piano rispetto a una retta inclinata di un angolo $\alpha$ ha matrice
 
 $$F_\alpha = \pmatrix{\cos 2\alpha & \sin 2\alpha \\ \sin 2\alpha & -\cos 2\alpha}.$$
 
-Si dimostri che la composizione di due riflessioni è una rotazione, si calcoli il commutatore e si stabilisca quando esse commutano. Si dica che cosa si ottiene applicando $n$ volte la coppia Z, H allo stato $\ket{0}$.
+Si dimostri che la composizione di due riflessioni è una rotazione, si calcoli il commutatore e si stabilisca quando esse commutano. Si determini quindi lo stato ottenuto applicando $n$ volte la coppia Z, H allo stato $\ket{0}$.
 
 ```svolgimento
 Moltiplicando e usando le formule di addizione,

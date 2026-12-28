@@ -4,7 +4,7 @@
 
 Chi legge, il browser, GitHub Pages che serve file statici. Il progetto non ha server propri, autenticazione, archivio remoto o segreti. Va protetto ciò che il sito mostra ed esegue nel browser di chi studia; l’account GitHub dell’autore è il punto da cui dipende tutto il resto.
 
-| Minaccia | Controlli | Che cosa resta |
+| Minaccia | Controlli | Rischi residui |
 |---|---|---|
 | Accesso all’account o alla repository | nessun segreto nel codice; flussi con permessi minimi e azioni fissate a un commit | protezione dell’account e regole sul ramo `main`: [Configurazione](configurazione.md) |
 | File alterati sul server o durante il trasporto | HTTPS, SRI per gli script e gli stili delle pagine, impronte in `sw.js` | chi può cambiare insieme pagina e impronte passa inosservato; i moduli importati da altri moduli sono coperti da `sw.js` e non da SRI |

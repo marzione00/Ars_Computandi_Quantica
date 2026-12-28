@@ -4,7 +4,7 @@ obiettivo: Cifrare un bit mediante un sistema lineare approssimato e riconoscern
 simbolo: equazioni
 fonti: O. Regev, On Lattices, Learning with Errors, Random Linear Codes, and Cryptography, 2005 | V. Lyubashevsky, C. Peikert, O. Regev, On Ideal Lattices and Learning with Errors over Rings, 2010 | A. W. Cross, G. Smith, J. A. Smolin, Quantum Learning Robust Against Noise, 2015 | NIST, FIPS 203, 2024
 ---
-L’eliminazione, il procedimento con cui si risolvono i sistemi di equazioni lineari, era descritta nella matematica cinese antica e porta oggi il nome di Gauss. Con $n$ incognite richiede un numero di operazioni proporzionale a $n^3$, ed è efficace anche quando i coefficienti sono interi modulo $q$. Nel 2005 Oded Regev pose una questione in apparenza secondaria: che cosa accada se ciascuna equazione contiene un piccolo errore ignoto. Il problema, che ne ha ricevuto il nome di **apprendimento con errori** (*learning with errors*, LWE), risultò difficile quanto i problemi sui reticoli, e la sua formulazione elementare lo ha reso il fondamento della crittografia dei nuovi standard.
+L’eliminazione, il procedimento con cui si risolvono i sistemi di equazioni lineari, era descritta nella matematica cinese antica e porta oggi il nome di Gauss. Con $n$ incognite richiede un numero di operazioni proporzionale a $n^3$, ed è efficace anche quando i coefficienti sono interi modulo $q$. Nel 2005 Oded Regev studiò il caso in cui ciascuna equazione contiene un piccolo errore ignoto. Il problema, che ne ha ricevuto il nome di **apprendimento con errori** (*learning with errors*, LWE), risultò difficile quanto i problemi sui reticoli, e la sua formulazione elementare lo ha reso il fondamento della crittografia dei nuovi standard.
 
 ## Il problema {#problema}
 
@@ -29,7 +29,7 @@ $$v - \mathbf{u} \cdot \mathbf{s} = \sum_{i \in R} e_i + \mu \left\lfloor \frac{
 un numero vicino a 0 se il bit è 0, vicino a $q/2$ se è 1. La lettura è corretta finché la somma degli errori non supera $q/4$ in valore assoluto.
 
 ```figura nome=quadrante
-La decifrazione con q = 97. Il risultato si legge sulla circonferenza dei numeri modulo q, divisa nelle zone dei due valori del bit.
+Nel caso q = 97, le due regioni della circonferenza dei residui modulo q corrispondono ai due possibili valori del bit.
 ```
 
 I parametri di un cifrario sono il risultato di un compromesso: errori troppo piccoli rendono possibile risalire al segreto, errori troppo grandi rendono inaffidabile la lettura. Nell’esperimento, con numeri minimi, si osservano entrambi gli estremi: ponendo a zero l’errore le prime quattro equazioni rivelano il segreto, aumentandolo la decifrazione comincia a fallire.
@@ -86,7 +86,7 @@ Il compito di ML-KEM è l’**incapsulamento** di una chiave. Bob pubblica una c
 
 Una chiave pubblica su una curva ellittica di uso comune occupa 32 byte. Il costo della sostituzione risiede quindi nelle dimensioni, mentre i tempi di calcolo sono paragonabili o inferiori. ML-KEM stabilisce una chiave senza accertare l’identità dell’interlocutore, per la quale occorre una firma come ML-DSA, e la segretezza va perciò garantita separatamente dall’autenticità, come si era visto a proposito di BB84.
 
-## Il corrispettivo classico {#classico}
+## Apprendimento di funzioni lineari in presenza di rumore {#classico}
 
 La ricostruzione di una funzione lineare da osservazioni errate è uno dei problemi fondamentali della teoria dell’apprendimento, nella quale costituisce un esempio di regola semplice che nessun metodo noto riesce a imparare in modo efficiente, e della teoria dei codici, nella quale corrisponde alla decodifica di un codice lineare casuale. Su quest’ultima formulazione Robert McEliece fondò nel 1978 un cifrario che resiste da quasi mezzo secolo, e dalla stessa famiglia proviene HQC. La stessa difficoltà si presenta quindi, con linguaggi differenti, in statistica, nella teoria dei codici e nella geometria dei numeri.
 

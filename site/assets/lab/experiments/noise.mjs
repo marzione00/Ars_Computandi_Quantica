@@ -33,7 +33,7 @@ export function closest(equations, n) {
 }
 const weight = value => [...value.toString(2)].filter(bit => bit === '1').length;
 
-export const title = it`Un sistema con equazioni errate`;
+export const title = it`Sistemi lineari binari in presenza di errori`;
 export function mount(host) {
   let share = 0.05;
   let [secret, rows] = [0, []];

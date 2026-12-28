@@ -67,7 +67,7 @@ L’ultimo passaggio serve dopo **ogni** modifica a `site/`: senza, il browser r
 ## Convenzioni
 
 - Nomi e commenti sono in inglese; le frasi per chi usa il sito, i documenti e i messaggi degli strumenti in italiano.
-- Ogni file comincia con un commento che dice a che cosa serve. Gli altri commenti spiegano un motivo e non ripetono il codice.
+- Ogni file comincia con un commento che ne descrive la funzione. Gli altri commenti spiegano un motivo e non ripetono il codice.
 - Nessun modulo aspetta con `await` al primo livello, tranne `i18n.mjs`, che carica le traduzioni, e `main.mjs`: importare un modulo non avvia niente.
 - Un modulo della pagina che ha dei comandi esporta `connect()`, che li collega; `main.mjs` chiama tutte le `connect()` una volta, nell’ordine scritto lì.
 - Lo stato condiviso sta in un solo oggetto, `state` in `lab/page/state.mjs`, accanto a `lab`, che contiene le parti della pagina. Un valore che un solo modulo modifica resta in quel modulo.
@@ -94,7 +94,7 @@ tests/browser/    le pagine pubblicate, in Chromium
 tests/support/    parti comuni
 ```
 
-| Prova | Che cosa controlla |
+| Prova | Oggetto della verifica |
 |---|---|
 | `language`, `circuit` | errori con la riga, porte unitarie, identità note, risultati esatti, teletrasporto |
 | `experiments` | i numeri degli esperimenti confrontati con la teoria |

@@ -4,7 +4,7 @@ obiettivo: Distinguere i cifrari compromessi da quelli indeboliti e stabilire qu
 simbolo: orologio
 fonti: W. Diffie, M. E. Hellman, New Directions in Cryptography, 1976 | M. Mosca, Cybersecurity in an Era with Quantum Computers, 2018 | NIST, FIPS 203, 204 e 205, 2024 | NIST, IR 8547, Transition to Post-Quantum Cryptography Standards, 2026 | NIST, Statement on Implications of Recent Research on Cryptographic Security, 3 dicembre 2026
 ---
-La sicurezza delle comunicazioni digitali poggia, dalla fine degli anni Settanta, su problemi matematici che si presumono difficili. L’algoritmo di Shor ha mostrato che alcuni di essi sono facili per un calcolatore quantistico, e la questione è uscita dall’ambito teorico nel 2016, quando il NIST, l’ente statunitense per gli standard, aprì un concorso pubblico per i loro sostituti. Prima di esaminare le nuove costruzioni occorre stabilire con precisione che cosa venga compromesso, in quale misura e con quale urgenza.
+La sicurezza delle comunicazioni digitali poggia, dalla fine degli anni Settanta, su problemi matematici che si presumono difficili. L’algoritmo di Shor ha mostrato che alcuni di essi sono facili per un calcolatore quantistico, e la questione è uscita dall’ambito teorico nel 2016, quando il NIST, l’ente statunitense per gli standard, aprì un concorso pubblico per i loro sostituti. La pianificazione della migrazione richiede una valutazione distinta per ciascun impiego, in funzione della durata prevista della protezione dei dati e dei tempi di sostituzione dei sistemi.
 
 ## Chiavi pubbliche e chiavi segrete {#famiglie}
 
@@ -52,14 +52,14 @@ c = measure k;
 
 Anche per le chiavi di 128 bit il pericolo è remoto, giacché l’attacco richiederebbe circa $2^{64}$ iterazioni **consecutive**, ciascuna delle quali comprende due esecuzioni complete di AES su qubit protetti dagli errori, e per il teorema di Zalka esposto nel modulo 6 la suddivisione fra molte macchine è poco efficace; il NIST considera infatti adeguate le chiavi simmetriche di almeno 128 bit.
 
-## Il tempo disponibile {#prima}
+## Tempi di conservazione dei dati e migrazione {#prima}
 
 Una macchina capace di eseguire l’algoritmo di Shor su chiavi reali non esiste, e nessuno è in grado di prevedere con sicurezza quando verrà costruita. Un messaggio intercettato oggi può però essere conservato e decifrato in seguito, e la minaccia riguarda quindi anche il presente. La condizione è stata espressa da Michele Mosca con una disuguaglianza. Sia $x$ il numero degli anni per i quali un dato deve rimanere segreto, $y$ il tempo necessario a sostituire i sistemi, $z$ quello che manca alla costruzione della macchina: una parte dei dati verrà esposta quando
 
 $$x + y > z.$$
 
 ```figura nome=attesa
-La disuguaglianza di Mosca con valori di esempio. In rosso gli anni durante i quali un segreto ancora valido può essere letto.
+Nell’esempio della disuguaglianza di Mosca, il segmento rosso indica gli anni in cui dati ancora riservati potrebbero diventare leggibili.
 ```
 
 Il valore di $z$ è incerto, mentre $x$ e $y$ ammontano spesso a molti anni: la sostituzione di un algoritmo in un’infrastruttura estesa ne ha richiesti in passato da dieci a venti. Le firme digitali sono soggette a un rischio di altra natura, perché una firma falsificata in futuro non altera le verifiche già compiute; esse vanno però sostituite prima che la macchina esista, e con anticipo nei dispositivi che resteranno a lungo in servizio.
@@ -78,7 +78,7 @@ Ne sono in preparazione altri due: una seconda firma fondata sui reticoli, deriv
 
 Il rapporto IR 8547, nella versione definitiva dell’ottobre 2026, sconsiglia l’uso di RSA e delle curve ellittiche dopo il 2030 e lo vieta, nell’ambito degli standard del NIST, dopo il 2035. Nel dicembre 2026 lo stesso istituto ha annunciato un calendario più serrato, le cui date non sono ancora state pubblicate.
 
-## Tre nozioni distinte {#distinzioni}
+## Ambiti della crittografia classica, quantistica e post-quantistica {#distinzioni}
 
 | Nozione | Significato | Richiede dispositivi quantistici |
 |---|---|---|
@@ -86,7 +86,7 @@ Il rapporto IR 8547, nella versione definitiva dell’ottobre 2026, sconsiglia l
 | distribuzione quantistica delle chiavi | un protocollo che trasmette qubit, come BB84 | sì |
 | crittografia post-quantum | matematica eseguita su calcolatori ordinari | no |
 
-## Il corrispettivo classico {#classico}
+## Il ruolo delle riduzioni nelle dimostrazioni di sicurezza {#classico}
 
 La crittografia moderna deduce la sicurezza di un cifrario da un’ipotesi, mediante una riduzione: si dimostra che chi violasse il cifrario saprebbe risolvere un problema ritenuto difficile. Rispetto alla teoria dell’NP-completezza, dalla quale il metodo proviene, le differenze sono due: la difficoltà deve sussistere per quasi tutti gli esempi generati a caso, anziché nel solo caso peggiore, e il problema di partenza non è mai stato dimostrato difficile, poiché una dimostrazione implicherebbe che P è diversa da NP. La fiducia deriva dall’esame prolungato da parte di molti studiosi, ed è per sua natura provvisoria. Per questa ragione gli standard si fondano su famiglie diverse di problemi, e molti sistemi combinano un metodo nuovo e uno tradizionale, in modo che la sicurezza rimanga finché almeno uno dei due resiste.
 

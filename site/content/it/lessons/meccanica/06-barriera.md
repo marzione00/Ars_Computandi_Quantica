@@ -4,7 +4,7 @@ obiettivo: Calcolare la riflessione e la trasmissione di una particella che inco
 simbolo: bivio
 fonti: H. Geiger, J. M. Nuttall, The Ranges of the α Particles from Various Radioactive Substances and a Relation between Range and Period of Transformation, 1911 | F. Hund, Zur Deutung der Molekelspektren, 1927 | L. Nordheim, Zur Theorie der thermischen Emission und der Reflexion von Elektronen an Metallen, 1928 | R. H. Fowler, L. Nordheim, Electron Emission in Intense Electric Fields, 1928 | G. Gamow, Zur Quantentheorie des Atomkernes, 1928 | R. W. Gurney, E. U. Condon, Quantum Mechanics and Radioactive Disintegration, 1929 | D. Kahng, S. M. Sze, A Floating Gate and Its Application to Memory Devices, 1967 | G. Binnig, H. Rohrer, C. Gerber, E. Weibel, Tunneling through a Controllable Vacuum Gap, 1982 | T. Kadowaki, H. Nishimori, Quantum Annealing in the Transverse Ising Model, 1998 | E. Merzbacher, The Early History of Quantum Tunneling, 2002 | S. V. Isakov e altri, Understanding Quantum Tunneling through Quantum Monte Carlo Simulations, 2016 | L. D. Landau, E. M. Lifshitz, Quantum Mechanics, §25 | Halliday, Resnick, Walker, §§38.8, 38.9
 ---
-Nel 1911 Hans Geiger e John Nuttall trovarono una relazione fra la durata delle sostanze radioattive e la distanza percorsa nell’aria dalle particelle α che esse emettono: quanto più energica è la particella, tanto più breve è la vita del nucleo. La dipendenza è assai ripida, poiché a energie comprese fra 4 e 9 megaelettronvolt corrispondono tempi che vanno da miliardi di anni a una frazione di microsecondo. Restava inoltre oscuro come la particella potesse uscire, giacché la sua energia era inferiore a quella necessaria per superare la repulsione elettrica che circonda il nucleo.
+Nel 1911 Hans Geiger e John Nuttall misero in relazione il tempo di dimezzamento delle sostanze radioattive con la distanza percorsa nell’aria dalle particelle α emesse. A energie delle particelle α comprese fra 4 e 9 megaelettronvolt corrispondono tempi di dimezzamento che, al crescere dell’energia, possono diminuire da miliardi di anni a una frazione di microsecondo. L’interpretazione della legge empirica presentava una difficoltà già a livello del singolo decadimento, poiché l’energia della particella risultava inferiore a quella necessaria per superare la barriera di potenziale che la separa dall’esterno del nucleo.
 
 La spiegazione giunse nel 1928, da George Gamow e, indipendentemente, da Ronald Gurney ed Edward Condon. Essi applicarono l’equazione di Schrödinger a una particella racchiusa da una barriera, e trovarono che l’onda prosegue anche dove la particella classica non può arrivare. Friedrich Hund aveva già incontrato il fenomeno l’anno prima studiando le molecole, e Lothar Nordheim aveva calcolato la riflessione degli elettroni sulla superficie di un metallo. La lezione procede nello stesso ordine: dapprima un solo salto del potenziale, poi una barriera, infine le conseguenze che se ne traggono per i dispositivi e per il calcolo.
 
@@ -36,7 +36,7 @@ $$R = \left(\frac{\sinh \pi(k_1 - k_2)a}{\sinh \pi(k_1 + k_2)a}\right)^2.$$
 
 Per $a$ molto piccolo si ritrova la (4), mentre per $a$ grande rispetto alla lunghezza d’onda $R$ decresce come $e^{-4\pi k_2a}$. Con un elettrone di 1,2 elettronvolt e un gradino di 1 elettronvolt la riflessione passa dal 17,7% del salto netto al 4,4% per $a = 0{,}1$ nanometri e allo 0,3% per $a = 0{,}2$. Una sfera che incontri un pendio percorre un numero enorme di lunghezze d’onda, e la riflessione scompare. È lo stesso criterio che nella lezione 3 separava l’ottica dei raggi da quella delle onde.
 
-## Oltre il limite classico {#totale}
+## Penetrazione nella regione classicamente proibita {#totale}
 
 Se $E$ è minore di $V_0$ la seconda delle (1) dà un numero immaginario, $k_2 = i\kappa$, e le formule restano valide con
 
@@ -45,7 +45,7 @@ $$\kappa = \frac{\sqrt{2m(V_0 - E)}}{\hbar}, \quad r = \frac{k_1 - i\kappa}{k_1 
 Il numeratore e il denominatore di $r$ sono coniugati, $|r| = 1$, e la particella viene sempre riflessa, come vuole la meccanica classica. La funzione d’onda penetra tuttavia nella regione vietata per una distanza dell’ordine di $1/\kappa$, e la corrente vi è nulla, perché a meno di un fattore costante la funzione è reale. Per un elettrone al quale manchi un elettronvolt $1/\kappa$ vale circa 0,2 nanometri. Finché il gradino è illimitato questa coda non ha effetti sulla riflessione; ne avrà se la regione vietata termina.
 
 ```figura nome=gradino
-La densità di probabilità di un elettrone di 1 elettronvolt che proviene da sinistra, per quattro altezze del gradino. In grigio il potenziale.
+Per un elettrone di energia pari a 1 elettronvolt incidente da sinistra, la densità di probabilità è calcolata per quattro altezze del gradino di potenziale raffigurato in grigio.
 ```
 
 ## La barriera {#barriera}
@@ -74,7 +74,7 @@ $$T \approx \frac{16E(V_0 - E)}{V_0^2}\,e^{-2\kappa b}.$$
 I valori riguardano un elettrone di mezzo elettronvolt davanti a una barriera di un elettronvolt. La massa compare nell’esponente sotto radice, e un protone nelle stesse condizioni attraverserebbe la barriera di un nanometro con probabilità dell’ordine di $10^{-134}$. Alle distanze e alle energie degli atomi l’effetto, che appartiene a ogni particella, è quindi rilevante soprattutto per gli elettroni; nei nuclei le energie sono milioni di volte maggiori e gli spessori decine di migliaia di volte minori, e anche una particella α può uscirne.
 
 ```figura nome=urto
-Un pacchetto con energia media di mezzo elettronvolt incontra una barriera di un elettronvolt, spessa un quarto di nanometro. La densità è calcolata risolvendo l’equazione di Schrödinger.
+La soluzione dell’equazione di Schrödinger descrive l’evoluzione della densità di probabilità di un pacchetto di energia media pari a mezzo elettronvolt in presenza di una barriera alta un elettronvolt e spessa un quarto di nanometro.
 ```
 
 Al di sopra della barriera la trasmissione è di solito minore di 1, come per il gradino. Diventa completa quando lo spessore contiene un numero intero di mezze lunghezze d’onda, perché le onde riflesse dalle due facce si annullano: per la barriera di un nanometro la prima volta a 1,38 elettronvolt.
@@ -87,13 +87,13 @@ $$T \approx \exp\left(-2\int_{x_1}^{x_2} \frac{\sqrt{2m(V(x) - E)}}{\hbar}\,dx\r
 
 dove $x_1$ e $x_2$ delimitano la regione vietata. Il fattore che precede l’esponenziale viene trascurato, e la formula è attendibile quando l’esponente è grande. Con essa Gamow ricavò la legge di Geiger e Nuttall, secondo il calcolo svolto nel secondo esercizio.
 
-Una dipendenza tanto rapida dalla distanza si presta alla misura. Fra una punta metallica e una superficie, separate da un vuoto sottile, gli elettroni passano per effetto tunnel, e la barriera è l’energia necessaria a estrarli dal metallo, fra 4 e 5 elettronvolt. Con 4,5 elettronvolt $\kappa$ vale 10,9 nm⁻¹, e ogni decimo di nanometro, meno del diametro di un atomo, divide la corrente per 8,8. Gerd Binnig, Heinrich Rohrer, Christoph Gerber ed Edmund Weibel osservarono la dipendenza esponenziale nel 1981, regolando la distanza con una precisione di due centesimi di nanometro, e su di essa costruirono il microscopio a effetto tunnel.
+La dipendenza esponenziale della corrente dalla distanza permette di misurare variazioni di altezza inferiori al diametro di un atomo. Fra una punta metallica e una superficie, separate da un vuoto sottile, gli elettroni passano per effetto tunnel, e la barriera è l’energia necessaria a estrarli dal metallo, fra 4 e 5 elettronvolt. Con 4,5 elettronvolt $\kappa$ vale 10,9 nm⁻¹, e ogni decimo di nanometro, meno del diametro di un atomo, divide la corrente per 8,8. Gerd Binnig, Heinrich Rohrer, Christoph Gerber ed Edmund Weibel osservarono la dipendenza esponenziale nel 1981, regolando la distanza con una precisione di due centesimi di nanometro, e su di essa costruirono il microscopio a effetto tunnel.
 
 ```figura nome=punta
-Una punta al di sopra di una fila di atomi. Le barre sono proporzionali alla corrente, calcolata con una barriera di 4,5 elettronvolt.
+Al passaggio della punta sopra una fila di atomi, l’altezza delle barre varia in proporzione alla corrente calcolata per una barriera di 4,5 elettronvolt.
 ```
 
-## Una barriera come porta {#porta}
+## La barriera come operatore di diffusione {#porta}
 
 La barriera agisce su due stati, la particella a sinistra e quella a destra. Se è simmetrica, un urto trasforma le ampiezze delle due onde in arrivo in quelle delle due onde in uscita secondo la matrice
 
@@ -127,7 +127,7 @@ L’esperimento calcola lo stato stazionario per una o due barriere, con la matr
 ```esperimento nome=barriera
 ```
 
-## Il corrispettivo classico {#classico}
+## Calcolo numerico della trasmissione con matrici di trasferimento {#classico}
 
 La trasmissione attraverso $N$ tratti richiede il prodotto di $N$ matrici di ordine 2, e un programma la calcola in un tempo proporzionale a $N$. In una dimensione, e per una particella, il tunnel è quindi un fenomeno che un calcolatore classico simula senza difficoltà.
 
@@ -159,7 +159,7 @@ Con $T = 0{,}00285$ si ha $\theta/2 = \text{arcsin}\sqrt{T} = 0{,}0534$ radianti
 La coppia $1/\sqrt{T}$ e $1/T$ si presenterà di nuovo nel modulo 6, dove l’algoritmo di Grover aumenta un’ampiezza piccola con rotazioni successive dello stesso angolo, e ottiene per la medesima ragione lo stesso risparmio.
 ```
 
-## Problema: La vita dei nuclei {#alfa}
+## Problema: Decadimento alfa per effetto tunnel {#alfa}
 
 Fuori dal nucleo l’energia potenziale di una particella α è $V(x) = 2Ze^2/4\pi\varepsilon_0x$, dove $Z$ è il numero di protoni del nucleo residuo. Si calcoli l’esponente della (10) per il polonio 212 e per il torio 232, e si confrontino i tempi di dimezzamento con quelli misurati, $2{,}9 \cdot 10^{-7}$ e $4{,}4 \cdot 10^{17}$ secondi.
 
@@ -184,7 +184,7 @@ La particella percorre il nucleo in un tempo $2x_1/v$, con $v = \sqrt{2E/m}$, e 
 Il calcolo riproduce una differenza di ventiquattro ordini di grandezza partendo da energie che stanno fra loro come 2,2 a 1. L’accordo dei singoli valori non va sopravvalutato, perché l’esponenziale amplifica ogni incertezza: portando la costante del raggio da 1,2 a 1,3 femtometri i due tempi diminuiscono di un fattore compreso fra 10 e 25. La fiducia nel modello proviene dalla dipendenza dall’energia, che per $x_1$ molto minore di $x_2$ è $2G \approx \pi x_2\sqrt{2mE}/\hbar$, proporzionale a $Z/\sqrt{E}$. È la forma moderna della legge di Geiger e Nuttall.
 ```
 
-## Problema: Scrivere e conservare un bit {#memoria}
+## Problema: L’effetto tunnel nelle memorie a stato solido {#memoria}
 
 Nelle memorie a stato solido un bit è rappresentato dagli elettroni contenuti in una piccola zona di conduttore circondata da un isolante. Si consideri uno strato di 8 nanometri con una barriera di 3,1 elettronvolt. Si calcoli la probabilità che un elettrone lo attraversi quando non è applicata alcuna tensione, e quando una tensione di 9,6 volt inclina la barriera. Per semplicità si usi la massa dell’elettrone libero.
 

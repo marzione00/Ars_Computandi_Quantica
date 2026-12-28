@@ -4,11 +4,11 @@ obiettivo: Dimostrare che ogni matrice hermitiana possiede una base ortonormale 
 simbolo: matrice
 fonti: A.-L. Cauchy, Sur l’équation à l’aide de laquelle on détermine les inégalités séculaires des mouvements des planètes, 1829 | C. G. J. Jacobi, Über ein leichtes Verfahren die in der Theorie der Säcularstörungen vorkommenden Gleichungen numerisch aufzulösen, 1846 | C. Hermite, Remarque sur un théorème de M. Cauchy, 1855 | D. Hilbert, Grundzüge einer allgemeinen Theorie der linearen Integralgleichungen, 1904 | J. von Neumann, Allgemeine Eigenwerttheorie Hermitescher Funktionaloperatoren, 1930 | J. G. F. Francis, The QR Transformation, 1961 | T. Hawkins, Cauchy and the Spectral Theory of Matrices, 1975 | G. H. Golub, H. A. van der Vorst, Eigenvalue Computation in the 20th Century, 2000 | G. Golub, F. Uhlig, The QR Algorithm: 50 Years Later, 2009 | Lay, §§5.1–5.3, 5.8, 7.1 | Zee, pp. 20–27, §III.2
 ---
-Un sistema composto di parti che si influenzano a vicenda è descritto da equazioni accoppiate, nelle quali la variazione di ciascuna grandezza dipende anche dalle altre. Nel Settecento la questione si presentò per i pianeti, le cui orbite si deformano lentamente per effetto dell’attrazione reciproca, e si trovò che un cambiamento di variabili riduce il sistema a equazioni indipendenti, purché si sappia risolvere una certa equazione algebrica, detta secolare dal nome di quelle variazioni lente. Nel 1829 Augustin-Louis Cauchy dimostrò che per una matrice reale e simmetrica le soluzioni sono tutte reali, in una memoria che porta nel titolo i moti dei pianeti e tratta la classificazione delle superfici di secondo grado; nel 1855 Charles Hermite estese il risultato alle matrici complesse che hanno preso il suo nome. Il termine *Eigenwert*, che l’italiano rende con autovalore, risale a David Hilbert, il quale lo adoperò nel 1904 per le equazioni integrali, e fra il 1927 e il 1930 John von Neumann portò il teorema alla generalità richiesta dalla meccanica quantistica.
+Nello studio delle lente variazioni delle orbite planetarie dovute all’attrazione reciproca, i matematici del Settecento cercarono un cambiamento di variabili che rendesse indipendenti le equazioni del moto linearizzate. Il problema si riconduceva alla soluzione di un’equazione algebrica, detta *secolare* per la scala temporale delle variazioni in esame. Nel 1829 Augustin-Louis Cauchy dimostrò che per una matrice reale simmetrica tutte le radici di questa equazione sono reali. Nel 1855 Charles Hermite estese il risultato alle matrici complesse che portano il suo nome. Il termine tedesco *Eigenwert*, tradotto in italiano con *autovalore*, risale ai lavori di David Hilbert sulle equazioni integrali del 1904. Fra il 1927 e il 1930 John von Neumann estese il teorema spettrale alla classe di operatori richiesta dalla meccanica quantistica.
 
 Questa lezione dimostra il teorema per le matrici di ordine finito, che sono sufficienti al calcolo quantistico. Il problema da cui essa muove è un sistema meccanico elementare, scelto perché la stessa matrice ricomparirà, nella lezione 7 di Meccanica, per una particella chiusa fra due pareti.
 
-## Tre perline su un filo {#perle}
+## Modi normali di tre masse accoppiate {#perle}
 
 Un filo leggero, teso fra due estremi fissi, porta tre perline uguali poste a distanze uguali. Si indichino con $u_1$, $u_2$ e $u_3$ i loro spostamenti trasversali, piccoli rispetto alle distanze. Ogni perlina è richiamata dai due tratti di filo che la toccano, ciascuno con una forza proporzionale alla differenza fra il suo spostamento e quello della vicina, e l’equazione del moto è
 
@@ -25,7 +25,7 @@ $$K\mathbf{v} = \lambda \mathbf{v}, \quad \lambda = \frac{\omega^2}{\omega_0^2}.
 Un vettore non nullo che soddisfi la prima uguaglianza si chiama **autovettore** di $K$, e il numero $\lambda$ è il suo **autovalore**. L’azione della matrice, che in generale cambia la direzione di un vettore, si riduce sugli autovettori alla moltiplicazione per un numero, e per ciascuno di essi il sistema si comporta come un solo oscillatore.
 
 ```figura nome=perle
-Tre perline su un filo teso. Gli spostamenti sono calcolati dalla (1) e ingranditi rispetto alle distanze.
+Gli spostamenti delle tre perline sul filo teso, calcolati mediante la (1), sono ingranditi rispetto alle distanze fra le perline.
 ```
 
 ## L’equazione caratteristica {#caratteristica}
@@ -61,10 +61,10 @@ Se $\lambda \neq \mu$ l’uguaglianza richiede che il prodotto scalare sia nullo
 Per una matrice reale e simmetrica del piano le due proprietà hanno un significato geometrico. La matrice trasforma la circonferenza di raggio 1 in un’ellisse, i cui assi, perpendicolari fra loro, hanno la direzione degli autovettori e semilunghezze uguali ai valori assoluti degli autovalori.
 
 ```figura nome=ellisse
-La matrice simmetrica con elementi 5/4, 3/4, 3/4, 5/4, i cui autovalori sono 2 e 1/2, applicata a un vettore che ruota.
+Applicando a un vettore in rotazione la matrice simmetrica di elementi 5/4, 3/4, 3/4 e 5/4 si individuano le direzioni proprie corrispondenti agli autovalori 2 e 1/2.
 ```
 
-## Il teorema {#teorema}
+## Il teorema spettrale per matrici hermitiane {#teorema}
 
 **Teorema spettrale.** Per ogni matrice hermitiana di ordine $n$ esiste una base ortonormale formata da suoi autovettori.
 
@@ -75,10 +75,10 @@ $$\bra{v_1}A\ket{w} = \lambda_1\braket{v_1}{w} = 0.$$
 La matrice agisce quindi all’interno di $W$ senza uscirne. Scelta in $W$ una base ortonormale $\ket{w_1}, \ldots, \ket{w_{n-1}}$, questa azione è rappresentata dai numeri $\bra{w_i}A\ket{w_j}$, che si coniugano scambiando gli indici e formano perciò una matrice hermitiana di ordine $n - 1$. Per l’ipotesi induttiva $W$ ha una base ortonormale di autovettori, e aggiungendovi $\ket{v_1}$ si ottiene quella richiesta.
 
 ```figura nome=invariante
-La dimostrazione in tre dimensioni. La matrice è quella delle tre perline.
+In dimensione tre si possono seguire i passaggi della dimostrazione sulla matrice che descrive il moto delle tre perline.
 ```
 
-L’ipotesi $A^\dagger = A$ interviene due volte, per garantire che $W$ venga trasformato in sé e che la matrice ristretta sia dello stesso tipo. L’esempio $S$ mostra che cosa accada senza di essa: i vettori ortogonali al suo unico autovettore sono i multipli del secondo vettore della base, e la matrice li porta fuori dalla loro retta. Quando l’equazione caratteristica ha radici multiple il teorema continua a valere, e gli autovettori relativi alla radice ripetuta si possono scegliere in infiniti modi, poiché ogni base ortonormale del sottospazio che essi generano è ammissibile.
+L’ipotesi $A^\dagger = A$ interviene due volte, per garantire che $W$ venga trasformato in sé e che la matrice ristretta sia dello stesso tipo. Nel caso della matrice $S$ il complemento ortogonale dell’unica direzione propria è la retta generata dal secondo vettore della base, che la matrice trasforma in una retta diversa. Quando l’equazione caratteristica ha radici multiple il teorema continua a valere, e gli autovettori relativi alla radice ripetuta si possono scegliere in infiniti modi, poiché ogni base ortonormale del sottospazio che essi generano è ammissibile.
 
 ## La decomposizione spettrale {#decomposizione}
 
@@ -127,7 +127,7 @@ $$u_{1,3} = \frac{\cos\omega_1 t + \cos\omega_3 t}{4} \pm \frac{\cos\omega_2 t}{
 
 dove il segno superiore si riferisce alla prima perlina e quello inferiore alla terza. Il moto appare irregolare, e il rapporto fra le frequenze ne dà la ragione: $\omega_2/\omega_1$ è uguale a $\sqrt{2 + \sqrt{2}}$, un numero irrazionale, e la configurazione iniziale non si ripresenta mai esattamente. Nella lezione 8 la stessa regola, applicata all’esponenziale, fornirà l’evoluzione di ogni sistema quantistico isolato.
 
-## Il caso di molte perline {#molte}
+## Modi normali di una catena di masse {#molte}
 
 Con $N$ perline la matrice $K$ ha ancora 2 sulla diagonale e $-1$ accanto, e gli autovettori si trovano senza passare dall’equazione caratteristica. L’identità
 
@@ -144,7 +144,7 @@ L’esperimento permette di modificare una matrice simmetrica del piano e di cer
 ```esperimento nome=autovettori
 ```
 
-## Il corrispettivo classico {#classico}
+## Spettro delle matrici stocastiche e calcolo degli autovalori {#classico}
 
 L’evoluzione di una macchina probabilistica è governata da una matrice stocastica, le cui colonne hanno somma 1, e gli autovalori ne descrivono il comportamento a lungo termine. Si consideri un bit che a ogni passo diventa 1 con probabilità 1/10, se valeva 0, e diventa 0 con probabilità 2/10, se valeva 1. La matrice
 
@@ -153,7 +153,7 @@ $$P = \pmatrix{0{,}9 & 0{,}2 \\ 0{,}1 & 0{,}8}$$
 ha autovalori 1 e 0,7, il primo dei quali ha per autovettore la distribuzione stazionaria $(2/3, 1/3)$; partendo dal valore 0 la distribuzione dopo $n$ passi ne differisce per il vettore $(1/3, -1/3)$ moltiplicato per $0{,}7^n$, e la memoria dello stato iniziale si perde con una rapidità fissata dal secondo autovalore. Una matrice stocastica è di solito priva di simmetria, e il teorema spettrale non le si applica: l’autovalore 1 esiste sempre, mentre una base di autovettori può mancare, e quando esiste non è in generale ortogonale.
 
 ```figura nome=equilibrio
-La probabilità dei due valori del bit dopo un numero crescente di passi, a partire dal valore 0.
+A partire dal valore iniziale 0 si calcolano a ogni passo le probabilità dei due possibili valori del bit.
 ```
 
 Per il calcolo numerico degli autovalori l’informatica classica dispone di metodi propri. Dal quinto grado in poi le equazioni algebriche non hanno una formula risolutiva per radicali, sicché ogni procedimento generale è necessariamente iterativo. Carl Gustav Jacob Jacobi ne propose uno nel 1846, ancora per le perturbazioni dei pianeti, che annulla uno alla volta gli elementi fuori dalla diagonale mediante rotazioni; l’algoritmo QR, pubblicato nel 1961 da John Francis e, indipendentemente, da Vera Kublanovskaya, è alla base dei programmi attuali e richiede un numero di operazioni proporzionale a $n^3$. Lo stato di $q$ qubit ha $2^q$ componenti, e il costo cresce allora come $8^q$. La stima della fase, esposta nel modulo 5, ricava un singolo autovalore di una matrice unitaria senza scriverne gli elementi, a condizione che la trasformazione si possa eseguire come circuito e che si disponga di uno stato prossimo all’autovettore; la seconda condizione è spesso la più difficile da soddisfare.
@@ -186,7 +186,7 @@ $$\sqrt{A} = \ket{v_1}\bra{v_1} + 2\ket{v_2}\bra{v_2} = \frac{1}{3}\pmatrix{4 & 
 Resta da calcolarne il quadrato. Il primo elemento diagonale è $(16 + 2)/9 = 2$, il secondo $(2 + 25)/9 = 3$, e quello in alto a destra $(4 + 5)(1+i)/9 = 1 + i$. Si riottiene $A$.
 ```
 
-## Problema: Quanto dura la memoria di un bit {#memoria}
+## Problema: Persistenza dell’informazione in un bit {#memoria}
 
 Per la macchina probabilistica dell’ultimo paragrafo si ricavi la distribuzione dopo $n$ passi, a partire dal valore 0, e si dica dopo quanti passi essa differisce da quella stazionaria per meno di un millesimo.
 
@@ -210,7 +210,7 @@ $$n > \frac{\ln(1000/3)}{\ln(1/0{,}7)} = \frac{5{,}809}{0{,}3567} \approx 16{,}3
 Occorrono dunque 17 passi, un numero che dipende soltanto dal logaritmo della precisione: per un milionesimo ne bastano altri diciannove.
 ```
 
-## Problema: Matrici che commutano {#commutano}
+## Problema: Diagonalizzazione simultanea {#commutano}
 
 Si dimostri che due matrici hermitiane $A$ e $B$ tali che $AB = BA$ possiedono una base ortonormale di autovettori comuni. Se ne deduca che anche ogni matrice unitaria ha una base ortonormale di autovettori, e che i suoi autovalori hanno modulo 1.
 

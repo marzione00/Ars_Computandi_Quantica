@@ -4,7 +4,7 @@ obiettivo: Ricavare i livelli discreti di una particella confinata, dalla corda 
 simbolo: onda
 fonti: E. Schrödinger, Quantisierung als Eigenwertproblem, 1926 | F. Hund, Zur Deutung der Molekelspektren, 1927 | C. E. Cleeton, N. H. Williams, Electromagnetic Waves of 1.1 cm Wave-Length and the Absorption Spectrum of Ammonia, 1934 | J. P. Gordon, H. J. Zeiger, C. H. Townes, Molecular Microwave Oscillator and New Hyperfine Structure in the Microwave Spectrum of NH₃, 1954 | R. Landauer, Irreversibility and Heat Generation in the Computing Process, 1961 | R. Dingle, W. Wiegmann, C. H. Henry, Quantum States of Confined Carriers in Very Thin AlGaAs–GaAs–AlGaAs Heterostructures, 1974 | E. Merzbacher, The Early History of Quantum Tunneling, 2002 | T. Hayashi e altri, Coherent Manipulation of Electronic States in a Double Quantum Dot, 2003 | Halliday, Resnick, Walker, §§16.7, 39.1–39.3
 ---
-Nelle prime righe della memoria del gennaio 1926 Erwin Schrödinger osservò che nella sua teoria i numeri interi compaiono con la stessa naturalezza con cui è intero il numero dei nodi di una corda vibrante. I livelli dell’atomo, che Bohr aveva dovuto postulare, diventavano gli autovalori di un’equazione, e il titolo stesso del lavoro presentava la quantizzazione come un problema di autovalori. Questa lezione svolge il confronto nel caso in cui esso è più stretto, quello di una particella chiusa fra due pareti, e ne indica i limiti. Dalla buca con pareti invalicabili si passa poi a quella di profondità finita e a due buche vicine, dalle quali si ricava, con i valori dei parametri, il sistema a due stati che le lezioni 4 e 6 hanno introdotto in forma schematica e che si comporta come un qubit.
+Nella memoria del gennaio 1926 Erwin Schrödinger paragonò l’origine dei livelli discreti dell’atomo a quella dei modi di vibrazione di una corda. In entrambi i casi le condizioni al contorno selezionano gli autovalori ammessi dall’equazione differenziale, dando ragione della comparsa di numeri interi nella descrizione del sistema. Il confronto è particolarmente diretto per una particella confinata fra due pareti impenetrabili. Passando a buche di profondità finita e accostandone due si possono poi calcolare i parametri del sistema a due stati introdotto nelle lezioni 4 e 6 come modello di un qubit.
 
 L’equazione di Schrödinger è quella introdotta nella lezione 4; l’attraversamento di una barriera è stato studiato nella lezione 6, e la matrice che servirà per i calcoli numerici nella lezione 7 di Algebra.
 
@@ -37,12 +37,12 @@ $$\varphi_n(x) = \sqrt{\frac{2}{L}}\,\sin\frac{n\pi x}{L}, \quad E_n = \frac{\pi
 Le forme coincidono con quelle della corda, mentre è diversa la scala dei valori, perché le frequenze della corda crescono come $n$ e le energie della particella come $n^2$. La differenza proviene dalla dipendenza dal tempo, che nell’equazione della corda è del secondo ordine e in quella di Schrödinger del primo: l’autovalore dell’operazione spaziale, uguale a $(n\pi/L)^2$ in entrambi i casi, è proporzionale al quadrato della frequenza nella prima e alla frequenza nella seconda. È diverso anche ciò che oscilla, uno spostamento misurabile per la corda e un’ampiezza di probabilità per la particella.
 
 ```figura nome=scale
-Le prime quattro frequenze della corda e le prime quattro energie della particella, riferite al valore più basso.
+Il confronto fra le prime quattro frequenze della corda e le prime quattro energie della particella assume come unità, per ciascuna successione, il valore più basso.
 ```
 
 Che il livello inferiore abbia un’energia diversa da zero è una conseguenza della relazione di indeterminazione della lezione 5, poiché una particella ferma avrebbe una quantità di moto determinata esattamente, e ciò è incompatibile con il fatto che la sua posizione sia nota a meno di $L$.
 
-I valori numerici spiegano perché la discretezza sfugga all’esperienza comune. Per un elettrone in una buca larga un nanometro $E_1$ vale 0,376 elettronvolt, e il passaggio dal secondo livello al primo libera 1,13 elettronvolt, che corrispondono a una radiazione infrarossa di 1,1 micrometri. Un granello di un microgrammo, che si muova alla velocità di un millimetro al secondo in una scatola larga un millimetro, si trova invece a un livello con $n$ dell’ordine di $3 \cdot 10^{18}$, e la distanza relativa dal successivo, circa $2/n$, è fuori della portata di ogni strumento.
+La possibilità di distinguere sperimentalmente due livelli consecutivi dipende dalla massa della particella e dalle dimensioni della regione in cui è confinata. Per un elettrone in una buca larga un nanometro $E_1$ vale 0,376 elettronvolt, e il passaggio dal secondo livello al primo libera 1,13 elettronvolt, che corrispondono a una radiazione infrarossa di 1,1 micrometri. Un granello di un microgrammo, che si muova alla velocità di un millimetro al secondo in una scatola larga un millimetro, si trova invece a un livello con $n$ dell’ordine di $3 \cdot 10^{18}$, e la distanza relativa dal successivo, circa $2/n$, è fuori della portata di ogni strumento.
 
 Buche di questo tipo si possono costruire, come dimostrarono nel 1974 Raymond Dingle, William Wiegmann e Charles Henry, dei Bell Laboratories, i quali racchiusero uno strato sottilissimo di arseniuro di gallio fra due strati di un composto nel quale gli elettroni hanno un’energia maggiore, e nello spettro di assorbimento della luce distinsero fino a otto transizioni fra livelli confinati.
 
@@ -66,12 +66,12 @@ dove $K$ è la matrice delle perline, con 2 sulla diagonale e $-1$ accanto. I su
 | 63 | 0,9998 | 0,9992 | 0,9982 |
 
 ```figura nome=griglia
-Il terzo livello calcolato con 3, 7 e 15 punti. La linea in ambra è la soluzione esatta.
+Le tre approssimazioni del terzo livello, ottenute con 3, 7 e 15 punti, si confrontano con la soluzione esatta tracciata in ambra.
 ```
 
 Tre perline riproducono quindi il primo livello con un errore del 5%, e raddoppiando il numero degli intervalli l’errore si riduce a circa un quarto. Se dentro la buca agisce un potenziale $V(x)$, i suoi valori $V(x_j)$ si aggiungono alla diagonale. La matrice resta simmetrica, il teorema spettrale assicura che gli autovettori formano una base, e il procedimento è quello con cui si calcolano i livelli quando una soluzione in formule è impossibile. Il passaggio al limite per $N$ infinito richiede tuttavia la forma generale del teorema, dovuta a von Neumann, che vale per gli operatori autoaggiunti incontrati nella lezione 6 di Algebra.
 
-## Il moto dentro la buca {#moto}
+## Evoluzione di un pacchetto d’onda nella buca {#moto}
 
 In uno stato di energia definita la densità di probabilità $|\varphi_n(x)|^2$ è costante nel tempo, e nessuna misura di posizione rileva un movimento, che si manifesta soltanto nelle sovrapposizioni. Si prepari la particella in quella, con pesi uguali, dei primi due livelli. La densità al tempo $t$ è
 
@@ -80,7 +80,7 @@ $$|\psi(x, t)|^2 = \frac{\varphi_1^2 + \varphi_2^2}{2} + \varphi_1\varphi_2\,\co
 e il suo ultimo termine, dovuto all’interferenza, ha segno opposto nelle due metà della buca. La posizione media oscilla attorno al centro con ampiezza $16L/(9\pi^2)$, circa il 18% della larghezza, e con frequenza $(E_2 - E_1)/h$. Per l’elettrone dell’esempio il periodo è di 3,7 femtosecondi.
 
 ```figura nome=oscillazione
-La sovrapposizione dei primi due livelli in un periodo. L’area sotto la curva è sempre 1.
+Durante un periodo di oscillazione della sovrapposizione dei primi due livelli, l’area sotto la curva della densità di probabilità si mantiene uguale a 1.
 ```
 
 Poiché le energie sono multipli interi di $E_1$, dopo il tempo $h/E_1$ ogni fattore $e^{-iE_nt/\hbar}$ è tornato a 1, e qualunque stato iniziale si ricompone esattamente. La proprietà è comune alla corda, che ritorna alla forma di partenza dopo il tempo $2L/v$, e in entrambi i casi dipende dalla particolare successione degli autovalori. Le tre perline, le cui frequenze hanno rapporti irrazionali, ne sono prive.
@@ -104,7 +104,7 @@ Nel parametro $z_0$ sono riunite larghezza, profondità e massa. Il primo membro
 Per un elettrone in una buca larga un nanometro e profonda un elettronvolt $z_0$ vale 2,56, e i livelli sono due, con energie di 0,191 e 0,703 elettronvolt, mentre fra pareti invalicabili il primo sarebbe a 0,376. La riduzione ha una causa evidente nella forma della funzione, che non è più costretta ad annullarsi sulle pareti e prosegue oltre di esse per una distanza dell’ordine di $1/\kappa$, qui di 0,22 nanometri. Nel livello inferiore la probabilità di trovare l’elettrone fuori della buca, dove la sua energia è minore di quella potenziale e una particella classica non può entrare, è del 5,8%.
 
 ```figura nome=pareti
-Il livello inferiore di un elettrone in una buca larga un nanometro, per tre profondità. Le altezze delle pareti sono in scala fra loro, l’ampiezza dell’onda è arbitraria.
+Per un elettrone nello stato fondamentale di una buca larga un nanometro si confrontano tre profondità, mantenendo in scala le altezze delle pareti e scegliendo liberamente la scala dell’ampiezza dell’onda.
 ```
 
 ## Due buche e un sistema a due stati {#doppia}
@@ -135,7 +135,7 @@ $$P_d(t) = \left|\frac{1 - e^{-i\Delta t/\hbar}}{2}\right|^2 = \sin^2\frac{\Delt
 Trascorso il tempo $h/(2\Delta)$, riportato nell’ultima colonna della tabella, il passaggio è completo, e poi si ripete in senso inverso.
 
 ```figura nome=doppia
-I due stati inferiori di una doppia buca, con la barriera di mezzo nanometro, e il moto della loro sovrapposizione.
+La sovrapposizione dei due stati di energia più bassa descrive il moto della particella fra le due buche separate da una barriera spessa mezzo nanometro.
 ```
 
 Friedrich Hund, già ricordato nella lezione 6, descrisse questo meccanismo nel 1927, in uno studio sugli spettri delle molecole che contiene la prima applicazione dell’effetto tunnel. L’esempio più noto è l’ammoniaca, nella quale l’atomo di azoto può stare dall’una o dall’altra parte del piano dei tre atomi di idrogeno. La distanza fra i due livelli corrisponde a una frequenza prossima a 24 gigahertz, misurata da Claud Cleeton e Neal Williams nel 1934, e a un tempo di passaggio di 21 picosecondi; su questa coppia di livelli funzionò nel 1954 il primo maser. Nel 2003 Toshiaki Hayashi e i suoi collaboratori realizzarono la doppia buca con due punti quantici, piccole regioni di un semiconduttore nelle quali si può confinare un elettrone, e ne comandarono il passaggio con impulsi di tensione, assegnando ai due stati localizzati la funzione di 0 e 1.
@@ -160,7 +160,7 @@ L’esperimento calcola i livelli di una doppia buca con la matrice della (7), e
 ```esperimento nome=buche
 ```
 
-## Il corrispettivo classico {#classico}
+## La doppia buca come modello di memoria {#classico}
 
 Una doppia buca è anche il modello con cui Rolf Landauer rappresentò, nell’articolo del 1961 citato nel modulo 0, un elemento di memoria: una particella in un potenziale con due minimi vale 0 se si trova a sinistra e 1 se si trova a destra. Il medesimo sistema fisico può dunque conservare un bit o realizzare un qubit, e la distinzione dipende dal regime in cui viene fatto funzionare.
 
@@ -172,7 +172,7 @@ Per tempi brevi la probabilità classica cresce come $\gamma t$ e quella quantis
 
 Il procedimento numerico della lezione permette anche di riconoscere quando la simulazione classica diventi onerosa. Per una particella su $N$ punti la matrice ha pochi elementi diversi da zero, e i livelli si calcolano rapidamente. Per $q$ particelle la funzione d’onda dipende da $q$ coordinate, i punti della griglia diventano $N^q$, e con cento punti e dieci particelle sono già $10^{20}$. Di questa difficoltà si servì Richard Feynman nel 1981 per proporre un calcolatore che fosse esso stesso un sistema quantistico.
 
-## Problema: Un terzo della buca {#terzo}
+## Problema: Probabilità di localizzazione in un terzo della buca {#terzo}
 
 Una particella si trova al livello $n$ di una buca di larghezza $L$ con pareti invalicabili. Si calcoli la probabilità di trovarla nel primo terzo della buca, si esaminino i casi $n = 1$, $2$ e $3$, e si confronti il risultato per $n$ grande con quello di una particella classica.
 
@@ -222,7 +222,7 @@ $$V_0 - E = V_0\,\frac{z_0^2 - z^2}{z_0^2} \approx V_0 z_0^2.$$
 Il livello esiste per ogni profondità, e si avvicina al bordo come il quadrato di $V_0$, poiché $z_0^2$ è a sua volta proporzionale a $V_0$. Nella buca del problema $z_0$ non è piccolo, e l’approssimazione, che darebbe 0,066 elettronvolt sotto il bordo invece di 0,036, è inadeguata.
 ```
 
-## Problema: Due buche diverse {#diverse}
+## Problema: Livelli energetici di una doppia buca asimmetrica {#diverse}
 
 Le due buche abbiano profondità leggermente differenti, così che la particella possieda a sinistra un’energia maggiore di $\varepsilon$ rispetto a destra. Si scriva l’operatore dell’energia nella base degli stati localizzati, se ne trovino gli autovalori e si calcoli la massima probabilità di passaggio.
 

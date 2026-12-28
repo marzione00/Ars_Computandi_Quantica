@@ -4,7 +4,7 @@ obiettivo: Calcolare il valore atteso di un’osservabile e la precisione con cu
 simbolo: misura
 fonti: M. Born, Zur Quantenmechanik der Stoßvorgänge, 1926 | W. Heisenberg, Über den anschaulichen Inhalt der quantentheoretischen Kinematik und Mechanik, 1927 | H. P. Robertson, The Uncertainty Principle, 1929 | N. Metropolis, S. Ulam, The Monte Carlo Method, 1949 | Haroche, Raimond, §2.1
 ---
-La teoria fornisce le probabilità degli esiti, mentre un dispositivo restituisce un esito alla volta, e per confrontare le prime con i secondi occorre un procedimento statistico: si prepara molte volte lo stesso stato, si ripete la misura e si confrontano le frequenze con le previsioni. Questa lezione esamina la quantità che più spesso si vuole stimare, il valore medio di un’osservabile, e il numero di ripetizioni che la stima richiede.
+Per stimare il valore medio di un’osservabile si ripete la misura su sistemi preparati nello stesso stato e si calcola la media dei risultati. Lo scarto fra questa media campionaria e il valore atteso previsto dalla teoria dipende dalle fluttuazioni statistiche, la cui entità permette di determinare il numero di ripetizioni necessario per raggiungere la precisione desiderata.
 
 ## Il valore atteso {#atteso}
 
@@ -58,7 +58,7 @@ $$\sigma_N = \frac{\Delta A}{\sqrt{N}}.$$
 Una cifra decimale in più richiede cento volte il numero di misure.
 
 ```figura nome=medie
-La media dei risultati di una misura di Z sullo stato di ampiezze 3/5 e 4/5. La scala orizzontale è logaritmica, e i risultati sono simulati.
+La media dei risultati simulati della misura di Z sullo stato di ampiezze 3/5 e 4/5 è riportata in funzione del numero di prove, in scala logaritmica sull’asse orizzontale.
 ```
 
 Dalla (4) dipende il costo di molte applicazioni, giacché in un calcolo il cui risultato sia un valore atteso, come l’energia di una molecola, l’intero circuito viene ripetuto finché l’incertezza statistica è accettabile. Negli algoritmi dei moduli seguenti le ampiezze vengono predisposte in modo che un solo esito, o pochi, siano molto probabili, e le ripetizioni necessarie sono poche.
@@ -71,7 +71,7 @@ $$\Delta A\, \Delta B \geq \frac{1}{2}\,|\langle AB - BA \rangle|.$$
 
 Per Z e X la differenza fra i due prodotti è $2iY$, e il secondo membro diventa $|\langle Y \rangle|$. Si consideri lo stato $(\ket{0} + i\ket{1})/\sqrt{2}$, per il quale $\langle Y \rangle = 1$ e $\langle Z \rangle = \langle X \rangle = 0$: la (3) dà $\Delta Z = \Delta X = 1$, e la disuguaglianza è soddisfatta come uguaglianza. Le incertezze della (5) sono proprietà dello stato, e si manifestano misurando le due osservabili su copie distinte; il disturbo che una misura provoca su quella successiva, esaminato nella lezione precedente, è un fenomeno differente, anche se ha la stessa origine nella mancata commutazione degli operatori.
 
-## Il corrispettivo classico {#classico}
+## Stima delle medie con il metodo Monte Carlo {#classico}
 
 La stima di una media mediante campioni casuali è un procedimento classico, noto come **metodo Monte Carlo** da quando Nicholas Metropolis e Stanislaw Ulam lo descrissero nel 1949, sulla base del lavoro svolto con von Neumann a Los Alamos. L’errore segue la medesima legge $1/\sqrt{N}$, e un calcolatore quantistico impiegato soltanto come generatore di campioni non offre in questo alcun beneficio, se non quello di dare accesso a distribuzioni che una macchina classica produrrebbe a un costo proibitivo.
 

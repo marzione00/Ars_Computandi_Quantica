@@ -1,10 +1,10 @@
 ---
 titolo: Automi, linguaggi e modelli di calcolo
-obiettivo: Ordinare le macchine secondo la memoria di cui dispongono e confrontarne la potenza.
+obiettivo: Confrontare le classi di linguaggi che un automa riconosce al variare della memoria disponibile.
 simbolo: automa
 fonti: S. C. Kleene, Representation of Events in Nerve Nets and Finite Automata, 1956 | N. Chomsky, Three Models for the Description of Language, 1956 | M. O. Rabin, D. Scott, Finite Automata and Their Decision Problems, 1959
 ---
-La macchina di Turing descrive tutto ciò che è calcolabile, e per questa ragione è uno strumento poco adatto a distinguere i problemi semplici da quelli complessi. Negli anni Cinquanta, mentre i calcolatori elettronici entravano in uso, l’attenzione si rivolse a macchine più deboli, nate da interessi lontani fra loro: il modello dei neuroni proposto da Warren McCulloch e Walter Pitts nel 1943, che Stephen Kleene tradusse nella teoria degli automi, e lo studio matematico delle lingue intrapreso da Noam Chomsky. Le due linee di ricerca condussero a una classificazione comune, nella quale a ogni tipo di grammatica corrisponde un tipo di macchina, caratterizzato dalla memoria di cui dispone.
+Per riconoscere una parola di un linguaggio formale occorre in generale conservare alcune informazioni sui simboli già letti. La quantità di memoria disponibile e le modalità di accesso a tale memoria permettono di classificare gli automi in base ai linguaggi che riconoscono. A questa classificazione contribuirono negli anni Cinquanta due ricerche indipendenti, lo studio matematico delle lingue intrapreso da Noam Chomsky e la teoria degli automi che Stephen Kleene elaborò a partire dal modello dei neuroni proposto nel 1943 da Warren McCulloch e Walter Pitts.
 
 ## Problemi e linguaggi {#linguaggi}
 
@@ -21,7 +21,7 @@ $$r' = (2r + b) \bmod 3,$$
 che dipende soltanto dal resto precedente e dalla cifra letta. Tre stati, uno per ogni resto, sono dunque sufficienti per numeri di lunghezza qualsiasi.
 
 ```figura nome=automa
-L’automa che calcola il resto della divisione per 3. La freccia percorsa a ogni passo è determinata dallo stato e dalla cifra letta.
+A ogni cifra letta l’automa aggiorna il resto della divisione per 3 seguendo la freccia che corrisponde alla cifra e allo stato corrente.
 ```
 
 Dalla limitatezza della memoria segue che alcuni linguaggi, anche di struttura elementare, sono inaccessibili a ogni automa finito. Ne fornisce la dimostrazione il linguaggio delle parole formate da $k$ zeri seguiti da $k$ uni. Un automa con $N$ stati che legga $N + 1$ zeri attraversa due volte lo stesso stato, dopo averne letti $i$ e dopo averne letti $j$, con $i \neq j$; da quel momento si comporta nello stesso modo nei due casi, e se accetta la parola con $i$ zeri e $i$ uni accetta necessariamente anche quella con $j$ zeri e $i$ uni, che non appartiene al linguaggio. Nessun automa finito può quindi riconoscerlo, perché per farlo dovrebbe contare senza limite.
@@ -31,12 +31,12 @@ Dalla limitatezza della memoria segue che alcuni linguaggi, anche di struttura e
 L’aggiunta di memoria amplia progressivamente la classe dei linguaggi riconosciuti. Una pila, dalla quale si può leggere soltanto l’ultimo simbolo depositato, consente di trattare i linguaggi liberi dal contesto, che descrivono la struttura annidata delle espressioni aritmetiche e dei programmi; un nastro di lunghezza proporzionale all’ingresso conduce ai linguaggi dipendenti dal contesto, e un nastro illimitato alla macchina di Turing. Le inclusioni fra i quattro livelli sono tutte proprie.
 
 ```figura nome=linguaggi
-I quattro livelli della gerarchia di Chomsky, con il tipo di memoria che ciascuno richiede.
+Ai quattro livelli della gerarchia di Chomsky corrispondono automi che si distinguono per il tipo di memoria di cui dispongono.
 ```
 
 Al di sopra della macchina di Turing la gerarchia si arresta, perché gli arricchimenti proposti non estendono la classe delle funzioni calcolabili: più nastri, un nastro bidimensionale o una memoria ad accesso diretto, come quella dei calcolatori reali, definiscono modelli che si simulano a vicenda con un aumento polinomiale del tempo.
 
-## Scelta e caso {#nondeterminismo}
+## Nondeterminismo e calcolo probabilistico {#nondeterminismo}
 
 Due estensioni della macchina di Turing preparano il confronto con il calcolo quantistico. La prima ha origine in un lavoro del 1959, nel quale Michael Rabin e Dana Scott definirono gli automi finiti **non deterministici**; trasferita alla macchina di Turing, essa ammette che una stessa configurazione abbia più successori, e stabilisce che una parola è accettata quando almeno uno dei cammini possibili conduce all’accettazione. Una macchina deterministica può simulare quella così estesa esaminando i cammini uno dopo l’altro, ma il loro numero cresce in generale in modo esponenziale con la lunghezza del calcolo.
 
@@ -46,7 +46,7 @@ $$p' = S\,p, \quad \sum_i S_{ij} = 1.$$
 
 Una macchina quantistica sostituisce al vettore delle probabilità un vettore di numeri complessi e alla matrice stocastica una matrice unitaria, che conserva la somma dei quadrati dei moduli. Le tre nozioni differiscono quindi nel modo in cui si combinano i contributi dei cammini che conducono alla stessa configurazione: nella macchina non deterministica è sufficiente che ne esista uno, in quella probabilistica i contributi si sommano senza potersi elidere, in quella quantistica possono interferire.
 
-Il programma seguente mette a confronto le ultime due. La porta H applicata a `q[1]` due volte di seguito riporta il qubit allo stato iniziale, perché i due cammini che conducono a 1 hanno segni opposti; la misura inserita fra le due applicazioni su `q[0]` trasforma le ampiezze in probabilità, e il risultato è quello di una moneta lanciata due volte.
+Nel circuito seguente la seconda applicazione della porta H a `q[1]` ripristina lo stato iniziale, poiché le ampiezze dei due cammini che conducono a 1 si annullano per interferenza. Su `q[0]` la misura intermedia elimina la coerenza fra i due cammini e le due misure successive danno la stessa distribuzione di esiti di due lanci indipendenti di una moneta equa.
 
 ```esempio vista=results
 // Confronta due porte H consecutive con due lanci di una moneta.

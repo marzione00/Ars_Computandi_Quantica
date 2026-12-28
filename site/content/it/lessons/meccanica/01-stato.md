@@ -1,10 +1,10 @@
 ---
 titolo: Stato e hamiltoniana
-obiettivo: Descrivere un sistema classico con la sola energia, ricavarne il moto nel piano delle fasi e individuare la struttura che la teoria quantistica conserva.
+obiettivo: Ricavare dalle equazioni di Hamilton il moto nel piano delle fasi e individuare il ruolo delle parentesi di Poisson nella formulazione della dinamica.
 simbolo: moto
 fonti: S.-D. Poisson, Mémoire sur la variation des constantes arbitraires dans les questions de mécanique, 1809 | W. R. Hamilton, On a General Method in Dynamics, 1834 | W. R. Hamilton, Second Essay on a General Method in Dynamics, 1835 | J. Liouville, Sur la théorie de la variation des constantes arbitraires, 1838 | P. A. M. Dirac, The Fundamental Equations of Quantum Mechanics, 1925 | L. Verlet, Computer “Experiments” on Classical Fluids, 1967 | E. Fredkin, T. Toffoli, Conservative Logic, 1982 | E. Hairer, C. Lubich, G. Wanner, Geometric Numerical Integration Illustrated by the Störmer–Verlet Method, 2003 | D. D. Nolte, The Tangled Tale of Phase Space, 2010 | Halliday, Resnick, Walker, §§8.3, 15.1–15.4 | Zee, §III.3
 ---
-La prima lezione della parte storica ha definito lo stato di un sistema classico come la coppia formata dalla posizione e dalla quantità di moto, e ha enunciato le equazioni con le quali William Rowan Hamilton, fra il 1834 e il 1835, fece discendere il moto da una sola funzione. Occorre ora ricavarle e imparare a servirsene, perché la meccanica quantistica fu costruita sul loro modello: l’equazione di Schrödinger contiene la stessa funzione di Hamilton, trasformata in un operatore, e la regola con cui Paul Dirac tradusse una teoria nell’altra, nel 1925, riguarda un’operazione introdotta da Siméon-Denis Poisson nel 1809 per calcolare le orbite dei pianeti.
+Fra il 1834 e il 1835 William Rowan Hamilton mostrò come ricavare da un’unica funzione le equazioni del moto per la posizione e la quantità di moto, le due variabili che nella prima lezione storica definiscono lo stato di una particella. La formulazione hamiltoniana della meccanica classica permette di riconoscere l’origine di due elementi della teoria quantistica. Nell’equazione di Schrödinger alla funzione di Hamilton corrisponde l’operatore che governa l’evoluzione dello stato. Nella regola di quantizzazione proposta nel 1925 da Paul Dirac compare inoltre la parentesi introdotta nel 1809 da Siméon-Denis Poisson nello studio delle orbite planetarie.
 
 L’esposizione si limita per lo più a una sola coordinata, caso nel quale lo stato è un punto del piano, il moto è una curva, e tutte le proprietà che interessano si possono disegnare.
 
@@ -30,7 +30,7 @@ $$\frac{dH}{dt} = \frac{\partial H}{\partial x}\frac{dx}{dt} + \frac{\partial H}
 
 I due termini si annullano per effetto del segno negativo nella seconda equazione. Il punto che rappresenta lo stato resta quindi sulla linea del piano lungo la quale $H$ ha il valore iniziale, e la geometria delle linee di livello determina la forma dei moti possibili prima che si risolva alcuna equazione differenziale.
 
-## Leggere un piano delle fasi {#piano}
+## Traiettorie nel piano delle fasi {#piano}
 
 Si prenda come esempio un’energia potenziale con due minimi separati da un rilievo,
 
@@ -41,7 +41,7 @@ in unità nelle quali la massa vale 1. I minimi si trovano in $x = \pm 1$, dove 
 Per $E$ negativo la condizione è soddisfatta in due intervalli distinti, e la linea di livello è composta di due curve chiuse. La particella rimane indefinitamente nella metà in cui si trova, poiché per passare nell’altra dovrebbe attraversare una regione nella quale la sua energia cinetica sarebbe negativa. Per $E$ positivo la curva è una sola e abbraccia entrambi i minimi, sicché il valore $E = 0$ separa i due comportamenti.
 
 ```figura nome=paesaggio
-Un’energia potenziale con due minimi e il piano delle fasi corrispondente. La sfera e il cubo rappresentano lo stesso stato.
+La sfera nel potenziale a due minimi e il cubo nel piano delle fasi rappresentano lo stesso stato del sistema.
 ```
 
 La meccanica classica prevede dunque una separazione completa fra le due metà, che la teoria quantistica contraddice: la lezione 7 mostrerà che una particella con energia inferiore al rilievo passa da una parte all’altra, fenomeno impiegato nelle macchine con circuiti superconduttori o punti quantici.
@@ -63,7 +63,7 @@ $$\frac{da}{dt} = -i\omega a, \quad a(t) = a(0)\,e^{-i\omega t}, \quad H = \omeg
 Lo stato percorre una circonferenza in verso orario con velocità angolare $\omega$, qualunque sia l’ampiezza. La posizione è proporzionale alla parte reale di $a$, la quantità di moto alla parte immaginaria, e l’energia al quadrato del raggio.
 
 ```figura nome=rotore
-Due oscillatori con la stessa pulsazione e ampiezze diverse, rappresentati dalla variabile complessa della (7).
+La variabile complessa della (7) descrive due oscillatori di uguale pulsazione e di ampiezze diverse mediante circonferenze di raggio diverso.
 ```
 
 Fra tutte le forme delle equazioni classiche la (8) è la più vicina a quelle quantistiche: il fattore $e^{-i\omega t}$ è lo stesso che accompagna uno stato di energia definita, e un’equazione del primo ordine nel tempo con coefficiente immaginario ha la forma dell’equazione di Schrödinger. Nella lezione 8 la variabile $a$ diventerà l’operatore che sottrae un quanto di energia, e $|a|^2$, a meno di una costante, il numero dei quanti.
@@ -95,24 +95,24 @@ $$\frac{\partial}{\partial x}\frac{\partial H}{\partial p} - \frac{\partial}{\pa
 perché l’ordine delle due derivate si può scambiare. L’area della regione resta dunque costante, per quanto la forma si deformi.
 
 ```figura nome=area
-Un insieme di stati di un pendolo trasportato dal moto. L’area racchiusa è calcolata a ogni istante sul contorno.
+Per seguire l’evoluzione di un insieme di stati del pendolo si calcola a ogni istante l’area delimitata dal suo contorno nel piano delle fasi.
 ```
 
 Il teorema porta il nome di Joseph Liouville, il quale nel 1838 dimostrò una proprietà generale di certi sistemi di equazioni differenziali senza menzionare la meccanica; David Nolte ha ricostruito il percorso tortuoso attraverso il quale l’attribuzione si impose. Il risultato si può interpretare in termini di informazione, poiché due insiemi di stati disgiunti restano disgiunti e conservano la propria area, sicché la conoscenza imperfetta dello stato iniziale, misurata dall’area entro la quale esso è compreso, né aumenta né diminuisce. Il corrispettivo quantistico è l’unitarietà dell’evoluzione, che conserva i prodotti scalari e quindi la distinguibilità degli stati.
 
-## Che cosa si conserva della teoria {#passaggio}
+## Il ruolo dell’hamiltoniana nella quantizzazione {#passaggio}
 
 Nel passaggio alla meccanica quantistica si conservano l’hamiltoniana come generatrice del moto, la forma delle leggi algebriche e il carattere reversibile dell’evoluzione, mentre viene abbandonato il punto del piano delle fasi, cioè l’idea che posizione e quantità di moto abbiano insieme valori determinati. L’area assume un significato nuovo, poiché nessuno stato quantistico può essere concentrato in una regione molto più piccola di $\hbar$, e il numero degli stati distinguibili contenuti in una regione di area $\mathcal{A}$ è circa $\mathcal{A}/2\pi\hbar$. Il primo esercizio ricava dalla stessa area il periodo del moto, e mostra perché questa regola renda conto delle frequenze emesse dagli atomi.
 
-## Il corrispettivo classico {#classico}
+## Reversibilità delle trasformazioni e costo della cancellazione {#classico}
 
 Un calcolatore che realizzi una porta AND manda quattro ingressi in due uscite, e fa quindi coincidere stati distinti, cosa che un sistema hamiltoniano isolato non può fare. La contraddizione apparente si risolve ampliando il sistema, dato che gli stati in eccesso vengono distribuiti sulle molecole dell’ambiente sotto forma di calore. Edward Fredkin e Tommaso Toffoli mostrarono nel 1982 che l’ampliamento può essere controllato: ogni funzione si calcola con porte reversibili, che conservano gli ingressi in uscite supplementari, e un insieme di sfere elastiche che si urtino fra pareti opportune è un sistema hamiltoniano in grado di eseguirle. Il modello è puramente teorico, perché ogni imprecisione nella posizione delle sfere si amplifica negli urti. Le stesse porte sono quelle di cui il modulo 3 si servirà per scrivere una funzione classica come circuito quantistico.
 
 Dalla conservazione delle aree dipende anche la qualità delle simulazioni numeriche. Un programma avanza a passi finiti, e ogni passo è una trasformazione approssimata del piano: se essa dilata le aree, anche di pochissimo, l’energia di un oscillatore cresce esponenzialmente con il numero dei passi, mentre, se le conserva esattamente, l’energia oscilla intorno al valore corretto per tempi lunghissimi. I metodi del secondo tipo si dicono **simplettici**. Il più diffuso è legato ai nomi di Carl Størmer, che lo usò nel 1907 per il moto di particelle cariche nel campo magnetico terrestre, e di Loup Verlet, che lo applicò nel 1967 ai fluidi; il secondo esercizio ne esamina la versione più semplice. Una considerazione analoga guida la simulazione quantistica, nella quale ogni passo approssimato è realizzato da porte, ed è perciò esattamente unitario.
 
-## Problema: Il periodo e l’area {#periodo}
+## Problema: Relazione fra periodo e area nel piano delle fasi {#periodo}
 
-Per un moto chiuso di energia $E$ sia $\mathcal{A}(E)$ l’area racchiusa dalla traiettoria nel piano delle fasi. Si dimostri che il periodo è $T = d\mathcal{A}/dE$. Si applichi il risultato all’oscillatore armonico e a una palla che rimbalza senza perdite sul pavimento. Si spieghi che cosa se ne deduca se l’area può assumere soltanto i valori $nh$, con $n$ intero.
+Per un moto chiuso di energia $E$ sia $\mathcal{A}(E)$ l’area racchiusa dalla traiettoria nel piano delle fasi. Si dimostri che il periodo è $T = d\mathcal{A}/dE$. Si applichi il risultato all’oscillatore armonico e a una palla che rimbalza senza perdite sul pavimento. Se ne deducano le conseguenze per le energie ammesse quando l’area assume soltanto i valori $nh$, con $n$ intero.
 
 ```svolgimento
 L’area è l’integrale di $p$ lungo la traiettoria, percorsa nei due versi:
@@ -140,7 +140,7 @@ cioè il doppio del tempo di caduta dall’altezza $\ell$, come deve essere.
 Se le aree permesse sono i multipli di $h$, la differenza di energia fra due livelli consecutivi è, per $n$ grande, $\Delta E \approx h/(d\mathcal{A}/dE) = h/T$. La radiazione emessa nel passaggio, di frequenza $\Delta E/h$, ha allora la frequenza $1/T$ del moto classico. La condizione sulle aree fu usata da Niels Bohr e Arnold Sommerfeld prima della meccanica quantistica; per l’oscillatore dà $E = n\hbar\omega$, che differisce dal risultato corretto soltanto per la costante $\hbar\omega/2$.
 ```
 
-## Problema: Due programmi per un oscillatore {#programmi}
+## Problema: Confronto fra due metodi di integrazione numerica {#programmi}
 
 In unità nelle quali $m = \omega = 1$, un programma avanza di un passo $h$ calcolando $x' = x + hp$ e $p' = p - hx$. Un secondo programma calcola prima $p' = p - hx$ e poi $x' = x + hp'$, usando il valore già aggiornato. Si confronti il comportamento dell’energia nei due casi, con $h = 0{,}1$ e mille passi.
 

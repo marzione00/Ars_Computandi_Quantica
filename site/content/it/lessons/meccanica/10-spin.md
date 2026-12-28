@@ -4,7 +4,7 @@ obiettivo: Studiare il moto di uno spin in un campo magnetico, dalla precessione
 simbolo: magnete
 fonti: G. E. Uhlenbeck, S. Goudsmit, Ersetzung der Hypothese vom unmechanischen Zwang, 1925 | L. H. Thomas, The Motion of the Spinning Electron, 1926 | W. Pauli, Zur Quantenmechanik des magnetischen Elektrons, 1927 | I. I. Rabi, Space Quantization in a Gyrating Magnetic Field, 1937 | I. I. Rabi, J. R. Zacharias, S. Millman, P. Kusch, A New Method of Measuring Nuclear Magnetic Moment, 1938 | F. Bloch, Nuclear Induction, 1946 | N. F. Ramsey, A New Molecular Beam Resonance Method, 1949 | R. P. Feynman, F. L. Vernon, R. W. Hellwarth, Geometrical Representation of the Schrödinger Equation for Solving Maser Problems, 1957 | H. Rauch e altri, Verification of Coherent Spinor Rotation of Fermions, 1975 | S. A. Werner, R. Colella, A. W. Overhauser, C. F. Eagen, Observation of the Phase Shift of a Neutron Due to Precession in a Magnetic Field, 1975 | S. L. Braunstein e altri, Separability of Very Noisy Mixed States and Implications for NMR Quantum Computing, 1999 | Halliday, Resnick, Walker, §§11.9, 28.7, 28.8, 40.2, 40.3 | Zee, pp. 244–260 | Haroche, Raimond, §3.3
 ---
-Nel 1925 gli spettri degli atomi richiedevano per ogni elettrone un numero quantico in più, capace di due soli valori, del quale mancava un’interpretazione. Ralph Kronig pensò a una rotazione dell’elettrone su sé stesso, e Wolfgang Pauli lo dissuase. In ottobre George Uhlenbeck e Samuel Goudsmit pubblicarono la medesima idea: l’elettrone possiede un momento angolare proprio, uguale a $\hbar/2$, e si comporta come un piccolo magnete. Una discrepanza di un fattore 2 fu eliminata da Llewellyn Thomas nei primi mesi del 1926, e Pauli, convinto dall’argomento, diede nel 1927 la teoria che si usa ancora, nella quale la rappresentazione di una sfera che gira è abbandonata e ne rimane soltanto il nome inglese, *spin*.
+Nel 1925 l’interpretazione degli spettri atomici richiedeva di assegnare a ciascun elettrone un numero quantico supplementare con due soli valori possibili. Ralph Kronig propose di associarlo a una rotazione dell’elettrone su sé stesso, ipotesi che Wolfgang Pauli lo dissuase dal pubblicare. Nell’ottobre dello stesso anno George Uhlenbeck e Samuel Goudsmit attribuirono all’elettrone un momento angolare intrinseco con componente di modulo $\hbar/2$ e un momento magnetico. Dopo che Llewellyn Thomas ebbe risolto nei primi mesi del 1926 una discrepanza di un fattore 2, Pauli elaborò nel 1927 una teoria dello *spin* indipendente dall’immagine classica di una sfera in rotazione.
 
 Per il calcolo quantistico lo spin è il caso di riferimento, essendo il sistema più semplice possibile, con due soli stati distinguibili, e il modo di comandarlo, trovato da Isidor Rabi negli anni Trenta, è quello con cui si comandano oggi i qubit di ogni tipo.
 
@@ -16,7 +16,7 @@ $$\frac{d\mathbf{s}}{dt} = \gamma\,\mathbf{s} \times \mathbf{B}.$$
 
 La lunghezza di $\mathbf{s}$ e l’angolo con il campo restano costanti, e il vettore ruota attorno a $\mathbf{B}$ con pulsazione $\omega_0 = \gamma B$, detta di Larmor. Tale **precessione** ha la stessa velocità qualunque sia l’inclinazione. La costante $\gamma$ è propria di ogni particella: per l’elettrone, in valore assoluto, $\gamma/2\pi$ è 28,0 gigahertz per tesla, per il protone 42,6 megahertz per tesla.
 
-## Un momento con due valori {#due_valori}
+## Quantizzazione della componente dello spin {#due_valori}
 
 Il momento angolare quantistico è definito dalle proprietà delle rotazioni. Poiché due rotazioni attorno ad assi diversi non commutano, come ha mostrato la lezione 8 di Algebra, non commutano neppure gli operatori che le generano, cioè le tre componenti del momento angolare, per le quali valgono le relazioni che la lezione 1 ha trovato con le parentesi di Poisson, moltiplicate per $i\hbar$ secondo la regola di Dirac:
 
@@ -37,12 +37,12 @@ $$H = -\frac{\hbar\omega_0}{2}\,Z, \quad U(t) = e^{i\omega_0tZ/2}.$$
 Vi sono due livelli, distanti $\hbar\omega_0$, e l’evoluzione è una rotazione attorno a $z$ di un angolo $-\omega_0t$. Il teorema di Ehrenfest, applicato alle (2), dà per i valori medi esattamente la (1): poiché l’hamiltoniana è lineare nelle componenti, la media delle forze coincide con la forza calcolata sui valori medi, e il vettore dei valori medi si muove come una trottola classica.
 
 ```figura nome=precessione
-Uno spin inclinato di 60 gradi rispetto al campo, che è verticale. L’ombra sul piano ha lunghezza costante.
+Durante la precessione di uno spin inclinato di 60 gradi rispetto al campo verticale, la lunghezza della sua proiezione sul piano orizzontale rimane costante.
 ```
 
 La componente lungo il campo è costante, e una sua misura dà sempre le stesse probabilità, 3/4 e 1/4 nella figura. Le componenti orizzontali oscillano, e in una bobina posta accanto a un gran numero di spin inducono una tensione. Felix Bloch e, indipendentemente, Edward Purcell riferirono nel 1946 di avere osservato il segnale dei nuclei, e la tecnica ha dato origine agli apparecchi per la risonanza magnetica. In un campo di 3 tesla, tipico di quelli ospedalieri, i protoni dell’acqua precedono a 128 megahertz.
 
-## Il periodo di due giri {#due_giri}
+## Periodicità delle rotazioni per lo spin 1/2 {#due_giri}
 
 Quando $\omega_0t = 2\pi$ il vettore dei valori medi ha compiuto un giro, e la (4) dà $U = -I$. Lo stato ha cambiato segno, e soltanto dopo due giri è quello di partenza. Poiché una fase comune è inosservabile, per rilevarla occorre confrontare lo spin che ha ruotato con uno che non lo ha fatto.
 
@@ -53,7 +53,7 @@ $$I(\theta) = \frac{1}{2}\left(1 + \cos\frac{\theta}{2}\right),$$
 dove $\theta$ è l’angolo di precessione. Dopo un giro completo il fascio è spento, e torna alla piena intensità dopo due. Una misura del 1978 trovò per il periodo 716,8 gradi, con un’incertezza di 3,8, in accordo con i 720 previsti.
 
 ```figura nome=giri
-L’intensità all’uscita dell’interferometro al variare dell’angolo di precessione. Sul cerchio la direzione dello spin, vista dall’alto.
+Al variare dell’angolo di precessione si segue l’intensità all’uscita dell’interferometro, mentre il cerchio indica la direzione dello spin vista dall’alto.
 ```
 
 ## La risonanza {#risonanza}
@@ -73,7 +73,7 @@ $$P_1(t) = \frac{\Omega^2}{\Omega^2 + \delta^2}\,\sin^2\frac{\sqrt{\Omega^2 + \d
 È l’espressione che la lezione 7 aveva trovato per due buche diverse. Alla risonanza, $\delta = 0$, il passaggio è completo dopo il tempo $\pi/\Omega$, per quanto debole sia il campo; con $\delta = 3\Omega$ la probabilità non supera un decimo.
 
 ```figura nome=spirale
-Il percorso dello spin durante il segnale, visto da un osservatore fermo. La precessione è dieci volte più rapida della rotazione prodotta dal campo debole.
+Nel sistema di riferimento del laboratorio la velocità angolare di precessione dello spin attorno al campo principale è dieci volte maggiore di quella della rotazione indotta dal campo debole.
 ```
 
 Rabi e i suoi collaboratori applicarono il metodo ai nuclei nel 1938, facendo variare il campo finché un fascio di molecole mostrava una brusca diminuzione. Per comandare un qubit si fissa la frequenza e si regola la durata: il segnale che agisce per il tempo $t$ realizza una rotazione di angolo $\Omega t$ attorno a un asse orizzontale, scelto mediante la fase del segnale stesso. Uno spin di elettrone in un campo di 0,18 tesla ha una frequenza di 5 gigahertz, la stessa dei circuiti della lezione 8, e un campo rotante di 36 microtesla lo rovescia in mezzo microsecondo.
@@ -81,7 +81,7 @@ Rabi e i suoi collaboratori applicarono il metodo ai nuclei nel 1938, facendo va
 ```esperimento nome=risonanza
 ```
 
-## Ogni sistema a due livelli {#universale}
+## Rappresentazione dei sistemi a due livelli {#universale}
 
 Una matrice hermitiana di ordine 2 è sempre una combinazione di $I$, $X$, $Y$ e $Z$ con coefficienti reali. L’energia di un sistema qualsiasi, se due soli livelli sono accessibili, si può dunque scrivere
 
@@ -117,9 +117,9 @@ rx(pi/2) spin;
 
 La precisione dipende soltanto dalla durata dell’attesa, e con questo procedimento mantengono il segnale in accordo con l’atomo gli orologi che dal 1967 definiscono il secondo, contando 9 192 631 770 oscillazioni fra due livelli dell’atomo di cesio.
 
-## Il corrispettivo classico {#classico}
+## Costo della simulazione di sistemi di spin {#classico}
 
-La (1) è un’equazione classica, e uno spin isolato si simula con tre numeri. Per $N$ spin che non interagiscano ne bastano $3N$; se interagiscono, lo stato può diventare entangled, e il postulato dei sistemi composti ne richiede $2^N$. Di questa differenza si discusse a proposito dei primi calcolatori quantistici.
+La (1) ha la forma di un’equazione classica e permette di simulare uno spin isolato mediante tre numeri reali. Per $N$ spin inizialmente indipendenti e privi di interazioni bastano $3N$ numeri, mentre per un sistema di spin interagenti che sviluppa entanglement la rappresentazione generale dello stato puro richiede $2^N$ ampiezze. Questa differenza nel costo della simulazione ebbe rilievo nel dibattito sui primi calcolatori quantistici.
 
 Fra il 1998 e il 2001 gli algoritmi con pochi qubit, fino alla fattorizzazione di 15, furono eseguiti con la risonanza magnetica su molecole in soluzione. A temperatura ambiente i due livelli di un nucleo sono occupati quasi in ugual misura: per un protone in 3 tesla la differenza fra le probabilità è di un centomillesimo. Nel 1999 Samuel Braunstein e altri cinque autori dimostrarono che stati così vicini al disordine completo si possono sempre descrivere come miscele di spin indipendenti, sicché in quegli esperimenti l’entanglement era assente a ogni istante. La dinamica era quella prevista dalle porte, e per simularla con un gran numero di nuclei non si conosceva un metodo classico efficiente; restava dubbio se si potesse parlare di calcolo quantistico in senso pieno. La questione di quale risorsa sia responsabile del vantaggio, che si pose in quell’occasione, verrà ripresa più volte nei moduli seguenti.
 
@@ -155,7 +155,7 @@ In frequenza, $\delta = 2\pi\,\Delta\nu$, e la distanza fra il massimo e il prim
 La precisione aumenta ancora se gli spin sono entangled: quando $N$ di essi sono preparati in modo che le loro fasi si sommino, l’angolo cresce come $N\delta T$, e la frangia si restringe di $N$ volte invece che di $\sqrt{N}$. La stima della fase, nel modulo 5, sfrutta lo stesso principio, aumentando il tempo di attesa di un qubit in luogo del loro numero.
 ```
 
-## Problema: Un giro per i neutroni {#neutroni}
+## Problema: Rotazione dello spin in un fascio di neutroni {#neutroni}
 
 Un neutrone lento, con lunghezza d’onda di 0,18 nanometri, attraversa un campo magnetico esteso per un centimetro. Si calcoli il campo che lo fa ruotare di un giro, sapendo che $\gamma = 1{,}83 \cdot 10^8$ radianti al secondo per tesla e che $h/m = 3{,}96 \cdot 10^{-7}$ metri quadrati al secondo. Si calcoli poi l’intensità quando i neutroni hanno spin orientati a caso.
 

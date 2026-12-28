@@ -4,7 +4,7 @@ D. C. Lay, S. R. Lay, J. J. McDonald, *Linear Algebra and Its Applications*, qui
 
 ## Dalle lezioni al libro
 
-| Lezione | Paragrafi | Pagine | Che cosa se ne ricava | Che cosa manca nel libro |
+| Lezione | Paragrafi | Pagine | Concetti utilizzati | Argomenti integrativi |
 |---|---|---|---|---|
 | A1 Numeri complessi | app. B; 5.5 | A2–A6; 297–303 | forma polare, formula di De Moivre, autovalori complessi come rotazioni | forma esponenziale, radici dell’unità, storia |
 | A2 Spazi vettoriali e basi | 1.3, 1.7; 4.1, 4.3–4.7 | 24–35, 56–63; 192–246 | indipendenza, basi, coordinate, dimensione, cambiamento di base | scalari complessi, notazione di Dirac |

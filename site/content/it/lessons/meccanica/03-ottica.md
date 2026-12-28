@@ -4,11 +4,11 @@ obiettivo: Seguire l’analogia fra i raggi di luce e le traiettorie dei corpi, 
 simbolo: bivio
 fonti: C. Huygens, Traité de la lumière, 1690 | P. L. M. de Maupertuis, Accord de différentes loix de la nature qui avoient jusqu’ici paru incompatibles, 1744 | L. Euler, Methodus inveniendi lineas curvas maximi minimive proprietate gaudentes, 1744 | W. R. Hamilton, On a General Method of Expressing the Paths of Light, and of the Planets, by the Coefficients of a Characteristic Function, 1833 | L. de Broglie, Recherches sur la théorie des quanta, 1924 | E. Schrödinger, Quantisierung als Eigenwertproblem, Zweite Mitteilung, 1926 | R. P. Feynman, Space-Time Approach to Non-Relativistic Quantum Mechanics, 1948 | E. W. Dijkstra, A Note on Two Problems in Connexion with Graphs, 1959 | J. N. Tsitsiklis, Efficient Algorithms for Globally Optimal Trajectories, 1995 | C. Joas, C. Lehner, The Classical Roots of Wave Mechanics, 2009 | Halliday, Resnick, Walker, §§33.5, 33.6, 35.1 | Zee, §III.3
 ---
-Pierre de Fermat spiegò la rifrazione, in due scritti allegati a una lettera del primo gennaio 1662, supponendo che la luce scelga fra tutti i percorsi quello che richiede il tempo minore. Nel 1744 Pierre Louis Moreau de Maupertuis trasferì l’idea alla meccanica, sostituendo al tempo una grandezza che chiamò azione, e negli anni Trenta dell’Ottocento William Rowan Hamilton mostrò che le due teorie hanno la stessa forma matematica: le traiettorie dei corpi si comportano, rispetto a una certa funzione, come i raggi rispetto ai fronti di un’onda. L’analogia rimase per quasi un secolo priva di conseguenze fisiche. Poiché l’ottica dei raggi era nota come approssimazione di quella ondulatoria, e la meccanica corrisponde alla prima, si poteva tuttavia chiedere quale teoria corrispondesse alla seconda. Erwin Schrödinger pose la questione in questi termini nella sua seconda memoria del 1926.
+In due scritti allegati a una lettera del 1º gennaio 1662, Pierre de Fermat ricavò la legge della rifrazione dall’ipotesi che il tempo di percorrenza del raggio luminoso fosse minimo. Nel 1744 Pierre Louis Moreau de Maupertuis propose per la meccanica un principio analogo, sostituendo al tempo una grandezza che chiamò azione. Negli anni Trenta dell’Ottocento William Rowan Hamilton precisò la corrispondenza matematica fra le traiettorie dei corpi e i raggi dell’ottica geometrica. Poiché quest’ultima si ottiene come approssimazione dell’ottica ondulatoria, nella seconda memoria del 1926 Erwin Schrödinger si propose di individuare una teoria ondulatoria che ammettesse la meccanica classica come approssimazione.
 
 La lezione ripercorre l’argomento, e ne ricava le due relazioni che permetteranno, nella prossima, di scrivere l’equazione d’onda di una particella.
 
-## Il tempo minimo {#fermat}
+## Il principio di Fermat {#fermat}
 
 Un raggio passa dal punto $A$, situato nell’aria a un’altezza $d_1$ sopra la superficie dell’acqua, al punto $B$, immerso a una profondità $d_2$ e posto a una distanza orizzontale $D$ dal primo. In un mezzo di **indice di rifrazione** $n$ la luce ha velocità $c/n$, e se il raggio attraversa la superficie a distanza $x$ dalla verticale di $A$ il tempo impiegato è
 
@@ -21,7 +21,7 @@ $$n_1\sin\theta_1 = n_2\sin\theta_2.$$
 La derivata seconda di ciascun termine della (1) è positiva, e il punto trovato è perciò un minimo. Il percorso differisce dal segmento rettilineo, che è il più breve e non il più rapido, perché conviene allungare il tratto nel mezzo in cui la luce è più veloce.
 
 ```figura nome=rifrazione
-Percorsi fra un punto nell’aria e uno nell’acqua, con i tempi calcolati dalla (1). Le misure sono in metri.
+Per ciascun percorso fra un punto nell’aria e uno nell’acqua si calcola il tempo di propagazione mediante la (1), esprimendo le distanze in metri.
 ```
 
 Il principio suscitò un’obiezione che Fermat dovette affrontare subito: esso sembra attribuire alla luce la conoscenza anticipata di tutti i percorsi. In numerosi casi, inoltre, il tempo del percorso reale è un massimo o un punto di flesso, e l’enunciato corretto richiede soltanto che il tempo sia **stazionario**, cioè che una piccola deviazione lo modifichi di una quantità del secondo ordine. Entrambi i fatti trovano spiegazione nella teoria ondulatoria.
@@ -35,10 +35,10 @@ $$k_1\sin\theta_1 = k_2\sin\theta_2.$$
 Poiché $k = n\omega/c$, è la (2). La legge esprime la conservazione della componente del numero d’onda parallela alla superficie, conseguenza dell’invarianza per traslazione in quella direzione, secondo il principio esposto nella lezione 4 di Algebra.
 
 ```figura nome=fronti
-I fronti di un’onda che passa dall’aria all’acqua. Le distanze fra i fronti stanno nel rapporto di 4 a 3.
+Nel passaggio dall’aria all’acqua la distanza fra due fronti d’onda successivi si riduce nel rapporto di 4 a 3.
 ```
 
-## Perché il percorso è stazionario {#stazionario}
+## Interferenza e stazionarietà del cammino ottico {#stazionario}
 
 L’onda che giunge in $B$ è la somma dei contributi di tutti i percorsi, e ciascuno ha una fase proporzionale al tempo impiegato, uguale a $\omega T$. Trascurando le differenze di intensità, l’ampiezza complessiva è
 
@@ -47,12 +47,12 @@ $$A = \sum_{j} e^{i\omega T_j}.$$
 Ogni addendo è una freccia di lunghezza 1, e la somma si ottiene disponendole una di seguito all’altra. Lontano dal percorso di tempo stazionario $T$ varia rapidamente da un percorso al successivo, le frecce ruotano di molti gradi a ogni passo e la spezzata si avvolge su sé stessa, dando un contributo trascurabile. Vicino a esso la variazione è del secondo ordine, le frecce hanno quasi la stessa direzione e si sommano. L’ampiezza proviene in pratica dai percorsi il cui tempo differisce da quello stazionario per meno di mezzo periodo dell’oscillazione.
 
 ```figura nome=cammini
-La somma (4) per 121 percorsi che attraversano la superficie in punti equidistanti. In ambra i percorsi vicini a quello di tempo minimo.
+Fra i 121 percorsi che contribuiscono alla somma (4) e attraversano la superficie in punti equidistanti, quelli in ambra sono i più vicini al percorso di tempo minimo.
 ```
 
 Ogni percorso dà quindi il proprio contributo, e il raggio è la regione nella quale i contributi si rinforzano, sicché l’ipotesi di una scelta anticipata diventa superflua. La regione si assottiglia al diminuire del periodo, e l’ottica geometrica ne è il limite. Richard Feynman estese il ragionamento agli elettroni in un lavoro del 1948, fondando una formulazione della meccanica quantistica nella quale l’ampiezza di un processo è la somma, su tutte le storie possibili, di frecce la cui fase è l’azione divisa per $\hbar$. La somma sui cammini di un circuito quantistico, che il modulo 1 introdurrà, ne è la versione discreta.
 
-## Dalla luce ai corpi {#maupertuis}
+## Analogia fra rifrazione e moto di una particella {#maupertuis}
 
 Si consideri ora una particella di energia $E$ che passi da una regione in cui l’energia potenziale è $V_1$ a una in cui è $V_2$, separate da una superficie piana. La forza agisce soltanto in direzione perpendicolare alla superficie, e la componente parallela della quantità di moto si conserva. Poiché il modulo della quantità di moto è $p = \sqrt{2m(E - V)}$,
 
@@ -88,7 +88,7 @@ e i raggi sono le linee perpendicolari alle superfici di fase costante. Le due e
 | principio di Fermat | principio di Maupertuis |
 | ottica ondulatoria | ? |
 
-## Completare la tabella {#onde}
+## La fase dell’onda associata a una particella {#onde}
 
 L’ultima riga suggerisce che le traiettorie siano i raggi di un’onda la cui fase è proporzionale a $W$. La costante di proporzionalità deve avere le dimensioni di un’azione, e l’ipotesi avanzata da Louis de Broglie nel 1924, a partire da considerazioni relativistiche, la identifica con $\hbar$:
 
@@ -104,12 +104,12 @@ Schrödinger, che conosceva la teoria di Hamilton da studi precedenti, ne fece i
 
 Il limite è valido quando la lunghezza d’onda è piccola rispetto alle distanze su cui l’energia potenziale varia. Un elettrone di 100 elettronvolt ha una lunghezza d’onda di 0,12 nanometri: in un tubo a raggi catodici segue una traiettoria, in un cristallo, dove gli atomi distano qualche decimo di nanometro, produce figure di diffrazione. Una palla da tennis lanciata a trenta metri al secondo ha una lunghezza d’onda di circa $4 \cdot 10^{-34}$ metri, e nessun esperimento concepibile ne rivelerebbe la natura ondulatoria.
 
-## Il corrispettivo classico {#classico}
+## Cammini minimi su reti e propagazione dei fronti d’onda {#classico}
 
 Un problema analogo, la ricerca del percorso di costo minimo in una rete, è fra quelli classici dell’informatica, e l’algoritmo pubblicato da Edsger Dijkstra nel 1959 procede come un fronte di Huygens. A partire dall’origine esso mantiene l’insieme dei nodi già raggiunti e, a ogni passo, vi aggiunge quello che può essere raggiunto nel tempo minore; il tempo di arrivo di ciascun nodo è così determinato una volta per tutte, e il percorso si ricostruisce risalendo all’indietro. L’elenco dei tempi di arrivo è la versione discreta della funzione $W$.
 
 ```figura nome=arrivi
-I tempi di arrivo su una griglia nella quale la zona a destra è tre volte più lenta. Lo spostamento in diagonale è permesso.
+Il calcolo dei tempi di arrivo sulla griglia ammette spostamenti diagonali e tiene conto della riduzione della velocità a un terzo nella regione di destra.
 ```
 
 Su una griglia i percorsi sono costretti a seguire otto direzioni, e il risultato si avvicina soltanto in parte alla legge della rifrazione. John Tsitsiklis nel 1995, e poco dopo James Sethian, modificarono il procedimento in modo che risolva direttamente la (8), con lo stesso ordine dei calcoli; i metodi che ne derivano servono alla sismologia, alla robotica e alla fabbricazione dei circuiti.
@@ -138,7 +138,7 @@ Per il segmento rettilineo, che attraversa la superficie a 0,75 metri, si ha $cT
 La differenza relativa è inferiore allo 0,6%, sebbene il punto di attraversamento si sia spostato di 16 centimetri. È la proprietà di un punto stazionario: uno spostamento finito modifica poco il tempo. Rispetto al periodo della luce, circa due milionesimi di nanosecondo, la differenza è invece enorme, e i percorsi intorno al segmento rettilineo si annullano per interferenza.
 ```
 
-## Problema: La parabola come raggio di luce {#parabola_raggio}
+## Problema: Traiettoria parabolica in un campo gravitazionale uniforme {#parabola_raggio}
 
 Un sasso di massa $m$ si muove nel campo di gravità con energia $E$. Si ricavi la forma della traiettoria dalla sola (5), applicata a strati orizzontali sottilissimi, senza usare l’equazione del moto.
 
@@ -162,7 +162,7 @@ La traiettoria è una parabola, per la quale, ponendo $P = mv_x$, si riconosce l
 Il tempo non compare in alcun passaggio, poiché il principio di Maupertuis determina la forma della traiettoria e lascia indeterminata la legge oraria. Un raggio di luce descriverebbe la stessa curva in un mezzo il cui indice diminuisse verso l’alto come $\sqrt{E - mgy}$; l’aria sopra una strada rovente, che ha l’indice minore in basso, curva i raggi nel verso opposto e produce i miraggi.
 ```
 
-## Problema: Lo spessore di un raggio {#spessore}
+## Problema: Estensione trasversale dei cammini che interferiscono {#spessore}
 
 Fra una sorgente e un rivelatore distanti $L$ si considerino i percorsi composti di due segmenti che si incontrano a metà strada, a distanza $d$ dalla linea retta. Si stimi il valore di $d$ oltre il quale i contributi si annullano, e lo si calcoli per la luce verde, per un elettrone di 100 elettronvolt e per una palla da tennis, con $L$ uguale a un metro.
 

@@ -5,7 +5,7 @@ simbolo: oracolo
 slide: 94
 fonti: D. Deutsch, Quantum Theory, the Church–Turing Principle and the Universal Quantum Computer, 1985 | D. Deutsch, R. Jozsa, Rapid Solution of Problems by Quantum Computation, 1992 | R. Cleve, A. Ekert, C. Macchiavello, M. Mosca, Quantum Algorithms Revisited, 1998 | Mermin, §2.2
 ---
-Nell’articolo del 1985 che definiva il calcolatore quantistico universale, David Deutsch volle mostrare che la nuova macchina poteva svolgere almeno un compito in modo precluso a quelle classiche. L’esempio che scelse riguarda una funzione di un solo bit ed è privo di utilità pratica, ma contiene già il procedimento degli algoritmi successivi, che consiste nel porre la funzione in una fase e nel far interferire i suoi valori. Nella versione originaria il procedimento forniva una risposta soltanto in metà dei casi; la formulazione oggi in uso, che riesce sempre, fu pubblicata nel 1998 da Richard Cleve, Artur Ekert, Chiara Macchiavello e Michele Mosca, i quali riconobbero nei diversi algoritmi noti una struttura comune.
+Nel 1985 David Deutsch propose di confrontare le risorse necessarie a un calcolatore classico e a uno quantistico per determinare se una funzione di un bit sia costante. Il procedimento codifica i valori della funzione nelle fasi relative delle ampiezze e ne sfrutta l’interferenza. Nella versione originaria si otteneva una risposta conclusiva in metà dei casi. La variante deterministica oggi in uso fu pubblicata nel 1998 da Richard Cleve, Artur Ekert, Chiara Macchiavello e Michele Mosca nell’ambito di uno studio sulla struttura comune a diversi algoritmi quantistici.
 
 ## Il problema di Deutsch {#problema}
 
@@ -26,7 +26,7 @@ $$\frac{(-1)^{f(0)} + (-1)^{f(1)}}{2}\ket{0} + \frac{(-1)^{f(0)} - (-1)^{f(1)}}{
 Se i due valori coincidono la seconda ampiezza è nulla, e la misura dà 0; se sono diversi è nulla la prima, e la misura dà 1. L’esito è uguale a $f(0) \oplus f(1)$ con certezza, dopo una sola interrogazione.
 
 ```figura nome=deutsch
-Le ampiezze del registro per le quattro funzioni, dopo l’oracolo e prima della misura. Le colonne rivolte verso il basso sono negative.
+Per ciascuna delle quattro funzioni si confrontano le ampiezze del registro dopo l’oracolo e prima della misura, rappresentando con colonne rivolte verso il basso i valori negativi.
 ```
 
 ```esempio vista=interference

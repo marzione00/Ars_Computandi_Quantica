@@ -1,16 +1,16 @@
 ---
 titolo: Oracoli, interrogazioni e complessità
-obiettivo: Precisare che cosa si misura quando si confrontano procedimenti classici e quantistici.
+obiettivo: Definire il costo di un algoritmo nel modello a interrogazioni e precisare la portata del confronto fra algoritmi classici e quantistici.
 simbolo: oracolo
 fonti: A. M. Turing, On Computable Numbers, 1936 | A. M. Turing, Systems of Logic Based on Ordinals, 1939 | T. Baker, J. Gill, R. Solovay, Relativizations of the P =? NP Question, 1975 | D. Deutsch, Quantum Theory, the Church–Turing Principle and the Universal Quantum Computer, 1985 | E. Bernstein, U. Vazirani, Quantum Complexity Theory, 1997 | R. P. Feynman, Simulating Physics with Computers, 1982 | Mermin, §2.1
 ---
-I due algoritmi di questo modulo risolvono problemi costruiti appositamente per confrontare le capacità di un calcolatore quantistico con quelle di un calcolatore classico, sicché il loro interesse dipende interamente dal significato che si attribuisce a tale confronto. Occorre dunque stabilire, prima di esaminarli, quale risorsa si misuri, in quale modello di calcolo la si misuri e quale conclusione generale sia lecito trarre dal risultato. Le tre questioni appartengono all’informatica teorica classica, che le ha formulate alcuni decenni prima della nascita del calcolo quantistico, e a esse è dedicata la presente lezione.
+Nel confronto fra due algoritmi si possono contare le operazioni elementari oppure, quando i dati sono accessibili attraverso una funzione, le interrogazioni necessarie a ricavarne una proprietà. La distinzione è essenziale per interpretare i risultati di Bernstein e Vazirani e di Simon. Un limite sul numero di interrogazioni riguarda l’accesso alla funzione e, da solo, non determina il costo complessivo del calcolo.
 
 ## Dalla calcolabilità al costo del calcolo {#calcolabilita}
 
-Il modulo 0 ha esposto la definizione matematica di procedimento meccanico che Alan Turing diede nel 1936, dalla quale discende che alcuni problemi, pur formulati con precisione, sono privi di una soluzione algoritmica, e la **tesi di Church–Turing**, secondo la quale ogni funzione calcolabile mediante un procedimento effettivo è calcolabile da una macchina di Turing.
+La **tesi di Church–Turing**, introdotta nel modulo 0, identifica le funzioni calcolabili per mezzo di un procedimento effettivo con quelle calcolabili dalla macchina che Alan Turing definì nel 1936. Il problema dell’arresto offre un esempio dei limiti che questa caratterizzazione impone all’esistenza di una soluzione algoritmica.
 
-La tesi delimita ciò che può essere calcolato e nulla afferma sulle risorse necessarie a calcolarlo. Queste sono l’oggetto della teoria della complessità, che classifica i problemi secondo il tempo di calcolo, espresso in funzione della lunghezza $n$ dell’ingresso, e assume la crescita polinomiale di tale tempo come criterio dell’efficienza. I problemi di decisione, quelli cioè la cui risposta è un solo bit, vi sono raccolti in **classi di complessità**, delle quali interessano qui le seguenti.
+Per i problemi che ammettono una soluzione algoritmica resta da determinare il costo del procedimento. La teoria della complessità studia, fra le altre risorse, il tempo di esecuzione in funzione della lunghezza $n$ dell’ingresso e assume la crescita al più polinomiale di tale tempo come criterio di efficienza. La tabella riassume le **classi di complessità** rilevanti per i problemi di decisione, nei quali la risposta è espressa da un solo bit.
 
 | Classe | Problemi di decisione che ammettono un procedimento |
 |---|---|
@@ -24,18 +24,18 @@ Il valore 1/3 è convenzionale, poiché la ripetizione del calcolo, seguita da u
 $$\mathrm{P} \subseteq \mathrm{BPP} \subseteq \mathrm{BQP} \subseteq \mathrm{PSPACE}.$$
 
 ```figura nome=quantistiche
-Le classi di problemi risolubili con i tre modelli di calcolo, disposte secondo le inclusioni dimostrate. Le differenze di ampiezza rappresentano congetture.
+La disposizione delle classi riflette le inclusioni dimostrate fra i tre modelli di calcolo, mentre le differenze di estensione delle regioni rappresentano separazioni congetturali.
 ```
 
-La prima è immediata, perché un procedimento deterministico è un caso particolare di procedimento probabilistico, nel quale non viene compiuta alcuna scelta casuale. La seconda segue dalla possibilità di rendere reversibile ogni calcolo classico con un aumento contenuto delle risorse, dimostrata nel modulo 3, e dal fatto che la misura dello stato $H\ket{0}$ fornisce un bit casuale. La terza si ottiene osservando che la probabilità di un esito si ricava da una somma estesa a tutti i cammini di calcolo, i cui addendi, benché in numero esponenziale, possono essere calcolati e accumulati uno alla volta riutilizzando la stessa memoria.
+Ogni procedimento deterministico è un caso particolare di procedimento probabilistico, da cui segue la prima inclusione. Per la seconda bastano la costruzione reversibile del modulo 3, che simula il calcolo classico con un aumento polinomiale delle risorse, e la possibilità di generare un bit casuale misurando lo stato $H\ket{0}$. La terza inclusione riguarda lo spazio di memoria necessario per calcolare la probabilità di un esito. Benché i cammini di calcolo possano essere in numero esponenziale, se ne possono accumulare i contributi uno alla volta riutilizzando la stessa memoria.
 
-Di nessuna delle inclusioni (1) si sa dimostrare che sia propria, e la difficoltà si estende al confronto fra i due modelli di calcolo: poiché BPP e BQP sono comprese fra P e PSPACE, la dimostrazione che un calcolatore quantistico è più potente di uno classico implicherebbe che P è diversa da PSPACE, e risolverebbe quindi una questione che la teoria classica lascia aperta da oltre mezzo secolo.
+Per nessuna delle inclusioni nella (1) è stata dimostrata la disuguaglianza fra le due classi. Poiché BPP e BQP sono entrambe comprese fra P e PSPACE, una dimostrazione che separasse BPP da BQP implicherebbe anche la separazione fra P e PSPACE, uno dei problemi aperti della teoria classica della complessità.
 
-## L’ingresso della fisica nella teoria {#fisica}
+## I vincoli fisici dei modelli di calcolo {#fisica}
 
-Accanto alla tesi di Church–Turing si è affermata una sua versione quantitativa, secondo la quale ogni modello di calcolo fisicamente realizzabile può essere simulato da una macchina di Turing probabilistica con un aumento soltanto polinomiale del tempo. Mentre la tesi originaria riguarda i procedimenti, questa seconda formulazione contiene un’affermazione sul mondo fisico, e può pertanto essere messa alla prova da una teoria fisica.
+La versione quantitativa della tesi di Church–Turing afferma che una macchina di Turing probabilistica può simulare ogni modello di calcolo fisicamente realizzabile con un aumento al più polinomiale del tempo di esecuzione. Il riferimento alla realizzabilità del modello rende la validità della tesi dipendente dalle leggi fisiche che governano il dispositivo.
 
-La difficoltà fu indicata da Richard Feynman, il quale osservò, in una relazione tenuta nel 1981 e pubblicata l’anno seguente, che la simulazione classica di un sistema quantistico composto da molte parti sembra richiedere risorse che crescono esponenzialmente con il loro numero, e ne trasse il suggerimento di affidare la simulazione a un dispositivo che obbedisse esso stesso alle leggi quantistiche. Nel 1985 David Deutsch definì una macchina di Turing quantistica, ne esibì una universale e propose di leggere la tesi di Church–Turing come un principio fisico. Il lavoro che Ethan Bernstein e Umesh Vazirani presentarono nel 1993, e che verrà esaminato nella prossima lezione, sottopose infine il modello di Deutsch ai metodi della teoria della complessità, definendo la classe BQP e dimostrandone le prime relazioni con le classi tradizionali.
+In una relazione del 1981, pubblicata l’anno successivo, Richard Feynman osservò che le risorse necessarie alla simulazione classica di un sistema quantistico sembravano crescere esponenzialmente con il numero dei suoi componenti. Propose quindi di affidare la simulazione a un dispositivo che obbedisse alle stesse leggi del sistema studiato. Nel 1985 David Deutsch definì una macchina di Turing quantistica, ne costruì un modello universale e propose di interpretare la tesi di Church–Turing come un principio fisico. Nel 1993 Ethan Bernstein e Umesh Vazirani applicarono al modello di Deutsch i metodi della teoria della complessità, definendo la classe BQP e dimostrandone le prime relazioni con le classi di complessità già note.
 
 ## Il modello a interrogazioni {#interrogazioni}
 
@@ -79,12 +79,12 @@ c[0] = measure b;
 ```
 
 ```figura nome=oracolo
-L’oracolo interrogato con un ingresso alla volta, poi con una sovrapposizione, infine letto.
+Il confronto fra interrogazioni su singoli ingressi e su una loro sovrapposizione comprende la misura finale del registro.
 ```
 
 Dopo l’oracolo lo stato contiene i quattro valori di $f$, ma la misura ne restituisce uno soltanto, relativo a un ingresso estratto a sorte, e un procedimento classico otterrebbe la medesima informazione scegliendo $x$ a caso prima di interrogare la funzione. Il cosiddetto parallelismo quantistico è quindi, preso isolatamente, privo di utilità, e il vantaggio dei procedimenti che seguono deriva dalle operazioni eseguite fra l’oracolo e la misura, le quali fanno interferire i termini della sovrapposizione in modo che l’esito dipenda da una proprietà globale della funzione.
 
-## Che cosa dimostra un oracolo {#relativizzazione}
+## La portata dei risultati relativi a un oracolo {#relativizzazione}
 
 Le conclusioni che si possono trarre dagli oracoli sono limitate, come la teoria classica ha chiarito con esattezza. Nel 1975 Theodore Baker, John Gill e Robert Solovay costruirono due oracoli $A$ e $B$ tali che
 

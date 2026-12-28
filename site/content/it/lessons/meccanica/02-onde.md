@@ -4,11 +4,11 @@ obiettivo: Ricavare l’equazione delle onde, risolverla come somma di onde viag
 simbolo: onda
 fonti: J. le Rond d’Alembert, Recherches sur la courbe que forme une corde tenduë mise en vibration, 1747 | D. Bernoulli, Réflexions et éclaircissemens sur les nouvelles vibrations des cordes, 1753 | W. R. Hamilton, Researches Respecting Vibration, Connected with the Theory of Light, 1839 | Lord Rayleigh, On Progressive Waves, 1877 | T. H. Havelock, The Propagation of Disturbances in Dispersive Media, 1914 | R. Courant, K. Friedrichs, H. Lewy, Über die partiellen Differenzengleichungen der mathematischen Physik, 1928 | K. Karplus, A. Strong, Digital Synthesis of Plucked-String and Drum Timbres, 1983 | G. F. Wheeler, W. P. Crummett, The Vibrating String Controversy, 1987 | Halliday, Resnick, Walker, §§16.1–16.7 | Lay, §6.8
 ---
-Lo stato di una particella è composto di due numeri, quello di una corda che vibra dell’intera forma della corda e della velocità di ogni suo punto. Nel 1747 Jean le Rond d’Alembert scrisse l’equazione che ne governa il moto e la risolse sommando due onde che viaggiano in versi opposti; pochi anni dopo Daniel Bernoulli ne diede una seconda soluzione, come sovrapposizione di oscillazioni stazionarie. La controversia sulla generalità della seconda, ricordata nella lezione 4 di Algebra, si chiuse con il riconoscimento che le due descrizioni sono equivalenti.
+Per specificare lo stato di una particella vincolata a una retta bastano due numeri, mentre per una corda vibrante occorre assegnare lo spostamento e la velocità di ogni suo punto. Nel 1747 Jean le Rond d’Alembert formulò l’equazione del moto della corda e ne espresse la soluzione come somma di due onde che si propagano in versi opposti. Pochi anni dopo Daniel Bernoulli propose una rappresentazione in termini di modi stazionari. La controversia sulla generalità di questa seconda rappresentazione, ricordata nella lezione 4 di Algebra, riguardava le condizioni di equivalenza fra le due soluzioni.
 
 Entrambe le descrizioni si conservano nella meccanica quantistica, dove i modi stazionari diventano gli stati di energia definita, e i gruppi di onde che viaggiano rappresentano particelle in movimento. Quale sia la velocità di un gruppo, questione che gli studiosi dell’ottica avevano affrontato nell’Ottocento, divenne perciò un problema di primo piano quando Louis de Broglie associò un’onda all’elettrone.
 
-## Dalle perline alla corda {#corda}
+## Il limite continuo di una catena di masse {#corda}
 
 La lezione 7 di Algebra studia un filo teso che porta alcune perline di massa $m$ a distanza $a$. Se $\tau$ è la tensione e $u_j$ lo spostamento trasversale della perlina $j$, la legge di Newton per piccoli spostamenti è
 
@@ -35,7 +35,7 @@ $$g(s) = -f(-s).$$
 L’onda riflessa ha la forma di quella incidente, rovesciata sia nel verso di propagazione sia nel segno. L’inversione del segno equivale a uno sfasamento di mezzo giro, e uno sfasamento analogo si incontrerà nella lezione 6, quando un’ampiezza quantistica viene riflessa da un gradino di potenziale.
 
 ```figura nome=viaggio
-Un impulso che percorre una corda e si riflette all’estremo fisso. La forma è calcolata con la (3) e la (4).
+Le equazioni (3) e (4) descrivono la propagazione dell’impulso lungo la corda e la sua riflessione all’estremo fisso.
 ```
 
 ## Modi stazionari {#stazionari}
@@ -51,7 +51,7 @@ $$u(x, t) = \sum_{n=1}^{\infty} b_n\,\sin\frac{n\pi x}{L}\,\cos\frac{n\pi vt}{L}
 Ogni termine evolve per conto proprio, e ricomporre la somma a un istante successivo richiede soltanto di aggiornare i coseni.
 
 ```figura nome=pizzico
-Una corda pizzicata a un terzo della lunghezza, in mezzo periodo. Nessun attrito è considerato.
+Il moto della corda pizzicata a un terzo della sua lunghezza è rappresentato per mezzo periodo in assenza di attrito.
 ```
 
 Il moto di una corda pizzicata è assai diverso da quello di una sinusoide. La forma triangolare perde la punta, che si divide in due spigoli diretti verso gli estremi, e fra di essi la corda si mantiene parallela a sé stessa. La (3) lo spiega senza calcoli, perché la somma di due triangoli traslati è composta di segmenti; la (6) produce lo stesso risultato mediante una somma di infiniti termini. La prima descrizione è vantaggiosa quando interessa la forma in un istante, la seconda quando interessano le frequenze.
@@ -72,7 +72,7 @@ $$\omega(k) = 2\omega_0\left|\sin\frac{ka}{2}\right|.$$
 
 Per lunghezze d’onda molto maggiori di $a$ il seno si confonde con il proprio argomento, e si ha $\omega = \omega_0ak = vk$. Quando la lunghezza d’onda diventa confrontabile con la distanza fra le perline la pulsazione cresce più lentamente di $k$, e non supera mai $2\omega_0$. Ogni mezzo reale possiede una propria relazione $\omega(k)$. Per le onde sulla superficie dell’acqua profonda è $\omega = \sqrt{gk}$, per la luce nel vetro la deviazione dalla proporzionalità produce i colori del prisma, e per un elettrone libero la lezione 4 troverà $\omega = \hbar k^2/2m$.
 
-## La velocità di un gruppo {#gruppo}
+## Velocità di fase e velocità di gruppo {#gruppo}
 
 La cresta di un’onda sinusoidale si sposta con la **velocità di fase** $\omega/k$. Un’onda di questo tipo è però estesa a tutto lo spazio e identica in ogni punto, e non può trasportare un segnale né rappresentare un oggetto localizzato, per il quale occorre sovrapporre onde con numeri d’onda diversi. Il caso più semplice è la somma di due onde uguali con numeri d’onda $k \pm \kappa$ e pulsazioni $\omega \pm \epsilon$:
 
@@ -85,20 +85,20 @@ $$v_g = \frac{d\omega}{dk},$$
 la **velocità di gruppo**. Per giustificarla si scriva il gruppo come un integrale di onde $e^{i(kx - \omega(k)t)}$ con ampiezze concentrate intorno a $k_0$, e si sviluppi la pulsazione al primo ordine, $\omega(k) \approx \omega_0 + v_g(k - k_0)$. L’integrale si riduce al prodotto dell’onda con numero d’onda $k_0$ per una funzione della sola combinazione $x - v_gt$, che si sposta quindi senza deformarsi. I termini del secondo ordine, trascurati in questo calcolo, provocano un allargamento graduale, che la lezione 5 esaminerà per l’elettrone.
 
 ```figura nome=gruppo
-Un gruppo di onde sull’acqua profonda, dove la velocità di gruppo è la metà di quella di fase. La sfera segue una cresta.
+La sfera segue la cresta di un’onda in acqua profonda, dove la velocità di fase è doppia rispetto alla velocità di gruppo.
 ```
 
-Il concetto fu scoperto più volte. Hamilton trattò la propagazione di un gruppo in un mezzo dispersivo nel 1839, e ne pubblicò soltanto brevi riassunti, che rimasero senza seguito. George Gabriel Stokes assegnò la questione come tema d’esame a Cambridge nel 1876, Lord Rayleigh ne sviluppò la teoria a partire dal 1877, e il lavoro di Hamilton tornò alla luce nel 1914, quando Thomas Havelock lo segnalò in una monografia.
+Nel suo studio sulla velocità di gruppo Hamilton trattò la propagazione di un gruppo in un mezzo dispersivo nel 1839, e ne pubblicò soltanto brevi riassunti, che rimasero senza seguito. George Gabriel Stokes assegnò la questione come tema d’esame a Cambridge nel 1876, Lord Rayleigh ne sviluppò la teoria a partire dal 1877, e il lavoro di Hamilton tornò alla luce nel 1914, quando Thomas Havelock lo segnalò in una monografia.
 
 Per una particella libera la relazione $\omega = \hbar k^2/2m$ fornisce una velocità di gruppo $\hbar k/m$, doppia di quella di fase. Poiché la quantità di moto è $\hbar k$, la velocità di gruppo coincide con quella della particella classica, e l’altra è priva di significato diretto. Il risultato è una delle ragioni per le quali l’idea di de Broglie apparve plausibile.
 
-## Il corrispettivo classico {#classico}
+## Simulazione delle onde mediante modi normali e differenze finite {#classico}
 
-Le due soluzioni dell’equazione delle onde corrispondono a due programmi. Quello fondato sui modi calcola i coefficienti con una trasformata di Fourier, li moltiplica per i coseni e torna alla forma, con un numero di operazioni proporzionale a $N\log N$ per qualunque istante. Quello fondato sulla (3) tratta la corda come una memoria circolare di $2N$ celle, il cui contenuto scorre di un posto a ogni passo e cambia segno agli estremi: un passo richiede soltanto di spostare un indice. Nel 1983 Kevin Karplus e Alex Strong pubblicarono un metodo di sintesi del suono che si riduce a questo schema, con l’aggiunta della media fra celle vicine che simula lo smorzamento, e che poteva essere eseguito in tempo reale dai microprocessori dell’epoca.
+Alle due rappresentazioni del moto della corda corrispondono algoritmi con costi diversi. Il metodo dei modi normali determina i coefficienti mediante la trasformata di Fourier, li moltiplica per i rispettivi fattori cosinusoidali e ricostruisce il profilo della corda in un istante assegnato con un numero di operazioni proporzionale a $N\log N$. Il metodo basato sulla (3) utilizza una memoria circolare di $2N$ celle nella quale lo scorrimento dei valori, con inversione di segno agli estremi, richiede a ogni passo il solo aggiornamento di un indice. Nel 1983 Kevin Karplus e Alex Strong impiegarono un procedimento di questo tipo per sintetizzare il suono in tempo reale con i microprocessori dell’epoca, simulando lo smorzamento mediante una media fra celle adiacenti.
 
 Un terzo programma sostituisce le derivate con differenze, e calcola il valore in un punto al tempo successivo dai valori nel punto stesso e nei due adiacenti. Richard Courant, Kurt Friedrichs e Hans Lewy dimostrarono nel 1928 che un procedimento siffatto può convergere soltanto se in un passo di durata $h$ l’onda percorre una distanza non superiore a quella fra due punti, $vh \leq a$. La ragione è che il valore esatto dipende dai dati contenuti in un intervallo di ampiezza $2vt$, sicché un programma che consulti un intervallo minore trascura una parte dei dati necessari. Una limitazione simile vale per un circuito quantistico composto di porte fra qubit adiacenti, nel quale dopo $d$ strati una misura può dipendere soltanto dai qubit che distano al più $d$ posti.
 
-## Problema: Due corde annodate {#giunzione}
+## Problema: Riflessione e trasmissione alla giunzione fra due corde {#giunzione}
 
 Una corda di densità $\mu_1$ è annodata nell’origine a una di densità $\mu_2$, con la stessa tensione. Un’onda di ampiezza 1 giunge dalla prima. Si calcolino le ampiezze dell’onda riflessa e di quella trasmessa, e si verifichi la conservazione dell’energia.
 
@@ -124,7 +124,7 @@ che è l’energia incidente.
 Se la seconda corda è molto più pesante, $k_2$ cresce e $r$ tende a $-1$, e il nodo si comporta come un estremo fisso; se le corde sono uguali la riflessione scompare. Le stesse due condizioni, continuità della funzione e della derivata, si imporranno alla funzione d’onda di un elettrone che incontra un gradino di potenziale, e daranno le stesse formule.
 ```
 
-## Problema: Fase e gruppo in tre mezzi {#mezzi}
+## Problema: Velocità di fase e di gruppo in tre mezzi {#mezzi}
 
 Si calcolino le velocità di fase e di gruppo per la catena di perline con $ka = \pi/2$ e con $ka = \pi$, per le onde del mare aperto con lunghezza d’onda di 100 metri, e per una relazione della forma $\omega = Ck^2$.
 

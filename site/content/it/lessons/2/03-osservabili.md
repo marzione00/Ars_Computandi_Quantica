@@ -4,7 +4,7 @@ obiettivo: Associare a una grandezza fisica un operatore hermitiano e ricavarne 
 simbolo: magnete
 fonti: W. Gerlach, O. Stern, Der experimentelle Nachweis der Richtungsquantelung im Magnetfeld, 1922 | W. Pauli, Zur Quantenmechanik des magnetischen Elektrons, 1927 | J. von Neumann, Mathematische Grundlagen der Quantenmechanik, 1932 | Haroche, Raimond, §2.1
 ---
-Nel 1922 Otto Stern e Walther Gerlach inviarono un fascio di atomi d’argento attraverso un campo magnetico disomogeneo, che devia ciascun atomo in misura proporzionale alla componente verticale del suo momento magnetico. La fisica classica prevedeva una distribuzione continua di deviazioni, poiché i momenti sono orientati a caso; sullo schermo comparvero due strisce separate. La grandezza misurata assume dunque due soli valori, e la teoria deve spiegare sia la discretezza dei valori sia il modo in cui le probabilità dipendono dallo stato. L’interpretazione corretta, fondata sullo spin dell’elettrone, divenne disponibile soltanto fra il 1925 e il 1927, e Wolfgang Pauli le diede la forma matematica che segue. La lezione 10 di Meccanica ne studia il moto in un campo.
+Nel 1922 Otto Stern e Walther Gerlach inviarono un fascio di atomi d’argento attraverso un campo magnetico disomogeneo, che deviava ciascun atomo in proporzione alla componente verticale del suo momento magnetico. Per un insieme di momenti orientati casualmente, la teoria classica prevedeva una distribuzione continua delle deviazioni. Le due strisce distinte osservate sullo schermo richiedevano una teoria capace di spiegare sia i valori discreti della grandezza misurata sia la dipendenza delle rispettive probabilità dallo stato. Fra il 1925 e il 1927 l’introduzione dello spin dell’elettrone e la sua formulazione matematica a opera di Wolfgang Pauli fornirono tale interpretazione. La lezione 10 di Meccanica studia la dinamica dello spin in un campo magnetico.
 
 ## Autovettori e autovalori {#autovalori}
 
@@ -35,7 +35,7 @@ Esse sono allo stesso tempo hermitiane e unitarie, e rappresentano quindi sia os
 L’esperimento di Stern e Gerlach può essere ripetuto con più magneti disposti uno dopo l’altro, ciascuno dei quali lascia proseguire il fascio superiore.
 
 ```figura nome=magneti
-Magneti in successione. La lettera indica la componente misurata da ciascuno; il fascio inferiore viene fermato.
+Nella successione degli apparati di Stern e Gerlach, la lettera indica la componente misurata da ciascun apparato e il fascio inferiore viene arrestato.
 ```
 
 Due misure consecutive di Z concordano sempre, poiché la prima ha lasciato il sistema in un autovettore. Una misura di X eseguita sullo stato $\ket{0}$ dà i due esiti con probabilità 1/2, e lascia il sistema in $\ket{+}$ o in $\ket{-}$; una nuova misura di Z trova perciò entrambi i valori con uguale frequenza, e il risultato della prima è perduto. Il programma esegue le tre misure sullo stesso qubit, racchiudendo la seconda fra due porte H, che convertono una misura di Z in una misura di X.
@@ -73,7 +73,7 @@ $$XZ - ZX = -2iY,$$
 
 e le componenti dello spin sono pertanto incompatibili. Vi sono invece osservabili di due qubit che commutano pur essendo composte da matrici che non commutano, come il prodotto di due X e il prodotto di due Z; i codici di correzione del modulo 7 si servono di questa circostanza per rilevare gli errori senza leggere il dato protetto.
 
-## Il corrispettivo classico {#classico}
+## Distribuzioni stazionarie e autovettori {#classico}
 
 Autovalori e autovettori intervengono anche nella teoria delle macchine probabilistiche. Una distribuzione $p$ che resti invariata sotto l’azione di una matrice stocastica, $Sp = p$, è un autovettore con autovalore 1, e per le catene di Markov i cui stati comunicano fra loro senza periodicità essa è unica e viene raggiunta qualunque sia la distribuzione iniziale, con una rapidità stabilita dal secondo autovalore in ordine di grandezza. Su questi fatti si fondano gli algoritmi che esplorano insiemi molto grandi mediante cammini casuali e l’ordinamento delle pagine web introdotto da Google.
 

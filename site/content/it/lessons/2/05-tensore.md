@@ -1,11 +1,11 @@
 ---
 titolo: Prodotto tensoriale ed entanglement
-obiettivo: Descrivere più qubit e riconoscere gli stati che non si scompongono in parti.
+obiettivo: Costruire lo spazio degli stati di un sistema di più qubit e distinguere gli stati prodotto dagli stati puri entangled.
 simbolo: legami
 slide: 449
 fonti: A. Einstein, B. Podolsky, N. Rosen, Can Quantum-Mechanical Description of Physical Reality Be Considered Complete?, 1935 | E. Schrödinger, Discussion of Probability Relations between Separated Systems, 1935 | J. S. Bell, On the Einstein Podolsky Rosen Paradox, 1964 | A. Aspect, J. Dalibard, G. Roger, Experimental Test of Bell’s Inequalities Using Time-Varying Analyzers, 1982 | Mermin, §1.5 | Haroche, Raimond, §2.4 | Wilde, §3.6
 ---
-Nella descrizione dei sistemi composti si presenta la proprietà più singolare della teoria quantistica. Nel 1935 Albert Einstein, Boris Podolsky e Nathan Rosen mostrarono che due sistemi che abbiano interagito possono trovarsi in uno stato nel quale la misura del primo permette di prevedere con certezza il risultato di quella del secondo, per quanto lontano esso sia, e ne dedussero che la teoria fosse incompleta. Commentando il lavoro, Erwin Schrödinger diede al fenomeno il nome di *Verschränkung*, tradotto da lui stesso con **entanglement**, e lo indicò come il tratto caratteristico della meccanica quantistica. Questa lezione ne espone la forma matematica e il criterio, trovato da John Bell nel 1964, che lo distingue da ogni correlazione classica.
+Nel 1935 Albert Einstein, Boris Podolsky e Nathan Rosen osservarono che, per opportuni stati di due sistemi lontani, la misura eseguita sul primo consente di prevedere con certezza il risultato di una misura sul secondo. Sulla base di un criterio di realtà e di un’ipotesi di località ne dedussero l’incompletezza della descrizione quantistica. Nel commentare il lavoro, Erwin Schrödinger introdusse il termine *Verschränkung*, che egli stesso tradusse con **entanglement**, per caratterizzare la relazione fra le parti di un sistema il cui stato puro non si fattorizza. Nel 1964 John Bell individuò un vincolo sulle correlazioni previste dalle teorie locali a variabili nascoste che alcune di queste preparazioni quantistiche violano.
 
 ## Il prodotto tensoriale {#prodotto}
 
@@ -49,7 +49,7 @@ $$\ket{\Phi^+} = \frac{\ket{00} + \ket{11}}{\sqrt{2}},$$
 per la quale il determinante vale 1/2, il massimo possibile.
 
 ```figura nome=tensore
-Le ampiezze di due qubit disposte in tabella. Nei primi tre casi ogni casella è il prodotto della riga per la colonna; per la coppia di Bell i fattori non esistono.
+Nei primi tre esempi ciascuna ampiezza dei due qubit si fattorizza nel prodotto di un coefficiente di riga e di uno di colonna. Per la coppia di Bell questa fattorizzazione è impossibile.
 ```
 
 Il circuito che prepara la coppia di Bell si compone di una porta H e di una CNOT.
@@ -143,11 +143,11 @@ c = measure q;
 
 Gli esperimenti, condotti da Clauser, da Alain Aspect nel 1982 e in seguito con precisione crescente, hanno confermato il valore quantistico e la violazione della (4); il premio Nobel del 2022 ne ha riconosciuto l’importanza. Le correlazioni dell’entanglement non si possono dunque attribuire a informazioni condivise in anticipo. Esse non permettono neppure di trasmettere segnali: gli esiti di ciascun qubit, considerati separatamente, sono casuali qualunque misura venga eseguita sull’altro.
 
-## Il corrispettivo classico {#classico}
+## Il gioco di Bell e il limite delle strategie classiche {#classico}
 
 La (4) ammette una lettura informatica, come limite alle prestazioni di due giocatori che cooperano senza comunicare. Un arbitro invia a ciascuno un bit casuale, $x$ e $y$, e i due vincono se le risposte $a$ e $b$ soddisfano $a \oplus b = x \wedge y$. Ogni strategia classica vince al più in tre casi su quattro, e il risultato si ottiene rispondendo sempre 0; condividendo una coppia di Bell e scegliendo le misure appena descritte si raggiunge la probabilità $\cos^2(\pi/8) \approx 0{,}854$. È uno dei pochi casi in cui un vantaggio quantistico è dimostrato senza ipotesi di complessità, e se ne fa uso per certificare dispositivi crittografici e generatori di numeri casuali di cui non si conosce il funzionamento interno.
 
-## Esercizio: L’altra parità {#parita}
+## Esercizio: Preparazione di uno stato di Bell a parità dispari {#parita}
 
 Si prepari lo stato $(\ket{01} + \ket{10})/\sqrt{2}$, nel quale i due qubit hanno sempre valori opposti.
 

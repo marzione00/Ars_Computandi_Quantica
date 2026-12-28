@@ -1,29 +1,29 @@
 ## Il laboratorio
 
-La pagina è divisa in tre parti: a sinistra i testi, al centro il programma, a destra il circuito e lo stato dei qubit. Il pulsante **Esegui** calcola le probabilità esatte di tutti i risultati, alle quali affianca un campione di misure simulate, quale lo fornirebbe un dispositivo. I pulsanti **Al rallentatore** e **Passo** seguono invece una singola esecuzione, una porta alla volta, e le schede ne mostrano il medesimo istante da punti di vista differenti.
+Nel laboratorio il testo della lezione affianca l’editor del programma e la rappresentazione del circuito. Con **Esegui** si confrontano le probabilità esatte degli esiti con le frequenze osservate in un campione di misure simulate. I comandi **Al rallentatore** e **Passo** permettono di seguire una singola esecuzione porta per porta. Le schede descrivono lo stato del sistema allo stesso punto del calcolo.
 
-- **Risultati**: le probabilità degli esiti, calcolate e ottenute per campionamento.
+- In **Risultati** si confrontano la distribuzione teorica degli esiti e le frequenze relative del campione.
 - In **Ampiezze** la lunghezza di ogni freccia rappresenta il modulo e la direzione indica la fase. Se gli stati finali con probabilità non nulla sono più di 128, la vista mostra i 128 più probabili e indica la probabilità complessiva degli altri.
-- **Interferenza**: i contributi che formano ciascuna nuova ampiezza, e il modo in cui si sommano.
-- **Sfere**: il vettore di Bloch di ogni qubit considerato separatamente dagli altri.
-- **Matrice**: l’operatore corrispondente alla porta in corso.
-- **Legami**: l’entropia di ciascun qubit e l’informazione condivisa da ogni coppia.
+- La scheda **Interferenza** mostra i contributi che si sommano per formare ciascuna ampiezza dopo l’applicazione di una porta.
+- In **Sfere** il vettore di Bloch rappresenta lo stato di ciascun qubit considerato separatamente dal resto del sistema.
+- La scheda **Matrice** riporta gli elementi dell’operatore associato alla porta in esecuzione.
+- In **Legami** si possono esaminare l’entropia dei singoli qubit e l’informazione mutua di ciascuna coppia.
 
-Quando una misura ammette due esiti il laboratorio ne estrae uno secondo le rispettive probabilità, e permette di seguire anche l’altro. Premendo una porta nel disegno si raggiunge direttamente il passo corrispondente.
+Quando una misura ammette due esiti, il simulatore ne estrae uno in base alle rispettive probabilità. Per esaminare l’evoluzione corrispondente all’altro esito si può selezionare il ramo alternativo. Selezionando una porta nel circuito si raggiunge direttamente il passo corrispondente.
 
 ## Le lezioni e gli esercizi
 
-Una lezione si può leggere accanto al programma oppure, con la **Modalità di lettura**, a pagina intera. Ogni esempio possiede i pulsanti che lo aprono nel laboratorio, e può essere modificato liberamente, poiché il testo della lezione conserva l’originale. Le figure animate procedono da sole o un momento alla volta.
+La **Modalità di lettura** estende la lezione all’intera pagina. I comandi associati a ciascun esempio ne aprono una copia modificabile nel laboratorio, mantenendo inalterata la versione riportata nella lezione. Le animazioni si possono seguire in modo continuo oppure un fotogramma alla volta.
 
-La verifica di un esercizio confronta ciò che il programma calcola con ciò che viene richiesto, cioè lo stato finale, le probabilità degli esiti o l’intera trasformazione, secondo i casi. Il correttore accetta soluzioni equivalenti che rispettano i vincoli indicati, come le porte ammesse, la parte di circuito da completare e il numero di strati. Quando si cambia lezione, il programma modificato rimane nell’editor. Prima di aprire un altro esempio o cambiare lingua si possono scaricare le modifiche. I programmi rimangono nella pagina e non vengono inviati ad alcun server; per conservarli o trasmetterli si può scaricare il file oppure copiare un collegamento che li contiene.
+A seconda della consegna, il correttore verifica lo stato finale, la distribuzione degli esiti o l’intera trasformazione realizzata dal circuito. Sono ammesse soluzioni equivalenti che rispettino i vincoli specificati sulle porte, sulla porzione di circuito da completare e sul numero di strati. Il programma resta nell’editor quando si cambia lezione. Prima di aprire un altro esempio o di cambiare lingua è possibile scaricare il file con le modifiche. Poiché l’esecuzione avviene nel browser e il programma non viene inviato a un server, per conservarlo o condividerlo occorre salvare il file oppure copiare il collegamento che ne contiene il testo.
 
 ## L’ordine dei qubit
 
-L’etichetta di uno stato si legge secondo l’ordine del disegno, dall’alto verso il basso: precedono i registri dichiarati per primi e, all’interno di un registro, gli indici più alti. Con `qubit[3] q;` lo stato si scrive quindi $\ket{q_2 q_1 q_0}$, e il qubit 0 corrisponde all’ultima cifra, come nelle slide dei moduli 5, 6 e 7. Con `qubit a; qubit b;` si scrive $\ket{a\,b}$, come in quelle dei moduli 3 e 4. I bit classici seguono la stessa regola.
+L’etichetta dello stato segue l’ordine dei qubit nel circuito, dall’alto verso il basso. I registri compaiono nell’ordine di dichiarazione e gli indici di ciascun registro in ordine decrescente. Alla dichiarazione `qubit[3] q;` corrisponde quindi la scrittura $\ket{q_2 q_1 q_0}$, con il qubit 0 all’estrema destra, secondo la convenzione delle slide dei moduli 5, 6 e 7. Per i due registri distinti `qubit a; qubit b;` si usa la notazione $\ket{a\,b}$ dei moduli 3 e 4. La stessa convenzione vale per i bit classici.
 
 ## Il linguaggio
 
-I programmi sono scritti nella parte di **OpenQASM 3** che riguarda i circuiti. Ogni istruzione termina con un punto e virgola, e i due segni `//` introducono un commento.
+Il laboratorio interpreta il sottoinsieme di **OpenQASM 3** dedicato alla descrizione dei circuiti. Il punto e virgola conclude le istruzioni semplici, mentre la sequenza `//` introduce un commento che si estende fino alla fine della riga.
 
 | Scrittura | Significato |
 |---|---|

@@ -2,17 +2,17 @@
 rinvii: 0/01-decisione#macchina | 0/02-automi#gerarchia | 4/01-oracoli#fisica
 vedi: arresto | church-turing | automa
 
-Modello di calcolo introdotto da Alan Turing nel 1936, composto da un nastro illimitato diviso in celle, da una testina che ne legge una alla volta e da una tabella finita di regole. In base allo stato interno e al simbolo letto, ogni regola stabilisce il simbolo da scrivere, lo spostamento della testina e lo stato successivo. Una macchina universale riceve sul nastro la descrizione di un’altra macchina e ne riproduce il comportamento, e su questa possibilità si fonda la distinzione fra calcolatore e programma.
+La macchina di Turing è un modello di calcolo introdotto da Alan Turing nel 1936. Una testina scorre lungo un nastro illimitato suddiviso in celle e, a ogni passo, legge un simbolo. In base al simbolo e allo stato interno, una tabella finita di regole determina la scrittura, il movimento della testina e lo stato successivo. La distinzione fra calcolatore e programma si fonda sulla possibilità di costruire una macchina universale che riproduca il comportamento di un’altra macchina a partire dalla descrizione ricevuta sul nastro.
 
 ```figura nome=macchina momento=3
-Una macchina a tre stati che calcola il successore di un numero binario.
+La macchina attraversa tre stati nel calcolo del successore di un numero binario.
 ```
 
 ## Problema dell’arresto {#arresto}
 rinvii: 0/01-decisione#arresto
 vedi: macchina-di-turing | riduzione
 
-Problema che chiede di stabilire, data una macchina e un ingresso, se il calcolo abbia termine. Nessun algoritmo lo risolve in tutti i casi: supponendone l’esistenza si costruisce una macchina che, applicata alla propria descrizione, termina se e soltanto se non termina. L’argomento è quello diagonale di Cantor, e l’insolubilità si trasmette per riduzione a molti altri problemi. Un calcolatore quantistico, simulabile da una macchina di Turing, incontra lo stesso limite.
+Dati una macchina e un ingresso, il problema dell’arresto consiste nello stabilire se l’esecuzione abbia termine. L’esistenza di un algoritmo generale di decisione condurrebbe, per diagonalizzazione, a una macchina che sulla propria descrizione termina se e soltanto se non termina. L’indecidibilità si estende per riduzione ad altri problemi e vale anche per i calcolatori quantistici, simulabili da una macchina di Turing.
 
 ```figura nome=diagonale momento=4
 La riga di D si ottiene invertendo la diagonale, e differisce da ogni riga della tabella.
@@ -22,10 +22,10 @@ La riga di D si ottiene invertendo la diagonale, e differisce da ogni riga della
 rinvii: 0/01-decisione#tesi | 4/01-oracoli#fisica | 8/04-conclusione#tesi
 vedi: macchina-di-turing | bqp
 
-Affermazione secondo la quale le funzioni calcolabili con un procedimento effettivo sono quelle calcolabili da una macchina di Turing. Non è un teorema, perché uno dei due termini è una nozione intuitiva. La sua versione estesa riguarda il costo, e sostiene che ogni modello fisicamente realizzabile si possa simulare con un aumento polinomiale del tempo: il calcolo quantistico lascia intatta la prima formulazione e mette in discussione la seconda.
+Secondo la tesi di Church–Turing, ogni funzione calcolabile mediante un procedimento effettivo è calcolabile da una macchina di Turing. Il carattere intuitivo della nozione di procedimento effettivo distingue questa tesi da un teorema di equivalenza fra modelli formali. La versione estesa riguarda il costo della simulazione e postula che, per ogni modello fisicamente realizzabile, l’aumento del tempo di calcolo sia al più polinomiale. È su questa seconda formulazione che verte il confronto con il calcolo quantistico.
 
 ```figura nome=storia momento=4
-Le tappe della storia del calcolo, dalla definizione di calcolabilità agli standard post-quantum.
+La cronologia collega la formulazione della nozione di calcolabilità allo sviluppo dei modelli di calcolo successivi.
 ```
 
 ## Linguaggio formale {#linguaggio}
@@ -35,7 +35,7 @@ vedi: automa | macchina-di-turing
 Insieme di parole finite composte con i simboli di un alfabeto. Un problema che ammetta come risposta sì oppure no si identifica con il linguaggio delle parole per le quali la risposta è affermativa, e risolverlo significa riconoscere se una parola vi appartenga. La gerarchia di Chomsky ordina i linguaggi in quattro livelli, secondo la memoria di cui deve disporre la macchina che li riconosce.
 
 ```figura nome=linguaggi momento=3
-I quattro livelli della gerarchia di Chomsky, con il tipo di memoria che ciascuno richiede.
+La memoria disponibile per il riconoscimento di un linguaggio distingue i quattro livelli della gerarchia di Chomsky.
 ```
 
 ## Automa finito {#automa}
@@ -45,17 +45,17 @@ vedi: linguaggio | macchina-di-turing
 Macchina che legge una parola da sinistra a destra, un simbolo alla volta, e conserva come unica memoria lo stato in cui si trova, scelto in un insieme finito. La parola è accettata quando la lettura si conclude in uno degli stati designati a questo scopo. La memoria limitata ha conseguenze dimostrabili: nessun automa riconosce, per esempio, le parole formate da un certo numero di zeri seguiti dallo stesso numero di uni.
 
 ```figura nome=automa momento=4
-L’automa che calcola il resto della divisione per 3 di un numero scritto in base due.
+L’automa determina il resto della divisione per 3 leggendo una alla volta le cifre binarie del numero.
 ```
 
 ## Macchina non deterministica, probabilistica, quantistica {#nondeterminismo}
 rinvii: 0/02-automi#nondeterminismo | 0/04-complessita#caso
 vedi: bpp | interferenza | p-np
 
-Tre estensioni della macchina deterministica, nelle quali una configurazione può avere più successori. Nella prima una parola è accettata quando esiste almeno un cammino favorevole; nella seconda a ogni cammino è assegnata una probabilità e i contributi si sommano; nella terza a ogni cammino corrisponde un’ampiezza complessa, e i contributi possono elidersi. L’opinione che un calcolatore quantistico provi tutte le possibilità e scelga quella giusta confonde la terza nozione con la prima.
+Nei modelli di calcolo nondeterministico, probabilistico e quantistico, da una configurazione possono derivare più configurazioni successive. Nel primo modello basta che esista un cammino di accettazione. Nel secondo la probabilità di accettazione si ottiene sommando le probabilità dei cammini favorevoli. Nel terzo, i cammini che conducono allo stesso esito contribuiscono con ampiezze complesse che possono annullarsi per interferenza. L’esistenza di un cammino favorevole è quindi insufficiente a garantire il successo del calcolo quantistico.
 
 ```figura nome=percorsi momento=3
-Gli stessi quattro cammini, interpretati secondo le tre nozioni.
+Il contributo dei quattro cammini all’accettazione dipende dal modello di calcolo adottato.
 ```
 
 ## Riduzione {#riduzione}
@@ -65,7 +65,7 @@ vedi: arresto | p-np | shor
 Procedimento che trasforma ogni istanza di un problema A in un’istanza di un problema B con la stessa risposta. Una soluzione di B ne fornisce allora una di A, e la difficoltà di A si trasmette a B. Le riduzioni dimostrano l’insolubilità di molti problemi a partire da quello dell’arresto, definiscono i problemi NP-completi, e nell’algoritmo di Shor collegano la fattorizzazione alla ricerca di un periodo.
 
 ```figura nome=riduzione momento=2
-La domanda del problema A viene tradotta, e la risposta è data dal procedimento per B.
+La riduzione trasforma ogni istanza del problema A in un’istanza del problema B con la stessa risposta.
 ```
 
 ## Circuito booleano {#circuito-booleano}
@@ -75,7 +75,7 @@ vedi: circuito | universale
 Rete priva di cicli, formata da porte che ricevono uno o due bit e ne restituiscono uno. Con le porte AND, OR e NOT, o con la sola NAND, si realizza qualunque funzione da un numero fissato di bit a un bit. Poiché un circuito tratta ingressi di una sola lunghezza, a un algoritmo corrisponde una famiglia di circuiti, uno per ogni lunghezza, che un procedimento efficiente deve essere in grado di costruire.
 
 ```figura nome=sommatore momento=4
-Il semisommatore: la porta XOR calcola la cifra delle unità, la porta AND il riporto.
+Nel semisommatore la porta XOR determina la cifra delle unità e la porta AND il riporto.
 ```
 
 ## Principio di Landauer {#landauer}
@@ -85,7 +85,7 @@ vedi: reversibile | entropia
 Limite inferiore al calore prodotto dalla cancellazione di un bit, enunciato da Rolf Landauer nel 1961: almeno $kT\ln 2$, dove $k$ è la costante di Boltzmann e $T$ la temperatura assoluta. La cancellazione porta due stati possibili a uno solo e riduce l’entropia del sistema, che deve quindi aumentare nell’ambiente. Il principio riguarda le sole operazioni che perdono informazione, e lascia aperta la possibilità di calcolare senza cancellare.
 
 ```figura nome=cancellazione momento=3
-Il pistone porta entrambi i valori iniziali nello stesso stato finale, e il lavoro compiuto diventa calore.
+Il pistone porta la particella nello stesso stato finale da entrambe le posizioni iniziali, dissipando energia sotto forma di calore.
 ```
 
 ## Calcolo reversibile {#reversibile}
@@ -118,7 +118,7 @@ vedi: p-np | vantaggio
 Numero delle operazioni elementari compiute nel caso peggiore, espresso in funzione della lunghezza $n$ dell’ingresso. Interessa il suo andamento, che la notazione $O(g(n))$ descrive trascurando i fattori costanti e gli ingressi più piccoli. Un problema è considerato trattabile quando ammette un algoritmo di costo polinomiale; la distanza fra una legge polinomiale e una esponenziale supera, già per ingressi modesti, ogni progresso prevedibile dei dispositivi.
 
 ```figura nome=crescita momento=4
-Tre leggi di crescita, disegnate in proporzione.
+Le tre curve confrontano sulla stessa scala la crescita del costo di calcolo al variare della dimensione dell’ingresso.
 ```
 
 ## P e NP {#p-np}
@@ -128,7 +128,7 @@ vedi: costo | bqp | riduzione
 P è la classe dei problemi risolubili in tempo polinomiale; NP quella dei problemi le cui soluzioni, una volta proposte, si verificano in tempo polinomiale. Ogni problema di P appartiene a NP, e se valga anche l’inclusione opposta è una questione aperta. Un problema è NP-completo quando appartiene a NP e ogni altro problema della classe vi si riduce. Per i problemi NP-completi non si conosce alcun algoritmo quantistico efficiente.
 
 ```figura nome=classi momento=3
-Le classi P, NP, PSPACE ed EXP, ciascuna contenuta nella successiva.
+Nell’ordine P, NP, PSPACE ed EXP, ciascuna classe è contenuta nella successiva.
 ```
 
 ## Classe BPP {#bpp}
@@ -138,7 +138,7 @@ vedi: nondeterminismo | bqp
 Classe dei problemi risolubili in tempo polinomiale da una macchina che può estrarre bit a caso, con probabilità di errore non superiore a 1/3. Il valore della soglia è convenzionale: ripetendo il calcolo e adottando la risposta più frequente l’errore diminuisce esponenzialmente con il numero delle ripetizioni. Per un calcolatore quantistico, anch’esso soggetto a errori di questo genere, BPP costituisce il termine di paragone classico.
 
 ```figura nome=maggioranza momento=3
-La probabilità che sbagli la maggioranza, in funzione del numero delle ripetizioni.
+La probabilità di errore della decisione a maggioranza dipende dal numero di prove indipendenti.
 ```
 
 ## Entropia di Shannon {#entropia}
@@ -148,7 +148,7 @@ vedi: canale | misto
 Quantità media di informazione, misurata in bit, fornita da un simbolo di una sorgente casuale: $H = -\sum_x p(x)\log_2 p(x)$. Raggiunge il massimo quando i simboli sono equiprobabili e si annulla quando il risultato è certo. Shannon dimostrò nel 1948 che essa è il limite della compressione, perché nessun codice può rappresentare i simboli con un numero medio di bit inferiore. L’analogo per gli stati quantistici è l’entropia di von Neumann.
 
 ```figura nome=entropia momento=3
-L’entropia di una moneta in funzione della probabilità di testa.
+L’entropia del lancio di una moneta varia con la probabilità di ottenere testa.
 ```
 
 ## Canale e capacità {#canale}
@@ -158,7 +158,7 @@ vedi: entropia | correzione
 Un canale è un mezzo di trasmissione che può alterare i simboli inviati; la sua capacità è la massima quantità di informazione che l’uscita fornisce sull’ingresso. A ogni velocità inferiore alla capacità esistono codici la cui probabilità di errore è piccola a piacere, mentre a velocità superiori l’errore è inevitabile. Il codice a ripetizione è l’esempio più semplice di ridondanza, e il più dispendioso.
 
 ```figura nome=canale momento=4
-Lo schema di una comunicazione secondo Shannon, con un codice che ripete ogni bit tre volte.
+Nello schema di comunicazione di Shannon il codificatore trasmette tre copie di ciascun bit.
 ```
 
 ## Cifrario a blocco monouso {#cifrario}
@@ -168,7 +168,7 @@ vedi: simmetrica | bb84
 Cifrario che somma al messaggio, bit per bit, una chiave casuale della stessa lunghezza, impiegata una volta soltanto. Offre segretezza perfetta: il cifrato è compatibile in ugual misura con ogni messaggio, e la sua conoscenza lascia immutate le probabilità di partenza. Shannon dimostrò che una chiave più breve del messaggio esclude questa garanzia, e la difficoltà si trasferisce così alla consegna della chiave.
 
 ```figura nome=cifrario momento=4
-Lo stesso cifrato corrisponde, con un’altra chiave, a un messaggio diverso.
+Chiavi diverse associano allo stesso testo cifrato messaggi distinti.
 ```
 
 ## Funzione unidirezionale {#unidirezionale}
@@ -188,7 +188,7 @@ vedi: caos | meccanica-statistica
 Insieme di tutti gli stati di un sistema classico, ciascuno individuato dalle posizioni $q$ e dalle quantità di moto $p$. Per $N$ particelle libere di muoversi in tre dimensioni ha $6N$ dimensioni. Le equazioni di Hamilton assegnano a ogni punto il successivo: per ciascuno passa una sola traiettoria, e il volume di una regione trasportata dal moto rimane costante. Ogni grandezza del sistema è una funzione del punto, e possiede perciò un valore determinato prima di essere misurata.
 
 ```figura nome=pendolo momento=2
-La traiettoria chiusa di un pendolo che oscilla.
+Il moto periodico del pendolo descrive una traiettoria chiusa nel piano delle fasi.
 ```
 
 ## Determinismo e caos {#caos}
@@ -198,7 +198,7 @@ vedi: spazio-fasi | meccanica-statistica
 Una teoria è deterministica quando le sue leggi assegnano a ogni stato un solo futuro. La proprietà riguarda le equazioni, e va distinta dalla prevedibilità, che dipende dalla precisione con cui lo stato è noto. In un sistema caotico la distanza fra due stati vicini cresce in modo esponenziale, e la durata di una previsione aumenta soltanto con il logaritmo della precisione iniziale, sicché un sistema deterministico può essere imprevedibile.
 
 ```figura nome=previsione momento=3
-Due stati con le prime dieci cifre uguali, dopo otto passi di una legge deterministica.
+Dopo otto iterazioni della stessa legge deterministica si confrontano due stati le cui prime dieci cifre inizialmente coincidevano.
 ```
 
 ## Campo {#campo}
@@ -208,7 +208,7 @@ vedi: interferenza | spazio-fasi
 Ente fisico esteso nello spazio, il cui stato è costituito da uno o più valori per ogni punto. Il campo elettromagnetico, descritto dalle equazioni di Maxwell, possiede energia e quantità di moto proprie, e si propaga senza bisogno di un mezzo. In un volume limitato si scompone in oscillazioni elementari, i modi, ciascuna con una frequenza. Onde classiche e stati quantistici seguono lo stesso principio di sovrapposizione lineare; la differenza sta nel numero delle ampiezze, $2n$ per $n$ onde con due componenti e $2^n$ per $n$ qubit.
 
 ```figura nome=campo momento=2
-Un’onda elettromagnetica, con il campo elettrico e quello magnetico.
+Le frecce rappresentano le componenti elettrica e magnetica dell’onda elettromagnetica.
 ```
 
 ## Meccanica statistica {#meccanica-statistica}
@@ -218,7 +218,7 @@ vedi: entropia | landauer | corpo-nero
 Teoria che deduce le proprietà dei corpi macroscopici dal moto di un gran numero di particelle. Un macrostato, descritto da poche grandezze osservabili, è realizzato da $W$ microstati, e la sua entropia è $S = k \ln W$. L’avvicinamento all’equilibrio è il passaggio verso macrostati con un numero di microstati immensamente maggiore. La probabilità vi esprime una conoscenza incompleta, poiché dietro a ogni distribuzione esiste un microstato determinato.
 
 ```figura nome=meta momento=2
-La ripartizione di cento molecole fra le due metà di un recipiente.
+La distribuzione assegna una probabilità a ogni ripartizione di cento molecole fra le due metà del recipiente.
 ```
 
 ## Corpo nero {#corpo-nero}
@@ -228,7 +228,7 @@ vedi: quanto | meccanica-statistica
 Corpo che assorbe tutta la radiazione ricevuta. Lo spettro che esso emette dipende soltanto dalla temperatura, e si realizza in laboratorio con una cavità dotata di un piccolo foro. L’equipartizione classica dell’energia prevede un’emissione che cresce senza limite con la frequenza; la legge di Wien è corretta soltanto alle frequenze alte. La formula proposta da Planck nell’ottobre del 1900 comprende i due casi, e la sua derivazione introdusse la costante $h$ nel conteggio degli stati.
 
 ```figura nome=spettro momento=3
-La densità di energia secondo Planck, secondo Wien e secondo l’equipartizione.
+Le tre curve confrontano le previsioni della legge di Planck, della legge di Wien e del principio di equipartizione per la densità di energia.
 ```
 
 ## Quanto di energia {#quanto}
@@ -238,7 +238,7 @@ vedi: corpo-nero | modello-bohr
 Quantità $h\nu$ nella quale un oscillatore o una radiazione di frequenza $\nu$ scambia energia, dove $h$ è la costante di Planck. L’elemento finito compare nel 1900 come mezzo di conteggio; nel 1905 Einstein lo attribuì alla luce stessa, e ne dedusse che l’energia degli elettroni liberati da un metallo è $h\nu - W$. L’effetto Compton assegna al quanto di luce, che prese più tardi il nome di fotone, anche una quantità di moto, $h\nu/c$.
 
 ```figura nome=fotoelettrico momento=3
-L’energia degli elettroni liberati da due metalli: la pendenza delle rette è la costante di Planck.
+Per entrambi i metalli la pendenza della retta che lega l’energia cinetica massima alla frequenza della luce incidente è la costante di Planck.
 ```
 
 ## Modello atomico di Bohr {#modello-bohr}
@@ -248,7 +248,7 @@ vedi: quanto | corrispondenza
 Modello del 1913, nel quale l’atomo può trovarsi soltanto in certi stati stazionari, privi di irraggiamento, e la luce viene emessa o assorbita nel passaggio fra due di essi, con frequenza data da $h\nu = E_m - E_n$. Per l’idrogeno le energie sono proporzionali a $-1/n^2$, e riproducono la formula di Balmer. Le orbite sono calcolate con la meccanica classica e l’assenza di irraggiamento la contraddice: il modello guidò la ricerca fino al 1925 malgrado l’incoerenza.
 
 ```figura nome=atomo momento=2
-Il passaggio dal terzo al secondo livello dell’idrogeno, e la luce che ne deriva.
+La transizione dal terzo al secondo livello dell’idrogeno determina la frequenza della radiazione emessa.
 ```
 
 ## Principio di corrispondenza {#corrispondenza}
@@ -258,17 +258,17 @@ vedi: modello-bohr | decoerenza
 Regola formulata da Bohr, e così chiamata nel 1920, che a ogni passaggio consentito fra due stati stazionari fa corrispondere una componente armonica del moto classico. Bohr la considerava una legge della teoria quantistica, valida per ogni numero quantico, della quale l’accordo con la fisica classica per numeri elevati è una conseguenza. I manuali chiamano spesso con lo stesso nome il solo accordo, o il requisito generale che una teoria spieghi il successo della precedente. Il limite classico richiede ipotesi ulteriori: la media su intervalli piccoli, l’interazione con l’ambiente e pacchetti stretti rispetto alla scala delle forze.
 
 ```figura nome=limite momento=3
-La posizione di un oscillatore al quarantesimo livello, confrontata con quella classica.
+La distribuzione della posizione dell’oscillatore al quarantesimo livello è confrontata con quella del moto classico.
 ```
 
 ## Complementarità {#complementarita}
 rinvii: fisica/07-indeterminazione#complementarita | fisica/07-indeterminazione#fenditure
 vedi: indeterminazione | fenditure | bb84
 
-Relazione fra due descrizioni che sono entrambe necessarie a esaurire le informazioni ottenibili da un sistema, e che richiedono disposizioni sperimentali incompatibili. Il concetto fu introdotto da Bohr nel 1927. Nella forma quantitativa lega il contrasto $V$ delle frange di interferenza alla distinguibilità $D$ dei cammini mediante la disuguaglianza $D^2 + V^2 \leq 1$: ogni informazione sul cammino, registrata in un altro sistema anche se nessuno la legge, riduce le frange in misura corrispondente.
+Bohr introdusse nel 1927 la nozione di complementarità per descrivere il rapporto fra descrizioni che richiedono condizioni sperimentali incompatibili e che sono entrambe necessarie per esaurire le informazioni accessibili sul sistema. In un interferometro a due cammini il contrasto $V$ delle frange e la distinguibilità $D$ dei percorsi soddisfano la disuguaglianza $D^2 + V^2 \leq 1$. La registrazione del percorso in un altro sistema può quindi limitare il contrasto anche quando il dato rimane inutilizzato.
 
 ```figura nome=dualita momento=2
-Una traccia parziale del cammino, e le frange che ancora rimangono.
+Una registrazione parziale del cammino consente di osservare ancora le frange con un contrasto ridotto.
 ```
 
 ## Contestualità {#contestualita}
@@ -278,7 +278,7 @@ vedi: variabili-nascoste | osservabile | pauli
 Impossibilità di assegnare a ogni osservabile un valore indipendente dalle altre grandezze misurate con essa. Fu dimostrata da Kochen e Specker nel 1967, per ogni sistema con almeno tre stati distinguibili. Nel quadrato di Mermin e Peres nove osservabili di due qubit sono disposte in una tabella: il prodotto dei valori dovrebbe risultare $+1$ calcolato per righe e $-1$ calcolato per colonne. La conclusione non dipende dallo stato del sistema, e ha impieghi nel calcolo quantistico a profondità costante.
 
 ```figura nome=quadrato momento=4
-Un’assegnazione di valori che viola la condizione della terza colonna.
+L’assegnazione proposta viola il vincolo sul prodotto dei valori della terza colonna.
 ```
 
 ## Variabili nascoste {#variabili-nascoste}
@@ -288,17 +288,17 @@ vedi: disuguaglianza | contestualita | onda-pilota
 Grandezze che, aggiunte allo stato quantistico, determinerebbero gli esiti delle misure o le loro probabilità. L’argomento di Einstein, Podolsky e Rosen le richiede, se vale la località. Il teorema di Bell mostra che, quando ogni esito dipende soltanto da circostanze locali e le scelte delle misure ne sono indipendenti, la somma $S$ non supera 2; le coppie entangled raggiungono 2,83. Restano ammissibili variabili nascoste non locali, come le posizioni nella teoria di de Broglie e Bohm.
 
 ```figura nome=piani momento=3
-I sedici modi di fissare gli esiti in anticipo, e il valore di una coppia di Bell.
+Il valore ottenuto con una coppia di Bell supera quelli delle sedici assegnazioni predeterminate degli esiti.
 ```
 
 ## Problema della misura {#problema-misura}
 rinvii: fisica/09-interpretazioni#misura | fisica/09-interpretazioni#schema
 vedi: misura | decoerenza | molti-mondi | onda-pilota | collasso
 
-Incompatibilità di tre affermazioni: lo stato quantistico descrive il sistema in modo completo; evolve sempre secondo un’equazione lineare; ogni misura ha un solo esito. Applicando l’equazione all’apparecchio si ottiene infatti una sovrapposizione di indicazioni diverse. Le interpretazioni si distinguono per l’affermazione che abbandonano. La decoerenza spiega perché l’interferenza fra le indicazioni sia inosservabile, e non basta a selezionarne una.
+Il problema della misura nasce dall’incompatibilità fra la completezza della descrizione mediante il vettore di stato, la validità universale dell’evoluzione lineare e l’unicità dell’esito di ciascuna misura. Applicata al sistema e all’apparecchio, l’evoluzione lineare produce infatti una sovrapposizione di indicazioni diverse. La decoerenza spiega la soppressione dell’interferenza fra queste indicazioni, lasciando aperto il problema della selezione di un singolo esito.
 
 ```figura nome=trilemma momento=1
-Le tre affermazioni che non possono essere vere insieme.
+Ciascuna interpretazione modifica almeno una delle tre ipotesi all’origine del problema della misura.
 ```
 
 ## Teoria di de Broglie e Bohm {#onda-pilota}
@@ -308,7 +308,7 @@ vedi: variabili-nascoste | problema-misura | fenditure
 Teoria proposta da de Broglie nel 1927 e sviluppata da Bohm nel 1952, detta anche dell’onda pilota. Le particelle possiedono in ogni istante una posizione, e la funzione d’onda ne determina la velocità con una legge deterministica. La probabilità esprime l’ignoranza della posizione iniziale, e le previsioni coincidono con quelle ordinarie. La velocità di una particella entangled dipende dalla posizione istantanea dell’altra, a qualunque distanza: la non località è esplicita, e non permette di trasmettere segnali.
 
 ```figura nome=guida momento=2
-Le traiettorie delle particelle dopo due fenditure.
+Le traiettorie descrivono il moto delle particelle oltre lo schermo con le due fenditure.
 ```
 
 ## Interpretazione di Everett {#molti-mondi}
@@ -318,7 +318,7 @@ vedi: problema-misura | decoerenza
 Interpretazione del 1957, nota anche come interpretazione a molti mondi, che applica l’equazione di Schrödinger a ogni sistema, osservatore compreso. Dopo una misura lo stato contiene un termine per ogni esito, in ciascuno dei quali l’osservatore ne ha registrato uno solo, e la decoerenza impedisce ai termini di interferire. Il punto più discusso è il significato della probabilità quando ogni esito si realizza. Deutsch vi trovò la motivazione per definire il calcolatore quantistico universale.
 
 ```figura nome=rami momento=3
-I quattro termini che si formano dopo due misure, con i loro pesi.
+Alle quattro sequenze di esiti delle due misure corrispondono altrettanti termini con i rispettivi pesi.
 ```
 
 ## Riduzione dello stato {#collasso}
@@ -338,7 +338,7 @@ vedi: fase | ampiezza
 Espressione della forma $a + ib$, dove $a$ e $b$ sono numeri reali e $i^2 = -1$. Si rappresenta come una freccia nel piano, individuata dal modulo, che ne è la lunghezza, e dalla fase, l’angolo con l’asse reale. Nella moltiplicazione i moduli si moltiplicano e le fasi si sommano, sicché un fattore $e^{i\varphi}$ esprime una rotazione. Le ampiezze della teoria quantistica sono numeri di questo tipo.
 
 ```figura nome=giro momento=2
-Il prodotto di due numeri complessi: una rotazione seguita da un cambiamento di scala.
+Moltiplicare per un numero complesso non nullo equivale a una rotazione seguita da un cambiamento di scala.
 ```
 
 ## Spazio vettoriale {#spazio-vettoriale}
@@ -348,17 +348,17 @@ vedi: base | sovrapposizione | hilbert
 Insieme di oggetti che si possono sommare fra loro e moltiplicare per un numero, con le regole consuete del calcolo. Gli oggetti possono essere frecce, liste di numeri, polinomi, funzioni o stringhe di bit. La dimensione è il numero dei vettori di una base, uguale per tutte le basi. Gli stati di un sistema quantistico formano uno spazio vettoriale complesso, e la possibilità di sommarli è la sovrapposizione.
 
 ```figura nome=dimensione momento=2
-Lo spazio generato da uno, due e tre vettori indipendenti.
+Aggiungendo vettori linearmente indipendenti, lo spazio generato passa da una retta a un piano e infine all’intero spazio tridimensionale.
 ```
 
 ## Procedimento di Gram e Schmidt {#gram-schmidt}
 rinvii: algebra/03-proiezioni#ortonormali | algebra/03-proiezioni#proiezione
 vedi: base | prodotto-scalare
 
-Costruzione che da vettori indipendenti ricava una base ortonormale dello stesso spazio. Si percorrono i vettori uno alla volta, si sottrae da ciascuno la proiezione su quelli già ottenuti e si divide il resto per la sua lunghezza. In aritmetica approssimata l’ordine in cui si eseguono le sottrazioni è importante, perché gli errori di arrotondamento possono distruggere l’ortogonalità quando i vettori di partenza sono quasi allineati.
+Il procedimento di Gram–Schmidt trasforma una famiglia di vettori linearmente indipendenti in una base ortonormale del sottospazio che essi generano. A ciascun vettore si sottrae la proiezione sul sottospazio generato dai precedenti e si normalizza il residuo. In aritmetica finita, quando i vettori iniziali sono quasi allineati, l’ordine delle operazioni incide sulla perdita di ortogonalità dovuta agli errori di arrotondamento.
 
 ```figura nome=ortogonali momento=4
-Due vettori resi perpendicolari e di lunghezza 1.
+I due vettori ottenuti per ortonormalizzazione sono perpendicolari e hanno entrambi norma unitaria.
 ```
 
 ## Determinante {#determinante}
@@ -368,7 +368,7 @@ vedi: autovettore | unitario
 Numero associato a una matrice quadrata, uguale al rapporto fra l’area, o il volume, dell’immagine di una figura e quella della figura stessa. È negativo se l’orientamento viene rovesciato, ed è zero quando la trasformazione riduce la dimensione e non si può invertire. Il determinante di un prodotto è il prodotto dei determinanti. Gli autovalori di $A$ sono i numeri per i quali $\det(A - \lambda I) = 0$.
 
 ```figura nome=determinante momento=1
-Un quadrato e la sua immagine; con due colonne scambiate il determinante cambia segno.
+Scambiando le due colonne della matrice si inverte l’orientamento dell’immagine del quadrato e il determinante cambia segno.
 ```
 
 ## Commutatore {#commutatore}
@@ -388,7 +388,7 @@ vedi: spazio-vettoriale | prodotto-scalare | delta
 Spazio vettoriale dotato di prodotto scalare e completo, nel quale cioè ogni successione i cui termini si avvicinano indefinitamente fra loro ha un limite appartenente allo spazio. Le funzioni di quadrato integrabile ne sono l’esempio più importante, e gli stati di una particella su una retta vi appartengono. In dimensione finita la completezza è automatica, e la distinzione rispetto a uno spazio con prodotto scalare scompare.
 
 ```figura nome=gradini momento=2
-La densità di probabilità su un numero crescente di intervalli.
+Al crescere del numero degli intervalli, le colonne approssimano la densità di probabilità con una risoluzione crescente.
 ```
 
 ## Delta di Dirac {#delta}
@@ -398,7 +398,7 @@ vedi: hilbert | autovettore
 Regola che associa a ogni funzione continua il suo valore in un punto. Si può immaginare come il limite di una successione di picchi sempre più alti e stretti con area 1, e nessuna funzione ordinaria raggiunge quel limite. Paul Dirac la introdusse per descrivere gli stati di posizione definita, e Laurent Schwartz le diede una collocazione rigorosa nella teoria delle distribuzioni.
 
 ```figura nome=picco momento=2
-Tre picchi con area 1, sempre più stretti: la media della funzione tende al valore nel centro.
+Al restringersi dei tre picchi di area unitaria, la media pesata della funzione tende al valore che essa assume nel punto centrale.
 ```
 
 ## Teorema spettrale {#spettrale}
@@ -408,7 +408,7 @@ vedi: autovettore | osservabile | esponenziale
 Teorema secondo il quale ogni operatore hermitiano su uno spazio di dimensione finita possiede una base ortonormale di autovettori, con autovalori reali. L’operatore si scrive allora $A = \sum_k a_k P_k$, dove $P_k$ sono i proiettori sui sottospazi degli autovettori, e una funzione di $A$ si ottiene applicandola agli autovalori. La teoria della misura e quella dell’evoluzione ne dipendono; la forma generale, valida anche in dimensione infinita, è dovuta a John von Neumann.
 
 ```figura nome=invariante momento=2
-La dimostrazione: trovato un autovettore, il piano perpendicolare viene trasformato in sé.
+Il piano ortogonale all’autovettore individuato è invariante per l’azione della matrice simmetrica.
 ```
 
 ## Esponenziale di un operatore {#esponenziale}
@@ -418,7 +418,7 @@ vedi: unitario | spettrale | trotter
 Operatore $e^A$ definito dalla somma delle potenze di $A$ divise per i rispettivi fattoriali. Se $H$ è hermitiano, $e^{-iHt/\hbar}$ è unitario, e descrive l’evoluzione di un sistema isolato con energia $H$; gli autovettori restano fermi e ciascuno acquista una fase proporzionale al proprio autovalore. Il teorema di Stone afferma il viceversa: ogni evoluzione unitaria e continua nel tempo ha questa forma.
 
 ```figura nome=avvolgimento momento=2
-Tre energie su una retta e le fasi corrispondenti su un cerchio.
+Ai tre valori dell’energia sulla retta corrispondono tre fattori di fase sulla circonferenza.
 ```
 
 ## Formula di Trotter {#trotter}
@@ -428,7 +428,7 @@ vedi: esponenziale | commutatore
 Espressione dell’esponenziale di una somma mediante passi alternati, $e^{A+B} = \lim_{n \to \infty}(e^{A/n}e^{B/n})^n$. Quando i due operatori non commutano il prodotto dei due esponenziali è diverso da quello della somma, e l’errore di $n$ passi diminuisce come $1/n$. Su di essa si fonda la simulazione quantistica di un sistema fisico: l’evoluzione complessiva viene ottenuta alternando evoluzioni semplici, ciascuna eseguibile con poche porte.
 
 ```figura nome=passi momento=3
-Il percorso di uno stato sulla sfera, ottenuto con un numero crescente di passi.
+Aumentando il numero dei passi si confrontano approssimazioni successive della traiettoria dello stato sulla sfera.
 ```
 
 ## Decomposizione di Schmidt {#schmidt}
@@ -438,7 +438,7 @@ vedi: tensore | entanglement | traccia-parziale
 Scrittura di uno stato di due sistemi come somma $\sum_k s_k\ket{u_k}\ket{w_k}$, nella quale i vettori di ciascun sistema sono ortonormali e i coefficienti positivi. Il numero dei termini si chiama rango di Schmidt: vale 1 se e soltanto se lo stato è un prodotto, e misura quanti numeri occorrano per rappresentarlo. Nessuna operazione unitaria eseguita separatamente sui due sistemi modifica i coefficienti.
 
 ```figura nome=schmidt momento=2
-I coefficienti di uno stato di due qubit in basi che ruotano: a 31,7 gradi ne restano due.
+Nelle basi ruotate di 31,7 gradi rimangono soltanto due coefficienti non nulli dello stato dei due qubit.
 ```
 
 ## Stato a prodotto di matrici {#prodotto-matrici}
@@ -448,7 +448,7 @@ vedi: schmidt | gottesman-knill | vantaggio
 Rappresentazione di uno stato di molti qubit disposti in fila mediante una matrice per ciascun posto e per ciascun valore. Se il rango di Schmidt di ogni taglio non supera $\chi$, il numero dei dati cresce come $n\chi^2$ e non come $2^n$, e un calcolatore classico può seguire l’evoluzione. Gli stati con molto entanglement richiedono matrici di ordine esponenziale, e sfuggono a questo metodo.
 
 ```figura nome=catena momento=3
-Otto qubit in fila e il rango di Schmidt di ciascun taglio.
+A ogni suddivisione della catena di otto qubit è associato il corrispondente rango di Schmidt.
 ```
 
 ## Traccia parziale {#traccia-parziale}
@@ -458,7 +458,7 @@ vedi: misto | schmidt | decoerenza
 Operazione che dalla matrice densità di un sistema composto ricava quella di una sua parte. Si divide la matrice in blocchi, uno per ogni coppia di valori della parte che interessa, e si sostituisce ciascun blocco con la somma dei suoi elementi diagonali. Il risultato contiene tutte le previsioni sulle misure eseguite su quella parte soltanto. Se lo stato complessivo è entangled, la matrice ridotta descrive uno stato misto.
 
 ```figura nome=traccia momento=2
-La matrice densità di due qubit divisa in blocchi e quella ridotta del primo.
+La suddivisione in blocchi della matrice densità dei due qubit facilita il calcolo della matrice ridotta del primo.
 ```
 
 ## Gruppo {#gruppo}
@@ -468,7 +468,7 @@ vedi: sottogruppo | carattere | periodo
 Insieme con un’operazione associativa, un elemento neutro e un inverso per ogni elemento. Ne sono esempi i resti modulo $N$ con la somma, quelli privi di divisori comuni con $N$ rispetto al prodotto, le rotazioni e gli operatori unitari. Il teorema di Lagrange afferma che il numero degli elementi di un sottogruppo divide quello del gruppo, perché le classi laterali lo ripartiscono in parti uguali.
 
 ```figura nome=orbita momento=3
-I resti invertibili modulo 21 e i cicli della moltiplicazione per 2.
+La moltiplicazione per 2 ripartisce i resti invertibili modulo 21 in cicli.
 ```
 
 ## Carattere di un gruppo {#carattere}
@@ -478,7 +478,7 @@ vedi: gruppo | fourier | sottogruppo
 Funzione che associa a ogni elemento di un gruppo commutativo un numero complesso di modulo 1, trasformando l’operazione del gruppo in una moltiplicazione. Per i resti modulo $N$ i caratteri sono le onde $e^{2\pi ikx/N}$, per le stringhe di bit i segni $(-1)^{k \cdot x}$. La trasformata di Fourier è il passaggio alla base dei caratteri, e porta la sovrapposizione di un sottogruppo nei caratteri che valgono 1 su di esso.
 
 ```figura nome=duale momento=3
-Gli elementi sovrapposti di un gruppo e le probabilità dei suoi caratteri.
+Alle ampiezze degli elementi del gruppo nella sovrapposizione iniziale corrisponde una distribuzione di probabilità sui caratteri dopo la trasformata.
 ```
 
 ## Teorema cinese dei resti {#teorema-cinese}
@@ -488,7 +488,7 @@ vedi: gruppo | rsa | shor
 Se $p$ e $q$ sono privi di divisori comuni, un numero compreso fra 0 e $pq - 1$ è determinato dai suoi resti per $p$ e per $q$, e ogni coppia di resti corrisponde a un numero. I calcoli modulo $pq$ si possono quindi eseguire separatamente sui due moduli, con numeri più piccoli. Il teorema rende veloce la decifrazione di RSA e spiega le quattro radici quadrate di 1 dalle quali l’algoritmo di Shor ricava i fattori.
 
 ```figura nome=quadro momento=2
-I resti modulo 21 in una tabella di tre righe e sette colonne.
+Le tre righe e le sette colonne della tabella individuano i ventuno resti modulo 21.
 ```
 
 ## Codice lineare {#codice-lineare}
@@ -498,7 +498,7 @@ vedi: equazioni-binarie | correzione | steane
 Sottospazio dello spazio delle stringhe di $n$ bit, i cui elementi sono le parole ammesse. Si descrive con una matrice generatrice, le cui righe lo generano, oppure con una matrice di controllo $H$, le cui righe gli sono ortogonali: una stringa è una parola quando $Hx = 0$. La distanza è il minor numero di posizioni in cui due parole differiscono, e un codice con distanza $d$ corregge ogni errore su meno di $d/2$ bit.
 
 ```figura nome=intorni momento=2
-Il codice a ripetizione di tre bit: ogni errore singolo resta vicino alla parola di partenza.
+Nel codice a ripetizione di tre bit, una singola inversione produce una stringa a distanza unitaria dalla parola trasmessa.
 ```
 
 ## Hamiltoniana {#hamiltoniana}
@@ -508,7 +508,7 @@ vedi: spazio-fasi | schroedinger | commutatore
 Energia di un sistema espressa mediante le posizioni e le quantità di moto. Nella meccanica classica è una funzione, e le sue derivate danno la legge del moto; nella meccanica quantistica è un operatore hermitiano, che determina l’evoluzione mediante l’equazione di Schrödinger e i cui autovalori sono i livelli di energia. Assegnarla equivale a specificare il sistema.
 
 ```figura nome=paesaggio momento=2
-Un’energia potenziale con due minimi e le traiettorie corrispondenti nel piano delle fasi.
+La forma delle traiettorie nel piano delle fasi dipende dall’energia del moto nel potenziale a due minimi.
 ```
 
 ## Teorema di Liouville {#liouville}
@@ -518,7 +518,7 @@ vedi: spazio-fasi | hamiltoniana | reversibile
 Teorema secondo il quale il moto di un sistema hamiltoniano conserva l’area, o il volume, di ogni regione dello spazio delle fasi, per quanto la deformi. Stati distinti restano quindi distinti, e l’incertezza iniziale, misurata dall’area, non aumenta e non diminuisce. Un’operazione logica irreversibile, che fa coincidere stati diversi, è possibile soltanto se l’informazione perduta passa all’ambiente. Il corrispettivo quantistico è l’unitarietà.
 
 ```figura nome=area momento=3
-Un insieme di stati di un pendolo, la cui area resta la stessa mentre la forma cambia.
+Durante l’evoluzione del pendolo la regione del piano delle fasi cambia forma conservando la propria area.
 ```
 
 ## Modo normale {#modo}
@@ -528,7 +528,7 @@ vedi: autovettore | fourier | stato-stazionario
 Moto di un sistema composto di parti collegate nel quale tutte oscillano con la stessa frequenza, così che la forma si conserva e ne varia soltanto l’ampiezza. I modi sono gli autovettori della matrice che descrive i richiami fra le parti, e ogni moto è una loro sovrapposizione. Quelli di una corda fissata agli estremi sono sinusoidi, con frequenze multiple della prima.
 
 ```figura nome=pizzico momento=2
-Una corda pizzicata: la sua forma è in ogni istante una somma di modi.
+Il profilo della corda pizzicata si ottiene a ogni istante per sovrapposizione dei modi di vibrazione.
 ```
 
 ## Velocità di gruppo {#velocita-gruppo}
@@ -538,7 +538,7 @@ vedi: pacchetto | campo
 Velocità $d\omega/dk$ con cui si sposta il profilo di un gruppo di onde con numeri d’onda vicini, in generale diversa dalla velocità di fase $\omega/k$, con cui si muove una singola cresta: sull’acqua profonda ne è la metà, per un elettrone libero il doppio. Un’onda di de Broglie ha velocità di gruppo uguale a quella della particella, e questa coincidenza rese plausibile l’ipotesi.
 
 ```figura nome=gruppo momento=1
-Un gruppo di onde sull’acqua e una cresta che lo attraversa.
+Il moto di una cresta attraverso il gruppo di onde permette di confrontare le velocità di fase e di gruppo.
 ```
 
 ## Principio di Fermat {#fermat}
@@ -548,7 +548,7 @@ vedi: interferenza | hamiltoniana
 Principio secondo il quale la luce segue fra due punti un percorso il cui tempo è stazionario, di solito minimo, e dal quale si ricava la legge della rifrazione. La spiegazione viene dalla teoria ondulatoria: la luce percorre tutti i cammini, e soltanto quelli vicini al tempo stazionario hanno fasi concordi e si sommano. Maupertuis ed Euler estesero l’idea ai corpi, sostituendo al tempo l’azione, e Feynman alle ampiezze quantistiche.
 
 ```figura nome=rifrazione momento=2
-Tre percorsi della luce dall’aria all’acqua, con i tempi impiegati.
+I tempi di percorrenza distinguono i tre cammini della luce fra un punto nell’aria e uno nell’acqua.
 ```
 
 ## Equazione di Schrödinger {#schroedinger}
@@ -558,7 +558,7 @@ vedi: hamiltoniana | stato-stazionario | esponenziale
 Legge di evoluzione dello stato di un sistema isolato, $i\hbar\,d\ket{\psi}/dt = H\ket{\psi}$, dove $H$ è l’operatore dell’energia. Per una particella su una retta è un’equazione differenziale per la funzione d’onda. È lineare e del primo ordine nel tempo, sicché lo stato iniziale determina i successivi, e conserva la somma delle probabilità perché $H$ è hermitiano. Erwin Schrödinger la pubblicò nel 1926.
 
 ```figura nome=elica momento=2
-La funzione d’onda di un pacchetto, disegnata come una curva nello spazio.
+Le parti reale e immaginaria della funzione d’onda determinano il profilo della curva nello spazio.
 ```
 
 ## Corrente di probabilità {#corrente}
@@ -568,7 +568,7 @@ vedi: schroedinger | tunnel
 Quantità di probabilità che attraversa un punto nell’unità di tempo, uguale a $\frac{\hbar}{m}\text{Im}(\psi^*\psi')$. La probabilità contenuta in una regione aumenta di quanto entra e diminuisce di quanto esce: essa si sposta con continuità, senza scomparire in un luogo per ricomparire in un altro. I rapporti fra le correnti dell’onda incidente, di quella riflessa e di quella trasmessa danno le probabilità di riflessione e di trasmissione.
 
 ```figura nome=corrente momento=1
-La densità di probabilità di una particella fra due pareti, con la corrente che la sposta.
+La corrente descrive il trasporto di probabilità fra le due pareti che confinano la particella.
 ```
 
 ## Stato stazionario e livelli di energia {#stato-stazionario}
@@ -578,7 +578,7 @@ vedi: schroedinger | quanto | modello-bohr
 Stato con energia definita, autovettore dell’hamiltoniana. Nel tempo ne cambia soltanto la fase globale, e nessuna probabilità varia. Per una particella confinata le condizioni agli estremi selezionano valori discreti dell’energia, i livelli, come selezionano le frequenze di una corda; la radiazione emessa nel passaggio da un livello a un altro ha frequenza uguale alla differenza divisa per $h$.
 
 ```figura nome=pareti momento=1
-Il livello inferiore di un elettrone in una buca con pareti di altezza finita.
+Alla buca di profondità finita è associata la funzione d’onda dell’elettrone nello stato fondamentale.
 ```
 
 ## Pacchetto d’onda {#pacchetto}
@@ -588,7 +588,7 @@ vedi: velocita-gruppo | indeterminazione | coerente
 Sovrapposizione di onde con quantità di moto vicine, concentrata in una regione dello spazio. Il centro si muove con la velocità di gruppo, uguale a quella di una particella classica. In assenza di forze la larghezza aumenta, tanto più rapidamente quanto più il pacchetto era stretto, perché le sue componenti hanno velocità diverse. L’effetto è rapidissimo per un elettrone e impercettibile per un granello di polvere.
 
 ```figura nome=allargamento momento=3
-Due pacchetti con la stessa velocità: quello inizialmente più stretto diventa il più largo.
+A parità di velocità media, il pacchetto inizialmente più stretto si allarga più rapidamente dell’altro.
 ```
 
 ## Effetto tunnel {#tunnel}
@@ -608,7 +608,7 @@ vedi: coerente | quanto | superconduttori
 Sistema nel quale la forza di richiamo è proporzionale allo spostamento. I livelli sono equidistanti, $E_n = \hbar\omega(n + \frac{1}{2})$, e si ricavano con due operatori che aggiungono e sottraggono un quanto. Il livello inferiore ha energia diversa da zero. Descrive le vibrazioni delle molecole, ogni modo del campo elettromagnetico e i circuiti superconduttori; l’equidistanza impedisce di usarlo direttamente come qubit.
 
 ```figura nome=livelli momento=3
-I primi quattro livelli e le rispettive funzioni d’onda.
+Ai primi quattro livelli dell’oscillatore corrispondono funzioni d’onda con un numero crescente di nodi.
 ```
 
 ## Stato coerente {#coerente}
@@ -618,7 +618,7 @@ vedi: oscillatore | pacchetto
 Autovettore dell’operatore di distruzione dell’oscillatore armonico. È un pacchetto gaussiano che oscilla come una particella classica conservando la propria forma, e il numero dei quanti vi segue la distribuzione di Poisson. Schrödinger lo trovò nel 1926; il nome è di Roy Glauber, che nel 1963 se ne servì per descrivere la luce. Un segnale classico applicato a un oscillatore produce sempre stati di questo tipo.
 
 ```figura nome=coerente momento=1
-Due pacchetti nella stessa parabola: soltanto quello coerente mantiene la propria larghezza.
+Fra i due pacchetti che evolvono nello stesso potenziale parabolico, soltanto quello coerente mantiene la larghezza iniziale.
 ```
 
 ## Teorema di Gleason {#gleason}
@@ -628,7 +628,7 @@ vedi: born | contestualita
 Teorema del 1957 secondo il quale la regola di Born è l’unica possibile, se si richiede che a ogni proiettore sia assegnata una probabilità, che quelle dei risultati di una misura abbiano somma 1 e che il numero assegnato a un proiettore sia lo stesso in tutte le misure in cui esso compare. Vale quando lo spazio ha dimensione almeno 3; per un solo qubit esistono altre regole.
 
 ```figura nome=terna momento=2
-Un vettore fisso e una terna di assi che ruota: la somma dei quadrati delle proiezioni è sempre 1.
+Al ruotare della terna di assi ortogonali, la somma dei quadrati delle proiezioni del versore rimane uguale a 1.
 ```
 
 ## Effetto Zenone quantistico {#zenone}
@@ -638,7 +638,7 @@ vedi: misura | problema-misura | decoerenza
 Rallentamento dell’evoluzione di un sistema prodotto da misure ripetute. Per tempi brevi la probabilità di lasciare lo stato iniziale cresce con il quadrato del tempo; se ogni misura riporta il sistema al principio, $n$ misure in un tempo fissato riducono la probabilità complessiva in proporzione a $1/n$. Il fenomeno fu osservato nel 1990 con ioni di berillio. L’effetto non richiede un osservatore, ed è sufficiente che l’esito venga registrato da un altro sistema.
 
 ```figura nome=zenone momento=2
-La probabilità di restare nello stato iniziale, con un numero crescente di misure.
+Il confronto fra sequenze di misure di lunghezza crescente evidenzia la variazione della probabilità di permanenza nello stato iniziale.
 ```
 
 ## Spin {#spin}
@@ -648,7 +648,7 @@ vedi: pauli | bloch | rabi
 Momento angolare proprio di una particella, indipendente dal suo moto nello spazio. Per l’elettrone, il protone e il neutrone ogni componente può assumere due soli valori, $\pm\hbar/2$, e gli operatori sono le matrici di Pauli moltiplicate per $\hbar/2$. In un campo magnetico i valori medi precedono come l’asse di una trottola; dopo un giro completo lo stato cambia segno, e ne occorrono due per ritornare a quello iniziale.
 
 ```figura nome=precessione momento=1
-Uno spin inclinato rispetto al campo, che è verticale: descrive un cono.
+Nella precessione attorno al campo verticale, il vettore inclinato descrive una superficie conica.
 ```
 
 ## Ampiezza di probabilità {#ampiezza}
@@ -658,7 +658,7 @@ vedi: born | interferenza | fase
 Numero complesso associato a ciascuna delle alternative di un sistema quantistico. Il quadrato del suo modulo è la probabilità dell’alternativa, la sua fase determina il modo in cui si combina con le altre. Quando più cammini conducono allo stesso esito senza lasciare traccia di quale sia stato seguito, le ampiezze si sommano prima di calcolare il quadrato, e questa regola distingue la teoria quantistica dal calcolo ordinario delle probabilità.
 
 ```figura nome=ampiezza momento=2
-La freccia rappresenta l’ampiezza, la colonna la probabilità, uguale al quadrato della lunghezza.
+La lunghezza della freccia misura il modulo dell’ampiezza e l’altezza della colonna ne rappresenta il quadrato, pari alla probabilità.
 ```
 
 ## Interferenza {#interferenza}
@@ -678,17 +678,17 @@ vedi: interferenza | decoerenza
 Esperimento nel quale particelle inviate una alla volta attraversano una parete con due aperture e lasciano su uno schermo segni isolati, la cui distribuzione presenta frange chiare e scure. Ogni arrivo è localizzato e imprevedibile; la regolarità appartiene all’insieme degli arrivi, ed è descritta dalla somma delle ampiezze relative alle due aperture. Un dispositivo che registri l’apertura attraversata cancella le frange.
 
 ```figura nome=frange momento=4
-I punti di arrivo e la distribuzione prevista dalla teoria.
+Le posizioni di arrivo delle particelle sono confrontate con la distribuzione prevista dalla teoria.
 ```
 
 ## Qubit {#qubit}
 rinvii: 1/02-qubit#ampiezze | 1/03-realizzazione#requisiti
 vedi: ampiezza | bloch | misura
 
-Sistema quantistico con due stati distinguibili, indicati con $\ket{0}$ e $\ket{1}$, il cui stato generale è la combinazione $\alpha\ket{0} + \beta\ket{1}$ con $|\alpha|^2 + |\beta|^2 = 1$. Una lettura fornisce un solo bit e modifica lo stato, sicché le due ampiezze, pur determinando le probabilità, restano inaccessibili a una singola osservazione. Il termine fu proposto da Benjamin Schumacher in un lavoro pubblicato nel 1995.
+Un qubit è un sistema quantistico a due livelli. Nella base formata dagli stati distinguibili $\ket{0}$ e $\ket{1}$, ogni stato puro si scrive $\alpha\ket{0} + \beta\ket{1}$ con $|\alpha|^2 + |\beta|^2 = 1$. Una singola misura in questa base restituisce un bit e non consente di ricostruire le ampiezze che determinano le probabilità dei due esiti. Il termine si diffuse con il lavoro pubblicato da Benjamin Schumacher nel 1995.
 
 ```figura nome=bit momento=3
-Un bit possiede due posizioni, un qubit una direzione qualsiasi fra due assi perpendicolari.
+Ai due valori del bit corrispondono i due stati della base, le cui sovrapposizioni reali sono rappresentate da direzioni nel piano.
 ```
 
 ## Sovrapposizione {#sovrapposizione}
@@ -727,7 +727,7 @@ vedi: qubit | fase | misto
 Rappresentazione degli stati di un qubit come punti della superficie di una sfera, a meno di una fase globale. I poli corrispondono a $\ket{0}$ e $\ket{1}$, l’altezza determina le probabilità della lettura, la longitudine la fase relativa; ogni porta su un qubit è una rotazione. I punti interni rappresentano gli stati misti. La figura vale per un solo qubit, e più qubit entangled non si possono descrivere con altrettante sfere.
 
 ```figura nome=sfera momento=2
-Lo stato è una freccia, e ogni porta la fa ruotare attorno a un asse.
+Sulla sfera di Bloch l’azione di una porta unitaria sul qubit corrisponde a una rotazione del vettore di stato rappresentato dalla freccia.
 ```
 
 ## Fase globale e fase relativa {#fase}
@@ -737,7 +737,7 @@ vedi: ampiezza | interferenza | ritorno
 La fase globale è un fattore di modulo 1 comune a tutte le ampiezze, privo di conseguenze osservabili. La fase relativa è la differenza fra le fasi di due ampiezze: lascia invariate le probabilità di una lettura immediata e diventa riconoscibile quando un’operazione successiva fa interferire i termini. Gli algoritmi quantistici scrivono il risultato nelle fasi relative, e lo trasformano in probabilità con le ultime porte.
 
 ```figura nome=fasi momento=3
-Una fase globale ruota insieme le due frecce, una fase relativa ne ruota una sola.
+La fase globale ruota le due frecce dello stesso angolo, mentre la variazione della fase relativa modifica l’angolo fra di esse.
 ```
 
 ## Misura {#misura}
@@ -747,7 +747,7 @@ vedi: born | osservabile | valore-atteso
 Operazione che estrae da un sistema quantistico un esito classico. Le probabilità sono fissate dallo stato attraverso la regola di Born, e dopo la misura il sistema si trova nello stato corrispondente all’esito, così che una ripetizione immediata lo conferma. La misura è l’unica operazione irreversibile del modello a circuiti, e applicare una porta prima della lettura equivale a sceglierne un’altra.
 
 ```figura nome=lettura momento=2
-Dopo l’esito 1 lo stato è |1⟩, e le ampiezze precedenti sono perdute.
+Dopo una misura nella base computazionale con esito 1, il qubit si trova nello stato |1⟩.
 ```
 
 ## Decoerenza {#decoerenza}
@@ -757,7 +757,7 @@ vedi: interferenza | coerenza | correzione
 Perdita dell’interferenza prodotta dall’interazione con un ambiente che registra, anche in parte, lo stato del sistema. Il contrasto residuo è il modulo del prodotto scalare fra gli stati che l’ambiente assume nelle due alternative, e diminuisce esponenzialmente con il numero delle particelle coinvolte. Un qubit che abbia perduto del tutto la coerenza si comporta come un bit casuale: per questa ragione la decoerenza è la principale fonte di errore dei dispositivi.
 
 ```figura nome=ambiente momento=3
-Un qubit incontra una dopo l’altra otto particelle; la colonna è il contrasto residuo.
+L’altezza della colonna indica il contrasto residuo dopo ciascuna delle otto interazioni del qubit con le particelle dell’ambiente.
 ```
 
 ## Tempi di coerenza {#coerenza}
@@ -767,7 +767,7 @@ vedi: decoerenza | profondita
 Durate caratteristiche che misurano la qualità di un qubit. In un tempo dell’ordine di $T_1$ il qubit perde energia e passa da $\ket{1}$ a $\ket{0}$; in un tempo dell’ordine di $T_2$ perde la fase relativa. Il rapporto fra $T_2$ e la durata di una porta indica quante operazioni si possano eseguire prima che lo stato sia compromesso, e consente di confrontare tecnologie molto diverse.
 
 ```figura nome=tempi momento=3
-La probabilità di trovare ancora 1 e il contrasto dell’interferenza, al passare del tempo.
+Il grafico confronta l’andamento temporale della probabilità di misurare nuovamente 1 e del contrasto delle frange.
 ```
 
 ## Oscillazioni di Rabi {#rabi}
@@ -777,7 +777,7 @@ vedi: qubit | bloch
 Variazione periodica della probabilità di trovare un sistema nel livello superiore mentre una radiazione risonante agisce su di esso: $P(1) = \sin^2(\Omega t/2)$. La durata dell’impulso determina la porta eseguita, la fase della radiazione l’asse della rotazione. Il metodo proviene dalla risonanza magnetica sviluppata da Isidor Rabi negli anni Trenta, ed è comune a quasi tutte le realizzazioni dei qubit.
 
 ```figura nome=impulso momento=3
-La probabilità del livello superiore in funzione della durata dell’impulso.
+La probabilità di occupazione del livello superiore varia con la durata dell’impulso.
 ```
 
 ## Qubit superconduttore {#superconduttori}
@@ -787,7 +787,7 @@ vedi: rabi | coerenza | ioni
 Circuito di metallo superconduttore i cui due livelli di energia più bassi rappresentano 0 e 1. Una giunzione Josephson, un sottile strato isolante attraversato da coppie di elettroni, rende diverse le distanze fra i livelli e permette di isolarne due. La frequenza di lavoro, di alcuni gigahertz, impone temperature di pochi centesimi di grado sopra lo zero assoluto, che si ottengono con un refrigeratore a diluizione.
 
 ```figura nome=criostato momento=6
-I piani di un refrigeratore a diluizione; il processore occupa quello più freddo.
+Il processore è collocato nello stadio più freddo del refrigeratore a diluizione.
 ```
 
 ## Ioni intrappolati {#ioni}
@@ -807,7 +807,7 @@ vedi: prodotto-scalare | base
 Notazione introdotta da Paul Dirac nel 1939. Il ket $\ket{\psi}$ è il vettore colonna delle ampiezze di uno stato; il bra $\bra{\psi}$ è il vettore riga delle ampiezze coniugate. Accostandoli si forma il numero $\braket{\phi}{\psi}$, mentre nell’ordine opposto $\ket{\psi}\bra{\phi}$ è una matrice. La condizione di normalizzazione si scrive $\braket{\psi}{\psi} = 1$.
 
 ```figura nome=braket momento=4
-Il bra e il ket dello stesso stato: la somma dei prodotti è 1.
+Il prodotto scalare del ket normalizzato con sé stesso vale 1.
 ```
 
 ## Base {#base}
@@ -847,7 +847,7 @@ vedi: hadamard | circuito | reversibile
 Trasformazione lineare $U$ che soddisfa $U^\dagger U = I$, dove $U^\dagger$ si ottiene trasponendo e coniugando la matrice. Conserva le lunghezze e i prodotti scalari, e possiede come inversa la propria aggiunta. Ogni evoluzione di un sistema quantistico isolato è di questo tipo, e una porta quantistica è un operatore unitario su uno o più qubit. Le colonne della matrice sono le immagini dei vettori della base.
 
 ```figura nome=prodotto momento=3
-La matrice di H applicata a uno stato: ogni colonna è moltiplicata per l’ampiezza corrispondente.
+Nell’applicazione della porta H a uno stato, ciascuna colonna della matrice è moltiplicata per l’ampiezza corrispondente.
 ```
 
 ## Porta di Hadamard {#hadamard}
@@ -911,7 +911,7 @@ vedi: autovettore | valore-atteso | indeterminazione
 Grandezza fisica rappresentata da un operatore hermitiano, cioè uguale alla propria aggiunta. I suoi autovalori sono numeri reali, e sono i soli risultati che una misura possa dare; i suoi autovettori formano una base ortonormale. Dopo la misura il sistema si trova nell’autovettore corrispondente al risultato. La lettura di un qubit è la misura dell’osservabile Z, con il valore $+1$ per l’esito 0 e $-1$ per l’esito 1.
 
 ```figura nome=magneti momento=3
-Magneti in successione, ciascuno dei quali misura una componente dello spin.
+I magneti in successione permettono di misurare le componenti dello spin lungo gli assi indicati.
 ```
 
 ## Osservabili compatibili e indeterminazione {#indeterminazione}
@@ -956,7 +956,7 @@ vedi: entanglement | circuito
 Operazione che compone gli spazi degli stati di più sistemi. Se due qubit indipendenti hanno ampiezze $(a_0, a_1)$ e $(b_0, b_1)$, le quattro ampiezze della coppia sono i prodotti $a_i b_j$. Lo spazio di $n$ qubit ha $2^n$ dimensioni, e la crescita esponenziale del numero delle ampiezze rende difficile la simulazione classica. Gli stati che non si scrivono come prodotto sono entangled.
 
 ```figura nome=tensore momento=2
-Le quattro ampiezze in tabella: ogni casella è il prodotto della riga per la colonna.
+Per uno stato prodotto, ciascuna delle quattro ampiezze è il prodotto di un coefficiente di riga e di un coefficiente di colonna.
 ```
 
 ## Entanglement {#entanglement}
@@ -966,7 +966,7 @@ vedi: tensore | stati-di-bell | disuguaglianza
 Proprietà di uno stato di più sistemi che non si può scrivere come prodotto di stati dei singoli componenti. Lo stato dell’insieme è perfettamente determinato, quello di ciascuna parte, considerata separatamente, è incerto. Le correlazioni che ne derivano superano quelle ottenibili con informazioni condivise in anticipo, e tuttavia non consentono di trasmettere segnali. Il termine traduce la parola *Verschränkung*, introdotta da Erwin Schrödinger nel 1935.
 
 ```figura nome=coppia momento=3
-La preparazione di una coppia di Bell: dopo la CNOT restano i soli termini 00 e 11.
+Nella preparazione della coppia di Bell, dopo la CNOT restano soltanto i termini 00 e 11.
 ```
 
 ## Disuguaglianza di Bell {#disuguaglianza}
@@ -976,7 +976,7 @@ vedi: entanglement | stati-di-bell
 Limite soddisfatto da ogni teoria nella quale i risultati delle misure dipendano soltanto da circostanze locali, indipendenti dalla scelta delle misure. Nella versione di Clauser, Horne, Shimony e Holt la somma di quattro valori medi non può superare 2, mentre una coppia di Bell raggiunge $2\sqrt{2}$. Gli esperimenti hanno confermato il valore quantistico. In un gioco fra due persone che non comunicano la disuguaglianza corrisponde a un vantaggio quantistico dimostrato senza ipotesi di complessità.
 
 ```figura nome=disuguaglianza momento=2
-I quattro termini e la loro somma, che nella coppia di Bell supera il limite classico.
+La somma dei quattro contributi calcolati per la coppia di Bell supera il limite classico.
 ```
 
 ## Stato misto ed entropia di von Neumann {#misto}
@@ -1146,7 +1146,7 @@ vedi: fase | oracolo | deutsch-jozsa
 Meccanismo per il quale una porta controllata lascia immutato il bersaglio e modifica la fase del controllo. Si verifica quando il bersaglio è un autovettore dell’operazione: con il bersaglio in $\ket{-}$, l’inversione equivale a un fattore $-1$, che si trasferisce sui termini in cui il controllo vale 1. Per questa via il valore di una funzione diventa un segno, e quasi tutti gli algoritmi quantistici ne fanno uso.
 
 ```figura nome=deutsch momento=2
-I segni prodotti dall’oracolo e le ampiezze dopo l’ultima porta, nell’algoritmo di Deutsch.
+Nell’algoritmo di Deutsch i segni introdotti dall’oracolo determinano le ampiezze dopo l’ultima porta.
 ```
 
 ## Qubit ausiliario {#ausiliario}
@@ -1199,7 +1199,7 @@ vedi: ritorno | vantaggio | limite
 Dispositivo che restituisce i valori di una funzione, e del quale si conta il numero delle consultazioni trascurando il funzionamento interno. Nel caso quantistico è l’operatore unitario $U_f\ket{x}\ket{t} = \ket{x}\ket{t \oplus f(x)}$. La complessità in interrogazioni è il minimo numero di consultazioni sufficiente a risolvere un problema, e in questo modello si dimostrano separazioni fra calcolo classico e quantistico che nel tempo di calcolo restano congetture.
 
 ```figura nome=oracolo momento=4
-L’oracolo interrogato con una sovrapposizione dei quattro ingressi.
+L’oracolo agisce su una sovrapposizione dei quattro ingressi.
 ```
 
 ## Classe BQP {#bqp}
@@ -1209,7 +1209,7 @@ vedi: bpp | p-np | vantaggio
 Classe dei problemi che un calcolatore quantistico risolve in tempo polinomiale con probabilità di errore non superiore a 1/3. Contiene BPP ed è contenuta in PSPACE: ogni calcolo quantistico si può simulare con poca memoria e molto tempo. Si ritiene che comprenda problemi estranei a BPP, come la fattorizzazione, e che non contenga i problemi NP-completi; nessuna delle due affermazioni è dimostrata.
 
 ```figura nome=quantistiche momento=4
-Le classi P, BPP, BQP e PSPACE, dalla più ristretta alla più ampia.
+Le inclusioni note dispongono nell’ordine le classi P, BPP, BQP e PSPACE.
 ```
 
 ## Algoritmo di Bernstein–Vazirani {#bernstein-vazirani}
@@ -1219,7 +1219,7 @@ vedi: oracolo | hadamard | simon
 Algoritmo che determina una stringa $s$ di $n$ bit nascosta in una funzione $f(x) = s \cdot x$, interrogandola una volta sola. Un procedimento classico ha bisogno di $n$ interrogazioni, perché ciascuna fornisce al più un bit. L’oracolo scrive nei segni delle ampiezze il prodotto scalare fra $s$ e l’ingresso, e una seconda serie di porte H concentra lo stato sull’etichetta $s$.
 
 ```figura nome=segni momento=2
-I segni delle otto ampiezze dopo l’oracolo, per la stringa 101.
+Per la stringa 101 l’azione dell’oracolo determina il segno delle otto ampiezze.
 ```
 
 ## Algoritmo di Simon {#simon}
@@ -1278,7 +1278,7 @@ vedi: bqp | oracolo | limite
 Riduzione del costo che un procedimento quantistico offre rispetto a ogni procedimento classico, oppure al migliore conosciuto. Può essere dimostrata in un modello a interrogazioni, come per Simon e per Grover, fondata sull’assenza di algoritmi classici efficienti, come per Shor, oppure osservata in un esperimento. Le tre situazioni hanno valore diverso, e un’affermazione sul vantaggio va sempre accompagnata dall’indicazione di quale si tratti.
 
 ```figura nome=vantaggio momento=3
-Le interrogazioni necessarie al problema di Simon, a meno di fattori costanti.
+Le curve confrontano il numero di interrogazioni richieste per il problema di Simon a meno di fattori costanti.
 ```
 
 ## Trasformata di Fourier discreta {#fourier}
@@ -1392,7 +1392,7 @@ vedi: periodo | shor
 Scrittura di un numero come parte intera più il reciproco di un altro numero scritto nello stesso modo, che si ottiene con l’algoritmo di Euclide. Le frazioni parziali, dette convergenti, sono le migliori approssimazioni con denominatore limitato. Nell’algoritmo di Shor la lettura fornisce un’approssimazione di $k/r$, e il periodo $r$ compare fra i denominatori dei convergenti, a condizione che il registro sia abbastanza lungo.
 
 ```figura nome=quoziente momento=3
-Un rettangolo riempito con quadrati: il loro numero dà i termini della frazione continua.
+Il numero di quadrati di ciascuna dimensione nel rettangolo determina i termini della frazione continua.
 ```
 
 ## RSA {#rsa}
@@ -1432,7 +1432,7 @@ vedi: grover | oracolo | vantaggio
 Teorema secondo il quale ogni algoritmo quantistico che cerchi un elemento fra $N$ consultando una funzione priva di struttura nota richiede un numero di interrogazioni almeno dell’ordine di $\sqrt{N}$. Lo dimostrarono Charles Bennett, Ethan Bernstein, Gilles Brassard e Umesh Vazirani, prima che l’algoritmo di Grover fosse pubblicato. Il vantaggio quadratico è quindi il massimo, e un metodo generale capace di risolvere in fretta i problemi NP-completi non può fondarsi sulla sola ricerca.
 
 ```figura nome=tentativi momento=3
-La probabilità di successo con una soluzione fra 64 elementi, per i due procedimenti.
+Le due curve confrontano le probabilità di successo dei procedimenti di ricerca con una soluzione fra 64 elementi.
 ```
 
 ## Amplificazione di ampiezza {#amplificazione}
@@ -1452,7 +1452,7 @@ vedi: prodotto-scalare | bb84 | teletrasporto
 Teorema secondo il quale nessuna operazione può copiare uno stato quantistico ignoto. Una trasformazione unitaria conserva i prodotti scalari, mentre una copia li eleverebbe al quadrato: le due condizioni sono compatibili soltanto per stati uguali o ortogonali. Una CNOT duplica quindi i valori 0 e 1, e applicata a una sovrapposizione produce uno stato entangled. Dal teorema dipende la sicurezza della distribuzione quantistica delle chiavi, mentre la correzione degli errori ne è resa più difficile.
 
 ```figura nome=copia momento=3
-La CNOT copia 0 e 1; da |+⟩ ottiene una coppia di Bell, diversa da due copie.
+La CNOT riproduce i valori della base 0 e 1 sul qubit ausiliario inizializzato a zero, mentre per l’ingresso |+⟩ prepara una coppia di Bell.
 ```
 
 ## BB84 {#bb84}
@@ -1462,7 +1462,7 @@ vedi: clonazione | cifrario | prodotto-scalare
 Protocollo di distribuzione quantistica delle chiavi, proposto da Charles Bennett e Gilles Brassard nel 1984. Alice invia bit casuali codificati in due basi scelte a caso, Bob li misura in basi anch’esse casuali, e i due conservano le posizioni in cui le basi coincidono. Chi intercetti e reinvii ogni qubit introduce errori in un quarto dei bit conservati, che un confronto a campione rivela. Il canale ordinario deve essere autenticato.
 
 ```figura nome=fotoni momento=3
-Otto trasmissioni: i bit con basi uguali formano la chiave.
+Nelle otto trasmissioni i bit associati a basi coincidenti sono quelli ammessi alla selezione della chiave.
 ```
 
 ## Stati di Bell {#stati-di-bell}
@@ -1472,7 +1472,7 @@ vedi: entanglement | superdensa | teletrasporto
 Quattro stati di due qubit, ortogonali fra loro e con entanglement massimo, che formano una base. Si passa dall’uno all’altro agendo su un solo qubit con le porte X e Z: su questa possibilità si fondano la codifica superdensa e il teletrasporto. Il primo, $(\ket{00} + \ket{11})/\sqrt{2}$, si prepara con una porta H e una CNOT, e le stesse porte in ordine inverso permettono di misurare in quale dei quattro si trovi una coppia.
 
 ```figura nome=quartetto momento=2
-Le ampiezze dei quattro stati: cambiano le posizioni e i segni dei due termini.
+Le posizioni e i segni dei due coefficienti non nulli distinguono i quattro stati della base di Bell.
 ```
 
 ## Codifica superdensa {#superdensa}
@@ -1482,7 +1482,7 @@ vedi: stati-di-bell | teletrasporto
 Protocollo con il quale Alice trasmette due bit inviando un solo qubit, a condizione di condividere in anticipo con Bob una coppia di Bell. Alice applica alla propria metà una di quattro operazioni e la spedisce; Bob misura insieme i due qubit e riconosce quale dei quattro stati di Bell abbia ricevuto. In assenza di entanglement il teorema di Holevo limita a un bit l’informazione ricavabile da un qubit.
 
 ```figura nome=superdensa momento=3
-Alice agisce sul proprio qubit e lo invia; Bob legge due bit.
+Dopo che Alice ha applicato la porta al proprio qubit e lo ha inviato, Bob può ricostruire i due bit del messaggio.
 ```
 
 ## Teletrasporto quantistico {#teletrasporto}
@@ -1492,7 +1492,7 @@ vedi: stati-di-bell | clonazione | scambio
 Protocollo che trasferisce lo stato ignoto di un qubit per mezzo di una coppia di Bell condivisa e di due bit ordinari. Alice misura insieme il qubit e la propria metà della coppia, comunica l’esito, e Bob applica la correzione corrispondente. L’originale viene distrutto, in accordo con il teorema di non clonazione, e prima dell’arrivo dei due bit Bob non può ricavare nulla: il trasferimento non supera la velocità della luce.
 
 ```figura nome=teletrasporto momento=4
-L’esito della misura di Alice viaggia su un canale ordinario e indica la correzione.
+L’esito della misura di Alice, trasmesso sul canale classico, determina la correzione che Bob deve applicare.
 ```
 
 ## Scambio di entanglement {#scambio}
@@ -1628,7 +1628,7 @@ vedi: sindrome | correzione | superficie
 Codice che protegge un qubit logico con sette qubit fisici e corregge un errore qualsiasi su uno di essi. È costruito a partire dal codice classico di Hamming: tre controlli formati da matrici Z individuano le inversioni, altri tre formati da matrici X individuano i cambi di segno. Le porte X, Z, H e CNOT si eseguono applicandole separatamente a ciascun qubit fisico, e un guasto non si propaga così all’interno di un blocco.
 
 ```figura nome=steane momento=3
-I sette qubit e i tre controlli: ogni qubit appartiene a una combinazione diversa di regioni.
+Ciascuno dei sette qubit è individuato dalla combinazione delle regioni di controllo a cui appartiene.
 ```
 
 ## Codice di superficie {#superficie}
@@ -1638,7 +1638,7 @@ vedi: soglia | stabilizzatore | correzione
 Codice nel quale i qubit occupano una griglia piana e ogni controllo ne riguarda al più quattro, vicini fra loro. Deriva dalle ricerche di Alexei Kitaev, e la sua soglia, prossima all’1% di errore per operazione, è fra le più alte. Con distanza $d$ corregge $(d-1)/2$ errori e occupa $2d^2 - 1$ qubit fisici per ogni qubit logico, compresi quelli che servono alle misure: 17 per la distanza 3, 97 per la distanza 7.
 
 ```figura nome=superficie momento=2
-La versione di distanza 3, con nove qubit di dati e otto controlli.
+Il codice di distanza 3 impiega nove qubit per i dati e otto per i controlli.
 ```
 
 ## Soglia e qubit logico {#soglia}
@@ -1648,7 +1648,7 @@ vedi: superficie | correzione
 Un qubit logico è un qubit protetto, distribuito su molti qubit fisici. La soglia è il valore dell’errore per operazione al di sotto del quale, aumentando la distanza del codice, l’errore logico diminuisce esponenzialmente; al di sopra aumenta. Nel 2024 un esperimento di Google ha mostrato con un codice di superficie una riduzione superiore a un fattore 2 nel passaggio da distanza 5 a distanza 7.
 
 ```figura nome=soglia momento=1
-L’errore logico, a meno di un fattore costante, per quattro distanze.
+Le quattro curve confrontano la probabilità di errore logico per quattro distanze del codice, a meno di un fattore costante.
 ```
 
 ## Teorema di Gottesman–Knill {#gottesman-knill}
@@ -1701,7 +1701,7 @@ vedi: ml-kem | reticolo | bb84
 Crittografia eseguita su calcolatori ordinari e fondata su problemi per i quali non si conosce un attacco efficiente, neppure quantistico. Il NIST ne ha approvato i primi tre standard nell’agosto 2024. La disuguaglianza di Mosca ne indica l’urgenza: se la durata richiesta al segreto e il tempo della migrazione superano insieme l’attesa della macchina, una parte dei dati intercettati oggi sarà leggibile. Va distinta dalla distribuzione quantistica delle chiavi, che richiede dispositivi quantistici.
 
 ```figura nome=attesa momento=3
-La durata del segreto e della migrazione a confronto con il tempo disponibile.
+La durata della riservatezza dei dati e il tempo richiesto per la migrazione sono confrontati con il tempo disponibile.
 ```
 
 ## Reticolo {#reticolo}

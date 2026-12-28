@@ -64,9 +64,9 @@
     <div class="opening">
       <div>
         <h1>Ars <em>Computandi Quantica</em></h1>
-        <p class="ask">Da dove vuoi cominciare?</p>
+        <p class="ask">Fondamenti e laboratorio di calcolo quantistico</p>
       </div>
-      <p class="lead">Un libro online sul calcolo quantistico, che ne espone i fondamenti, la storia e il rapporto con la teoria classica della computazione, unito a un laboratorio che esegue ogni circuito una porta alla volta e ne mostra le ampiezze, l’interferenza e l’entanglement. Non sono richieste conoscenze di fisica né di algebra lineare: chi ne dispone può cominciare dal modulo 1. I calcoli si svolgono nel browser, senza registrazione né installazioni.</p>
+      <p class="lead">Il volume introduce il calcolo quantistico attraverso lo studio dei modelli classici di computazione, dei fondamenti fisici e degli algoritmi. Le parti di algebra e meccanica sviluppano i prerequisiti necessari per affrontare il modulo 1. Nel laboratorio si possono eseguire i circuiti porta per porta e seguire l’evoluzione delle ampiezze e delle correlazioni fra qubit. Tutte le simulazioni si svolgono nel browser, senza installazione né registrazione.</p>
     </div>
     <p id="english" class="again" lang="en" hidden><a class="button" href="en/" hreflang="en">This site is also available in English</a></p>
     <h2 class="part" id="scelta">Premesse</h2>
@@ -75,9 +75,9 @@
         <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="assets/images/symbols.svg#nastro"/></svg></span>
         <div>
           <p class="eyebrow">Modulo 0</p>
-          <h3><a href="lab.html?modulo=0">I fondamenti classici</a></h3>
+          <h3><a href="lab.html?modulo=0">Teoria classica della computazione</a></h3>
           <p class="use">Macchine, linguaggi, complessità, informazione.</p>
-          <p>La teoria classica del calcolo da cui muove quella quantistica: la macchina di Turing e i suoi limiti, i circuiti e il costo dell’irreversibilità, le classi di complessità, l’entropia e il segreto.</p>
+          <p>Il modello di Turing delimita la classe dei problemi decidibili. Lo studio dei circuiti e della complessità consente di valutare il costo del calcolo, mentre la teoria di Shannon quantifica l’informazione trasmessa.</p>
         </div>
         <figure data-program="qubit a;&#10;qubit b;&#10;qubit r;&#10;bit[2] c;&#10;x a;&#10;x b;&#10;ccx a, b, r;&#10;cx a, b;&#10;c[1] = measure r;&#10;c[0] = measure b;"></figure>
       </li>
@@ -85,9 +85,9 @@
         <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="assets/images/symbols.svg#moto"/></svg></span>
         <div>
           <p class="eyebrow">Origini</p>
-          <h3><a href="lab.html?modulo=fisica">Dalla meccanica classica alla meccanica quantistica</a></h3>
+          <h3><a href="lab.html?modulo=fisica">Origini della meccanica quantistica</a></h3>
           <p class="use">Stato, campo, probabilità, quanti, interpretazioni.</p>
-          <p>Come la fisica classica è giunta a quella quantistica, dal 1687 al 1985: i problemi, gli esperimenti e le ipotesi di ogni passaggio, e le questioni epistemologiche che esso ha posto, alcune delle quali restano aperte.</p>
+          <p>Le controversie sulla natura della luce e sull’equilibrio termico della radiazione chiariscono l’origine dell’ipotesi dei quanti. Le fonti storiche documentano la formazione della teoria e il dibattito sulla sua interpretazione.</p>
         </div>
         <figure id="spectrum"></figure>
       </li>
@@ -98,9 +98,9 @@
         <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="assets/images/symbols.svg#vettori"/></svg></span>
         <div>
           <p class="eyebrow">Algebra</p>
-          <h3><a href="lab.html?modulo=algebra">L’algebra della teoria quantistica</a></h3>
+          <h3><a href="lab.html?modulo=algebra">Algebra lineare e teoria dei gruppi</a></h3>
           <p class="use">Numeri complessi, operatori, prodotto tensoriale, gruppi.</p>
-          <p>La matematica del libro, con le dimostrazioni e la storia delle idee: numeri complessi, spazi vettoriali, analisi di Fourier, teorema spettrale, prodotto tensoriale, matrici densità, gruppi e algebra lineare sui bit.</p>
+          <p>Gli spazi vettoriali complessi forniscono il linguaggio per descrivere gli stati quantistici. Le dimostrazioni del teorema spettrale e della decomposizione di Schmidt ne illustrano le applicazioni alle misure e ai sistemi composti.</p>
         </div>
         <figure id="ellipse"></figure>
       </li>
@@ -108,9 +108,9 @@
         <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="assets/images/symbols.svg#atomo"/></svg></span>
         <div>
           <p class="eyebrow">Meccanica</p>
-          <h3><a href="lab.html?modulo=meccanica">Dalle onde ai livelli di energia</a></h3>
+          <h3><a href="lab.html?modulo=meccanica">Dinamica e quantizzazione dei sistemi fisici</a></h3>
           <p class="use">Equazione di Schrödinger, barriere, livelli, spin.</p>
-          <p>Dalle onde classiche ai postulati della meccanica quantistica. Il percorso passa per l’hamiltoniana, l’equazione di Schrödinger, l’indeterminazione, l’effetto tunnel, l’oscillatore e lo spin, fino ai sistemi a due stati che realizzano un qubit.</p>
+          <p>Il confronto fra le onde classiche e le soluzioni dell’equazione di Schrödinger chiarisce l’origine dei livelli discreti di energia. Lo studio dello spin introduce il modello fisico di un qubit.</p>
         </div>
         <figure id="well"></figure>
       </li>
@@ -121,9 +121,9 @@
         <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="assets/images/symbols.svg#fenditure"/></svg></span>
         <div>
           <p class="eyebrow">Modulo 1</p>
-          <h3><a href="lab.html?modulo=1">Dai fenomeni al qubit</a></h3>
+          <h3><a href="lab.html?modulo=1">Il qubit e i fenomeni di interferenza</a></h3>
           <p class="use">Onde, cammini e ambiente.</p>
-          <p>L’interferenza fra due cammini, la definizione di qubit, l’effetto dell’ambiente sulle sovrapposizioni e i dispositivi con cui un qubit viene realizzato.</p>
+          <p>In un interferometro a due cammini la probabilità di ciascun esito dipende dalla fase relativa delle ampiezze. Il modello permette di studiare gli effetti dell’interazione di un qubit con l’ambiente.</p>
         </div>
         <figure data-program="qubit q;&#10;bit c;&#10;h q;&#10;p(pi) q;&#10;h q;&#10;c = measure q;"></figure>
       </li>
@@ -131,9 +131,9 @@
         <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="assets/images/symbols.svg#matrice"/></svg></span>
         <div>
           <p class="eyebrow">Modulo 2</p>
-          <h3><a href="lab.html?modulo=2">Gli strumenti matematici</a></h3>
+          <h3><a href="lab.html?modulo=2">Stati, operatori e misure</a></h3>
           <p class="use">Vettori, matrici, prodotto tensoriale.</p>
-          <p>Gli strumenti di algebra lineare necessari al resto del percorso, ciascuno verificato con un programma: vettori, matrici unitarie, autovalori, osservabili e prodotto tensoriale.</p>
+          <p>La rappresentazione matriciale delle porte permette di calcolare le probabilità di misura e di confrontarle con i risultati simulati. Il prodotto tensoriale estende la descrizione ai sistemi di più qubit.</p>
         </div>
         <figure data-program="qubit q;&#10;h q;&#10;z q;&#10;h q;"></figure>
       </li>
@@ -141,9 +141,9 @@
         <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="assets/images/symbols.svg#circuito"/></svg></span>
         <div>
           <p class="eyebrow">Modulo 3</p>
-          <h3><a href="lab.html?modulo=3">Dal qubit al programma</a></h3>
+          <h3><a href="lab.html?modulo=3">Circuiti quantistici e calcolo reversibile</a></h3>
           <p class="use">Circuiti, reversibilità, Deutsch–Jozsa.</p>
-          <p>La lettura e la scrittura di un circuito, la reversibilità richiesta a ogni calcolo quantistico e il primo problema risolto con una sola interrogazione.</p>
+          <p>Per valutare una funzione su una sovrapposizione di ingressi occorre realizzarla con porte reversibili. Gli algoritmi di Deutsch e di Deutsch–Jozsa mostrano come ricavarne una proprietà con una sola interrogazione.</p>
         </div>
         <figure data-program="qubit a;&#10;qubit b;&#10;bit[2] c;&#10;h a;&#10;cx a, b;&#10;c[1] = measure a;&#10;c[0] = measure b;"></figure>
       </li>
@@ -151,9 +151,9 @@
         <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="assets/images/symbols.svg#nascosta"/></svg></span>
         <div>
           <p class="eyebrow">Modulo 4</p>
-          <h3><a href="lab.html?modulo=4">L’informazione nascosta in una funzione</a></h3>
+          <h3><a href="lab.html?modulo=4">Complessità degli algoritmi a oracolo</a></h3>
           <p class="use">Bernstein–Vazirani e Simon.</p>
-          <p>La nozione di oracolo e due problemi nei quali una funzione dipende da una stringa ignota: il primo richiede una sola interrogazione, il secondo un sistema di equazioni.</p>
+          <p>Il numero di interrogazioni a un oracolo fornisce un criterio per confrontare algoritmi classici e quantistici. I problemi di Bernstein e Vazirani e di Simon illustrano due forme di vantaggio quantistico.</p>
         </div>
         <figure data-program="qubit[3] a;&#10;qubit b;&#10;bit[3] c;&#10;x b;&#10;h a;&#10;h b;&#10;cx a[2], b;&#10;cx a[0], b;&#10;h a;&#10;c = measure a;"></figure>
       </li>
@@ -161,9 +161,9 @@
         <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="assets/images/symbols.svg#onda"/></svg></span>
         <div>
           <p class="eyebrow">Modulo 5</p>
-          <h3><a href="lab.html?modulo=5">Dalla periodicità a Shor</a></h3>
+          <h3><a href="lab.html?modulo=5">Trasformata di Fourier e algoritmo di Shor</a></h3>
           <p class="use">Trasformata di Fourier, periodo, frazioni continue, RSA.</p>
-          <p>Il circuito della trasformata di Fourier, la ricerca di un periodo, le frazioni continue che lo ricavano dalla lettura e la decifrazione di un messaggio RSA, con numeri abbastanza piccoli da seguire ogni passo.</p>
+          <p>Lo studio della trasformata di Fourier quantistica e delle frazioni continue introduce gli strumenti matematici impiegati nell’algoritmo di Shor. Gli esempi numerici riguardano il caso di RSA.</p>
         </div>
         <figure data-program="qubit[3] q;&#10;h q[2];&#10;cp(pi/2) q[1], q[2];&#10;cp(pi/4) q[0], q[2];&#10;h q[1];&#10;cp(pi/2) q[0], q[1];&#10;h q[0];&#10;swap q[0], q[2];"></figure>
       </li>
@@ -173,7 +173,7 @@
           <p class="eyebrow">Modulo 6</p>
           <h3><a href="lab.html?modulo=6">La ricerca quantistica</a></h3>
           <p class="use">Ricerca e amplificazione di ampiezza.</p>
-          <p>Una ricerca che impiega un numero di interrogazioni proporzionale alla radice quadrata delle possibilità, la sua interpretazione geometrica, la dimostrazione che il vantaggio è il massimo e l’estensione a un algoritmo qualsiasi.</p>
+          <p>L’interpretazione geometrica dell’algoritmo di Grover permette di determinare il numero di iterazioni che massimizza la probabilità di successo e di estendere il procedimento ad altri algoritmi.</p>
         </div>
         <figure data-program="qubit[2] q;&#10;bit[2] c;&#10;h q;&#10;cz q[1], q[0];&#10;h q;&#10;x q;&#10;cz q[1], q[0];&#10;x q;&#10;h q;&#10;c = measure q;"></figure>
       </li>
@@ -181,9 +181,9 @@
         <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="assets/images/symbols.svg#fotone"/></svg></span>
         <div>
           <p class="eyebrow">Modulo 7</p>
-          <h3><a href="lab.html?modulo=7">Comunicare e proteggere</a></h3>
+          <h3><a href="lab.html?modulo=7">Comunicazione quantistica e correzione degli errori</a></h3>
           <p class="use">BB84, codifica superdensa, teletrasporto, codici.</p>
-          <p>La distribuzione delle chiavi e l’impossibilità di copiare, la codifica superdensa e il teletrasporto, i codici che proteggono un’informazione quantistica dagli errori.</p>
+          <p>I protocolli di comunicazione mostrano il ruolo delle misure e dell’entanglement nella trasmissione dell’informazione. I codici quantistici permettono di rilevare e correggere errori senza misurare direttamente lo stato protetto.</p>
         </div>
         <figure data-program="qubit[3] q;&#10;bit[2] c;&#10;x q[1];&#10;qubit[2] a;&#10;cx q[2], a[1];&#10;cx q[1], a[1];&#10;cx q[1], a[0];&#10;cx q[0], a[0];&#10;c = measure a;"></figure>
       </li>
@@ -191,45 +191,45 @@
         <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="assets/images/symbols.svg#reticolo"/></svg></span>
         <div>
           <p class="eyebrow">Modulo 8</p>
-          <h3><a href="lab.html?modulo=8">Resistere a un calcolatore quantistico</a></h3>
+          <h3><a href="lab.html?modulo=8">Crittografia post-quantistica</a></h3>
           <p class="use">Cifrari esposti, reticoli, equazioni con errori.</p>
-          <p>Gli effetti degli algoritmi quantistici sui cifrari in uso, i problemi relativi ai reticoli, sui quali si fondano i nuovi standard, e un bilancio conclusivo sulla tesi di Church–Turing.</p>
+          <p>La transizione agli standard post-quantistici richiede di distinguere gli impieghi dei diversi sistemi crittografici. Il modulo introduce le costruzioni basate sui reticoli e riprende la discussione sulla tesi di Church–Turing.</p>
         </div>
         <figure id="lattice"></figure>
       </li>
     </ol>
-    <p class="note samples">Accanto ai moduli da 0 a 7 è disegnato uno dei loro circuiti, nel quale il tempo scorre da sinistra a destra e ogni linea è un qubit; accanto al modulo 8, un reticolo. Le tre parti introduttive sono accompagnate dallo spettro di un corpo nero, da un’ellisse con i suoi autovettori e da una buca con i primi tre livelli.</p>
+    <p class="note samples">I circuiti che affiancano i moduli da 0 a 7 si leggono da sinistra a destra e ogni linea rappresenta un qubit. La figura del modulo 8 raffigura un reticolo. Alle parti introduttive sono associati lo spettro di corpo nero, un’ellisse con le direzioni proprie della trasformazione e una buca di potenziale con i primi tre livelli di energia.</p>
     <div class="pair">
       <section class="machine-path">
         <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="assets/images/symbols.svg#circuito"/></svg></span>
         <div>
           <h2><a href="lab.html?modulo=3&amp;sezione=guida">Scrivere un circuito</a></h2>
-          <p>Il linguaggio è OpenQASM 3. La guida elenca le porte e le inserisce nel programma; il disegno segue il testo mentre lo scrivi.</p>
+          <p>La guida permette di inserire nel programma le istruzioni di OpenQASM 3 e di osservarne l’effetto sullo schema del circuito mentre si modifica il codice.</p>
         </div>
       </section>
       <section class="machine-path">
         <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="assets/images/symbols.svg#fenditure"/></svg></span>
         <div>
           <h2><a href="lab.html?modulo=1&amp;esperimento=fenditure">Esperimenti</a></h2>
-          <p>Due fenditure con un rivelatore, un elettrone contro una barriera, uno spin in risonanza, gli autovettori di una matrice, BB84 con un intercettatore, un reticolo e altri.</p>
+          <p>Gli esperimenti interattivi consentono di variare i parametri dei sistemi studiati nelle lezioni e di osservarne gli effetti sull’interferenza, sulla trasmissione attraverso una barriera o sulla risonanza di uno spin.</p>
         </div>
       </section>
       <section class="machine-path">
         <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="assets/images/symbols.svg#glossario"/></svg></span>
         <div>
           <h2><a href="glossario.html">Glossario e indici</a></h2>
-          <p>141 voci, ciascuna con una figura o un circuito, l’indice analitico e l’indice dei nomi, con i rinvii alle lezioni.</p>
+          <p>Il glossario comprende 141 voci, ciascuna con una figura o un circuito che illustra la definizione. L’indice analitico e quello dei nomi rinviano alle lezioni pertinenti.</p>
         </div>
       </section>
       <section class="machine-path">
         <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="assets/images/symbols.svg#biblioteca"/></svg></span>
         <div>
           <h2><a href="bibliografia.html">Bibliografia ragionata</a></h2>
-          <p>77 opere da leggere accanto alle lezioni, dalle fonti primarie agli studi storici, con il motivo per cui leggerle.</p>
+          <p>La bibliografia propone 77 opere da leggere accanto alle lezioni. Le note indicano il contributo di ciascuna fonte alla trattazione dei singoli argomenti.</p>
         </div>
       </section>
     </div>
-    <p class="note">68 lezioni in nove moduli e tre parti introduttive. I moduli da 1 a 7 seguono le slide del corso «Quantum e post-quantum computing» dell’Università degli Studi di Milano, di Marzio De Corato e Danilo Bruschi.</p>
+    <p class="note">Il volume comprende 68 lezioni in nove moduli e tre parti introduttive. I moduli da 1 a 7 seguono le slide del corso «Quantum e post-quantum computing» di Marzio De Corato e Danilo Bruschi, Università degli Studi di Milano.</p>
     <p class="note" role="status" id="offline" hidden></p>
   </main>
   <footer class="signature">

@@ -43,7 +43,7 @@ export const sum = (name, terms, x) => {
 };
 
 const [W, H, LOW] = [800, 260, 120];
-export const title = it`Comporre una forma con le sinusoidi`;
+export const title = it`Sintesi di un segnale mediante serie di Fourier`;
 export function mount(host) {
   const set = { shape: 'corda', terms: 4 };
   const goal = svg('path', { class: 'curve faint' });

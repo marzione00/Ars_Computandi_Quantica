@@ -38,7 +38,7 @@ $$c^{d'} = m^{e d'} = m^{1 + j r} \equiv m \pmod{N}.$$
 Siano per esempio $N = 15$ ed $e = 3$, e si intercetti il cifrato $c = 13$. Le potenze di 13 modulo 15 sono 13, 4, 7, 1, e l’ordine è 4. Da $3 d' \equiv 1 \pmod{4}$ si ricava $d' = 3$, e il messaggio è $13^3 = 2197 \equiv 7$. La verifica è immediata, essendo $7^3 = 343 \equiv 13$.
 
 ```figura nome=ciclo
-Le potenze del cifrato 13 modulo 15. Il messaggio 7 è uno dei valori incontrati lungo il ciclo.
+Fra i valori del ciclo delle potenze di 13 modulo 15 compare il messaggio 7.
 ```
 
 Il circuito seguente determina l’ordine partendo dai soli dati pubblici. Moltiplicare per 13 modulo 15 equivale a moltiplicare per $-2$: si esegue lo scorrimento già impiegato per il fattore 2 e si invertono tutte le cifre, poiché il complemento di un numero di quattro bit è la sua differenza da 15.
@@ -123,7 +123,7 @@ meno rapidamente di un esponenziale nel numero $n$ delle cifre e più rapidament
 
 Le stime delle risorse necessarie si sono ridotte rapidamente. Nel 2019 Craig Gidney e Martin Ekerå calcolarono che 20 milioni di qubit fisici, con un errore di 0,1% per porta, avrebbero scomposto un intero di 2048 bit in otto ore. Nel 2025 lo stesso Gidney ha ridotto la stima a meno di un milione di qubit, con le medesime ipotesi e un tempo inferiore a una settimana; lavori successivi, basati su altri codici e altre architetture, propongono valori ancora più bassi. I processori esistenti ne hanno da cento ad alcune migliaia, e le dimostrazioni pubblicate su numeri molto piccoli hanno utilizzato circuiti semplificati grazie alla conoscenza del risultato. Il modulo 8 discute quali misure siano ragionevoli in questa situazione.
 
-## Il corrispettivo classico {#classico}
+## Classificazione del problema di fattorizzazione {#classico}
 
 Nella classificazione della complessità la fattorizzazione occupa una posizione intermedia. Il problema di decidere se un intero abbia un fattore minore di una soglia assegnata appartiene a NP, poiché un fattore si verifica con una divisione, e appartiene anche alla classe dei problemi la cui risposta negativa si può certificare, giacché la scomposizione completa la dimostra. Se fosse NP-completo le due classi coinciderebbero, ipotesi ritenuta molto improbabile, e per questa ragione dall’algoritmo di Shor non si ricavano indicazioni sui problemi NP-completi. Esso dimostra però che un problema di grande rilievo, per il quale nonostante i tentativi non si conosce alcuna collocazione in BPP, appartiene a BQP, e fornisce così l’argomento più forte a favore della tesi che le due classi siano diverse.
 

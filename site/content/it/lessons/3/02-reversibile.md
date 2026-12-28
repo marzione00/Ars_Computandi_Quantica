@@ -5,9 +5,9 @@ simbolo: reversibile
 slide: 59
 fonti: C. H. Bennett, Logical Reversibility of Computation, 1973 | E. Fredkin, T. Toffoli, Conservative Logic, 1982 | C. H. Bennett, Time/Space Trade-Offs for Reversible Computation, 1989 | Mermin, §§2.1, 2.3
 ---
-Gli algoritmi quantistici contengono quasi sempre un calcolo classico, eseguito su una sovrapposizione di ingressi: la valutazione di una funzione, un’operazione aritmetica, la verifica di una condizione. Poiché le porte quantistiche sono invertibili, quel calcolo deve essere riformulato in modo reversibile, con strumenti che erano già disponibili quando il calcolo quantistico nacque, grazie alle ricerche sul costo energetico dell’informazione esposte nel modulo 0; Feynman li conosceva, e ne fece la base del proprio modello.
+La valutazione di una funzione su una sovrapposizione di ingressi richiede spesso operazioni aritmetiche e logiche già disponibili nei circuiti classici. Per incorporarle in un circuito unitario occorre renderle reversibili, conservando temporaneamente le informazioni che il calcolo classico eliminerebbe. Feynman poté avvalersi a questo scopo dei risultati sul costo energetico della cancellazione dell’informazione discussi nel modulo 0.
 
-## La forma generale {#forma}
+## Rappresentazione reversibile di una funzione {#forma}
 
 Una funzione $f$ da $n$ a $m$ bit è in generale non invertibile, e la trasformazione $\ket{x} \mapsto \ket{f(x)}$ non può essere unitaria: due ingressi con lo stesso valore, che sono stati ortogonali, verrebbero portati nello stesso stato. Il rimedio consiste nel conservare l’ingresso e nel sommare il valore a un secondo registro:
 
@@ -47,12 +47,12 @@ dove $g(x)$ rappresenta l’insieme dei valori intermedi. In un calcolo classico
 Il procedimento di Bennett risolve la difficoltà in tre fasi: si esegue il calcolo $C$, si copia il risultato su un registro a parte mediante porte CNOT, e si applicano infine le inverse delle porte di $C$ nell’ordine opposto, dopo di che il registro ausiliario è tornato a zero ed è separato dagli altri.
 
 ```figura nome=pulizia
-Il procedimento di Bennett. Il blocco C calcola il risultato insieme ai valori intermedi, una CNOT lo copia, il blocco inverso riporta a zero gli ausiliari.
+Nel procedimento di Bennett il blocco C conserva i valori intermedi del calcolo. Dopo che una CNOT ha copiato il risultato, il blocco inverso riporta allo stato iniziale i qubit ausiliari.
 ```
 
 La copia mediante CNOT è compatibile con l’impossibilità di clonare gli stati, che riguarda stati ignoti qualsiasi: qui si duplica il valore di una funzione, cioè uno stato di base, termine per termine.
 
-## Un esempio {#pulire}
+## Calcolo e ripristino di un qubit ausiliario {#pulire}
 
 Si calcoli la funzione $f(x) = (x_2 \oplus x_1) \wedge x_0$, che richiede un ausiliario per il valore dello XOR. Il risultato viene scritto direttamente nel qubit `b` dalla porta di Toffoli, e le ultime due porte annullano l’effetto delle prime due.
 
@@ -101,7 +101,7 @@ a cui si aggiungono i qubit ausiliari. Il tempo raddoppia, e la memoria cresce i
 
 Ne segue che ogni funzione calcolabile in modo efficiente da un circuito classico lo è anche da un circuito quantistico, e che la classe P è contenuta nella classe BQP. L’aritmetica reversibile rimane tuttavia la parte più onerosa di molti algoritmi: nel calcolo di Shor quasi tutte le porte appartengono all’elevamento a potenza modulare.
 
-## Il corrispettivo classico {#classico}
+## Gestione della memoria e reversibilità {#classico}
 
 La liberazione degli ausiliari non ha equivalente nella programmazione ordinaria, dove la memoria non più utile viene sovrascritta. La sovrascrittura è una cancellazione, ossia un’operazione irreversibile che cede informazione all’ambiente. In un calcolo classico ne deriva un consumo minimo di energia, trascurabile nei dispositivi odierni, mentre in un calcolo quantistico viene meno l’interferenza, dalla quale dipende la correttezza del risultato.
 

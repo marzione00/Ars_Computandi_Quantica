@@ -1,11 +1,11 @@
 ---
 titolo: Il qubit e la sfera di Bloch
-obiettivo: Descrivere lo stato di un qubit mediante le ampiezze e rappresentarlo come punto di una sfera.
+obiettivo: Rappresentare lo stato puro di un qubit mediante due ampiezze complesse e individuare il punto corrispondente sulla sfera di Bloch.
 simbolo: sfera
 slide: 169
 fonti: F. Bloch, Nuclear Induction, 1946 | R. P. Feynman, F. L. Vernon, R. W. Hellwarth, Geometrical Representation of the Schrödinger Equation for Solving Maser Problems, 1957 | A. S. Holevo, Bounds for the Quantity of Information Transmitted by a Quantum Communication Channel, 1973 | B. Schumacher, Quantum Coding, 1995 | Mermin, §§1.5, 1.8 | Haroche, Raimond, §§2.1, 3.3
 ---
-La lezione precedente ha trattato due cammini; la descrizione ottenuta si applica senza modifiche a qualunque sistema fisico che possieda due stati distinguibili, quali le due polarizzazioni di un fotone, le due orientazioni dello spin di un elettrone o due livelli di energia di un atomo. L’osservazione che tali sistemi costituiscono l’unità naturale dell’informazione quantistica, come il bit lo è di quella classica, si consolidò negli anni Novanta, e il termine **qubit**, nato in una conversazione fra Benjamin Schumacher e William Wootters, si affermò con l’articolo che Schumacher consegnò nel 1993 e pubblicò nel 1995, nel quale è dimostrato per gli stati quantistici l’analogo del primo teorema di Shannon.
+I due cammini dell’interferometro, due polarizzazioni ortogonali di un fotone e due livelli di energia di un atomo ammettono la stessa descrizione matematica. A ciascuna di queste coppie di stati distinguibili si può associare l’unità elementare dell’informazione quantistica, il **qubit**. Il termine, nato in una conversazione fra Benjamin Schumacher e William Wootters, si affermò con l’articolo presentato da Schumacher nel 1993 e pubblicato nel 1995, nel quale l’autore dimostrò l’analogo quantistico del primo teorema di Shannon.
 
 ## Le ampiezze {#ampiezze}
 
@@ -47,7 +47,7 @@ $$P(0) = \cos^2\frac{\theta}{2} = \frac{1 + z}{2}, \quad P(1) = \frac{1 - z}{2}.
 Gli angoli della (2) sono dimezzati rispetto a quelli della sfera, e due punti diametralmente opposti rappresentano perciò stati ortogonali, cioè distinguibili con certezza mediante una misura opportuna. Ogni porta su un solo qubit corrisponde a una rotazione della sfera attorno a un asse: la porta X compie mezzo giro attorno all’asse $x$, le porte S e Z ruotano di 90° e di 180° attorno all’asse verticale, la porta H di 180° attorno alla bisettrice degli assi $x$ e $z$.
 
 ```figura nome=sfera
-Lo stato di un qubit sulla sfera di Bloch durante la successione di porte H, S, S, H. La traccia mostra la rotazione compiuta da ciascuna.
+Sulla sfera di Bloch la traiettoria dello stato si compone delle rotazioni indotte, nell’ordine, dalle porte H, S, S e H.
 ```
 
 ## Stati con le stesse probabilità {#equatore}
@@ -86,13 +86,13 @@ c[0] = measure b;
 
 L’informazione ottenibile da un qubit dipende dunque dalla misura prescelta, e una rotazione che precede la lettura equivale a scegliere un’altra misura. Il modulo 2 darà a questa osservazione la forma generale, mediante la nozione di osservabile.
 
-## Il corrispettivo classico {#classico}
+## Stati di un bit probabilistico e stati di un qubit {#classico}
 
 L’analogo classico della (1) è un bit casuale, descritto dalle probabilità $p$ e $1 - p$. Il suo insieme di stati è un segmento, i cui estremi sono i due valori certi; il segmento si ritrova nella sfera come diametro verticale, e ogni punto interno di quest’ultima rappresenta un qubit di cui si possiede una conoscenza incompleta. Lo spazio degli stati certi, che per il bit si riduce a due punti, è per il qubit una superficie continua.
 
 La continuità potrebbe suggerire che un qubit contenga una quantità illimitata di informazione, dato che l’angolo $\varphi$ ha infinite cifre. Un teorema dimostrato da Alexander Holevo nel 1973 lo esclude: l’informazione che si può ricavare con qualunque misura da $n$ qubit, preparati in stati scelti dal mittente, è al massimo di $n$ bit. Le ampiezze determinano il calcolo e rimangono in gran parte inaccessibili alla lettura; la progettazione degli algoritmi quantistici consiste perciò soprattutto nel disporle in modo che i pochi bit ricavabili contengano la risposta cercata.
 
-## Esercizio: Un punto dell’equatore {#equatore_i}
+## Esercizio: Preparazione di uno stato equatoriale {#equatore_i}
 
 Si prepari lo stato $(\ket{0} + i\ket{1})/\sqrt{2}$, indicato con +i nella figura.
 

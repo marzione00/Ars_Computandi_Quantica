@@ -8,7 +8,7 @@ import { figures, slider, trace } from './controls.mjs';
 const [W, H] = [800, 190];
 const LONG = 4; // the longest signal, in units of π/Ω
 const FAR = 6; // the greatest difference of frequency, in units of Ω
-export const title = it`Uno spin in risonanza`;
+export const title = it`Risonanza di uno spin in un campo magnetico`;
 export function mount(host) {
   const set = { detuning: 0, time: 1 };
   const down = p => H - 14 - (H - 32) * p;
@@ -53,7 +53,7 @@ export function mount(host) {
     el(
       'p',
       {},
-      it`Uno spin parte dal livello 0 e riceve un segnale di intensità Ω. Il primo diagramma mostra la probabilità di trovarlo nel livello 1 al trascorrere del tempo, fino a 4π/Ω; il secondo la mostra alla fine del segnale scelto, per tutte le differenze di frequenza fra −6Ω e 6Ω.`,
+      it`Uno spin preparato nel livello 0 è sottoposto a un impulso di intensità Ω. Il primo grafico mostra la probabilità di occupazione del livello 1 fino all’istante 4π/Ω. Il secondo riporta la stessa probabilità al termine dell’impulso per scarti di frequenza compresi fra −6Ω e 6Ω.`,
     ),
     plot(
       it`La probabilità del livello 1 nel tempo`,

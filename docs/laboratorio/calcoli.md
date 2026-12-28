@@ -1,10 +1,10 @@
-# Che cosa calcola il laboratorio
+# Modello di simulazione e limiti del laboratorio
 
 Il laboratorio è un simulatore classico di qubit ideali. Conserva tutte le ampiezze dello stato, 2ⁿ numeri complessi in doppia precisione, e applica le porte una alla volta. Le probabilità mostrate sono quindi esatte, a meno degli arrotondamenti dei numeri a 64 bit; le frequenze sono estratte da quelle probabilità con un generatore riproducibile (mulberry32), inadatto a qualunque uso crittografico.
 
 ## Le viste
 
-| Vista | Che cosa mostra | Come si ottiene |
+| Vista | Grandezza rappresentata | Metodo di calcolo |
 |---|---|---|
 | Risultati | probabilità di ogni risultato classico e frequenze su un numero scelto di ripetizioni | ogni misura intermedia divide il calcolo in due casi; le misure finali si leggono dalle probabilità |
 | Ampiezze | modulo e fase di un massimo di 128 stati di base | priorità agli stati finali più probabili, con indicazione della probabilità complessiva degli stati finali esclusi |

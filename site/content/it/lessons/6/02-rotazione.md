@@ -1,11 +1,11 @@
 ---
 titolo: Geometria e limiti della ricerca quantistica
-obiettivo: Interpretare l’iterazione come una rotazione, contare le ripetizioni e dimostrare che il vantaggio è il massimo possibile.
+obiettivo: Interpretare l’iterazione di Grover come una rotazione e dimostrare l’ottimalità asintotica del numero di interrogazioni.
 simbolo: rotazione
 slide: 123
 fonti: M. Boyer, G. Brassard, P. Høyer, A. Tapp, Tight Bounds on Quantum Searching, 1998 | C. H. Bennett, E. Bernstein, G. Brassard, U. Vazirani, Strengths and Weaknesses of Quantum Computing, 1997 | C. Zalka, Grover’s Quantum Searching Algorithm Is Optimal, 1999 | Mermin, §§4.2, 4.4
 ---
-Un algoritmo classico che ripeta uno stesso passo migliora, o almeno conserva, la probabilità di riuscire. Nell’algoritmo di Grover la probabilità cresce fino a un massimo e poi diminuisce, e chi non conosca il numero corretto di ripetizioni può ottenere un risultato peggiore di quello di una scelta casuale. Nello stesso anno in cui l’algoritmo apparve, Michel Boyer, Gilles Brassard, Peter Høyer e Alain Tapp ne spiegarono il comportamento con un’interpretazione geometrica, che permette di prevederlo esattamente.
+Nell’algoritmo di Grover la probabilità di successo cresce fino a un primo massimo, oltre il quale ulteriori iterazioni possono ridurla al di sotto della probabilità di una scelta uniforme. Per determinare il momento in cui arrestare il calcolo si ricorre all’interpretazione geometrica proposta da Michel Boyer, Gilles Brassard, Peter Høyer e Alain Tapp nello stesso anno in cui apparve l’algoritmo.
 
 ## Il piano della ricerca {#piano}
 
@@ -18,7 +18,7 @@ L’oracolo cambia segno alla componente lungo $\ket{B}$, ed è quindi, nel pian
 $$P_k = \sin^2\left((2k+1)\,\theta\right).$$
 
 ```figura nome=rotazione
-Le prime due iterazioni con una soluzione fra otto elementi. Ogni riflessione rispetto ad A è opera dell’oracolo, ogni riflessione rispetto allo stato iniziale del diffusore.
+Nelle prime due iterazioni con una soluzione fra otto elementi, l’oracolo esegue la riflessione rispetto ad A e il diffusore quella rispetto allo stato iniziale.
 ```
 
 ## Il numero delle iterazioni {#iterazioni}
@@ -93,10 +93,10 @@ c = measure q;
 Quando il numero $M$ delle soluzioni è ignoto la (3) è inapplicabile. Boyer e i suoi collaboratori mostrarono che è sufficiente scegliere a caso il numero delle iterazioni in un intervallo che si allarga a ogni insuccesso, controllando ogni volta il candidato ottenuto: il numero complessivo delle interrogazioni rimane dell’ordine di $\sqrt{N/M}$.
 
 ```figura nome=tentativi
-La probabilità di successo con una soluzione fra 64 elementi, per l’algoritmo di Grover e per una ricerca classica che scelga alla fine un elemento non ancora esaminato.
+Per una sola soluzione fra 64 elementi si confronta la probabilità di successo dell’algoritmo di Grover con quella di una ricerca classica che alla fine sceglie un elemento ancora inesplorato.
 ```
 
-## L’impossibilità di fare meglio {#limite}
+## Il limite inferiore sul numero di interrogazioni {#limite}
 
 Il vantaggio quadratico è il massimo ottenibile, come dimostrarono Charles Bennett, Ethan Bernstein, Gilles Brassard e Umesh Vazirani prima ancora che l’algoritmo fosse trovato, con un argomento che si può riassumere nel modo seguente.
 
@@ -110,7 +110,7 @@ $$N \cdot \text{costante} \leq \sum_y 4\, T \sum_{t=1}^{T} \alpha_{y,t}^2 = 4\, 
 
 e dunque $T$ deve essere almeno dell’ordine di $\sqrt{N}$. Nel 1999 Christof Zalka dimostrò che l’algoritmo di Grover è ottimale anche per quanto riguarda la costante, e che la ricerca non si può suddividere in modo vantaggioso: $K$ calcolatori che operino in parallelo riducono il tempo di un fattore $\sqrt{K}$, mentre nella ricerca classica la riduzione è di un fattore $K$.
 
-## Il corrispettivo classico {#classico}
+## Ricerca esaustiva e problemi NP-completi {#classico}
 
 Il teorema limita anche ciò che il calcolo quantistico può offrire per i problemi NP-completi. Ogni problema di NP si può affrontare come una ricerca fra i certificati, e se si trascura la struttura della verifica l’algoritmo di Grover ne riduce il costo da $2^n$ a $2^{n/2}$, che rimane esponenziale. La limitazione vale per i procedimenti che trattano la verifica come una scatola chiusa, e in termini di oracoli stabilisce che esiste un oracolo rispetto al quale NP non è contenuta in BQP. Un eventuale algoritmo quantistico efficiente per la soddisfacibilità dovrebbe pertanto sfruttare la forma delle formule, e nessuno sa se ciò sia possibile.
 

@@ -1,11 +1,11 @@
 ---
 titolo: La codifica superdensa
-obiettivo: Trasmettere due bit con un qubit e interpretare il risultato mediante l’entropia.
+obiettivo: Determinare come una coppia entangled condivisa consenta di trasmettere due bit mediante l’invio di un qubit e interpretare il risultato in termini di entropia.
 simbolo: busta
 slide: 46
 fonti: C. H. Bennett, S. J. Wiesner, Communication via One- and Two-Particle Operators on Einstein–Podolsky–Rosen States, 1992 | K. Mattle e altri, Dense Coding in Experimental Quantum Communication, 1996 | Mermin, §6.4 | Wilde, §§6.2, 11.4
 ---
-Il teorema di Holevo, ricordato nel modulo 1, stabilisce che un qubit trasmesso da un mittente a un destinatario comunica al più un bit. Nel 1992 Charles Bennett e Stephen Wiesner mostrarono che il limite raddoppia quando i due possiedono in anticipo una coppia di qubit entangled. Il risultato, denominato **codifica superdensa** e realizzato con fotoni nel 1996, indusse per la prima volta a considerare l’entanglement come una risorsa, cioè come una quantità che si può accumulare, misurare e consumare.
+In assenza di entanglement condiviso, il teorema di Holevo discusso nel modulo 1 limita a un bit l’informazione classica accessibile al destinatario di un singolo qubit. Nel 1992 Charles Bennett e Stephen Wiesner dimostrarono che, se mittente e destinatario dispongono già di una coppia di qubit in uno stato massimamente entangled, l’invio di un solo qubit permette di comunicare due bit. Il protocollo di **codifica superdensa**, realizzato con fotoni nel 1996, offre un esempio di impiego dell’entanglement come risorsa di comunicazione.
 
 ## Quattro stati ortogonali {#quattro}
 
@@ -23,7 +23,7 @@ I quattro stati, detti **stati di Bell**, sono ortogonali e formano una base del
 Alice invia poi a Bob il qubit `a`. Bob, che possiede ora l’intera coppia, applica le inverse delle porte che l’avevano preparata, trasformando gli stati di Bell in quelli della base computazionale, e legge i due bit.
 
 ```figura nome=superdensa
-Il protocollo per il messaggio 11. Dopo la scelta del messaggio un solo qubit attraversa il canale.
+Per trasmettere il messaggio 11 mediante la coppia entangled già condivisa, il mittente invia un solo qubit attraverso il canale.
 ```
 
 ```esempio vista=amplitudes
@@ -99,7 +99,7 @@ cx a, b;
 
 La scheda **Legami** indica $S(A|B) \approx -0{,}45$, e la (3) una capacità di circa 1,45 bit.
 
-## Il corrispettivo classico {#classico}
+## Capacità di comunicazione con bit casuali condivisi {#classico}
 
 Una coppia di bit casuali identici, distribuita in anticipo ad Alice e a Bob, è la risorsa classica più simile a una coppia di Bell. Essa è molto utile per la segretezza, poiché costituisce una chiave per il cifrario di Vernam, e del tutto inutile per la capacità: un canale che trasporti un bit per volta continua a trasportarne uno, qualunque informazione i due abbiano condiviso prima di conoscere il messaggio. L’entanglement accresce invece la capacità del canale quantistico, e svolge al tempo stesso la funzione di chiave.
 

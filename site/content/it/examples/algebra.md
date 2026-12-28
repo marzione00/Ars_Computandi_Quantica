@@ -2,9 +2,9 @@
 titolo: Algebra
 obiettivo: Verificare con tre programmi una composizione di riflessioni, una decomposizione di Schmidt e un sottospazio ortogonale.
 ---
-## Due riflessioni compongono una rotazione {#riflessioni}
+## Composizione di due riflessioni {#riflessioni}
 
-Le porte Z e H sono riflessioni del piano degli stati reali, rispetto alle rette inclinate di 0° e di 22,5°. La loro composizione è una rotazione di un angolo doppio di quello fra le due rette, 45°, secondo il calcolo della lezione 5. Applicandola due volte lo stato $\ket{0}$ ruota di 90° e diventa $\ket{1}$; dopo otto applicazioni il vettore avrebbe compiuto un giro completo.
+Nel piano degli stati con ampiezze reali, le porte Z e H rappresentano due riflessioni rispetto a rette inclinate di 0° e 22,5°. Come si è dimostrato nella lezione 5, la loro composizione produce una rotazione di 45°, pari al doppio dell’angolo fra le rette. Due applicazioni successive trasformano pertanto lo stato $\ket{0}$ nello stato $\ket{1}$ con una rotazione di 90°, mentre otto applicazioni riportano il vettore nella posizione iniziale.
 
 ```esempio vista=amplitudes
 // Applica due volte la rotazione composta dalle riflessioni Z e H.
@@ -53,7 +53,7 @@ ry(1.1) b;
 11 1/4
 ```
 
-## Un sottospazio e il suo ortogonale {#ortogonale}
+## Il complemento ortogonale di un sottospazio {#ortogonale}
 
 Le stringhe 000 e 110 formano un sottospazio dello spazio dei tre bit. Preparandone la sovrapposizione uniforme e applicando una porta H a ciascun qubit si ottiene quella delle stringhe ortogonali a entrambe, che hanno le prime due cifre uguali. Il prodotto dei numeri di elementi dei due sottospazi è $2 \cdot 4 = 2^3$, come afferma il teorema della lezione 12. L’algoritmo di Simon, nel modulo 4, si fonda su questa trasformazione.
 

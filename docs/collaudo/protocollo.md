@@ -13,7 +13,7 @@ Le prove automatiche usano Chromium. Prima di dare il sito a una classe conviene
 
 ## Dispositivi
 
-| Ambiente | Che cosa guardare |
+| Ambiente | Aspetti da verificare |
 |---|---|
 | Windows e Linux, Chrome e Firefox | disposizione, tastiera, formule, file scaricati |
 | macOS, Safari | formule MathML, service worker, cerchi delle fasi |

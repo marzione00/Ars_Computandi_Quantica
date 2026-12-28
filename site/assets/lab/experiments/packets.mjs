@@ -21,7 +21,7 @@ export const widthAt = (width, time) => Math.hypot(width, (PACE * time) / (2 * w
 const [W, H, LOW] = [800, 260, 120];
 const [FROM, TO, END] = [-10, 60, 100]; // nanometres, and femtoseconds
 const MOST = 8; // the greatest wave number shown, in 1/nm
-export const title = it`Un elettrone libero`;
+export const title = it`Dispersione del pacchetto d’onda di un elettrone libero`;
 export function mount(host) {
   const set = { width: 1, number: 4 };
   let time = 0;
@@ -98,7 +98,7 @@ export function mount(host) {
     el(
       'p',
       {},
-      it`Il primo diagramma mostra settanta nanometri della retta, con la densità di probabilità in blu e la parte reale della funzione d’onda tratteggiata; la linea verticale segue la particella classica. Il secondo mostra la distribuzione dei numeri d’onda fra −8 e 8 per nanometro.`,
+      it`Nel primo grafico, esteso su settanta nanometri, la curva blu rappresenta la densità di probabilità e quella tratteggiata la parte reale della funzione d’onda. La linea verticale segue la posizione della particella classica. Il secondo grafico riporta la distribuzione dei numeri d’onda fra −8 e 8 per nanometro.`,
     ),
     svg(
       'svg',

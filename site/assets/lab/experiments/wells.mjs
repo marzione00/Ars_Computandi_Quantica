@@ -51,7 +51,7 @@ export function leftmost([a, b, d]) {
 export const onRight = ([a, b, d], [p, q], phase) => a * p * p + d * q * q + 2 * b * p * q * Math.cos(phase);
 
 const [W, H] = [800, 300];
-export const title = it`Una particella in due buche`;
+export const title = it`Dinamica di una particella in una doppia buca`;
 export function mount(host) {
   const set = { barrier: 0.8, tilt: 0 };
   let found = null;
