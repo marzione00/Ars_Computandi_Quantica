@@ -35,7 +35,7 @@ Le sigle O, A e M indicano rispettivamente le sezioni [Origini](../site/content/
 | 15 | 1.1–1.4 ed esempi del modulo 1 | Passaggio dalle premesse fisiche al qubit e al ruolo dell’ambiente | Completata |
 | 16 | 2.1–2.5 ed esempi del modulo 2 | Concordanza con l’Algebra e precisione dei riferimenti a stati e misure | Completata |
 | 17 | 3.1–3.3 ed esempi del modulo 3 | Ordine delle operazioni nel disegno, nella prosa e nei commenti | Completata |
-| 18 | 4.1–4.3 ed esempi del modulo 4 | Enunciazione delle ipotesi, denominazione delle risorse e rinvii ai fondamenti | Da fare |
+| 18 | 4.1–4.3 ed esempi del modulo 4 | Enunciazione delle ipotesi, denominazione delle risorse e rinvii ai fondamenti | Parziale |
 | 19 | 5.1–5.4 ed esempi del modulo 5 | Sintassi dei periodi che includono formule, antecedenti e rinvii fra sezioni | Da fare |
 | 20 | 6.1–6.3 ed esempi del modulo 6 | Lessico geometrico e corrispondenza fra testo e figure | Da fare |
 | 21 | 7.1–7.5 ed esempi del modulo 7 | Soggetto delle operazioni, successione temporale e terminologia | Da fare |
@@ -293,4 +293,21 @@ In Chromium si sono seguiti 16 rinvii per lingua. A 320, 360, 390 e 1366 pixel d
 
 Alle stesse due larghezze si sono verificate le distribuzioni dei nove programmi italiani. In 3.2 l’entropia dell’ausiliario scende da un bit a zero dopo le due CNOT di ripristino. In 3.3, al passo 10, alle otto probabilità di 1/8 della scheda *Ampiezze* corrispondono quattro esiti equiprobabili del registro d’ingresso. Nella preparazione dello stato GHZ la scheda *Legami* mostra dapprima una coppia con due bit di informazione mutua, poi tre coppie con un bit ciascuna.
 
-La tappa 18 comprende [Oracoli, interrogazioni e complessità](../site/content/it/lessons/4/01-oracoli.md), [L’algoritmo di Bernstein–Vazirani](../site/content/it/lessons/4/02-bernstein.md), [L’algoritmo di Simon](../site/content/it/lessons/4/03-simon.md) e gli [esempi del modulo 4](../site/content/it/examples/4.md).
+### Tappa 18 · Oracoli e complessità in interrogazioni
+
+Si sono rilette le tre lezioni del modulo 4 e i due esempi della raccolta. Sono stati rivisti i quattro obiettivi, i 19 titoli di sezione, le cinque didascalie, i commenti dei sei programmi e i tre esercizi. Come nella tappa 10, i passi sulle applicazioni crittografiche conservano la formulazione precedente. Si tratta del capoverso in 4.2 sul lavoro di Goldreich e Levin e, in 4.3, dei riferimenti nella tabella dei gruppi e dei due capoversi successivi.
+
+- In [Oracoli, interrogazioni e complessità](../site/content/it/lessons/4/01-oracoli.md) si contano le dieci porte del circuito a tre bit di ingresso di 3.3, due delle quali realizzano insieme una sola interrogazione. Si spiegano il ruolo della soglia di errore nell’inclusione di BQP in PSPACE e le conseguenze delle due relazioni di Baker, Gill e Solovay per le dimostrazioni che rimangono valide in presenza di qualunque oracolo.
+- In [L’algoritmo di Bernstein–Vazirani](../site/content/it/lessons/4/02-bernstein.md) si passa dalla probabilità media di successo alla garanzia richiesta su ciascuna stringa. Per invertire il verso delle CNOT si esplicitano i cambi di base che si compensano. Nella figura le tre H finali agiscono a partire da sinistra, nel simulatore da destra. Si distingue il costo di un particolare algoritmo classico dal limite inferiore per la famiglia di problemi ricorsivi.
+- In [L’algoritmo di Simon](../site/content/it/lessons/4/03-simon.md) si distinguono i due convegni del 1994 e si separa il problema di ricerca da quello di decisione. La stima del numero di misure riprende il problema sul rango di una matrice binaria casuale di A.12. La figura mostra sette, tre e infine una sola stringa ammissibile. Il dimezzamento a ogni incremento del rango vale contando anche la soluzione nulla.
+- Negli [esempi del modulo 4](../site/content/it/examples/4.md) si varia un controllo nel ciclo e si ricava la probabilità di leggere zero nello SWAP test dalla regola del prodotto scalare di A.9. Si distingue la probabilità calcolata dalla frequenza osservata su più coppie preparate nelle stesse condizioni.
+
+Il controllo di 4.2 accettava due porte Z sugli ingressi perché davano la lettura 0110 e respingeva la scrittura `ctrl @ x` per la CNOT. Ora si controllano le porte dell’oracolo dopo l’espansione delle istruzioni. In 4.3 la distribuzione delle letture non bastava a escludere errori nelle fasi relative. Si confrontano ora le trasformazioni sull’intero registro, ammettendo sia la parità sia il suo complemento. Le [istruzioni per gli autori](scrivere-le-lezioni.md) descrivono i due vincoli. Nell’edizione inglese si sono aggiornati i due esercizi e la didascalia delle stringhe ammissibili. Il resto della prosa inglese, compresa la ricostruzione storica in apertura di 4.3, rimane da riallineare.
+
+Rispetto alla tappa 17 rimangono invariati le 166 espressioni in linea, le 17 formule isolate, i 19 identificatori di sezione, le fonti, le istruzioni dei programmi e i risultati attesi. L’indice distingue il determinismo delle leggi fisiche dall’uso dell’aggettivo «deterministico» per un algoritmo. Sono state superate 125 prove automatiche e le verifiche di integrità.
+
+In Chromium si sono seguiti 18 rinvii per lingua. A 320, 360, 390 e 1366 pixel di larghezza si sono controllati i 23 fotogrammi delle cinque figure italiane e l’apertura di suggerimenti e soluzioni in entrambe le lingue. A 360 e 1366 pixel si sono provate le tre soluzioni, le quattro risposte errate e sei varianti degli oracoli per lingua. La prova degli esercizi sull’intero corso italiano ha respinto i 35 programmi iniziali e accettato le 35 soluzioni. Sono state superate anche le prove di lettura, dei vincoli sui programmi e di funzionamento senza rete.
+
+Alle stesse due larghezze si sono eseguiti i sei programmi italiani. In 4.2 la scheda *Legami* riporta entropia nulla per ogni qubit dopo ciascuna delle dieci porte. Nell’esempio a sei bit la sostituzione dell’indice 1 con 0 cambia la lettura da 110010 a 110001. Nello SWAP test si ottengono le probabilità 3/4 e 1/4.
+
+La tappa 19 comprende le lezioni 5.1–5.4 e gli [esempi del modulo 5](../site/content/it/examples/5.md). Il primo testo è [La trasformata di Fourier quantistica](../site/content/it/lessons/5/01-fourier.md).

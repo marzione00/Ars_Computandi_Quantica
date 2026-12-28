@@ -117,6 +117,34 @@ for (const language of ['it', 'en']) {
       assert.ok(!check(wrong, oracle).passed);
     }
   });
+  test(`${language}: Bernstein–Vazirani controlla le CNOT dell’oracolo dopo l’espansione`, () => {
+    const bv = exercise('4/02-bernstein');
+    const insert = gates => bv.start.replace('h a;', 'h a; ' + gates);
+    assert.ok(check(insert('CX a[1], b; ctrl @ x a[2], b;'), bv).passed);
+    assert.ok(check(insert('for int k in {2, 1} { cx a[k], b; }'), bv).passed);
+    for (const gates of ['z a[1]; z a[2];', 'x b; cx a[1], b; cx a[2], b;']) {
+      const wrong = insert(gates);
+      assert.deepEqual(outcomes(compile(wrong)).table, outcomes(compile(bv.solution)).table);
+      assert.ok(!check(wrong, bv).passed);
+    }
+    assert.ok(!check(bv.solution.replace('h b;', 'h b; h b; h b;'), bv).passed);
+  });
+  test(`${language}: gli oracoli di periodo 11 ammettono entrambi i valori iniziali della funzione`, () => {
+    const simon = exercise('4/03-simon');
+    const insert = gates => simon.start.replace('h a;', 'h a; ' + gates);
+    const parity = 'cx a[0], b; cx a[1], b;';
+    assert.ok(check(insert(parity), simon).passed);
+    assert.ok(check(insert(parity + ' x b;'), simon).passed);
+    assert.ok(check(insert('cx a[0], a[1]; cx a[1], b; cx a[0], a[1];'), simon).passed);
+    for (const gates of ['z b; ' + parity, parity + ' z b;', parity + ' h b;']) {
+      const wrong = insert(gates);
+      const table = outcomes(compile(wrong)).table;
+      assert.equal(table.length, 2);
+      assert.ok(table.every(([label, p]) => ['00', '11'].includes(label) && Math.abs(p - 0.5) < 1e-9));
+      assert.ok(!check(wrong, simon).passed);
+    }
+    assert.ok(!check(insert(parity + ' reset b;'), simon).passed);
+  });
   test(`${language}: codifica e correzioni equivalenti, senza sostituire il protocollo`, () => {
     const pair = exercise('7/02-superdensa');
     const transfer = exercise('7/03-teletrasporto');

@@ -1,49 +1,51 @@
 ---
 titolo: L’algoritmo di Bernstein–Vazirani
-obiettivo: Ricostruire i coefficienti di una funzione lineare con una sola interrogazione.
+obiettivo: Ricavare i coefficienti di una funzione lineare dai segni delle ampiezze e dimostrare quante interrogazioni classiche occorrano per ottenere la stessa informazione.
 simbolo: nascosta
 slide: 3
 fonti: E. Bernstein, U. Vazirani, Quantum Complexity Theory, 1997 | O. Goldreich, L. Levin, A Hard-Core Predicate for All One-Way Functions, 1989 | J. L. Walsh, A Closed Set of Normal Orthogonal Functions, 1923 | Mermin, §2.4
 ---
-Nel lavoro presentato nel 1993 e pubblicato in forma estesa quattro anni dopo, Ethan Bernstein e Umesh Vazirani esaminarono la versione quantitativa della tesi di Church–Turing nel modello di calcolo con oracolo. Alla base della loro costruzione vi è un problema nel quale una sola interrogazione quantistica fornisce un’informazione per la quale il numero di interrogazioni classiche cresce con la dimensione dell’ingresso.
+Nella lezione 3.3, per riconoscere una funzione bilanciata bastava escludere l’esito 000. Per una funzione lineare lo stesso circuito restituisce con certezza la stringa dei coefficienti. Ethan Bernstein e Umesh Vazirani studiarono questo problema nel lavoro presentato nel 1993 e pubblicato in forma estesa nel 1997.
 
-## Il problema e il suo costo classico {#problema}
+## Ricostruzione classica dei coefficienti di una funzione lineare {#problema}
 
-Si consideri una stringa $s = s_{n-1} \ldots s_0$ e la funzione che associa a ogni ingresso $x$ il prodotto scalare delle due stringhe, calcolato modulo 2:
+Data una stringa $s = s_{n-1} \ldots s_0$, si associ a ogni stringa $x$ della stessa lunghezza il prodotto scalare modulo due definito in A.12,
 
 $$f_s(x) = s \cdot x = s_{n-1}x_{n-1} \oplus \cdots \oplus s_0 x_0.$$
 
-Il valore $f_s(x)$ è la parità delle cifre di $x$ che occupano le posizioni in cui $s$ vale 1. La funzione è lineare rispetto allo XOR, nel senso che $f_s(x \oplus y) = f_s(x) \oplus f_s(y)$, e ogni funzione lineare a valori binari ha questa forma; il problema consiste nel determinarne i coefficienti $s_j$ potendo soltanto consultarla.
+Il bit $f_s(x)$ è la parità delle cifre di $x$ che occupano le posizioni in cui $s$ vale uno. La distributività del prodotto rispetto alla somma modulo due dà $f_s(x \oplus y) = f_s(x) \oplus f_s(y)$. Viceversa, ogni funzione lineare a valori binari si scrive nella forma (1), perché ogni ingresso è la somma dei vettori della base canonica corrispondenti alle sue cifre non nulle. Il problema consiste nel determinare i coefficienti $s_j$ disponendo soltanto dell’oracolo.
 
-Con mezzi classici bastano $n$ interrogazioni, perché l’ingresso $e_j$ che contiene un solo 1, nella posizione $j$, dà come risposta $f_s(e_j) = s_j$. Per verificare che un numero minore è insufficiente si osservi che un procedimento deterministico è completamente determinato, a ogni passo, dalle risposte ricevute fino a quel momento: dopo $q$ interrogazioni, ciascuna delle quali fornisce un bit, le successioni possibili di risposte sono $2^q$, e altrettante sono al più le stringhe che il procedimento può dichiarare. Se $s$ è stata scelta con probabilità uniforme fra le $2^n$ possibili, la probabilità di successo soddisfa dunque
+Bastano $n$ interrogazioni classiche, poiché il vettore $e_j$ della base canonica ha una sola cifra non nulla, in posizione $j$, e quindi $f_s(e_j) = s_j$.
+
+Per dimostrare la necessità di altrettante interrogazioni si consideri un algoritmo deterministico che scelga ogni ingresso in base alle risposte precedenti. Dopo $q$ interrogazioni vi sono al più $2^q$ successioni di risposte. A ciascuna successione corrisponde una sola stringa in uscita, corretta per una sola funzione. Se $s$ è scelta uniformemente fra le $2^n$ stringhe possibili, ne segue che
 
 $$P_{\text{successo}} \leq \frac{2^q}{2^n} = 2^{q-n}.$$
 
-Il limite si estende ai procedimenti probabilistici, ciascuno dei quali equivale a scegliere a caso un procedimento deterministico, e mostra che anche una probabilità di successo di 2/3 richiede $n$ interrogazioni.
+Fissati gli esiti delle scelte casuali di un algoritmo probabilistico, si ottiene un procedimento deterministico a cui si applica la (2). Il limite vale perciò anche in media sulle scelte casuali. Con un numero di interrogazioni inferiore a quello delle cifre la probabilità media di successo è al più 1/2, sicché per garantire il successo con probabilità almeno pari a 2/3 su ogni stringa occorrono $n$ interrogazioni.
 
-## Il circuito quantistico {#circuito}
+## Dal ritorno di fase alla misura dei coefficienti {#circuito}
 
-Il circuito prepara il registro `a`, di $n$ qubit, nella sovrapposizione uniforme degli ingressi, e il bersaglio `b` nello stato $\ket{-} = (\ket{0} - \ket{1})/\sqrt{2}$. Poiché lo XOR con 1 scambia i due termini di $\ket{-}$ e ne cambia quindi il segno, l’oracolo agisce su ciascun ingresso secondo la regola
+Si preparino il registro `a` di $n$ qubit nella sovrapposizione uniforme degli ingressi e il bersaglio `b` nello stato $\ket{-} = (\ket{0} - \ket{1})/\sqrt{2}$. Quando la funzione vale uno, l’oracolo scambia i due termini di $\ket{-}$ e ne inverte così il segno complessivo. Per ogni ingresso della base di calcolo si ha dunque
 
 $$U_f \ket{x}\ket{-} = (-1)^{f(x)}\ket{x}\ket{-},$$
 
-già incontrata nel modulo 3 come ritorno di fase. Il bersaglio rimane invariato e può essere trascurato, mentre il registro `a` si trova nello stato
+come si è visto nella lezione 3.3 a proposito del ritorno di fase. Sostituendo alla funzione generica della (3) la funzione lineare della (1), si può raccogliere a fattor comune lo stato del bersaglio. Rimane per il registro `a` lo stato
 
 $$\ket{\psi_s} = \frac{1}{\sqrt{2^n}} \sum_{x} (-1)^{s \cdot x} \ket{x}.$$
 
-Una misura eseguita a questo punto darebbe ogni stringa con probabilità $1/2^n$, giacché il quadrato del modulo elimina i segni. Questi possono essere tradotti in una differenza osservabile applicando a ogni qubit una seconda porta di Hadamard. Dalla relazione $H\ket{x_j} = (\ket{0} + (-1)^{x_j}\ket{1})/\sqrt{2}$, moltiplicata per gli $n$ qubit, si ricava
+Una misura nella base di calcolo darebbe a questo punto ogni stringa con probabilità $1/2^n$, indipendentemente dai segni delle ampiezze. Per osservare l’effetto dei segni si applica di nuovo una porta di Hadamard a ciascun qubit del registro. Dalla relazione $H\ket{x_j} = (\ket{0} + (-1)^{x_j}\ket{1})/\sqrt{2}$, prendendo il prodotto tensoriale dei risultati sui singoli qubit, si ricava per una stringa di $n$ bit
 
 $$H^{\otimes n} \ket{x} = \frac{1}{\sqrt{2^n}} \sum_{y} (-1)^{x \cdot y} \ket{y},$$
 
-e sostituendo la (5) nella (4) si ottiene, per l’ampiezza dell’esito $y$,
+dove il segno di ciascun termine è il prodotto dei segni introdotti dalle singole porte H. Sostituendo la (5) nella (4) e sommando modulo due gli esponenti dei due fattori di fase, si ottiene per l’esito $y$ l’ampiezza
 
 $$A_y = \frac{1}{2^n} \sum_{x} (-1)^{(s \oplus y) \cdot x}.$$
 
-Quando $y = s$ tutti gli addendi valgono 1 e l’ampiezza è uguale a 1. Quando $y \neq s$ la stringa $s \oplus y$ contiene almeno un 1, in una posizione $j$; gli ingressi si possono allora ripartire in coppie che differiscono soltanto per la cifra $j$, e i due addendi di ogni coppia hanno segni opposti, sicché la somma si annulla. La misura restituisce pertanto $s$ con certezza, dopo una sola applicazione dell’oracolo.
+Se $y = s$, lo XOR fra le due stringhe è nullo e tutti gli addendi valgono uno, come la loro media. Se $y \neq s$, la stringa $s \oplus y$ ha almeno una cifra uguale a uno, in posizione $j$. Accoppiando gli ingressi che differiscono soltanto nella posizione $j$, a ogni termine della somma se ne associa uno di segno opposto. L’unico esito di ampiezza non nulla è dunque $s$, che si legge con certezza dopo una sola interrogazione.
 
-## Esempio di applicazione del circuito {#caso}
+## Interferenza delle ampiezze per la stringa 101 {#caso}
 
-Sia $s = 101$, per cui $f_s(x) = x_2 \oplus x_0$. La tabella riporta, per ciascun ingresso, il segno introdotto dall’oracolo e gli addendi della (6) relativi a due esiti.
+Per $s = 101$ si ha $f_s(x) = x_2 \oplus x_0$. La terza colonna riporta il segno introdotto dall’oracolo, le ultime due il prodotto di questo segno per quello della (5) relativo all’esito indicato.
 
 | $x$ | Valore $f_s(x)$ | Segno $(-1)^{f_s(x)}$ | Addendo per $y = 101$ | Addendo per $y = 100$ |
 |---|---|---|---|---|
@@ -57,84 +59,94 @@ Sia $s = 101$, per cui $f_s(x) = x_2 \oplus x_0$. La tabella riporta, per ciascu
 | 111 | 0 | +1 | +1 | −1 |
 
 ```figura nome=segni
-Nel circuito di Bernstein e Vazirani con s = 101 le colonne rivolte verso il basso indicano le ampiezze negative del registro.
+Le colonne rivolte verso il basso indicano le ampiezze negative del registro d’ingresso. Nella figura le ultime tre porte H agiscono a partire dalla cifra di sinistra, nel simulatore da quella di destra. L’ordine cambia gli stati intermedi e lascia invariato il risultato perché le tre porte agiscono su qubit distinti.
 ```
 
-Gli addendi della quarta colonna hanno somma 8 e danno $A_{101} = 1$; quelli dell’ultima si elidono e danno $A_{100} = 0$. Il programma seguente realizza il circuito, nel quale l’oracolo si compone di una porta `cx` per ogni 1 della stringa.
+Per la stringa 101 si sommano otto termini positivi e, dividendo per otto, si ottiene $A_{101} = 1$. Per 100 le righe consecutive formano quattro coppie che differiscono nell’ultima cifra. I segni opposti all’interno di ogni coppia danno $A_{100} = 0$. Nel programma le due istruzioni `cx` che hanno per controllo le cifre esterne costituiscono insieme una sola interrogazione.
 
 ```esempio vista=amplitudes
-// Ricostruisce la stringa nascosta 101 con una sola interrogazione.
+// Il circuito determina i coefficienti della funzione x2 XOR x0.
 
-// Il registro contiene un qubit per ogni cifra della stringa.
+// I tre qubit di a rappresentano nell’ordine le cifre x2, x1 e x0.
 qubit[3] a;
-// Il bersaglio riceve il valore della funzione.
+// Il qubit b è il bersaglio delle due CNOT dell’oracolo.
 qubit b;
-// Tre bit conservano la stringa letta.
+// Il registro c conserva le tre cifre della stringa letta.
 bit[3] c;
-// Porta il bersaglio nello stato 1.
+// La porta X prepara b nello stato 1.
 x b;
-// Trasforma il bersaglio nello stato meno, che cambia segno sotto l’azione di X.
+// La porta H trasforma lo stato 1 nello stato meno.
 h b;
-// Prepara la sovrapposizione uniforme degli otto ingressi.
+// Le tre porte H assegnano la stessa ampiezza agli otto ingressi.
 h a;
-// L’oracolo aggiunge al bersaglio la cifra x2, poiché il primo coefficiente vale 1.
+// La prima CNOT cambia segno ai termini in cui x2 vale 1.
 cx a[2], b;
-// L’oracolo aggiunge la cifra x0; il coefficiente centrale è nullo e non richiede alcuna porta.
+// La seconda CNOT cambia segno ai termini in cui x0 vale 1.
 cx a[0], b;
-// Applica la trasformazione (5), che converte i segni in una differenza fra gli esiti.
+// Le tre porte H annullano tutte le ampiezze del registro a tranne quella di 101.
 h a;
-// Legge la stringa.
+// La misura registra in c i coefficienti 1, 0 e 1.
 c = measure a;
 ```
 ```uscita
 101 1
 ```
 
-## Interpretazione in termini di operatori {#operatoria}
+## Inversione del controllo e del bersaglio di una CNOT {#operatoria}
 
-Il medesimo risultato si può ottenere senza sommare le ampiezze, esaminando l’effetto delle porte di Hadamard sulla porta `cx`. Negli stati $\ket{+}$ e $\ket{-}$ il bersaglio di una `cx` resta invariato e il controllo acquista un segno quando il bersaglio è $\ket{-}$; poiché le porte di Hadamard scambiano questi stati con $\ket{0}$ e $\ket{1}$, una `cx` preceduta e seguita da due porte di Hadamard equivale a una `cx` in cui controllo e bersaglio hanno scambiato i ruoli.
+Nella base di Hadamard l’effetto della porta `cx` si ricava dal ritorno di fase. Se il bersaglio è nello stato $\ket{+}$, lo scambio dei due termini di uguale ampiezza lascia invariato lo stato. Se è nello stato $\ket{-}$, la `cx` cambia il segno della componente in cui il controllo vale uno. Il controllo passa quindi dallo stato più allo stato meno o viceversa, mentre il bersaglio rimane nello stato $\ket{-}$.
+
+Poiché H trasforma $\ket{0}$ nello stato più e $\ket{1}$ nello stato meno, applicando H su entrambi i qubit prima e dopo la `cx` si ottiene una `cx` a controllo e bersaglio scambiati. Nel programma l’ingresso 01 diventa così 11.
 
 ```esempio vista=spheres
-// Verifica che le porte di Hadamard invertono i ruoli di controllo e bersaglio.
+// Il circuito trasforma 01 in 11 mediante una CNOT fra due cambi di base.
 
-// Il qubit ha, nella scrittura del programma, il ruolo di controllo.
+// Il qubit a funge da controllo nell’istruzione cx.
 qubit a;
-// Il qubit ha, nella scrittura del programma, il ruolo di bersaglio.
+// Il qubit b funge da bersaglio nella stessa istruzione.
 qubit b;
-// Porta b nello stato 1.
+// La porta X completa la preparazione di 01.
 x b;
-// Cambia la base del primo qubit.
+// Il primo qubit passa dallo stato zero allo stato più.
 h a;
-// Cambia la base del secondo qubit.
+// Il secondo qubit passa dallo stato uno allo stato meno.
 h b;
-// Applica la porta con controllo a e bersaglio b.
+// Per il ritorno di fase anche il primo qubit si trova ora nello stato meno.
 cx a, b;
-// Ripristina la base del primo qubit.
+// La porta H trasforma lo stato meno del primo qubit nello stato uno.
 h a;
-// Ripristina la base del secondo qubit: a risulta invertito, come se il controllo fosse stato b.
+// Anche il secondo qubit torna nello stato uno.
 h b;
 ```
 ```uscita
 11 1
 ```
 
-Nel circuito di Bernstein e Vazirani le due serie di porte di Hadamard racchiudono l’oracolo, le cui porte `cx` agiscono quindi, nel verso opposto a quello scritto, dal bersaglio `b` verso i qubit del registro. Poiché `b` si trova in $\ket{1}$, ognuna di esse inverte il qubit corrispondente a un coefficiente uguale a 1, e la stringa risulta copiata nel registro.
+Nel primo programma si può aggiungere una H finale sul bersaglio senza modificare le probabilità di lettura dell’altro registro. Fra due `cx` consecutive si inseriscano inoltre due strati di porte H su tutti i qubit. I due strati si compensano e ciascuna CNOT risulta compresa fra due cambi di base. Nel circuito equivalente tutte le CNOT hanno come controllo `b`. Poiché la X iniziale prepara `b` nello stato $\ket{1}$, ogni CNOT inverte il qubit corrispondente a un coefficiente non nullo.
 
-Dalla stessa lettura si ricava un’altra proprietà del circuito, che si può controllare nella scheda **Legami**: in nessun momento i qubit sono entangled, perché lo stato (4) è il prodotto di $n$ stati singoli. Un calcolatore classico che conoscesse la composizione dell’oracolo potrebbe dunque simulare il procedimento senza difficoltà, e il vantaggio quantistico sussiste soltanto nel conteggio delle interrogazioni, in accordo con quanto si è osservato sul significato degli oracoli.
+Nel circuito originale il bersaglio rimane nello stato meno e ogni CNOT agisce sul controllo come una Z. Lo stato (4) è dunque il prodotto di $n$ fattori, ciascuno dei quali è lo stato più se il coefficiente vale zero e lo stato meno se vale uno. Nella scheda **Legami** l’entropia di ciascun qubit rimane nulla dopo ogni porta.
 
-## Le funzioni di Walsh e la trasformata di Hadamard {#classico}
+Conoscendo la successione delle porte si potrebbe simulare il circuito qubit per qubit o leggere i coefficienti direttamente dai controlli delle CNOT. Il limite (2) vale quando l’unica informazione accessibile è il bit restituito a ogni interrogazione.
 
-Le funzioni $x \mapsto (-1)^{s \cdot x}$ hanno una storia più antica del calcolo quantistico. I loro valori sono le righe delle matrici che James Joseph Sylvester costruì nel 1867 e che portano oggi il nome di Jacques Hadamard, e corrispondono alle funzioni introdotte da Joseph Walsh nel 1923 come analogo a due valori delle funzioni trigonometriche. La (5) è pertanto una trasformata di Fourier, riferita al gruppo delle stringhe di bit con l’operazione di XOR, e gli stati $\ket{\psi_s}$ ne costituiscono la base ortonormale.
+## Funzioni di Walsh e campionamento dei coefficienti di Fourier {#classico}
 
-Il confronto con l’algoritmo classico che esegue la stessa trasformata chiarisce la natura del vantaggio. La trasformata rapida di Walsh–Hadamard calcola tutti i $2^n$ coefficienti mediante $n 2^n$ addizioni, e richiede in ingresso tutti i valori della funzione; il circuito quantistico impiega $n$ porte e una sola interrogazione, ma permette unicamente di estrarre un indice $y$ con probabilità uguale al quadrato del coefficiente corrispondente. Il vantaggio si manifesta quando questa estrazione è sufficiente a rispondere, come accade per le funzioni lineari, nelle quali un solo coefficiente è diverso da zero.
+Le funzioni $x \mapsto (-1)^{s \cdot x}$, disposte per righe al variare della stringa dei coefficienti, formano la matrice dei segni della (5). Secondo la costruzione di James Joseph Sylvester del 1867, a ogni cifra aggiunta si sostituisce a ciascun segno la matrice a un bit moltiplicata per quel segno. Si ottengono così le matrici che oggi portano il nome di Jacques Hadamard. Le righe, a meno dell’ordine, riportano i valori delle funzioni di Walsh sui sottointervalli di una partizione uniforme dell’intervallo unitario. Joseph Walsh introdusse questo sistema ortogonale nel 1923.
+
+Nel linguaggio di A.11 ciascuna riga rappresenta un carattere del gruppo delle stringhe binarie con lo XOR. Per l’ortogonalità dimostrata nella (6), gli stati $\ket{\psi_s}$ formano una base ortonormale. Il passaggio a questa base è la trasformata di Fourier sul gruppo, detta *trasformata di Walsh–Hadamard*.
+
+Data la tabella dei $2^n$ valori di una funzione booleana, la trasformata rapida di Walsh–Hadamard calcola tutti i coefficienti della funzione dei segni con $n 2^n$ addizioni e sottrazioni, a parte la normalizzazione. Nel circuito, dopo l’interrogazione sulla sovrapposizione uniforme, $n$ porte H eseguono la trasformazione (5). La misura restituisce un indice $y$ con probabilità pari al quadrato del modulo del coefficiente corrispondente.
+
+Per una funzione lineare un solo coefficiente di Fourier è diverso da zero. Una misura basta quindi a individuarne l’indice, mentre il procedimento classico può evitare di calcolare l’intera trasformata interrogando la funzione sui vettori della base canonica.
 
 La ricostruzione di una funzione lineare è inoltre un problema centrale della crittografia e della teoria dell’apprendimento. Nel 1989 Oded Goldreich e Leonid Levin dimostrarono che la stringa $s$ si può ricavare con un numero polinomiale di interrogazioni classiche anche quando le risposte sono corrette in misura di poco superiore alla metà dei casi, e ne dedussero come ottenere, da una funzione unidirezionale, un bit imprevedibile. Il problema diventa molto più difficile quando gli ingressi sono estratti a caso anziché scelti: con risposte affette da errore non si conosce alcun procedimento efficiente, e la versione dello stesso problema con numeri modulo $q$ al posto dei bit è il fondamento della crittografia sui reticoli studiata nel modulo 8.
 
-Il risultato originario era più ampio. Un rapporto fra $n$ interrogazioni e una sola costituisce infatti una separazione modesta, che Bernstein e Vazirani amplificarono componendo il problema con sé stesso, in modo che la stringa trovata a ciascun livello servisse a formulare la domanda del livello successivo. Con $\ell$ livelli il costo classico diventa dell’ordine di $n^{\ell}$, quello quantistico dell’ordine di $2^{\ell}$, e per $\ell = \log_2 n$ il primo supera ogni polinomio mentre il secondo è uguale a $n$. La separazione divenne esponenziale con il lavoro di Daniel Simon, al quale è dedicata la prossima lezione.
+Bernstein e Vazirani estesero il confronto fra $n$ interrogazioni classiche e una quantistica a un problema ricorsivo, nel quale ogni risposta richiede di risolvere un problema dello stesso tipo al livello successivo. Con $\ell$ livelli, ricostruendo ogni volta tutti i coefficienti si impiegano $n^{\ell}$ interrogazioni classiche. Il procedimento quantistico, che a ogni livello esegue il calcolo e ne cancella i risultati intermedi, ne impiega $2^{\ell}$.
 
-## Esercizio: Identificazione della stringa 0110 {#stringa}
+Per $\ell = \log_2 n$ il primo conteggio supera ogni polinomio, mentre il secondo è pari a $n$. Per la loro scelta della funzione che collega i livelli, Bernstein e Vazirani dimostrarono inoltre che nessun algoritmo classico, anche probabilistico con errore limitato, può risolvere il problema con un numero polinomiale di interrogazioni.
 
-Si modifichi l’oracolo in modo che il registro restituisca la stringa 0110, senza intervenire sul registro `a` con altre porte.
+## Esercizio: Oracolo lineare per la stringa 0110 {#stringa}
+
+Si completi l’oracolo fra i due strati di porte H in modo da ottenere con certezza la stringa 0110. Si usino soltanto CNOT con i controlli nel registro `a` e il bersaglio in b, lasciando invariate la preparazione e la lettura.
 
 ```inizio
 qubit[4] a;
@@ -143,7 +155,7 @@ bit[4] c;
 x b;
 h b;
 h a;
-// L’oracolo.
+// Si inseriscano qui le CNOT dell’oracolo.
 
 h a;
 c = measure a;
@@ -155,7 +167,7 @@ bit[4] c;
 x b;
 h b;
 h a;
-// I coefficienti uguali a 1 occupano le posizioni 2 e 1.
+// Le due cifre non nulle di 0110 corrispondono ai controlli di indice 2 e 1.
 cx a[2], b;
 cx a[1], b;
 h a;
@@ -173,9 +185,9 @@ cx a[0], b;
 h a;
 c = measure a;
 ```
-```regola vieta="\bx\s+a"
-La stringa deve provenire dall’oracolo, che si compone di sole porte cx.
+```regola dopo=6 bersaglio=b controlli="a[3] a[2] a[1] a[0]" porte="cx"
+Si mantengano la preparazione e la lettura del programma iniziale. Ciascuna CNOT deve sommare a b, modulo due, una cifra dell’ingresso. Si verifichino le posizioni delle cifre non nulle in 0110.
 ```
 ```suggerimento
-La prima cifra letta corrisponde ad `a[3]`, l’ultima ad `a[0]`.
+La cifra di sinistra corrisponde ad `a[3]` e quella di destra ad `a[0]`. Si numerino da destra anche le due cifre centrali.
 ```

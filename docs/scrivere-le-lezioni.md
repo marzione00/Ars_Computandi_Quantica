@@ -82,8 +82,10 @@ Un esercizio comincia con `## Esercizio: Titolo {#nome}`. Il nome contiene lette
 | `regola porte="h x"` | controlla le porte dopo l’espansione. Per CNOT sono equivalenti `cx`, `CX` e `ctrl @ x`. |
 | `regola porte="h cx" numero=4 profondita=3` | richiede quattro porte in tre strati logici. Ogni controllo o bersaglio impegna il suo filo. Una barriera separa gli strati. |
 | `regola dopo=5 bersaglio=b controlli="m a"` | si completa il programma dopo le prime cinque operazioni di `inizio`, senza contare le barriere. La parte inserita può agire soltanto sul bersaglio, con i controlli indicati. Senza `controlli` sono ammesse soltanto porte sul bersaglio. |
+| `regola dopo=6 bersaglio=b controlli="a[2] a[1]" porte="cx"` | quando si specifica `dopo`, i vincoli sulle porte si applicano alla sola parte inserita. Nell’esempio si accettano le tre scritture della CNOT con uno dei controlli indicati e bersaglio b. |
+| `regola dopo=2 complemento=b` | per un oracolo a un bit si accettano la trasformazione della soluzione e quella che se ne ottiene aggiungendo una X finale su b. Il confronto riguarda l’intero blocco, a meno di una fase globale. |
 
-Il messaggio del blocco `regola` spiega il vincolo quando la prova fallisce. Per i completamenti si confrontano le operazioni iniziali e finali con quelle di `inizio`. Per ogni configurazione dei controlli, la parte inserita deve avere lo stesso effetto della soluzione sugli stati zero, uno e più del bersaglio. L’ultima prova rileva gli errori di fase relativa.
+Il messaggio del blocco `regola` spiega il vincolo quando la prova fallisce. Per i completamenti si confrontano le operazioni iniziali e finali con quelle di `inizio`. Quando si specifica `bersaglio`, per ogni configurazione dei controlli la parte inserita deve avere lo stesso effetto della soluzione sugli stati zero, uno e più del bersaglio. L’ultima prova rileva gli errori di fase relativa.
 
 La verifica accetta le soluzioni equivalenti che rispettano i vincoli dichiarati. L’attributo `confronta` della soluzione sceglie il confronto:
 

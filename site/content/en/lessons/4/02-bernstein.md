@@ -134,7 +134,7 @@ The original result was broader. A ratio of $n$ queries to a single one is indee
 
 ## Exercise: Another string {#stringa}
 
-Change the oracle so that the register returns the string 0110, without acting on the register `a` with other gates.
+Complete the oracle between the two layers of Hadamard gates so that the measurement gives 0110 with certainty. Use only CNOT gates with controls in register `a` and target b. Leave the preparation and readout unchanged.
 
 ```inizio
 qubit[4] a;
@@ -173,8 +173,8 @@ cx a[0], b;
 h a;
 c = measure a;
 ```
-```regola vieta="\bx\s+a"
-The string must come from the oracle, which is made of cx gates only.
+```regola dopo=6 bersaglio=b controlli="a[3] a[2] a[1] a[0]" porte="cx"
+Keep the original preparation and readout. Each CNOT must add one of the selected input bits to b modulo two. Check which positions in 0110 contain a one.
 ```
 ```suggerimento
 The first digit read corresponds to `a[3]`, the last one to `a[0]`.

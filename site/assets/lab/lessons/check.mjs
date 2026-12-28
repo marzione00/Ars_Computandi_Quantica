@@ -28,7 +28,7 @@ export function check(text, exercise) {
   if (!same(mine, right))
     return no(it`Le dichiarazioni dei qubit e dei bit devono rimanere quelle del testo di partenza.`);
   for (const rule of exercise.rules) {
-    if (rule.gates && !allowed(mine, rule)) return no(rule.message);
+    if (rule.after === undefined && rule.gates && !allowed(mine, rule)) return no(rule.message);
     if (rule.after !== undefined && !completion(mine, right, compile(exercise.start), rule))
       return no(rule.message);
   }
@@ -118,9 +118,18 @@ function completion(mine, right, start, rule) {
   };
   const given = cut(mine);
   const wanted = cut(right);
+  if (!given || !wanted) return false;
+  const block = { ...mine, ops: given };
+  if (rule.gates && !allowed(block, rule)) return false;
+  // A Boolean oracle and its complement differ by a single X on the output.
+  // Compare the entire block, including relative phases across different inputs.
+  if (rule.complement !== undefined) {
+    const wire = start.qubits.indexOf(rule.complement);
+    if (wire < 0 || given.some(op => op.condition)) return false;
+    const reference = { ...right, ops: wanted };
+    return transformation(block, reference).passed || transformation(block, reference, wire).passed;
+  }
   if (
-    !given ||
-    !wanted ||
     given.some(
       op =>
         op.kind !== 'gate' ||
@@ -153,21 +162,26 @@ function completion(mine, right, start, rule) {
   return true;
 }
 
-function transformation(mine, right) {
+function transformation(mine, right, flip = null) {
   if ([mine, right].some(one => one.ops.some(op => op.kind !== 'gate' && op.kind !== 'barrier')))
     return no(it`L’esercizio richiede soltanto porte, senza misure.`);
   const n = right.qubits.length;
+  const matches = state => {
+    const result = act(mine.ops, state.copy());
+    if (flip !== null) result.flip(flip);
+    return result.overlap(act(right.ops, state)) >= 1 - 1e-9;
+  };
   for (let i = 0; i < 2 ** n; i++) {
     const start = new State(n);
     start.re[0] = 0;
     start.re[i] = 1;
-    if (act(mine.ops, start.copy()).overlap(act(right.ops, start.copy())) < 1 - 1e-9)
+    if (!matches(start))
       return no(it`Con l’ingresso |${start.label(i)}⟩ il risultato è diverso da quello richiesto.`);
   }
   // The same phase for every input: it is checked on the sum of all of them.
   const sum = new State(n);
   sum.re.fill(2 ** (-n / 2));
-  if (act(mine.ops, sum.copy()).overlap(act(right.ops, sum.copy())) < 1 - 1e-9)
+  if (!matches(sum))
     return no(
       it`La trasformazione è corretta sui singoli stati di base, mentre le fasi relative sono diverse da quelle richieste.`,
     );
