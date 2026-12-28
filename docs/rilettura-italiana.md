@@ -25,7 +25,7 @@ Le sigle O, A e M indicano rispettivamente le sezioni [Origini](../site/content/
 | 05 | O.6–O.7 | Passaggio dalla ricostruzione storica alla notazione moderna | Completata |
 | 06 | O.8–O.10 ed esempi di Origini | Attribuzione delle diverse posizioni e significato del limite classico | Completata |
 | 07 | A.1–A.3 | Introduzione di simboli, definizioni geometriche e primi esempi | Completata |
-| 08 | A.4–A.6 | Continuità del discorso fra somme, integrali e sviluppi in serie | Da fare |
+| 08 | A.4–A.6 | Continuità del discorso fra somme, integrali e sviluppi in serie | Completata |
 | 09 | A.7–A.9 | Ipotesi degli enunciati e passaggi fra basi e rappresentazioni | Da fare |
 | 10 | A.10–A.12 ed esempi di Algebra | Cambiamenti di notazione e di dominio nelle operazioni | Da fare |
 | 11 | M.1–M.3 | Significato delle grandezze fisiche e limiti delle analogie fra ottica e meccanica | Da fare |
@@ -143,4 +143,18 @@ Il confronto con la versione 1.9.8 conferma che restano invariati le 478 espress
 
 In Chromium, a 360 e 1366 pixel di larghezza, si sono aperti e richiusi i nove svolgimenti e si sono eseguiti i tre programmi. Per gli esiti 0 e 1 si sono verificate le probabilità del 75% e del 25% in A.1, del 98% e del 2% in A.2 e del 50% per entrambi in A.3. Si sono seguiti otto rinvii degli indici per lingua e si è controllato che i fotogrammi delle nove figure rientrino nelle rispettive cornici a 320, 360, 390 e 1366 pixel di larghezza. I testi interni alle figure restano assegnati alla tappa 27.
 
-La tappa 08 prosegue con [Analisi di Fourier](../site/content/it/lessons/algebra/04-fourier.md), [Applicazioni lineari e commutatori](../site/content/it/lessons/algebra/05-applicazioni.md) e [Spazi di funzioni](../site/content/it/lessons/algebra/06-funzioni.md).
+### Tappa 08 · Analisi di Fourier, applicazioni lineari e spazi di funzioni
+
+La rilettura ha compreso i 31 titoli di sezione, le dieci didascalie, la tabella dei valori dei polinomi, le indicazioni per l’esperimento di sintesi di un segnale, i commenti ai tre programmi e i nove problemi con i relativi svolgimenti.
+
+- In [Analisi di Fourier](../site/content/it/lessons/algebra/04-fourier.md) il profilo di una corda pizzicata introduce la distinzione fra una somma finita di sinusoidi e il limite delle somme parziali. Il calcolo dell’errore distingue le armoniche dispari della figura dal numero di sinusoidi selezionato nell’esperimento. Il passaggio dalla serie all’integrale esplicita il ruolo della distanza fra numeri d’onda consecutivi e il significato della convergenza in media quadratica.
+- In [Applicazioni lineari e commutatori](../site/content/it/lessons/algebra/05-applicazioni.md) la traslazione ciclica della lezione precedente permette di confrontare le matrici dello stesso operatore in due basi. La dimostrazione di Wielandt precisa quale restrizione si imponga agli operatori limitati anche negli spazi di dimensione infinita.
+- In [Spazi di funzioni](../site/content/it/lessons/algebra/06-funzioni.md) la distanza fra le somme parziali collega la sommabilità dei quadrati dei coefficienti alla completezza dello spazio. Nel problema sulla quantità di moto si confrontano i domini dell’operatore e del suo aggiunto per distinguere la simmetria dall’autoaggiunzione. L’ultimo problema riprende la serie di seni della lezione 4 e mostra perché il valore in un solo estremo non influisca sull’identità di Parseval.
+
+Rispetto alla tappa 07 restano invariati le 383 espressioni matematiche in linea, le 54 formule isolate, i 31 identificatori di sezione, le fonti, le istruzioni eseguibili e i risultati attesi. Sono state superate 114 prove automatiche e le verifiche di integrità.
+
+In Chromium, a 360 e 1366 pixel di larghezza, si sono aperti e richiusi i nove svolgimenti e si sono eseguiti i tre programmi. In A.4 si è ripetuto il calcolo omettendo la porta X iniziale e si è verificato che cambia la fase relativa, mentre le probabilità di 00 e 10 restano entrambe al 50%. Si sono provate le quattro forme dell’esperimento e si è verificato che per la costante l’errore quadratico medio relativo resta al 6,69% passando da cinque a sei sinusoidi. In A.5 e A.6 si sono ottenute con certezza le stringhe 01 e 011.
+
+Si sono seguiti nove rinvii degli indici per lingua e si è controllato che i fotogrammi delle dieci figure rientrino nelle rispettive cornici a 320, 360, 390 e 1366 pixel di larghezza. I testi interni alle figure restano assegnati alla tappa 27.
+
+La tappa 09 comprende [Autovalori e teorema spettrale](../site/content/it/lessons/algebra/07-autovalori.md), [Operatori unitari ed esponenziale](../site/content/it/lessons/algebra/08-esponenziale.md) e [Prodotto tensoriale](../site/content/it/lessons/algebra/09-tensori.md).
