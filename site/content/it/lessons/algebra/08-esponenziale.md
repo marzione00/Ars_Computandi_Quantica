@@ -1,97 +1,109 @@
 ---
 titolo: Operatori unitari ed esponenziale
-obiettivo: Ricavare l’evoluzione unitaria dal suo generatore hermitiano e confrontare la soluzione esatta con l’approssimazione per passi successivi.
+obiettivo: Ricavare l’evoluzione unitaria da un generatore hermitiano e stimare l’errore che si commette sostituendola con una successione di rotazioni.
 simbolo: rotazione
 fonti: L. Euler, Formulae generales pro translatione quacunque corporum rigidorum, 1775 | O. Rodrigues, Des lois géométriques qui régissent les déplacements d’un système solide dans l’espace, 1840 | E. Laguerre, Sur le calcul des systèmes linéaires, 1867 | G. Peano, Intégration par séries des équations différentielles linéaires, 1888 | M. H. Stone, On One-Parameter Unitary Groups in Hilbert Space, 1932 | H. F. Trotter, On the Product of Semi-Groups of Operators, 1959 | C. Moler, C. Van Loan, Nineteen Dubious Ways to Compute the Exponential of a Matrix, 1978 e 2003 | S. Lloyd, Universal Quantum Simulators, 1996 | E. Luciano, At the Origins of Functional Analysis: G. Peano and M. Gramegna on Ordinary Differential Equations, 2006 | A. M. Childs, Y. Su, M. C. Tran, N. Wiebe, S. Zhu, Theory of Trotter Error with Commutator Scaling, 2021 | Lay, §§5.7, 6.2 | Zee, pp. 27, 70–88
 ---
-Per estendere la soluzione dell’equazione $u' = au$, data da $e^{at}u(0)$, a un sistema lineare a coefficienti costanti $\mathbf{u}' = A\mathbf{u}$ occorre definire l’esponenziale di una matrice. Edmond Laguerre ne diede nel 1867 una definizione mediante serie di potenze. Nel 1888 Giuseppe Peano ricavò la soluzione dei sistemi lineari per integrazioni successive, ottenendo nel caso dei coefficienti costanti proprio la serie dell’esponenziale. Negli stessi anni Sophus Lie pose al centro della teoria dei gruppi continui il legame fra un gruppo di trasformazioni a un parametro e il suo generatore infinitesimo.
+L’equazione scalare $u' = au$ ha per soluzione $e^{at}u(0)$. Per estendere questa formula a un sistema lineare a coefficienti costanti $\mathbf{u}' = A\mathbf{u}$ occorre dare un significato all’esponenziale di una matrice. Nel 1867 Edmond Laguerre lo definì mediante una serie di potenze. Giuseppe Peano giunse nel 1888 alla stessa serie come caso particolare di un metodo di integrazioni successive per sistemi lineari a coefficienti variabili.
 
-Le due linee di ricerca si congiunsero nella meccanica quantistica, quando Marshall Stone dimostrò, in una nota del 1930 e in un articolo del 1932, che ogni evoluzione unitaria e uniforme nel tempo è l’esponenziale di un operatore hermitiano. La lezione ne dà la dimostrazione in dimensione finita, e ne ricava due strumenti: la descrizione delle porte su un qubit come rotazioni, e la scomposizione di un’evoluzione complicata in passi semplici.
+Negli stessi anni, nello studio dei gruppi continui, Sophus Lie indagava il rapporto fra una famiglia di trasformazioni a un parametro e il suo generatore infinitesimo. Per le trasformazioni unitarie che descrivono l’evoluzione di un sistema quantistico isolato con hamiltoniana costante, il generatore si ricava dalla derivata dell’evoluzione all’istante iniziale. Il teorema di Marshall Stone, annunciato nel 1930 e pubblicato nel 1932, precisa in quali condizioni il generatore determina l’intera evoluzione. In dimensione finita se ne può dare una dimostrazione diretta mediante la serie esponenziale.
 
-## L’esponenziale di una matrice {#serie}
+## Serie esponenziale e sistemi lineari a coefficienti costanti {#serie}
 
-Per ogni matrice quadrata $A$ si ponga
+Per una matrice quadrata $A$ l’esponenziale si definisce mediante la serie
 
 $$e^{tA} = I + tA + \frac{t^2A^2}{2!} + \frac{t^3A^3}{3!} + \ldots$$
 
-La serie converge per ogni matrice, poiché, se $c$ è il massimo allungamento che $A$ produce sui vettori di lunghezza 1, l’allungamento prodotto da $A^k$ è al più $c^k$, e i termini sono dominati da quelli della serie numerica di $e^{ct}$. Derivando termine a termine si ottiene la proprietà cercata, e dal confronto fra le potenze quella che riguarda la composizione:
+Sia $c$ la norma operatoriale di $A$, ossia il massimo della norma dell’immagine di un vettore unitario. Poiché la norma di $A^k$ è al più $c^k$, per tempi non negativi la serie delle norme è maggiorata termine a termine dalla serie di $e^{ct}$. Per tempi negativi vale la stessa stima sostituendo il tempo con il suo valore assoluto.
+
+La serie converge quindi assolutamente per ogni tempo e uniformemente su ogni intervallo limitato. Derivando termine a termine si ricava l’equazione differenziale dell’esponenziale. Moltiplicando due serie e raccogliendo i termini di pari grado mediante la formula del binomio si ottiene la legge di composizione. Le due identità sono rispettivamente
 
 $$\frac{d}{dt}\,e^{tA} = A\,e^{tA}, \quad e^{sA}\,e^{tA} = e^{(s + t)A}.$$
 
-La funzione $\mathbf{u}(t) = e^{tA}\mathbf{u}(0)$ risolve dunque il sistema. Se $A$ è hermitiana, con autovettori $\ket{v_k}$ e autovalori $\lambda_k$, la (1) coincide con la definizione di funzione di una matrice data nella lezione 7:
+La prima identità, insieme al valore dell’esponenziale all’istante iniziale, mostra che $\mathbf{u}(t) = e^{tA}\mathbf{u}(0)$ risolve il sistema assegnato. Se $A$ è hermitiana, in una base ortonormale di autovettori $\ket{v_k}$ con autovalori $\lambda_k$ si può sommare la serie su ciascun autovettore separatamente. In accordo con la definizione della lezione 7 si trova
 
 $$e^{tA} = \sum_k e^{t\lambda_k}\,\ket{v_k}\bra{v_k}.$$
 
-La serie ha il vantaggio di non richiedere autovettori, e vale anche per le matrici che ne hanno troppo pochi.
+La rappresentazione spettrale (3) presuppone che si disponga di una base ortonormale di autovettori. La serie (1) definisce l’esponenziale anche per matrici che non ammettono alcuna base di autovettori, come la matrice (6) della lezione 7.
 
-## Evoluzioni unitarie {#unitarie}
+## Evoluzione unitaria e unicità del generatore {#unitarie}
 
-Si applichi il risultato all’equazione di Schrödinger, dove la matrice è $-iH/\hbar$ con $H$ hermitiana. L’evoluzione è
+Nell’equazione di Schrödinger per un sistema con hamiltoniana indipendente dal tempo la matrice dei coefficienti è $-iH/\hbar$, dove $H$ è hermitiana. Applicando la (3) nella base degli autostati dell’energia si ricava l’operatore di evoluzione
 
 $$U(t) = e^{-iHt/\hbar} = \sum_k e^{-iE_kt/\hbar}\,\ket{k}\bra{k},$$
 
-e il suo effetto si descrive facilmente nella base dell’energia, dove ogni coordinata conserva il modulo e acquista una fase proporzionale al tempo e all’energia. Poiché i numeri $e^{-iE_kt/\hbar}$ hanno modulo 1, $U(t)$ è unitaria.
+che moltiplica ciascuna coordinata per una fase il cui argomento varia linearmente con il tempo, a una velocità angolare proporzionale all’energia corrispondente. Poiché i fattori $e^{-iE_kt/\hbar}$ hanno tutti modulo uno, la trasformazione $U(t)$ conserva il prodotto scalare ed è quindi unitaria.
 
 ```figura nome=avvolgimento
-Sul cerchio si segue l’evoluzione dei fattori di fase corrispondenti alle energie 1, 2 e 3,5, in unità tali che ħ valga 1.
+Con ħ uguale a uno, i fattori di fase dei livelli di energia 1, 2 e 3,5 percorrono la circonferenza in senso orario. Nel tempo in cui il primo compie un giro, il secondo ne compie due e il terzo tre e mezzo. Occorre un secondo giro del primo perché tutti e tre ritornino insieme al punto di partenza.
 ```
 
-Vale anche il risultato inverso, perché una matrice unitaria $U$ possiede una base ortonormale di autovettori, come ha dimostrato l’ultimo esercizio della lezione 7. Vi si giunge anche ripetendo l’argomento del teorema spettrale: se $U\ket{v} = \lambda\ket{v}$ si ha $|\lambda| = 1$, perché le lunghezze sono conservate, e $U$ trasforma in sé l’insieme dei vettori ortogonali a $\ket{v}$, perché conserva gli angoli; si procede poi per induzione. Scrivendo gli autovalori nella forma $e^{-i\theta_k}$ si conclude che ogni matrice unitaria è l’esponenziale $e^{-iK}$ di una matrice hermitiana $K$. Le fasi $\theta_k$ sono definite a meno di giri interi, e $K$ non è quindi unica.
+Per l’ultimo problema della lezione 7 ogni matrice unitaria $U$ ammette una base ortonormale di autovettori. Lo stesso risultato si ottiene riprendendo la dimostrazione per induzione del teorema spettrale. Se $U\ket{v} = \lambda\ket{v}$, la conservazione della norma implica $|\lambda| = 1$ e la conservazione del prodotto scalare garantisce che $U$ lasci invariante il complemento ortogonale di $\ket{v}$. La restrizione a questo sottospazio è ancora unitaria.
 
-L’ambiguità scompare quando si considera un’intera famiglia di trasformazioni. Un sistema isolato, le cui leggi siano le stesse in ogni istante, evolve in modo che trascorrere un tempo $s$ e poi un tempo $t$ equivalga a trascorrere $s + t$, cioè $U(s + t) = U(t)U(s)$. Derivando rispetto a $s$ e ponendo $s = 0$ si trova $U'(t) = U(t)\,U'(0)$, e la soluzione è $U(t) = e^{tU'(0)}$. Derivando invece $U^\dagger U = I$ si vede che $U'(0)$ è uguale all’opposto della propria aggiunta, e si può perciò scrivere $-iH/\hbar$ con $H$ hermitiano.
+Scrivendo gli autovalori nella forma $e^{-i\theta_k}$ si ottiene per la matrice la rappresentazione $e^{-iK}$, dove $K$ è la matrice hermitiana che nella stessa base ha per autovalori gli angoli $\theta_k$. A ciascuno di essi si può aggiungere un numero intero di giri, sicché una singola trasformazione ammette più di una scelta di $K$.
 
-**Teorema di Stone (dimensione finita).** Se le trasformazioni $U(t)$ sono unitarie, dipendono dal tempo in modo derivabile e si compongono sommando i tempi, esiste un solo operatore hermitiano $H$ tale che $U(t) = e^{-iHt/\hbar}$.
+Si consideri ora l’intera evoluzione di un sistema le cui leggi siano invarianti per traslazioni nel tempo. Un intervallo di durata $s$ seguito da un intervallo di durata $t$ equivale a un unico intervallo di durata $s + t$, da cui la legge di composizione $U(s + t) = U(t)U(s)$. Ponendo uguale a zero la durata del primo intervallo e usando l’invertibilità delle matrici unitarie si trova che all’istante iniziale l’evoluzione è l’identità.
 
-L’equazione di Schrödinger nella forma generale discende dunque da tre ipotesi: che l’evoluzione sia lineare, che conservi la probabilità e che sia uniforme nel tempo. Resta da determinare quale operatore spetti a un dato sistema, e a questo provvedono l’analogia con la meccanica classica e l’esperimento. Nello spazio delle funzioni l’enunciato richiede la forma generale dovuta a Stone, nella quale $H$ può essere illimitato e la derivabilità si sostituisce con la continuità.
+Se la famiglia è derivabile, derivando la legge di composizione rispetto a $s$ e ponendo $s = 0$ si ricava $U'(t) = U(t)\,U'(0)$, la cui soluzione è $U(t) = e^{tU'(0)}$. La derivata all’origine individua dunque un unico generatore. Inoltre, derivando $U^\dagger U = I$ all’istante iniziale, si trova che $U'(0)$ è l’opposto della propria aggiunta e si scrive quindi in modo univoco nella forma $-iH/\hbar$ con $H$ hermitiano.
 
-## Rotazioni {#rotazioni}
+**Teorema di Stone in dimensione finita.** Per ogni famiglia derivabile di trasformazioni unitarie $U(t)$ che si compongono per addizione dei tempi esiste un unico operatore hermitiano $H$ tale che $U(t) = e^{-iHt/\hbar}$.
 
-Per una matrice il cui quadrato sia l’identità la serie si somma facilmente. Le potenze pari di $A$ sono uguali a $I$, quelle dispari ad $A$, e riunendole
+Sotto queste ipotesi, derivando l’esponenziale si ritrova l’equazione di Schrödinger con hamiltoniana indipendente dal tempo. L’identificazione dell’hamiltoniana di un particolare sistema richiede ulteriori informazioni fisiche, che provengono dal confronto con la meccanica classica e dai dati sperimentali.
+
+Nella formulazione generale del teorema di Stone si richiede la continuità forte del gruppo unitario, ossia la continuità in norma dell’evoluzione di ogni singolo vettore. In dimensione infinita l’operatore autoaggiunto $H$ può essere illimitato e la derivata all’origine esiste precisamente per i vettori del suo dominio.
+
+## Matrici di Pauli e rotazioni della sfera di Bloch {#rotazioni}
+
+Se il quadrato di una matrice coincide con l’identità, le potenze pari di $A$ sono tutte uguali a $I$ e le dispari ad $A$. Sommando separatamente i termini di grado pari e dispari della serie esponenziale mediante le serie del coseno e del seno si ottiene
 
 $$e^{-i\theta A/2} = \cos\frac{\theta}{2}\,I - i\,\sin\frac{\theta}{2}\,A.$$
 
-Le tre matrici di Pauli hanno questa proprietà, e la possiede ogni loro combinazione $\mathbf{n} \cdot \boldsymbol{\sigma} = n_xX + n_yY + n_zZ$ con $\mathbf{n}$ vettore di lunghezza 1. Lo si ricava dalla formula del prodotto, che riunisce le nove relazioni fra le matrici,
+La (5) si applica a ciascuna delle tre matrici di Pauli e, più in generale, alla combinazione $\mathbf{n} \cdot \boldsymbol{\sigma} = n_xX + n_yY + n_zZ$ per ogni versore reale $\mathbf{n}$. Per verificarlo basta porre i due vettori uguali a tale versore nella formula del prodotto
 
 $$(\mathbf{a} \cdot \boldsymbol{\sigma})(\mathbf{b} \cdot \boldsymbol{\sigma}) = (\mathbf{a} \cdot \mathbf{b})\,I + i\,(\mathbf{a} \times \mathbf{b}) \cdot \boldsymbol{\sigma}.$$
 
-Il significato di $\theta$ si riconosce seguendo una matrice $\mathbf{r} \cdot \boldsymbol{\sigma}$, che $U = e^{-i\theta\,\mathbf{n} \cdot \boldsymbol{\sigma}/2}$ trasforma in $U(\mathbf{r} \cdot \boldsymbol{\sigma})U^\dagger$. Derivando rispetto a $\theta$ compare il commutatore di $\mathbf{n} \cdot \boldsymbol{\sigma}$ con $\mathbf{r} \cdot \boldsymbol{\sigma}$, e per la (6) la matrice corrisponde in ogni istante a un vettore che soddisfa
+Per interpretare geometricamente il parametro $\theta$, si consideri la matrice $\mathbf{r} \cdot \boldsymbol{\sigma}$ associata a un vettore reale. Per effetto della coniugazione con $U = e^{-i\theta\,\mathbf{n} \cdot \boldsymbol{\sigma}/2}$ la matrice diventa $U(\mathbf{r} \cdot \boldsymbol{\sigma})U^\dagger$. Nella derivata rispetto a $\theta$ compare il commutatore di $\mathbf{n} \cdot \boldsymbol{\sigma}$ con la matrice trasformata. Se si indica la matrice trasformata con $\mathbf{r} \cdot \boldsymbol{\sigma}$ e si applica la (6) ai due prodotti del commutatore, i termini contenenti il prodotto scalare si cancellano e quelli contenenti il prodotto vettoriale si sommano. Per il vettore corrispondente si ottiene così
 
 $$\frac{d\mathbf{r}}{d\theta} = \mathbf{n} \times \mathbf{r}.$$
 
-È l’equazione di un corpo che ruota attorno all’asse $\mathbf{n}$, e $\theta$ è l’angolo percorso. Lo stato di un qubit è rappresentato da un vettore di questo tipo, le cui componenti sono i valori medi di $X$, $Y$ e $Z$, e ogni porta su un qubit è quindi una rotazione, a meno di una fase comune. La porta H, per esempio, è la rotazione di mezzo giro attorno all’asse a metà fra $x$ e $z$.
+La componente lungo $\mathbf{n}$ rimane costante, mentre quella perpendicolare ruota nel proprio piano di un angolo $\theta$. Per un qubit le tre componenti del vettore di Bloch sono i valori medi di $X$, $Y$ e $Z$. Poiché ogni matrice hermitiana di ordine due è una combinazione lineare reale dell’identità e delle matrici di Pauli, nel suo esponenziale unitario il termine proporzionale all’identità contribuisce soltanto con una fase globale. La parte restante determina, mediante la (5), una rotazione della sfera di Bloch.
+
+Si ottiene così la rappresentazione di ogni porta unitaria a un qubit come rotazione a meno di una fase globale. Per la porta H l’asse è la bisettrice fra le direzioni positive di $x$ e $z$ e l’angolo è mezzo giro.
 
 ```figura nome=cono
-Lo stato iniziale 0 ruota attorno all’asse verde, che biseca l’angolo fra gli assi x e z.
+Il vettore di Bloch dello stato 0 descrive una circonferenza attorno alla bisettrice verde fra gli assi x e z. Dopo mezzo giro il vettore, inizialmente diretto lungo z, punta lungo x e rappresenta lo stato +.
 ```
 
-Dopo un giro completo il vettore $\mathbf{r}$ è tornato al punto di partenza, mentre la (5) con $\theta = 2\pi$ dà $-I$. Il segno è una fase comune, inosservabile finché il qubit è isolato; la lezione 10 di Meccanica mostrerà come renderlo visibile.
+Dopo un giro completo il vettore di Bloch $\mathbf{r}$ torna alla posizione iniziale, mentre dalla (5) con $\theta = 2\pi$ si ottiene $-I$. Il cambiamento di segno lascia invariate le probabilità di misura del qubit isolato. Se la rotazione interessa un solo ramo di un interferometro, il segno diventa una fase relativa fra i rami, osservabile con il procedimento descritto nella lezione 10 di Meccanica.
 
-## L’esponenziale di una somma e la formula di Trotter {#prodotti}
+## Formula di Lie e Trotter per l’esponenziale di una somma {#prodotti}
 
-Se $A$ e $B$ commutano si ha $e^{A + B} = e^Ae^B$, come per i numeri. In caso contrario l’uguaglianza è falsa, e uno sviluppo al secondo ordine ne misura lo scarto: $e^{hA}e^{hB}$ differisce da $e^{h(A+B)}$ di $\frac{1}{2}h^2[A, B]$, a meno di termini in $h^3$. Dividendo il tempo in $n$ parti lo scarto di ciascun passo diminuisce come $1/n^2$, i passi sono $n$, e quello complessivo diminuisce come $1/n$. Si ottiene la formula che porta i nomi di Lie, che la incontrò nello studio dei gruppi, e di Hale Trotter, che nel 1959 la estese agli operatori illimitati:
+Per due matrici $A$ e $B$ che commutano vale la relazione $e^{A + B} = e^Ae^B$. In generale il primo termine dello scarto fra il prodotto $e^{hA}e^{hB}$ e l’esponenziale $e^{h(A+B)}$ si ottiene sviluppando le due espressioni fino al secondo ordine. Sottraendo la seconda dalla prima si trova $\frac{1}{2}h^2[A, B]$ più termini di ordine almeno $h^3$.
+
+Se si divide un intervallo di tempo fissato in $n$ parti uguali, l’errore locale è dunque dell’ordine di $1/n^2$. Nel caso unitario le trasformazioni successive conservano la norma, per cui dopo $n$ passi l’errore complessivo è al più dell’ordine di $1/n$. Passando al limite si ottiene per le matrici la formula di Lie e Trotter
 
 $$e^{-i(A + B)t} = \lim_{n \to \infty}\left(e^{-iAt/n}\,e^{-iBt/n}\right)^n.$$
 
-Per operatori hermitiani l’errore si può maggiorare con una costante esplicita. Indicando con $\Vert M\Vert$ il massimo allungamento prodotto da una matrice, il primo esercizio dimostra che
+Nel 1959 Hale Trotter estese la formula, sotto opportune ipotesi, a generatori illimitati. Per due matrici hermitiane si può dare una stima valida per ogni numero di passi. Con la notazione $\Vert M\Vert$ per la norma operatoriale, nel primo problema si dimostra la disuguaglianza
 
 $$\Vert e^{-i(A + B)t} - \left(e^{-iAt/n}\,e^{-iBt/n}\right)^n\Vert \leq \frac{t^2}{2n}\,\Vert [A, B]\Vert.$$
 
-Il commutatore, che nella lezione 5 misurava la dipendenza dall’ordine, stabilisce qui quanti passi siano necessari.
+Per garantire una precisione assegnata è sufficiente scegliere il numero di passi in modo che il secondo membro della (9) sia inferiore alla tolleranza richiesta. Poiché si tratta di una maggiorazione, anche un numero minore di passi può dare la stessa precisione.
 
-Si consideri per esempio la porta H, nella quale la rotazione attorno all’asse obliquo si può sostituire con piccole rotazioni alternate attorno a $z$ e a $x$, di angolo $\pi/\sqrt{2}n$ ciascuna. Il programma lo fa con due passi, e trova lo 0 con probabilità 0,420, mentre il valore esatto è 1/2.
+Per approssimare la rotazione associata alla porta H si alternano una rotazione attorno a $z$ e una attorno a $x$. L’angolo di ciascuna rotazione, $\pi/\sqrt{2}n$, si ottiene dividendo mezzo giro per il prodotto della radice quadrata di due e del numero di passi. Con due passi il programma restituisce 0 con probabilità circa 0,420, mentre per la rotazione esatta la probabilità è 1/2. Per ogni numero di passi la tabella riporta, accanto alla probabilità di 0, la distanza fra i due operatori e la maggiorazione fornita dalla (9).
 
 ```esempio vista=spheres
-// Approssima in due passi la rotazione di mezzo giro attorno all’asse a metà fra x e z.
+// Il circuito approssima con due passi la rotazione associata alla porta H.
 
-// Lo stato iniziale è 0, che la rotazione esatta porterebbe nello stato +.
+// La rotazione esatta porterebbe il qubit dallo stato 0 allo stato +.
 qubit q;
-// Primo passo: ruota attorno a z.
+// Il primo passo comincia con una rotazione attorno a z.
 rz(pi / (2 * sqrt(2))) q;
-// Primo passo: ruota attorno a x dello stesso angolo.
+// La rotazione attorno a x completa il primo passo.
 rx(pi / (2 * sqrt(2))) q;
-// Secondo passo, di nuovo attorno a z.
+// Nel secondo passo si ripete la rotazione attorno a z.
 rz(pi / (2 * sqrt(2))) q;
-// Secondo passo, di nuovo attorno a x.
+// L’ultima rotazione attorno a x completa il circuito.
 rx(pi / (2 * sqrt(2))) q;
 ```
 ```uscita
@@ -99,7 +111,7 @@ rx(pi / (2 * sqrt(2))) q;
 1 0.5796640107
 ```
 
-| Passi | Probabilità di 0 | Distanza dalla rotazione esatta | Limite della (9) |
+| Passi | Probabilità di 0 | Distanza in norma operatoriale | Maggiorazione (9) |
 |---|---|---|---|
 | 1 | 0,197 | 0,935 | 1,234 |
 | 2 | 0,420 | 0,413 | 0,617 |
@@ -108,82 +120,92 @@ rx(pi / (2 * sqrt(2))) q;
 | 16 | 0,499 | 0,049 | 0,077 |
 
 ```figura nome=passi
-Le traiettorie in ambra, calcolate con 1, 2, 4 e 8 passi, approssimano sulla sfera la rotazione esatta tracciata in verde.
+Le traiettorie color ambra corrispondono a 1, 2, 4 e 8 passi. A ogni raddoppio del numero di passi gli archi attorno agli assi x e z si accorciano e la traiettoria si avvicina alla circonferenza verde della rotazione esatta.
 ```
 
-L’esperimento permette di scegliere l’angolo fra i due assi e il numero dei passi.
+Nell’esperimento si mantenga dapprima l’angolo fra gli assi a 90° e si confrontino la distanza e la sua maggiorazione per i numeri di passi indicati nella tabella. A parità di passi, riducendo l’angolo verso zero si può osservare come la diminuzione della norma del commutatore influisca sulla stima.
 
 ```esperimento nome=passi
 ```
 
-## Calcolo numerico dell’esponenziale di matrice {#classico}
+## Calcolo dell’esponenziale e simulazione dell’evoluzione {#classico}
 
-Il calcolo numerico dell’esponenziale di una matrice presenta difficoltà che la (1) non lascia prevedere: Cleve Moler e Charles Van Loan esaminarono nel 1978 diciannove metodi, e la somma diretta della serie risultò fra i peggiori, per la ragione che il terzo esercizio illustra. Il procedimento oggi più diffuso divide la matrice per una potenza di 2, così che pochi termini bastino, e poi eleva più volte al quadrato, servendosi della seconda delle (2).
+La convergenza assoluta della serie (1) lascia aperto il problema degli errori di arrotondamento. Nel 1978 Moler e Van Loan esaminarono diciannove metodi per calcolare l’esponenziale di una matrice e mostrarono che la somma diretta della serie può perdere quasi tutte le cifre significative. Il terzo problema illustra il fenomeno nel caso di uno scalare.
 
-Per un registro di $n$ qubit la difficoltà è un’altra, giacché la matrice ha ordine $2^n$, e la sola scrittura del risultato è proibitiva. La si può aggirare per mezzo della (8), poiché le energie dei sistemi fisici sono quasi sempre somme di termini che riguardano poche particelle alla volta, e l’esponenziale di ciascun termine è una porta su pochi qubit. Seth Lloyd ne dedusse nel 1996 che un calcolatore quantistico può riprodurre l’evoluzione di ogni sistema di questo genere con un numero di porte che cresce come un polinomio nel numero delle particelle e nel tempo. La stima dell’errore è stata precisata a lungo, e nel 2021 Andrew Childs e i suoi collaboratori hanno mostrato che per le formule di ogni ordine esso è governato da commutatori annidati, dello stesso tipo di quello che compare nella (9).
+Un metodo di uso corrente consiste nel dividere la matrice per una potenza di due e nell’approssimare l’esponenziale della matrice così ottenuta, spesso mediante una funzione razionale. Per la legge di composizione (2), a ogni elevamento al quadrato del risultato corrisponde un raddoppio dell’argomento dell’esponenziale. Se per esempio si è divisa la matrice per 64, occorrono sei elevamenti al quadrato per ottenere un’approssimazione dell’esponenziale richiesto.
 
-L’esponenziale descrive anche le macchine probabilistiche che operano nel tempo continuo: se $Q$ è una matrice con elementi non negativi fuori dalla diagonale e colonne a somma nulla, $e^{Qt}$ è una matrice stocastica per ogni $t \geq 0$. L’assenza dell’unità immaginaria distingue questa famiglia dalla precedente. Gli autovalori di $Q$ hanno parte reale negativa o nulla, le componenti corrispondenti si smorzano, e l’evoluzione non si può invertire conservando le probabilità; quelli di $-iH$ sono immaginari, e l’inversa di $U(t)$ è $U(-t)$, un’evoluzione dello stesso genere.
+Per un registro di $n$ qubit la matrice dell’evoluzione ha ordine $2^n$. Anche la sola memorizzazione di tutti i suoi elementi richiede dunque uno spazio esponenziale nel numero di qubit. Quando l’hamiltoniana è una somma di termini locali, ciascuno dei quali agisce su pochi qubit, la (8) permette di applicare l’evoluzione approssimata allo stato del registro mediante una successione di porte locali.
 
-## Problema: Errore locale di approssimazione {#passo_singolo}
+Il metodo di simulazione proposto nel 1996 da Seth Lloyd presuppone che i termini locali abbiano norme limitate e che si possano realizzare efficientemente le rispettive evoluzioni. Se anche il numero di termini cresce al più come un polinomio nel numero delle particelle, a precisione fissata il numero di porte è polinomiale nel numero delle particelle e nel tempo di evoluzione. Nel 2021 Andrew Childs e collaboratori hanno ricavato stime dell’errore per formule di prodotto di ordine arbitrario mediante commutatori annidati, che generalizzano il commutatore della (9).
 
-Si dimostri che per un solo passo di durata $h$ l’errore è al più $\frac{1}{2}h^2\Vert [A, B]\Vert$, e che gli errori di $n$ passi al più si sommano. Se ne deduca la (9).
+Per le macchine probabilistiche della lezione 7 si possono considerare anche modelli a tempo continuo. Il generatore di una catena di Markov a tempo continuo è una matrice $Q$ con elementi non negativi fuori diagonale e colonne a somma nulla. Ne segue che $e^{Qt}$ è una matrice stocastica per ogni $t \geq 0$. Infatti, sommando all’identità la matrice generatrice moltiplicata per un intervallo di tempo sufficientemente breve si ottiene una matrice stocastica. Il prodotto di queste matrici per intervalli uguali converge all’esponenziale quando la durata degli intervalli tende a zero a tempo totale fissato.
+
+Gli autovalori di $Q$ hanno parte reale non positiva, poiché i loro esponenziali appartengono allo spettro di una matrice stocastica e hanno quindi modulo al più uno. I modi con parte reale strettamente negativa si attenuano, mentre le distribuzioni stazionarie appartengono al nucleo del generatore. L’inversa dell’evoluzione in generale non è stocastica. Nel caso quantistico gli autovalori di $-iH$ sono puramente immaginari e l’inversa di $U(t)$ è ancora unitaria, essendo uguale a $U(-t)$.
+
+## Problema: Dall’errore di un passo all’errore complessivo {#passo_singolo}
+
+Per due matrici hermitiane si dimostri che in un passo di durata $h$ non negativa l’errore in norma operatoriale è al più $\frac{1}{2}h^2\Vert [A, B]\Vert$. Si deduca la (9) confrontando l’errore dopo $n$ passi con la somma degli errori dei singoli passi.
 
 ```svolgimento
-Si ponga $S(h) = e^{-iAh}e^{-iBh}$ e $U(h) = e^{-i(A + B)h}$. Derivando,
+Siano $S(h) = e^{-iAh}e^{-iBh}$ l’evoluzione approssimata e $U(h) = e^{-i(A + B)h}$ quella esatta. Derivando il prodotto di esponenziali e raccogliendo il termine che compare anche nell’equazione dell’evoluzione esatta si ottiene
 
 $$S' = -iAS - i\,e^{-iAh}B\,e^{-iBh} = -i(A + B)S + i\,(B - B_h)\,S, \quad B_h = e^{-iAh}B\,e^{iAh}.$$
 
-Il termine aggiuntivo si stima osservando che $B_0 = B$ e che la derivata di $B_h$ è $-i\,e^{-iAh}[A, B]\,e^{iAh}$. Le trasformazioni unitarie non cambiano l’allungamento massimo, e quindi $\Vert B - B_h\Vert \leq h\,\Vert [A, B]\Vert$.
+Per stimare il termine residuo si osservi che $B_0 = B$ e che la derivata di $B_h$ è $-i\,e^{-iAh}[A, B]\,e^{iAh}$. Poiché la moltiplicazione a destra e a sinistra per matrici unitarie lascia invariata la norma operatoriale, integrando la derivata si ricava $\Vert B - B_h\Vert \leq h\,\Vert [A, B]\Vert$.
 
-La derivata di $U^\dagger S$ contiene soltanto questo termine, perché gli altri si cancellano:
+Nel calcolo della derivata del prodotto $U^\dagger S$ i termini contenenti la somma dei due generatori si elidono, per cui rimane
 
 $$\frac{d}{dh}\left(U^\dagger S\right) = i\,U^\dagger(B - B_h)\,S.$$
 
-Per $h = 0$ si ha $U^\dagger S = I$. Integrando da 0 ad $h$ si ottiene
+All’istante $h = 0$ si ha $U^\dagger S = I$. Integrando fino a $h$ e applicando la disuguaglianza triangolare si trova
 
 $$\Vert S - U\Vert = \Vert U^\dagger S - I\Vert \leq \int_0^h s\,\Vert [A, B]\Vert\,ds = \frac{h^2}{2}\,\Vert [A, B]\Vert.$$
 
-Per più passi si usa l’identità
+Per confrontare le due evoluzioni dopo più passi, si sostituisce un fattore alla volta nel prodotto delle matrici. La somma delle differenze successive dà l’identità
 
 $$S^n - U^n = \sum_{k = 0}^{n-1} S^{n - 1 - k}\,(S - U)\,U^k,$$
 
-nella quale tutti i termini tranne il primo e l’ultimo si elidono. Poiché $S$ e $U$ sono unitarie, ogni addendo ha allungamento massimo uguale a quello di $S - U$, e la somma non supera $n\Vert S - U\Vert$. Con $h = t/n$ risulta $n \cdot \frac{1}{2}(t/n)^2\Vert [A, B]\Vert$, che è il secondo membro della (9) della lezione.
+in cui, sviluppando ciascun addendo, i termini intermedi si cancellano a coppie. Poiché $S$ e $U$ sono unitarie, ogni addendo ha la stessa norma di $S - U$. Per la disuguaglianza triangolare la norma della somma è al più $n\Vert S - U\Vert$. Sostituendo $h = t/n$ nella stima per un singolo passo si ottiene la maggiorazione complessiva $n \cdot \frac{1}{2}(t/n)^2\Vert [A, B]\Vert$, che coincide con il secondo membro della (9).
 
-La seconda parte vale per qualunque circuito. Se ciascuna di $n$ porte viene realizzata con un errore $\varepsilon$, l’errore complessivo non supera $n\varepsilon$: gli errori delle trasformazioni unitarie si accumulano al più in proporzione al loro numero, senza amplificarsi.
+Lo stesso argomento vale per un circuito di porte anche diverse fra loro. Se ciascuna delle $n$ porte viene sostituita da una trasformazione unitaria che dista da essa al più $\varepsilon$ in norma operatoriale, la distanza fra i due circuiti è al più $n\varepsilon$.
 ```
 
-## Problema: Composizione di due rotazioni {#due_rotazioni}
+## Problema: Asse e angolo della composizione di due rotazioni {#due_rotazioni}
 
-Si trovino l’asse e l’angolo della rotazione che si ottiene eseguendo prima un quarto di giro attorno a $x$ e poi un quarto di giro attorno a $z$. Si ripeta il calcolo nell’ordine inverso, e si scriva la formula generale.
+Si determinino l’asse e l’angolo della rotazione che risulta da un quarto di giro attorno a $x$ seguito da un quarto di giro attorno a $z$. Si confronti il risultato con quello ottenuto invertendo l’ordine delle rotazioni e si ricavi la legge di composizione per assi e angoli arbitrari.
 
 ```svolgimento
-Con $\theta = \pi/2$ la (5) dà $(I - iX)/\sqrt{2}$ per la prima rotazione e $(I - iZ)/\sqrt{2}$ per la seconda. Il prodotto, scritto da destra a sinistra, è
+Per $\theta = \pi/2$ la (5) assegna alla prima rotazione la matrice $(I - iX)/\sqrt{2}$ e alla seconda la matrice $(I - iZ)/\sqrt{2}$. Poiché sul vettore di stato agisce per prima la matrice a destra, il prodotto è
 
 $$\frac{(I - iZ)(I - iX)}{2} = \frac{I - iX - iZ - ZX}{2} = \frac{1}{2}\left(I - i(X + Y + Z)\right),$$
 
-poiché $ZX = iY$. Si confronti con la (5): $\cos\frac{\theta}{2} = \frac{1}{2}$, e l’angolo è 120°; l’asse è la direzione $(1, 1, 1)$, la diagonale di un cubo, attorno alla quale un terzo di giro scambia fra loro i tre assi.
+dove si è usata la relazione $ZX = iY$. Confrontando il coefficiente dell’identità con quello della (5) si ricava $\cos\frac{\theta}{2} = \frac{1}{2}$, da cui un angolo di 120°. I coefficienti delle tre matrici di Pauli sono uguali, per cui l’asse ha direzione $(1, 1, 1)$. La rotazione permuta ciclicamente i tre assi coordinati.
 
-Nell’ordine inverso compare $XZ = -iY$, e il risultato è $\frac{1}{2}(I - i(X - Y + Z))$. L’angolo è lo stesso, e l’asse è $(1, -1, 1)$. La differenza fra i due risultati è il commutatore, che qui ha un aspetto geometrico: scambiando l’ordine l’asse si riflette rispetto al piano dei due assi di partenza.
+Invertendo l’ordine delle rotazioni si ha $XZ = -iY$ e il prodotto diventa $\frac{1}{2}(I - i(X - Y + Z))$. Il coefficiente dell’identità rimane invariato, quindi l’angolo è ancora di 120°, mentre l’asse ha ora direzione $(1, -1, 1)$. Il cambiamento di segno della componente perpendicolare al piano dei due assi iniziali corrisponde alla riflessione dell’asse risultante rispetto a tale piano.
 
-Per rotazioni di angoli $\alpha$ attorno ad $\mathbf{a}$ e poi $\beta$ attorno a $\mathbf{b}$, la (6) della lezione dà un angolo $\gamma$ e un asse $\mathbf{c}$ tali che
+In generale, a una rotazione di angolo $\alpha$ attorno al versore $\mathbf{a}$ ne segua una di angolo $\beta$ attorno al versore $\mathbf{b}$. Applicando la (6) al prodotto e identificando separatamente i coefficienti dell’identità e delle matrici di Pauli si ricavano l’angolo $\gamma$ e il versore $\mathbf{c}$ della rotazione risultante dalle relazioni
 
 $$\cos\frac{\gamma}{2} = \cos\frac{\alpha}{2}\cos\frac{\beta}{2} - \mathbf{a} \cdot \mathbf{b}\,\sin\frac{\alpha}{2}\sin\frac{\beta}{2},$$
 
 $$\sin\frac{\gamma}{2}\,\mathbf{c} = \sin\frac{\alpha}{2}\cos\frac{\beta}{2}\,\mathbf{a} + \cos\frac{\alpha}{2}\sin\frac{\beta}{2}\,\mathbf{b} + \sin\frac{\alpha}{2}\sin\frac{\beta}{2}\;\mathbf{b} \times \mathbf{a}.$$
 
-Che la composizione di due rotazioni sia una rotazione era stato stabilito da Leonhard Euler nel 1775. Le formule con gli angoli dimezzati sono di Olinde Rodrigues, che le pubblicò nel 1840, tre anni prima che William Rowan Hamilton scoprisse i quaternioni, dei quali esse contengono la regola di moltiplicazione. Le matrici $-iX$, $-iY$ e $-iZ$ soddisfano le stesse relazioni delle tre unità di Hamilton.
+L’ordine delle rotazioni determina l’ordine dei fattori nel prodotto vettoriale dell’ultimo termine. Se il seno del semiangolo risultante si annulla, la rotazione sulla sfera è l’identità e l’asse è indeterminato.
+
+Leonhard Euler dimostrò nel 1775 che la composizione di due rotazioni attorno ad assi passanti per uno stesso punto equivale a una rotazione. Le formule per i semiangoli furono pubblicate da Olinde Rodrigues nel 1840, tre anni prima della scoperta dei quaternioni da parte di William Rowan Hamilton. Le matrici $-iX$, $-iY$ e $-iZ$ soddisfano le relazioni di moltiplicazione delle tre unità immaginarie dei quaternioni.
 ```
 
 ## Problema: Cancellazione numerica nella serie esponenziale {#serie_inganna}
 
-Si calcoli $e^{-20}$ sommando la serie con numeri di sedici cifre significative, e si spieghi il risultato. Si proponga un procedimento migliore.
+Si calcoli $e^{-20}$ sommando la serie in doppia precisione, con circa sedici cifre decimali significative. Si spieghi l’origine dell’errore e si utilizzi la legge di composizione per ridurlo.
 
 ```svolgimento
-I termini della serie sono $(-20)^k/k!$. In valore assoluto crescono finché $k$ è minore di 20, e il maggiore è $20^{20}/20!$, uguale a 43 milioni; poi diminuiscono. Il risultato esatto è $2{,}061 \cdot 10^{-9}$, sedici ordini di grandezza più piccolo.
+Nella serie di termine generale $(-20)^k/k!$ il rapporto fra il valore assoluto di un termine e quello del precedente è uguale a 20 diviso per l’indice del termine considerato. Al crescere di $k$ il valore assoluto aumenta fino al termine di indice 19, rimane invariato al successivo e poi decresce. Il massimo, $20^{20}/20!$, è di circa 43 milioni, mentre l’esponenziale vale, a quattro cifre significative, $2{,}061 \cdot 10^{-9}$. Fra il termine massimo e il risultato intercorrono dunque più di sedici ordini di grandezza.
 
-Un calcolatore che conservi sedici cifre rappresenta il termine maggiore con un errore dell’ordine di $5 \cdot 10^{-9}$, superiore al numero cercato. I termini si cancellano fra loro quasi interamente, gli errori rimangono, e il programma che somma la serie fornisce $6{,}1 \cdot 10^{-9}$, tre volte il valore giusto. Aggiungere altri termini è inutile, perché quelli trascurati sono piccolissimi.
+Per un termine di questa grandezza un errore di arrotondamento dell’ordine di $5 \cdot 10^{-9}$ è già superiore al risultato cercato. Nella somma i termini di segno opposto si compensano quasi interamente, mentre gli errori di arrotondamento possono accumularsi.
 
-Si può calcolare $e^{20}$, i cui termini sono tutti positivi, e prenderne l’inverso. Per una matrice l’inversione può essere a sua volta imprecisa, e si preferisce la seconda delle (2): si calcola $e^{-20/64}$, per il quale basta una dozzina di termini che diminuiscono fin dal principio, e si eleva il risultato al quadrato sei volte. Si ottiene $2{,}061 \cdot 10^{-9}$ con quindici cifre esatte.
+Il valore numerico dipende dall’ordine delle operazioni. In doppia precisione binaria si parta da uno e, per ogni indice da 1 a 120, si divida prima −20 per l’indice, si moltiplichi il termine precedente per il quoziente e si aggiunga il nuovo termine alla somma. Si ottiene circa $6{,}1 \cdot 10^{-9}$, quasi il triplo del valore corretto. A questo punto l’errore dovuto al troncamento è trascurabile e prolungare la serie non recupera le cifre perdute.
 
-Per una matrice con autovalori molto diversi fra loro il fenomeno si presenta anche quando nessun elemento lo lascia prevedere, e il risultato errato può avere un aspetto plausibile. Nel caso di $-iHt$ i termini crescono allo stesso modo, fino a $e^{\Vert H\Vert t}$, benché il risultato abbia allungamento 1. I simulatori classici suddividono perciò il tempo in intervalli brevi, proprio come la (8).
+Per uno scalare conviene calcolare $e^{20}$, la cui serie ha termini tutti positivi, e prenderne il reciproco. Un metodo applicabile anche alle matrici senza ricorrere all’inversione sfrutta la seconda identità della (2). Si approssima $e^{-20/64}$ sommando i termini di indice da 0 a 12, che decrescono in valore assoluto fin dall’inizio, e si eleva il risultato al quadrato sei volte. Si ritrova $2{,}061 \cdot 10^{-9}$, qui arrotondato a quattro cifre significative. Prima di tale arrotondamento il risultato concorda con il valore dell’esponenziale per oltre tredici cifre significative.
+
+Per l’esponenziale di $-iHt$, con hamiltoniana hermitiana e tempo positivo, la somma delle norme dei termini della serie vale $e^{\Vert H\Vert t}$, sebbene la norma del risultato sia uno. Anche in questo caso la cancellazione può comportare una notevole perdita di precisione. La suddivisione del tempo in intervalli brevi riduce la grandezza dei termini intermedi.
 ```

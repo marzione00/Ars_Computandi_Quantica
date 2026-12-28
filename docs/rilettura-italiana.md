@@ -26,7 +26,7 @@ Le sigle O, A e M indicano rispettivamente le sezioni [Origini](../site/content/
 | 06 | O.8–O.10 ed esempi di Origini | Attribuzione delle diverse posizioni e significato del limite classico | Completata |
 | 07 | A.1–A.3 | Introduzione di simboli, definizioni geometriche e primi esempi | Completata |
 | 08 | A.4–A.6 | Continuità del discorso fra somme, integrali e sviluppi in serie | Completata |
-| 09 | A.7–A.9 | Ipotesi degli enunciati e passaggi fra basi e rappresentazioni | Da fare |
+| 09 | A.7–A.9 | Ipotesi degli enunciati e passaggi fra basi e rappresentazioni | Completata |
 | 10 | A.10–A.12 ed esempi di Algebra | Cambiamenti di notazione e di dominio nelle operazioni | Da fare |
 | 11 | M.1–M.3 | Significato delle grandezze fisiche e limiti delle analogie fra ottica e meccanica | Da fare |
 | 12 | M.4–M.5 | Raccordo fra equazioni, condizioni iniziali e interpretazione fisica | Da fare |
@@ -157,4 +157,18 @@ In Chromium, a 360 e 1366 pixel di larghezza, si sono aperti e richiusi i nove s
 
 Si sono seguiti nove rinvii degli indici per lingua e si è controllato che i fotogrammi delle dieci figure rientrino nelle rispettive cornici a 320, 360, 390 e 1366 pixel di larghezza. I testi interni alle figure restano assegnati alla tappa 27.
 
-La tappa 09 comprende [Autovalori e teorema spettrale](../site/content/it/lessons/algebra/07-autovalori.md), [Operatori unitari ed esponenziale](../site/content/it/lessons/algebra/08-esponenziale.md) e [Prodotto tensoriale](../site/content/it/lessons/algebra/09-tensori.md).
+### Tappa 09 · Teorema spettrale, evoluzione unitaria e prodotto tensoriale
+
+La rilettura ha compreso i 28 titoli di sezione, le dieci didascalie, la tabella delle rotazioni, le indicazioni per i tre esperimenti, i commenti ai tre programmi e i nove problemi con i relativi svolgimenti.
+
+- In [Autovalori e teorema spettrale](../site/content/it/lessons/algebra/07-autovalori.md) la scomposizione dello spostamento iniziale delle tre perline nella base dei modi normali spiega perché la configurazione iniziale non si ripresenti. Nell’ultimo problema si distingue l’ipotesi di normalità, sufficiente per la diagonalizzazione in base ortonormale, dall’unitarietà, che impone agli autovalori di avere modulo uno.
+- In [Operatori unitari ed esponenziale](../site/content/it/lessons/algebra/08-esponenziale.md) si confrontano le diverse scelte delle fasi di una singola matrice unitaria con l’unicità del generatore di una famiglia a un parametro. Per la formula di Lie e Trotter si precisa che la maggiorazione dell’errore dà una condizione sufficiente sul numero di passi. Lo svolgimento sulla cancellazione numerica specifica l’ordine delle operazioni in doppia precisione.
+- In [Prodotto tensoriale](../site/content/it/lessons/algebra/09-tensori.md) la rotazione delle basi nella figura e le rotazioni dello stato nel circuito illustrano due usi della decomposizione di Schmidt. Il segno di un’ampiezza si può trasferire a un vettore della base mantenendo positivi i coefficienti. Nell’ultimo problema si distingue il primo termine della decomposizione dal vettore prodotto normalizzato che ne indica la direzione.
+
+Rispetto alla tappa 08 restano invariati le 430 espressioni matematiche in linea, le 54 formule isolate, i 28 identificatori di sezione, le fonti, le istruzioni eseguibili e i risultati attesi. Sono state superate 114 prove automatiche e le verifiche di integrità.
+
+In Chromium, a 360 e 1366 pixel di larghezza, si sono aperti e richiusi i nove svolgimenti e si sono eseguiti i tre programmi. In A.7 si sono ottenute probabilità del 36% e del 64% e si sono verificate le due direzioni proprie a 45° e 135° e il caso del multiplo dell’identità. In A.8 si sono riprodotte le cinque righe della tabella e si è variato l’angolo fra gli assi. In A.9 i tre esiti 00, 01 e 10 sono risultati equiprobabili. Si sono provate le quattro immagini dell’esperimento, verificando che per le bande bastano due termini e per la diagonale sedici termini conservano il 50% della probabilità.
+
+Si sono seguiti dieci rinvii degli indici per lingua e si è controllato che i fotogrammi delle dieci figure rientrino nelle rispettive cornici a 320, 360, 390 e 1366 pixel di larghezza. I testi interni alle figure restano assegnati alla tappa 27.
+
+La tappa 10 comprende [Matrici densità](../site/content/it/lessons/algebra/10-densita.md), [Gruppi e aritmetica modulare](../site/content/it/lessons/algebra/11-gruppi.md), [Algebra lineare sui bit](../site/content/it/lessons/algebra/12-bit.md) e la [raccolta di esempi di Algebra](../site/content/it/examples/algebra.md).
