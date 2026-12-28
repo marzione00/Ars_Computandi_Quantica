@@ -4,123 +4,143 @@ obiettivo: Definire lo stato di un sistema classico e distinguere l’unicità d
 simbolo: moto
 fonti: I. Newton, Philosophiae Naturalis Principia Mathematica, 1687 | J.-L. Lagrange, Méchanique analitique, 1788 | P.-S. Laplace, Essai philosophique sur les probabilités, 1814 | W. R. Hamilton, On a General Method in Dynamics, 1834 | H. Poincaré, Science et méthode, 1908 | K. R. Popper, The Open Universe, 1982 | J. Earman, A Primer on Determinism, 1986 | J. D. Norton, Causation as Folk Science, 2003 | C. Hoefer, Causal Determinism, Stanford Encyclopedia of Philosophy
 ---
-Nella meccanica di Newton la previsione del moto dipende sia dalla legge che governa il sistema sia dalle condizioni in cui esso si trova all’istante iniziale. Anche quando questi dati individuano un’unica traiettoria, la precisione con cui si riesce a misurarli può limitare la durata di una previsione attendibile. La distinzione fra determinismo e prevedibilità permette di precisare il significato della nozione classica di stato prima di esaminarne la riformulazione nella meccanica quantistica.
+Nel corso di un’oscillazione il pendolo passa due volte per la verticale, una volta in ciascun verso. Per prevedere da quale parte risalirà e fino a quale altezza occorre conoscerne, oltre alla posizione, anche la velocità. Dalla legge del moto dipende la scelta dei dati necessari a determinare la traiettoria, mentre la precisione con cui li si misura può limitare la durata di una previsione attendibile.
 
 ## Le equazioni di Newton e le condizioni iniziali {#leggi}
 
-I *Principia* di Isaac Newton, pubblicati nel 1687, spiegano con le stesse leggi la caduta dei corpi e il moto dei pianeti. La seconda di esse, nella forma che le fu data nel secolo successivo, lega la forza $F$ che agisce su un corpo di massa $m$ alla variazione della sua velocità:
+Nei *Principia* del 1687 Isaac Newton ricondusse alle stesse leggi la caduta dei corpi e il moto dei pianeti. Si consideri un corpo che si muove lungo una retta sotto l’azione di una forza $F$ dipendente dalla sola posizione. Per un corpo di massa costante $m$ la seconda legge del moto, nella notazione analitica del secolo successivo, si scrive
 
 $$m\,\frac{d^2 q}{dt^2} = F(q),$$
 
-dove $q$ è la posizione. Con la (1) muta la domanda alla quale la teoria del moto deve rispondere: il moto uniforme, che la fisica aristotelica attribuiva all’azione continuata di una causa, non richiede spiegazione, e la causa interviene soltanto quando la velocità cambia. L’equazione determina di conseguenza la derivata seconda della posizione, e per ricavarne il moto occorre assegnare due dati iniziali, la posizione e la velocità in un istante.
+dove $q$ indica la posizione. Nella meccanica newtoniana un corpo sul quale la forza risultante è nulla conserva la propria velocità. La forza interviene dunque nella spiegazione delle variazioni di velocità, a differenza di quanto avveniva nella fisica aristotelica, che richiedeva una causa persistente anche per il mantenimento del moto forzato.
 
-Per **stato** del sistema si intende l’insieme dei dati che, assegnati a un certo istante, consentono di determinarne l’evoluzione senza ricostruirne la storia precedente. Nel caso del pendolo occorre specificare sia la posizione sia la velocità, poiché al passaggio per la verticale il pendolo può muoversi in entrambi i versi e con velocità diverse. L’accelerazione si ricava dalla posizione mediante la (1), sicché la scelta delle variabili di stato dipende dalla forma della legge del moto.
+Poiché la (1) determina la derivata seconda della posizione, per integrarla occorre assegnare la posizione e la velocità a uno stesso istante. L’accelerazione iniziale si ricava allora dalla legge del moto.
 
-Fra il Settecento e l’Ottocento la meccanica assunse una forma indipendente dalle coordinate e dalla nozione stessa di forza. Joseph-Louis Lagrange la ridusse nel 1788 a un procedimento analitico, vantandosi di averne eliminato le figure; William Rowan Hamilton, in due memorie del 1834 e del 1835, la espresse mediante una sola funzione $H(q, p)$, che nei casi più comuni è l’energia scritta in termini della posizione e della **quantità di moto** $p$, il prodotto della massa per la velocità:
+Lo **stato** del sistema a un certo istante comprende i dati necessari per studiarne l’evoluzione senza ricostruire il moto precedente. Nel caso del pendolo basta specificare l’angolo che il filo forma con la verticale e la velocità angolare. Il segno di quest’ultima distingue i due passaggi per la verticale nel corso di un’oscillazione.
+
+La formulazione analitica che Joseph-Louis Lagrange diede alla meccanica nel 1788 consentiva di scegliere le coordinate in funzione dei vincoli del sistema. Nelle memorie del 1834 e del 1835 William Rowan Hamilton mostrò come ricavare le equazioni del moto da una sola funzione $H(q, p)$, detta hamiltoniana. Nel caso descritto dalla (1) l’hamiltoniana esprime l’energia in funzione della posizione e della **quantità di moto** $p$, pari al prodotto della massa per la velocità. Le equazioni di Hamilton hanno la forma
 
 $$\frac{dq}{dt} = \frac{\partial H}{\partial p}, \quad \frac{dp}{dt} = -\frac{\partial H}{\partial q}.$$
 
-Le due equazioni sono di primo ordine, e assegnano a ogni coppia $(q, p)$ la variazione istantanea della coppia stessa. Hamilton vi giunse sviluppando un’analogia fra la traiettoria di un corpo e il percorso di un raggio di luce, che Erwin Schrödinger avrebbe ripreso nel 1926 e alla quale è dedicata la lezione 3 di Meccanica. Dalla funzione $H$ discende l’operatore hamiltoniano, che nella teoria quantistica ne prende il posto e dal quale dipende l’evoluzione di ogni qubit descritto in questo libro.
+A differenza della (1), ciascuna delle due equazioni è del primo ordine. Assegnata la coppia $(q, p)$, le derivate parziali dell’hamiltoniana determinano le variazioni istantanee di entrambe le grandezze.
+
+Hamilton giunse a questa formulazione studiando l’analogia fra la traiettoria di un corpo e il percorso di un raggio di luce. La lezione 3 di Meccanica ricostruisce l’argomento che Erwin Schrödinger riprese nel 1926. Nella teoria quantistica il ruolo della funzione $H$ è assunto dall’operatore hamiltoniano, dal quale dipende anche l’evoluzione dei qubit.
 
 ## Lo spazio delle fasi {#fasi}
 
-Un sistema con una coordinata possiede uno stato di due numeri, che si può rappresentare con un punto di un piano. L’insieme di tutti gli stati è lo **spazio delle fasi**, e per $N$ particelle libere di muoversi in tre dimensioni ha $6N$ dimensioni. L’evoluzione appare come il moto di un solo punto, e la (2) assegna a ogni posizione una velocità, come la corrente di un fluido.
+Se per descrivere la posizione di un corpo basta una coordinata, la posizione e la quantità di moto individuano un punto di un piano. Più in generale, si chiama **spazio delle fasi** l’insieme degli stati del sistema. Per $N$ particelle libere di muoversi in tre dimensioni occorrono tre coordinate di posizione e tre componenti della quantità di moto per ciascuna particella. Lo spazio delle fasi ha quindi $6N$ dimensioni.
+
+Anche per un sistema di molte particelle, a ogni istante lo stato è rappresentato da un solo punto. Le equazioni (2), scritte per tutte le coppie di variabili, assegnano a quel punto una velocità nello spazio delle fasi.
 
 ```figura nome=pendolo
-Nel piano delle fasi del pendolo privo di attrito, le quattro traiettorie corrispondono ad altrettanti valori costanti dell’energia.
+Le quattro curve rappresentano altrettanti valori dell’energia del pendolo senza attrito. La linea tratteggiata separa le traiettorie chiuse delle oscillazioni da quelle delle rotazioni complete.
 ```
 
-Nel piano delle fasi del pendolo, l’unicità della soluzione delle equazioni del moto implica che per ciascun punto passi una sola traiettoria. La conservazione del volume di una regione trasportata dal moto hamiltoniano è invece conseguenza di un teorema che Joseph Liouville dimostrò nel 1838 in un contesto matematico più generale. La regione può deformarsi durante l’evoluzione, mentre stati inizialmente distinti rimangono distinguibili. Per applicare il teorema a una macchina in cui l’attrito dissipa energia occorre includere nella descrizione anche i gradi di libertà delle molecole che assorbono tale energia.
+Due traiettorie distinte del pendolo non possono intersecarsi nel piano delle fasi, perché al punto d’intersezione corrisponderebbero due evoluzioni diverse dello stesso stato iniziale. Il moto hamiltoniano ha inoltre una proprietà che riguarda intere regioni dello spazio delle fasi. Se si seguono nel tempo tutti i punti di una regione, la forma della regione può cambiare, mentre il suo volume si conserva per un teorema che Joseph Liouville dimostrò nel 1838 in un contesto matematico più generale.
 
-Lo stato classico ha un ulteriore carattere, che appare ovvio finché non se ne incontra una negazione. Ogni grandezza del sistema, l’energia come il momento angolare, è una funzione di $q$ e $p$, e possiede un valore determinato in ogni punto dello spazio delle fasi. Conoscere lo stato equivale perciò a conoscere il valore di tutte le grandezze, e la misura accerta un valore che esisteva già prima di essa. Questa proprietà, che la fisica classica non enunciava perché nessuno la metteva in dubbio, verrà esaminata nella lezione dedicata alla realtà.
+Per applicare il teorema a una macchina che dissipa energia per attrito occorre includere nella descrizione hamiltoniana anche i gradi di libertà delle molecole che assorbono l’energia dissipata.
 
-## Il determinismo {#determinismo}
+Nella meccanica classica una grandezza osservabile, come l’energia o il momento angolare, è una funzione di $q$ e $p$. A ogni punto dello spazio delle fasi corrisponde quindi un valore determinato della grandezza, anche prima che si esegua la misura. La lezione 8 di Origini esaminerà in quali termini si possa attribuire la stessa proprietà alle osservabili quantistiche.
 
-Nel 1814 Pierre-Simon Laplace introdusse il proprio saggio sulle probabilità descrivendo un’intelligenza che conoscesse, in un istante, tutte le forze della natura e la posizione di tutti gli enti che la compongono. Se essa fosse abbastanza vasta da sottoporre i dati all’analisi, abbraccerebbe in una sola formula i movimenti dei corpi maggiori e quelli dell’atomo più leggero, e l’avvenire le sarebbe presente quanto il passato. Il passo viene citato di solito come dichiarazione programmatica della fisica classica, ma si trova all’inizio di un trattato sulla probabilità, e serve a mostrare che questa esprime i limiti della nostra conoscenza, distantissima da quella dell’intelligenza ipotetica.
+## Determinismo, prevedibilità e causalità {#determinismo}
 
-Il passo riunisce tre affermazioni distinte.
+Nel 1814 Pierre-Simon Laplace aprì il suo saggio sulle probabilità con l’ipotesi di un’intelligenza che conoscesse, a un dato istante, tutte le forze della natura e la posizione di ciascun corpo. Se avesse avuto anche i mezzi per sottoporre all’analisi una tale quantità di dati, quell’intelligenza avrebbe potuto ricostruire il passato e prevedere il futuro, dal moto degli astri a quello del più leggero degli atomi.
 
-| Concetto | Oggetto | Condizione |
+Laplace si servì di questa ipotesi per chiarire il significato che attribuiva alla probabilità. Per quanto le leggi determinino il corso degli eventi, chi conosce solo in parte le condizioni iniziali deve considerare diversi esiti possibili e valutarne la probabilità sulla base delle informazioni disponibili.
+
+Per valutare la portata dell’argomento conviene distinguere le condizioni che riguardano le leggi del moto da quelle richieste per formulare una previsione o per spiegare un evento.
+
+| Concetto | Ambito | Condizione |
 |---|---|---|
-| **determinismo** | la legge | che ogni stato abbia un solo futuro |
-| **prevedibilità** | la conoscenza | che lo stato si possa misurare, e il futuro calcolare |
-| **causalità** | la spiegazione | che ogni evento abbia una causa che lo precede |
+| **Determinismo** | Evoluzione del sistema | A ogni stato iniziale ammesso corrisponde un’unica evoluzione. |
+| **Prevedibilità** | Misura e calcolo | Dai dati disponibili si può calcolare lo stato futuro con la precisione richiesta. |
+| **Causalità** | Spiegazione degli eventi | Nella concezione qui considerata, ogni evento ha una causa che lo precede. |
 
-Il determinismo è una proprietà matematica delle equazioni, l’esistenza e l’unicità della soluzione, e si può accertare senza riferimento ad alcun osservatore. La prevedibilità dipende invece dalla precisione degli strumenti e dalla potenza di calcolo. Karl Popper, in un’opera pubblicata nel 1982, definì il determinismo mediante la prevedibilità con un grado di precisione prefissato, e la critica successiva gli ha contestato di avere fuso due concetti la cui indipendenza risulta dall’esempio seguente.
+Per accertare se un modello sia deterministico si studiano l’esistenza e l’unicità delle soluzioni delle equazioni del moto. Per giudicare l’attendibilità di una previsione occorre inoltre conoscere l’incertezza delle misure iniziali e seguire il modo in cui si propaga durante il calcolo. Karl Popper, in un’opera pubblicata nel 1982, incluse nella definizione di determinismo la possibilità di prevedere l’evoluzione con una precisione prefissata. Nell’esempio seguente la regola di evoluzione è univoca, eppure a ogni passo si perde una cifra della precisione con cui si conosceva lo stato iniziale.
 
-## I limiti della previsione {#previsione}
+## La sensibilità alle condizioni iniziali {#previsione}
 
-Si consideri un sistema il cui stato è un numero $x$ compreso fra 0 e 1, e la cui legge, applicata a intervalli regolari, raddoppia il numero e ne sottrae la parte intera. Lo stato 0,3 diventa 0,6, poi 0,2, poi 0,4. La legge è deterministica nel senso più stretto, e ogni passo si calcola a mente. Scritto in base due, lo stato è una successione di cifre, e il raddoppio ne sposta la virgola di un posto a destra, eliminando la prima.
+Sia $x$ un numero compreso fra 0 incluso e 1 escluso. A ogni passo si raddoppia il numero e si conserva la sola parte frazionaria. Partendo da 0,3 si ottengono successivamente 0,6, 0,2 e 0,4. Nella scrittura binaria il raddoppio sposta la virgola di una posizione verso destra, per cui, eliminata la parte intera, la seconda cifra dopo la virgola diventa la prima, la terza diventa la seconda e così via.
 
 ```figura nome=previsione
-Il confronto fra le prime dieci cifre binarie dei due stati evidenzia in blu le cifre coincidenti e in ambra quelle discordanti.
+I due stati iniziali coincidono nelle prime dieci cifre binarie dopo la virgola. A ogni passo si confrontano le dieci cifre ora visibili, in blu dove coincidono e in ambra dove differiscono.
 ```
 
-Se lo stato iniziale è noto con dieci cifre, dopo dieci passi non se ne conosce più alcuna. Due stati separati da una distanza $\delta$ si trovano dopo $n$ passi a una distanza $2^n \delta$, finché questa rimane piccola, e il numero di passi per i quali una previsione conserva l’errore sotto una soglia $\Delta$ è
+Dopo dieci passi, la prima cifra dello stato è quella che nella scrittura binaria iniziale occupava l’undicesimo posto. Se la misura forniva soltanto dieci cifre, nessuna di esse contribuisce più alla previsione.
+
+Si può stimare la durata della previsione seguendo la crescita di un piccolo errore iniziale $\delta$. Dopo $n$ passi la distanza fra i due stati è $2^n \delta$, purché a ogni raddoppio si sia sottratta da entrambi la stessa parte intera. Ponendo questa distanza uguale alla soglia di errore tollerata $\Delta$ si ottiene
 
 $$n = \log_2 \frac{\Delta}{\delta}.$$
 
-La sensibilità alle condizioni iniziali caratteristica di un sistema **caotico** limita la durata della previsione attraverso una dipendenza logaritmica. Nell’esempio, un aumento di mille volte della precisione della misura iniziale consente di prevedere soltanto dieci passi in più.
+La sensibilità alle condizioni iniziali caratteristica di un regime **caotico** limita così la durata della previsione. Nell’esempio della (3) l’effetto di un miglioramento della misura è soltanto logaritmico, poiché per guadagnare circa dieci passi occorre ridurre l’incertezza iniziale di un fattore mille.
 
-Henri Poincaré incontrò il fenomeno studiando il moto di tre corpi soggetti alla gravitazione. La memoria con cui vinse nel 1889 il premio istituito dal re Oscar II di Svezia conteneva un errore, scoperto durante la stampa; correggendolo, egli riconobbe che le traiettorie possono avere un andamento di tale complessità da rinunciare a disegnarlo. In un libro del 1908 ne trasse la conseguenza generale, osservando che una causa minima, sfuggita alla nostra attenzione, può produrre un effetto considerevole, il quale viene allora attribuito al caso. La casualità di un dado o del tempo atmosferico risulta così compatibile con leggi prive di elementi casuali, e la sua origine è nella combinazione di una legge instabile con una conoscenza finita.
+Henri Poincaré incontrò il problema della sensibilità alle condizioni iniziali studiando il moto di tre corpi soggetti alla gravitazione. Durante la stampa della memoria con cui nel 1889 aveva vinto il premio istituito dal re Oscar II di Svezia emerse un errore. Nel correggerlo, Poincaré riconobbe nelle traiettorie una struttura tanto complessa da rinunciare a rappresentarla graficamente.
 
-Per determinati valori dell’ampiezza e della frequenza della forza periodica applicata, il pendolo può presentare un regime caotico. L’esperimento ne illustra la sensibilità alle condizioni iniziali confrontando due moti con angoli di partenza molto vicini.
+In *Science et méthode*, pubblicato nel 1908, Poincaré osservò che una differenza iniziale troppo piccola per essere rilevata può produrre effetti tanto grandi da indurre ad attribuirli al caso. L’incertezza sull’esito del lancio di un dado o sull’evoluzione del tempo atmosferico è dunque compatibile con il carattere deterministico delle leggi del moto.
+
+Anche il pendolo, se sottoposto a una forza periodica di ampiezza e frequenza opportune, può entrare in un regime caotico. Nell’esperimento si confrontano le oscillazioni di due pendoli soggetti alla stessa forza e avviati con angoli iniziali molto vicini.
 
 ```esperimento nome=pendoli
 ```
 
 ## La non unicità delle soluzioni nel modello di Norton {#cupola}
 
-L’unicità del futuro è un teorema che richiede ipotesi, e le leggi di Newton da sole non le garantiscono. Il caso più semplice fu descritto dal filosofo John Norton nel 2003. Un punto materiale è posto, fermo, sulla sommità di una cupola priva di attrito, la cui forma è scelta in modo che, a una distanza $r$ dalla cima misurata lungo la superficie, l’accelerazione sia $\sqrt{r}$, in unità opportune. L’equazione del moto
+Nei due esempi precedenti l’incertezza riguarda la conoscenza delle condizioni iniziali. Nel modello proposto da John Norton nel 2003, anche assegnando esattamente la posizione e la velocità iniziali si ottengono più soluzioni delle equazioni di Newton.
+
+Un punto materiale è posto in quiete alla sommità di una cupola priva di attrito. Il profilo della cupola è scelto in modo che, alla distanza $r$ dalla cima misurata lungo la superficie, l’accelerazione tangenziale sia pari a $\sqrt{r}$ in unità opportune. L’equazione del moto
 
 $$\frac{d^2 r}{dt^2} = \sqrt{r}$$
 
-ammette la soluzione $r = 0$, nella quale il punto rimane fermo per sempre. Ammette anche, per ogni istante $T$ scelto a piacere, la soluzione in cui il punto resta immobile fino a $T$ e si muove poi secondo
+ammette la soluzione $r = 0$, che descrive la quiete permanente. Per ogni istante $T$ successivo a quello iniziale esiste anche una soluzione in cui il punto rimane fermo fino a $T$ e si muove poi secondo la legge
 
 $$r = \frac{(t - T)^4}{144}.$$
 
-La verifica richiede una derivazione: la derivata seconda della (5) è $(t-T)^2/12$, uguale alla radice quadrata di $(t-T)^4/144$. Lo stesso stato iniziale ha dunque infiniti futuri, e la teoria non assegna loro nemmeno una probabilità. La causa matematica risiede nella curvatura infinita della cupola in cima, che viola l’ipotesi del teorema di unicità. Si può rispondere che superfici simili non esistono, o che la meccanica classica debba essere definita in modo da escluderle; in entrambi i casi il determinismo risulta un requisito aggiunto alle leggi, e perde il carattere di conseguenza necessaria. Altri esempi, come le collisioni simultanee di tre corpi e particelle che raggiungono distanze infinite in un tempo finito, conducono alla stessa conclusione.
+Derivando due volte la (5) si ottiene $(t-T)^2/12$, che coincide con la radice quadrata di $(t-T)^4/144$. Nell’istante in cui il punto comincia a muoversi, la distanza dalla cima, la velocità e l’accelerazione sono tutte nulle, come durante la quiete. La funzione così definita a tratti soddisfa quindi la (4) anche nell’istante di raccordo.
 
-Si è soliti opporre una fisica classica deterministica e prevedibile a una fisica quantistica priva dell’uno e dell’altro carattere. Dai risultati precedenti segue che la prevedibilità era già limitata nella prima, e che il determinismo ne era una proprietà generale, soggetta tuttavia a eccezioni. Quanto alla seconda, l’equazione di Schrödinger determina lo stato futuro in modo univoco, e il problema dell’indeterminismo riguarderà la relazione fra lo stato e gli esiti delle misure.
+Ai medesimi dati iniziali corrispondono infiniti moti possibili, ai quali l’equazione non assegna alcuna probabilità. In prossimità della cima, dove la curvatura della cupola diventa infinita, la forza non soddisfa le consuete ipotesi di regolarità del teorema di unicità. Escludere questo profilo dai modelli fisicamente ammissibili richiede dunque una condizione ulteriore rispetto alle leggi di Newton. Anche lo studio degli urti simultanei fra tre corpi e dei sistemi in cui una particella raggiunge una distanza infinita in tempo finito richiede di precisare le condizioni di esistenza e unicità del moto.
+
+La distinzione fra legge di evoluzione e previsione degli esiti si ripresenta nella meccanica quantistica. Per un sistema isolato l’equazione di Schrödinger determina univocamente l’evoluzione dello stato, mentre la relazione fra lo stato e gli esiti di una misura richiede un esame distinto.
 
 ## Configurazione e determinismo nelle macchine di Turing {#classico}
 
-La macchina di Turing, descritta nel modulo 0, possiede uno stato nel senso definito in questa lezione. La sua **configurazione**, che comprende lo stato interno, il contenuto del nastro e la posizione della testina, rende superflua la conoscenza dei passi precedenti, e la tabella delle regole svolge la funzione della legge. L’insieme delle configurazioni è il corrispettivo dello spazio delle fasi, con la differenza che i suoi elementi formano un insieme discreto. La macchina è deterministica quando a ogni configurazione segue una sola configurazione, e la definizione coincide con quella impiegata per le equazioni.
+Nella macchina di Turing descritta nel modulo 0 i dati necessari per proseguire il calcolo sono lo stato interno, il contenuto del nastro e la posizione della testina. Presi insieme, questi dati formano la **configurazione** della macchina. Allo spazio delle fasi corrisponde l’insieme discreto delle configurazioni e alle equazioni del moto la tabella delle transizioni. Per una macchina deterministica la tabella indica un solo passo successivo a partire da ogni configurazione in cui il calcolo può proseguire.
 
-Le due leggi differiscono quanto alla reversibilità, poiché quella di Hamilton conserva la distinzione fra gli stati, mentre una macchina di Turing qualunque può condurre configurazioni diverse alla stessa, per esempio quando cancella un simbolo. Il moto hamiltoniano corrisponde quindi alle sole macchine *reversibili*, studiate da Rolf Landauer e Charles Bennett, e la stessa condizione vale per i circuiti quantistici. Anche per una macchina deterministica la possibilità di prevedere l’esito di un calcolo ha limiti precisi. Nel 1936 Alan Turing dimostrò che nessun procedimento può stabilire, per ogni macchina e ogni ingresso, se il calcolo avrà termine, sicché per alcune domande sul futuro della macchina, benché esso sia fissato dalla tabella, manca un metodo generale di risposta. Il limite è diverso da quello del caos, in quanto sussiste anche quando lo stato iniziale è conosciuto con esattezza, ma in entrambi i casi un futuro determinato risulta inaccessibile alla conoscenza.
+Il confronto fra due configurazioni iniziali distinte permette di precisare la differenza fra determinismo e reversibilità. Una macchina deterministica che sovrascriva un simbolo può far coincidere due configurazioni che differivano soltanto per quel simbolo. Il moto hamiltoniano conserva invece la distinzione fra gli stati, come avviene per le macchine reversibili studiate da Rolf Landauer e Charles Bennett e per le porte dei circuiti quantistici.
+
+Anche quando la configurazione iniziale è nota esattamente, resta un limite alla possibilità di prevedere l’esito di un calcolo. Come si è visto nella lezione 0.1 a proposito del lavoro di Alan Turing del 1936, nessun algoritmo decide per ogni macchina e ogni ingresso se il calcolo avrà termine. Nel caso del pendolo caotico, misure più precise possono prolungare la validità della previsione. Per il problema dell’arresto si dispone già di una descrizione esatta dei dati e la difficoltà riguarda l’esistenza di un procedimento generale di decisione.
 
 ## Domanda: Il determinismo di Laplace {#laplace}
 
-Si dica se la meccanica quantistica confuti la tesi di Laplace, tenendo distinti i tre significati discussi nella lezione.
+Si esamini la concezione di Laplace alla luce della meccanica quantistica, distinguendo l’unicità dell’evoluzione, la possibilità di prevedere le misure e il significato attribuito alla probabilità.
 
 ```risposta
-La tesi contiene un’affermazione sulle leggi, un’affermazione sulla conoscenza e una sulla natura della probabilità. La seconda era ipotetica già per Laplace, che attribuiva la previsione completa a un’intelligenza inaccessibile all’uomo, e la teoria del caos ha mostrato quanto l’ipotesi sia lontana dalle possibilità reali anche in presenza di leggi classiche.
+Laplace attribuiva la capacità di prevedere ogni evento a un’intelligenza ideale, alla quale supponeva accessibili tutti i dati e i mezzi per elaborarli. La sensibilità alle condizioni iniziali mostra quanto queste ipotesi siano impegnative già nella meccanica classica, anche per sistemi di poche particelle.
 
-Per la prima la risposta dipende dall’interpretazione della teoria quantistica. Nella formulazione dei manuali l’esito di una misura non è determinato dallo stato, e la tesi risulta falsa. Esistono tuttavia interpretazioni, come quella di de Broglie e Bohm, nelle quali le leggi sono deterministiche e le probabilità esprimono di nuovo un’ignoranza, e altre, come quella di Everett, nelle quali l’evoluzione è deterministica e ogni esito si realizza.
+Nella formulazione ordinaria della meccanica quantistica l’equazione di Schrödinger determina l’evoluzione dello stato di un sistema isolato, benché la conoscenza dello stato consenta in generale di prevedere soltanto le probabilità dei diversi esiti di una misura. Il significato di questa distinzione dipende dall’interpretazione adottata. Nella teoria di de Broglie e Bohm l’evoluzione è deterministica e le probabilità riflettono la conoscenza incompleta delle configurazioni. Nell’interpretazione di Everett l’evoluzione dello stato complessivo è deterministica e i diversi esiti si realizzano in rami distinti.
 
-La terza affermazione è quella più direttamente contestata dalla fisica quantistica, poiché nella maggior parte delle interpretazioni la probabilità di un esito sussiste anche per chi conosca lo stato in modo completo. Affermare senza precisazioni che la meccanica quantistica ha confutato il determinismo equivale quindi a scegliere un’interpretazione senza dichiararlo.
+A ogni interpretazione spetta dunque precisare in quale senso lo stato quantistico offra una descrizione completa del sistema e se le probabilità si possano ricondurre, come proponeva Laplace, ai limiti della conoscenza di chi osserva.
 ```
 
 ## Domanda: La scelta delle variabili di stato {#stato_completo}
 
-Un corpo si muove in un fluido, e la forza che agisce su di esso dipende anche dalla scia prodotta in precedenza. Si discuta se la posizione e la velocità del corpo ne costituiscano lo stato.
+Un corpo in moto in un fluido risente anche della scia che ha prodotto nei tratti già percorsi. Si stabilisca se la posizione e la velocità del corpo a un dato istante siano sufficienti a determinarne l’evoluzione.
 
 ```risposta
-Posizione e velocità del corpo sono insufficienti, perché due corpi con gli stessi valori e con scie diverse avrebbero moti diversi, e la legge sembra dover contenere la storia passata.
+Si considerino due moti nei quali, a un dato istante, il corpo abbia la stessa posizione e la stessa velocità, ma le scie siano diverse. Poiché la forza esercitata dal fluido può differire nei due casi, anche le accelerazioni successive possono differire.
 
-La difficoltà si risolve ampliando il sistema, perché la scia è una configurazione presente del fluido, e se si includono nella descrizione la velocità e la pressione del fluido in ogni punto il passato torna superfluo. La dipendenza dalla storia segnala dunque che il sistema considerato è una parte di uno più ampio.
+La scia prodotta dal moto precedente è ancora presente nel fluido all’istante considerato. Descrivendo insieme il corpo e il fluido, si possono includere fra i dati iniziali i valori della velocità e della pressione del fluido in ogni punto. La dipendenza apparente dalla storia del moto deriva in questo caso dalla scelta di descrivere soltanto il corpo.
 
-Una situazione analoga si presenterà nella teoria quantistica, dove un qubit a contatto con un ambiente non possiede una legge di evoluzione propria nella forma dell’equazione di Schrödinger, che si recupera considerando il qubit e l’ambiente insieme. Chi ritiene incompleta la descrizione quantistica sostiene, in modo analogo, che qualcosa sia stato omesso dallo stato.
+Una distinzione analoga interviene quando si studia un qubit a contatto con l’ambiente. L’equazione di Schrödinger si applica al sistema isolato che comprende entrambi, mentre l’evoluzione del solo qubit può dipendere dalle interazioni già avvenute con l’ambiente. La questione della completezza della teoria quantistica, discussa nella lezione 8, riguarda invece la descrizione che la teoria fornisce del sistema nel suo insieme.
 ```
 
 ## Domanda: Le ipotesi fisiche del modello di Norton {#obiezione}
 
-Si discuta se l’impossibilità di costruire una cupola con curvatura infinita in un punto comprometta la validità matematica dell’esempio di Norton o ne limiti l’applicazione ai sistemi fisici.
+Si discuta in che misura l’impossibilità di costruire una cupola con curvatura infinita alla sommità incida sulle conclusioni che si possono trarre dall’esempio di Norton.
 
 ```risposta
-L’obiezione è corretta per quanto riguarda gli oggetti reali, composti di atomi, ai quali la nozione di superficie geometrica si applica soltanto in modo approssimato. Essa sposta tuttavia la discussione dal piano della teoria a quello della sua applicazione, e l’esempio era rivolto al primo.
+Una superficie geometrica descrive solo approssimativamente un corpo costituito da atomi. In prossimità della sommità della cupola di Norton, la curvatura del profilo cresce senza limite e diventa essenziale stabilire fino a quale scala sia giustificato assimilare il corpo a una superficie continua.
 
-La domanda era se il determinismo segua dalle leggi di Newton. Un solo caso compatibile con esse e privo di un futuro unico basta a stabilire che non ne segue. Chi intenda conservarlo deve aggiungere una condizione, per esempio che le forze varino in modo abbastanza regolare, e giustificarla con ragioni fisiche o con una convenzione. La condizione è ragionevole, ma resta stabilito che il determinismo della fisica classica dipende anche da essa.
+La verifica delle soluzioni della (4) dipende unicamente dall’equazione assegnata. Per confutare la tesi che le sole leggi di Newton garantiscano l’unicità del moto basta un caso in cui, a parità di condizioni iniziali, l’equazione ammetta soluzioni distinte. L’esempio conserva pertanto il suo valore matematico anche se nessun materiale permette di realizzare esattamente il profilo richiesto.
 
-L’obiezione stessa contiene inoltre un’indicazione: per escludere la cupola ci si appella alla struttura atomica della materia, che è descritta dalla meccanica quantistica.
+Se si restringe la classe dei modelli imponendo opportune condizioni di regolarità sulla forza, occorre giustificare la restrizione. L’argomento fondato sulla struttura atomica della materia fornisce una ragione fisica per limitare l’uso del modello continuo e, a sua volta, rinvia alla descrizione quantistica della materia.
 ```

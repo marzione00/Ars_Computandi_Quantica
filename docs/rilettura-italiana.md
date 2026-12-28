@@ -20,7 +20,7 @@ Le sigle O, A e M indicano rispettivamente le sezioni [Origini](../site/content/
 | --- | --- | --- | --- |
 | 01 | 0.1–0.2 | Distinzione fra validità e dimostrabilità, argomento diagonale, memoria degli automi e lettura dei risultati | Completata |
 | 02 | 0.3–0.5 ed esempi del modulo 0 | Passaggio dal singolo circuito al costo del calcolo, uso dei termini informazione ed entropia | Completata |
-| 03 | O.1–O.3 | Accezioni di stato, campo e distribuzione nelle tre teorie classiche | Da fare |
+| 03 | O.1–O.3 | Accezioni di stato, campo e distribuzione nelle tre teorie classiche | Completata |
 | 04 | O.4–O.5 | Nesso fra dati sperimentali, ipotesi e interpretazioni successive | Da fare |
 | 05 | O.6–O.7 | Passaggio dalla ricostruzione storica alla notazione moderna | Da fare |
 | 06 | O.8–O.10 ed esempi di Origini | Attribuzione delle diverse posizioni e significato del limite classico | Da fare |
@@ -80,4 +80,16 @@ Con la revisione delle lezioni 0.3–0.5 e dei due esempi della raccolta si conc
 
 Il confronto con la tappa 01 conferma che le espressioni matematiche, le fonti, gli identificatori delle sezioni, le istruzioni eseguibili e i risultati attesi sono invariati. Sono state superate 114 prove automatiche e le verifiche di integrità. In Chromium i cinque programmi hanno restituito le distribuzioni previste a 360 e 1366 pixel di larghezza, senza scorrimento orizzontale delle pagine. Per i tre esercizi si è verificato a 1366 pixel che il laboratorio respingesse il programma incompleto, mostrasse il suggerimento e accettasse la soluzione.
 
-La tappa 03 inizia con [Stato ed evoluzione nella meccanica classica](../site/content/it/lessons/fisica/01-stato.md) e prosegue con [Il campo e l’onda](../site/content/it/lessons/fisica/02-campo.md) e [Probabilità ed entropia nella meccanica statistica](../site/content/it/lessons/fisica/03-probabilita.md). I testi dei fotogrammi del modulo 0 restano assegnati alla tappa 27.
+Le tappe 01 e 02 sono confluite nella [versione 1.9.7](https://github.com/marzione00/Ars_Computandi_Quantica/pull/4). I testi dei singoli fotogrammi del modulo 0 restano assegnati alla tappa 27.
+
+### Tappa 03 · Stato, campo e distribuzione di probabilità
+
+Sono state rilette le prime tre lezioni di Origini, comprese le sette didascalie, la tabella sui concetti di determinismo, prevedibilità e causalità e le nove domande con le relative risposte. Sono stati modificati undici titoli di sezione.
+
+- In [Stato ed evoluzione nella meccanica classica](../site/content/it/lessons/fisica/01-stato.md) il passaggio del pendolo per la verticale introduce la scelta delle variabili di stato. Il confronto fra il pendolo forzato e la cupola di Norton distingue l’incertezza della previsione dalla mancanza di unicità della soluzione. La domanda su Laplace precisa quali aspetti della sua concezione si discutono nella risposta.
+- Nella lezione [Il campo e l’onda](../site/content/it/lessons/fisica/02-campo.md) la ricostruzione dell’esperimento di Arago distingue il resoconto del 1819 dalle successive interpretazioni del valore della prova. Per la misura di Foucault sono esplicitate le ipotesi da cui dipendeva la previsione sulla velocità della luce nell’acqua.
+- In [Probabilità ed entropia nella meccanica statistica](../site/content/it/lessons/fisica/03-probabilita.md) la ripartizione delle molecole fra le due metà di un recipiente introduce la distinzione fra microstato e macrostato. Nell’ultima domanda il lancio della moneta seleziona la preparazione del qubit, così che si possa confrontare la miscela statistica con la sovrapposizione coerente eseguendo la stessa misura in entrambi i casi.
+
+Il confronto con la 1.9.7 conferma che le 57 espressioni matematiche in linea, le 11 formule isolate, i 27 identificatori di sezione e le fonti coincidono nello stesso ordine. Sono state superate 114 prove automatiche e le verifiche di integrità. In Chromium, a 360 e 1366 pixel di larghezza, sono state controllate le sette figure e l’apertura e chiusura delle nove risposte. Sono stati provati anche i due comandi dell’esperimento sui pendoli. In entrambe le lingue si è verificato che i rinvii dell’indice analitico all’esperimento cruciale e al diavoletto di Maxwell aprano le sezioni corrispondenti.
+
+La tappa 04 riprende il problema dell’equipartizione nei modi della cavità in [Il corpo nero e la costante di Planck](../site/content/it/lessons/fisica/04-corpo-nero.md) e prosegue con [Quanti di luce e modelli atomici](../site/content/it/lessons/fisica/05-quanti.md). I testi dei fotogrammi restano assegnati alla tappa 27 e le istruzioni interne all’esperimento alla tappa 29.
