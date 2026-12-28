@@ -92,7 +92,7 @@ L’analogo classico del teletrasporto è il cifrario di Vernam, nel quale Alice
 
 ## Esercizio: Correzioni senza misure {#rinviata}
 
-Le correzioni di Bob possono essere comandate direttamente dai qubit di Alice, sostituendo alle misure porte controllate. Si completi il circuito in modo che `b` riceva lo stato di `m`.
+Le correzioni di Bob possono essere comandate direttamente dai qubit di Alice, sostituendo alle misure porte controllate. Si completi il circuito in modo che `b` riceva lo stato di `m`. Si inseriscano soltanto le correzioni su `b`, con `m` e `a` come controlli. La verifica considera anche stati iniziali diversi da quello proposto.
 
 ```inizio
 qubit m;
@@ -138,6 +138,16 @@ h m;
 cx a, b;
 ry(-2 * arccos(0.6)) b;
 r = measure b;
+```
+```sbagliata
+qubit m;
+qubit a;
+qubit b;
+bit r;
+r = measure b;
+```
+```regola dopo=5 bersaglio=b controlli="m a"
+Mantieni il circuito iniziale. Le correzioni su b devono funzionare per ogni ingresso e per ciascuna coppia di valori di m e a.
 ```
 ```suggerimento
 L’istruzione `if (c[0] == 1) x b;`, eseguita dopo la misura di `a`, equivale a una porta `cx` con controllo `a`.

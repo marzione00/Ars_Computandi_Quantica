@@ -51,7 +51,7 @@ export const MODULES = [
     name: it`Meccanica`,
     title: it`Dalle onde ai livelli di energia`,
     use: it`Equazione di Schrödinger, barriere, livelli, spin.`,
-    about: it`La meccanica quantistica derivata da quella classica: l’hamiltoniana, le onde, l’equazione di Schrödinger, l’indeterminazione, l’effetto tunnel, l’oscillatore, i postulati e lo spin, fino ai sistemi a due stati che realizzano un qubit.`,
+    about: it`Dalle onde classiche ai postulati della meccanica quantistica. Il percorso passa per l’hamiltoniana, l’equazione di Schrödinger, l’indeterminazione, l’effetto tunnel, l’oscillatore e lo spin, fino ai sistemi a due stati che realizzano un qubit.`,
     pdf: null,
   },
   {

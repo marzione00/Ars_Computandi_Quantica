@@ -149,3 +149,89 @@ test('dodici qubit restano entro un secondo', () => {
   );
   assert.ok(performance.now() - start < 1000);
 });
+
+test('if conserva la scelta del ramo anche se una misura cambia il bit', () => {
+  const text = 'qubit q; bit c; x q; if (c == 0) { c = measure q; x q; } c = measure q;';
+  matches(text, { 0: 1 });
+  const { steps } = record(compile(text));
+  assert.equal(steps[2].skipped, false);
+  assert.equal(steps.at(-1).outcome, 0);
+
+  const split =
+    'qubit q; bit c; bit r; h q; if (!c) { c = measure q; barrier q; x q; } else { reset q; x q; } r = measure q;';
+  matches(split, { '01': 0.5, 10: 0.5 });
+  for (const result of [0, 1]) {
+    const { steps } = record(compile(split), { choices: new Map([[1, result]]) });
+    assert.deepEqual(
+      steps.map(step => step.skipped),
+      [false, false, false, true, true, false],
+    );
+    assert.equal(steps.at(-1).outcome, 1 - result);
+  }
+});
+test('if valuta ogni ingresso separatamente, anche nei cicli e nel ramo else', () => {
+  const text =
+    'qubit q; bit c; x q; for int i in [0:1] { if (c) { x q; } else { c = measure q; x q; } } c = measure q;';
+  matches(text, { 1: 1 });
+  assert.deepEqual(
+    record(compile(text)).steps.map(s => s.skipped),
+    [false, true, false, false, false, true, true, false],
+  );
+  matches('qubit q; bit c; h q; c = measure q; if (c) { x q; c = measure q; } else { x q; c = measure q; }', {
+    0: 0.5,
+    1: 0.5,
+  });
+});
+
+test('oltre il limite della vista contano le probabilità finali, anche per gli indici alti', async () => {
+  const { visibleStates } = await import('../../site/assets/lab/views/amplitudes.mjs');
+  const step = text => record(compile('qubit[8] q; ' + text)).steps.at(-1);
+  const moved = visibleStates(step('h q[0:6]; x q[7];'));
+  assert.equal(moved.omitted, 0);
+  assert.deepEqual(
+    moved.shown,
+    Array.from({ length: 128 }, (_, i) => 128 + i),
+  );
+  const spread = visibleStates(step('h q;'));
+  assert.equal(spread.total, 256);
+  near(spread.omitted, 0.5, 'probabilità non mostrata');
+  const weighted = visibleStates(step('h q[0:6]; ry(2*pi/3) q[7];'));
+  assert.deepEqual(weighted.shown, moved.shown);
+  near(weighted.omitted, 0.25, 'probabilità non mostrata');
+});
+
+test('la registrazione lunga conserva esiti e stati anche percorrendo i passi a ritroso', () => {
+  // The spectator wires force sparse checkpoints. Use the same short trace on one qubit as an oracle.
+  const trace = n =>
+    record(
+      compile(`qubit[${n}] q; bit c;
+    for int i in [0:83] {
+      h q[0]; c = measure q[0];
+      if(c) { x q[0]; c = measure q[0]; x q[0]; } else { h q[0]; }
+      barrier q; reset q[0];
+    }
+    x q[0];`),
+      {
+        seed: 145,
+        choices: new Map([
+          [1, 1],
+          [9, 0],
+        ]),
+      },
+    );
+  const short = trace(1);
+  const long = trace(12);
+  assert.equal(long.steps.length, short.steps.length);
+  for (const i of [0, 1, 2, 3, 7, 8, 90, 120, 240, 421, long.steps.length - 1, 12, 8, 3, 2, 1, 0]) {
+    const a = long.steps[i];
+    const b = short.steps[i];
+    assert.equal(a.skipped, b.skipped);
+    assert.equal(a.outcome, b.outcome);
+    assert.deepEqual(a.bitsAfter, b.bitsAfter);
+    for (const key of ['before', 'after']) {
+      assert.deepEqual(a[key].re.slice(0, 2), b[key].re);
+      assert.deepEqual(a[key].im.slice(0, 2), b[key].im);
+    }
+  }
+  assert.equal(long.start.probability(0), 1);
+});

@@ -121,8 +121,13 @@ x q;
 h q;
 x q;
 ```
-```regola vieta="\b(z|s|t|p|rz|rx|ry|U|y|cz)\b"
-Only the gates h and x are allowed.
+```sbagliata
+qubit q;
+sdg q;
+sdg q;
+```
+```regola porte="h x"
+Only h and x gates are allowed.
 ```
 ```suggerimento
 The square of the matrix H is the identity matrix.

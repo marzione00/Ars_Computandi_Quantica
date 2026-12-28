@@ -52,7 +52,7 @@ The state of a qubit on the Bloch sphere during the sequence of gates H, S, S, H
 
 ## States with the same probabilities {#equatore}
 
-All the points of the equator give 0 and 1 with probability 1/2, and a direct measurement is unable to distinguish them. The two states $\ket{+} = (\ket{0} + \ket{1})/\sqrt{2}$ and $\ket{-} = (\ket{0} - \ket{1})/\sqrt{2}$ nevertheless occupy opposite points, and a rotation that takes the equator to the poles makes them recognisable. The calculation is carried out with the H gate, for which
+All the points of the equator give 0 and 1 with probability 1/2, and a direct measurement is unable to distinguish them. The two states $\ket{+} = (\ket{0} + \ket{1})/\sqrt{2}$ and $\ket{-} = (\ket{0} - \ket{1})/\sqrt{2}$ occupy opposite points on the equator. The H gate takes the first to the north pole and the second to the south pole. A measurement can then distinguish them with certainty. Indeed,
 
 $$H\ket{+} = \ket{0}, \quad H\ket{-} = \ket{1}.$$
 

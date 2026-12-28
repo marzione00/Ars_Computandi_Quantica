@@ -3,7 +3,7 @@
 The page is divided into three parts: on the left the texts, in the centre the program, on the right the circuit and the state of the qubits. The button **Run** calculates the exact probabilities of all the results, beside which it sets a sample of simulated measurements, such as a device would provide. The buttons **Slow motion** and **Step** follow instead a single execution, one gate at a time, and the tabs show the same instant of it from different points of view.
 
 - **Results**: the probabilities of the outcomes, calculated and obtained by sampling.
-- **Amplitudes**: the complete state, with an arrow for each basis state; the length represents the modulus, the direction the phase.
+- In **Amplitudes**, each arrow’s length represents the modulus and its direction indicates the phase. If more than 128 final states have nonzero probability, this view shows the 128 most probable states and reports the total probability of the others.
 - **Interference**: the contributions that form each new amplitude, and the way in which they add up.
 - **Spheres**: the Bloch vector of every qubit considered separately from the others.
 - **Matrix**: the operator corresponding to the gate in progress.
@@ -15,7 +15,7 @@ When a measurement admits two outcomes the laboratory draws one according to the
 
 A lesson can be read beside the program or, with the **Reading mode**, on the whole page. Every example has the buttons that open it in the laboratory, and can be modified freely, since the text of the lesson keeps the original. The animated figures proceed by themselves or one moment at a time.
 
-The check of an exercise compares what the program calculates with what is required, that is, the final state, the probabilities of the outcomes or the whole transformation, according to the case. A solution written differently from the one proposed is therefore accepted, provided that it is equivalent. The programs remain in the page and are not sent to any server; to keep them or pass them on one can download the file or copy a link that contains them.
+The check of an exercise compares what the program calculates with what is required, that is, the final state, the probabilities of the outcomes or the whole transformation, according to the case. The checker accepts equivalent solutions that meet the stated constraints, such as the allowed gates, the part of the circuit to complete and the number of layers. When you change lessons, your edited program remains in the editor. You can download your changes before opening another example or switching languages. The programs remain in the page and are not sent to any server; to keep them or pass them on one can download the file or copy a link that contains them.
 
 ## The order of the qubits
 
@@ -38,7 +38,7 @@ The programs are written in the part of **OpenQASM 3** that concerns circuits. E
 | `gate name(t) a, b { … }` | defines a gate by means of other gates |
 | `for int i in [0:2] { … }` | repeats the instructions, extremes included |
 | `c = measure q;` | measures the qubits and keeps the outcomes |
-| `if (c == 1) { … }` | executes the instructions according to the value of the bits already read |
+| `if (c == 1) { … }` | chooses a branch once, using the bit values at the start of the block |
 | `reset q[0];` | takes a qubit back to 0 |
 
 Up to 12 qubits can be simulated. A downloaded program can be read with the other tools that accept OpenQASM 3, among them Qiskit.

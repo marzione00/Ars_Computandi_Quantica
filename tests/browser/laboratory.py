@@ -112,6 +112,74 @@ def editor(page, base):
     report('guida: le porte entrano nel programma')
 
 
+def regressions(page, base):
+    """Check the actual results, step narrative, matrix and visible rows."""
+    ready(page, base + 'lab.html?modulo=2&lezione=02-porte')
+    typed = page.locator('#editor')
+    typed.fill('qubit q; bit c; x q; if (c == 0) { c = measure q; x q; } c = measure q;')
+    page.click('#run')
+    expect(page.locator('#panel-results tbody th')).to_have_text('0')
+    expect(page.locator('#panel-results tbody td.number').first).to_have_text('100%')
+    for _ in range(4):
+        page.click('#step')
+    expect(page.locator('#status')).to_contain_text('dà 0 con certezza')
+
+    typed.fill('qubit q; h q; inv @ s q;')
+    page.click('#run')
+    page.click('#step')
+    page.click('#step')
+    expect(page.locator('#status')).to_contain_text('−90°')
+    page.click('#view-matrix')
+    expect(page.locator('#panel-matrix h3')).to_have_text('sdg q')
+    expect(page.locator('#panel-matrix')).to_contain_text('−90°')
+
+    typed.fill('qubit[8] q; h q[0:6]; x q[7];')
+    page.click('#run')
+    for _ in range(8):
+        page.click('#step')
+    cells = page.locator('#panel-amplitudes li')
+    expect(cells).to_have_count(128)
+    expect(cells.locator('.ket').first).to_have_text('|10000000⟩')
+    expect(cells.locator('.ket').last).to_have_text('|11111111⟩')
+    expect(cells.locator('.share')).to_have_text(['0,8%'] * 128)
+    typed.fill('qubit[8] q; h q;')
+    page.click('#run')
+    page.click('#view-amplitudes')
+    expect(page.locator('#panel-amplitudes')).to_contain_text('Probabilità esclusa dalla vista: 50%')
+    report('regressioni: condizione, porta inversa e stati finali nella vista Ampiezze')
+
+    def cancel(dialog):
+        assert 'modifiche' in dialog.message
+        dialog.dismiss()
+
+    page.once('dialog', cancel)
+    page.click('#tongue')
+    expect(typed).to_have_value('qubit[8] q; h q;')
+    page.locator('.lesson-nav').get_by_role('button', name='Successiva').click()
+    expect(page.locator('.lesson-head .eyebrow')).to_contain_text('Lezione 3')
+    expect(typed).to_have_value('qubit[8] q; h q;')
+    report('editor: cambio di lingua annullato e nuova lezione senza perdita del programma')
+
+
+def constraints(page, base):
+    cases = [
+        ('2', '02-porte', 'qubit q; sdg q; sdg q;'),
+        ('3', '01-leggere', 'qubit a; qubit b; h b; cz a,b; h b; cx b,a; cx a,b;'),
+        ('7', '02-superdensa', 'qubit a; qubit b; bit[2] c; x a; c[1] = measure a; c[0] = measure b;'),
+        ('7', '03-teletrasporto', 'qubit m; qubit a; qubit b; bit r; r = measure b;'),
+        ('8', '04-conclusione', 'qubit[4] q; h q[3]; cx q[3],q[2]; cx q[2],q[1]; cx q[1],q[0];'),
+    ]
+    for lang, begin in [('', 'Comincia'), ('en/', 'Begin')]:
+        for module, name, wrong in cases:
+            ready(page, f'{base}{lang}lab.html?modulo={module}&lezione={name}')
+            exercise = page.locator('.exercise:not(.question)')
+            exercise.get_by_role('button', name=begin).click()
+            page.locator('#editor').fill(wrong)
+            page.click('#check')
+            expect(exercise.locator('.failed')).to_be_visible()
+    report('vincoli: cinque risultati corretti con procedimenti non ammessi, respinti nelle due lingue')
+
+
 def reading(page, base):
     """The text alone, and the return to the laboratory when a program is run."""
     ready(page, f'{base}lab.html?modulo=4&lezione=03-simon')
@@ -233,7 +301,19 @@ def main():
     with serve() as base:
         with chromium(permissions=['clipboard-read', 'clipboard-write'], reduced_motion='reduce') as context:
             page = watched(context, base)
-            for part in (entry, lessons, examples, steps, editor, reading, exercises, questions, experiments):
+            for part in (
+                entry,
+                lessons,
+                examples,
+                steps,
+                editor,
+                regressions,
+                reading,
+                exercises,
+                constraints,
+                questions,
+                experiments,
+            ):
                 part(page, base)
                 assert not page.wrong, (part.__name__, page.wrong)
         phone(base)

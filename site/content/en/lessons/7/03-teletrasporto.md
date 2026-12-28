@@ -92,7 +92,7 @@ The classical analogue of teleportation is the Vernam cipher, in which Alice add
 
 ## Exercise: Corrections without measurements {#rinviata}
 
-Bob’s corrections can be commanded directly by Alice’s qubits, replacing the measurements with controlled gates. Complete the circuit so that `b` receives the state of `m`.
+Bob’s corrections can be commanded directly by Alice’s qubits, replacing the measurements with controlled gates. Complete the circuit so that `b` receives the state of `m`. Insert only the corrections on `b`, using `m` and `a` as controls. The check also covers input states other than the one shown.
 
 ```inizio
 qubit m;
@@ -138,6 +138,16 @@ h m;
 cx a, b;
 ry(-2 * arccos(0.6)) b;
 r = measure b;
+```
+```sbagliata
+qubit m;
+qubit a;
+qubit b;
+bit r;
+r = measure b;
+```
+```regola dopo=5 bersaglio=b controlli="m a"
+Keep the original circuit. The corrections on b must work for every input and each pair of values of m and a.
 ```
 ```suggerimento
 The instruction `if (c[0] == 1) x b;`, executed after the measurement of `a`, is equivalent to a gate `cx` with control `a`.

@@ -572,7 +572,8 @@ class Compiler {
       } else if (node.do === 'if') {
         if (context.condition)
           throw new ProgramError(it`Una condizione dentro un’altra non è prevista.`, line);
-        const condition = this.test(node.test, scope);
+        // Both arms share an id, fresh on each expansion of a loop.
+        const condition = { ...this.test(node.test, scope), block: this.ops.length };
         this.run(node.yes, scope, { ...context, condition });
         this.run(node.no, scope, { ...context, condition: { ...condition, equal: !condition.equal } });
       } else if (node.do === 'measure') this.measure(node, scope, context);
@@ -591,6 +592,8 @@ class Compiler {
     wires.forEach((wire, i) => this.add({ kind: 'measure', wire, bit: bits[i] }, { ...context, line }));
   }
 }
+// Use the same name for equivalent gates in the drawing, the narration and the matrix view.
+const inverseNames = { s: 'sdg', sdg: 's', t: 'tdg', tdg: 't' };
 const inverted = label => (label.endsWith('†') ? label.slice(0, -1) : label + '†');
 
 // The names of the places of one kind, in the order of the drawing.
@@ -619,5 +622,11 @@ export function compile(text) {
       1,
       it`Comincia con una riga come: qubit[2] q;`,
     );
+  // Resolve named inverses after expanding all user-defined gates, including double inversions.
+  for (const op of ops)
+    if (op.inverse && Object.hasOwn(inverseNames, op.name)) {
+      op.name = inverseNames[op.name];
+      op.inverse = false;
+    }
   return { registers, qubits: names(registers, 'qubit'), bits: names(registers, 'bit'), ops };
 }

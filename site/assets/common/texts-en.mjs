@@ -91,6 +91,13 @@ export default {
   'Le misure intermedie dividono il programma in troppi casi.':
     'The measurements along the way split the program into too many cases.',
   'Riduci i qubit misurati prima della fine.': 'Reduce the qubits measured before the end.',
+  // common/offline.mjs
+  'La copia per l’uso senza rete non è disponibile. Puoi continuare a leggere online.':
+    'The offline copy is unavailable. You can continue reading online.',
+  'Il libro e il laboratorio sono pronti per l’uso senza rete.':
+    'The book and the laboratory are ready for offline use.',
+  'Preparazione della copia per l’uso senza rete. Lascia aperta la pagina fino al termine.':
+    'Preparing the offline copy. Keep this page open until it is ready.',
   // common/theme-button.mjs
   'Tema scuro': 'Dark theme',
   'Tema chiaro': 'Light theme',
@@ -2385,8 +2392,8 @@ export default {
   Meccanica: 'Mechanics',
   'Dalle onde ai livelli di energia': 'From waves to energy levels',
   'Equazione di Schrödinger, barriere, livelli, spin.': 'Schrödinger’s equation, barriers, levels, spin.',
-  'La meccanica quantistica derivata da quella classica: l’hamiltoniana, le onde, l’equazione di Schrödinger, l’indeterminazione, l’effetto tunnel, l’oscillatore, i postulati e lo spin, fino ai sistemi a due stati che realizzano un qubit.':
-    'Quantum mechanics derived from classical mechanics: the Hamiltonian, waves, Schrödinger’s equation, uncertainty, tunnelling, the oscillator, the postulates and spin, up to the two-state systems that realise a qubit.',
+  'Dalle onde classiche ai postulati della meccanica quantistica. Il percorso passa per l’hamiltoniana, l’equazione di Schrödinger, l’indeterminazione, l’effetto tunnel, l’oscillatore e lo spin, fino ai sistemi a due stati che realizzano un qubit.':
+    'From classical waves to the postulates of quantum mechanics. The course covers the Hamiltonian, Schrödinger’s equation, uncertainty, tunnelling, the oscillator and spin, leading to the two-state systems that realise a qubit.',
   Fenomeni: 'Phenomena',
   'Dai fenomeni al qubit': 'From phenomena to the qubit',
   'Onde, cammini e ambiente.': 'Waves, paths and environment.',
@@ -2449,6 +2456,8 @@ export default {
   // lab/page/main.mjs
   '// Prepara una coppia di qubit entangled e la misura; il programma si può modificare ed eseguire di nuovo.\n\n// Il registro contiene due qubit, inizialmente in 0.\nqubit[2] q;\n// Due bit conservano gli esiti.\nbit[2] c;\n\n// Porta il primo qubit in una sovrapposizione.\nh q[1];\n// Estende il valore del primo qubit al secondo, e crea l’entanglement.\ncx q[1], q[0];\n// Legge i due qubit, che danno sempre esiti uguali.\nc = measure q;\n':
     '// Prepares a pair of entangled qubits and measures it; the program can be modified and run again.\n\n// The register contains two qubits, initially in 0.\nqubit[2] q;\n// Two bits keep the outcomes.\nbit[2] c;\n\n// Takes the first qubit to a superposition.\nh q[1];\n// Extends the value of the first qubit to the second, and creates the entanglement.\ncx q[1], q[0];\n// Reads the two qubits, which always give equal outcomes.\nc = measure q;\n',
+  'Il programma contiene modifiche. Vuoi abbandonarle? Per conservarle, annulla e scarica il file.':
+    'The program has unsaved changes. Discard them? To keep your changes, cancel and download the file.',
   'Apri il laboratorio in una scheda propria.': 'Open the laboratory in a tab of its own.',
   'Il laboratorio non si apre dentro un’altra pagina.': 'The laboratory does not open inside another page.',
   // lab/page/run.mjs
@@ -2490,7 +2499,8 @@ export default {
   '{0} viene riportato a 0.': '{0} is brought back to 0.',
   // lab/views/amplitudes.mjs
   'Ampiezze diverse da zero: {0} su {1}.': 'Amplitudes other than zero: {0} of {1}.',
-  ' Sono disegnate le prime 128.': ' The first 128 are drawn.',
+  ' Sono mostrati i {0} stati finali più probabili. Probabilità esclusa dalla vista: {1}.':
+    ' Showing the {0} most probable final states. Probability outside this view: {1}.',
   'Il raggio rappresenta il modulo dell’ampiezza, la freccia e il colore la fase, misurata in senso antiorario a partire da destra. La percentuale è il quadrato del modulo.':
     'The radius represents the modulus of the amplitude, the arrow and the colour the phase, measured anticlockwise starting from the right. The percentage is the square of the modulus.',
   // lab/views/bonds.mjs

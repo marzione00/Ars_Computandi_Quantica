@@ -91,3 +91,26 @@ test('un titolo che contiene un nome sta nell’indice sotto quel nome', () => {
   assert.deepEqual(titles, ['Ámbito', 'Bit', 'Zeh']);
   assert.deepEqual([initial('Ámbito'), plain('L’Entropía')], ['A', "l'entropia"]);
 });
+
+test('l’aggiunta di una matrice rimanda soltanto a contesti matematici in entrambe le lingue', () => {
+  for (const language of LANGUAGES) {
+    const title = language === 'it' ? 'Aggiunta di una matrice' : 'Adjoint of a matrix';
+    const { places } = made[language].subjects.find(item => item.title === title);
+    const lessons = places.map(([name]) => name);
+    for (const name of [
+      'algebra/05-applicazioni',
+      'algebra/07-autovalori',
+      'algebra/08-esponenziale',
+      '2/02-porte',
+      '2/03-osservabili',
+    ])
+      assert.ok(lessons.includes(name), name);
+    for (const name of [
+      '0/02-automi',
+      'fisica/06-matrici-onde',
+      'fisica/07-indeterminazione',
+      'meccanica/02-onde',
+    ])
+      assert.ok(!lessons.includes(name), name);
+  }
+});

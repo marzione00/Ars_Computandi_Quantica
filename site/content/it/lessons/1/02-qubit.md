@@ -52,7 +52,7 @@ Lo stato di un qubit sulla sfera di Bloch durante la successione di porte H, S, 
 
 ## Stati con le stesse probabilità {#equatore}
 
-Tutti i punti dell’equatore danno 0 e 1 con probabilità 1/2, e una misura diretta è incapace di distinguerli. I due stati $\ket{+} = (\ket{0} + \ket{1})/\sqrt{2}$ e $\ket{-} = (\ket{0} - \ket{1})/\sqrt{2}$ occupano tuttavia punti opposti, e una rotazione che porti l’equatore sui poli li rende riconoscibili. Il calcolo si esegue con la porta H, per la quale
+Tutti i punti dell’equatore danno 0 e 1 con probabilità 1/2, e una misura diretta è incapace di distinguerli. I due stati $\ket{+} = (\ket{0} + \ket{1})/\sqrt{2}$ e $\ket{-} = (\ket{0} - \ket{1})/\sqrt{2}$ occupano tuttavia due punti opposti dell’equatore. La porta H sposta il primo al polo nord e il secondo al polo sud. Una misura permette così di distinguerli con certezza. Infatti
 
 $$H\ket{+} = \ket{0}, \quad H\ket{-} = \ket{1}.$$
 

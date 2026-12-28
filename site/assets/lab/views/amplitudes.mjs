@@ -5,12 +5,26 @@ import { percent } from '../../common/numbers.mjs';
 import { disc } from './shapes.mjs';
 
 const MOST = 128;
+const shareText = p => (p > 1e-9 && p < 0.00001 ? '<' + percent(0.00001, 3) : percent(p, p < 0.0005 ? 3 : 1));
+// Keep the most probable final states first. Disappearing amplitudes use only
+// the remaining space. Keep the basis order on the screen even when truncated.
+export function visibleStates({ before, after }) {
+  const all = Array.from({ length: after.size }, (_, i) => i);
+  if (after.n <= 5) return { shown: all, total: 0, omitted: 0 };
+  const present = all.filter(i => after.probability(i) > 1e-9);
+  const old = all.filter(i => before.probability(i) > 1e-9 && after.probability(i) <= 1e-9);
+  if (present.length > MOST) present.sort((i, j) => after.probability(j) - after.probability(i));
+  const shown = present
+    .concat(old)
+    .slice(0, MOST)
+    .sort((a, b) => a - b);
+  const omitted = present.slice(MOST).reduce((p, i) => p + after.probability(i), 0);
+  return { shown, total: present.length, omitted };
+}
+
 export function amplitudes({ before, after }) {
   const n = after.n;
-  const all = Array.from({ length: after.size }, (_, i) => i);
-  const shown = (
-    n <= 5 ? all : all.filter(i => after.probability(i) > 1e-9 || before.probability(i) > 1e-9)
-  ).slice(0, MOST);
+  const { shown, total, omitted } = visibleStates({ before, after });
   const size = n <= 3 ? 76 : n <= 4 ? 62 : 46;
   const cells = shown.map(i => {
     const { node, set } = disc(size);
@@ -22,7 +36,6 @@ export function amplitudes({ before, after }) {
       node: el('li', {}, node, el('span', { class: 'ket' }, `|${after.label(i)}⟩`), share),
     };
   });
-  const total = n > 5 ? all.filter(i => after.probability(i) > 1e-9).length : 0;
   const node = el(
     'div',
     { class: 'amplitudes' },
@@ -36,7 +49,9 @@ export function amplitudes({ before, after }) {
           'p',
           { class: 'aside' },
           it`Ampiezze diverse da zero: ${total} su ${after.size}.` +
-            (shown.length === MOST ? it` Sono disegnate le prime 128.` : ''),
+            (omitted
+              ? it` Sono mostrati i ${MOST} stati finali più probabili. Probabilità esclusa dalla vista: ${shareText(omitted)}.`
+              : ''),
         )
       : null,
     el(
@@ -52,7 +67,7 @@ export function amplitudes({ before, after }) {
         before.im[i] + (after.im[i] - before.im[i]) * share,
       );
       const p = share < 1 ? before.probability(i) : after.probability(i);
-      text.textContent = percent(p);
+      text.textContent = shareText(p);
       cell.classList.toggle('zero', p < 1e-9);
       cell.classList.toggle(
         'moved',

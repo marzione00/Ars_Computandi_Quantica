@@ -110,7 +110,7 @@ Un circuito quantistico contiene quelli classici come caso particolare, quando l
 
 ## Esercizio: Lo scambio con tre CNOT {#scambio}
 
-Si realizzi lo scambio di due qubit impiegando soltanto porte `cx`.
+Si realizzi lo scambio di due qubit impiegando tre porte `cx`.
 
 ```inizio
 qubit a;
@@ -134,8 +134,17 @@ qubit b;
 cx a, b;
 cx b, a;
 ```
-```regola vieta="swap"
-Sono ammesse soltanto le porte cx.
+```sbagliata
+qubit a;
+qubit b;
+h b;
+cz a, b;
+h b;
+cx b, a;
+cx a, b;
+```
+```regola porte="cx" numero=3
+Usa esattamente tre porte cx.
 ```
 ```suggerimento
 Due variabili si possono scambiare senza ricorrere a una terza mediante tre operazioni XOR.

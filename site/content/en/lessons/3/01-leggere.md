@@ -110,7 +110,7 @@ A quantum circuit contains the classical ones as a particular case, when the gat
 
 ## Exercise: The swap with three CNOTs {#scambio}
 
-Realise the exchange of two qubits using only `cx` gates.
+Realise the exchange of two qubits using three `cx` gates.
 
 ```inizio
 qubit a;
@@ -134,8 +134,17 @@ qubit b;
 cx a, b;
 cx b, a;
 ```
-```regola vieta="swap"
-Only cx gates are allowed.
+```sbagliata
+qubit a;
+qubit b;
+h b;
+cz a, b;
+h b;
+cx b, a;
+cx a, b;
+```
+```regola porte="cx" numero=3
+Use exactly three cx gates.
 ```
 ```suggerimento
 Two variables can be exchanged without a third one by means of three XOR operations.
