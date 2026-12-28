@@ -1,4 +1,4 @@
-# 1.9.7 · Stato delle verifiche
+# 1.9.8 · Stato delle verifiche
 
 Verifica locale del 28 dicembre 2026 con Node.js 24.24, Python 3.12, Playwright 1.62 e Chromium 158 su Linux. Il rapporto documenta il collaudo del ramo di revisione prima della pubblicazione su GitHub Pages.
 
@@ -18,6 +18,12 @@ Verifica locale del 28 dicembre 2026 con Node.js 24.24, Python 3.12, Playwright 
 | Uso senza rete | `tests/browser/offline.py`, su HTTPS locale: apertura senza rete dopo la prima visita, copie alterate sostituite, passaggio a una versione nuova. |
 | Sito pubblicato | Il controllo successivo alla pubblicazione comprende la pagina iniziale, una lezione per lingua e il numero della versione nei crediti. |
 | Integrità | SHA-256 di 394 file pubblicati e SRI di 98 risorse locali verificati. |
+
+## Origini della meccanica quantistica nella 1.9.8
+
+Le [tappe 03–06 della rilettura italiana](../rilettura-italiana.md) comprendono le dieci lezioni di Origini, i tre esempi, ventisei didascalie e trenta domande con le rispettive risposte. Sono stati riformulati 74 titoli di sezione.
+
+Il confronto con la 1.9.7 sugli undici sorgenti Markdown conferma che le 242 espressioni matematiche in linea, le 41 formule isolate e i 94 identificatori di sezione compaiono nello stesso ordine. Restano invariati le fonti, le istruzioni dei sette programmi e i risultati attesi. Si sono controllati in entrambe le lingue i rinvii degli indici per Simon, Howard e Robertson. Per le ultime tre lezioni si è verificato che le sette figure, compresa quella con i sedici valori della quantità S, rientrino nelle rispettive cornici a 320, 360, 390 e 1366 pixel di larghezza.
 
 ## Fondamenti classici nella 1.9.7
 
