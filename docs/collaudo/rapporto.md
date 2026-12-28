@@ -1,4 +1,4 @@
-# 1.9.8 · Stato delle verifiche
+# 1.9.9 · Stato delle verifiche
 
 Verifica locale del 28 dicembre 2026 con Node.js 24.24, Python 3.12, Playwright 1.62 e Chromium 158 su Linux. Il rapporto documenta il collaudo del ramo di revisione prima della pubblicazione su GitHub Pages.
 
@@ -18,6 +18,12 @@ Verifica locale del 28 dicembre 2026 con Node.js 24.24, Python 3.12, Playwright 
 | Uso senza rete | `tests/browser/offline.py`, su HTTPS locale: apertura senza rete dopo la prima visita, copie alterate sostituite, passaggio a una versione nuova. |
 | Sito pubblicato | Il controllo successivo alla pubblicazione comprende la pagina iniziale, una lezione per lingua e il numero della versione nei crediti. |
 | Integrità | SHA-256 di 394 file pubblicati e SRI di 98 risorse locali verificati. |
+
+## Prime nove lezioni di Algebra nella 1.9.9
+
+Le [tappe 07–09 della rilettura italiana](../rilettura-italiana.md) comprendono le lezioni da A.1 ad A.9, le 29 didascalie, i commenti ai nove programmi e i 27 problemi con i relativi svolgimenti. Dei 91 titoli di sezione ne sono stati riformulati 88.
+
+Il confronto con la 1.9.8 sui nove sorgenti conferma che le 1.291 espressioni matematiche in linea, le 161 formule isolate e i 91 identificatori di sezione compaiono nello stesso ordine. Restano invariati le fonti, le istruzioni eseguibili e i risultati attesi. Nelle singole tappe si sono controllate le probabilità dei programmi e l’apertura degli svolgimenti a 360 e 1366 pixel di larghezza. Si sono seguiti in entrambe le lingue i rinvii degli indici e si è verificato che le figure rientrino nelle cornici anche a 320 e 390 pixel.
 
 ## Origini della meccanica quantistica nella 1.9.8
 

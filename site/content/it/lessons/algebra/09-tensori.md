@@ -1,99 +1,109 @@
 ---
 titolo: Prodotto tensoriale
-obiettivo: Costruire il prodotto tensoriale di due spazi di stati e applicare la decomposizione di Schmidt allo studio dell’entanglement.
+obiettivo: Costruire lo spazio degli stati di un sistema composto e stabilire, mediante la decomposizione di Schmidt, quando uno stato puro sia un prodotto.
 simbolo: legami
 fonti: G. Zehfuss, Über eine gewisse Determinante, 1858 | E. Beltrami, Sulle funzioni bilineari, 1873 | C. Jordan, Mémoire sur les formes bilinéaires, 1874 | E. Schmidt, Zur Theorie der linearen und nichtlinearen Integralgleichungen, 1907 | J. von Neumann, Mathematische Grundlagen der Quantenmechanik, 1932 | E. Schrödinger, Discussion of Probability Relations between Separated Systems, 1935 | C. Eckart, G. Young, The Approximation of One Matrix by Another of Lower Rank, 1936 | H. V. Henderson, F. Pukelsheim, S. R. Searle, On the History of the Kronecker Product, 1983 | G. W. Stewart, On the Early History of the Singular Value Decomposition, 1993 | D. Loss, D. P. DiVincenzo, Quantum Computation with Quantum Dots, 1998 | R. Jozsa, N. Linden, On the Role of Entanglement in Quantum Computational Speed-Up, 2003 | G. Vidal, Efficient Classical Simulation of Slightly Entangled Quantum Computations, 2003 | J. R. Petta e altri, Coherent Manipulation of Coupled Electron Spins in Semiconductor Quantum Dots, 2005 | Lay, §§2.4, 7.4 | Zee, pp. 29, 98–99 | Wilde, §§3.5–3.8
 ---
-In meccanica classica lo stato di un sistema di $n$ particelle si specifica assegnando gli stati delle $n$ particelle. Nella teoria quantistica lo spazio degli stati di un sistema composto ha dimensione pari al prodotto delle dimensioni dei singoli spazi e contiene vettori che non si possono ottenere assegnando uno stato puro a ciascuna parte. Una prima applicazione della costruzione algebrica corrispondente risale al 1858, quando Georg Zehfuss studiò i determinanti delle matrici oggi dette prodotti di Kronecker. La denominazione si diffuse più tardi attraverso le lezioni berlinesi di Leopold Kronecker.
+In meccanica classica, per specificare lo stato di un sistema di $n$ particelle si assegnano le posizioni e le quantità di moto delle $n$ particelle. Per due qubit, invece, anche la conoscenza delle probabilità di tutte le misure eseguibili su ciascun qubit preso separatamente può lasciare indeterminate le correlazioni fra gli esiti. Lo spazio degli stati del sistema composto deve contenere, oltre ai prodotti degli stati delle singole parti, tutte le loro combinazioni lineari.
 
-Eugenio Beltrami nel 1873 e Camille Jordan nel 1874 dimostrarono che ogni matrice si riduce a una forma diagonale scegliendo separatamente una base per le righe e una per le colonne, ed Erhard Schmidt estese il teorema alle funzioni nel 1907. John von Neumann lo applicò ai sistemi composti nel 1932, e su di esso Erwin Schrödinger fondò nel 1935 l’analisi del fenomeno al quale diede il nome di **entanglement**.
+La costruzione di questo spazio conduce a un’operazione fra matrici di cui Georg Zehfuss studiò il determinante nel 1858. Il nome *prodotto di Kronecker* si diffuse in seguito, in relazione alle lezioni berlinesi di Leopold Kronecker. Nel 1873 Eugenio Beltrami e nel 1874 Camille Jordan dimostrarono che, scegliendo separatamente le basi nei due spazi, si può scrivere una forma bilineare in forma diagonale.
 
-## Definizione del prodotto tensoriale {#costruzione}
+Nel 1907 Erhard Schmidt estese la decomposizione alle funzioni di due variabili. John von Neumann la applicò nel 1932 agli stati di un sistema composto, per i quali essa consente di descrivere le correlazioni fra le parti. Nello studio di queste correlazioni Erwin Schrödinger introdusse nel 1935 il termine **entanglement**.
 
-Siano $\ket{j}$ gli elementi di una base ortonormale del primo spazio, di dimensione $m$, e $\ket{k}$ quelli del secondo, di dimensione $n$. Il **prodotto tensoriale** dei due spazi ha per base le $mn$ coppie, scritte $\ket{jk}$ o $\ket{j}\ket{k}$, e il prodotto di due vettori è
+## Base del prodotto tensoriale e prodotto scalare {#costruzione}
+
+Siano $\ket{j}$ i vettori di una base ortonormale del primo spazio, di dimensione $m$, e $\ket{k}$ quelli di una base ortonormale del secondo, di dimensione $n$. Il **prodotto tensoriale** dei due spazi ha per base gli $mn$ vettori che corrispondono alle coppie di indici e si indicano con $\ket{jk}$ oppure con $\ket{j}\ket{k}$. Il prodotto tensoriale di due vettori si definisce mediante le loro coordinate nelle rispettive basi ponendo
 
 $$\ket{\phi} \otimes \ket{\psi} = \sum_{j,k} \phi_j\psi_k\,\ket{jk}.$$
 
-L’operazione è lineare in ciascun fattore, e un numero si può spostare dall’uno all’altro senza che il risultato cambi. Il prodotto scalare si definisce richiedendo che le coppie della base siano ortonormali, e per i prodotti si calcola separatamente nelle due parti:
+Poiché ciascun coefficiente è il prodotto di due coordinate, la (1) è lineare in ciascuno dei due fattori quando l’altro rimane fisso. In particolare, moltiplicare il primo o il secondo fattore per uno stesso scalare dà il medesimo risultato. Dall’ortonormalità della base delle coppie segue la regola per il prodotto scalare fra due vettori di questa forma
 
 $$\left(\bra{\phi} \otimes \bra{\psi}\right)\left(\ket{\phi'} \otimes \ket{\psi'}\right) = \braket{\phi}{\phi'}\,\braket{\psi}{\psi'}.$$
 
-La costruzione non dipende dalle basi scelte: con altre due basi ortonormali si ottengono altri $mn$ vettori ortonormali dello stesso spazio. Le probabilità di due misure indipendenti, che sono quadrati di prodotti scalari, risultano perciò i prodotti delle singole probabilità, come deve accadere per eventi indipendenti.
+Per la (2), a ogni altra scelta delle due basi ortonormali corrispondono $mn$ vettori ortonormali nel prodotto tensoriale, dunque una nuova base dello stesso spazio. Se lo stato iniziale è un prodotto e si eseguono due misure locali nelle rispettive basi, il modulo al quadrato della (2) dà come probabilità congiunta il prodotto delle singole probabilità. Gli esiti sono pertanto indipendenti.
 
-La stessa regola vale per le distribuzioni di probabilità, e due dadi truccati in modo diverso sono descritti dal prodotto delle rispettive tabelle. La crescita esponenziale della dimensione è quindi comune ai due casi. La differenza sta nei coefficienti, che per le distribuzioni sono positivi e per gli stati possono cancellarsi.
+Nel lancio di due dadi indipendenti, anche se diversamente truccati, la tabella delle probabilità congiunte si ottiene con la stessa regola. Al crescere del numero di dadi o di qubit il numero delle configurazioni cresce esponenzialmente. Per i dadi i coefficienti sono probabilità non negative, mentre per i qubit le ampiezze sono numeri complessi che possono interferire.
 
-## Operatori locali sui sottosistemi {#operatori}
+## Operatori locali ed evoluzione di due sistemi indipendenti {#operatori}
 
-Se $A$ agisce sul primo sistema e $B$ sul secondo, il loro prodotto agisce su entrambi, e la composizione si esegue separatamente nelle due parti:
+Se $A$ agisce sul primo spazio e $B$ sul secondo, l’azione del loro prodotto tensoriale sui vettori della base determina per linearità l’azione su ogni stato. Applicando due operatori di questa forma in successione si ottiene la regola di composizione
 
 $$(A \otimes B)\ket{jk} = A\ket{j} \otimes B\ket{k}, \quad (A \otimes B)(C \otimes D) = AC \otimes BD.$$
 
-Ordinando le coppie come numeri di due cifre, la matrice di $A \otimes B$ si compone di blocchi: al posto di ogni elemento $a_{ij}$ si scrive la matrice $B$ moltiplicata per $a_{ij}$.
+Ordinando le coppie di indici in modo che il secondo vari più rapidamente del primo, la matrice di $A \otimes B$ si suddivide in blocchi. In corrispondenza di ciascun elemento $a_{ij}$ della prima matrice compare un blocco uguale a $B$ moltiplicata per $a_{ij}$.
 
 ```figura nome=blocchi
-Nella matrice che descrive l’azione di H sul primo qubit e di una rotazione sul secondo, le altezze indicano il valore assoluto degli elementi e i colori ne distinguono il segno.
+Quando la porta H agisce sul primo qubit e una rotazione sul secondo, i quattro blocchi riproducono la matrice della rotazione moltiplicata per i rispettivi elementi di H. Nell’ultimo blocco i segni risultano invertiti. L’altezza di ciascuna colonna indica il valore assoluto dell’elemento e il colore ne indica il segno.
 ```
 
-Un’operazione sul solo primo sistema è $A \otimes I$, una sul solo secondo è $I \otimes B$, e per la (3) i loro prodotti nei due ordini coincidono. Operazioni su parti distinte commutano sempre, ed è indifferente quale si esegua per prima. Se due sistemi non interagiscono l’energia è $H_A \otimes I + I \otimes H_B$, i livelli sono le somme di quelli dei singoli sistemi, e poiché i due termini commutano la lezione 8 dà
+L’operazione che agisce sul solo primo sistema si rappresenta con $A \otimes I$ e quella che agisce sul solo secondo con $I \otimes B$. Per la (3) il loro prodotto è indipendente dall’ordine di applicazione.
+
+In assenza di interazione, l’hamiltoniana complessiva è $H_A \otimes I + I \otimes H_B$. Scelta per ciascun sistema una base ortonormale di autostati dell’energia, i prodotti dei vettori delle due basi costituiscono una base di autostati del sistema composto. Le energie corrispondenti sono le somme delle singole energie. Poiché i due addendi commutano, per la lezione 8 l’evoluzione con hamiltoniana costante si fattorizza nella forma
 
 $$e^{-iHt/\hbar} = e^{-iH_At/\hbar} \otimes e^{-iH_Bt/\hbar}.$$
 
-Uno stato prodotto resta dunque un prodotto finché manca un termine di energia che riguardi entrambe le parti. Nei circuiti questa funzione è svolta dalle porte su due qubit.
+Se i due qubit sono inizialmente in uno stato prodotto, la (4) assicura che rimangano in uno stato prodotto. Per generare entanglement fra i due occorre quindi un’interazione, che in un circuito si può realizzare mediante la porta CNOT come nell’esempio della sezione sulla decomposizione di Schmidt.
 
-## La matrice di uno stato {#matrice}
+## Rango della matrice delle ampiezze e separabilità {#matrice}
 
-Uno stato qualsiasi del sistema composto si scrive
+Nella base delle coppie uno stato puro del sistema composto ha lo sviluppo
 
 $$\ket{\Psi} = \sum_{j,k} C_{jk}\,\ket{jk},$$
 
-e i suoi coefficienti formano una matrice con $m$ righe e $n$ colonne. Lo stato è un prodotto se e soltanto se $C_{jk} = \phi_j\psi_k$, cioè se tutte le righe sono proporzionali fra loro. Per due qubit la condizione equivale a $\det C = 0$. Gli stati che non la soddisfano si dicono **entangled**, e sono la regola: scegliendo a caso quattro ampiezze il determinante è quasi certamente diverso da zero.
+dove le ampiezze formano una matrice di $m$ righe e $n$ colonne. Per la (1) lo stato è un prodotto se e solo se $C_{jk} = \phi_j\psi_k$. In tal caso tutte le righe sono multiple di una stessa riga non nulla. Viceversa, se vale questa proprietà, i fattori di proporzionalità e gli elementi della riga scelta forniscono le coordinate dei due vettori. Per la (2) il prodotto delle loro norme è uno, per cui normalizzarli entrambi lascia invariato lo stato.
 
-Lo si può confermare contando i parametri. Uno stato di un qubit, a meno della fase comune, è individuato da due numeri reali, e il prodotto di $n$ stati ne richiede $2n$. Uno stato generico di $n$ qubit ha $2^n$ ampiezze complesse, cioè $2^{n+1}$ numeri reali, dai quali se ne tolgono due per la normalizzazione e per la fase. Con dieci qubit i prodotti dipendono da 20 parametri, gli stati generici da 2046.
+La separabilità di uno stato puro equivale dunque alla condizione che la matrice delle ampiezze abbia rango uno. Per due qubit la condizione si riduce a $\det C = 0$, poiché la normalizzazione esclude la matrice nulla. Gli stati puri che non si possono scrivere come prodotti si dicono **entangled**.
 
-Le probabilità nella base di partenza sono insufficienti a riconoscerli, come si vede dall’esempio seguente. I due stati
+A meno della fase globale, uno stato puro di un qubit dipende da due parametri reali, per cui un prodotto di $n$ stati richiede $2n$ parametri. Uno stato puro arbitrario di $n$ qubit ha $2^n$ ampiezze complesse, ossia $2^{n+1}$ coordinate reali, dalle quali si sottraggono due parametri per la normalizzazione e la fase globale. Per dieci qubit si passa così dai 20 parametri di uno stato prodotto ai 2046 di uno stato generico.
+
+Il criterio del determinante coinvolge anche le fasi delle ampiezze, che le probabilità di misura in una sola base lasciano indeterminate. Lo si vede confrontando i due stati
 
 $$\frac{\ket{00} + \ket{01} + \ket{10} + \ket{11}}{2}, \quad \frac{\ket{00} + \ket{01} + \ket{10} - \ket{11}}{2}$$
 
-danno a ogni coppia di cifre la stessa probabilità, 1/4. Il primo ha determinante nullo ed è il prodotto di due stati $\ket{+}$, il secondo ha determinante $-1/2$, il valore assoluto più grande possibile.
+che nella base di calcolo assegnano entrambi probabilità 1/4 a ogni coppia di cifre. Nel primo il determinante è nullo e ciascuno dei due qubit si trova nello stato $\ket{+}$. Nel secondo il cambiamento di segno dell’ultima ampiezza porta il determinante a $-1/2$, il massimo valore possibile in modulo, come si dimostra nel primo problema.
 
-## La decomposizione di Schmidt {#schmidt}
+## Decomposizione di Schmidt di uno stato puro {#schmidt}
 
-**Teorema.** Per ogni stato $\ket{\Psi}$ esistono una base ortonormale $\ket{u_k}$ del primo spazio e una $\ket{w_k}$ del secondo tali che
+**Teorema di Schmidt.** Per ogni stato puro normalizzato $\ket{\Psi}$ di un sistema bipartito esistono una base ortonormale $\ket{u_k}$ del primo spazio e una base ortonormale $\ket{w_k}$ del secondo nelle quali lo stato assume la forma
 
 $$\ket{\Psi} = \sum_{k = 1}^{r} s_k\,\ket{u_k}\ket{w_k}, \quad s_k > 0, \quad \sum_k s_k^2 = 1.$$
 
-La matrice $CC^\dagger$ è hermitiana, e per il teorema spettrale ha una base ortonormale di autovettori $\ket{u_k}$. Si sviluppi lo stato rispetto a questa base, $\ket{\Psi} = \sum_k \ket{u_k}\ket{v_k}$, con vettori $\ket{v_k}$ del secondo spazio ancora da determinare. Calcolandone i prodotti scalari si trova $\braket{v_j}{v_k} = \bra{u_k}CC^\dagger\ket{u_j}$, che è zero per $j \neq k$, ed è uguale all’autovalore per $j = k$. I vettori $\ket{v_k}$ sono dunque ortogonali fra loro, le loro lunghezze sono le radici degli autovalori, e dividendo per esse quelli non nulli si ottiene la (7).
+Per il teorema spettrale la matrice hermitiana $CC^\dagger$ ammette una base ortonormale di autovettori $\ket{u_k}$. Sviluppando lo stato rispetto a questa base si ottiene $\ket{\Psi} = \sum_k \ket{u_k}\ket{v_k}$. Le componenti di ciascun vettore $\ket{v_k}$ del secondo spazio sono i prodotti scalari dell’autovettore corrispondente, preso come primo argomento, con le colonne della matrice delle ampiezze.
 
-Una doppia somma con $mn$ termini si è ridotta a una somma semplice, che ne contiene al più quanti sono gli stati della parte più piccola. I numeri $s_k$ non dipendono da alcuna scelta, e nessuna operazione unitaria eseguita separatamente sulle due parti li può modificare. Il numero $r$ dei termini, detto **rango di Schmidt**, vale 1 per i prodotti e soltanto per essi.
+Si ricava così $\braket{v_j}{v_k} = \bra{u_k}CC^\dagger\ket{u_j}$. Per l’ortonormalità degli autovettori il prodotto scalare si annulla se $j \neq k$, mentre per $j = k$ coincide con il rispettivo autovalore. I vettori $\ket{v_k}$ sono quindi ortogonali e i quadrati delle loro norme sono gli autovalori della matrice hermitiana. Scartati i vettori nulli, si normalizzano i rimanenti e si completa, se necessario, il sistema ortonormale a una base del secondo spazio. Le norme che compaiono come coefficienti nella (7) sono positive e la somma dei loro quadrati vale uno per la normalizzazione dello stato.
 
-Dalla decomposizione si ricava anche quali misure siano correlate perfettamente, perché chi misura il primo sistema nella base dei vettori $\ket{u_k}$ trova il risultato $k$ con probabilità $s_k^2$, e dopo quella lettura il secondo sistema si trova con certezza nello stato $\ket{w_k}$.
+Dai $mn$ coefficienti della (5) si passa così a un numero di termini al più uguale alla dimensione dello spazio minore. I **coefficienti di Schmidt** $s_k$, ordinati in senso non crescente, sono i valori singolari non nulli della matrice delle ampiezze. Una trasformazione unitaria locale modifica i vettori delle basi nella (7) preservandone l’ortonormalità e lascia quindi invariati i coefficienti. Il loro numero $r$, detto **rango di Schmidt**, coincide con il rango della matrice delle ampiezze e vale uno esattamente per gli stati prodotto.
 
-Si consideri lo stato con tre ampiezze uguali,
+La (7) individua due misure con esiti perfettamente correlati. Misurando il primo sistema nella base dei vettori $\ket{u_k}$ si ottiene l’indice $k$ con probabilità $s_k^2$. A tale esito corrisponde per il secondo sistema lo stato $\ket{w_k}$, sicché una misura nella seconda base restituisce con certezza lo stesso indice.
+
+Nel caso di tre ampiezze non nulle e uguali fra loro, lo stato e la sua matrice si possono scrivere, per esempio, nella forma
 
 $$\ket{\Psi} = \frac{\ket{00} + \ket{01} + \ket{10}}{\sqrt{3}}, \quad C = \frac{1}{\sqrt{3}}\pmatrix{1 & 1 \\ 1 & 0}.$$
 
-Il determinante è $-1/3$, e poiché $s_1s_2 = |\det C|$ e $s_1^2 + s_2^2 = 1$ risulta $s_{1,2}^2 = (3 \pm \sqrt{5})/6$, cioè 0,873 e 0,127. Le basi adatte si ottengono ruotando quelle di partenza di 31,7 gradi.
+Il determinante della matrice delle ampiezze vale $-1/3$. Dal determinante e dalla traccia della matrice hermitiana usata nella dimostrazione si ricavano rispettivamente $s_1s_2 = |\det C|$ e $s_1^2 + s_2^2 = 1$. Risolvendo l’equazione di secondo grado per i quadrati dei coefficienti si trova $s_{1,2}^2 = (3 \pm \sqrt{5})/6$, ossia circa 0,873 e 0,127.
+
+Poiché la matrice delle ampiezze è reale e simmetrica, la si può diagonalizzare ruotando entrambe le basi dello stesso angolo, circa 31,7°. Il determinante negativo implica che i due elementi diagonali abbiano segno opposto. Per ottenere la (7) basta cambiare segno al secondo vettore di una sola delle due basi.
 
 ```figura nome=schmidt
-Durante la rotazione simultanea delle due basi variano i coefficienti dello stato (8), fra i quali sono evidenziati in ambra quelli negativi.
+Ruotando le due basi da 0° a 31,7° si annullano progressivamente le ampiezze fuori diagonale. Il colore ambra distingue l’ampiezza negativa. I valori assoluti dei due elementi diagonali finali sono i coefficienti di Schmidt dello stato (8).
 ```
 
-Il programma percorre il calcolo in senso inverso. Prepara i due termini della (7) con una rotazione e una porta CNOT, e poi ruota le basi: i termini diventano tre.
+Nel circuito si mantiene fissa la base di calcolo e si agisce sullo stato. Una rotazione seguita da una porta CNOT prepara i due termini diagonali con il segno relativo della figura. Le due rotazioni locali successive riportano le ampiezze alla forma (8), per cui si osservano 00, 01 e 10 con probabilità 1/3 ciascuno.
 
 ```esempio vista=bonds
-// Costruisce uno stato con tre ampiezze uguali a partire dalla sua decomposizione di Schmidt.
+// Il circuito prepara lo stato (8) a partire dalle due ampiezze diagonali.
 
-// La prima parte del sistema.
+// Il primo qubit funge da controllo della porta CNOT.
 qubit a;
-// La seconda parte.
+// Il secondo qubit è il bersaglio della porta CNOT.
 qubit b;
-// Assegna alla prima i due coefficienti di Schmidt, il secondo con segno negativo.
+// La rotazione prepara due ampiezze opposte in segno e di modulo pari ai coefficienti di Schmidt.
 ry(-2 * arccos(sqrt((3 + sqrt(5)) / 6))) a;
-// Copia la cifra nella seconda, e ottiene i due termini della decomposizione.
+// La porta CNOT associa al valore 0 del controllo la coppia 00 e al valore 1 la coppia 11.
 cx a, b;
-// Ruota la base della prima parte di 31,7 gradi.
+// Sul primo qubit la porta ruota di 31,7° il vettore delle ampiezze reali di ciascun termine.
 ry(arctan(2)) a;
-// Ruota nello stesso modo quella della seconda.
+// La stessa rotazione sul secondo qubit completa la preparazione dello stato.
 ry(arctan(2)) b;
 ```
 ```uscita
@@ -102,79 +112,85 @@ ry(arctan(2)) b;
 10 1/3
 ```
 
-Per tre o più sistemi una decomposizione di questo genere in generale manca. Lo stato $(\ket{000} + \ket{111})/\sqrt{2}$ la possiede; quello che contiene con ampiezze uguali $\ket{001}$, $\ket{010}$ e $\ket{100}$ ne è privo, e i due rappresentano tipi diversi di entanglement.
+Per tre qubit la (7) si applica ancora a ogni suddivisione in due parti, per esempio al primo qubit e alla coppia degli altri due. Una decomposizione con uno stesso indice per tre basi ortonormali locali esiste per lo stato $(\ket{000} + \ket{111})/\sqrt{2}$, mentre lo stato con ampiezze uguali su $\ket{001}$, $\ket{010}$ e $\ket{100}$ ne è privo.
 
-## Approssimazione a rango ridotto {#pochi_termini}
+Infatti, proiettando il primo qubit di quest’ultimo stato sui due vettori della base di calcolo si ottengono per gli altri due qubit, a meno di fattori numerici, rispettivamente la somma dei vettori 01 e 10 e il vettore 00. Il piano che essi generano contiene una sola direzione di tipo prodotto, quella di 00, poiché il determinante della matrice delle ampiezze è l’opposto del quadrato del coefficiente della somma. Una decomposizione in tre basi locali con indice comune richiederebbe invece due vettori prodotto indipendenti in quel piano.
 
-La decomposizione risolve anche un problema di approssimazione, come trovò Schmidt per le funzioni e come Carl Eckart e Gale Young dimostrarono per le matrici nel 1936. Se si vuole sostituire $C$ con una matrice che abbia soltanto $q$ termini, la scelta migliore consiste nel conservare i $q$ valori $s_k$ più grandi, e l’errore quadratico è la somma dei quadrati di quelli trascurati. L’esperimento applica il risultato a un’immagine, considerata come la matrice dei coefficienti di uno stato: le righe corrispondono al primo sistema, le colonne al secondo.
+## Approssimazione di una matrice a rango ridotto {#pochi_termini}
+
+Per approssimare $C$ con una matrice di rango al più $q$ si conservano nella (7) i $q$ termini con i maggiori coefficienti $s_k$, senza rinormalizzare la somma. L’errore quadratico è la somma dei quadrati dei moduli delle differenze fra gli elementi corrispondenti delle due matrici. Per ortogonalità esso coincide con la somma dei quadrati dei coefficienti scartati.
+
+Nel 1936 Carl Eckart e Gale Young dimostrarono per le matrici il risultato già ottenuto da Schmidt per le funzioni, secondo cui nessun’altra approssimazione entro il limite di rango assegnato dà un errore minore. L’esperimento ne illustra un’applicazione alla compressione di un’immagine di 32 righe e 32 colonne. Interpretando le luminosità come ampiezze e normalizzando la matrice, si può leggere la «Probabilità conservata» come somma dei quadrati dei coefficienti di Schmidt inclusi nella ricostruzione.
 
 ```esperimento nome=rango
 ```
 
-Un’immagine composta di bande orizzontali e verticali si riproduce con pochi termini; una diagonale ne richiede quanti sono i suoi punti. La compressione riesce quando le due parti sono poco correlate.
+Per l’immagine «Bande» la luminosità è la somma di un termine che dipende solo dalla riga e di uno che dipende solo dalla colonna. Bastano quindi due termini per ricostruire esattamente l’immagine. In «Diagonale» i 32 coefficienti sono uguali e con 16 termini si conserva appena il 50% della probabilità. Poiché ogni termine richiede 32 numeri per una colonna e 32 per una riga, già con 16 termini si memorizzano tanti numeri quanti sono i punti dell’immagine.
 
-## Simulazione classica e rango di Schmidt {#classico}
+## Rango di Schmidt e simulazione mediante prodotti di matrici {#classico}
 
-Il medesimo principio permette di stabilire quando un calcolatore quantistico si possa simulare. Si dispongano $n$ qubit in fila, in modo che a ogni taglio della fila corrisponda una decomposizione di Schmidt, con un certo rango. Se nessun rango supera $\chi$, applicando la (7) un taglio dopo l’altro ogni ampiezza si scrive come prodotto di matrici di ordine $\chi$, una per qubit, scelta secondo il valore della cifra, e i numeri necessari sono al più $2n\chi^2$ in luogo di $2^n$.
+In una fila di $n$ qubit a ogni taglio fra due posizioni consecutive corrisponde una suddivisione in due parti e quindi una decomposizione di Schmidt. Sia $\chi$ il massimo dei ranghi relativi ai diversi tagli.
+
+Applicando successivamente la (7) da un estremo all’altro si ottiene uno *stato a prodotto di matrici*. A ogni qubit si associano due matrici, una per ciascun valore del bit. L’ampiezza di una stringa è il prodotto ordinato delle matrici selezionate dalle sue cifre. Le dimensioni interne sono i ranghi dei tagli corrispondenti e quindi non superano $\chi$. Poiché la prima matrice ha una sola riga e l’ultima una sola colonna, il prodotto è uno scalare. Per descrivere tutte le ampiezze bastano al più $2n\chi^2$ numeri, a fronte dei $2^n$ richiesti dall’elenco completo.
 
 ```figura nome=catena
-A ogni taglio della catena di otto qubit corrisponde una colonna di altezza proporzionale al logaritmo del rango di Schmidt, il cui valore è indicato in cifre.
+Per ciascun taglio della fila di otto qubit il numero sopra la colonna indica il rango di Schmidt e l’altezza ne rappresenta il logaritmo in base due. Al centro della fila il rango può raggiungere 16, la dimensione dello spazio di ciascuno dei due gruppi di quattro qubit.
 ```
 
-Con 50 qubit e $\chi = 16$ bastano 25 600 numeri, mentre uno stato generico ne richiede più di un milione di miliardi. Guifré Vidal dimostrò nel 2003 che anche l’applicazione di una porta si esegue con un numero di operazioni che cresce come una potenza di $\chi$, e che un calcolo quantistico con stati puri può superare esponenzialmente quello classico soltanto se l’entanglement aumenta con le dimensioni del problema. Richard Jozsa e Noah Linden giunsero nello stesso periodo a una conclusione affine.
+Con 50 qubit e $\chi = 16$ il limite superiore è di 25 600 numeri, mentre l’elenco completo delle ampiezze ne contiene più di un milione di miliardi. Guifré Vidal dimostrò nel 2003 che il costo dell’aggiornamento della rappresentazione dopo una porta locale è polinomiale in $\chi$. Per un circuito di lunghezza polinomiale su stati puri, la simulazione classica rimane quindi efficiente se durante l’intero calcolo i ranghi di tutti i tagli restano limitati da un polinomio nel numero dei qubit. Nello stesso anno Richard Jozsa e Noah Linden ottennero un risultato affine per stati che a ogni passo si fattorizzano in gruppi di un numero limitato di qubit.
 
-La condizione è necessaria ma insufficiente, giacché i circuiti composti di porte H, S e CNOT producono stati con il massimo rango possibile, e per il teorema di Gottesman e Knill si simulano ugualmente, con un metodo diverso. Il rango di Schmidt misura il costo di una rappresentazione particolare, quella per prodotti di matrici, e per la simulazione in generale fornisce soltanto un limite superiore.
+Il rango determina il costo di questa particolare rappresentazione. Con porte H e CNOT, per esempio, si possono preparare coppie di Bell con un qubit da ciascun lato del taglio centrale. Il rango raddoppia per ogni nuova coppia fino a raggiungere il massimo possibile. La simulazione classica rimane tuttavia efficiente perché, per il teorema di Gottesman e Knill, i circuiti composti di porte H, S e CNOT si possono simulare mediante una diversa rappresentazione dello stato.
 
-## Problema: Criterio di separabilità degli stati puri {#riconoscere}
+## Problema: Separabilità e coefficienti di Schmidt per due qubit {#riconoscere}
 
-Per i seguenti stati di due qubit si dica quali siano prodotti, e per ciascuno si calcolino i coefficienti di Schmidt: $\frac{1}{5}(3\ket{00} + 4\ket{11})$; $\frac{1}{5}(3\ket{00} + 4\ket{01})$; $\frac{1}{5}(2\ket{00} + 2\ket{01} + 4\ket{10} - \ket{11})$.
+Si stabilisca quali fra gli stati $\frac{1}{5}(3\ket{00} + 4\ket{11})$, $\frac{1}{5}(3\ket{00} + 4\ket{01})$ e $\frac{1}{5}(2\ket{00} + 2\ket{01} + 4\ket{10} - \ket{11})$ siano prodotti e per ciascuno si determinino i coefficienti di Schmidt.
 
 ```svolgimento
-Il primo stato è già scritto nella forma (7) della lezione, con coefficienti $4/5$ e $3/5$. Il determinante è $12/25$, il loro prodotto.
+Il primo stato ha già la forma (7). Ordinando i due termini per ampiezza decrescente si leggono i coefficienti di Schmidt $4/5$ e $3/5$, il cui prodotto coincide con il determinante $12/25$. Il rango è due e lo stato è entangled.
 
-Nel secondo la matrice ha la seconda riga nulla, il determinante è zero e lo stato è il prodotto di $\ket{0}$ per $(3\ket{0} + 4\ket{1})/5$. Il solo coefficiente è 1.
+Nel secondo caso la seconda riga della matrice è nulla, quindi il determinante si annulla e il rango è uno. Raccogliendo il primo fattore si riconosce il prodotto di $\ket{0}$ per $(3\ket{0} + 4\ket{1})/5$, con un unico coefficiente di Schmidt uguale a uno.
 
-Nel terzo la somma dei quadrati è $(4 + 4 + 16 + 1)/25 = 1$, e lo stato è normalizzato. Il determinante è
+Per il terzo stato la somma dei quadrati dei moduli delle ampiezze vale $(4 + 4 + 16 + 1)/25 = 1$, come richiede la normalizzazione. Il determinante della matrice delle ampiezze è
 
 $$\det C = \frac{2 \cdot (-1) - 2 \cdot 4}{25} = -\frac{2}{5}.$$
 
-I quadrati dei coefficienti hanno somma 1 e prodotto $4/25$, e sono quindi le soluzioni di $x^2 - x + 4/25 = 0$, cioè $4/5$ e $1/5$. I coefficienti sono $2/\sqrt{5}$ e $1/\sqrt{5}$, circa 0,894 e 0,447.
+Poiché il determinante è diverso da zero, anche il terzo stato è entangled. I quadrati dei due coefficienti di Schmidt hanno somma uno e prodotto $4/25$, per cui sono le radici di $x^2 - x + 4/25 = 0$, ossia $4/5$ e $1/5$. Estraendone le radici positive si ottengono $2/\sqrt{5}$ e $1/\sqrt{5}$, pari a circa 0,894 e 0,447.
 
-Il metodo vale per ogni stato di due qubit, e richiede il solo determinante, senza le basi. Il prodotto $s_1s_2$ è massimo quando i due numeri sono uguali, e vale allora 1/2, che è pertanto anche il massimo valore assoluto del determinante.
+Per ogni stato puro normalizzato di due qubit si ricavano così i coefficienti di Schmidt dal solo modulo del determinante, senza calcolare le basi. Poiché la somma dei quadrati è fissata, il prodotto $s_1s_2$ raggiunge il massimo quando i due coefficienti coincidono. In tal caso ciascun quadrato vale 1/2 e anche il modulo del determinante vale 1/2.
 ```
 
-## Problema: Due spin che interagiscono {#scambio}
+## Problema: Interazione di scambio fra due spin {#scambio}
 
-L’energia di due spin vicini è $H = \frac{J}{4}(X \otimes X + Y \otimes Y + Z \otimes Z)$. Si trovino i livelli, si descriva l’evoluzione dello stato $\ket{01}$ e si dica per quale durata essa produca il massimo entanglement.
+Due spin sono accoppiati dall’hamiltoniana $H = \frac{J}{4}(X \otimes X + Y \otimes Y + Z \otimes Z)$ con costante di scambio positiva. Si determinino i livelli di energia e l’evoluzione dello stato iniziale $\ket{01}$, indicando gli istanti in cui l’entanglement è massimo.
 
 ```svolgimento
-Si calcoli l’effetto della somma dei tre prodotti sulla base. Su $\ket{00}$ e $\ket{11}$ i primi due termini si cancellano e il terzo dà 1. Su $\ket{01}$ il terzo dà $-1$, e i primi due, sommandosi, danno $2\ket{10}$. Se si indica con $F$ l’operatore che scambia i due qubit,
+Sugli stati $\ket{00}$ e $\ket{11}$ i primi due prodotti di matrici di Pauli danno contributi opposti e il terzo restituisce lo stato iniziale. Su $\ket{01}$ il terzo moltiplica lo stato per $-1$, mentre la somma dei primi due dà $2\ket{10}$. Scambiando gli indici si ottiene l’azione sul vettore 10. Se $F$ indica l’operatore che scambia i qubit, le quattro relazioni si riassumono nelle identità
 
 $$X \otimes X + Y \otimes Y + Z \otimes Z = 2F - I, \quad H = \frac{J}{4}\,(2F - I).$$
 
-Poiché $F^2 = I$, gli autovalori di $F$ sono 1 e $-1$. Al primo corrispondono gli stati che lo scambio lascia invariati, $\ket{00}$, $\ket{11}$ e $(\ket{01} + \ket{10})/\sqrt{2}$, con energia $J/4$; al secondo il solo stato $(\ket{01} - \ket{10})/\sqrt{2}$, con energia $-3J/4$. I livelli sono due, distanti $J$, e quello inferiore è occupato da uno stato con il massimo entanglement.
+Dalla relazione $F^2 = I$ segue che i soli autovalori possibili di $F$ sono 1 e $-1$. Una base ortonormale dell’autospazio simmetrico è costituita da $\ket{00}$, $\ket{11}$ e $(\ket{01} + \ket{10})/\sqrt{2}$, tutti con energia $J/4$. L’autospazio antisimmetrico è generato da $(\ket{01} - \ket{10})/\sqrt{2}$, con energia $-3J/4$. Per la scelta positiva della costante di scambio i due livelli distano $J$ e lo stato fondamentale è massimamente entangled.
 
-Per l’evoluzione si usa la formula delle matrici con quadrato uguale all’identità. A meno di una fase comune,
+Poiché il termine proporzionale all’identità contribuisce soltanto con una fase globale, dalla (5) della lezione 8 si ricava, a meno di tale fase,
 
 $$U(t) = e^{-iJtF/2\hbar} = \cos\frac{Jt}{2\hbar}\,I - i\,\sin\frac{Jt}{2\hbar}\,F.$$
 
-Partendo da $\ket{01}$ si trova $\cos\frac{Jt}{2\hbar}\ket{01} - i\sin\frac{Jt}{2\hbar}\ket{10}$. Dopo il tempo $\pi\hbar/J$ i due qubit si sono scambiati; dopo la metà di quel tempo le due ampiezze hanno lo stesso modulo, il determinante ha modulo 1/2 e l’entanglement è massimo. L’operazione si chiama radice dello scambio.
+Applicando l’operatore allo stato iniziale $\ket{01}$ si ottiene $\cos\frac{Jt}{2\hbar}\ket{01} - i\sin\frac{Jt}{2\hbar}\ket{10}$. Il tempo necessario per lo scambio dei due qubit è $\pi\hbar/J$. A metà di questo intervallo le ampiezze hanno lo stesso modulo e il modulo del determinante vale 1/2. L’entanglement è dunque massimo dopo metà del tempo di scambio e dopo ogni multiplo dispari di tale durata. La porta così ottenuta al primo massimo prende il nome di *radice quadrata dello scambio*, poiché due applicazioni successive realizzano lo scambio a meno di una fase globale.
 
-Daniel Loss e David DiVincenzo ne fecero nel 1998 la porta fondamentale di un calcolatore con gli spin di elettroni racchiusi in punti quantici, dove $J$ si regola abbassando la barriera fra due buche vicine. Nel 2005 un gruppo di Harvard eseguì la radice dello scambio in 180 picosecondi, un valore che corrisponde a $J = \pi\hbar/2t$, circa 5,7 microelettronvolt.
+Daniel Loss e David DiVincenzo proposero nel 1998 di utilizzare questa porta in un calcolatore basato sugli spin di elettroni confinati in punti quantici. In tale dispositivo si regola $J$ variando la barriera fra due buche di potenziale adiacenti. Nel 2005 Jason Petta e collaboratori realizzarono la radice quadrata dello scambio in 180 picosecondi. Nel modello a interazione costante questa durata corrisponde a $J = \pi\hbar/2t$, ossia a circa 5,7 microelettronvolt.
 ```
 
 ## Problema: Massima sovrapposizione con uno stato prodotto {#piu_vicino}
 
-Si dimostri che il massimo di $|\bra{\Psi}(\ket{\phi} \otimes \ket{\chi})|^2$, al variare degli stati prodotto, è il quadrato del più grande coefficiente di Schmidt. Si calcoli il valore per lo stato (8) e per la coppia $(\ket{00} + \ket{11})/\sqrt{2}$.
+Si dimostri che il massimo di $|\bra{\Psi}(\ket{\phi} \otimes \ket{\chi})|^2$ al variare dei due fattori normalizzati coincide con il quadrato del maggiore coefficiente di Schmidt. Si determini tale massimo per lo stato (8) e per lo stato di Bell $(\ket{00} + \ket{11})/\sqrt{2}$.
 
 ```svolgimento
-Si scriva $\ket{\Psi}$ nella forma (7), e si sviluppino i due fattori nelle basi corrispondenti, $\ket{\phi} = \sum_k a_k\ket{u_k}$ e $\ket{\chi} = \sum_k b_k\ket{w_k}$. Allora
+Si scriva $\ket{\Psi}$ nella forma (7) con i coefficienti in ordine non crescente e si sviluppino i due fattori nelle corrispondenti basi ortonormali, ponendo $\ket{\phi} = \sum_k a_k\ket{u_k}$ e $\ket{\chi} = \sum_k b_k\ket{w_k}$. Poiché alla sovrapposizione contribuiscono soltanto gli indici presenti nella decomposizione, si ha
 
 $$|\bra{\Psi}(\ket{\phi} \otimes \ket{\chi})| = \left|\sum_k s_ka_kb_k\right| \leq s_1\sum_k |a_k|\,|b_k| \leq s_1.$$
 
-La prima disuguaglianza sostituisce ogni $s_k$ con il più grande, la seconda è quella di Cauchy, applicata a due liste di lunghezza al più 1. L’uguaglianza si ha per $\ket{\phi} = \ket{u_1}$ e $\ket{\chi} = \ket{w_1}$.
+Nella prima disuguaglianza si è applicata la disuguaglianza triangolare e si è maggiorato ciascun $s_k$ con il maggiore dei coefficienti. La seconda segue dalla disuguaglianza di Cauchy e Schwarz, poiché le due successioni di moduli ristrette agli indici della somma hanno norma al più uno. Scegliendo $\ket{\phi} = \ket{u_1}$ e $\ket{\chi} = \ket{w_1}$ si raggiunge l’uguaglianza in entrambe le stime.
 
-Per lo stato (8) il massimo è 0,873. Il prodotto $\ket{00}$, che dalla (8) sembrerebbe una buona approssimazione, dà soltanto 1/3; quello ottimo si ottiene ruotando entrambi i qubit di 31,7 gradi. Per la coppia con ampiezze uguali il massimo è 1/2, e viene raggiunto da infiniti prodotti, perché i due coefficienti coincidono e ogni base può svolgere la funzione di quella di Schmidt.
+Per lo stato (8) il massimo del modulo al quadrato è circa 0,873. Il prodotto $\ket{00}$ dà 1/3, mentre il prodotto ottimo si ottiene orientando entrambi i fattori a 31,7° rispetto al primo vettore della base di calcolo. Per lo stato di Bell i due coefficienti coincidono e il massimo vale 1/2. Lo si raggiunge scegliendo come primo fattore un qualsiasi vettore unitario e come secondo il vettore le cui coordinate nella base di calcolo sono le coniugate di quelle del primo.
 
-Il risultato è il caso $q = 1$ del teorema di Eckart e Young. L’errore quadratico della migliore approssimazione è $1 - s_1^2$, la somma dei quadrati dei coefficienti trascurati, e dal punto di vista della misura è la probabilità che un apparecchio disposto a riconoscere quel prodotto risponda di no.
+Il legame con il teorema di Eckart e Young per $q = 1$ richiede di distinguere il primo termine della (7), che comprende il coefficiente di Schmidt, dal vettore prodotto normalizzato che ne specifica la direzione. La distanza al quadrato fra lo stato iniziale e il primo termine vale $1 - s_1^2$, ossia la somma dei quadrati dei coefficienti scartati. Lo stesso numero è la probabilità di ottenere l’esito negativo in una misura del proiettore sul prodotto normalizzato ottimo.
 ```

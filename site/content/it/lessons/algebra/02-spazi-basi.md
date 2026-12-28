@@ -1,102 +1,112 @@
 ---
 titolo: Spazi vettoriali e basi
-obiettivo: Definire la dimensione di uno spazio vettoriale e determinare come variano le coordinate di un vettore al cambiare della base.
+obiettivo: Dimostrare che tutte le basi di uno spazio vettoriale di dimensione finita hanno lo stesso numero di elementi e calcolare le coordinate di un vettore in basi diverse.
 simbolo: vettori
 fonti: H. Grassmann, Die lineale Ausdehnungslehre, 1844 | G. Peano, Calcolo geometrico secondo l’Ausdehnungslehre di H. Grassmann, 1888 | P. A. M. Dirac, A New Notation for Quantum Mechanics, 1939 | I. S. Reed, G. Solomon, Polynomial Codes over Certain Finite Fields, 1960 | A. Shamir, How to Share a Secret, 1979 | J.-L. Dorier, A General Outline of the Genesis of Vector Space Theory, 1995 | Lay, §§1.3, 1.7, 4.1, 4.3–4.7 | Zee, pp. 29–31 | Mermin, app. A
 ---
-Nella teoria lineare delle vibrazioni di una corda, la somma di due soluzioni dell’equazione del moto descrive a sua volta un moto possibile. La stessa proprietà di sovrapposizione ricorre nello studio di numerose equazioni differenziali e, in particolare, dell’equazione di Schrödinger. Una formulazione astratta della struttura algebrica comune a questi problemi risale all’opera di Hermann Grassmann del 1844, nella quale la dimensione dello spazio era arbitraria. Rielaborando il lavoro di Grassmann nel 1888, Giuseppe Peano enunciò gli assiomi degli spazi vettoriali in una forma prossima a quella attuale, entrata nell’uso corrente fra il 1920 e il 1930.
+Un’oscillazione sinusoidale si può descrivere combinando un seno e un coseno oppure due esponenziali complessi. Le formule di Euler consentono di passare dai coefficienti della prima rappresentazione a quelli della seconda e viceversa, lasciando invariato il moto descritto.
 
-La lezione presenta la definizione, dimostra che ogni spazio di questo tipo ha una dimensione determinata e studia il cambiamento di base, l’operazione della quale le lezioni seguenti si serviranno per ricondurre un problema difficile a uno di soluzione nota.
+Nello studio dei moti di una corda vibrante e delle soluzioni dell’equazione di Schrödinger si incontrano esempi della stessa struttura algebrica, lo spazio vettoriale. Riprendendo il calcolo con grandezze geometriche in dimensione arbitraria introdotto da Hermann Grassmann nel 1844, Giuseppe Peano formulò nel 1888 gli assiomi degli spazi vettoriali in una forma prossima a quella attuale.
 
-## La sovrapposizione {#sovrapposizione}
+## La sovrapposizione delle soluzioni di un’equazione lineare omogenea {#sovrapposizione}
 
-Si consideri l’equazione di un oscillatore di pulsazione $\omega$,
+Si consideri un oscillatore armonico di pulsazione $\omega$ positiva, la cui posizione rispetto al punto di equilibrio soddisfa l’equazione
 
 $$\frac{d^2u}{dt^2} = -\omega^2 u.$$
 
-Se $u$ e $w$ la soddisfano, anche $u + w$ la soddisfa, perché la derivata di una somma è la somma delle derivate, e lo stesso vale per ogni multiplo $cu$. Le equazioni con questa proprietà si dicono **lineari e omogenee**. L’insieme delle soluzioni è chiuso rispetto a due operazioni, la somma e la moltiplicazione per un numero, e per descriverlo basta conoscere poche soluzioni dalle quali ricavare le altre: nel caso della (1) sono sufficienti $\cos\omega t$ e $\sin\omega t$, come verrà dimostrato fra poco.
+Se $u$ e $w$ soddisfano la (1), anche $u + w$ la soddisfa, poiché la derivata seconda della somma è la somma delle derivate seconde. Per la stessa ragione, ogni multiplo $cu$ di una soluzione soddisfa l’equazione. Questa proprietà di sovrapposizione vale per tutte le equazioni **lineari e omogenee**, nelle quali si uguaglia a zero un’espressione lineare nella funzione incognita e nelle sue derivate.
 
-Per un’equazione che contenga $u^2$ il ragionamento fallisce, poiché $(u + w)^2$ differisce da $u^2 + w^2$. La linearità è quindi una proprietà particolare, che la meccanica classica possiede solo per piccole oscillazioni o per forze di forma speciale. L’equazione di Schrödinger è lineare senza eccezioni conosciute, e da ciò dipende la possibilità di sovrapporre gli stati.
+Nel caso della (1), tutte le soluzioni si ottengono sommando opportuni multipli delle due funzioni $\cos\omega t$ e $\sin\omega t$. Per dimostrarlo si userà il fatto che la posizione e la velocità iniziali determinano univocamente il moto.
 
-## Gli assiomi di spazio vettoriale {#definizione}
+La presenza di un termine proporzionale a $u^2$ impedisce in generale di applicare lo stesso ragionamento, perché nello sviluppo di $(u + w)^2$ compare un termine misto assente in $u^2 + w^2$. Per molti sistemi meccanici l’equazione lineare si ottiene per approssimazione, limitandosi a piccoli spostamenti da una posizione di equilibrio stabile. Nell’equazione di Schrödinger, a parità di hamiltoniana, la linearità rispetto alla funzione d’onda appartiene alla formulazione stessa della legge di evoluzione.
 
-Uno **spazio vettoriale** è un insieme $V$ di elementi, chiamati **vettori**, per i quali sono definite la somma di due elementi e la moltiplicazione per un numero, con risultati che appartengono ancora a $V$. La somma deve essere commutativa e associativa, deve esistere un vettore nullo e ogni vettore deve avere un opposto. La moltiplicazione deve soddisfare le uguaglianze
+## Operazioni e assiomi di uno spazio vettoriale {#definizione}
+
+Uno **spazio vettoriale** è un insieme $V$ i cui elementi, detti **vettori**, si possono sommare fra loro e moltiplicare per numeri, detti **scalari**. I risultati di entrambe le operazioni appartengono ancora a $V$. L’addizione è associativa e commutativa, ha come elemento neutro il vettore nullo e ammette per ogni vettore un opposto. Per il prodotto di uno scalare per un vettore si richiedono le proprietà
 
 $$c(\mathbf{u} + \mathbf{w}) = c\mathbf{u} + c\mathbf{w}, \quad (c + d)\mathbf{u} = c\mathbf{u} + d\mathbf{u}, \quad (cd)\mathbf{u} = c(d\mathbf{u}), \quad 1\mathbf{u} = \mathbf{u}.$$
 
-I numeri per i quali si moltiplica, detti **scalari**, sono in questo libro i numeri complessi, salvo diversa indicazione. La definizione non precisa quale sia la natura degli elementi, e per questa ragione ogni conseguenza ricavata dalle sole condizioni enunciate vale in tutti i casi che le soddisfano, i principali dei quali sono i seguenti.
+Gli scalari si scelgono in un campo, cioè in un insieme numerico in cui, oltre alla somma, alla sottrazione e al prodotto, è definita la divisione per ogni elemento diverso da zero secondo le consuete regole algebriche. Salvo diversa indicazione, si userà il campo dei numeri complessi. Gli esempi seguenti differiscono per la natura dei vettori e per il modo in cui si eseguono le operazioni.
 
-- Le liste di $n$ numeri complessi, sommate componente per componente. Lo spazio si indica con $\mathbb{C}^n$, e i suoi elementi si scrivono come colonne.
-- Le funzioni a valori complessi definite su uno stesso insieme, con la somma e il prodotto calcolati punto per punto. Una lista di $n$ numeri è una funzione definita sugli interi da 1 a $n$.
-- I polinomi di grado non superiore a un intero fissato.
-- Le soluzioni di un’equazione lineare e omogenea.
+- Le colonne di $n$ numeri complessi formano lo spazio $\mathbb{C}^n$. La somma e la moltiplicazione per uno scalare si eseguono componente per componente.
+- Per le funzioni a valori complessi definite su uno stesso insieme, le due operazioni si eseguono punto per punto. Una colonna di $n$ componenti si può interpretare come una funzione definita sugli interi da 1 a $n$.
+- I polinomi di grado non superiore a un intero fissato, compreso il polinomio nullo, formano uno spazio perché nessuna delle due operazioni aumenta il grado oltre il limite assegnato.
+- Le soluzioni di un’equazione lineare omogenea formano uno spazio per la proprietà di sovrapposizione.
 
-Un insieme che non soddisfa la definizione è quello delle distribuzioni di probabilità su $n$ risultati, le quali, pur essendo liste di $n$ numeri, non formano uno spazio vettoriale, giacché la somma di due distribuzioni ha per totale 2 e l’opposto di una distribuzione ha componenti negative. Esse occupano una parte limitata di uno spazio, entro la quale sono permesse soltanto le medie pesate. Gli stati quantistici hanno invece l’intero spazio a disposizione, con la sola condizione che la somma dei quadrati dei moduli sia 1.
+Le distribuzioni di probabilità su $n$ esiti si rappresentano con colonne di $n$ numeri reali. Se si sommano due di queste colonne, le componenti della colonna risultante hanno somma 2 e viene meno la normalizzazione. Una media ponderata con pesi non negativi di somma 1 conserva invece sia la non negatività sia la normalizzazione.
 
-Seguendo la notazione introdotta da Paul Dirac nel 1939, un vettore di stato si scrive $\ket{\psi}$, dove il segno racchiuso nel simbolo è soltanto un nome. Le lezioni di Algebra useranno il carattere grassetto per i vettori qualsiasi e il simbolo di Dirac per gli stati.
+Anche per gli stati quantistici occorre distinguere lo spazio vettoriale dall’insieme dei vettori normalizzati. La somma di due vettori di stato appartiene allo spazio e, se è diversa da zero, si può normalizzare moltiplicandola per un fattore che renda uguale a 1 la somma dei quadrati dei moduli delle ampiezze.
 
-## Combinazioni lineari e indipendenza {#indipendenza}
+Il simbolo $\ket{\psi}$, introdotto da Paul Dirac nel 1939, designa un vettore. Nelle lezioni di Algebra si userà di norma il grassetto per i vettori e si ricorrerà alla notazione di Dirac soprattutto nello studio degli stati e dei prodotti scalari.
 
-Dati i vettori $\mathbf{b}_1, \ldots, \mathbf{b}_m$, ogni espressione della forma
+## Combinazioni lineari, indipendenza e basi {#indipendenza}
+
+Scelti nello spazio i vettori $\mathbf{b}_1, \ldots, \mathbf{b}_m$ e assegnato a ciascuno un coefficiente scalare, si ottiene un’espressione della forma
 
 $$c_1\mathbf{b}_1 + c_2\mathbf{b}_2 + \cdots + c_m\mathbf{b}_m$$
 
-è una loro **combinazione lineare**. I vettori **generano** lo spazio se ogni elemento si può scrivere in questo modo. Sono **linearmente indipendenti** se la combinazione è nulla soltanto quando tutti i coefficienti lo sono; in caso contrario uno almeno di essi si ricava dagli altri, ed è superfluo ai fini della generazione.
+che si chiama **combinazione lineare** dei vettori assegnati. Si dice che quei vettori **generano** lo spazio se, al variare dei coefficienti, la (3) descrive ogni suo elemento. I vettori sono **linearmente indipendenti** se la (3) dà il vettore nullo soltanto quando tutti i coefficienti sono nulli. In caso contrario si può isolare un vettore con coefficiente diverso da zero ed esprimerlo come combinazione degli altri.
 
-Un insieme indipendente che genera lo spazio si chiama **base**. In una base la scrittura (3) è unica: se un vettore avesse due espressioni con coefficienti diversi, la loro differenza sarebbe una combinazione nulla con qualche coefficiente diverso da zero. I coefficienti si dicono **coordinate** del vettore in quella base.
+Una famiglia ordinata di vettori linearmente indipendenti che generano lo spazio si chiama **base**. Ogni vettore ammette allora una sola rappresentazione nella forma (3). Se ne ammettesse due, sottraendole si otterrebbe il vettore nullo con almeno un coefficiente diverso da zero, in contraddizione con l’indipendenza. I coefficienti della rappresentazione sono le **coordinate** del vettore nella base scelta.
 
-Le due soluzioni $\cos\omega t$ e $\sin\omega t$ sono una base per lo spazio delle soluzioni della (1). Sono indipendenti, perché se $a\cos\omega t + b\sin\omega t$ è sempre nulla, ponendo $t = 0$ si trova $a = 0$, e ponendo $t = \pi/2\omega$ si trova $b = 0$. Generano lo spazio, perché una soluzione è determinata dai valori iniziali $u(0)$ e $u'(0)$, e la combinazione con $a = u(0)$ e $b = u'(0)/\omega$ ha gli stessi valori iniziali. Un’altra base è formata da $e^{i\omega t}$ ed $e^{-i\omega t}$, e le due sono legate dalle formule di Euler.
+Per l’oscillatore armonico, le soluzioni $\cos\omega t$ e $\sin\omega t$ sono indipendenti. Infatti, se $a\cos\omega t + b\sin\omega t$ si annulla a ogni istante, ponendo $t = 0$ si trova $a = 0$ e, dopo un quarto di periodo, per $t = \pi/2\omega$, si trova $b = 0$.
 
-## La dimensione {#dimensione}
+Per verificare che le due funzioni generino lo spazio, si consideri una soluzione con posizione iniziale $u(0)$ e velocità iniziale $u'(0)$. La combinazione di coseno e seno con coefficienti $a = u(0)$ e $b = u'(0)/\omega$ soddisfa le stesse condizioni iniziali e dunque, per il teorema di unicità, coincide con la soluzione assegnata. Poiché le formule di Euler esprimono il seno e il coseno in funzione di $e^{i\omega t}$ ed $e^{-i\omega t}$ e viceversa, anche i due esponenziali formano una base dello spazio complesso delle soluzioni.
 
-Il primo teorema della teoria afferma che il numero dei vettori di una base dipende soltanto dallo spazio.
+## Il teorema di sostituzione e la dimensione dello spazio {#dimensione}
 
-**Teorema.** Se uno spazio è generato da $m$ vettori, ogni insieme di vettori indipendenti ne contiene al più $m$.
+Le due basi ottenute per l’oscillatore hanno lo stesso numero di elementi. Per stabilire se questo numero dipenda dalla scelta della base in uno spazio generato da un numero finito di vettori, conviene confrontare una famiglia indipendente con un sistema di generatori.
 
-Siano $\mathbf{g}_1, \ldots, \mathbf{g}_m$ i generatori e $\mathbf{w}_1, \mathbf{w}_2, \ldots$ i vettori indipendenti. Poiché i primi generano lo spazio, $\mathbf{w}_1$ è una loro combinazione, e almeno un coefficiente è diverso da zero; il generatore corrispondente, dopo avere eventualmente cambiato la numerazione $\mathbf{g}_1$, si ricava allora da $\mathbf{w}_1$ e dai rimanenti. L’insieme
+**Teorema.** Se $m$ vettori generano uno spazio, ogni famiglia di vettori linearmente indipendenti di quello spazio contiene al più $m$ elementi.
+
+Siano $\mathbf{g}_1, \ldots, \mathbf{g}_m$ i generatori e $\mathbf{w}_1, \mathbf{w}_2, \ldots$ i vettori indipendenti. Il vettore $\mathbf{w}_1$ è diverso da zero e, scrivendolo come combinazione dei generatori, si trova almeno un coefficiente non nullo. Si riordinino i generatori in modo che questo coefficiente sia quello di $\mathbf{g}_1$. Dividendo per tale coefficiente si esprime il primo generatore in funzione di $\mathbf{w}_1$ e degli altri generatori. La famiglia
 
 $$\mathbf{w}_1, \mathbf{g}_2, \ldots, \mathbf{g}_m$$
 
-genera ancora lo spazio. Si ripeta il passaggio con $\mathbf{w}_2$, scrivendolo mediante i vettori della (4). Almeno uno dei coefficienti relativi ai $\mathbf{g}$ deve essere diverso da zero, perché altrimenti $\mathbf{w}_2$ sarebbe multiplo di $\mathbf{w}_1$, e si può sostituire un altro generatore. Ogni passaggio introduce uno dei $\mathbf{w}$ ed elimina uno dei $\mathbf{g}$. Dopo $m$ passaggi i generatori sono esauriti, i vettori $\mathbf{w}_1, \ldots, \mathbf{w}_m$ generano da soli lo spazio, e un ulteriore vettore indipendente non può esistere.
+genera dunque lo stesso spazio. Si esprima ora $\mathbf{w}_2$ mediante la (4). Almeno uno dei coefficienti dei vettori $\mathbf{g}$ rimasti deve essere diverso da zero, altrimenti $\mathbf{w}_2$ sarebbe multiplo di $\mathbf{w}_1$. Si può quindi ripetere la sostituzione.
 
-Se due basi hanno $m$ e $n$ elementi, applicando il teorema nei due sensi si ottiene $m \leq n$ e $n \leq m$. Il numero comune si chiama **dimensione**. Lo spazio $\mathbb{C}^n$ ha dimensione $n$, quello delle soluzioni della (1) ha dimensione 2, i polinomi di grado minore o uguale a $d$ formano uno spazio di dimensione $d + 1$.
+A ogni passo, l’indipendenza dei vettori $\mathbf{w}$ assicura che il nuovo vettore non sia una combinazione dei soli vettori già introdotti. Si può perciò eliminare uno dei generatori $\mathbf{g}$ ancora presenti. Se si arriva a compiere $m$ sostituzioni, i vettori $\mathbf{w}_1, \ldots, \mathbf{w}_m$ generano l’intero spazio e ogni ulteriore vettore è una loro combinazione lineare.
+
+Siano ora $m$ e $n$ i numeri di elementi di due basi. Usando ciascuna base prima come famiglia indipendente e poi come sistema di generatori, si ricavano le disuguaglianze $m \leq n$ e $n \leq m$. Il numero comune alle due basi si chiama **dimensione** dello spazio.
+
+Le colonne con un solo 1 e zeri nelle altre posizioni costituiscono la base canonica di $\mathbb{C}^n$, che ha dunque dimensione $n$. Lo spazio delle soluzioni della (1) ha dimensione 2. Per i polinomi di grado al più $d$, le potenze consecutive della variabile a partire dalla costante 1 formano una base di $d + 1$ elementi.
 
 ```figura nome=dimensione
-Le combinazioni lineari di uno, due e tre vettori indipendenti generano rispettivamente una retta, un piano e l’intero spazio tridimensionale.
+Il vettore in ambra è una combinazione dei vettori azzurri. Il secondo vettore, esterno alla retta generata dal primo, permette di raggiungere tutti i punti di un piano. Aggiungendo un terzo vettore esterno al piano si genera lo spazio tridimensionale.
 ```
 
-Le funzioni definite su un intervallo formano uno spazio che contiene insiemi indipendenti con un numero illimitato di elementi, come le potenze $1, x, x^2, \ldots$, e nessuna base finita. Gli spazi di questo genere richiedono una nozione di convergenza, e saranno trattati nella lezione 6; per un registro di $n$ qubit la dimensione è $2^n$, sempre finita.
+Nello spazio delle funzioni definite su un intervallo di lunghezza positiva, le potenze $1, x, x^2, \ldots$ formano una famiglia indipendente, perché un polinomio nullo su tutto l’intervallo ha tutti i coefficienti nulli. Il teorema esclude quindi l’esistenza di una base finita. Per estendere il calcolo delle combinazioni lineari alle serie di funzioni occorre precisare in quale senso le somme parziali convergano, come si farà nella lezione 6. Per un registro di $n$ qubit lo spazio degli stati ha invece dimensione finita, pari a $2^n$.
 
-## Il cambiamento di base {#cambio}
+## Le coordinate di un vettore e il cambiamento di base {#cambio}
 
-Un vettore è indipendente dalla base scelta per descriverlo, mentre le sue coordinate ne dipendono. Siano $\mathbf{b}_1, \ldots, \mathbf{b}_n$ una base di $\mathbb{C}^n$ e $B$ la matrice che ha questi vettori per colonne. Se $\mathbf{c}$ è la lista delle coordinate di $\mathbf{v}$ nella nuova base, la (3) si legge
+Si scelga una base $\mathbf{b}_1, \ldots, \mathbf{b}_n$ di $\mathbb{C}^n$ e si indichi con $B$ la matrice che ha per colonne le coordinate di questi vettori nella base canonica. Se $\mathbf{c}$ è la colonna delle coordinate di $\mathbf{v}$ nella base scelta, il prodotto della matrice per la colonna esegue la combinazione lineare (3). Le due trasformazioni di coordinate si scrivono quindi
 
 $$\mathbf{v} = B\mathbf{c}, \quad \mathbf{c} = B^{-1}\mathbf{v}.$$
 
-La matrice $B$ è invertibile, perché ogni vettore ha coordinate e queste sono uniche. Passare da una descrizione all’altra equivale dunque a moltiplicare per una matrice o per la sua inversa. Nel piano, per esempio, il vettore $\mathbf{v} = (4, 5)$ ha coordinate 1 e 2 nella base formata da $(2, 1)$ e $(1, 2)$, come si controlla sommando il primo vettore e il doppio del secondo.
+A ogni vettore corrisponde una sola colonna di coordinate, perciò la matrice $B$ è invertibile e la sua inversa trasforma le coordinate canoniche in quelle relative alla base scelta. Nel piano, per esempio, il vettore $\mathbf{v} = (4, 5)$ ha coordinate 1 e 2 nella base formata da $(2, 1)$ e $(1, 2)$, perché si ottiene sommando al primo vettore il doppio del secondo.
 
 ```figura nome=coordinate
-Nel passaggio dalla base canonica alla base obliqua cambiano le coordinate del vettore. Le linee sottili individuano i punti in cui una delle coordinate è intera.
+Le linee sottili uniscono i punti che hanno una coordinata intera in comune. Nel passaggio dalla base canonica alla base obliqua cambiano le direzioni del reticolo, mentre il vettore in ambra conserva entrambi gli estremi.
 ```
 
-Per un qubit la base abituale è quella dei due stati $\ket{0}$ e $\ket{1}$ che la misura distingue. Un’altra è formata dagli stati
+Per un qubit, gli stati $\ket{0}$ e $\ket{1}$ costituiscono la base computazionale. Un’altra base è formata dagli stati
 
 $$\ket{+} = \frac{\ket{0} + \ket{1}}{\sqrt{2}}, \quad \ket{-} = \frac{\ket{0} - \ket{1}}{\sqrt{2}},$$
 
-e la matrice che ha per colonne le loro componenti è quella della porta H, uguale alla propria inversa. Lo stato con ampiezze $3/5$ e $4/5$ ha pertanto, nella nuova base, le coordinate
+le cui coordinate nella base computazionale sono le colonne della matrice di Hadamard. Poiché questa matrice coincide con la propria inversa, la si può usare in entrambi i versi del cambiamento di base. Per uno stato di ampiezze $3/5$ e $4/5$ nella base computazionale si ottengono, nella base degli stati più e meno, le coordinate
 
 $$\frac{1}{\sqrt{2}}\left(\frac{3}{5} + \frac{4}{5}\right) = \frac{7}{5\sqrt{2}}, \quad \frac{1}{\sqrt{2}}\left(\frac{3}{5} - \frac{4}{5}\right) = -\frac{1}{5\sqrt{2}}.$$
 
-La misura legge sempre nella base $\ket{0}$, $\ket{1}$. Applicando prima la porta H si leggono le coordinate nell’altra, con probabilità uguali ai quadrati dei moduli, cioè $49/50$ e $1/50$.
+Il cambiamento di coordinate descritto dalla (7) lascia invariato lo stato. Nel circuito, invece, l’applicazione della porta H modifica lo stato in modo che le sue nuove ampiezze nella base $\ket{0}$, $\ket{1}$ coincidano con le coordinate appena calcolate. Misurare in questa base dopo la porta H equivale dunque a misurare lo stato iniziale nella base degli stati più e meno. I quadrati dei moduli nella (7) danno le probabilità $49/50$ e $1/50$.
 
 ```esempio vista=amplitudes
-// Legge le coordinate di uno stato in una base diversa da quella ordinaria.
+// Il circuito calcola le probabilità di una misura nella base degli stati più e meno.
 
-// Il qubit parte dallo stato 0.
+// Il qubit q si trova inizialmente nello stato zero.
 qubit q;
-// Prepara lo stato con ampiezze 3/5 e 4/5.
+// La rotazione prepara le ampiezze reali 3/5 e 4/5 nella base computazionale.
 ry(2 * arccos(3/5)) q;
-// Porta le coordinate nella base degli stati + e − al posto di quelle ordinarie.
+// La porta H trasforma le ampiezze secondo la stessa matrice che interviene nel cambio di base.
 h q;
 ```
 ```uscita
@@ -104,80 +114,88 @@ h q;
 1 1/50
 ```
 
-Lo stato è quasi certo in una base e incerto nell’altra, dal che si deduce che la dispersione dei risultati non è una proprietà del solo vettore, e riguarda il rapporto fra il vettore e la base nella quale si esegue la misura.
+Dopo l’esecuzione, selezionando la vista Ampiezze si possono leggere entrambe le probabilità calcolate dal simulatore, mentre una singola misura restituisce un solo bit. Ripetendo la preparazione e la misura, la frequenza dello 0 tende al 98% se si applica H prima di misurare e al 36% se si misura direttamente lo stato preparato dalla rotazione.
 
-## Criteri di scelta della base {#adatta}
+## I valori di un polinomio come coordinate nella base di Lagrange {#adatta}
 
-Dalla scelta della base può dipendere la difficoltà di un calcolo. Un polinomio di secondo grado $q(x) = a_0 + a_1x + a_2x^2$ è descritto dai tre coefficienti, che sono le sue coordinate nella base $1, x, x^2$, ma è determinato altrettanto bene dai valori che assume in tre punti distinti $x_1$, $x_2$ e $x_3$. Per ciascun punto si costruisca infatti il polinomio che vale 1 in quel punto e 0 negli altri due; per il primo è
+Per un polinomio di grado al più due, scritto nella forma $q(x) = a_0 + a_1x + a_2x^2$, i coefficienti sono le coordinate nella base $1, x, x^2$. Per costruire una base in cui le coordinate siano invece i valori assunti dal polinomio in tre punti distinti $x_1$, $x_2$ e $x_3$, si associa a ciascun punto un polinomio che vale 1 in quel punto e 0 negli altri due. Per il primo si ottiene
 
 $$\ell_1(x) = \frac{(x - x_2)(x - x_3)}{(x_1 - x_2)(x_1 - x_3)},$$
 
-e gli altri si ottengono scambiando gli indici. I tre polinomi sono indipendenti, perché calcolando una loro combinazione nulla in $x_1$ si trova che il primo coefficiente è zero, e così per gli altri; essendo tre in uno spazio di dimensione tre, formano una base. In essa le coordinate di $q$ sono i valori $q(x_1)$, $q(x_2)$ e $q(x_3)$.
+dove i due fattori al numeratore assicurano gli zeri prescritti e il denominatore fissa il valore nel primo punto. Gli altri due polinomi si ottengono permutando gli indici. Se una combinazione dei tre polinomi è identicamente nulla, valutandola in $x_1$ si trova che il primo coefficiente è zero. La valutazione negli altri due punti mostra che anche i coefficienti rimanenti sono nulli.
+
+I tre polinomi sono dunque indipendenti e formano una base dello spazio di dimensione tre. La stessa valutazione, applicata allo sviluppo di $q$ nella **base di Lagrange**, mostra che le coordinate sono proprio $q(x_1)$, $q(x_2)$ e $q(x_3)$.
 
 ```figura nome=punti
-La parabola si ottiene sommando i tre polinomi della (8), ciascuno moltiplicato per il valore prescritto nel rispettivo punto di interpolazione.
+Nei punti di ascissa 1, 2 e 3 sono prescritti i valori 2, 3 e 1,5. Ciascuna curva parziale passa per uno dei tre punti assegnati e si annulla alle altre due ascisse. La somma delle tre curve dà la parabola interpolante.
 ```
 
-Ciascuna descrizione è conveniente per operazioni diverse. Moltiplicare due polinomi dati mediante i coefficienti richiede tutti i prodotti fra un coefficiente del primo e uno del secondo, circa $d^2$ operazioni per polinomi di grado $d$, mentre, se sono dati i valori negli stessi punti, basta moltiplicare i valori corrispondenti. La lezione 4 mostrerà che, con una scelta opportuna dei punti, anche il passaggio da una base all’altra è rapido.
+Per moltiplicare due polinomi a partire dai coefficienti, l’applicazione diretta della proprietà distributiva richiede circa $d^2$ prodotti se entrambi i polinomi hanno grado $d$. Se invece si conoscono i valori, basta moltiplicare fra loro quelli corrispondenti alla stessa ascissa. Occorre però disporre di un numero di punti distinti superiore al grado del prodotto, che può essere doppio rispetto a quello dei fattori. Per due polinomi di secondo grado servono quindi, in generale, cinque punti. La lezione 4 mostra come la scelta delle radici dell’unità consenta di passare rapidamente dai coefficienti ai valori e viceversa.
 
-## Rappresentazione dei polinomi e codici di Reed–Solomon {#classico}
+## L’interpolazione nei codici di Reed–Solomon e nella condivisione di un segreto {#classico}
 
-L’equivalenza fra coefficienti e valori ha due applicazioni che appartengono all’informatica classica. Nel 1960 Irving Reed e Gustave Solomon proposero di trasmettere un messaggio di $k$ simboli come i valori, in $n$ punti, del polinomio che ha quei simboli per coefficienti. Poiché $k$ valori qualsiasi determinano il polinomio, il messaggio si ricostruisce anche se ne vanno perduti $n - k$, proprietà sulla quale si fondano i codici che proteggono i dischi ottici e i codici a barre bidimensionali. Nel 1979 Adi Shamir usò la stessa proprietà per dividere un segreto fra $n$ persone in modo che $k$ di esse, comunque scelte, possano ricostruirlo e $k - 1$ non ne ricavino alcuna informazione. In entrambi i casi i numeri complessi sono sostituiti dai resti della divisione per un numero primo, che si possono sommare, moltiplicare e dividere con le stesse regole, e i teoremi di questa lezione restano validi senza modifiche.
+Nel 1960 Irving Reed e Gustave Solomon proposero di usare i simboli di un messaggio di lunghezza $k$ come coefficienti di un polinomio e di trasmetterne i valori in $n$ punti distinti. I simboli appartengono a un campo finito, per esempio quello dei resti modulo un numero primo, nel quale si possono eseguire le divisioni della (8). Poiché $k$ valori in punti distinti determinano il polinomio, si possono recuperare fino a $n - k$ simboli mancanti quando se ne conoscono le posizioni.
 
-La dimensione dello spazio degli stati consente di confrontare le risorse necessarie per descrivere sistemi classici e quantistici. Per specificare la distribuzione di $n$ bit probabilistici indipendenti bastano $n$ numeri, mentre per $n$ bit con correlazioni arbitrarie occorrono $2^n - 1$ parametri reali. Anche per i qubit la dimensione dello spazio cresce come $2^n$, con una differenza essenziale per il calcolo delle probabilità. Le probabilità classiche sono non negative, mentre le ampiezze complesse possono sommarsi fino ad annullarsi.
+Nel 1979 Adi Shamir applicò l’interpolazione alla condivisione di un segreto fra $n$ persone. Si pone il segreto uguale al termine noto del polinomio e si scelgono ascisse distinte e diverse da zero. Ogni persona riceve una quota formata da una delle ascisse e dal valore del polinomio in quel punto. Per fissare a $k$ il numero minimo di quote necessarie alla ricostruzione si scelgono i $k - 1$ coefficienti delle potenze positive in modo indipendente e uniforme nel campo. L’ultimo problema illustra perché le quote di un numero di persone inferiore alla soglia lascino inalterate le probabilità assegnate inizialmente ai possibili segreti.
 
-## Problema: Dipendenza lineare e scelta del campo {#tre_vettori}
+Anche per un registro di bit il numero delle coordinate dipende dallo spazio nel quale si rappresentano i dati. Per descrivere la distribuzione di $n$ bit indipendenti bastano $n$ probabilità, una per bit. Se invece $n$ bit possono avere correlazioni arbitrarie, per assegnare la probabilità di ogni stringa occorrono $2^n - 1$ parametri reali indipendenti, tenuto conto della normalizzazione. Nel registro quantistico lo spazio ha dimensione complessa $2^n$. In una nuova base le coordinate sono somme di ampiezze che, a seconda delle fasi, possono anche annullarsi.
 
-Si dica se i vettori $(1, 1, 0)$, $(0, 1, 1)$ e $(1, 0, 1)$ formino una base dello spazio a tre dimensioni, e si trovino le coordinate di $(1, 0, 0)$. Si ripeta l’esame supponendo che le componenti siano bit e che la somma sia quella modulo 2, nella quale $1 + 1 = 0$.
+## Problema: L’indipendenza lineare sui reali e sul campo di due elementi {#tre_vettori}
+
+Si stabilisca se i vettori $(1, 1, 0)$, $(0, 1, 1)$ e $(1, 0, 1)$ formino una base dello spazio reale a tre dimensioni e se si possa rappresentare $(1, 0, 0)$ come loro combinazione lineare. Si ripeta il calcolo sul campo di due elementi, nel quale la somma si esegue modulo 2 e quindi $1 + 1 = 0$.
 
 ```svolgimento
-Una combinazione con coefficienti $a$, $b$ e $c$ ha componenti $a + c$, $a + b$ e $b + c$. Perché sia nulla deve essere $c = -a$, $b = -a$ e $b + c = -2a = 0$. Con i numeri reali o complessi ne segue $a = 0$, e quindi anche $b = c = 0$: i vettori sono indipendenti, ed essendo tre formano una base.
+La combinazione lineare dei tre vettori con coefficienti $a$, $b$ e $c$ ha componenti $a + c$, $a + b$ e $b + c$. Annullando le prime due si ottengono le relazioni $c = -a$ e $b = -a$, che riducono la terza condizione a $b + c = -2a = 0$. Nel campo reale segue $a = 0$, quindi anche $b = c = 0$. I tre vettori sono linearmente indipendenti e formano una base perché la dimensione dello spazio è tre.
 
-Le coordinate di $(1, 0, 0)$ soddisfano
+Per determinare le coordinate di $(1, 0, 0)$ in questa base si risolve il sistema
 
 $$a + c = 1, \quad a + b = 0, \quad b + c = 0.$$
 
-Dalle ultime due si ha $a = c = -b$, e dalla prima $a = 1/2$. Le coordinate sono $1/2$, $-1/2$ e $1/2$.
+Le ultime due equazioni danno $a = c = -b$ e dalla prima si ricava $a = 1/2$. Nell’ordine assegnato ai vettori, le coordinate sono dunque $1/2$, $-1/2$ e $1/2$.
 
-Modulo 2 la condizione $-2a = 0$ è sempre soddisfatta, perché $2a = a + a = 0$. La combinazione con $a = b = c = 1$ è nulla, come si vede direttamente: in ogni posizione compaiono due 1, la cui somma è zero. I tre vettori sono dipendenti e generano uno spazio di dimensione 2, che contiene le quattro stringhe con un numero pari di 1. Il vettore $(1, 0, 0)$ ne resta escluso, e non ha coordinate.
+Nel campo di due elementi la condizione $-2a = 0$ è soddisfatta per ogni valore del coefficiente, poiché $2a = a + a = 0$. In particolare, la scelta $a = b = c = 1$ dà il vettore nullo, dato che in ciascuna posizione si sommano due unità. I primi due vettori sono indipendenti e il terzo è la loro somma.
 
-L’indipendenza dipende quindi anche dall’insieme degli scalari, circostanza della quale si serve il controllo di parità dei codici correttori, trattati nel modulo 7, che si fonda su sottospazi di questo tipo.
+Il sottospazio generato ha dunque dimensione due e contiene quattro elementi. Ciascun generatore contiene due 1 e ogni somma di generatori ne contiene un numero pari, perché due 1 nella stessa posizione si cancellano. Si ottengono così tutte e sole le quattro stringhe di parità pari. Il vettore $(1, 0, 0)$ ha parità dispari e resta escluso dal sottospazio.
+
+Lo stesso vincolo di parità si incontra nei codici correttori del modulo 7. Un errore che inverta un solo bit trasforma una stringa del sottospazio in una stringa esterna, riconoscibile dal valore della parità.
 ```
 
-## Problema: Una formula per i numeri di Fibonacci {#fibonacci}
+## Problema: Le progressioni geometriche e la successione di Fibonacci {#fibonacci}
 
-Le successioni che soddisfano $s_{n+2} = s_{n+1} + s_n$ formano uno spazio vettoriale. Se ne determini la dimensione, si trovi una base composta di progressioni geometriche e se ne ricavi una formula per la successione $0, 1, 1, 2, 3, 5, 8, \ldots$
+Si determini la dimensione dello spazio delle successioni che soddisfano la relazione $s_{n+2} = s_{n+1} + s_n$ e se ne costruisca una base di progressioni geometriche. Si usi questa base per esprimere il termine generale della successione di Fibonacci $0, 1, 1, 2, 3, 5, 8, \ldots$.
 
 ```svolgimento
-La relazione è lineare e omogenea, sicché somme e multipli di successioni che la soddisfano la soddisfano a loro volta. Una successione è determinata dai primi due termini, che si possono assegnare liberamente. Le due successioni che cominciano con $1, 0$ e con $0, 1$ sono indipendenti e generano tutte le altre: la dimensione è 2.
+Poiché la relazione è lineare e omogenea, la somma di due soluzioni e ogni multiplo di una soluzione appartengono ancora allo spazio. I primi due termini si possono assegnare liberamente e determinano tutti i successivi. Le successioni che cominciano rispettivamente con $1, 0$ e con $0, 1$ sono dunque indipendenti e generano lo spazio, che ha dimensione due.
 
-Una progressione geometrica $s_n = r^n$, con $r$ diverso da zero, soddisfa la relazione se $r^{n+2} = r^{n+1} + r^n$, cioè se
+Affinché la progressione geometrica $s_n = r^n$, con $r$ diverso da zero, soddisfi la relazione, deve valere $r^{n+2} = r^{n+1} + r^n$. Dividendo per la potenza di esponente minore si ottiene
 
 $$r^2 = r + 1, \quad r = \frac{1 \pm \sqrt{5}}{2}.$$
 
-Si indichino le due radici con $\varphi \approx 1{,}618$ e $\eta \approx -0{,}618$. Le successioni $\varphi^n$ ed $\eta^n$ sono indipendenti, perché i loro primi due termini sono $1, \varphi$ e $1, \eta$, e nessuna è multipla dell’altra; essendo due, formano una base.
+Si indichino le due radici con $\varphi \approx 1{,}618$ e $\eta \approx -0{,}618$. Le progressioni $\varphi^n$ ed $\eta^n$ iniziano rispettivamente con $1, \varphi$ e $1, \eta$. Poiché hanno lo stesso primo termine e secondi termini diversi, nessuna delle due è multipla dell’altra. Sono quindi indipendenti e costituiscono una base.
 
-La successione di Fibonacci si scrive dunque $s_n = a\varphi^n + b\eta^n$. Per $n = 0$ si ha $a + b = 0$, e per $n = 1$ si ha $a(\varphi - \eta) = 1$; poiché $\varphi - \eta = \sqrt{5}$,
+Nella nuova base la successione di Fibonacci si scrive $s_n = a\varphi^n + b\eta^n$. Per $n = 0$ la condizione iniziale impone $a + b = 0$ e per $n = 1$, eliminato il secondo coefficiente, si ottiene $a(\varphi - \eta) = 1$. Tenuto conto che $\varphi - \eta = \sqrt{5}$, risulta
 
 $$s_n = \frac{\varphi^n - \eta^n}{\sqrt{5}}.$$
 
-Per $n = 6$ si trova $(17{,}944 - 0{,}056)/2{,}236 = 8$, come deve essere. Il termine $\eta^n$ tende rapidamente a zero, e per $n$ grande $s_n$ è l’intero più vicino a $\varphi^n/\sqrt{5}$.
+Per $n = 6$, arrotondando i termini intermedi alla terza cifra decimale, si trova $(17{,}944 - 0{,}056)/2{,}236 = 8$. Poiché il valore assoluto della seconda radice è minore di 1, il termine $\eta^n$ tende a zero. Per $n$ abbastanza grande, $s_n$ è quindi l’intero più vicino a $\varphi^n/\sqrt{5}$.
 
-Nella base dei primi due termini la successione si calcola un passo alla volta; in quella delle progressioni geometriche ogni passo è la moltiplicazione di ciascuna coordinata per un numero fisso. Le due progressioni sono gli autovettori dell’operazione che fa avanzare la successione di un posto, nozione alla quale è dedicata la lezione 7.
+Se si fa avanzare ciascuna progressione di un posto, si ottiene la stessa progressione moltiplicata per la sua ragione. Le due progressioni sono dunque autovettori dell’operazione che trasla una successione di un posto. Nella base che esse formano, la traslazione moltiplica separatamente le due coordinate per le rispettive ragioni, come si vedrà più in generale nella lezione 7.
 ```
 
-## Problema: Condivisione di un segreto mediante interpolazione {#segreto}
+## Problema: Interpolazione e soglia di ricostruzione nello schema di Shamir {#segreto}
 
-Un segreto $s$, compreso fra 0 e 12, è il valore in $x = 0$ di un polinomio di secondo grado con coefficienti interi, e tutti i calcoli si eseguono prendendo il resto della divisione per 13. Tre persone possiedono le coppie $(1, 10)$, $(2, 6)$ e $(3, 6)$, composte da un punto e dal valore corrispondente. Si ricostruisca il segreto, e si dimostri che due sole persone non ne ricavano alcuna informazione.
+Il segreto $s$, compreso fra 0 e 12, è il valore in $x = 0$ di un polinomio di grado al più due. Si opera modulo 13. I due coefficienti delle potenze positive si estraggono a caso, ciascuno con distribuzione uniforme sui tredici resti, indipendentemente l’uno dall’altro e dal segreto. Tre persone ricevono rispettivamente le coppie $(1, 10)$, $(2, 6)$ e $(3, 6)$, ciascuna formata da un’ascissa e dal valore del polinomio. Si ricostruisca il segreto e si dimostri che conoscere due sole quote lascia invariata la distribuzione di probabilità del segreto.
 
 ```svolgimento
-Nella base della (8) il polinomio è $q(x) = 10\,\ell_1(x) + 6\,\ell_2(x) + 6\,\ell_3(x)$. Servono i valori delle tre funzioni in $x = 0$, con $x_1 = 1$, $x_2 = 2$ e $x_3 = 3$:
+Nella base di Lagrange il polinomio si scrive $q(x) = 10\,\ell_1(x) + 6\,\ell_2(x) + 6\,\ell_3(x)$. Per valutarlo in $x = 0$ si sostituiscono nella (8) e nelle due formule analoghe le ascisse $x_1 = 1$, $x_2 = 2$ e $x_3 = 3$. Si ottiene
 
 $$\ell_1(0) = \frac{(-2)(-3)}{(-1)(-2)} = 3, \quad \ell_2(0) = \frac{(-1)(-3)}{(1)(-1)} = -3, \quad \ell_3(0) = \frac{(-1)(-2)}{(2)(1)} = 1.$$
 
-Se ne ricava $s = 30 - 18 + 6 = 18$, il cui resto nella divisione per 13 è 5. Il polinomio usato per costruire l’esercizio è $5 + 3x + 2x^2$, e assume in effetti i valori 10, 19 e 32, con resti 10, 6 e 6.
+La combinazione dei tre valori dà $s = 30 - 18 + 6 = 18$, che modulo 13 vale 5. Per verificare il calcolo si consideri il polinomio $5 + 3x + 2x^2$. Nelle tre ascisse assegnate assume i valori interi 10, 19 e 32, i cui resti modulo 13 sono proprio 10, 6 e 6.
 
-Si supponga ora che siano note soltanto le prime due coppie. Tre valori in tre punti distinti sono le coordinate di un polinomio in una base, sicché per ciascuno dei tredici valori possibili di $s$ esiste uno e un solo polinomio di grado non superiore a 2 che assume il valore $s$ in 0, 10 in 1 e 6 in 2. Tutti i segreti sono dunque compatibili con i dati, ciascuno in un solo modo. Se i due coefficienti diversi dal termine noto sono stati scelti a caso con uguale probabilità, i tredici segreti restano equiprobabili come lo erano prima di conoscere le due coppie.
+Si considerino ora soltanto le prime due quote. Fissato uno dei tredici possibili valori di $s$, esiste un unico polinomio di grado al più due che assume il valore $s$ nell’origine, 10 nel punto 1 e 6 nel punto 2. A ciascun possibile segreto corrisponde quindi una sola scelta dei due coefficienti casuali compatibile con le quote osservate.
 
-Il ragionamento richiede che si possa dividere per ogni resto diverso da zero, il che è vero perché 13 è un numero primo, come la lezione 11 dimostrerà.
+Le coppie di coefficienti sono 169 ed equiprobabili. La probabilità di osservare le due quote assegnate è dunque 1/169 qualunque sia il segreto. Conoscere le quote lascia perciò invariate le probabilità iniziali dei possibili segreti, anche se queste erano diverse fra loro.
+
+Lo stesso argomento vale per ogni coppia di quote, perché le due ascisse sono distinte e diverse da zero. Tutti i denominatori che compaiono nell’interpolazione sono quindi invertibili modulo 13, come segue dalla proprietà dei numeri primi esaminata nella lezione 11.
 ```

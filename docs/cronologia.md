@@ -2,6 +2,12 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 1.9.9
+
+Le [tappe 07–09 della rilettura italiana](rilettura-italiana.md) comprendono le prime nove lezioni di Algebra, dai numeri complessi al prodotto tensoriale. La revisione distingue il cambiamento di base dall’azione di una porta sullo stato e segue l’uso delle proiezioni ortogonali dall’analisi di Fourier alla decomposizione di Schmidt. Nelle dimostrazioni si precisano le ipotesi sugli operatori e nelle applicazioni numeriche si confrontano gli errori osservati con le maggiorazioni teoriche.
+
+Sono stati rivisti anche i titoli, le didascalie, i commenti ai programmi e i ventisette problemi con i relativi svolgimenti. Gli indici delle due lingue sono stati aggiornati in base ai nuovi testi.
+
 ## 1.9.8
 
 Le [tappe 03–06 della rilettura italiana](rilettura-italiana.md) comprendono le dieci lezioni di Origini della meccanica quantistica e i tre esempi della raccolta. La revisione distingue le osservazioni sperimentali dalle ipotesi avanzate per spiegarle e segnala i passaggi in cui si adotta la notazione moderna. Le didascalie e i commenti ai programmi precisano come leggere le figure e confrontare le probabilità calcolate con i risultati del laboratorio.

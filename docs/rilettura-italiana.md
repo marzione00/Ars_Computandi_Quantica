@@ -24,9 +24,9 @@ Le sigle O, A e M indicano rispettivamente le sezioni [Origini](../site/content/
 | 04 | O.4–O.5 | Nesso fra dati sperimentali, ipotesi e interpretazioni successive | Completata |
 | 05 | O.6–O.7 | Passaggio dalla ricostruzione storica alla notazione moderna | Completata |
 | 06 | O.8–O.10 ed esempi di Origini | Attribuzione delle diverse posizioni e significato del limite classico | Completata |
-| 07 | A.1–A.3 | Introduzione di simboli, definizioni geometriche e primi esempi | Da fare |
-| 08 | A.4–A.6 | Continuità del discorso fra somme, integrali e sviluppi in serie | Da fare |
-| 09 | A.7–A.9 | Ipotesi degli enunciati e passaggi fra basi e rappresentazioni | Da fare |
+| 07 | A.1–A.3 | Introduzione di simboli, definizioni geometriche e primi esempi | Completata |
+| 08 | A.4–A.6 | Continuità del discorso fra somme, integrali e sviluppi in serie | Completata |
+| 09 | A.7–A.9 | Ipotesi degli enunciati e passaggi fra basi e rappresentazioni | Completata |
 | 10 | A.10–A.12 ed esempi di Algebra | Cambiamenti di notazione e di dominio nelle operazioni | Da fare |
 | 11 | M.1–M.3 | Significato delle grandezze fisiche e limiti delle analogie fra ottica e meccanica | Da fare |
 | 12 | M.4–M.5 | Raccordo fra equazioni, condizioni iniziali e interpretazione fisica | Da fare |
@@ -131,4 +131,44 @@ Il confronto con la tappa 05 conferma che restano invariati le 66 espressioni ma
 
 Nella [figura dei sedici piani](../site/assets/figures/transition/reality.mjs) l’etichetta del limite superiore di S sporgeva dalla cornice sugli schermi stretti. Si è ampliato il margine superiore e si è verificato che tutti i fotogrammi delle sette figure rientrino nelle rispettive cornici a 320, 360, 390 e 1366 pixel di larghezza. La revisione dei testi dei fotogrammi resta assegnata alla tappa 27.
 
-La tappa 07 apre la sezione di Algebra con [I numeri complessi](../site/content/it/lessons/algebra/01-complessi.md), [Spazi vettoriali e basi](../site/content/it/lessons/algebra/02-spazi-basi.md) e [Prodotto scalare e proiezioni](../site/content/it/lessons/algebra/03-proiezioni.md).
+### Tappa 07 · Numeri complessi, basi e proiezioni ortogonali
+
+La rilettura delle prime tre lezioni di Algebra ha compreso i 32 titoli di sezione, le nove didascalie, i commenti ai tre programmi, i nove problemi e i relativi svolgimenti.
+
+- In [I numeri complessi](../site/content/it/lessons/algebra/01-complessi.md) l’interferenza di due onde introduce il problema della fase relativa, che si ripresenta nel calcolo delle probabilità di lettura di un qubit. La discussione delle ampiezze reali precisa il ruolo del qubit ausiliario comune e l’ipotesi di indipendenza delle sorgenti.
+- In [Spazi vettoriali e basi](../site/content/it/lessons/algebra/02-spazi-basi.md) le condizioni iniziali dell’oscillatore permettono di dimostrare che il seno e il coseno generano lo spazio delle soluzioni. L’esempio con la matrice di Hadamard distingue la descrizione dello stesso stato in un’altra base dall’azione della porta H sullo stato preparato.
+- In [Prodotto scalare e proiezioni](../site/content/it/lessons/algebra/03-proiezioni.md) l’ortogonalità del residuo permette di ricavare sia la condizione di uguaglianza nella disuguaglianza di Cauchy e Schwarz sia le equazioni della retta dei minimi quadrati. Per la misura quantistica si distingue la probabilità assegnata dalla regola di Born dalla normalizzazione che segue dall’ortonormalità della base.
+
+Il confronto con la versione 1.9.8 conferma che restano invariati le 478 espressioni matematiche in linea, le 53 formule isolate, i 32 identificatori di sezione, le fonti, le istruzioni eseguibili e i risultati attesi. Sono state superate 114 prove automatiche e le verifiche di integrità.
+
+In Chromium, a 360 e 1366 pixel di larghezza, si sono aperti e richiusi i nove svolgimenti e si sono eseguiti i tre programmi. Per gli esiti 0 e 1 si sono verificate le probabilità del 75% e del 25% in A.1, del 98% e del 2% in A.2 e del 50% per entrambi in A.3. Si sono seguiti otto rinvii degli indici per lingua e si è controllato che i fotogrammi delle nove figure rientrino nelle rispettive cornici a 320, 360, 390 e 1366 pixel di larghezza. I testi interni alle figure restano assegnati alla tappa 27.
+
+### Tappa 08 · Analisi di Fourier, applicazioni lineari e spazi di funzioni
+
+La rilettura ha compreso i 31 titoli di sezione, le dieci didascalie, la tabella dei valori dei polinomi, le indicazioni per l’esperimento di sintesi di un segnale, i commenti ai tre programmi e i nove problemi con i relativi svolgimenti.
+
+- In [Analisi di Fourier](../site/content/it/lessons/algebra/04-fourier.md) il profilo di una corda pizzicata introduce la distinzione fra una somma finita di sinusoidi e il limite delle somme parziali. Il calcolo dell’errore distingue le armoniche dispari della figura dal numero di sinusoidi selezionato nell’esperimento. Il passaggio dalla serie all’integrale esplicita il ruolo della distanza fra numeri d’onda consecutivi e il significato della convergenza in media quadratica.
+- In [Applicazioni lineari e commutatori](../site/content/it/lessons/algebra/05-applicazioni.md) la traslazione ciclica della lezione precedente permette di confrontare le matrici dello stesso operatore in due basi. La dimostrazione di Wielandt precisa quale restrizione si imponga agli operatori limitati anche negli spazi di dimensione infinita.
+- In [Spazi di funzioni](../site/content/it/lessons/algebra/06-funzioni.md) la distanza fra le somme parziali collega la sommabilità dei quadrati dei coefficienti alla completezza dello spazio. Nel problema sulla quantità di moto si confrontano i domini dell’operatore e del suo aggiunto per distinguere la simmetria dall’autoaggiunzione. L’ultimo problema riprende la serie di seni della lezione 4 e mostra perché il valore in un solo estremo non influisca sull’identità di Parseval.
+
+Rispetto alla tappa 07 restano invariati le 383 espressioni matematiche in linea, le 54 formule isolate, i 31 identificatori di sezione, le fonti, le istruzioni eseguibili e i risultati attesi. Sono state superate 114 prove automatiche e le verifiche di integrità.
+
+In Chromium, a 360 e 1366 pixel di larghezza, si sono aperti e richiusi i nove svolgimenti e si sono eseguiti i tre programmi. In A.4 si è ripetuto il calcolo omettendo la porta X iniziale e si è verificato che cambia la fase relativa, mentre le probabilità di 00 e 10 restano entrambe al 50%. Si sono provate le quattro forme dell’esperimento e si è verificato che per la costante l’errore quadratico medio relativo resta al 6,69% passando da cinque a sei sinusoidi. In A.5 e A.6 si sono ottenute con certezza le stringhe 01 e 011.
+
+Si sono seguiti nove rinvii degli indici per lingua e si è controllato che i fotogrammi delle dieci figure rientrino nelle rispettive cornici a 320, 360, 390 e 1366 pixel di larghezza. I testi interni alle figure restano assegnati alla tappa 27.
+
+### Tappa 09 · Teorema spettrale, evoluzione unitaria e prodotto tensoriale
+
+La rilettura ha compreso i 28 titoli di sezione, le dieci didascalie, la tabella delle rotazioni, le indicazioni per i tre esperimenti, i commenti ai tre programmi e i nove problemi con i relativi svolgimenti.
+
+- In [Autovalori e teorema spettrale](../site/content/it/lessons/algebra/07-autovalori.md) la scomposizione dello spostamento iniziale delle tre perline nella base dei modi normali spiega perché la configurazione iniziale non si ripresenti. Nell’ultimo problema si distingue l’ipotesi di normalità, sufficiente per la diagonalizzazione in base ortonormale, dall’unitarietà, che impone agli autovalori di avere modulo uno.
+- In [Operatori unitari ed esponenziale](../site/content/it/lessons/algebra/08-esponenziale.md) si confrontano le diverse scelte delle fasi di una singola matrice unitaria con l’unicità del generatore di una famiglia a un parametro. Per la formula di Lie e Trotter si precisa che la maggiorazione dell’errore dà una condizione sufficiente sul numero di passi. Lo svolgimento sulla cancellazione numerica specifica l’ordine delle operazioni in doppia precisione.
+- In [Prodotto tensoriale](../site/content/it/lessons/algebra/09-tensori.md) la rotazione delle basi nella figura e le rotazioni dello stato nel circuito illustrano due usi della decomposizione di Schmidt. Il segno di un’ampiezza si può trasferire a un vettore della base mantenendo positivi i coefficienti. Nell’ultimo problema si distingue il primo termine della decomposizione dal vettore prodotto normalizzato che ne indica la direzione.
+
+Rispetto alla tappa 08 restano invariati le 430 espressioni matematiche in linea, le 54 formule isolate, i 28 identificatori di sezione, le fonti, le istruzioni eseguibili e i risultati attesi. Sono state superate 114 prove automatiche e le verifiche di integrità.
+
+In Chromium, a 360 e 1366 pixel di larghezza, si sono aperti e richiusi i nove svolgimenti e si sono eseguiti i tre programmi. In A.7 si sono ottenute probabilità del 36% e del 64% e si sono verificate le due direzioni proprie a 45° e 135° e il caso del multiplo dell’identità. In A.8 si sono riprodotte le cinque righe della tabella e si è variato l’angolo fra gli assi. In A.9 i tre esiti 00, 01 e 10 sono risultati equiprobabili. Si sono provate le quattro immagini dell’esperimento, verificando che per le bande bastano due termini e per la diagonale sedici termini conservano il 50% della probabilità.
+
+Si sono seguiti dieci rinvii degli indici per lingua e si è controllato che i fotogrammi delle dieci figure rientrino nelle rispettive cornici a 320, 360, 390 e 1366 pixel di larghezza. I testi interni alle figure restano assegnati alla tappa 27.
+
+La tappa 10 comprende [Matrici densità](../site/content/it/lessons/algebra/10-densita.md), [Gruppi e aritmetica modulare](../site/content/it/lessons/algebra/11-gruppi.md), [Algebra lineare sui bit](../site/content/it/lessons/algebra/12-bit.md) e la [raccolta di esempi di Algebra](../site/content/it/examples/algebra.md).

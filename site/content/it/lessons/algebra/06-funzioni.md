@@ -1,199 +1,225 @@
 ---
 titolo: Spazi di funzioni
-obiettivo: Estendere alle funzioni i concetti di norma, base e operatore e precisare il significato degli autovettori generalizzati di posizione e quantità di moto.
+obiettivo: Interpretare una serie di funzioni come limite in norma e stabilire su quali stati siano definiti gli operatori di posizione e quantità di moto.
 simbolo: spettro
 fonti: F. Riesz, Sur les systèmes orthogonaux de fonctions, 1907 | E. Fischer, Sur la convergence en moyenne, 1907 | E. Schmidt, Über die Auflösung linearer Gleichungen mit unendlich vielen Unbekannten, 1908 | P. A. M. Dirac, The Physical Interpretation of the Quantum Dynamics, 1927 | J. von Neumann, Mathematische Begründung der Quantenmechanik, 1927 | J. von Neumann, Mathematische Grundlagen der Quantenmechanik, 1932 | L. Schwartz, Théorie des distributions, 1950 | R. Bellman, Dynamic Programming, 1957 | F. Kronz, T. Lupher, Quantum Theory and Mathematical Rigor, Stanford Encyclopedia of Philosophy | Lay, §§4.1, 6.7
 ---
-All’inizio del Novecento, nello studio delle equazioni integrali, David Hilbert si servì di successioni infinite di numeri a quadrato sommabile. Nel 1907 Frigyes Riesz ed Ernst Fischer dimostrarono indipendentemente che ogni successione di questo tipo si può interpretare come l’insieme ordinato dei coefficienti di Fourier di una funzione a quadrato integrabile. L’anno seguente Erhard Schmidt introdusse nello spazio delle successioni le nozioni di lunghezza e di angolo. Vent’anni più tardi John von Neumann si avvalse dell’equivalenza fra i due spazi per spiegare l’accordo fra la meccanica delle matrici di Heisenberg e la meccanica ondulatoria di Schrödinger, che rappresentano mediante successioni e funzioni gli elementi di uno stesso spazio astratto, lo spazio di Hilbert.
+Lo stato di una particella su una retta si può descrivere mediante una funzione d’onda oppure, scelta una base ortonormale, mediante i coefficienti del suo sviluppo. Perché le due descrizioni siano equivalenti occorre poter ricostruire la funzione a partire dai coefficienti, nel senso della convergenza in media quadratica già incontrata per le serie di Fourier.
 
-Lo stato di una particella che può trovarsi in qualunque punto di una retta richiede uno spazio di questo tipo. La lezione ne presenta le proprietà necessarie, e indica con precisione i punti in cui l’analogia con i vettori di dimensione finita si interrompe.
+All’inizio del Novecento David Hilbert si servì delle successioni a quadrato sommabile nello studio delle equazioni integrali. Nel 1907 Frigyes Riesz ed Ernst Fischer dimostrarono indipendentemente che i termini di ciascuna di queste successioni sono i coefficienti di Fourier di una funzione a quadrato integrabile. L’anno seguente Erhard Schmidt introdusse nello spazio delle successioni le nozioni di lunghezza e di angolo.
 
-## Dai vettori alle funzioni {#lista}
+Vent’anni più tardi, studiando il rapporto fra la meccanica delle matrici di Heisenberg e la meccanica ondulatoria di Schrödinger, John von Neumann interpretò successioni e funzioni come due rappresentazioni dei vettori di uno stesso spazio astratto.
 
-Si divida un segmento di lunghezza $L$ in $N$ intervalli uguali, di ampiezza $a = L/N$. Se una particella può occupare soltanto questi intervalli il suo stato è una lista di $N$ ampiezze $c_j$, e la probabilità di trovarla nell’intervallo $j$ è $|c_j|^2$. Raddoppiando $N$ le probabilità si dimezzano all’incirca, mentre il loro rapporto con l’ampiezza dell’intervallo si mantiene. Conviene allora porre
+## Dalle probabilità su una griglia alla densità di probabilità {#lista}
+
+Si divida un segmento di lunghezza $L$ in $N$ intervalli di uguale ampiezza $a = L/N$. In un modello discreto con una posizione per intervallo, lo stato della particella è rappresentato da $N$ ampiezze complesse $c_j$ e la probabilità di trovarla nell’intervallo di indice $j$ è $|c_j|^2$. Se si raddoppia $N$, la larghezza di ciascun intervallo si dimezza. Nelle regioni in cui la probabilità è distribuita quasi uniformemente, anche la probabilità di ciascun intervallo si riduce a circa la metà. Per descrivere il rapporto fra le due grandezze si introduce una funzione definita nei centri degli intervalli ponendo
 
 $$c_j = \sqrt{a}\;\psi(x_j),$$
 
-cosicché $|\psi(x)|^2$ sia una **densità di probabilità**, cioè una probabilità per unità di lunghezza. Il prodotto scalare di due liste diventa una somma di termini moltiplicati per $a$, e quando $N$ cresce tende all’integrale
+cosicché $|\psi(x)|^2$ rappresenti una **densità di probabilità**, ossia una probabilità per unità di lunghezza. Nel prodotto scalare di due vettori di ampiezze, le due radici quadrate della (1) danno il fattore $a$ che trasforma la somma sulle posizioni in una somma di Riemann. Per funzioni continue sul segmento, al crescere di $N$ si ottiene
 
 $$\braket{\phi}{\psi} = \int \phi(x)^*\,\psi(x)\,dx.$$
 
 ```figura nome=gradini
-Nelle tre rappresentazioni dello stesso stato con 8, 16 e 64 ampiezze, l’altezza di ciascuna colonna è il rapporto fra la probabilità dell’intervallo e la sua larghezza.
+Per ciascuna delle suddivisioni in 8, 16 e 64 intervalli, l’altezza di una colonna è la densità media nell’intervallo corrispondente. Moltiplicandola per la larghezza dell’intervallo si ritrova la probabilità di osservare la particella in quel tratto.
 ```
 
-Lo spazio $L^2$ è formato dalle funzioni per le quali l’integrale di $|\psi|^2$ è finito. La disuguaglianza di Cauchy assicura che la somma di due di esse appartenga ancora allo spazio, e che il loro prodotto scalare esista. Rispetto alle liste vi è una sola differenza formale: una funzione diversa da zero in un punto isolato ha lunghezza nulla, e affinché valga la condizione che soltanto il vettore nullo abbia lunghezza zero si conviene di considerare uguali due funzioni che differiscano in un insieme privo di lunghezza. La fisica non ne risente, perché nessuna misura determina la densità di probabilità in un solo punto.
+La definizione del prodotto scalare mediante la (2) si estende alle funzioni misurabili dell’intervallo o dell’intera retta per le quali l’integrale del quadrato del modulo è finito. Per la disuguaglianza di Cauchy e Schwarz il prodotto di una di queste funzioni per la coniugata di un’altra è integrabile. Anche la loro somma è a quadrato integrabile, come si vede sviluppando il quadrato del modulo.
 
-La (1) chiarisce anche il significato della dimensione, che per ogni $N$ è uguale a $N$ e che il passaggio al limite rende infinita, sebbene la particella resti una sola. Con $n$ qubit si dispone di $N = 2^n$ intervalli, e dieci qubit bastano a descrivere una posizione con una precisione di un millesimo del segmento.
+Nello spazio $L^2$ si identificano due funzioni che coincidono quasi ovunque, ossia fuori di un insieme di misura nulla. Se si modifica il valore di una funzione in un solo punto, per esempio, l’integrale di $|\psi|^2$ su qualunque intervallo rimane invariato. Con questa identificazione la norma della differenza si annulla soltanto quando le due funzioni rappresentano lo stesso vettore.
 
-## La convergenza e la completezza {#convergenza}
+Con $N$ intervalli lo spazio delle ampiezze ha dimensione $N$. Un registro di $n$ qubit permette di distinguere $N = 2^n$ intervalli, per cui con dieci qubit si ottiene una griglia di 1024 celle. Nel modello continuo si possono scegliere quanti intervalli disgiunti si vogliono. Le funzioni che valgono 1 su uno di essi e zero altrove sono ortogonali fra loro, il che esclude l’esistenza di una base finita.
 
-Negli spazi di dimensione infinita occorre stabilire quando una somma con infiniti termini rappresenti un vettore. Si dice che le funzioni $\psi_N$ convergono a $\psi$ se
+## Convergenza in media quadratica e completezza {#convergenza}
+
+La norma indotta dal prodotto scalare (2) permette di precisare il significato della somma di una serie di funzioni. Una successione di somme parziali $\psi_N$ converge in media quadratica a $\psi$ se
 
 $$\int |\psi_N(x) - \psi(x)|^2\,dx \rightarrow 0,$$
 
-vale a dire se la distanza fra i vettori tende a zero. È una nozione diversa dalla convergenza punto per punto, come si è visto per la serie di Fourier di una funzione costante, le cui somme parziali convergono nel senso della (3) e conservano vicino agli estremi un errore finito.
+ossia se la distanza fra la somma parziale e il limite tende a zero. La serie di seni della funzione costante uguale a 1, studiata nella lezione 4, soddisfa la (3) benché agli estremi tutte le somme parziali siano nulle. La convergenza in norma lascia quindi indeterminato il comportamento della successione in singoli punti.
 
-Sia ora $e_1, e_2, \ldots$ una successione ortonormale. Per il teorema di Pitagora la lunghezza di una somma parziale $\sum c_ne_n$ è determinata dalla somma dei $|c_n|^2$, e se quest’ultima converge le somme parziali si avvicinano fra loro indefinitamente. Il teorema di Riesz e Fischer afferma che esse si avvicinano allora a un elemento dello spazio:
+Per una successione ortonormale $e_1, e_2, \ldots$, il teorema di Pitagora esprime il quadrato della norma di una somma parziale $\sum c_ne_n$ come somma dei corrispondenti $|c_n|^2$. La differenza fra due somme parziali si calcola cancellando i termini comuni. Per stimare la distanza fra le somme bastano quindi i coefficienti della parte di serie compresa fra i due indici.
+
+Se la serie dei quadrati dei moduli converge, la distanza fra due somme parziali si può rendere arbitrariamente piccola purché entrambi gli indici siano abbastanza grandi. Le somme parziali formano allora una **successione di Cauchy** e il teorema di Riesz e Fischer ne garantisce la convergenza in media quadratica. Si ha dunque
 
 $$\sum_{n=1}^{\infty} |c_n|^2 < \infty \quad \Rightarrow \quad \psi = \sum_{n=1}^{\infty} c_n e_n \in L^2.$$
 
-La proprietà si chiama **completezza**, e corrisponde a quella che distingue i numeri reali dai razionali, fra i quali una successione può avvicinarsi a $\sqrt{2}$ senza trovarvi un limite. La dimostrazione richiede l’integrale di Lebesgue, introdotto pochi anni prima, e si trova nei trattati di analisi. Uno spazio con prodotto scalare e completo si dice **spazio di Hilbert**, e gli spazi di dimensione finita ne sono un caso particolare.
+Uno spazio si dice **completo** se ogni sua successione di Cauchy converge a un elemento dello spazio. I troncamenti decimali di $\sqrt{2}$, per esempio, formano una successione di Cauchy che converge nei reali e non ha limite nei razionali. La dimostrazione della completezza dello spazio delle funzioni a quadrato integrabile, basata sull’integrale di Lebesgue, è omessa.
 
-Se la successione $e_n$ è anche una base, nel senso che nessun vettore diverso da zero è ortogonale a tutti i suoi elementi, a ogni funzione corrisponde una sola successione di coefficienti e viceversa, e i prodotti scalari si conservano. Le funzioni di $L^2$ e le successioni con somma dei quadrati finita sono pertanto due descrizioni dello stesso spazio, come due sistemi di coordinate nel piano.
+Uno **spazio di Hilbert** è uno spazio con prodotto scalare, completo rispetto alla norma che ne deriva. In dimensione finita basta osservare che le coordinate di una successione di Cauchy in una base ortonormale sono a loro volta successioni di Cauchy nei reali o nei complessi. I rispettivi limiti sono le coordinate del vettore limite.
 
-## Posizione e quantità di moto {#operatori}
+Una successione ortonormale $e_n$ è una **base ortonormale** se il solo vettore ortogonale a tutti i suoi elementi è il vettore nullo. Per ricostruire una funzione si prendono come coefficienti i prodotti scalari con i vettori della base. Per il teorema di Pitagora, la somma dei quadrati dei moduli dei primi coefficienti è limitata dal quadrato della norma della funzione, qualunque sia il numero di termini considerati. La (4) assicura quindi che la serie converge. Poiché la differenza fra la funzione e la somma è ortogonale a ogni elemento della base, essa è nulla.
 
-Due operatori descrivono una particella su una retta. Il primo moltiplica la funzione per la variabile, il secondo la deriva:
+Si ottiene così una corrispondenza biunivoca fra gli elementi di $L^2$ e le successioni di coefficienti a quadrato sommabile. Passando al limite nelle identità valide per le somme finite si verifica che la corrispondenza conserva i prodotti scalari.
+
+## Il dominio degli operatori di posizione e quantità di moto {#operatori}
+
+Nella rappresentazione di posizione, la coordinata di una particella sulla retta e la sua quantità di moto sono descritte dagli operatori
 
 $$(X\psi)(x) = x\,\psi(x), \quad (P\psi)(x) = -i\hbar\,\frac{d\psi}{dx}.$$
 
-La forma di $P$ è suggerita dalla relazione di de Broglie, poiché l’onda $e^{ikx}$ viene moltiplicata per $\hbar k$. L’unità immaginaria è necessaria affinché l’operatore sia hermitiano. Integrando per parti fra due punti $x_1$ e $x_2$ si trova infatti
+La forma dell’operatore $P$ è suggerita dalla relazione di de Broglie, poiché applicando l’espressione differenziale all’onda $e^{ikx}$ si ottiene l’onda stessa moltiplicata per $\hbar k$. Il fattore immaginario interviene anche nel confronto fra l’operatore e il suo aggiunto. Per due funzioni regolari, un’integrazione per parti fra $x_1$ e $x_2$ dà
 
 $$\braket{\phi}{P\psi} - \braket{P\phi}{\psi} = -i\hbar\left[\phi^*\psi\right]_{x_1}^{x_2},$$
 
-e la differenza è nulla se le funzioni si annullano agli estremi, oppure all’infinito quando l’intervallo è l’intera retta. In dimensione finita l’essere hermitiana è una proprietà della tabella dei coefficienti; qui dipende anche dalle condizioni imposte alle funzioni, e il secondo esercizio mostra che condizioni diverse conducono a operatori diversi.
+dove il secondo membro dipende soltanto dai valori al bordo. Se questo termine è nullo per ogni coppia di funzioni del dominio, l’operatore è **simmetrico**. Perché sia anche **autoaggiunto**, il dominio deve coincidere con quello dell’aggiunto, come si vedrà nel secondo problema.
 
-Il commutatore si calcola applicandolo a una funzione, come per i polinomi della lezione precedente:
+Sulla retta, il dominio naturale della posizione è formato dalle funzioni a quadrato integrabile che restano tali dopo la moltiplicazione per la variabile. Per la quantità di moto si richiede che la funzione ammetta un rappresentante assolutamente continuo su ogni intervallo limitato e abbia derivata a quadrato integrabile. Per tali funzioni il termine al bordo si annulla all’infinito.
+
+Per calcolare il commutatore occorre poter applicare entrambi i prodotti di operatori, come accade per una funzione liscia e nulla fuori di un intervallo limitato. La regola di derivazione del prodotto dà allora
 
 $$[X, P]\,\psi = -i\hbar\left(x\,\frac{d\psi}{dx} - \frac{d(x\psi)}{dx}\right) = i\hbar\,\psi.$$
 
-La relazione di Born e Jordan è dunque soddisfatta. Ne deriva, per il teorema di Wintner e Wielandt, che almeno uno dei due operatori deve essere illimitato, e in effetti $x\psi(x)$ può avere lunghezza infinita anche quando $\psi$ ha lunghezza 1. La funzione $1/\sqrt{\pi(1 + x^2)}$ ne è un esempio: descrive uno stato ammissibile, nel quale la posizione ha una distribuzione di probabilità ben definita e un valore quadratico medio infinito. Un operatore di questo tipo è definito soltanto su una parte dello spazio, e ogni enunciato che lo riguardi deve specificare su quale.
+La relazione di Born e Jordan vale dunque sulle funzioni appena indicate. Per il teorema di Wintner e Wielandt i due operatori non possono essere entrambi limitati e definiti su tutto lo spazio.
 
-## Autovettori generalizzati {#generalizzati}
+Per esempio, $x\psi(x)$ può non essere a quadrato integrabile anche quando $\psi$ ha norma 1. È il caso della funzione $1/\sqrt{\pi(1 + x^2)}$, esaminata nel primo problema. La distribuzione della posizione ha secondo momento infinito, per cui lo stato appartiene allo spazio di Hilbert e resta fuori dal dominio dell’operatore di posizione.
 
-Le onde $e^{ikx}$ soddisfano $P\psi = \hbar k\psi$ per ogni valore reale di $k$. L’integrale di $|e^{ikx}|^2$ sulla retta è però infinito, e nessuna di esse appartiene a $L^2$. Per la posizione la situazione è ancora più singolare: un autovettore di $X$ con autovalore $x_0$ dovrebbe annullarsi in tutti i punti tranne $x_0$, e avrebbe quindi lunghezza zero.
+## Onde piane e delta di Dirac come autovettori generalizzati {#generalizzati}
 
-Dirac trattò i due casi introducendo un simbolo $\delta(x - x_0)$, definito dall’effetto che produce sotto il segno di integrale:
+Le onde piane $e^{ikx}$ soddisfano formalmente l’equazione $P\psi = \hbar k\psi$ per ogni numero d’onda reale $k$. Poiché $|e^{ikx}|^2$ è costante e uguale a 1, nessuna di queste onde appartiene a $L^2$ sulla retta. Anche l’operatore di posizione $X$ è privo di autovettori nello spazio di Hilbert. Infatti, un’autofunzione di autovalore $x_0$ dovrebbe annullarsi quasi ovunque al di fuori del punto $x_0$ e rappresenterebbe quindi il vettore nullo.
+
+Per descrivere una posizione determinata, Paul Dirac introdusse il simbolo $\delta(x - x_0)$, la cui azione su una funzione di prova è definita dalla relazione
 
 $$\int \delta(x - x_0)\,f(x)\,dx = f(x_0).$$
 
-Nessuna funzione possiede questa proprietà, e von Neumann, che la giudicò contraddittoria, costruì la propria versione della teoria in modo da farne a meno. Laurent Schwartz, fra il 1945 e il 1950, diede al simbolo un significato rigoroso considerandolo una regola che associa un numero a ogni funzione regolare. Per i calcoli è sufficiente un’interpretazione più elementare. Si prenda una funzione positiva con integrale uguale a 1, concentrata in un intervallo di larghezza $\varepsilon$ intorno a $x_0$: il suo integrale con una funzione continua $f$ è una media dei valori di $f$ in quell’intervallo, e tende a $f(x_0)$ quando $\varepsilon$ tende a zero. La (8) riassume il risultato del passaggio al limite, da eseguire alla fine del calcolo.
+Nessuna funzione ordinaria localmente integrabile verifica la (8) per tutte le funzioni di prova. Von Neumann formulò la teoria della misura senza ricorrere alla delta, alla quale Laurent Schwartz diede in seguito un significato rigoroso nella teoria delle distribuzioni. In questa teoria la delta è il funzionale che valuta nel punto prescritto ogni funzione di prova.
+
+Si consideri per esempio una funzione non negativa di integrale unitario, nulla fuori di un intervallo di larghezza $\varepsilon$ centrato in $x_0$. Il suo integrale contro una funzione continua $f$ è una media ponderata dei valori di $f$ nell’intervallo e tende a $f(x_0)$ quando $\varepsilon$ tende a zero.
 
 ```figura nome=picco
-Tre gaussiane di area unitaria e larghezza decrescente assegnano un peso sempre maggiore ai valori prossimi al centro, dove la funzione in ambra, tracciata su un’altra scala, vale 1/2.
+Le gaussiane hanno area unitaria e deviazioni standard pari a 0,2, 0,1 e 0,05. Le medie della funzione in ambra, rappresentata su una scala diversa, si avvicinano al valore 1/2 che la funzione assume nel centro comune delle gaussiane.
 ```
 
-Con questa convenzione si scrive $\ket{x_0}$ per l’autovettore generalizzato della posizione, e la funzione d’onda diventa l’insieme delle sue coordinate in una base continua:
+Nella notazione di Dirac, $\ket{x_0}$ indica l’autovettore generalizzato di posizione la cui rappresentazione è la delta centrata nel punto assegnato. Le relazioni che in dimensione finita esprimono le coordinate, la completezza e l’ortogonalità della base assumono la forma
 
 $$\psi(x) = \braket{x}{\psi}, \quad \int \ket{x}\bra{x}\,dx = I, \quad \braket{x}{x'} = \delta(x - x').$$
 
-Gli autovettori generalizzati della quantità di moto hanno, nella stessa base, le coordinate
+L’ultima uguaglianza si interpreta nel senso della (8), sotto il segno d’integrale. Nella rappresentazione di posizione, gli autovettori generalizzati della quantità di moto hanno invece la forma
 
 $$\braket{x}{p} = \frac{1}{\sqrt{2\pi\hbar}}\,e^{ipx/\hbar},$$
 
-dove il fattore è scelto in modo che anche per essi valgano le relazioni (9). La funzione $\psi$ e la sua trasformata di Fourier sono così le coordinate dello stesso vettore in due basi, e l’uguaglianza di Parseval esprime il fatto che la lunghezza non dipende dalla base. Uno stato fisico è sempre una sovrapposizione di questi elementi estesa a un intervallo, e nessun apparecchio prepara una particella in $\ket{x_0}$ o in $\ket{p}$.
+dove il fattore di normalizzazione è scelto in modo che le relazioni (9) valgano anche per la quantità di moto. Per passare dalla trasformata di Fourier di $\psi$ alla funzione d’onda nella rappresentazione della quantità di moto, si valuta la trasformata nel numero d’onda corrispondente e si divide il risultato per la radice quadrata della costante di Planck ridotta. Il fattore compensa il cambiamento della variabile di integrazione e conserva la norma. Gli autovettori generalizzati $\ket{x_0}$ e $\ket{p}$ permettono così di sviluppare gli stati fisici pur senza appartenere allo spazio degli stati normalizzabili.
 
-## La misura di una posizione {#misura}
+## La probabilità di rivelare la particella in un intervallo {#misura}
 
-La probabilità di trovare la particella fra $x_1$ e $x_2$ è il quadrato della lunghezza di una proiezione, come per un numero finito di risultati. Il proiettore $\Pi$ conserva la funzione nell’intervallo e la annulla altrove:
+Un rivelatore che segnala la presenza della particella fra $x_1$ e $x_2$ distingue due esiti, secondo che la posizione cada nell’intervallo oppure fuori di esso. Il proiettore ortogonale $\Pi$ relativo al primo esito conserva la funzione d’onda nell’intervallo e la annulla altrove. Per uno stato normalizzato, la regola di Born assegna a questo esito la probabilità
 
 $$\bra{\psi}\Pi\ket{\psi} = \int_{x_1}^{x_2} |\psi(x)|^2\,dx.$$
 
-Dopo un rivelatore che abbia segnalato la presenza nell’intervallo lo stato è $\Pi\ket{\psi}$, diviso per la propria lunghezza. La funzione presenta allora due salti, e la sua trasformata, come quella di ogni funzione con salti, decresce lentamente, sicché la localizzazione della particella ne ha allargato la distribuzione delle quantità di moto.
+Se una misura proiettiva ideale segnala la presenza della particella nell’intervallo, lo stato successivo si ottiene dividendo $\Pi\ket{\psi}$ per la sua norma. Quando la funzione iniziale è liscia e diversa da zero alle due estremità, la proiezione introduce due salti. Ne risultano componenti della trasformata di Fourier che decrescono lentamente al crescere del modulo della quantità di moto.
 
 ```figura nome=intervallo
-La probabilità di rivelare la particella nell’intervallo si ricava dalla funzione d’onda iniziale, mentre lo stato successivo dipende dall’esito della misura.
+Le linee tratteggiate delimitano l’intervallo fra 0,1 e 0,4. L’area sotto la curva in ambra compresa fra queste linee dà la probabilità di rivelazione. L’ultima curva mostra la funzione d’onda normalizzata dopo una rivelazione in quell’intervallo.
 ```
 
-## Discretizzazione della posizione su un registro di qubit {#registro}
+## Le basi di posizione e di Fourier su un registro finito {#registro}
 
-Su un registro di $n$ qubit la posizione assume $N = 2^n$ valori, e gli autovettori della quantità di moto sono le onde della lezione 4, questa volta di lunghezza 1. La trasformata di Fourier quantistica porta dall’una all’altra base. Il programma prepara su tre qubit l’onda che compie tre giri lungo il registro, nella quale tutte le otto posizioni sono equiprobabili, e applica la trasformata inversa: la quantità di moto risulta determinata, e vale 3.
+Un registro di $n$ qubit rappresenta $N = 2^n$ posizioni su una griglia periodica. Le onde discrete della lezione 4 formano una base ortonormale nella quale l’indice di ciascuna onda specifica il numero di giri di fase lungo la griglia.
+
+Nel programma le porte H preparano una sovrapposizione uniforme di otto posizioni. Le tre porte di fase introducono fra posizioni consecutive uno sfasamento di tre ottavi di giro, senza modificare le probabilità. Poiché la fase compie tre giri lungo il registro, dopo la trasformata quantistica inversa si legge con certezza la stringa 011. Il numero 3 è l’indice dell’onda. Per convertirlo in una quantità di moto occorre conoscere anche la lunghezza dell’intervallo.
 
 ```esempio vista=amplitudes
-// Prepara uno stato con quantità di moto definita e la legge.
+// Il circuito identifica l’indice di un’onda sulla griglia periodica.
 
-// Il registro rappresenta otto posizioni.
+// I tre qubit codificano le otto posizioni della griglia.
 qubit[3] q;
-// Rende equiprobabili le otto posizioni.
+// Le porte H assegnano la stessa ampiezza a ciascuna posizione.
 h q;
-// Assegna la fase di tre ottavi di giro alla cifra di valore 1.
+// La cifra di peso 1 contribuisce alla fase con tre ottavi di giro.
 p(2 * pi * 3/8) q[0];
-// Assegna una fase doppia alla cifra di valore 2.
+// La cifra di peso 2 contribuisce con sei ottavi di giro.
 p(2 * pi * 6/8) q[1];
-// Assegna una fase quadrupla alla cifra di valore 4, cioè un giro e mezzo.
+// La cifra di peso 4 contribuisce con un giro e mezzo.
 p(2 * pi * 12/8) q[2];
-// Comincia la trasformata inversa con lo scambio delle cifre.
+// Lo scambio fra le cifre estreme avvia la trasformata inversa.
 swap q[0], q[2];
-// Elabora la prima cifra.
+// La porta H determina la cifra meno significativa dell’indice dell’onda.
 h q[0];
-// Sottrae la fase dovuta alla cifra già elaborata.
+// La fase controllata sottrae alla seconda cifra il contributo della prima.
 cp(-pi/2) q[0], q[1];
-// Elabora la seconda cifra.
+// La porta H determina la seconda cifra dell’indice.
 h q[1];
-// Sottrae la fase dovuta alla prima cifra.
+// Dalla fase della terza cifra si sottrae il contributo della prima.
 cp(-pi/4) q[0], q[2];
-// Sottrae la fase dovuta alla seconda.
+// La seconda porta controllata sottrae il contributo della seconda cifra.
 cp(-pi/2) q[1], q[2];
-// Elabora la terza cifra.
+// La porta H determina la cifra più significativa dell’indice.
 h q[2];
 ```
 ```uscita
 011 1
 ```
 
-Il commutatore delle matrici corrispondenti a $X$ e a $P$ su questo registro ha traccia nulla e differisce quindi da $i\hbar I$. La differenza è trascurabile per gli stati che si annullano agli estremi dell’intervallo e contengono soltanto numeri d’onda piccoli rispetto a $\pi/a$, e per gli altri il registro cessa di rappresentare una particella su una retta.
+Su un registro finito il commutatore delle matrici che rappresentano $X$ e $P$ ha traccia nulla e non può quindi coincidere con $i\hbar I$. Per approssimare il moto sulla retta occorre scegliere l’intervallo abbastanza esteso da rendere trascurabili gli effetti dei bordi e il passo abbastanza piccolo da rappresentare i numeri d’onda rilevanti, che devono restare ben al di sotto del limite $\pi/a$. Si può controllare l’approssimazione ampliando l’intervallo e riducendo il passo separatamente.
 
-## Approssimazione numerica in spazi di dimensione finita {#classico}
+## La proiezione su un sottospazio e il metodo di Galërkin {#classico}
 
-Un calcolatore classico tratta una funzione sostituendo allo spazio infinito un sottospazio di dimensione finita e cercando in esso l’elemento migliore. Il teorema della lezione 3 garantisce che la proiezione è la scelta ottima rispetto alla distanza (3). Il metodo che Boris Galërkin pubblicò nel 1915, preceduto da un procedimento affine di Ivan Bubnov, applica l’idea alle equazioni differenziali richiedendo che l’errore sia ortogonale al sottospazio; il metodo degli elementi finiti, con il quale si progettano ponti e automobili, ne è lo sviluppo.
+Se si conosce la funzione da approssimare, per il teorema della lezione 3 la sua proiezione ortogonale su un sottospazio di dimensione finita rende minima la distanza dalla funzione stessa. Quando si cerca la soluzione di un’equazione differenziale, si può valutare il residuo dell’equazione, ossia la differenza fra i due membri dopo avervi sostituito la funzione approssimante.
 
-La difficoltà sorge quando le variabili sono molte, perché con cento intervalli per coordinata una funzione di una variabile richiede 100 numeri, una di tre variabili un milione, una di sei variabili mille miliardi, una crescita che Richard Bellman chiamò maledizione della dimensione. La funzione d’onda di $m$ elettroni dipende da $3m$ coordinate, e la chimica quantistica classica può trattarla soltanto cercando approssimazioni di forma particolare. Un registro quantistico impiega $3mn$ qubit per la stessa griglia con $2^n$ intervalli, un numero che cresce in proporzione a $m$. Restano le difficoltà già ricordate a proposito della trasformata: preparare lo stato iniziale, e ricavare da un numero limitato di letture la grandezza che interessa.
+Nel metodo pubblicato nel 1915 da Boris Galërkin, preceduto da un procedimento affine di Ivan Bubnov, si impone l’ortogonalità del residuo a ciascun elemento della base scelta, ottenendo un sistema di equazioni per i coefficienti dell’approssimazione. Nel metodo degli elementi finiti si usano spesso a questo scopo funzioni polinomiali a tratti, ciascuna diversa da zero soltanto in una piccola regione.
 
-## Problema: Integrabilità delle funzioni di potenza {#potenze}
+Per una griglia con cento intervalli lungo ciascun asse occorrono cento valori in una dimensione, un milione in tre dimensioni e mille miliardi in sei. Richard Bellman chiamò *maledizione della dimensione* la crescita esponenziale del numero di valori al crescere del numero di variabili.
 
-Si stabilisca per quali valori di $s$ la funzione $x^{-s}$ appartenga a $L^2$ sull’intervallo fra 0 e 1, sulla semiretta fra 1 e l’infinito, e sull’intera semiretta positiva. Si verifichi che $\psi(x) = 1/\sqrt{\pi(1 + x^2)}$ ha lunghezza 1 sulla retta e che $x\psi$ ha lunghezza infinita.
+Per un sistema di $m$ elettroni, la parte spaziale della funzione d’onda dipende da $3m$ coordinate. Un registro quantistico riserva $3mn$ qubit alle posizioni se si scelgono $2^n$ intervalli per coordinata. Il numero di qubit cresce quindi linearmente con $m$ a risoluzione fissata. Per valutare il costo della simulazione occorre considerare anche la preparazione dello stato e il numero di misure necessarie per stimare la grandezza cercata.
+
+## Problema: Integrabilità delle potenze e dominio della posizione {#potenze}
+
+Si determinino i valori reali di $s$ per i quali $x^{-s}$ appartiene a $L^2$ fra 0 e 1, fra 1 e l’infinito e sull’intera semiretta positiva. Si verifichi poi che sulla retta $\psi(x) = 1/\sqrt{\pi(1 + x^2)}$ ha norma 1 e che $x\psi$ non è a quadrato integrabile.
 
 ```svolgimento
-Il quadrato della funzione è $x^{-2s}$, e per $2s \neq 1$ una primitiva è $x^{1-2s}/(1 - 2s)$.
+Per calcolare il quadrato della norma si integra la funzione $x^{-2s}$, che per $2s \neq 1$ ammette la primitiva $x^{1-2s}/(1 - 2s)$.
 
-Fra 0 e 1 l’integrale è finito se la primitiva ha limite finito nell’origine, cioè se $1 - 2s > 0$, ossia $s < 1/2$. Fra 1 e l’infinito è finito se la primitiva tende a zero, cioè se $s > 1/2$. Per $s = 1/2$ la primitiva è il logaritmo, che diverge da entrambe le parti. Nessuna potenza appartiene quindi a $L^2$ sull’intera semiretta: una funzione può essere troppo grande vicino all’origine oppure diminuire troppo lentamente, e per una potenza almeno una delle due circostanze si verifica sempre.
+Fra 0 e 1 si ha convergenza se la primitiva ha limite finito nell’origine, cioè se $1 - 2s > 0$, ossia $s < 1/2$. Fra 1 e l’infinito la primitiva deve avere limite finito all’infinito, il che richiede $s > 1/2$. Nel caso limite $s = 1/2$ la primitiva è il logaritmo, che diverge sia nell’origine sia all’infinito. Poiché le due condizioni di convergenza sono incompatibili, nessuna di queste potenze appartiene a $L^2$ sull’intera semiretta positiva.
 
-Per la seconda parte,
+Per la funzione d’onda assegnata, il calcolo del quadrato della norma sulla retta dà
 
 $$\int_{-\infty}^{\infty} \frac{dx}{\pi(1 + x^2)} = \frac{1}{\pi}\left[\text{arctan}\,x\right]_{-\infty}^{\infty} = 1.$$
 
-Il quadrato della lunghezza di $x\psi$ è invece l’integrale di $x^2/\pi(1 + x^2)$, il cui integrando tende a $1/\pi$ all’infinito, e diverge.
+Perché $x\psi$ sia a quadrato integrabile deve convergere l’integrale di $x^2/\pi(1 + x^2)$. Poiché l’integrando tende a $1/\pi$ per valori arbitrariamente grandi del modulo della variabile, l’integrale diverge.
 
-Lo stato descritto da $\psi$ è ammissibile: se si misurasse la posizione di molte particelle preparate in questo modo, la frequenza con cui essa cade in un intervallo sarebbe quella prevista, e la media dei quadrati dei valori trovati crescerebbe senza stabilizzarsi all’aumentare del numero delle prove.
+La normalizzazione di $\psi$ garantisce che l’integrale della densità di probabilità su tutta la retta sia 1. Per calcolare il secondo momento della posizione occorre però moltiplicare la densità per il quadrato della posizione prima di integrarla, e questa operazione dà proprio l’integrale divergente appena esaminato.
 ```
 
-## Problema: La quantità di moto in una scatola {#scatola_p}
+## Problema: Condizioni al bordo e spettro della quantità di moto {#scatola_p}
 
-Si consideri l’operatore $P$ sulle funzioni definite fra 0 e $L$. Si trovino gli autovalori quando le funzioni soddisfano la condizione $\psi(L) = e^{i\theta}\psi(0)$, con $\theta$ reale fissato. Si dimostri che con la condizione $\psi(0) = \psi(L) = 0$ l’operatore non ha alcun autovettore.
+Si consideri l’operatore $P$ sull’intervallo fra 0 e $L$, con dominio formato dalle funzioni assolutamente continue con derivata a quadrato integrabile che soddisfano la condizione $\psi(L) = e^{i\theta}\psi(0)$, per $\theta$ reale fissato. Se ne determinino gli autovalori e si dimostri che sostituendo alla condizione precedente il vincolo $\psi(0) = \psi(L) = 0$ si ottiene un operatore privo di autovettori.
 
 ```svolgimento
-Nel primo caso il termine agli estremi della (6) è
+Se entrambe le funzioni del prodotto scalare soddisfano la prima condizione, la differenza dei valori al bordo nella (6) è
 
 $$\phi(L)^*\psi(L) - \phi(0)^*\psi(0) = (e^{-i\theta}e^{i\theta} - 1)\,\phi(0)^*\psi(0) = 0,$$
 
-e l’operatore è hermitiano per ogni $\theta$. L’equazione $-i\hbar\psi' = p\psi$ ha le soluzioni $\psi(x) = Ae^{ipx/\hbar}$, e la condizione impone $e^{ipL/\hbar} = e^{i\theta}$, cioè
+per cui l’operatore è simmetrico per ogni $\theta$. L’equazione agli autovalori $-i\hbar\psi' = p\psi$ ammette le soluzioni $\psi(x) = Ae^{ipx/\hbar}$. Per una soluzione non nulla la condizione al bordo si riduce a $e^{ipL/\hbar} = e^{i\theta}$ e gli autovalori sono pertanto
 
 $$p_n = \frac{\hbar\,(2\pi n + \theta)}{L}, \quad n = 0, \pm 1, \pm 2, \ldots$$
 
-Gli autovalori sono reali, gli autovettori normalizzati con $|A|^2 = 1/L$ sono ortogonali fra loro. A valori diversi di $\theta$ corrispondono spettri diversi, sebbene la formula dell’operatore sia la stessa. Una particella che si muova su un anello attraversato da un flusso magnetico realizza queste condizioni, con $\theta$ proporzionale al flusso.
+Ponendo $|A|^2 = 1/L$ si normalizzano le autofunzioni. Nel prodotto scalare di due di esse il fattore di fase comune si cancella e, se gli indici sono diversi, resta da integrare un esponenziale che compie un numero intero di giri. Le autofunzioni sono dunque ortogonali. Lo spettro cambia al variare di $\theta$ e si ripete dopo un giro completo. Per una particella carica su un anello attraversato da un flusso magnetico si può scegliere una rappresentazione in cui $\theta$ è proporzionale al flusso.
 
-Nel secondo caso le soluzioni dell’equazione sono ancora esponenziali, il cui modulo è costante. Se si annullano in un estremo si annullano dovunque, sicché nessun vettore diverso da zero soddisfa l’equazione, e una base di autovettori manca benché il termine agli estremi sia nullo.
+Nel secondo caso l’equazione differenziale ha ancora soluzioni esponenziali. Il valore nell’origine coincide con la costante moltiplicativa, quindi la condizione di annullamento nel primo estremo impone già che la soluzione sia identicamente nulla.
 
-Una particella fra due pareti ha dunque livelli di energia determinati, che la lezione 7 di Meccanica calcolerà, e in nessuno di essi la quantità di moto ha un valore definito. In dimensione finita ogni matrice hermitiana possiede una base di autovettori; in dimensione infinita occorre una condizione più forte, detta **autoaggiunzione**, che la prima delle due scelte soddisfa e la seconda no.
+Per confrontare i domini si usa il risultato, qui assunto senza dimostrazione, che le funzioni del dominio dell’aggiunto sono assolutamente continue e hanno derivata a quadrato integrabile. Dalla (6) si ricavano allora le condizioni che la prima funzione deve soddisfare affinché il termine al bordo si annulli per ogni scelta della seconda nel dominio assegnato.
+
+Nel primo caso il valore iniziale della seconda funzione è arbitrario. Raccogliendolo a fattor comune, si ricava per la prima funzione la stessa condizione di fase. I due domini coincidono e si ha **autoaggiunzione**. Nel secondo caso la seconda funzione si annulla a entrambi gli estremi, per cui il termine al bordo è nullo quali che siano i valori della prima. L’aggiunto ha quindi dominio più ampio.
+
+Per la particella confinata fra due pareti, l’equazione dell’energia contiene una derivata seconda e ammette soluzioni non nulle che si annullano a entrambi gli estremi. La lezione 7 di Meccanica ne ricaverà i livelli energetici.
 ```
 
-## Problema: La somma degli inversi dei quadrati {#basilea}
+## Problema: L’identità di Parseval e la somma degli inversi dei quadrati {#basilea}
 
-Si calcolino i coefficienti di $f(x) = x$ nella base delle sinusoidi $\sqrt{2}\,\sin n\pi x$ fra 0 e 1. Confrontando le lunghezze, si ricavi la somma degli inversi dei quadrati degli interi positivi.
+Si calcolino i coefficienti di Fourier di $f(x) = x$ nella base ortonormale dei seni $\sqrt{2}\,\sin n\pi x$ sull’intervallo fra 0 e 1. Si applichi poi l’identità di Parseval per sommare gli inversi dei quadrati degli interi positivi.
 
 ```svolgimento
-Integrando per parti,
+Per calcolare il prodotto scalare con ciascun elemento della base si integra per parti, derivando il fattore lineare e integrando il seno. Si ottiene
 
 $$c_n = \sqrt{2}\int_0^1 x\,\sin n\pi x\,dx = \sqrt{2}\left(-\frac{\cos n\pi}{n\pi} + \int_0^1 \frac{\cos n\pi x}{n\pi}\,dx\right) = \frac{\sqrt{2}\,(-1)^{n+1}}{n\pi}.$$
 
-L’ultimo integrale è nullo, perché il coseno compie un numero intero di mezze oscillazioni.
+Nell’ultimo passaggio si è usato il fatto che l’integrale del coseno è nullo perché la sua primitiva, proporzionale al seno, si annulla a entrambi gli estremi.
 
-Il quadrato della lunghezza di $f$ è l’integrale di $x^2$, cioè $1/3$. Poiché le sinusoidi sono una base, esso è uguale alla somma dei quadrati dei coefficienti:
+Il quadrato della norma di $f$ è l’integrale di $x^2$ fra 0 e 1 e vale $1/3$. Uguagliandolo alla somma dei quadrati dei moduli dei coefficienti si ricava
 
 $$\frac{1}{3} = \sum_{n=1}^{\infty} \frac{2}{n^2\pi^2}, \quad \sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}.$$
 
-I primi dieci termini danno 1,550, contro il valore esatto 1,645.
+Arrotondando alla terza cifra decimale si trova 1,550 per la somma dei primi dieci termini e 1,645 per la somma dell’intera serie.
 
-La funzione $f$ vale 1 per $x = 1$, mentre tutte le sinusoidi vi si annullano. L’uguaglianza delle lunghezze sussiste ugualmente, perché la convergenza nel senso della distanza ignora ciò che accade in un punto isolato. Euler trovò la somma nel Settecento per altra via, e il calcolo con le proiezioni ne fa un’applicazione del teorema di Pitagora in infinite dimensioni.
+In questo esempio $f$ vale 1 per $x = 1$, dove tutte le somme parziali della serie di seni si annullano. La differenza in un punto lascia invariata la norma e l’identità di Parseval si applica perché lo sviluppo converge in media quadratica. La somma che Euler aveva calcolato nel Settecento per altra via si ricava così dalla completezza della base dei seni e dal teorema di Pitagora.
 ```
