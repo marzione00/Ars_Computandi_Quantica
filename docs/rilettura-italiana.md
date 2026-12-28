@@ -31,7 +31,7 @@ Le sigle O, A e M indicano rispettivamente le sezioni [Origini](../site/content/
 | 11 | M.1–M.3 | Significato delle grandezze fisiche e limiti delle analogie fra ottica e meccanica | Completata |
 | 12 | M.4–M.5 | Raccordo fra equazioni, condizioni iniziali e interpretazione fisica | Completata |
 | 13 | M.6–M.7 | Successione dei casi e riferimenti a intervalli, grafici e condizioni al contorno | Completata |
-| 14 | M.8–M.10 ed esempi di Meccanica | Rapporto fra casi già svolti, postulati e terminologia dello spin | Da fare |
+| 14 | M.8–M.10 ed esempi di Meccanica | Rapporto fra casi già svolti, postulati e terminologia dello spin | Completata |
 | 15 | 1.1–1.4 ed esempi del modulo 1 | Passaggio dalle premesse fisiche al qubit e al ruolo dell’ambiente | Da fare |
 | 16 | 2.1–2.5 ed esempi del modulo 2 | Concordanza con l’Algebra e precisione dei riferimenti a stati e misure | Da fare |
 | 17 | 3.1–3.3 ed esempi del modulo 3 | Ordine delle operazioni nel disegno, nella prosa e nei commenti | Da fare |
@@ -226,4 +226,21 @@ Gli indici distinguono la profondità di una buca da quella di un circuito e il 
 
 A 360 e 1366 pixel si sono eseguiti i due programmi e gli esperimenti. A 0,190 elettronvolt la trasmissione misurata nel laboratorio passa da 0,024 per una barriera a 0,935 per due barriere. Per la doppia buca simmetrica, aumentando lo spessore della barriera da 0,5 a un nanometro, il tempo di passaggio aumenta da 111 femtosecondi a 1,11 picosecondi. Alzando di 10 millielettronvolt il fondo della buca sinistra, la probabilità massima a destra scende a circa il 4%.
 
-La tappa 14 comprende [L’oscillatore armonico](../site/content/it/lessons/meccanica/08-oscillatore.md), [I postulati](../site/content/it/lessons/meccanica/09-postulati.md), [Lo spin](../site/content/it/lessons/meccanica/10-spin.md) e gli [esempi di Meccanica](../site/content/it/examples/meccanica.md).
+### Tappa 14 · Oscillatore, misura e dinamica dello spin
+
+La tappa conclude la rilettura delle dieci lezioni di Meccanica. Per le ultime tre lezioni e la raccolta di esempi si sono esaminati quattro obiettivi, 30 titoli di sezione, due tabelle, nove didascalie, i commenti di sei programmi, le consegne di due esperimenti e nove problemi con i relativi svolgimenti. Sono stati modificati 22 titoli.
+
+- In [L’oscillatore armonico](../site/content/it/lessons/meccanica/08-oscillatore.md) la positività dell’operatore numero giustifica il limite inferiore dei livelli. La figura dei due pacchetti distingue la conservazione della forma durante il moto dal ritorno alla distribuzione iniziale dopo un periodo. Per il transmon si confrontano le prime due frequenze di transizione con quelle ricavate dalla diagonalizzazione numerica. L’approssimazione al primo ordine ne sottostima la separazione di circa 34,5 megahertz.
+- In [I postulati](../site/content/it/lessons/meccanica/09-postulati.md) si esplicitano le ipotesi sulle misure ideali e sull’indipendenza delle probabilità dal contesto. Il programma sulla parità mostra quali correlazioni sopravvivano alla proiezione su un autospazio degenere. Nel problema sull’effetto Zenone si distinguono la probabilità di ottenere sempre zero e quella di ottenere zero all’ultima misura. La prima supera 0,99 per la prima volta con 246 misure, mentre lo sviluppo al primo ordine ne indica 247.
+- In [Lo spin](../site/content/it/lessons/meccanica/10-spin.md) si distinguono il ritorno del vettore dei valori medi dopo un giro e quello dello spinore dopo due. La trattazione della risonanza separa il moto osservato in laboratorio da quello nel riferimento rotante. Per il metodo di Ramsey si confrontano la larghezza della frangia e la precisione con cui si stima la posizione del massimo.
+- Negli [esempi di Meccanica](../site/content/it/examples/meccanica.md) si motivano le due porte di Hadamard usate per la preparazione sulla griglia e si identifica il qubit che controlla la rotazione dello spin nell’interferometro. Per tre misure successive la sequenza 000 ha probabilità 27/64. Sommando le probabilità delle quattro sequenze che terminano in zero si ottiene 36/64.
+
+Rispetto alla tappa 13 restano invariati le fonti, i 30 identificatori di sezione, le istruzioni dei programmi e i risultati attesi. Su 381 espressioni in linea si è corretta la disuguaglianza della stima al primo ordine in M.9 e si sono esplicitati con parentesi i rapporti fra le grandezze in due espressioni di M.10. Delle 37 formule isolate è cambiato soltanto l’arrotondamento del campo necessario per la rotazione del neutrone, pari a circa 7,55 millitesla con i dati assegnati.
+
+Gli indici distinguono i gruppi di ricerca dai gruppi algebrici, il periodo dell’oscillatore dall’ordine di un numero e gli stati stazionari dell’oscillatore dal modello di Bohr. I rinvii ai codici degeneri escludono gli autovalori degeneri. Le occorrenze di Scott Aaronson non compaiono più sotto Dana Scott.
+
+In Chromium si sono seguiti 17 rinvii per lingua e si sono eseguiti i sei programmi e i due esperimenti a 360 e 1366 pixel di larghezza. A 320, 360, 390 e 1366 pixel si sono verificati i 37 fotogrammi delle nove figure italiane e l’apertura e la chiusura dei nove svolgimenti in entrambe le lingue. Sono state superate 116 prove automatiche e le verifiche di integrità.
+
+La traduzione inglese di M.9 conserva la precedente stima della soglia. Nella tappa 28, dedicata anche alle figure di Meccanica, occorrerà precisare nei fotogrammi dell’effetto Zenone che la curva rappresenta la probabilità della sequenza di soli zeri.
+
+La tappa 15 comprende [Dai quanti all’ampiezza di probabilità](../site/content/it/lessons/1/01-cammini.md), [Il qubit e la sfera di Bloch](../site/content/it/lessons/1/02-qubit.md), [La realizzazione fisica dei qubit](../site/content/it/lessons/1/03-realizzazione.md), [L’ambiente e la decoerenza](../site/content/it/lessons/1/04-ambiente.md) e gli [esempi del modulo 1](../site/content/it/examples/1.md).

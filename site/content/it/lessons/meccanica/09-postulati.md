@@ -1,82 +1,84 @@
 ---
 titolo: I postulati
-obiettivo: Formulare i sei postulati della teoria, esaminarne l’indipendenza e discutere le conseguenze di alcune modifiche alle leggi di evoluzione e di misura.
+obiettivo: Formulare i postulati per i sistemi di dimensione finita, precisare le ipotesi della regola di Born e ricavare le probabilità di una sequenza di misure.
 simbolo: misura
 fonti: M. Born, Zur Quantenmechanik der Stoßvorgänge, 1926 | P. A. M. Dirac, The Principles of Quantum Mechanics, 1930 | J. von Neumann, Mathematische Grundlagen der Quantenmechanik, 1932 | M. A. Naimark, Spectral Functions of a Symmetric Operator, 1940 | G. Lüders, Über die Zustandsänderung durch den Meßprozeß, 1951 | A. M. Gleason, Measures on the Closed Subspaces of a Hilbert Space, 1957 | B. Misra, E. C. G. Sudarshan, The Zeno’s Paradox in Quantum Theory, 1977 | I. D. Ivanovic, How to Differentiate between Non-Orthogonal States, 1987 | W. M. Itano, D. J. Heinzen, J. J. Bollinger, D. J. Wineland, Quantum Zeno Effect, 1990 | D. S. Abrams, S. Lloyd, Nonlinear Quantum Mechanics Implies Polynomial-Time Solution for NP-Complete and #P Problems, 1998 | S. Aaronson, Is Quantum Mechanics an Island in Theoryspace?, 2004 | S. Aaronson, Quantum Computing, Postselection, and Probabilistic Polynomial-Time, 2005 | Haroche, Raimond, §2.1
 ---
-Paul Dirac nel 1930 e John von Neumann nel 1932 organizzarono in forma assiomatica le ipotesi che si erano affermate nello studio dei singoli problemi della meccanica quantistica. Dirac cercava soprattutto un linguaggio comune alle diverse formulazioni della teoria, mentre von Neumann ne studiava i fondamenti matematici. La formulazione adottata qui incorpora una modifica del 1951 e si limita ai sistemi con un numero finito di stati perfettamente distinguibili.
+Nello studio della doppia buca e dell’oscillatore armonico si è passati dall’hamiltoniana ai valori possibili dell’energia e dallo stato iniziale alle probabilità di misurarli. Per prevedere l’esito di una seconda misura occorre precisare anche come la prima modifichi lo stato, in particolare quando più autovettori indipendenti corrispondono allo stesso risultato.
 
-La distinzione fra postulati indipendenti e conseguenze deducibili dagli altri enunciati consente di precisare quali ipotesi siano necessarie per descrivere l’interferenza e quali vincoli esse impongano ai modelli di calcolo.
+Nei trattati del 1930 e del 1932, Paul Dirac e John von Neumann diedero forma assiomatica alle regole emerse dallo studio dei singoli sistemi fisici. I sei enunciati che seguono si riferiscono agli spazi di dimensione finita e alle misure proiettive ideali. Per lo stato successivo alla misura si adotta la prescrizione proposta nel 1951 da Gerhart Lüders.
 
 ## I postulati della meccanica quantistica {#enunciati}
 
-**1. Stati.** A un sistema corrisponde uno spazio vettoriale complesso con prodotto scalare. Uno stato è rappresentato da un vettore $\ket{\psi}$ di lunghezza 1, e due vettori che differiscono per un fattore di modulo 1 rappresentano lo stesso stato.
+**1. Stati.** A ogni sistema si associa uno spazio vettoriale complesso con prodotto scalare. Uno stato puro è rappresentato da un vettore $\ket{\psi}$ di norma unitaria, definito a meno di un fattore di fase comune a tutte le componenti.
 
-**2. Grandezze.** A ogni grandezza misurabile corrisponde un operatore hermitiano $A$, che per il teorema spettrale si scrive
+**2. Osservabili.** A ogni grandezza fisica osservabile si associa un operatore hermitiano $A$, che per il teorema spettrale ammette la decomposizione
 
 $$A = \sum_k a_kP_k, \quad P_jP_k = 0 \text{ se } j \neq k, \quad \sum_k P_k = I.$$
 
-I numeri $a_k$ sono gli autovalori distinti, e $P_k$ è il proiettore sul sottospazio degli autovettori relativi ad $a_k$.
+dove gli $a_k$ sono gli autovalori distinti e ciascun $P_k$ è il proiettore ortogonale sull’autospazio relativo ad $a_k$.
 
-**3. Risultati.** La misura di $A$ fornisce uno degli autovalori. La probabilità di $a_k$ è il quadrato della lunghezza della proiezione,
+**3. Esiti e probabilità.** I possibili esiti della misura di $A$ sono i suoi autovalori. Per la regola di Born, la probabilità di ottenere $a_k$ è il quadrato della norma della proiezione dello stato sull’autospazio corrispondente,
 
 $$p_k = \Vert P_k\psi\Vert^2 = \bra{\psi}P_k\ket{\psi}.$$
 
-**4. Stato dopo la misura.** Se il risultato è $a_k$, il sistema si trova nello stato
+**4. Stato dopo la misura.** Se si osserva il valore $a_k$, lo stato del sistema subito dopo la misura è dato dalla proiezione normalizzata
 
 $$\ket{\psi_k} = \frac{P_k\ket{\psi}}{\sqrt{p_k}}.$$
 
-**5. Evoluzione.** Fra una misura e l’altra lo stato di un sistema isolato si trasforma secondo un operatore unitario, soluzione dell’equazione $i\hbar\,d\ket{\psi}/dt = H\ket{\psi}$.
+**5. Evoluzione.** Fra due misure il vettore di stato di un sistema isolato soddisfa l’equazione di Schrödinger $i\hbar\,d\ket{\psi}/dt = H\ket{\psi}$. Poiché l’hamiltoniana è hermitiana, l’operatore che trasforma lo stato iniziale nello stato a un istante successivo è unitario.
 
-**6. Sistemi composti.** Lo spazio degli stati di un sistema formato da due parti è il prodotto tensoriale dei loro spazi, costruito nella lezione 9 di Algebra.
+**6. Sistemi composti.** Lo spazio degli stati di un sistema composto è il prodotto tensoriale degli spazi dei sottosistemi, secondo la costruzione della lezione 9 di Algebra.
 
-La tabella confronta ciascun enunciato con il corrispondente della meccanica classica.
+Il confronto con la meccanica classica si riferisce a un sistema del quale sia assegnato lo stato iniziale e a misure ideali delle sue grandezze fisiche.
 
 | | Meccanica classica | Meccanica quantistica |
 |---|---|---|
-| Stato | punto dello spazio delle fasi | vettore di lunghezza 1 |
-| Grandezza | funzione dello stato | operatore hermitiano |
-| Risultato di una misura | valore della funzione, certo | autovalore, con una probabilità |
-| Stato dopo la misura | in linea di principio invariato | proiettato |
-| Evoluzione | equazioni di Hamilton, reversibile | unitaria, reversibile |
-| Due sistemi | coppie di stati, le dimensioni si sommano | prodotto tensoriale, le dimensioni si moltiplicano |
+| Stato puro | punto dello spazio delle fasi | vettore unitario a meno di una fase |
+| Osservabile | funzione sullo spazio delle fasi | operatore hermitiano |
+| Esito della misura | valore della funzione nel punto dato | autovalore con probabilità data dalla (2) |
+| Stato dopo la misura | in linea di principio invariato | proiezione normalizzata |
+| Evoluzione di un sistema isolato | flusso hamiltoniano reversibile | trasformazione unitaria reversibile |
+| Spazio di due sistemi | prodotto cartesiano degli spazi delle fasi | prodotto tensoriale degli spazi degli stati |
 
-Gli enunciati 1, 2, 5 e 6 hanno un corrispondente classico quasi letterale. Il terzo e il quarto introducono il caso e l’irreversibilità, e riguardano entrambi la misura.
+Nel prodotto cartesiano le dimensioni dei due spazi si sommano, mentre nel prodotto tensoriale si moltiplicano. Per due qubit si ottiene così uno spazio di dimensione quattro, nel quale la misura della parità permette di esaminare quali informazioni sullo stato iniziale si conservino dopo la proiezione.
 
-## La regola di Lüders {#luders}
+## La regola di Lüders e la misura di parità {#luders}
 
-Il quarto enunciato, nella forma riportata, è dovuto a Gerhart Lüders, e sostituisce quello, differente, di von Neumann, che coincide con la (3) quando ogni autovalore ha un solo autovettore. Se gli autovettori sono più d’uno, von Neumann riteneva che l’apparecchio scegliesse una base del sottospazio e riducesse lo stato a uno dei suoi elementi. Lüders osservò che in tal modo la misura di una grandezza costante, che non fornisce alcuna informazione, altererebbe comunque lo stato, e che la prescrizione corretta consiste nel proiettare sull’intero sottospazio.
+Quando l’autovalore osservato è semplice, l’esito individua un unico stato puro. Se invece l’autovalore è degenere, la ripetibilità della misura richiede soltanto che lo stato finale appartenga all’autospazio corrispondente. Una possibilità discussa da von Neumann consiste nel misurare un’osservabile che distingua anche i vettori di una base di quell’autospazio.
+
+La proiezione di Lüders conserva i rapporti fra le ampiezze delle componenti interne all’autospazio selezionato. Nel caso limite dell’osservabile identità, per esempio, il proiettore coincide con l’identità stessa e la misura lascia invariato qualsiasi stato iniziale.
 
 ```figura nome=sottospazio
-Per un’osservabile con due autovalori in uno spazio di dimensione tre, gli autospazi sono rappresentati da un piano e dalla retta a esso perpendicolare.
+Al primo esito corrisponde il piano e al secondo la retta a esso perpendicolare. Il confronto fra la proiezione sul piano e quella su uno dei suoi assi mostra in quale dei due casi si conserva il rapporto fra le componenti nel piano.
 ```
 
-Per distinguere una misura di parità dalla misura separata dei singoli qubit si considerino due qubit preparati ciascuno nello stato $\ket{+}$. Ai due valori della parità corrispondono due sottospazi di dimensione 2. Quando la misura segnala che i valori coincidono, il sistema si trova nella sovrapposizione $(\ket{00} + \ket{11})/\sqrt{2}$, dalla quale l’esito della misura di parità non consente di dedurre il valore comune.
+Si preparino due qubit, ciascuno nello stato $\ket{+}$. Nella base di calcolo le quattro coppie di cifre hanno la stessa ampiezza. Una misura di parità le ripartisce in due classi, ciascuna delle quali genera un autospazio di dimensione due. All’esito pari corrisponde la sovrapposizione $(\ket{00} + \ket{11})/\sqrt{2}$, mentre all’esito dispari corrisponde la sovrapposizione con uguali ampiezze di 01 e 10.
 
-Il programma esegue questa misura con l’aiuto di un terzo qubit, e poi verifica con due porte H che la sovrapposizione è rimasta.
+Le due porte controllate del programma registrano in un qubit ausiliario la somma modulo due delle cifre. Dopo la misura dell’ausiliario si applica una porta di Hadamard a ciascun qubit per verificare se si è conservata la coerenza fra le due componenti della sovrapposizione.
 
 ```esempio vista=results
-// Misura se due qubit sono uguali, senza leggere i loro valori.
+// Misura la parità di due qubit e verifica la correlazione nella base degli stati + e −.
 
-// I due qubit da confrontare.
+// Il registro contiene i due qubit di cui si misura la parità.
 qubit[2] q;
-// Il qubit che riceverà la risposta.
+// Il qubit ausiliario parte dallo stato 0.
 qubit parita;
-// I tre bit conservano la risposta e le due letture finali.
+// I tre bit registrano la parità e le due letture successive.
 bit[3] c;
-// Porta i due qubit nello stato +.
+// Prepara ciascun qubit nello stato +.
 h q;
-// Copia nella risposta la parità del primo.
+// La prima porta somma all’ausiliario la cifra di peso 2.
 cx q[1], parita;
-// Vi aggiunge quella del secondo.
+// La seconda completa la somma modulo due con la cifra di peso 1.
 cx q[0], parita;
-// Legge la risposta: 0 se i due valori sono uguali.
+// Si legge 0 se le cifre coincidono e 1 se sono diverse.
 c[2] = measure parita;
-// Passa alla base degli stati + e −, nella quale si vede la sovrapposizione.
+// Le porte di Hadamard permettono di misurare entrambi i qubit nella base degli stati + e −.
 h q;
-// Legge il primo qubit.
+// Registra il primo esito nella cifra centrale.
 c[1] = measure q[1];
-// Legge il secondo.
+// Registra il secondo esito nella cifra di destra.
 c[0] = measure q[0];
 ```
 ```uscita
@@ -86,104 +88,110 @@ c[0] = measure q[0];
 111 1/4
 ```
 
-Le due letture finali coincidono sempre. Se la misura avesse ridotto lo stato a $\ket{00}$ o a $\ket{11}$, come nella versione di von Neumann, esse sarebbero indipendenti, e i risultati possibili otto. La correzione degli errori, nel modulo 7, misura grandezze di questo tipo, e dipende interamente dalla (3).
+Le ultime due cifre coincidono per entrambi i valori della parità. Si supponga invece di misurare separatamente i qubit nella base di calcolo e di conservare soltanto la parità. Per l’esito zero si otterrebbe una miscela degli stati $\ket{00}$ e $\ket{11}$, per l’esito uno una miscela analoga degli altri due stati. Dopo le porte di Hadamard le letture sarebbero indipendenti e le otto terne di risultati avrebbero tutte la stessa probabilità. La possibilità di misurare la parità conservando la coerenza entro ciascun autospazio è alla base dei procedimenti di correzione degli errori del modulo 7.
 
-## L’origine della regola di Born {#gleason}
+## Il teorema di Gleason e la regola di Born {#gleason}
 
-Con uno stato e un proiettore si possono costruire molte espressioni, e la scelta della (2) sembra a prima vista un’ipotesi indipendente dalle altre. Andrew Gleason dimostrò nel 1957 che la scelta è quasi obbligata, rispondendo a una domanda del matematico George Mackey.
+Il terzo postulato assegna una probabilità a ogni proiettore mediante la (2). Nel 1957 Andrew Gleason, rispondendo a un quesito di George Mackey, stabilì sotto quali ipotesi si possa ricavare la forma di questa dipendenza dalle relazioni fra i proiettori.
 
-Si supponga di sapere soltanto che i risultati di una misura corrispondono a proiettori ortogonali fra loro, e di cercare una regola che assegni a ogni proiettore $P$ una probabilità $f(P)$. Si richiedano due condizioni: le probabilità dei risultati di una misura devono avere somma 1, e il numero assegnato a $P$ deve essere lo stesso in tutte le misure nelle quali $P$ compare.
+A ogni proiettore $P$ si assegni un numero non negativo $f(P)$ in modo che, per ogni famiglia di proiettori a due a due ortogonali la cui somma sia l’identità, le probabilità abbiano somma uno. La probabilità assegnata a $P$ deve inoltre essere indipendente dalla famiglia in cui $P$ compare, ossia dal contesto della misura.
 
-**Teorema di Gleason.** Se la dimensione dello spazio è almeno 3, ogni regola che soddisfi le due condizioni ha la forma $f(P) = \sum_j w_j\bra{\psi_j}P\ket{\psi_j}$, dove i numeri $w_j$ sono positivi e hanno somma 1.
+**Teorema di Gleason.** Se la dimensione dello spazio è almeno tre, ogni assegnazione che soddisfi queste condizioni si scrive $f(P) = \sum_j w_j\bra{\psi_j}P\ket{\psi_j}$, dove i vettori sono ortonormali e i pesi $w_j$ sono positivi e hanno somma uno.
 
-La somma con i pesi $w_j$ descrive una preparazione incerta, nella quale non si sa quale degli stati sia stato prodotto, ed è stata studiata nella lezione 10 di Algebra. Per una preparazione completa resta la (2). La dimostrazione è lunga e viene omessa; il caso reale di dimensione 3 permette di coglierne il senso. Un proiettore su una retta corrisponde a una direzione, una misura completa a una terna di direzioni perpendicolari, e la condizione sulla somma è il teorema di Pitagora: i quadrati delle proiezioni di un vettore di lunghezza 1 su tre assi perpendicolari hanno sempre somma 1. Il teorema afferma che non vi è altro modo di ottenere lo stesso risultato per tutte le terne.
+La somma con pesi $w_j$ si ottiene applicando la regola di Born alla decomposizione spettrale della matrice di densità studiata nella lezione 10 di Algebra. Per uno stato puro la matrice ha rango uno e rimane un solo termine, come nella (2).
+
+La figura illustra il caso reale in dimensione tre. Per il teorema di Pitagora i quadrati delle proiezioni di un vettore unitario sugli assi di una qualunque terna ortonormale hanno somma uno. La stessa proprietà vale per ogni media ponderata di tali assegnazioni con pesi non negativi di somma uno. Gleason dimostrò che ogni assegnazione compatibile con tutte le terne si ottiene in questo modo. Per la dimostrazione si rinvia al lavoro del 1957.
 
 ```figura nome=terna
-Al ruotare della terna di assi ortogonali, le tre barre indicano i quadrati delle proiezioni di un vettore fisso sugli assi.
+Le barre rappresentano le probabilità associate a tre assi ortogonali per uno stato puro fissato. Ruotando la terna cambiano le singole probabilità, mentre la loro somma rimane pari a uno.
 ```
 
-In dimensione 2 l’enunciato è falso, perché ogni direzione ha una sola perpendicolare, ogni proiettore compare in una sola misura completa, e la seconda condizione è priva di contenuto: si possono fissare le probabilità a piacere su un quarto di circonferenza e completarle altrove. Il teorema mostra dunque quanto pesi l’ipotesi che una probabilità sia indipendente dalle altre domande poste insieme, la stessa che nella parte storica si è chiamata indipendenza dal contesto.
+In dimensione due, a ogni proiettore di rango uno corrisponde un solo proiettore complementare di rango uno. Si può quindi scegliere arbitrariamente la probabilità di un elemento di ciascuna coppia e assegnare all’altro il complemento a uno. Poiché coppie distinte non hanno proiettori in comune, le condizioni del teorema ammettono anche assegnazioni che nessuna matrice di densità può riprodurre.
 
-## L’effetto Zenone {#zenone}
+## Misure ripetute ed effetto Zenone {#zenone}
 
-Il quarto e il quinto enunciato descrivono due modi di evolvere, e la loro alternanza produce effetti misurabili. Un sistema che parta da $\ket{0}$ e che in assenza di osservazioni passi in $\ket{1}$ dopo il tempo $T$ si trova ancora in $\ket{0}$, al tempo $t$, con probabilità $\cos^2(\pi t/2T)$. Se nel frattempo si eseguono $n$ misure a intervalli uguali, l’ultima al tempo $T$, ciascuna trova il sistema in $\ket{0}$ con probabilità $\cos^2(\pi/2n)$ e in tal caso lo riporta allo stato iniziale. La probabilità che tutte diano 0 è
+Si consideri un sistema a due livelli sul quale agisce un impulso risonante di ampiezza costante. In assenza di misure, l’impulso trasferisce il sistema da $\ket{0}$ a $\ket{1}$ nel tempo $T$. Come si ricaverà nella lezione 10, la probabilità di trovarlo in $\ket{0}$ all’istante $t$ è $\cos^2(\pi t/2T)$.
+
+Si eseguano $n$ misure a intervalli uguali, l’ultima all’istante $T$. Se tutte le misure precedenti hanno dato zero, il sistema inizia l’intervallo successivo nello stato $\ket{0}$ e la probabilità condizionata di ottenere ancora zero è $\cos^2(\pi/2n)$. Moltiplicando le probabilità condizionate si ottiene la probabilità che l’intera sequenza sia costituita da zeri,
 
 $$P_n = \left(\cos^2\frac{\pi}{2n}\right)^n \approx 1 - \frac{\pi^2}{4n}.$$
 
-Tende a 1 al crescere di $n$, cosicché un sistema osservato con frequenza sempre maggiore rimane nello stato iniziale. La ragione è l’andamento quadratico delle probabilità per tempi brevi, che dividendo il tempo in $n$ parti riduce ciascun termine di $n^2$ volte. Una transizione a velocità costante, come quella di un bit classico disturbato dal calore, non risentirebbe delle osservazioni.
+La probabilità della sequenza di soli zeri tende a uno al crescere di $n$, poiché per tempi brevi la probabilità di transizione è proporzionale al quadrato del tempo. A durata totale fissata, suddividendo l’impulso in $n$ intervalli, la probabilità di transizione in ciascun intervallo si riduce di un fattore dell’ordine di $n^2$, mentre il numero di intervalli cresce solo linearmente.
 
 ```figura nome=zenone
-La probabilità di permanenza nello stato iniziale si confronta per sequenze di 1, 2, 4 e 16 misure, assumendo che ciascuna abbia dato esito 0.
+Le quattro curve si riferiscono a sequenze di 1, 2, 4 e 16 misure. L’ordinata indica la probabilità di ottenere sempre zero fino al tempo indicato in ascissa, includendo una misura a quell’istante.
 ```
 
-Baidyanath Misra e George Sudarshan diedero al fenomeno il nome di Zenone nel 1977. Wayne Itano e i suoi collaboratori lo osservarono nel 1990 con circa cinquemila ioni di berillio, sottoposti a un segnale che li avrebbe trasferiti da un livello a un altro e a un numero di impulsi di luce compreso fra 1 e 64. Le frequenze misurate seguirono la (4), corretta per le imperfezioni dell’apparato.
+Baidyanath Misra e George Sudarshan introdussero nel 1977 il nome di **effetto Zenone** per questa inibizione delle transizioni. Nel 1990 Wayne Itano e collaboratori sottoposero un insieme di ioni di berillio a un impulso a radiofrequenza, interponendo fino a 64 impulsi di luce per misurare lo stato degli ioni. La frazione di ioni che al termine occupava il livello iniziale comprendeva anche quelli che lo avevano lasciato e vi erano tornati. Per confrontare la previsione teorica con questa osservazione occorre quindi sommare le probabilità di più sequenze di esiti, come nel secondo problema.
 
 ## Misure generalizzate {#generali}
 
-La (1) obbliga il numero dei risultati a non superare la dimensione dello spazio. Nel laboratorio si incontrano misure che ne hanno di più, e il modo di descriverle non richiede nuovi postulati. Si unisce al sistema un qubit ausiliario, si applica una trasformazione unitaria a entrambi e si misura l’ausiliario. Per il sistema ne risultano operatori $M_k$, uno per risultato, con
+In uno spazio di dimensione finita il numero di autovalori distinti di un’osservabile non può superare la dimensione dello spazio. Per costruire una misura con un numero maggiore di esiti si può accoppiare il sistema a un ausiliario di dimensione sufficiente, preparato in uno stato puro fissato. Applicata una trasformazione unitaria al sistema composto, si misura l’ausiliario in una base ortonormale. Le componenti lungo i vettori di questa base dipendono linearmente dallo stato iniziale del sistema tramite operatori $M_k$ che soddisfano le relazioni
 
 $$p_k = \bra{\psi}M_k^\dagger M_k\ket{\psi}, \quad \sum_k M_k^\dagger M_k = I,$$
 
-e stati finali proporzionali a $M_k\ket{\psi}$. Viceversa, ogni famiglia di operatori che soddisfi la seconda delle (5) si può realizzare in questo modo, per un teorema che risale a Mark Naimark, del 1940. Il primo esercizio ne dà un’applicazione, nella quale tre risultati su un solo qubit permettono un compito impossibile con due.
+Per ciascun esito di probabilità positiva, lo stato successivo alla misura è proporzionale a $M_k\ket{\psi}$. Viceversa, la seconda delle (5) garantisce che l’applicazione che raccoglie queste componenti nello spazio del sistema composto conservi il prodotto scalare. Completando una base ortonormale del sottospazio iniziale e la sua immagine si estende l’applicazione a una trasformazione unitaria. Questa costruzione realizza in dimensione finita la dilatazione di Naimark, di cui il primo problema presenta un’applicazione a una misura con tre esiti su un solo qubit.
 
-## Stati e misure nei modelli probabilistici classici {#classico}
+## Probabilità classiche e trasformazioni delle ampiezze {#classico}
 
-Con gli stessi enunciati, opportunamente modificati, si descrive una macchina probabilistica. Lo stato è una distribuzione, cioè un vettore con componenti non negative di somma 1; l’evoluzione è una matrice stocastica; la lettura produce un valore con la probabilità assegnata, e lo stato successivo è la distribuzione condizionata; due macchine si descrivono con il prodotto delle distribuzioni. Dei sei enunciati cambia in sostanza il primo, poiché a essere conservata è la somma delle componenti e non quella dei loro quadrati.
+Lo stato di una macchina probabilistica classica si descrive con un vettore di probabilità, le cui componenti sono non negative e hanno somma uno. Una matrice stocastica trasforma ogni distribuzione iniziale in un’altra distribuzione e, una volta osservato un esito, si passa alla distribuzione condizionata. Per due macchine occorre assegnare una distribuzione congiunta, che si riduce al prodotto delle due distribuzioni marginali nel caso di indipendenza.
 
-Nel 2004 Scott Aaronson studiò le trasformazioni lineari ammissibili al variare dell’esponente. Se si richiede di conservare la somma delle potenze $p$ dei moduli, con $p$ diverso da 1 e da 2, le sole trasformazioni lineari ammesse permutano le componenti e ne cambiano la fase. La teoria che ne risulta non contiene interferenza, e il terzo esercizio lo dimostra in un caso. Anche altre modifiche avrebbero conseguenze difficili da accettare: Daniel Abrams e Seth Lloyd mostrarono nel 1998 che un’evoluzione non lineare, per quanto debole, permetterebbe in quasi tutti i casi di risolvere in tempo polinomiale i problemi NP-completi. Aaronson dimostrò che lo stesso accadrebbe, per una classe ancora più ampia, se la (2) contenesse un esponente diverso da 2, oppure se si potesse scegliere il risultato di una misura invece di affidarlo al caso.
+Per le ampiezze quantistiche si conserva la somma dei moduli al quadrato. Scott Aaronson ha esaminato nel 2004 le conseguenze della sostituzione del quadrato con una potenza di esponente reale positivo $p$. Se si impone la conservazione della somma delle potenze dei moduli per ogni vettore complesso, per $p$ diverso da 1 e da 2 le sole trasformazioni lineari invertibili ammesse sono permutazioni delle componenti accompagnate da fattori di fase. Il terzo problema dimostra questo risultato per il piano reale e l’esponente quattro.
 
-Questi risultati non provano che i postulati siano veri, compito che spetta all’esperimento. Mostrano che la classe BQP, che il modulo 4 introdurrà, è legata alla loro forma esatta, e che chi proponga di correggerli deve accettare macchine molto più potenti di quelle che oggi si ritengono possibili.
+Daniel Abrams e Seth Lloyd hanno studiato nel 1998 modelli con evoluzione non lineare nei quali si possono risolvere in tempo polinomiale problemi NP-completi. Aaronson ha invece studiato modelli in cui si modifica la legge delle probabilità, conservando l’evoluzione unitaria, o si ammette la postselezione, ossia la possibilità di condizionare il calcolo a un esito di probabilità anche molto piccola senza sostenere il costo delle ripetizioni.
+
+Con la postselezione, i problemi di decisione che un calcolatore quantistico può risolvere in tempo polinomiale con probabilità di errore al più pari a un terzo costituiscono la classe PP. Essa comprende i problemi per i quali una macchina probabilistica classica, in tempo polinomiale, dà la risposta corretta con probabilità strettamente maggiore di un mezzo, anche se il margine è arbitrariamente piccolo. Il confronto con la classe BQP del calcolo quantistico ordinario, introdotta nel modulo 4, presuppone dunque che si specifichi quali operazioni di misura siano ammesse e come se ne valuti il costo.
 
 ## Problema: Discriminazione senza errori di stati non ortogonali {#senza_errori}
 
-Un apparecchio produce, con uguale frequenza, uno di due stati reali $\ket{\phi_0}$ e $\ket{\phi_1}$ che formano un angolo $\theta$. Si cerchi una misura che non sbagli mai, e che possa però dichiarare di non sapere. Si calcoli la probabilità di successo e la si confronti con quella di una misura ordinaria.
+Una sorgente prepara con uguali probabilità due stati puri distinti di un qubit, rappresentati da vettori reali $\ket{\phi_0}$ e $\ket{\phi_1}$. Si scelgano le fasi in modo che l’angolo $\theta$ fra i vettori sia acuto. Si determini la massima probabilità di identificare lo stato senza errori ammettendo un esito inconcludente. Si confronti il risultato con quello di una misura proiettiva sul solo qubit.
 
 ```svolgimento
-Una risposta certa «è il primo» deve avere probabilità nulla quando lo stato è il secondo. L’operatore corrispondente deve quindi annullare $\ket{\phi_1}$, ed è un multiplo del proiettore sulla direzione perpendicolare $\ket{\phi_1^\perp}$. Lo stesso vale per l’altra risposta. Si ponga
+Affinché l’esito zero identifichi con certezza il primo stato, l’operatore positivo associato a tale esito deve annullare $\ket{\phi_1}$. In dimensione due esso è quindi proporzionale al proiettore sulla direzione ortogonale $\ket{\phi_1^\perp}$. Lo stesso argomento vale per il secondo esito. Poiché i due stati sono equiprobabili, scambiandoli mediante la riflessione rispetto alla bisettrice e scambiando i nomi degli esiti si ottiene una misura con la stessa probabilità di successo. La media delle due misure conserva la probabilità di successo e uguaglia i due coefficienti. Si può quindi porre
 
 $$E_0 = c\,\ket{\phi_1^\perp}\bra{\phi_1^\perp}, \quad E_1 = c\,\ket{\phi_0^\perp}\bra{\phi_0^\perp}, \quad E_? = I - E_0 - E_1,$$
 
-dove $E_k$ indica il prodotto $M_k^\dagger M_k$. Il coefficiente $c$ deve essere il più grande possibile, con la condizione che $E_?$ non dia mai probabilità negative.
+dove $E_k$ indica il prodotto $M_k^\dagger M_k$. Si cerca il massimo valore di $c$ compatibile con la positività dell’operatore $E_?$ corrispondente all’esito inconcludente.
 
-I due vettori perpendicolari formano fra loro lo stesso angolo $\theta$. La somma dei loro proiettori ha autovalori $1 \pm \cos\theta$, relativi alle due bisettrici, come si verifica calcolando la lunghezza delle proiezioni. L’autovalore più piccolo di $E_?$ è $1 - c(1 + \cos\theta)$, e il valore massimo di $c$ è $1/(1 + \cos\theta)$.
+Ruotando entrambi i vettori iniziali di un angolo retto si ottengono due vettori ortogonali ai rispettivi stati, ancora separati dall’angolo $\theta$. Applicando la somma dei due proiettori alla somma e alla differenza dei vettori si trovano gli autovalori $1 \pm \cos\theta$. Il più piccolo autovalore di $E_?$ vale quindi $1 - c(1 + \cos\theta)$, per cui il massimo valore ammissibile di $c$ è $1/(1 + \cos\theta)$.
 
-La probabilità di riconoscere $\ket{\phi_0}$ è $c\,|\braket{\phi_1^\perp}{\phi_0}|^2 = c\sin^2\theta$, cioè
+La probabilità di riconoscere $\ket{\phi_0}$ quando è stato preparato il primo stato è $c\,|\braket{\phi_1^\perp}{\phi_0}|^2 = c\sin^2\theta$. Per simmetria la stessa probabilità vale per il secondo stato e coincide perciò con la probabilità complessiva di successo,
 
 $$P = \frac{\sin^2\theta}{1 + \cos\theta} = 1 - \cos\theta = 1 - |\braket{\phi_0}{\phi_1}|.$$
 
-È il valore ottimo, trovato fra il 1987 e il 1988 da Igor Ivanovic, Dennis Dieks e Asher Peres. Per gli stati $\ket{0}$ e $\ket{+}$ vale $1 - 1/\sqrt{2}$, circa 0,293.
+Il risultato, ottenuto fra il 1987 e il 1988 da Ivanovic, Dieks e Peres, dà per gli stati $\ket{0}$ e $\ket{+}$ una probabilità di successo pari a $1 - 1/\sqrt{2}$, circa 0,293.
 
-Con una misura ordinaria a due risultati, scelta nella base degli autovettori di uno dei due stati a caso, si ottiene una risposta certa con probabilità $\frac{1}{2}\sin^2\theta$, cioè 0,25 nello stesso esempio. È ciò che accade nella crittografia quantistica, nel modulo 7, quando il ricevente legge una cifra in una base scelta a caso. La misura che sbaglia il meno possibile, ma che talvolta sbaglia, indovina invece con probabilità $\frac{1}{2}(1 + \sin\theta)$, 0,854, secondo la formula dimostrata in un esercizio della lezione 10 di Algebra. Quale delle tre misure sia preferibile dipende dal costo che si attribuisce a un errore e da quello che si attribuisce a una mancata risposta.
+Con una misura proiettiva in una base che contiene il primo stato, soltanto l’esito ortogonale a tale stato identifica con certezza il secondo. La probabilità complessiva di successo scende a $\frac{1}{2}\sin^2\theta$, pari a 0,25 nell’esempio. Se invece si richiede una risposta a ogni prova e si ammette la possibilità di errore, la misura ottima della lezione 10 di Algebra identifica correttamente lo stato con probabilità $\frac{1}{2}(1 + \sin\theta)$, circa 0,854. In quest’ultimo caso tutte le risposte rimanenti sono errate, mentre nei primi due casi sono inconcludenti.
 ```
 
-## Problema: Probabilità di sopravvivenza dopo misure ripetute {#sorvegliare}
+## Problema: Probabilità congiunta degli esiti e popolazione finale {#sorvegliare}
 
-Con le ipotesi della (4) si calcoli quante misure occorrono perché il sistema resti nello stato iniziale con probabilità superiore a 0,99. Si calcoli poi la probabilità di trovarlo in $\ket{0}$ al tempo $T$ quando gli esiti intermedi non vengono registrati.
+Nelle condizioni della (4) si determini il numero minimo di misure per cui la probabilità di ottenere sempre zero supera 0,99. Si calcoli poi la probabilità di trovare il sistema in $\ket{0}$ all’istante $T$ indipendentemente dagli esiti intermedi.
 
 ```svolgimento
-Per $n$ grande $P_n \approx 1 - \pi^2/4n$, e la condizione $\pi^2/4n < 0{,}01$ dà $n > 247$. Il valore esatto per $n = 247$ è 0,9901, e la stima è adeguata. Con 64 misure, il numero massimo dell’esperimento citato, il valore teorico è 0,962.
+Per $n$ grande lo sviluppo $P_n \approx 1 - \pi^2/4n$ porta alla condizione $\pi^2/4n < 0{,}01$, ossia $n \geq 247$ per valori interi. Per $n = 247$ la probabilità esatta, arrotondata a quattro decimali, è 0,9901. Valutando la (4) per interi crescenti a partire da uno, si supera la soglia per la prima volta nel passaggio da 245 a 246 misure, quando la probabilità cresce da 0,989979 a 0,990020. Il minimo è dunque 246, una misura in meno della stima al primo ordine. Con 64 misure la probabilità di ottenere sempre zero è circa 0,9622.
 
-Se gli esiti intermedi non vengono registrati si devono sommare le probabilità di tutte le storie che terminano in $\ket{0}$, comprese quelle in cui il sistema è passato in $\ket{1}$ ed è tornato indietro. Fra una misura e la successiva il sistema cambia stato con probabilità $s = \sin^2(\pi/2n)$, qualunque sia quello di partenza, ed è come una macchina probabilistica con due stati. La differenza fra le probabilità di 0 e di 1 viene moltiplicata a ogni passo per $1 - 2s = \cos(\pi/n)$, e dopo $n$ passi
+Se interessa soltanto l’esito finale si sommano le probabilità di tutte le sequenze che terminano in $\ket{0}$, comprese quelle nelle quali il sistema è passato in $\ket{1}$ ed è poi tornato nello stato iniziale. A ogni intervallo la probabilità di cambiare stato è $s = \sin^2(\pi/2n)$ per entrambi gli stati di partenza. Sottraendo fra loro le due probabilità aggiornate si vede che a ogni passo la differenza fra le popolazioni viene moltiplicata per $1 - 2s = \cos(\pi/n)$. Poiché la differenza iniziale vale uno e la somma rimane unitaria, dopo $n$ misure la popolazione del livello iniziale è
 
 $$p_0 = \frac{1}{2}\left(1 + \cos^n\frac{\pi}{n}\right).$$
 
-Per $n = 1$ è zero, per $n = 2$ è 1/2, per $n = 16$ è 0,866, e tende a 1 come nel caso precedente. La differenza rispetto alla (4) è piccola quando $n$ è grande, perché due passaggi sono molto meno probabili di nessuno.
+Per $n = 1$ la probabilità è zero, per $n = 2$ è pari a 1/2 e per $n = 16$ vale circa 0,8666, contro 0,8569 per la sequenza di soli zeri. Al crescere di $n$ entrambe le probabilità tendono a uno. La loro differenza è dovuta alle sequenze in cui avvengono almeno due transizioni, necessarie per lasciare il livello iniziale e farvi ritorno.
 
-Benché nessuno legga gli esiti intermedi, l’evoluzione è rallentata, perché è sufficiente che il risultato venga registrato da un altro sistema, secondo il processo di decoerenza descritto nella lezione 10 di Algebra.
+La somma delle probabilità presuppone che le misure intermedie abbiano lasciato in un altro sistema registrazioni fisicamente distinguibili. Per il meccanismo di decoerenza descritto nella lezione 10 di Algebra, l’interferenza fra le diverse sequenze viene meno anche quando nessuno consulta quelle registrazioni.
 ```
 
-## Problema: Trasformazioni lineari che conservano la norma di ordine quattro {#altra_somma}
+## Problema: Isometrie del piano per la norma di ordine quattro {#altra_somma}
 
-Si dimostri che una trasformazione lineare e reale del piano, che conservi la somma delle quarte potenze delle componenti di ogni vettore, può soltanto scambiare le componenti e cambiarne i segni.
+Si dimostri che ogni trasformazione lineare reale del piano che conservi la somma delle quarte potenze delle componenti di ciascun vettore è una permutazione delle coordinate seguita da eventuali cambiamenti di segno.
 
 ```svolgimento
-Sia $(x, y)$ trasformato in $(ax + by, cx + dy)$. La condizione è che per ogni $x$ e $y$ valga
+Se la trasformazione manda il vettore $(x, y)$ in $(ax + by, cx + dy)$, per ogni coppia di numeri reali $x$ e $y$ deve valere l’identità
 
 $$(ax + by)^4 + (cx + dy)^4 = x^4 + y^4.$$
 
-I due membri sono polinomi, e devono avere gli stessi coefficienti. Quello di $x^2y^2$ è nullo a destra, e a sinistra è $6(a^2b^2 + c^2d^2)$. Una somma di quadrati è nulla soltanto se lo è ciascun termine, e quindi $ab = 0$ e $cd = 0$: in ogni riga della matrice almeno un elemento è zero.
+Uguagliando i coefficienti del monomio $x^2y^2$ si trova che $6(a^2b^2 + c^2d^2)$ deve annullarsi. Poiché entrambi gli addendi sono non negativi, ne seguono le condizioni $ab = 0$ e $cd = 0$, per cui in ciascuna riga della matrice almeno un elemento è nullo.
 
-I coefficienti di $x^4$ e di $y^4$ danno $a^4 + c^4 = 1$ e $b^4 + d^4 = 1$. Se $a \neq 0$ si ha $b = 0$, allora $d = \pm 1$, quindi $c = 0$ e $a = \pm 1$. Se $a = 0$ si ha $c = \pm 1$, quindi $d = 0$ e $b = \pm 1$. Nel primo caso le componenti cambiano al più di segno, nel secondo si scambiano.
+Dal confronto dei coefficienti di $x^4$ e di $y^4$ si ricavano inoltre $a^4 + c^4 = 1$ e $b^4 + d^4 = 1$. Se $a \neq 0$, dalla prima riga segue $b = 0$, dalla seconda colonna $d = \pm 1$ e quindi, nell’ordine, $c = 0$ e $a = \pm 1$. Se invece $a = 0$, la prima colonna impone $c = \pm 1$, da cui $d = 0$ e $b = \pm 1$. La matrice è pertanto diagonale nel primo caso e antidiagonale nel secondo, con elementi non nulli di valore assoluto uno.
 
-Nessuna di queste trasformazioni crea una sovrapposizione da uno stato della base. Con la somma dei quadrati il coefficiente di $xy$ è $2(ab + cd)$, che può annullarsi per compensazione fra le due righe, ed è questa circostanza a permettere le rotazioni. Con la somma dei valori assoluti la compensazione manca di nuovo; se ci si limita a componenti non negative, tuttavia, le matrici stocastiche la conservano, e si ha la teoria della probabilità. Le due teorie con una dinamica ricca corrispondono così ai due esponenti 1 e 2.
+Per la norma euclidea il coefficiente del termine misto $xy$ è $2(ab + cd)$. I due prodotti possono avere segni opposti e compensarsi senza che si annulli alcun elemento della matrice, come accade per una rotazione di 45 gradi. Nel modello probabilistico classico, a sua volta, la conservazione della somma delle componenti si richiede sulle distribuzioni di probabilità. Su questo insieme una matrice stocastica può trasformare un singolo stato certo in una distribuzione estesa a più stati.
 ```

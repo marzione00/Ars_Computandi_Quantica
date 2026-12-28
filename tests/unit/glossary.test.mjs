@@ -92,8 +92,27 @@ test('gli indici distinguono i termini della meccanica dagli omonimi di algebra 
     assert.ok(references('tunnel', 'meccanica/06-barriera'));
     assert.ok(references('tunnel', 'meccanica/07-buca'));
     for (const id of ['periodo', 'profondita', 'rabi']) assert.ok(!references(id, 'meccanica/07-buca'));
+    assert.ok(references('coerente', 'meccanica/08-oscillatore'));
+    for (const id of ['periodo', 'modello-bohr']) assert.ok(!references(id, 'meccanica/08-oscillatore'));
+    assert.ok(references('spin', 'meccanica/10-spin'));
+    assert.ok(!references('gruppo', 'meccanica/10-spin'));
     for (const lesson of ['meccanica/01-stato', 'meccanica/02-onde', 'meccanica/03-ottica'])
       assert.ok(!references('periodo', lesson));
+  }
+});
+test('gli indici distinguono autovalori e codici degeneri, Scott Aaronson e Dana Scott', () => {
+  for (const language of LANGUAGES) {
+    const { subjects, people } = made[language];
+    const lessons = (list, title) => list.find(item => item.title === title).places.map(([name]) => name);
+    const code = lessons(subjects, language === 'it' ? 'Codice degenere' : 'Degenerate code');
+    assert.ok(code.includes('7/05-codici'));
+    assert.ok(!code.includes('meccanica/09-postulati'));
+    const scott = lessons(people, 'Scott, Dana');
+    assert.ok(scott.includes('0/02-automi'));
+    for (const name of ['algebra/12-bit', 'meccanica/09-postulati']) {
+      assert.ok(lessons(people, 'Aaronson, Scott').includes(name));
+      assert.ok(!scott.includes(name));
+    }
   }
 });
 test('un titolo che contiene un nome sta nell’indice sotto quel nome', () => {

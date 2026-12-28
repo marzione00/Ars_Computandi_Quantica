@@ -1,7 +1,14 @@
 {
   "excludeMatches": {
-    "gruppo": ["meccanica/02-onde", "meccanica/03-ottica"],
-    "periodo": ["meccanica/01-stato", "meccanica/02-onde", "meccanica/03-ottica", "meccanica/07-buca"],
+    "gruppo": ["meccanica/02-onde", "meccanica/03-ottica", "meccanica/10-spin"],
+    "periodo": [
+      "meccanica/01-stato",
+      "meccanica/02-onde",
+      "meccanica/03-ottica",
+      "meccanica/07-buca",
+      "meccanica/08-oscillatore"
+    ],
+    "modello-bohr": ["meccanica/08-oscillatore"],
     "profondita": ["meccanica/03-ottica", "meccanica/07-buca"],
     "fenditure": ["meccanica/05-indeterminazione"],
     "rabi": ["meccanica/07-buca"]
@@ -271,7 +278,7 @@
     {
       "it": "Codice degenere",
       "en": "Degenerate code",
-      "forms": ["degener[ei]"]
+      "forms": ["codic[ei] [^.]{0,60}degener[ei]"]
     },
     {
       "it": "Codice di Hamming",
@@ -2063,7 +2070,7 @@
     },
     {
       "name": "Scott, Dana",
-      "forms": ["Scott"]
+      "forms": ["Scott(?! Aaronson)"]
     },
     {
       "name": "Sethian, James",
