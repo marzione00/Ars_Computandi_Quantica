@@ -1,13 +1,13 @@
-# 1.9.4 · Stato delle verifiche
+# 1.9.5 · Stato delle verifiche
 
-Verifica del 27 dicembre 2026, con Node.js, Python e Chromium in Linux. Prima della pubblicazione sono state ripetute la forma del codice, le prove unitarie, l’integrità e tutte le suite del browser.
+Verifica locale del 28 dicembre 2026 con Node.js 24.24, Python 3.12, Playwright 1.62 e Chromium 158 su Linux. Le verifiche riguardano il ramo di revisione. Il controllo della versione pubblicata resta da eseguire dopo il rilascio.
 
 ## Verifiche
 
 | Verifica | Esito e perimetro |
 |---|---|
 | Forma del codice | Prettier, ESLint e Ruff senza segnalazioni. |
-| Prove unitarie | 104 superate: linguaggio, porte, risultati esatti, esperimenti, figure, parte storica, Algebra e Meccanica, contenuti, glossario e indici, bibliografia, traduzioni, pagine, dipendenze fra moduli, robustezza. |
+| Prove unitarie | 114 superate: linguaggio, porte, risultati esatti, esperimenti, figure, parte storica, Algebra e Meccanica, contenuti, glossario e indici, bibliografia, traduzioni, pagine, dipendenze fra moduli, robustezza. |
 | Lezioni ed esempi | 103 programmi e 35 esercizi per ciascuna lingua. I risultati scritti nel testo coincidono con quelli calcolati; ogni soluzione è accettata, ogni testo di partenza e ogni risposta sbagliata sono respinti. In tre esempi i risultati sono troppi per essere scritti: viene controllata la sola esecuzione. |
 | Laboratorio | `tests/browser/laboratory.py`: tutte le lezioni aperte, tutti i programmi eseguiti dalla pagina, passi in cinque viste, editor, file, collegamenti, esercizi, 30 domande con risposta, 66 esercizi teorici con lo svolgimento, 19 esperimenti, larghezza di telefono. |
 | Figure | `tests/browser/figures.py`: 142 figure e 559 momenti per ciascuna lingua, disegnati per intero dentro la cornice; avvio, pausa e ripresa. |
@@ -16,10 +16,24 @@ Verifica del 27 dicembre 2026, con Node.js, Python e Chromium in Linux. Prima de
 | Accessibilità | `tests/browser/accessibility.py`: axe-core 4.14.1 in 44 situazioni, due temi e due larghezze, senza violazioni; schede, passi ed editor con la tastiera. |
 | Sicurezza | `tests/browser/attacks.py`: testo ostile, 11 valori in cinque parti dell’indirizzo, script modificati; il laboratorio non si avvia dentro un’altra pagina e si avvia nella finestra del sito personale di Marzio De Corato. |
 | Uso senza rete | `tests/browser/offline.py`, su HTTPS locale: apertura senza rete dopo la prima visita, copie alterate sostituite, passaggio a una versione nuova. |
-| Sito pubblicato | Dopo la pubblicazione si aprono dall’indirizzo pubblico la pagina di ingresso e una lezione per lingua, e si confronta il numero di versione. |
+| Sito pubblicato | Da verificare dopo la pubblicazione, aprendo la pagina iniziale e una lezione per lingua e confrontando il numero di versione. |
 | Integrità | SHA-256 di 394 file pubblicati e SRI di 98 risorse locali verificati. |
 
-## Difetti trovati e corretti durante il collaudo
+## Prove di regressione della 1.9.5
+
+- `tests/unit/circuit.test.mjs` controlla la scelta del ramo durante le misure e nei cicli, anche con `else`. Confronta inoltre la registrazione di un circuito lungo con quella dello stesso programma su un solo qubit attivo. Gli stati intermedi vengono ricostruiti conservando gli esiti delle misure e i rami scelti in precedenza.
+- `tests/browser/laboratory.py` verifica il risultato 0 sia nella tabella sia nell’esecuzione per passi quando il bit di controllo cambia durante il blocco. Controlla il segno di `inv @ s` nel racconto e nella matrice, le 128 ampiezze che passano alla metà alta del registro e l’avviso quando il pannello esclude il 50% della probabilità. Verifica anche che un cambio di lezione e un cambio di lingua annullato conservino il testo modificato.
+- I cinque controesempi degli esercizi 2.2, 3.1, 7.2, 7.3 e 8.4 vengono respinti nelle due lingue, nel browser e nei test delle lezioni. Per ripetere la prova usare il secondo blocco `sbagliata` di ciascuna lezione. Le prove unitarie includono programmi equivalenti scritti in modo diverso e una correzione che funziona soltanto per lo stato proposto.
+- L’indice dell’aggiunta di una matrice contiene sei rinvii matematici in entrambe le lingue. La prova in `tests/unit/glossary.test.mjs` esclude esplicitamente le quattro corrispondenze estranee.
+- La prova senza rete controlla il messaggio di disponibilità nelle due lingue e l’apertura delle pagine dopo la disconnessione.
+
+### Controlli supplementari eseguiti durante la revisione
+
+Sono stati ripetuti i 206 programmi delle due lingue con otto semi. Su 16.384 passi lo scarto massimo della somma delle probabilità da 1 è inferiore a 1,2 × 10⁻¹⁴. Per 250 circuiti unitari di 24 porte, da uno a cinque qubit, il confronto con matrici dense in NumPy ha dato uno scarto massimo inferiore a 1,3 × 10⁻¹⁵ nelle ampiezze. Un controllo separato su 64 piccoli programmi condizionali ha verificato entrambi gli esiti di una misura interna.
+
+Per misurare la memoria dei vettori, usare `node --expose-gc` e registrare `qubit[12] q; for int i in [0:2999] { x q[0]; }`. Tenendo viva la registrazione, confrontare `process.memoryUsage().arrayBuffers` prima e dopo `record`, chiamando `global.gc()` prima di ogni lettura. In questa prova l’incremento è passato da 187,6 a 15,7 MiB. La misura riguarda i buffer di Node.js ed esclude il resto della pagina. Su un secondo circuito con 2.742 passi e misure, il confronto con la registrazione integrale ha dato valori identici per le ampiezze e i bit, anche dopo 130 salti. In Chromium con schermo emulato di 360 × 740 pixel il motore ha restituito gli stati attesi in 14 punti del circuito da 3.000 porte. Resta da misurare il comportamento su un telefono fisico.
+
+## Difetti delle versioni precedenti corretti durante il collaudo
 
 - Un programma interrotto a metà di `OPENQASM` o con decine di migliaia di segni consecutivi causava un errore interno: ora riceve un messaggio.
 - Tre tabelle e una serie di pulsanti avevano nomi mancanti o discordanti per i lettori di schermo.
@@ -39,7 +53,7 @@ Verifica del 27 dicembre 2026, con Node.js, Python e Chromium in Linux. Prima de
 - Con la 1.9.4 le lezioni italiane sono state rilette insieme a formule, dimostrazioni, programmi ed esercizi, confrontando i rinvii fra le parti. Sono stati ricalcolati con un programma separato i valori delle tabelle di Algebra 8 e di Meccanica 6 e 7, i salti del transmon, i tempi di decadimento, la polarizzazione dei nuclei; gli altri valori numerici sono stati controllati a mano o dalle prove unitarie. I passi modificati sono i soli riletti in inglese.
 - La parte storica è fondata sulle opere indicate fra le fonti di ogni lezione, consultate in parte direttamente e in parte attraverso le voci della Stanford Encyclopedia of Philosophy, riassunti e rassegne storiografiche. Le posizioni degli storici su Planck provengono dalla rassegna di Olivier Darrigol; i libri di Klein, Kuhn, Bachelard e Lakatos non sono stati letti.
 - Per «Origini» e per i moduli da 0 a 8 il controllo delle voci bibliografiche e delle notizie, con ciò che resta senza riscontro, è in [fonti/storia.md](../fonti/storia.md).
-- Delle 77 opere della bibliografia sono stati controllati autori, titolo, anno e pagine, per le 65 che hanno un DOI sui dati di Crossref. I commenti si fondano sulle lezioni, sui riassunti e sulla conoscenza generale delle opere: la maggior parte non è stata riletta per intero, e i giudizi attendono la lettura degli autori.
+- La bibliografia comprende 77 opere e 67 collegamenti DOI, inclusi i due documenti NIST. Il precedente collaudo riporta 65 controlli su Crossref. Questa revisione distingue il conteggio dei collegamenti dalla verifica bibliografica, che non è stata ripetuta integralmente. I commenti si fondano sulle lezioni, sui riassunti e sulla conoscenza generale delle opere: la maggior parte non è stata riletta per intero, e i giudizi attendono la lettura degli autori.
 - In Algebra e Meccanica le notizie storiche sono state riscontrate in parte sulle opere e in parte su fonti secondarie; quelle sul problema di Sun Zi e sull’attacco di Håstad provengono da fonti secondarie. Le lezioni attendono la lettura degli autori.
 - Firefox, Safari e dispositivi veri: i passi sono nel [protocollo](protocollo.md).
 - Le suite del browser sul sito pubblicato: sono state eseguite su un server locale con gli stessi file.

@@ -72,7 +72,7 @@ Per alcuni decenni la teoria del calcolo ha potuto considerarsi una parte della 
 
 ## Esercizio: Quattro qubit con profondità minima {#ghz}
 
-Si prepari lo stato $(\ket{0000} + \ket{1111})/\sqrt{2}$. Tre porte CNOT sono necessarie; disponendole in modo che due agiscano contemporaneamente, il circuito si conclude in tre passi, compreso quello della porta H.
+Si prepari lo stato $(\ket{0000} + \ket{1111})/\sqrt{2}$. Si usino una porta H e tre porte CNOT; disponendole in modo che due agiscano contemporaneamente, il circuito si conclude in tre passi, compreso quello della porta H.
 
 ```inizio
 qubit[4] q;
@@ -94,6 +94,16 @@ qubit[4] q;
 h q[3];
 cx q[3], q[2];
 cx q[3], q[1];
+```
+```sbagliata
+qubit[4] q;
+h q[3];
+cx q[3], q[2];
+cx q[2], q[1];
+cx q[1], q[0];
+```
+```regola porte="h cx" numero=4 profondita=3
+Usa una H e tre CNOT in tre strati. Due porte nello stesso strato devono agire su qubit disgiunti.
 ```
 ```suggerimento
 Dopo la prima CNOT i qubit legati sono due, e ciascuno può comandare una nuova porta.

@@ -79,8 +79,13 @@ Un esercizio comincia con `## Esercizio: Titolo {#nome}`. Il nome contiene lette
 | `suggerimento` | aiuto mostrato su richiesta, uno alla volta |
 | `regola vieta="espressione"` | respinge il programma se il codice, tolti i commenti, contiene l’espressione regolare; il contenuto è il messaggio |
 | `regola richiede="espressione"` | respinge il programma se l’espressione manca |
+| `regola porte="h x"` | controlla le porte dopo l’espansione. Per CNOT sono equivalenti `cx`, `CX` e `ctrl @ x`. |
+| `regola porte="h cx" numero=4 profondita=3` | richiede quattro porte in tre strati logici. Ogni controllo o bersaglio impegna il suo filo. Una barriera separa gli strati. |
+| `regola dopo=5 bersaglio=b controlli="m a"` | si completa il programma dopo le prime cinque operazioni di `inizio`, senza contare le barriere. La parte inserita può agire soltanto sul bersaglio, con i controlli indicati. Senza `controlli` sono ammesse soltanto porte sul bersaglio. |
 
-La verifica confronta ciò che fanno i due programmi e accetta quindi ogni soluzione equivalente. L’attributo `confronta` della soluzione sceglie il confronto:
+Il messaggio del blocco `regola` spiega il vincolo quando la prova fallisce. Per i completamenti si confrontano le operazioni iniziali e finali con quelle di `inizio`. Per ogni configurazione dei controlli, la parte inserita deve avere lo stesso effetto della soluzione sugli stati zero, uno e più del bersaglio. L’ultima prova rileva gli errori di fase relativa.
+
+La verifica accetta le soluzioni equivalenti che rispettano i vincoli dichiarati. L’attributo `confronta` della soluzione sceglie il confronto:
 
 | Valore | Che cosa deve coincidere |
 |---|---|

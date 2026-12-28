@@ -7,7 +7,7 @@ Il laboratorio è un simulatore classico di qubit ideali. Conserva tutte le ampi
 | Vista | Che cosa mostra | Come si ottiene |
 |---|---|---|
 | Risultati | probabilità di ogni risultato classico e frequenze su un numero scelto di ripetizioni | ogni misura intermedia divide il calcolo in due casi; le misure finali si leggono dalle probabilità |
-| Ampiezze | modulo e fase di ogni stato di base | lo stato, senza altri calcoli |
+| Ampiezze | modulo e fase di un massimo di 128 stati di base | priorità agli stati finali più probabili, con indicazione della probabilità complessiva degli stati finali esclusi |
 | Interferenza | da quali ampiezze precedenti viene ciascuna di quelle nuove | gli addendi del prodotto fra la matrice e lo stato |
 | Sfere | il vettore di Bloch di ogni qubit preso da solo | dalla matrice densità ridotta; la lunghezza minore di 1 indica entanglement con il resto |
 | Matrice | la porta in corso, come matrice di frecce | dalla definizione della porta |
@@ -45,7 +45,7 @@ Le prove in `tests/unit/circuit.test.mjs` controllano che ogni porta sia unitari
 
 ## Fonti
 
-I moduli da 1 a 7 seguono le slide del corso «Quantum e post-quantum computing»; ogni lezione indica la pagina da cui comincia l’argomento. I libri di riferimento sono:
+I moduli da 1 a 7 seguono le slide del corso «Quantum e post-quantum computing». Dove esiste un riscontro diretto, la sezione Fonti indica la prima pagina dell’argomento. Per le integrazioni, tra cui il teletrasporto, si rimanda alle opere citate nella lezione. I libri di riferimento sono:
 
 - N. D. Mermin, *Quantum Computer Science: An Introduction*, Cambridge University Press, 2007;
 - M. M. Wilde, *Quantum Information Theory*, 2ª ed., Cambridge University Press, 2017;

@@ -88,6 +88,8 @@ test('lezioni, esempi e guida in inglese hanno la struttura di quelli italiani',
           compare(block.blocks, other.blocks);
           for (const key of ['hints', 'rules', 'wrong'])
             assert.equal(other[key].length, block[key].length, name);
+          const constraints = exercise => exercise.rules.map(({ message: _message, ...rule }) => rule);
+          assert.deepEqual(constraints(other), constraints(block), name);
           for (const key of ['start', 'solution'])
             assert.equal(statements(other[key]), inEnglish(statements(block[key])), `${name}: ${key}`);
         }

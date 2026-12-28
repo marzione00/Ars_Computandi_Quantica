@@ -167,7 +167,7 @@
 {"id":"toffoli","title":"Porta di Toffoli","heading":"Toffoli, porta di","other":"Toffoli gate","places":[["0/03-circuiti","reversibile",1],["meccanica/01-stato","classico",0],["3/02-reversibile","ausiliari",1]]},
 {"id":"porta-di-fase","title":"Porte di fase S, T e P","other":"Phase gates S, T and P","places":[["1/02-qubit","equatore",1],["3/01-leggere","universalita",1],["5/01-fourier","quantistica",1]]},
 {"id":"universale","title":"Insieme universale di porte","other":"Universal set of gates","places":[["0/03-circuiti","porte",1],["1/03-realizzazione","requisiti",0],["3/01-leggere","universalita",1],["7/03-teletrasporto","applicazioni",0],["7/05-codici","steane",0]]},
-{"id":"profondita","title":"Dimensione e profondità","other":"Size and depth","places":[["fisica/08-realta","classico",0],["meccanica/03-ottica","fermat",0],["meccanica/07-buca","finita",0],["meccanica/10-spin","universale",0],["3/01-leggere","universalita",1],["6/03-amplificazione","classico",0]]},
+{"id":"profondita","title":"Dimensione e profondità","other":"Size and depth","places":[["fisica/08-realta","classico",0],["algebra/05-applicazioni","classico",0],["meccanica/03-ottica","fermat",0],["meccanica/07-buca","finita",0],["meccanica/10-spin","universale",0],["3/01-leggere","universalita",1],["6/03-amplificazione","classico",0]]},
 {"id":"ritorno","title":"Ritorno di fase","other":"Phase kickback","places":[["3/01-leggere","versi",1],["3/03-deutsch","deutsch",1],["4/02-bernstein","circuito",0],["5/01-fourier","frequenza",0],["6/01-quattro","operazioni",1]]},
 {"id":"ausiliario","title":"Qubit ausiliario","other":"Auxiliary qubit","places":[["fisica/08-realta","contestualita",0],["meccanica/09-postulati","generali",0],["1/04-ambiente","classico",0],["3/02-reversibile","ausiliari",1],["6/03-amplificazione","formula",0],["7/04-sindrome","sindrome",0]]},
 {"id":"deutsch-jozsa","title":"Algoritmo di Deutsch–Jozsa","heading":"Deutsch–Jozsa, algoritmo di","other":"Deutsch–Jozsa algorithm","places":[["3/03-deutsch","jozsa",1],["8/04-conclusione","vantaggi",0]]},
@@ -213,7 +213,7 @@
 {"id":"ml-kem","title":"ML-KEM","other":"ML-KEM","places":[["8/01-minaccia","standard",1],["8/03-equazioni","mlkem",1]]}
 ],
 "subjects": [
-{"title":"Aggiunta di una matrice","places":[["0/02-automi","gerarchia",0],["fisica/06-matrici-onde","born",0],["fisica/07-indeterminazione","microscopio",0],["algebra/05-applicazioni","aggiunta",0],["algebra/07-autovalori","hermitiane",0],["algebra/08-esponenziale","unitarie",0],["meccanica/02-onde","classico",0],["2/02-porte","unitarieta",0]]},
+{"title":"Aggiunta di una matrice","places":[["algebra/05-applicazioni","aggiunta",0],["algebra/07-autovalori","hermitiane",0],["algebra/08-esponenziale","unitarie",0],["meccanica/04-schroedinger","probabilita",0],["2/02-porte","unitarieta",0],["2/03-osservabili","hermitiani",0]]},
 {"title":"Euclide, algoritmo di","places":[["algebra/11-gruppi","resti",0],["5/03-frazioni","euclide",0],["8/02-reticoli","dimensioni",0]]},
 {"title":"Wigner, amico di","places":[["fisica/09-interpretazioni","wigner",0]]},
 {"title":"Anticommutazione","places":[["7/05-codici","controlli",0]]},

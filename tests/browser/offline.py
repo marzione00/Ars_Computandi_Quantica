@@ -35,12 +35,14 @@ def main():
             page = watched(context, base)
             page.goto(base)
             wait_worker(page)
+            expect(page.locator('#offline')).to_contain_text('pronti per l’uso senza rete')
             count = page.evaluate(
                 'async () => (await (await caches.open((await caches.keys())[0])).keys()).length'
             )
             context.set_offline(True)
             for address, selector in (
                 ('', '.choices figure > svg'),
+                ('en/', '#offline'),
                 ('lab.html?modulo=6&lezione=02-rotazione', '.lesson-head h2'),
                 ('lab.html?modulo=8&esperimento=reticolo', '.experiment'),
                 ('en/lab.html?module=4', '.lesson-list'),
@@ -50,6 +52,8 @@ def main():
             ):
                 page.goto(base + address)
                 expect(page.locator(selector).first).to_be_visible()
+                if address == 'en/':
+                    expect(page.locator(selector)).to_contain_text('ready for offline use')
             report(f'senza rete: {count} file conservati alla prima visita, ogni pagina si apre')
 
             context.set_offline(False)

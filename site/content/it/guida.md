@@ -3,7 +3,7 @@
 La pagina è divisa in tre parti: a sinistra i testi, al centro il programma, a destra il circuito e lo stato dei qubit. Il pulsante **Esegui** calcola le probabilità esatte di tutti i risultati, alle quali affianca un campione di misure simulate, quale lo fornirebbe un dispositivo. I pulsanti **Al rallentatore** e **Passo** seguono invece una singola esecuzione, una porta alla volta, e le schede ne mostrano il medesimo istante da punti di vista differenti.
 
 - **Risultati**: le probabilità degli esiti, calcolate e ottenute per campionamento.
-- **Ampiezze**: lo stato completo, con una freccia per ciascuno stato di base; la lunghezza rappresenta il modulo, la direzione la fase.
+- In **Ampiezze** la lunghezza di ogni freccia rappresenta il modulo e la direzione indica la fase. Se gli stati finali con probabilità non nulla sono più di 128, la vista mostra i 128 più probabili e indica la probabilità complessiva degli altri.
 - **Interferenza**: i contributi che formano ciascuna nuova ampiezza, e il modo in cui si sommano.
 - **Sfere**: il vettore di Bloch di ogni qubit considerato separatamente dagli altri.
 - **Matrice**: l’operatore corrispondente alla porta in corso.
@@ -15,7 +15,7 @@ Quando una misura ammette due esiti il laboratorio ne estrae uno secondo le risp
 
 Una lezione si può leggere accanto al programma oppure, con la **Modalità di lettura**, a pagina intera. Ogni esempio possiede i pulsanti che lo aprono nel laboratorio, e può essere modificato liberamente, poiché il testo della lezione conserva l’originale. Le figure animate procedono da sole o un momento alla volta.
 
-La verifica di un esercizio confronta ciò che il programma calcola con ciò che viene richiesto, cioè lo stato finale, le probabilità degli esiti o l’intera trasformazione, secondo i casi. Una soluzione scritta in modo diverso da quella proposta viene perciò accettata, purché sia equivalente. I programmi rimangono nella pagina e non vengono inviati ad alcun server; per conservarli o trasmetterli si può scaricare il file oppure copiare un collegamento che li contiene.
+La verifica di un esercizio confronta ciò che il programma calcola con ciò che viene richiesto, cioè lo stato finale, le probabilità degli esiti o l’intera trasformazione, secondo i casi. Il correttore accetta soluzioni equivalenti che rispettano i vincoli indicati, come le porte ammesse, la parte di circuito da completare e il numero di strati. Quando si cambia lezione, il programma modificato rimane nell’editor. Prima di aprire un altro esempio o cambiare lingua si possono scaricare le modifiche. I programmi rimangono nella pagina e non vengono inviati ad alcun server; per conservarli o trasmetterli si può scaricare il file oppure copiare un collegamento che li contiene.
 
 ## L’ordine dei qubit
 
@@ -38,7 +38,7 @@ I programmi sono scritti nella parte di **OpenQASM 3** che riguarda i circuiti. 
 | `gate nome(t) a, b { … }` | definisce una porta mediante altre porte |
 | `for int i in [0:2] { … }` | ripete le istruzioni, con gli estremi compresi |
 | `c = measure q;` | misura i qubit e conserva gli esiti |
-| `if (c == 1) { … }` | esegue le istruzioni secondo il valore dei bit già letti |
+| `if (c == 1) { … }` | sceglie il ramo una sola volta, usando i valori dei bit all’ingresso nel blocco |
 | `reset q[0];` | riporta un qubit in 0 |
 
 Si possono simulare fino a 12 qubit. Un programma scaricato si può leggere con gli altri strumenti che accettano OpenQASM 3, fra i quali Qiskit.

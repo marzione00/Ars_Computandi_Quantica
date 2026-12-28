@@ -37,6 +37,9 @@ export class Editor {
       }
     });
   }
+  get changed() {
+    return this.original !== undefined && this.text !== this.original;
+  }
   get text() {
     return this.typed.value;
   }
@@ -47,6 +50,7 @@ export class Editor {
   }
   set text(value) {
     this.typed.value = this.typed.clientWidth ? fit(value, this.columns) : value;
+    this.original = this.text;
     this.typed.scrollTop = 0;
     this.typed.scrollLeft = 0;
     this.show(null);

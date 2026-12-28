@@ -322,8 +322,8 @@ export class Study {
       result.replaceChildren(el('p', { class: passed ? 'passed' : 'failed' }, message));
     };
     const begin = () => {
+      if (!this.openProgram(exercise.start, { focus: true })) return;
       this.openExercise({ ...exercise, verify });
-      this.openProgram(exercise.start, { focus: true });
       result.replaceChildren();
     };
     const hint = button(it`Suggerimento`, () => {

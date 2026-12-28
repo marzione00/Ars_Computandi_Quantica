@@ -107,7 +107,7 @@ Il raddoppio non contraddice i principi della teoria dell’informazione, giacch
 
 ## Esercizio: Il messaggio 10 {#messaggio_10}
 
-Si completi la codifica di Alice affinché Bob legga 10.
+Si completi la codifica di Alice affinché Bob legga 10. Si agisca soltanto su `a` nello spazio indicato, lasciando invariato il resto del circuito.
 
 ```inizio
 qubit a;
@@ -146,6 +146,17 @@ cx a, b;
 h a;
 c[1] = measure a;
 c[0] = measure b;
+```
+```sbagliata
+qubit a;
+qubit b;
+bit[2] c;
+x a;
+c[1] = measure a;
+c[0] = measure b;
+```
+```regola dopo=2 bersaglio=a
+Mantieni la preparazione e la lettura del circuito iniziale. Inserisci la codifica sul solo qubit a.
 ```
 ```suggerimento
 Il primo bit del messaggio corrisponde al segno fra i due termini della coppia.

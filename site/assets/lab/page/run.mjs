@@ -61,6 +61,7 @@ export function run() {
 }
 /** Opens a program in the editor: ready at its first step, run at once, or followed in slow motion in a view. */
 export function openProgram(text, { how = 'ready', view = null, focus = false } = {}) {
+  clearTimeout(waiting);
   lab.editor.text = text;
   if (how === 'run') return run();
   if (!readProgram()) return area('code');

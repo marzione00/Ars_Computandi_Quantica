@@ -72,7 +72,7 @@ For some decades the theory of computation could be regarded as a part of mathem
 
 ## Exercise: Four qubits with minimum depth {#ghz}
 
-Prepare the state $(\ket{0000} + \ket{1111})/\sqrt{2}$. Three CNOT gates are necessary; by arranging them so that two act at the same time, the circuit is concluded in three steps, including that of the gate H.
+Prepare the state $(\ket{0000} + \ket{1111})/\sqrt{2}$. Use one H gate and three CNOT gates; by arranging them so that two act at the same time, the circuit is concluded in three steps, including that of the gate H.
 
 ```inizio
 qubit[4] q;
@@ -94,6 +94,16 @@ qubit[4] q;
 h q[3];
 cx q[3], q[2];
 cx q[3], q[1];
+```
+```sbagliata
+qubit[4] q;
+h q[3];
+cx q[3], q[2];
+cx q[2], q[1];
+cx q[1], q[0];
+```
+```regola porte="h cx" numero=4 profondita=3
+Use one H and three CNOTs in three layers. Gates in the same layer must act on disjoint qubits.
 ```
 ```suggerimento
 After the first CNOT the qubits bound together are two, and each of them can command a new gate.

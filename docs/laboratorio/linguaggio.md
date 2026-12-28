@@ -18,7 +18,7 @@ I programmi sono scritti nella parte di [OpenQASM 3](https://openqasm.com) che r
 | `inv @` `pow(3) @` | porta inversa, ripetizione intera |
 | `for int k in [0:3] { … }` `for int k in {5, 1} { … }` | ciclo, con gli estremi compresi |
 | `c = measure q;` `measure q -> c;` `bit c = measure q;` | misura |
-| `if (c == 1) { … } else { … }` | dipende da un bit o da un registro classico |
+| `if (c == 1) { … } else { … }` | sceglie un ramo all’ingresso nel blocco. Le misure successive possono cambiare il bit senza cambiare il ramo scelto |
 | `reset q[0];` | riporta un qubit a 0 |
 | `barrier q;` | una linea nel disegno, senza effetto sul calcolo |
 | `// …` `/* … */` | commenti |

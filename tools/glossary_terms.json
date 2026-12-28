@@ -173,7 +173,13 @@
     {
       "it": "Aggiunta di una matrice",
       "en": "Adjoint of a matrix",
-      "forms": ["aggiunt[ae] di", "operatore aggiunto", "trasposta coniugata", "\\baggiunta\\b"]
+      "forms": [
+        "aggiunt[ae] di (?:un |una )?(?:matric[ei]|operator[ei]|prodotto)",
+        "operatore aggiunto",
+        "trasposta coniugata",
+        "(?:matrice|detta) (?:\\*\\*)?aggiunta",
+        "(?:propria|sua) aggiunta"
+      ]
     },
     {
       "it": "Algoritmo di Euclide",

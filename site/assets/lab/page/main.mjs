@@ -55,8 +55,30 @@ function otherLanguage() {
   const link = $('tongue');
   link.href = link.href.split('?')[0] + location.search;
 }
+function discardEdits() {
+  return (
+    !lab.editor.changed ||
+    window.confirm(
+      it`Il programma contiene modifiche. Vuoi abbandonarle? Per conservarle, annulla e scarica il file.`,
+    )
+  );
+}
 function createParts() {
   lab.editor = new Editor($('editor-host'), { change: edited, run });
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href]');
+    if (
+      !link ||
+      link.target ||
+      link.hasAttribute('download') ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      event.altKey
+    )
+      return;
+    if (!discardEdits()) event.preventDefault();
+  });
   lab.study = new Study({
     host: $('panel-path'),
     examples: $('panel-examples'),
@@ -65,8 +87,12 @@ function createParts() {
     reading,
     // A program that is run, or an exercise that begins, needs the laboratory next to the text.
     openProgram: (text, options) => {
+      // Reading another lesson need not discard the current work.
+      if (!options && lab.editor.changed) return false;
+      if (!discardEdits()) return false;
       if (options) reading(false);
       openProgram(text, options);
+      return true;
     },
     openExperiment: (name, move) => {
       if (move) reading(false);

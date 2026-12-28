@@ -91,7 +91,7 @@ modules.mjs    i nove moduli e le tre parti introduttive, con le sezioni del men
 1. `lab/page/run.mjs` passa il testo a `compile()`, che restituisce qubit, bit e operazioni oppure un errore con la riga e un suggerimento.
 2. `drawCircuit()` disegna le operazioni; premendone una si salta a quel punto.
 3. `outcomes()` calcola la probabilità esatta di ogni risultato. Una misura a metà programma divide il calcolo in due casi, ciascuno con il proprio stato.
-4. `record()` prepara una sola esecuzione, con lo stato prima e dopo ogni operazione. Le viste la leggono: nessuna rifà i calcoli.
+4. `record()` prepara una sola esecuzione, con lo stato prima e dopo ogni operazione. Quando i vettori richiederebbero più di 16 MiB, il motore conserva stati a intervalli regolari e ricostruisce il tratto richiesto con gli esiti e le decisioni già registrati. Le viste leggono gli stessi dati.
 5. `lab/page/story.mjs` scrive la frase del passo, confrontando i due stati.
 
 ## Le due lingue

@@ -114,7 +114,17 @@ function readBlocks(source) {
     else if (name === 'sbagliata') exercise.wrong.push(body);
     else if (name === 'suggerimento') exercise.hints.push(body);
     else if (name === 'regola')
-      exercise.rules.push({ refuse: given.vieta ?? null, demand: given.richiede ?? null, message: body });
+      exercise.rules.push({
+        refuse: given.vieta,
+        demand: given.richiede,
+        gates: given.porte?.split(' '),
+        count: given.numero && Number(given.numero),
+        depth: given.profondita && Number(given.profondita),
+        after: given.dopo && Number(given.dopo),
+        target: given.bersaglio,
+        controls: given.controlli?.split(' ') ?? [],
+        message: body,
+      });
     else throw Error(`Blocco sconosciuto: ${name}`);
   }
   flush();

@@ -81,3 +81,41 @@ test('ogni modulo ha lezioni, esempi e un circuito per la pagina di ingresso', (
   for (const [, text] of read('index.html').matchAll(/data-program="([^"]*)"/g))
     assert.ok(compile(text.replaceAll('&#10;', '\n')).ops.length);
 });
+
+for (const language of ['it', 'en']) {
+  const exercise = file =>
+    readLesson(read(`content/${language}/lessons/${file}.md`)).blocks.find(
+      block => block.kind === 'exercise',
+    );
+  test(`${language}: vincoli sulle porte espanse e sulla profondità`, () => {
+    const z = exercise('2/02-porte');
+    const swap = exercise('3/01-leggere');
+    const ghz = exercise('8/04-conclusione');
+    assert.ok(check('gate prova a { h a; x a; h a; } qubit q; prova q;', z).passed);
+    assert.ok(!check('qubit q; phase(pi) q;', z).passed);
+    assert.ok(!check('gate prova a { sdg a; sdg a; } qubit q; prova q;', z).passed);
+    assert.ok(check('qubit a; qubit b; CX b,a; ctrl @ x a,b; cx b,a;', swap).passed);
+    assert.ok(!check(swap.solution + '\ncx a,b; cx a,b;', swap).passed);
+    assert.ok(check('qubit[4] q; h q[0]; cx q[0],q[2]; cx q[0],q[3]; cx q[2],q[1];', ghz).passed);
+    assert.ok(!check('qubit[4] q; h q[0]; cx q[0],q[2]; cx q[0],q[3]; barrier q; cx q[2],q[1];', ghz).passed);
+  });
+  test(`${language}: codifica e correzioni equivalenti, senza sostituire il protocollo`, () => {
+    const pair = exercise('7/02-superdensa');
+    const transfer = exercise('7/03-teletrasporto');
+    const encoding = 'z a;';
+    const corrections = 'cx a, b;\ncz m, b;';
+    assert.ok(check(pair.solution.replace(encoding, 's a; s a;'), pair).passed);
+    assert.ok(!check(pair.solution.replace(encoding, 'z b;'), pair).passed);
+    assert.ok(!check(pair.solution.replace(encoding, 'z a; cx b,a; cx b,a;'), pair).passed);
+    assert.ok(check(transfer.solution.replace(corrections, 'cz m,b; cx a,b;'), transfer).passed);
+    assert.ok(
+      check(transfer.solution.replace(corrections, 'ctrl @ x a,b; h b; cx m,b; h b;'), transfer).passed,
+    );
+    const tailored = transfer.solution.replace(
+      corrections,
+      corrections + '\nry(-2*arccos(0.6)) b; z b; ry(2*arccos(0.6)) b;',
+    );
+    assert.ok(outcomes(compile(tailored)).table[0][1] > 1 - 1e-9);
+    assert.ok(!check(tailored, transfer).passed);
+  });
+}

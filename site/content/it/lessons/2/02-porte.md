@@ -121,7 +121,12 @@ x q;
 h q;
 x q;
 ```
-```regola vieta="\b(z|s|t|p|rz|rx|ry|U|y|cz)\b"
+```sbagliata
+qubit q;
+sdg q;
+sdg q;
+```
+```regola porte="h x"
 Sono ammesse soltanto le porte h e x.
 ```
 ```suggerimento

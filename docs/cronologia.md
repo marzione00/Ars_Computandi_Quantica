@@ -2,6 +2,14 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 1.9.5
+
+Il laboratorio decide una sola volta quale ramo di un blocco condizionale eseguire, anche quando una misura modifica i bit di controllo. Le porte inverse S e T hanno la stessa descrizione in tutte le viste. Nei circuiti lunghi il motore conserva gli stati a intervalli regolari e ricostruisce i passi intermedi su richiesta. La scheda Ampiezze privilegia gli stati finali più probabili e segnala la probabilità esclusa. Prima di sostituire un programma modificato, il laboratorio permette di conservare il lavoro. La pagina iniziale indica quando la copia senza rete è pronta.
+
+Gli esercizi 2.2, 3.1, 7.2, 7.3 e 8.4 verificano le porte ammesse, il completamento del protocollo o la profondità. Nuove prove in entrambe le lingue distinguono i risultati casualmente corretti dalle soluzioni equivalenti.
+
+Precisati il rapporto fra meccanica classica e quantistica, l’azione di H sulla sfera di Bloch e il significato della commutatività nei circuiti. Corretti i rinvii all’aggiunta di una matrice e la descrizione dei collegamenti alle slide.
+
 ## 1.9.4
 
 Rilettura di tutte le lezioni, con formule, dimostrazioni, programmi ed esercizi, degli esempi, del glossario, delle frasi di figure ed esperimenti, della bibliografia e della documentazione, per cercarvi errori di contenuto, residui di stesure successive e incoerenze fra le parti. Corretti una sessantina di passi, nelle due lingue.

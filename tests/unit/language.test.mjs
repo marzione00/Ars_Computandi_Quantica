@@ -66,3 +66,23 @@ test('i pezzi colorati ricompongono il testo', () => {
     text,
   );
 });
+
+test('il nome della porta inversa concorda con la matrice e con il racconto', async () => {
+  const { describe } = await import('../../site/assets/circuit/drawing.mjs');
+  const { record } = await import('../../site/assets/circuit/run.mjs');
+  const { story } = await import('../../site/assets/lab/page/story.mjs');
+  for (const [gate, inverse, angle] of [
+    ['s', 'sdg', '−90'],
+    ['sdg', 's', '90'],
+    ['t', 'tdg', '−45'],
+    ['tdg', 't', '45'],
+  ]) {
+    for (const text of ['inv @ ' + gate, 'inv @ prova', 'pow(-1) @ ' + gate]) {
+      const program = compile(`gate prova a { ${gate} a; } qubit q; h q; ${text} q;`);
+      const step = record(program).steps.at(-1);
+      assert.equal(describe(step.op, program), inverse + ' q');
+      assert.ok(story(step, program).includes('di ' + angle + '°'));
+      assert.equal(step.op.label, compile('qubit q; ' + inverse + ' q;').ops[0].label);
+    }
+  }
+});

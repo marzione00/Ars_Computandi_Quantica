@@ -107,7 +107,7 @@ The doubling does not contradict the principles of information theory, since the
 
 ## Exercise: The message 10 {#messaggio_10}
 
-Complete Alice’s encoding so that Bob reads 10.
+Complete Alice’s encoding so that Bob reads 10. Act only on `a` in the space provided and leave the rest of the circuit unchanged.
 
 ```inizio
 qubit a;
@@ -146,6 +146,17 @@ cx a, b;
 h a;
 c[1] = measure a;
 c[0] = measure b;
+```
+```sbagliata
+qubit a;
+qubit b;
+bit[2] c;
+x a;
+c[1] = measure a;
+c[0] = measure b;
+```
+```regola dopo=2 bersaglio=a
+Keep the original preparation and readout. Insert the encoding on qubit a alone.
 ```
 ```suggerimento
 The first bit of the message corresponds to the sign between the two terms of the pair.
