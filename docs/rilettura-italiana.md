@@ -24,7 +24,7 @@ Le sigle O, A e M indicano rispettivamente le sezioni [Origini](../site/content/
 | 04 | O.4–O.5 | Nesso fra dati sperimentali, ipotesi e interpretazioni successive | Completata |
 | 05 | O.6–O.7 | Passaggio dalla ricostruzione storica alla notazione moderna | Completata |
 | 06 | O.8–O.10 ed esempi di Origini | Attribuzione delle diverse posizioni e significato del limite classico | Completata |
-| 07 | A.1–A.3 | Introduzione di simboli, definizioni geometriche e primi esempi | Da fare |
+| 07 | A.1–A.3 | Introduzione di simboli, definizioni geometriche e primi esempi | Completata |
 | 08 | A.4–A.6 | Continuità del discorso fra somme, integrali e sviluppi in serie | Da fare |
 | 09 | A.7–A.9 | Ipotesi degli enunciati e passaggi fra basi e rappresentazioni | Da fare |
 | 10 | A.10–A.12 ed esempi di Algebra | Cambiamenti di notazione e di dominio nelle operazioni | Da fare |
@@ -131,4 +131,16 @@ Il confronto con la tappa 05 conferma che restano invariati le 66 espressioni ma
 
 Nella [figura dei sedici piani](../site/assets/figures/transition/reality.mjs) l’etichetta del limite superiore di S sporgeva dalla cornice sugli schermi stretti. Si è ampliato il margine superiore e si è verificato che tutti i fotogrammi delle sette figure rientrino nelle rispettive cornici a 320, 360, 390 e 1366 pixel di larghezza. La revisione dei testi dei fotogrammi resta assegnata alla tappa 27.
 
-La tappa 07 apre la sezione di Algebra con [I numeri complessi](../site/content/it/lessons/algebra/01-complessi.md), [Spazi vettoriali e basi](../site/content/it/lessons/algebra/02-spazi-basi.md) e [Prodotto scalare e proiezioni](../site/content/it/lessons/algebra/03-proiezioni.md).
+### Tappa 07 · Numeri complessi, basi e proiezioni ortogonali
+
+La rilettura delle prime tre lezioni di Algebra ha compreso i 32 titoli di sezione, le nove didascalie, i commenti ai tre programmi, i nove problemi e i relativi svolgimenti.
+
+- In [I numeri complessi](../site/content/it/lessons/algebra/01-complessi.md) l’interferenza di due onde introduce il problema della fase relativa, che si ripresenta nel calcolo delle probabilità di lettura di un qubit. La discussione delle ampiezze reali precisa il ruolo del qubit ausiliario comune e l’ipotesi di indipendenza delle sorgenti.
+- In [Spazi vettoriali e basi](../site/content/it/lessons/algebra/02-spazi-basi.md) le condizioni iniziali dell’oscillatore permettono di dimostrare che il seno e il coseno generano lo spazio delle soluzioni. L’esempio con la matrice di Hadamard distingue la descrizione dello stesso stato in un’altra base dall’azione della porta H sullo stato preparato.
+- In [Prodotto scalare e proiezioni](../site/content/it/lessons/algebra/03-proiezioni.md) l’ortogonalità del residuo permette di ricavare sia la condizione di uguaglianza nella disuguaglianza di Cauchy e Schwarz sia le equazioni della retta dei minimi quadrati. Per la misura quantistica si distingue la probabilità assegnata dalla regola di Born dalla normalizzazione che segue dall’ortonormalità della base.
+
+Il confronto con la versione 1.9.8 conferma che restano invariati le 478 espressioni matematiche in linea, le 53 formule isolate, i 32 identificatori di sezione, le fonti, le istruzioni eseguibili e i risultati attesi. Sono state superate 114 prove automatiche e le verifiche di integrità.
+
+In Chromium, a 360 e 1366 pixel di larghezza, si sono aperti e richiusi i nove svolgimenti e si sono eseguiti i tre programmi. Per gli esiti 0 e 1 si sono verificate le probabilità del 75% e del 25% in A.1, del 98% e del 2% in A.2 e del 50% per entrambi in A.3. Si sono seguiti otto rinvii degli indici per lingua e si è controllato che i fotogrammi delle nove figure rientrino nelle rispettive cornici a 320, 360, 390 e 1366 pixel di larghezza. I testi interni alle figure restano assegnati alla tappa 27.
+
+La tappa 08 prosegue con [Analisi di Fourier](../site/content/it/lessons/algebra/04-fourier.md), [Applicazioni lineari e commutatori](../site/content/it/lessons/algebra/05-applicazioni.md) e [Spazi di funzioni](../site/content/it/lessons/algebra/06-funzioni.md).

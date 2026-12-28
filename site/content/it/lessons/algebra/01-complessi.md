@@ -1,119 +1,131 @@
 ---
 titolo: I numeri complessi
-obiettivo: Interpretare geometricamente il prodotto di numeri complessi e descrivere il ruolo del modulo e della fase nella sovrapposizione di onde.
+obiettivo: Interpretare il prodotto di numeri complessi nel piano e ricavare le probabilità di lettura di un qubit dalla fase relativa delle sue ampiezze.
 simbolo: rotazione
 fonti: R. Bombelli, L’Algebra, 1572 | L. Euler, Introductio in analysin infinitorum, 1748 | C. Wessel, Om Directionens analytiske Betegning, 1799 | J.-R. Argand, Essai sur une manière de représenter les quantités imaginaires dans les constructions géométriques, 1806 | W. R. Hamilton, Theory of Conjugate Functions, or Algebraic Couples, 1837 | C. P. Steinmetz, Complex Quantities and Their Use in Electrical Engineering, 1893 | E. Bernstein, U. Vazirani, Quantum Complexity Theory, 1997 | D. Aharonov, A Simple Proof that Toffoli and Hadamard are Quantum Universal, 2003 | M.-O. Renou e altri, Quantum Theory Based on Real Numbers Can Be Experimentally Falsified, 2021 | M.-C. Chen e altri, Ruling Out Real-Valued Standard Formalism of Quantum Theory, 2022 | Lay, app. B, §5.5
 ---
-Nella formula risolutiva delle equazioni di terzo grado pubblicata da Gerolamo Cardano nel 1545 compaiono, in alcuni casi, radici quadrate di numeri negativi anche quando tutte le soluzioni sono reali. Nel 1572 Rafael Bombelli mostrò come proseguire il calcolo stabilendo regole precise per operare con queste radici, che per oltre due secoli furono tuttavia considerate un artificio algebrico. L’interpretazione geometrica proposta da Caspar Wessel nel 1797 e, indipendentemente, da Jean-Robert Argand nel 1806 si diffuse dopo l’esposizione di Carl Friedrich Gauss del 1831. Due anni più tardi William Rowan Hamilton definì i numeri complessi come coppie di numeri reali.
+Nell’esperimento delle due fenditure, un punto dello schermo che riceve luce da ciascuna fenditura aperta separatamente può rimanere al buio quando si aprono entrambe. Per calcolare l’intensità in quel punto occorre conoscere la differenza di fase fra le onde. Nel piano complesso, due onde di uguale ampiezza in opposizione di fase si rappresentano con due vettori di uguale lunghezza e verso opposto, la cui somma è nulla.
 
-In meccanica quantistica le ampiezze sono numeri complessi, e il lettore ne ha già incontrato l’effetto nelle figure di interferenza della parte storica. Questa lezione ne espone l’algebra, ne ricava il legame con le oscillazioni e discute, nella parte finale, se la teoria potrebbe farne a meno.
+La possibilità di rappresentare un’oscillazione mediante un vettore rotante si comprende studiando la legge di moltiplicazione dei numeri complessi. La forma algebrica di questa legge si riconosce già nel calcolo con cui, nel 1572, Rafael Bombelli ricavò una soluzione reale di un’equazione di terzo grado passando per le radici quadrate di numeri negativi.
 
-## L’equazione di Bombelli {#bombelli}
+## Le radici complesse nella formula di Cardano {#bombelli}
 
-Si consideri l’equazione
+Fra gli esempi trattati da Bombelli nell’*Algebra* figura l’equazione
 
 $$x^3 = 15x + 4,$$
 
-che ammette la soluzione $x = 4$, come si verifica per sostituzione. La formula di Cardano ne fornisce invece l’espressione
+di cui $x = 4$ è una soluzione, come si verifica per sostituzione. La formula pubblicata da Gerolamo Cardano nel 1545 dà per la stessa soluzione l’espressione
 
 $$x = (2 + \sqrt{-121})^{1/3} + (2 - \sqrt{-121})^{1/3}.$$
 
-Bombelli suppose che le due radici cubiche avessero la forma $a + b\sqrt{-1}$ e $a - b\sqrt{-1}$, con gli stessi numeri reali $a$ e $b$, e trovò che $a = 2$ e $b = 1$ soddisfano la condizione, poiché
+Per valutare i radicali della (2), Bombelli cercò due radici cubiche della forma $a + b\sqrt{-1}$ e $a - b\sqrt{-1}$, con $a$ e $b$ reali. Con la notazione odierna si verifica la scelta $a = 2$ e $b = 1$ sviluppando il cubo
 
 $$(2 + \sqrt{-1})^3 = 8 + 12\sqrt{-1} - 6 - \sqrt{-1} = 2 + 11\sqrt{-1}$$
 
-e $11\sqrt{-1}$ è la radice quadrata di $-121$. Nella somma i termini che contengono $\sqrt{-1}$ si annullano, e resta $x = 4$. I dati e il risultato sono numeri reali, mentre le quantità intermedie non lo sono, e fu questa circostanza a impedire che venissero scartate. La stessa situazione si presenterà nel calcolo quantistico, dove i dati e le probabilità sono numeri reali e le ampiezze intermedie sono complesse.
+e osservando che $11\sqrt{-1}$ è una radice quadrata di $-121$. Invertendo il segno della parte immaginaria si ottiene la seconda radice cubica, cosicché nella somma i termini contenenti $\sqrt{-1}$ si elidono e si ritrova $x = 4$. Nel primo problema della lezione si esamina come abbinare le altre radici cubiche per ottenere tutte le soluzioni.
 
-## Definizione e operazioni {#definizione}
+## La rappresentazione mediante coppie di numeri reali {#definizione}
 
-Un **numero complesso** è una coppia ordinata $(a, b)$ di numeri reali, detti rispettivamente **parte reale** e **parte immaginaria**. Le coppie si sommano componente per componente e si moltiplicano secondo la regola
+In una memoria pubblicata nel 1837, William Rowan Hamilton costruì l’aritmetica dei numeri complessi a partire da quella dei reali. Un **numero complesso** è una coppia ordinata $(a, b)$ di numeri reali, il primo dei quali si chiama **parte reale** e il secondo **parte immaginaria**. La somma si esegue componente per componente, mentre il prodotto è definito dalla regola
 
 $$(a, b)(c, d) = (ac - bd,\; ad + bc).$$
 
-Le coppie della forma $(a, 0)$ si sommano e si moltiplicano come i numeri reali, e con essi vengono identificate. La coppia $(0, 1)$, indicata con $i$, ha per quadrato $(-1, 0)$, vale a dire $-1$. Ogni numero complesso si scrive perciò $z = a + ib$, e la (4) si ottiene sviluppando il prodotto con le regole ordinarie e sostituendo $i^2$ con $-1$. La definizione di Hamilton mostra che nessuna ipotesi aggiuntiva è necessaria: chi ammette i numeri reali ammette anche le loro coppie.
+Poiché sulle coppie della forma $(a, 0)$ le due operazioni riproducono l’addizione e la moltiplicazione dei numeri reali, si identifica ciascuna di queste coppie con la sua prima componente. Secondo la regola di Hamilton (4), il quadrato della coppia $(0, 1)$, indicata con $i$, è $(-1, 0)$, ossia $-1$. Si può quindi scrivere ogni numero complesso nella forma $z = a + ib$ e ritrovare la (4) sviluppando il prodotto di due binomi e sostituendo $i^2$ con $-1$.
 
-Il **coniugato** di $z = a + ib$ è $z^* = a - ib$. Il prodotto $z z^* = a^2 + b^2$ è reale e non negativo, e la sua radice quadrata si chiama **modulo**:
+Cambiando segno alla parte immaginaria di $z = a + ib$ si ottiene il **coniugato** $z^* = a - ib$. Poiché il prodotto $z z^* = a^2 + b^2$ è reale e non negativo, si definisce il **modulo** del numero complesso ponendo
 
 $$|z| = \sqrt{a^2 + b^2}.$$
 
-Se $z$ è diverso da zero il suo inverso è $z^*/|z|^2$, e la divisione è quindi sempre possibile. Il coniugato di un prodotto è uguale al prodotto dei coniugati, e ne segue che $|zw| = |z|\,|w|$. Per quattro numeri interi questa uguaglianza afferma che il prodotto di due somme di due quadrati è ancora una somma di due quadrati, proprietà che era nota agli aritmetici molto tempo prima della definizione dei numeri complessi.
+Per $z$ diverso da zero, dividendo il coniugato per il quadrato del modulo si ottiene l’inverso $z^*/|z|^2$. La stessa identità permette di calcolare il modulo di un prodotto. Poiché il coniugato del prodotto è il prodotto dei coniugati, si può raggruppare ciascun fattore con il proprio coniugato e, passando alle radici quadrate, si trova $|zw| = |z|\,|w|$.
 
-## Rappresentazione geometrica e rotazioni {#piano}
+Se le componenti di entrambi i fattori sono intere, la (4) fornisce anche un’identità aritmetica. Il prodotto di due interi esprimibili come somme di due quadrati è a sua volta la somma dei quadrati delle due componenti del prodotto complesso.
 
-Alla coppia $(a, b)$ corrisponde un punto del piano, oppure la freccia che congiunge l’origine a quel punto. La somma è allora la composizione delle frecce secondo la regola del parallelogramma. Per interpretare il prodotto conviene descrivere la freccia mediante la sua lunghezza $r = |z|$ e l’angolo $\theta$ che essa forma con l’asse reale, chiamato **argomento** o **fase**:
+## Modulo e argomento del prodotto nel piano complesso {#piano}
+
+Nel 1797 Caspar Wessel espose l’interpretazione geometrica dei numeri complessi in una memoria che apparve a stampa nel 1799. Jean-Robert Argand giunse indipendentemente alla stessa rappresentazione nel 1806 e Carl Friedrich Gauss ne discusse nel 1831.
+
+Alla coppia $(a, b)$ si associa il punto del piano che ha per ascissa la parte reale e per ordinata la parte immaginaria. I segmenti orientati che uniscono l’origine a questi punti si sommano secondo la regola del parallelogramma.
+
+Per un punto diverso dall’origine si possono usare come coordinate la distanza $r = |z|$ dall’origine e l’angolo $\theta$ misurato in senso antiorario a partire dal semiasse reale positivo. Questo angolo, definito a meno di giri interi, si chiama **argomento** o **fase** del numero complesso. Dalle proiezioni sui due assi si ricava la forma polare
 
 $$z = r\,(\cos\theta + i\sin\theta).$$
 
-Moltiplicando due numeri scritti in questa forma, con moduli $r$ e $s$ e fasi $\theta$ e $\varphi$, si trova
+Se due numeri complessi diversi da zero hanno moduli $r$ e $s$ e argomenti $\theta$ e $\varphi$, sviluppando il prodotto delle due espressioni polari si ottiene
 
 $$zw = rs\,\left[(\cos\theta\cos\varphi - \sin\theta\sin\varphi) + i\,(\sin\theta\cos\varphi + \cos\theta\sin\varphi)\right],$$
 
-e le due parentesi sono le espressioni del coseno e del seno di $\theta + \varphi$, sicché in un prodotto i moduli si moltiplicano e le fasi si sommano. La moltiplicazione per un numero di modulo 1 ruota quindi ogni freccia di un angolo fissato senza modificarne la lunghezza, e in particolare $i$ corrisponde a un quarto di giro. La relazione $i^2 = -1$ esprime il fatto che due quarti di giro consecutivi rovesciano la freccia.
+dove i coefficienti fra parentesi sono, per le formule di addizione, il coseno e il seno di $\theta + \varphi$. Nel prodotto si moltiplicano quindi i moduli e si sommano gli argomenti. La moltiplicazione per un numero di modulo unitario è una rotazione attorno all’origine. In particolare, moltiplicare per $i$ equivale a compiere un quarto di giro in senso antiorario, e la relazione $i^2 = -1$ esprime il fatto che due rotazioni successive di un quarto di giro invertono il verso del vettore.
 
 ```figura nome=giro
-Nel prodotto di due numeri complessi di moduli 0,9 e 1,2 e di fasi 35° e 70°, i moduli si moltiplicano e le fasi si sommano.
+Il primo fattore ha modulo 0,9 e argomento 35°. Per ottenere il prodotto, rappresentato in ambra, si ruota di 35° il secondo fattore, di argomento 70°, e si riduce la sua lunghezza da 1,2 a 1,08. L’argomento finale è 105°.
 ```
 
-## L’esponenziale complesso {#esponenziale}
+## La formula di Euler e le funzioni trigonometriche {#esponenziale}
 
-La somma delle fasi in un prodotto ricorda la somma degli esponenti nel prodotto di due potenze, e la somiglianza ha una ragione precisa, che si riconosce considerando la funzione $f(\theta) = \cos\theta + i\sin\theta$. Derivando si ottiene
+Sulla circonferenza unitaria, l’addizione degli argomenti corrisponde alla moltiplicazione dei numeri complessi. Per esprimere questa corrispondenza mediante l’esponenziale si consideri la funzione $f(\theta) = \cos\theta + i\sin\theta$. Derivando rispetto all’angolo espresso in radianti si ottiene
 
 $$f'(\theta) = -\sin\theta + i\cos\theta = i f(\theta), \quad f(0) = 1.$$
 
-L’esponenziale $e^{k\theta}$ è, per $k$ reale, la sola funzione che vale 1 nell’origine ed è uguale alla propria derivata divisa per $k$. Estendendo la definizione al valore $k = i$ si ha la **formula di Euler**, pubblicata nel 1748:
+La funzione esponenziale $e^{k\theta}$ è caratterizzata, per $k$ reale, dalla condizione che il suo valore nell’origine sia 1 e che la sua derivata sia il prodotto di $k$ per la funzione stessa. La (8) mostra che, estendendo questa caratterizzazione al caso $k = i$, si ottiene la **formula di Euler**, pubblicata nel 1748,
 
 $$e^{i\theta} = \cos\theta + i\sin\theta.$$
 
-L’unicità si dimostra in poche righe: se $g$ soddisfa la (8), la derivata del prodotto $g(\theta)f(\theta)^*$ è $i g f^* - i g f^* = 0$, sicché il prodotto è costante e vale 1, e poiché $f^*$ è l’inverso di $f$ si conclude che $g = f$. Ne derivano le espressioni
+Per dimostrare l’unicità della soluzione, si supponga che anche $g$ soddisfi le condizioni della (8). La derivata del prodotto $g(\theta)f(\theta)^*$ vale $i g f^* - i g f^* = 0$, per cui il prodotto è costante e, per la condizione iniziale, uguale a 1. Poiché sulla circonferenza unitaria $f^*$ è l’inverso di $f$, ne segue $g = f$.
+
+Sommando e sottraendo le espressioni della (9) per due angoli opposti si ottiene
 
 $$\cos\theta = \frac{e^{i\theta} + e^{-i\theta}}{2}, \quad \sin\theta = \frac{e^{i\theta} - e^{-i\theta}}{2i},$$
 
-con le quali le identità trigonometriche si riducono a prodotti di potenze. Elevando la (9) alla potenza $n$, per esempio, si ha $(\cos\theta + i\sin\theta)^n = \cos n\theta + i\sin n\theta$, e dal confronto delle parti reali e immaginarie si ricavano le formule per i multipli di un angolo.
+da cui si possono ricavare le identità trigonometriche mediante le regole di calcolo delle potenze. Elevando per esempio la (9) a una potenza intera $n$ si trova $(\cos\theta + i\sin\theta)^n = \cos n\theta + i\sin n\theta$. Uguagliando le parti reali e poi quelle immaginarie dei due membri si esprimono il coseno e il seno dell’angolo multiplo in funzione di quelli dell’angolo iniziale.
 
-## Le oscillazioni {#oscillazioni}
+## La fase relativa nella sovrapposizione di due oscillazioni {#oscillazioni}
 
-Se la fase cresce uniformemente nel tempo, $\theta = \omega t$, il numero $Ae^{i\omega t}$ percorre una circonferenza di raggio $|A|$, e la sua parte reale compie un’oscillazione. La grandezza $\omega$ è la **pulsazione**, e il periodo è $2\pi/\omega$. Una scrittura siffatta offre un vantaggio di calcolo, perché derivare rispetto al tempo equivale a moltiplicare per $i\omega$; le equazioni differenziali delle oscillazioni si trasformano così in equazioni algebriche. Charles Proteus Steinmetz introdusse nel 1893 il metodo nello studio delle correnti alternate, dove è tuttora in uso.
+Se l’angolo di rotazione cresce uniformemente con il tempo, secondo la legge $\theta = \omega t$, il punto rappresentato da $Ae^{i\omega t}$ percorre una circonferenza di raggio $|A|$ e la sua proiezione sull’asse reale compie un’oscillazione sinusoidale. Per una **pulsazione** $\omega$ positiva il periodo, cioè il tempo necessario a compiere un giro, è $2\pi/\omega$.
+
+Poiché la derivazione rispetto al tempo equivale a moltiplicare l’esponenziale per $i\omega$, la ricerca di soluzioni sinusoidali di un’equazione differenziale lineare a coefficienti costanti si riduce a un calcolo algebrico. Nel 1893 Charles Proteus Steinmetz espose questo metodo per lo studio dei circuiti a corrente alternata.
 
 ```figura nome=ombra
-Mentre un numero complesso di modulo costante ruota nel piano, la sua proiezione sull’asse reale descrive un’oscillazione sinusoidale.
+La curva color ambra riporta la parte reale del numero complesso in funzione del tempo. All’inizio la proiezione coincide con il raggio, dopo un quarto di periodo si annulla e dopo mezzo periodo raggiunge il minimo.
 ```
 
-Quando si sommano due oscillazioni con la stessa pulsazione il fattore $e^{i\omega t}$ si raccoglie, e il risultato dipende soltanto dalla somma delle **ampiezze complesse**. Siano $1$ ed $e^{i\varphi}$ le ampiezze di due onde uguali che giungono nello stesso punto con una differenza di fase $\varphi$. Il quadrato del modulo della somma è
+Nella somma di due oscillazioni della stessa pulsazione si può raccogliere il fattore comune $e^{i\omega t}$. Rimane così da sommare le **ampiezze complesse**, che specificano il modulo e la fase iniziale di ciascuna oscillazione. Se nel punto di osservazione le due onde hanno ampiezze complesse $1$ ed $e^{i\varphi}$, la loro differenza di fase è $\varphi$ e il quadrato del modulo della somma vale
 
 $$|1 + e^{i\varphi}|^2 = (1 + e^{i\varphi})(1 + e^{-i\varphi}) = 2\,(1 + \cos\varphi),$$
 
-e si ritrova la formula dell’interferenza incontrata nella seconda lezione della parte storica. Il termine $2\cos\varphi$ proviene dai due prodotti misti, che mancherebbero se si sommassero i quadrati dei moduli. In tale termine consiste la differenza fra una teoria che somma ampiezze e una che somma probabilità.
+in accordo con la legge di interferenza ricavata nella seconda lezione di Origini. Il termine $2\cos\varphi$ deriva dai due prodotti misti. A parità di fase l’intensità è quattro volte quella di una sola onda, mentre in opposizione di fase si annulla. La somma delle intensità separate darebbe in entrambi i casi il valore 2.
 
-## Le radici dell’unità {#radici}
+## Le radici dell’unità e la somma delle loro potenze {#radici}
 
-L’equazione $z^n = 1$ ha esattamente $n$ soluzioni complesse. Il modulo di $z$ deve essere 1, e la fase deve essere tale che, moltiplicata per $n$, dia un numero intero di giri; posto $\omega = e^{2\pi i/n}$, le soluzioni sono
+L’equazione $z^n = 1$, con esponente intero positivo, ammette esattamente $n$ soluzioni complesse. Infatti, il modulo di $z$ deve essere 1 e il suo argomento, moltiplicato per $n$, deve corrispondere a un numero intero di giri. Indicando ora con $\omega = e^{2\pi i/n}$ la radice che si ottiene compiendo un ennesimo di giro, le soluzioni si scrivono
 
 $$1,\; \omega,\; \omega^2,\; \ldots,\; \omega^{n-1},$$
 
-e occupano i vertici di un poligono regolare. Dalla proprietà seguente dipendono la trasformata di Fourier e quasi tutti gli algoritmi del modulo 5. Per ogni intero $k$ che non sia un multiplo di $n$ si ha
+e sono equidistanti lungo la circonferenza unitaria. Nel calcolo dei coefficienti di Fourier si userà la seguente proprietà delle loro potenze. Per ogni intero $k$ che non sia multiplo di $n$ vale l’identità
 
 $$\sum_{j=0}^{n-1} \omega^{jk} = 0,$$
 
-mentre la somma vale $n$ se $k$ è un multiplo di $n$, poiché in tal caso tutti gli addendi sono uguali a 1. Per dimostrare la (13) si osservi che la somma $S$ soddisfa $\omega^k S = S$, perché la moltiplicazione porta ciascun addendo nel successivo e l’ultimo nel primo; essendo $\omega^k$ diverso da 1, deve essere $S = 0$.
+mentre la somma vale $n$ quando $k$ è multiplo di $n$, poiché in tal caso ogni termine vale 1. Per dimostrare la (13) si indichi la somma con $S$. Moltiplicandola per la ragione della progressione si ottiene $\omega^k S = S$, dato che ogni termine prende il posto del successivo e l’ultimo ritorna al primo. Nelle ipotesi della (13) la ragione $\omega^k$ è diversa da 1, perciò $S = 0$.
 
 ```figura nome=radici
-La somma parziale delle otto radici ottave dell’unità elevate alla stessa potenza è rappresentata con una scala che varia nel corso del calcolo.
+A sinistra si elevano le otto radici ottave dell’unità, nell’ordine, agli esponenti 1, 2, 3 e 0. A destra si sommano i vettori risultanti disponendoli l’uno di seguito all’altro. La scala varia fra i quattro casi. Nei primi tre la spezzata si chiude, nell’ultimo la somma vale 8.
 ```
 
-## Le fasi di un qubit {#fasi}
+## Fase globale e fase relativa di un qubit {#fasi}
 
-Lo stato di un qubit è descritto da due ampiezze complesse $\alpha$ e $\beta$, tali che $|\alpha|^2 + |\beta|^2 = 1$, e i due termini della somma sono le probabilità dei risultati 0 e 1. Una probabilità è un modulo al quadrato e non cambia se si moltiplicano entrambe le ampiezze per lo stesso numero $e^{i\gamma}$: la **fase globale** non ha effetti osservabili. La **fase relativa**, cioè la differenza fra le fasi di $\alpha$ e di $\beta$, è invece misurabile, purché le due ampiezze vengano sommate prima della lettura. Il circuito seguente realizza la (11) con $\varphi = \pi/3$.
+Lo stato puro di un qubit è rappresentato, nella base computazionale, da due ampiezze complesse $\alpha$ e $\beta$ che soddisfano la condizione $|\alpha|^2 + |\beta|^2 = 1$. I due addendi sono le probabilità degli esiti 0 e 1 in una misura nella stessa base. Moltiplicando entrambe le ampiezze per il fattore $e^{i\gamma}$ si introduce una **fase globale**. Per la linearità dell’evoluzione, il fattore comune si conserva anche dopo l’applicazione di altre porte e scompare nel calcolo delle probabilità.
+
+Quando entrambe le ampiezze sono diverse da zero, la differenza fra gli argomenti di $\alpha$ e di $\beta$ ne definisce la **fase relativa**. Il suo effetto sulle probabilità si osserva combinando le ampiezze con una porta H. Nel circuito seguente la porta di fase introduce uno sfasamento $\varphi = \pi/3$ fra i due termini della sovrapposizione.
 
 ```esempio vista=amplitudes
-// Trasforma una differenza di fase in una differenza di probabilità.
+// Il circuito mostra come la fase relativa influisca sulle probabilità di lettura.
 
-// Il qubit parte dallo stato 0.
+// Il qubit q si trova inizialmente nello stato zero.
 qubit q;
-// Divide lo stato in due ampiezze uguali.
+// La prima porta H prepara due ampiezze uguali con la stessa fase.
 h q;
-// Ruota di 60° la fase dell’ampiezza relativa al valore 1.
+// La porta di fase aumenta di 60° l’argomento dell’ampiezza associata a 1.
 p(pi/3) q;
-// Somma e sottrae le due ampiezze, che ora interferiscono.
+// La seconda porta H combina le ampiezze per somma e per differenza.
 h q;
 ```
 ```uscita
@@ -121,92 +133,102 @@ h q;
 1 1/4
 ```
 
-Dopo la seconda porta H l’ampiezza dello stato 0 è $(1 + e^{i\varphi})/2$, e la sua probabilità è un quarto della (11), cioè $(1 + \cos\varphi)/2$. Per $\varphi = \pi/3$ il coseno vale $1/2$, e si ottengono le frazioni indicate.
+Dopo la seconda porta H l’ampiezza associata a 0 è $(1 + e^{i\varphi})/2$, per cui il quadrato del suo modulo è un quarto del risultato della (11), ossia $(1 + \cos\varphi)/2$. Per $\varphi = \pi/3$ il coseno vale $1/2$ e si ottengono le probabilità del 75% per 0 e del 25% per 1. Poiché il circuito termina prima della misura, dopo l’esecuzione si possono verificare entrambi i valori selezionando la vista Ampiezze.
 
-## Il ruolo dei numeri complessi nella teoria quantistica {#necessari}
+## La simulazione con ampiezze reali e l’indipendenza delle sorgenti {#necessari}
 
-Nella fisica classica l’uso dei numeri complessi è una comodità, poiché alla fine del calcolo si considera la sola parte reale. Erwin Schrödinger avrebbe voluto che la situazione restasse la stessa: in una lettera a Hendrik Lorentz del 6 giugno 1926 definì sgradevole la presenza dei numeri complessi nella propria equazione, e si disse convinto che la funzione d’onda fosse in fondo una funzione reale.
+Nel calcolo delle correnti alternate la grandezza fisica si ricava prendendo la parte reale dell’oscillazione complessa. Nella lettera del 6 giugno 1926 a Hendrik Lorentz, Erwin Schrödinger espresse riserve sull’uso dei numeri complessi nella propria equazione e sostenne che la funzione d’onda dovesse avere una formulazione reale.
 
-Una prima risposta è che si possono sempre eliminare raddoppiando le componenti. Alla coppia $a + ib$ si fa corrispondere la matrice reale
+Per riprodurre le probabilità di lettura di un circuito si possono trattare separatamente le parti reali e immaginarie delle ampiezze. Al numero $a + ib$ si associa la matrice reale
 
 $$a + ib \mapsto \pmatrix{a & -b \\ b & a},$$
 
-che agisce sul piano come la moltiplicazione per quel numero. Una matrice unitaria di ordine $n$ diventa in questo modo una matrice ortogonale di ordine $2n$, e un circuito su $n$ qubit con ampiezze complesse si riproduce con ampiezze reali aggiungendo un solo qubit, nel quale vengono registrate le parti reale e immaginaria. Il risultato si ricava dal lavoro di Ethan Bernstein e Umesh Vazirani del 1997. I numeri complessi non sono dunque indispensabili al calcolo quantistico, i cui vantaggi dipendono dalla possibilità che le ampiezze abbiano segno negativo.
+che trasforma le coordinate di un punto del piano come la moltiplicazione per quel numero. Sostituendo ciascun elemento di una matrice unitaria di ordine $n$ con il blocco della (14) si ottiene una matrice ortogonale di ordine $2n$, come si dimostra nell’ultimo problema.
 
-Nel 2021 Marc-Olivier Renou e i suoi collaboratori hanno posto la questione in una forma più precisa. Si supponga che gli spazi degli stati siano reali e che due sistemi preparati indipendentemente si compongano, come nella teoria ordinaria, mediante il prodotto tensoriale. Esiste allora un esperimento con due sorgenti indipendenti e tre osservatori per il quale la teoria reale prevede correlazioni inferiori a quelle della teoria complessa, qualunque sia la dimensione degli spazi. Due gruppi hanno eseguito la prova nel 2022 e hanno trovato valori incompatibili con la teoria reale. Il risultato non contraddice il precedente, perché il qubit aggiuntivo del circuito reale è condiviso da tutte le parti, e un elemento condiviso è precisamente ciò che l’ipotesi di indipendenza delle sorgenti esclude. La conclusione riguarda pertanto una teoria reale con una determinata regola di composizione, e chi volesse conservare i numeri reali dovrebbe modificare quella regola.
+Nel caso di un registro di $n$ qubit, basta quindi un qubit aggiuntivo per distinguere, per ciascuna configurazione, la parte reale dell’ampiezza da quella immaginaria. Sommando le probabilità dei due valori del qubit aggiunto si ritrova il quadrato del modulo dell’ampiezza originaria. La costruzione, dovuta a Ethan Bernstein e Umesh Vazirani, è ripresa da Dorit Aharonov nella dimostrazione dell’universalità delle porte di Toffoli e di Hadamard.
 
-## Rappresentazione e costo delle operazioni sui numeri complessi {#classico}
+La costruzione impiega lo stesso qubit aggiuntivo per l’intero registro. Se due sorgenti preparano sistemi indipendenti, occorre stabilire se si possano riprodurre le correlazioni osservate rispettando anche l’indipendenza delle preparazioni.
 
-Un calcolatore classico rappresenta un numero complesso con due numeri reali in virgola mobile, e la (4) richiede quattro prodotti e due somme. I prodotti si possono ridurre a tre, calcolando $ac$, $bd$ e $(a + b)(c + d)$: la parte reale è la differenza dei primi due, e quella immaginaria si ottiene sottraendoli entrambi dal terzo. L’idea di scambiare una moltiplicazione con alcune somme è la stessa che nel 1960 condusse Anatolij Karacuba a moltiplicare due interi di $n$ cifre con un numero di operazioni proporzionale a $n^{1{,}585}$, invece che a $n^2$.
+Nel 2021 Marc-Olivier Renou e i suoi collaboratori studiarono una rete con due sorgenti indipendenti e tre stazioni di misura. Per una particolare combinazione delle correlazioni ricavarono un limite valido per spazi di stati reali di qualunque dimensione, assumendo che i sistemi si compongano mediante il prodotto tensoriale ordinario. Nel 2022 due gruppi osservarono valori superiori a quel limite, come prevedeva la teoria complessa. La simulazione della (14) resta applicabile al circuito nel suo insieme, poiché in quel calcolo si è liberi di usare un registro ausiliario comune alle due sorgenti.
 
-Trattandosi di una rappresentazione approssimata, quando si moltiplica ripetutamente per lo stesso $e^{i\theta}$ arrotondato il modulo si allontana da 1, e i programmi che simulano un registro quantistico devono controllare che la somma delle probabilità resti uguale a 1 entro la precisione voluta. Un dispositivo quantistico incontra una difficoltà analoga in forma diversa: le fasi sono grandezze continue, ogni porta le realizza con un piccolo errore, e gli errori si accumulano. La correzione, esposta nel modulo 7, è possibile perché la misura di controllo riduce un errore continuo a un insieme finito di casi.
+## Il costo del prodotto complesso e gli errori di arrotondamento {#classico}
 
-## Problema: Le tre soluzioni di Bombelli {#tre_soluzioni}
+Rappresentando le due componenti di un numero complesso in virgola mobile, il prodotto della (4) richiede quattro moltiplicazioni reali, un’addizione e una sottrazione. Se si calcolano invece i tre prodotti $ac$, $bd$ e $(a + b)(c + d)$, la differenza dei primi due dà la parte reale, mentre sottraendo dal terzo la loro somma si ottiene la parte immaginaria. Il risparmio di una moltiplicazione comporta quindi tre addizioni o sottrazioni in più.
 
-Si trovino tutte le soluzioni dell’equazione $x^3 = 15x + 4$ servendosi delle radici cubiche complesse che compaiono nella formula di Cardano.
+Nel 1960 Anatolij Karacuba ricondusse la moltiplicazione di due interi di $n$ cifre a tre prodotti di interi con circa la metà delle cifre ciascuno. Con la scomposizione ricorsiva, il numero di operazioni sulle cifre cresce all’incirca come $n^{1{,}585}$, mentre con l’algoritmo scolastico cresce come $n^2$.
+
+Nella simulazione di una rotazione, le componenti del fattore $e^{i\theta}$ sono in genere arrotondate. Il modulo del fattore memorizzato può quindi differire da 1 e, ripetendo il prodotto, lo scarto può accumularsi. Per questo nei simulatori quantistici si controlla che la somma delle probabilità resti uguale a 1 entro una tolleranza assegnata.
+
+In un dispositivo fisico l’angolo di rotazione può discostarsi dal valore previsto se il campo esterno agisce per un tempo diverso da quello prescritto. Nel modulo 7 si vedrà come, per un errore continuo di questo tipo, una misura di controllo con un numero finito di esiti possa indicare quale correzione applicare, purché l’errore rientri fra quelli correggibili dal codice.
+
+## Problema: Le tre soluzioni dell’equazione di Bombelli {#tre_soluzioni}
+
+Si determinino le tre soluzioni di $x^3 = 15x + 4$, precisando come si debbano abbinare le radici cubiche nella formula di Cardano.
 
 ```svolgimento
-Si cerchi una soluzione della forma $x = u + v$. Poiché $(u + v)^3 = u^3 + v^3 + 3uv(u + v)$, l’equazione è soddisfatta se
+Ponendo $x = u + v$ e sviluppando il cubo della somma si trova $(u + v)^3 = u^3 + v^3 + 3uv(u + v)$. Il confronto con la (1) mostra che basta imporre le condizioni
 
 $$u^3 + v^3 = 4, \quad uv = 5.$$
 
-I cubi hanno dunque somma 4 e prodotto 125, e sono le radici di $t^2 - 4t + 125 = 0$, cioè $2 \pm 11i$. Bombelli ha mostrato che $(2 + i)^3 = 2 + 11i$. Ogni numero diverso da zero possiede però tre radici cubiche, che si ottengono da una di esse moltiplicandola per le radici terze dell’unità $1$, $\omega$ e $\omega^2$, dove
+Poiché i due cubi hanno somma 4 e prodotto 125, sono le radici dell’equazione $t^2 - 4t + 125 = 0$, ossia $2 \pm 11i$. Dal calcolo di Bombelli si ha $(2 + i)^3 = 2 + 11i$. Per ottenere tutte le radici cubiche di uno stesso numero complesso diverso da zero, basta moltiplicarne una per le tre radici dell’unità $1$, $\omega$ e $\omega^2$, dove
 
 $$\omega = e^{2\pi i/3} = -\frac{1}{2} + i\,\frac{\sqrt{3}}{2}.$$
 
-La condizione $uv = 5$ accoppia le radici: se $u = \omega^k(2 + i)$, deve essere $v = \omega^{-k}(2 - i)$, che è il coniugato di $u$, dal momento che $(2 + i)(2 - i) = 5$. Ne segue che $x = u + u^*$ è il doppio della parte reale di $u$, ed è sempre reale.
+La condizione $uv = 5$ vincola la scelta della seconda radice cubica una volta fissata la prima. Se $u = \omega^k(2 + i)$, si deve prendere $v = \omega^{-k}(2 - i)$, che è il coniugato di $u$, poiché $(2 + i)(2 - i) = 5$. In ciascuno dei tre casi la somma $x = u + u^*$ è dunque il doppio della parte reale di $u$.
 
-Per $k = 0$ si ha $x = 4$. Per $k = 1$ la parte reale di $\omega(2 + i)$ è $-1 - \sqrt{3}/2$, e per $k = 2$ è $-1 + \sqrt{3}/2$. Le tre soluzioni sono
+Alla scelta $k = 0$ corrisponde la soluzione già nota $x = 4$. Per $k = 1$ la parte reale di $\omega(2 + i)$ vale $-1 - \sqrt{3}/2$, mentre per $k = 2$ la parte reale della radice cubica vale $-1 + \sqrt{3}/2$. Raddoppiando i tre valori si ottengono le soluzioni
 
 $$x = 4, \quad x = -2 - \sqrt{3}, \quad x = -2 + \sqrt{3}.$$
 
-Per controllo si divida il polinomio $x^3 - 15x - 4$ per $x - 4$: il quoziente è $x^2 + 4x + 1$, le cui radici sono appunto $-2 \pm \sqrt{3}$.
+Una verifica indipendente si ottiene dividendo il polinomio $x^3 - 15x - 4$ per $x - 4$. Il quoziente $x^2 + 4x + 1$ ha per radici $-2 \pm \sqrt{3}$, in accordo con il calcolo mediante i radicali complessi.
 ```
 
-## Problema: Interferenza prodotta da un reticolo di fenditure {#fenditure}
+## Problema: Massimi e zeri dell’intensità prodotta da un reticolo {#fenditure}
 
-Uno schermo opaco ha $N$ fenditure ugualmente distanziate, e le onde che ne provengono giungono in un punto lontano con ampiezze uguali e con fasi $0, \varphi, 2\varphi, \ldots, (N - 1)\varphi$. Si calcoli l’intensità, prendendo come unità quella di una sola fenditura, e si determinino i valori di $\varphi$ per i quali essa è massima e quelli per i quali si annulla.
+Da $N$ fenditure equidistanti giungono a un punto di osservazione lontano onde di uguale ampiezza, con fasi $0, \varphi, 2\varphi, \ldots, (N - 1)\varphi$. Assumendo come unità l’intensità dovuta a una sola fenditura, si calcoli l’intensità risultante in funzione di $\varphi$ e si determinino i massimi principali e gli zeri.
 
 ```svolgimento
-L’ampiezza complessiva è la somma di una progressione geometrica di ragione $e^{i\varphi}$:
+L’ampiezza risultante si calcola sommando i termini di una progressione geometrica di ragione $e^{i\varphi}$. La formula per la somma dà
 
 $$A = \sum_{j=0}^{N-1} e^{ij\varphi} = \frac{e^{iN\varphi} - 1}{e^{i\varphi} - 1},$$
 
-se $\varphi$ non è un multiplo di $2\pi$. Dal numeratore si raccoglie $e^{iN\varphi/2}$ e dal denominatore $e^{i\varphi/2}$; ricordando l’espressione del seno mediante esponenziali,
+purché $\varphi$ non sia multiplo di $2\pi$. Raccogliendo $e^{iN\varphi/2}$ al numeratore e $e^{i\varphi/2}$ al denominatore, in ciascuna delle due differenze rimangono esponenziali di argomenti opposti. Applicando la formula del seno nella (10) si ricava quindi
 
 $$A = e^{i(N-1)\varphi/2}\,\frac{\sin(N\varphi/2)}{\sin(\varphi/2)}.$$
 
-Il primo fattore ha modulo 1, e l’intensità è
+Poiché il primo fattore ha modulo unitario, il quadrato del modulo dell’ampiezza si riduce a
 
 $$I = \frac{\sin^2(N\varphi/2)}{\sin^2(\varphi/2)}.$$
 
-Per $N = 2$, essendo $\sin\varphi = 2\sin(\varphi/2)\cos(\varphi/2)$, si riottiene $4\cos^2(\varphi/2) = 2(1 + \cos\varphi)$.
+Nel caso di $N = 2$ fenditure, l’identità $\sin\varphi = 2\sin(\varphi/2)\cos(\varphi/2)$ permette di riscrivere l’intensità nella forma $4\cos^2(\varphi/2) = 2(1 + \cos\varphi)$, in accordo con la (11).
 
-Quando $\varphi$ è un multiplo di $2\pi$ tutti gli addendi valgono 1 e $I = N^2$, il valore massimo, poiché il modulo di una somma non supera la somma dei moduli. L’intensità si annulla quando $N\varphi$ è un multiplo di $2\pi$ e $\varphi$ non lo è: gli addendi sono allora le radici $N$-esime dell’unità, eventualmente ripetute, e la loro somma è zero. Fra due massimi principali vi sono quindi $N - 1$ zeri.
+Quando $\varphi$ è multiplo di $2\pi$ occorre tornare alla somma iniziale. Tutti gli addendi valgono 1 e si ottiene $I = N^2$. È il massimo possibile, poiché il modulo della somma non supera la somma dei moduli.
 
-Il primo zero si trova a $\varphi = 2\pi/N$, cosicché il massimo diventa più stretto al crescere di $N$, mentre la sua altezza cresce come $N^2$. La trasformata di Fourier quantistica si comporta nello stesso modo, e la stima della fase deve a questo fatto la propria precisione.
+L’intensità si annulla quando $N\varphi$ è multiplo di $2\pi$ e $\varphi$ non lo è. In tal caso gli addendi sono radici $N$-esime dell’unità, eventualmente ripetute, e per la (13) la loro somma è nulla. Fra due massimi principali consecutivi si contano così $N - 1$ zeri.
+
+Il primo zero a destra del massimo centrale si trova in $\varphi = 2\pi/N$. Al crescere di $N$ si riduce quindi la larghezza del massimo, mentre l’intensità al centro cresce come $N^2$. Nel modulo 5 la stessa somma di esponenziali determina la distribuzione degli esiti nella stima quantistica di una fase.
 ```
 
-## Problema: Rappresentazione reale dell’aritmetica complessa {#eliminare}
+## Problema: Dalle matrici unitarie complesse alle matrici ortogonali reali {#eliminare}
 
-Si dimostri che la corrispondenza fra $a + ib$ e la matrice reale con righe $(a, -b)$ e $(b, a)$ conserva le somme, i prodotti e la coniugazione, e che, applicata a ogni elemento di una matrice unitaria di ordine $n$, produce una matrice ortogonale di ordine $2n$.
+Si dimostri che la corrispondenza della (14) fra $a + ib$ e la matrice reale di righe $(a, -b)$ e $(b, a)$ conserva somme e prodotti e trasforma la coniugazione nella trasposizione. Si deduca che, applicata a ogni elemento di una matrice unitaria di ordine $n$, essa produce una matrice ortogonale di ordine $2n$.
 
 ```svolgimento
-Si indichi con $R(z)$ la matrice associata a $z$. Per le somme la proprietà è evidente. Per i prodotti si calcoli
+Si indichi con $R(z)$ la matrice associata al numero complesso $z$. Poiché ogni elemento della matrice dipende linearmente dalle due componenti del numero, la corrispondenza conserva le somme. Per i prodotti si ottiene
 
 $$\pmatrix{a & -b \\ b & a}\pmatrix{c & -d \\ d & c} = \pmatrix{ac - bd & -(ad + bc) \\ ad + bc & ac - bd},$$
 
-che è la matrice associata a $(ac - bd) + i(ad + bc)$. Il coniugato $a - ib$ corrisponde infine alla matrice con $b$ cambiato di segno, che è la trasposta: $R(z^*) = R(z)^T$.
+che, per la (4), è la matrice associata a $(ac - bd) + i(ad + bc)$. Passando al coniugato $a - ib$, il cambiamento di segno di $b$ scambia fra loro i due elementi esterni alla diagonale, per cui $R(z^*) = R(z)^T$.
 
-Sia ora $U$ una matrice complessa di ordine $n$, e sia $R(U)$ la matrice reale di ordine $2n$ ottenuta sostituendo ogni elemento $u_{jk}$ con il blocco $R(u_{jk})$. Le matrici a blocchi si moltiplicano con la regola ordinaria, trattando i blocchi come elementi nell’ordine in cui compaiono. Il blocco di posto $(j, k)$ di $R(U)R(V)$ è perciò
+Data una matrice complessa $U$ di ordine $n$, si costruisca la matrice reale $R(U)$ di ordine $2n$ sostituendo a ciascun elemento $u_{jk}$ il blocco $R(u_{jk})$. Nel prodotto di due matrici così costruite si moltiplicano i blocchi di una riga per quelli della colonna corrispondente e si sommano i prodotti. Il blocco di posto $(j, k)$ di $R(U)R(V)$ è pertanto
 
 $$\sum_{l} R(u_{jl})R(v_{lk}) = R\left(\sum_{l} u_{jl}v_{lk}\right),$$
 
-e si conclude che $R(U)R(V) = R(UV)$. La trasposta di $R(U)$ ha nel posto $(j, k)$ il blocco $R(u_{kj})^T = R(u_{kj}^*)$, cioè coincide con $R(U^\dagger)$. Se $U$ è unitaria,
+da cui segue $R(U)R(V) = R(UV)$. La trasposizione di $R(U)$ scambia le righe con le colonne dei blocchi e traspone anche ogni singolo blocco. Al posto $(j, k)$ si trova quindi $R(u_{kj})^T = R(u_{kj}^*)$, come in $R(U^\dagger)$. Se $U$ è unitaria, si ottiene
 
 $$R(U)^T R(U) = R(U^\dagger U) = R(I),$$
 
-e $R(I)$ è la matrice identica di ordine $2n$. La matrice $R(U)$ è reale e la sua trasposta ne è l’inversa: è quindi ortogonale.
+dove $R(I)$ è la matrice identità di ordine $2n$. La matrice reale $R(U)$ è quindi ortogonale, poiché la sua inversa coincide con la trasposta.
 
-Con $n = 2^q$ la dimensione raddoppiata è $2^{q+1}$, quella di un registro con un qubit in più, il cui valore distingue la parte reale di ogni ampiezza da quella immaginaria. Le probabilità dei risultati sui qubit originari si conservano, perché $a^2 + b^2$ è la somma delle probabilità dei due valori del qubit aggiunto.
+Per $n = 2^q$, la dimensione dello spazio reale è $2^{q+1}$ e corrisponde a quella di un registro con un qubit aggiuntivo. Ai due valori di questo qubit si associano rispettivamente la parte reale e quella immaginaria di ogni ampiezza. Trascurandone il valore nella lettura, si sommano le due probabilità e si ritrova $a^2 + b^2$, la probabilità della configurazione originaria.
 ```
