@@ -2,6 +2,12 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 1.9.10
+
+La [tappa 10 della rilettura italiana](rilettura-italiana.md) comprende la lezione sulle matrici densità, i tre esempi di Algebra e una parte delle lezioni sui gruppi e sull’algebra lineare sui bit. Il confronto fra due sorgenti che producono le stesse statistiche di misura introduce la distinzione fra lo stato di un sottosistema e quello che si ottiene conoscendo l’esito di una misura sull’altro. Sono stati aggiornati i rinvii degli indici in entrambe le lingue.
+
+Sugli schermi più stretti, quando una formula in uno svolgimento supera la larghezza della colonna, si può scorrere il solo capoverso che la contiene.
+
 ## 1.9.9
 
 Le [tappe 07–09 della rilettura italiana](rilettura-italiana.md) comprendono le prime nove lezioni di Algebra, dai numeri complessi al prodotto tensoriale. La revisione distingue il cambiamento di base dall’azione di una porta sullo stato e segue l’uso delle proiezioni ortogonali dall’analisi di Fourier alla decomposizione di Schmidt. Nelle dimostrazioni si precisano le ipotesi sugli operatori e nelle applicazioni numeriche si confrontano gli errori osservati con le maggiorazioni teoriche.
