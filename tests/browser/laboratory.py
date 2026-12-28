@@ -287,6 +287,16 @@ def phone(base):
                     "(p => p.scrollWidth - p.clientWidth)(document.querySelector('#panel-path'))"
                 )
                 assert wide <= 0, (lesson['file'], wide)
+        # A long inline expression can exceed the width of an expanded answer.
+        ready(page, base + 'lab.html?modulo=algebra&lezione=11-gruppi')
+        panel = page.locator('#panel-path')
+        questions = panel.locator('.question')
+        expect(questions).to_have_count(3)
+        for question in questions.all():
+            question.get_by_role('button', name='Mostra lo svolgimento').click()
+            expect(question.locator('[role=status]')).not_to_be_empty()
+            assert panel.evaluate('p => p.scrollWidth <= p.clientWidth')
+            question.get_by_role('button', name='Nascondi lo svolgimento').click()
         ready(page, base + 'lab.html?modulo=3&lezione=01-leggere')
         for area in ('code', 'result', 'study'):
             page.click(f'.areas-bar [data-area={area}]')

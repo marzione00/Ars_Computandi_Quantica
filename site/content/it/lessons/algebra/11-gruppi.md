@@ -8,43 +8,51 @@ Nel 1640 Pierre de Fermat comunicò in una lettera, dichiarando di possederne la
 
 La definizione generale che comprende questi casi particolari si affermò lentamente. Joseph-Louis Lagrange studiò nel 1770 le permutazioni delle radici di un’equazione, Évariste Galois ne fece l’oggetto principale della propria teoria, e Arthur Cayley tentò nel 1854 una definizione astratta, che rimase a lungo ai margini della ricerca, mentre oggi un **gruppo** è una delle strutture più semplici dell’algebra. Questa lezione introduce la nozione attraverso i resti, e mostra che due algoritmi quantistici in apparenza diversi eseguono la medesima operazione su gruppi differenti.
 
-## I resti {#resti}
+## Congruenze e operazioni sulle classi di resto {#resti}
 
-Due interi si dicono **congrui modulo** $N$ quando la loro differenza è un multiplo di $N$:
+Due interi si dicono **congrui modulo** $N$, con $N$ intero positivo, se, divisi per il modulo, danno lo stesso resto. Sottraendo le due uguaglianze della divisione con resto si ricava la condizione equivalente
 
 $$a \equiv b \pmod{N} \quad \text{se} \quad N \text{ divide } a - b.$$
 
-Ogni intero è congruo a uno e un solo resto fra 0 e $N - 1$. Se $a \equiv a'$ e $b \equiv b'$, le differenze $(a + b) - (a' + b')$ e $ab - a'b' = a(b - b') + b'(a - a')$ sono multipli di $N$, e quindi somme e prodotti si calcolano direttamente sui resti. L’insieme dei resti con queste operazioni si indica con $\mathbb{Z}_N$.
+Ogni classe di congruenza ha un unico rappresentante fra 0 e $N - 1$. Per definire la somma e il prodotto di due classi occorre verificare che la classe del risultato sia indipendente dai rappresentanti scelti. Se $a \equiv a'$ e $b \equiv b'$, entrambe le differenze $(a + b) - (a' + b')$ e $ab - a'b' = a(b - b') + b'(a - a')$ sono multiple di $N$. Si può dunque sostituire ciascun intero con il proprio resto prima di sommare o moltiplicare. L’insieme delle classi di resto con queste operazioni si indica con $\mathbb{Z}_N$.
 
-La divisione è soggetta a una condizione, poiché dalla $3 \cdot 1 \equiv 3 \cdot 8 \pmod{21}$ non si può dedurre che 1 e 8 siano congrui. Un resto $a$ ha un inverso se esiste $b$ con $ab \equiv 1$, cioè se esistono interi tali che $ab + kN = 1$. Un divisore comune di $a$ e $N$ dividerebbe 1, sicché la condizione $\gcd(a, N) = 1$ è necessaria. È anche sufficiente, perché l’algoritmo di Euclide, percorso a ritroso, scrive il massimo comune divisore come combinazione dei due numeri. Per $a = 5$ e $N = 21$ si ha $21 = 4 \cdot 5 + 1$, dunque $5 \cdot (-4) \equiv 1$, e l’inverso di 5 è 17.
+La cancellazione di un fattore comune richiede invece un’ipotesi ulteriore. Per esempio, dalla congruenza $3 \cdot 1 \equiv 3 \cdot 8 \pmod{21}$ non segue che 1 e 8 siano congrui modulo 21. Una classe $a$ ammette un inverso moltiplicativo se esiste $b$ tale che $ab \equiv 1$, ossia se per opportuni interi vale $ab + kN = 1$. Ogni divisore comune di $a$ e $N$ deve allora dividere anche 1.
 
-Gabriel Lamé dimostrò nel 1844 che il numero delle divisioni è al più cinque volte quello delle cifre decimali del numero minore. Per interi di 600 cifre ne bastano 3000, e il calcolo dell’inverso è immediato.
+La condizione $\gcd(a, N) = 1$ è anche sufficiente, poiché risalendo lungo le divisioni dell’algoritmo di Euclide si esprime il massimo comune divisore come combinazione lineare intera dei due numeri. Per $a = 5$ e $N = 21$, dalla divisione $21 = 4 \cdot 5 + 1$ si ricava $5 \cdot (-4) \equiv 1$. Il rappresentante dell’inverso compreso fra 0 e 20 è dunque 17.
 
-## I gruppi {#gruppi}
+Il numero delle divisioni richieste dall’algoritmo di Euclide è al più cinque volte il numero delle cifre decimali del minore dei due interi positivi, come dimostrò Gabriel Lamé nel 1844. Per due interi di 600 cifre occorrono quindi al più 3000 divisioni, il cui costo dipende a sua volta dalla lunghezza degli operandi.
 
-Un gruppo è un insieme con un’operazione che soddisfa quattro condizioni: il risultato appartiene all’insieme, l’operazione è associativa, esiste un elemento neutro, ogni elemento ha un inverso. Se inoltre l’ordine dei fattori è indifferente il gruppo si dice **commutativo**. Fra gli esempi già incontrati vi sono i resti $\mathbb{Z}_N$ con la somma, che formano un gruppo di $N$ elementi. I resti invertibili con il prodotto ne formano un altro, indicato con $\mathbb{Z}_N^*$, e il numero $\phi(N)$ dei suoi elementi si chiama funzione di Eulero. Le stringhe di $n$ bit con lo XOR sono un gruppo di $2^n$ elementi, nel quale ciascuno è l’inverso di sé stesso. Le matrici unitarie di ordine $N$ sono un gruppo infinito, e per $N > 1$ non commutativo.
+## Gruppi, sottogruppi e ordine di un elemento {#gruppi}
 
-Un **sottogruppo** è una parte del gruppo che forma a sua volta un gruppo con la stessa operazione. In un gruppo finito le potenze di un elemento $a$ si ripetono, e poiché si può dividere per $a$ la prima ripetizione è l’elemento neutro. Se $r$ è il più piccolo esponente positivo con $a^r = 1$, detto **ordine** di $a$, le potenze $1, a, \ldots, a^{r-1}$ sono distinte e costituiscono un sottogruppo di $r$ elementi.
+Un **gruppo** è un insieme con un’operazione binaria interna e associativa, per la quale esiste un elemento neutro e ogni elemento ammette un inverso. Se il risultato dell’operazione è indipendente dall’ordine dei due operandi, il gruppo si dice **commutativo** o *abeliano*.
+
+Le classi di resto $\mathbb{Z}_N$ formano rispetto alla somma un gruppo di $N$ elementi. Le classi invertibili formano a loro volta un gruppo rispetto al prodotto. Lo si indica con $\mathbb{Z}_N^*$ e il numero $\phi(N)$ dei suoi elementi definisce la funzione di Eulero. Le stringhe di $n$ bit con lo XOR costituiscono un gruppo commutativo di $2^n$ elementi, ciascuno dei quali è inverso di sé stesso. Il gruppo delle matrici unitarie di ordine $N$ con il prodotto di matrici è invece infinito e, per $N > 1$, non commutativo.
+
+Un **sottogruppo** è un sottoinsieme che forma a sua volta un gruppo rispetto alla stessa operazione. In un gruppo finito, fra le potenze successive di un elemento $a$ ve ne sono necessariamente due uguali. Moltiplicando entrambi i membri dell’uguaglianza per l’inverso della potenza di esponente minore si trova che una potenza positiva di $a$ coincide con l’elemento neutro.
+
+Se si indica con 1 l’elemento neutro, il minimo intero positivo $r$ tale che $a^r = 1$ si chiama **ordine** di $a$. Le potenze $1, a, \ldots, a^{r-1}$ sono distinte, poiché da un’uguaglianza fra due di esse si ricaverebbe un esponente positivo minore dell’ordine con la stessa proprietà. Riducendo gli esponenti modulo l’ordine si vede che il prodotto di due di queste potenze e l’inverso di ciascuna appartengono ancora all’insieme. Si ottiene così il sottogruppo generato dall’elemento dato, formato da $r$ elementi.
 
 ```figura nome=orbita
-Sulla circonferenza dei resti modulo 21, le potenze di 2 formano un sottogruppo e i loro multipli per 5 occupano le posizioni rimanenti fra i resti invertibili.
+Sulla circonferenza sono evidenziate le dodici classi invertibili modulo 21. La moltiplicazione per 2 le ripartisce in due cicli di sei elementi, uno contenente 1 e l’altro contenente 5.
 ```
 
-## Il teorema di Lagrange {#lagrange}
+## Classi laterali e teorema di Lagrange {#lagrange}
 
-**Teorema.** Il numero degli elementi di un sottogruppo $H$ divide quello degli elementi del gruppo finito $G$.
+**Teorema di Lagrange.** Il numero di elementi di un sottogruppo $H$ divide il numero di elementi del gruppo finito $G$.
 
-Per ogni $g$ si consideri la **classe laterale** $gH$, formata dai prodotti di $g$ per gli elementi di $H$. Essa ha tanti elementi quanti $H$, perché da $gh = gh'$ segue $h = h'$. Due classi che abbiano un elemento in comune coincidono: se $gh = g'h'$ allora $g = g'h'h^{-1}$, e ogni prodotto $gk$ appartiene a $g'H$. Le classi dividono dunque $G$ in parti disgiunte e della stessa grandezza, e
+Per ogni elemento $g$ del gruppo si definisce **classe laterale sinistra** $gH$ l’insieme dei prodotti di $g$ per gli elementi di $H$. Tale classe ha la stessa cardinalità di $H$, poiché la moltiplicazione a sinistra è iniettiva. Da $gh = gh'$ segue infatti $h = h'$.
+
+Due classi laterali con un elemento in comune coincidono. Se $gh = g'h'$, allora $g = g'h'h^{-1}$, per cui ogni prodotto $gk$ con il secondo fattore nel sottogruppo appartiene a $g'H$. Scambiando i ruoli delle due classi si ottiene l’inclusione inversa. Poiché ogni elemento appartiene alla propria classe laterale, le classi distinte formano una partizione di $G$ in insiemi della stessa cardinalità. Si ha pertanto
 
 $$|G| = |H| \cdot (\text{numero delle classi}).$$
 
-Applicato al sottogruppo delle potenze, il teorema dice che l’ordine di un elemento divide $|G|$. Elevando all’esponente $|G|$ si ottiene quindi sempre l’elemento neutro, e nel gruppo $\mathbb{Z}_N^*$ questo è il teorema di Eulero:
+Applicando il teorema al sottogruppo generato da un elemento si vede che il suo ordine divide $|G|$. La potenza di esponente $|G|$ coincide quindi con l’elemento neutro. Nel gruppo moltiplicativo $\mathbb{Z}_N^*$ questa conclusione prende il nome di *teorema di Eulero* e si scrive
 
 $$a^{\phi(N)} \equiv 1 \pmod{N} \quad \text{per} \quad \gcd(a, N) = 1.$$
 
-Per $N$ primo $\phi(N) = N - 1$, e si ritrova l’enunciato di Fermat. Modulo 21 i resti invertibili sono 12, e gli ordini possibili sono i divisori di 12. Quello di 2 è 6, e le classi laterali sono due.
+Se $N$ è primo, ogni classe non nulla è invertibile, quindi $\phi(N) = N - 1$ e si ritrova il piccolo teorema di Fermat. Modulo 21 le classi invertibili sono dodici. L’elemento 2 ha ordine sei, per cui il sottogruppo che genera ha due classi laterali, come nella figura.
 
-L’esperimento consente di cambiare i due numeri. Ogni resto invertibile è unito da una corda al proprio prodotto per $a$, e le classi laterali appaiono come poligoni percorsi separatamente.
+Nell’esperimento, fissato il modulo, si osservi come varia la ripartizione in cicli al variare del fattore $a$. Per un fattore invertibile la lunghezza di ogni ciclo è l’ordine del fattore e il numero dei cicli è l’indice del sottogruppo, ossia il numero delle classi laterali. Per un fattore privo di inverso la moltiplicazione non è una permutazione delle classi invertibili.
 
 ```esperimento nome=congruenze
 ```
@@ -63,17 +71,17 @@ La disposizione dei 21 resti secondo i rispettivi residui modulo 3 e modulo 7 ev
 
 Dalle due radici in cui i segni sono diversi, 8 e 13 nel caso di 21, si ricavano i fattori: $8 - 1$ è un multiplo di 7 e $8 + 1$ di 3, e due massimi comuni divisori li estraggono. L’algoritmo di Shor produce una di queste radici come $a^{r/2}$, dopo avere trovato l’ordine $r$. Il terzo esercizio dimostra che la scelta casuale di $a$ riesce almeno una volta su due.
 
-## I caratteri {#caratteri}
+## Caratteri di un gruppo abeliano finito {#caratteri}
 
-Per trovare un sottogruppo con un calcolatore quantistico occorre la nozione di **carattere**, che per un gruppo commutativo $G$ è una funzione a valori sulla circonferenza unitaria la quale trasforma l’operazione in un prodotto, $\chi(x + y) = \chi(x)\chi(y)$. Per i due gruppi principali i caratteri sono
+Un **carattere** di un gruppo commutativo $G$, scritto in notazione additiva, è una funzione a valori complessi di modulo uno che trasforma la somma nel gruppo in un prodotto di numeri complessi. La relazione $\chi(x + y) = \chi(x)\chi(y)$ implica che il carattere vale uno sull’elemento neutro. Per il gruppo additivo delle classi di resto e per quello delle stringhe di bit con lo XOR i caratteri sono rispettivamente
 
 $$\chi_k(x) = e^{2\pi ikx/N} \quad \text{su } \mathbb{Z}_N, \quad \chi_k(x) = (-1)^{k \cdot x} \quad \text{sulle stringhe di bit},$$
 
-e sono tanti quanti gli elementi. La proprietà dalla quale si ricavano i risultati successivi è la seguente: per ogni sottogruppo $H$
+dove l’indice varia nel gruppo corrispondente. In entrambi i casi vi sono tanti caratteri quanti sono gli elementi del gruppo. La somma dei valori di un carattere su un sottogruppo $H$ soddisfa l’identità
 
 $$\sum_{x \in H} \chi(x) = |H| \text{ se } \chi = 1 \text{ su } H, \quad 0 \text{ altrimenti}.$$
 
-Se infatti esiste $h$ in $H$ con $\chi(h) \neq 1$, sostituendo $x$ con $x + h$ la somma percorre gli stessi termini in altro ordine e risulta moltiplicata per $\chi(h)$, il che è possibile soltanto se è nulla. Con $H = G$ si ottiene l’ortogonalità dei caratteri, sulla quale si fonda la trasformata di Fourier della lezione 4.
+Se il carattere vale uno su tutto il sottogruppo, ciascun elemento contribuisce con un’unità alla somma. Se invece esiste $h$ in $H$ tale che $\chi(h) \neq 1$, la sostituzione di $x$ con $x + h$ permuta i termini della somma e al tempo stesso ne moltiplica il valore per $\chi(h)$. La somma deve quindi essere nulla. Per $H = G$, applicando questa identità al prodotto di un carattere per il coniugato di un altro, si ottiene l’ortogonalità dei caratteri distinti che sta alla base della trasformata di Fourier della lezione 4.
 
 Si prepari ora uno stato che sia la sovrapposizione degli elementi di una classe laterale $c + H$. L’ampiezza del carattere $\chi$ nella trasformata è
 

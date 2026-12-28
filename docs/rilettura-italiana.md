@@ -27,7 +27,7 @@ Le sigle O, A e M indicano rispettivamente le sezioni [Origini](../site/content/
 | 07 | A.1–A.3 | Introduzione di simboli, definizioni geometriche e primi esempi | Completata |
 | 08 | A.4–A.6 | Continuità del discorso fra somme, integrali e sviluppi in serie | Completata |
 | 09 | A.7–A.9 | Ipotesi degli enunciati e passaggi fra basi e rappresentazioni | Completata |
-| 10 | A.10–A.12 ed esempi di Algebra | Cambiamenti di notazione e di dominio nelle operazioni | Da fare |
+| 10 | A.10–A.12 ed esempi di Algebra | Cambiamenti di notazione e di dominio nelle operazioni | Parziale |
 | 11 | M.1–M.3 | Significato delle grandezze fisiche e limiti delle analogie fra ottica e meccanica | Da fare |
 | 12 | M.4–M.5 | Raccordo fra equazioni, condizioni iniziali e interpretazione fisica | Da fare |
 | 13 | M.6–M.7 | Successione dei casi e riferimenti a intervalli, grafici e condizioni al contorno | Da fare |
@@ -171,4 +171,19 @@ In Chromium, a 360 e 1366 pixel di larghezza, si sono aperti e richiusi i nove s
 
 Si sono seguiti dieci rinvii degli indici per lingua e si è controllato che i fotogrammi delle dieci figure rientrino nelle rispettive cornici a 320, 360, 390 e 1366 pixel di larghezza. I testi interni alle figure restano assegnati alla tappa 27.
 
-La tappa 10 comprende [Matrici densità](../site/content/it/lessons/algebra/10-densita.md), [Gruppi e aritmetica modulare](../site/content/it/lessons/algebra/11-gruppi.md), [Algebra lineare sui bit](../site/content/it/lessons/algebra/12-bit.md) e la [raccolta di esempi di Algebra](../site/content/it/examples/algebra.md).
+### Tappa 10 · Matrici densità, gruppi e algebra lineare sui bit
+
+La rilettura è completa per A.10 e per i tre esempi di Algebra. In A.11 e A.12 i passaggi sulle applicazioni crittografiche conservano il testo della versione 1.9.9.
+
+- In [Matrici densità](../site/content/it/lessons/algebra/10-densita.md) si confrontano due sorgenti che producono le stesse statistiche di misura sul qubit accessibile. L’esempio della coppia di qubit permette di confrontare lo stato ridotto del primo qubit con lo stato condizionato all’esito di una misura sul secondo.
+- In [Gruppi e aritmetica modulare](../site/content/it/lessons/algebra/11-gruppi.md) si precisano le condizioni per cancellare un fattore comune in una congruenza. Nella dimostrazione del teorema di Lagrange si spiega perché due classi laterali che hanno un elemento in comune coincidano. Si sono rivisti anche i paragrafi sulla struttura di gruppo e sulle relazioni di ortogonalità dei caratteri.
+- In [Algebra lineare sui bit](../site/content/it/lessons/algebra/12-bit.md) si distinguono la compatibilità di un sistema e il numero delle soluzioni. La discussione dell’ortogonalità chiarisce come un vettore non nullo possa essere ortogonale a sé stesso. Nella stima del numero di campioni si specificano le ipotesi sulla loro distribuzione.
+- Nei tre [esempi di Algebra](../site/content/it/examples/algebra.md) i commenti ai programmi indicano in quale punto del circuito osservare la rotazione del vettore delle ampiezze, confrontare le probabilità prima e dopo le rotazioni locali e riconoscere le stringhe del complemento ortogonale.
+
+Sono cambiati 24 titoli di sezione su 30. Il confronto con la versione 1.9.9 ha confermato che le 379 espressioni in linea, le 33 formule isolate, i 30 identificatori di sezione, le fonti, le istruzioni eseguibili e i risultati attesi sono rimasti invariati. Sono state superate 114 prove automatiche e le verifiche di integrità.
+
+In Chromium, a 360 e 1366 pixel di larghezza, si sono eseguiti i sei programmi, si sono variati i parametri dei due esperimenti e si sono aperti e richiusi i nove svolgimenti. Si sono seguiti otto rinvii degli indici per lingua. I fotogrammi delle nove figure rientrano nelle rispettive cornici a 320, 360, 390 e 1366 pixel. I testi interni alle figure restano assegnati alla tappa 27.
+
+Sugli schermi più stretti una formula in uno svolgimento di A.11 allargava la pagina. Ora lo scorrimento orizzontale è limitato al capoverso che contiene la formula. La prova del laboratorio su telefono comprende l’apertura degli svolgimenti di questa lezione. Per A.10, A.11 e A.12 si è controllato in entrambe le lingue e alle quattro larghezze che il testo delle risposte rientri nella colonna e che rimanga spazio sufficiente in altezza per le formule.
+
+La tappa 11 comprende [Stato e hamiltoniana](../site/content/it/lessons/meccanica/01-stato.md), [Onde e modi](../site/content/it/lessons/meccanica/02-onde.md) e [Ottica e meccanica](../site/content/it/lessons/meccanica/03-ottica.md).

@@ -1,4 +1,4 @@
-# 1.9.9 · Stato delle verifiche
+# 1.9.10 · Stato delle verifiche
 
 Verifica locale del 28 dicembre 2026 con Node.js 24.24, Python 3.12, Playwright 1.62 e Chromium 158 su Linux. Il rapporto documenta il collaudo del ramo di revisione prima della pubblicazione su GitHub Pages.
 
@@ -18,6 +18,12 @@ Verifica locale del 28 dicembre 2026 con Node.js 24.24, Python 3.12, Playwright 
 | Uso senza rete | `tests/browser/offline.py`, su HTTPS locale: apertura senza rete dopo la prima visita, copie alterate sostituite, passaggio a una versione nuova. |
 | Sito pubblicato | Il controllo successivo alla pubblicazione comprende la pagina iniziale, una lezione per lingua e il numero della versione nei crediti. |
 | Integrità | SHA-256 di 394 file pubblicati e SRI di 98 risorse locali verificati. |
+
+## Ultime lezioni ed esempi di Algebra nella 1.9.10
+
+La [tappa 10 della rilettura italiana](../rilettura-italiana.md) comprende l’intera lezione A.10, parte di A.11 e A.12 e i tre esempi di Algebra. Il confronto con la 1.9.9 conferma che restano invariati le 379 espressioni in linea, le 33 formule isolate, i 30 identificatori di sezione, le fonti, le istruzioni eseguibili e i risultati attesi. Sono cambiati 24 titoli di sezione.
+
+Nelle tre lezioni si sono controllati i nove svolgimenti in entrambe le lingue a 320, 360, 390 e 1366 pixel di larghezza. A 320 e 360 pixel si è verificato che si possa scorrere fino alla fine della formula più lunga di A.11 senza spostare il resto della lezione. La prova su telefono del laboratorio ora comprende l’apertura di tutti e tre gli svolgimenti di A.11.
 
 ## Prime nove lezioni di Algebra nella 1.9.9
 

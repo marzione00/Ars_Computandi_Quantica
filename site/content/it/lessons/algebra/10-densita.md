@@ -1,89 +1,99 @@
 ---
 titolo: Matrici densità
-obiettivo: Descrivere miscele statistiche e sottosistemi mediante la matrice densità e calcolarne la purezza e l’entropia.
+obiettivo: Ricavare la matrice densità di una miscela e quella di un sottosistema, stabilire quando lo stato è puro e calcolarne l’entropia.
 simbolo: ambiente
 fonti: L. Landau, Das Dämpfungsproblem in der Wellenmechanik, 1927 | J. von Neumann, Wahrscheinlichkeitstheoretischer Aufbau der Quantenmechanik, 1927 | J. von Neumann, Thermodynamik quantenmechanischer Gesamtheiten, 1927 | E. Schrödinger, Probability Relations between Separated Systems, 1936 | C. W. Helstrom, Quantum Detection and Estimation Theory, 1976 | L. P. Hughston, R. Jozsa, W. K. Wootters, A Complete Classification of Quantum Ensembles Having a Given Density Matrix, 1993 | B. Schumacher, Quantum Coding, 1995 | N. J. Cerf, C. Adami, Negative Entropy and Information in Quantum Mechanics, 1997 | D. Aharonov, A. Kitaev, N. Nisan, Quantum Circuits with Mixed States, 1998 | E. Knill, R. Laflamme, Power of One Bit of Quantum Information, 1998 | M. Horodecki, J. Oppenheim, A. Winter, Partial Quantum Information, 2005 | A. Duncan, M. Janssen e altri, traduzioni commentate degli articoli di von Neumann del 1927, 2024 | Lay, §§7.1, 7.5 | Wilde, §§4.1–4.3
 ---
-Un apparato può preparare stati puri diversi con probabilità note, senza che sia possibile identificare lo stato prodotto in ciascuna prova. Una descrizione statistica si rende necessaria anche quando si osserva soltanto una parte di un sistema in uno stato puro entangled, del quale si conosce esattamente il vettore di stato. Le due situazioni ammettono la medesima rappresentazione matematica, introdotta nel 1927 da John von Neumann per le miscele e da Lev Landau nello studio di un atomo che emette radiazione.
+Una sorgente emette con uguale probabilità un qubit nello stato 0 o nello stato 1, senza registrare quale dei due abbia preparato. Una seconda sorgente produce coppie di qubit nello stato di Bell della lezione precedente e consegna all’osservatore soltanto il primo qubit di ogni coppia. Nel primo caso manca un’informazione sulla preparazione, mentre nel secondo si conosce esattamente lo stato della coppia. Le due sorgenti danno tuttavia le stesse probabilità per ogni misura sul qubit ricevuto.
 
-La lezione dimostra che le due situazioni sono descritte dalla stessa matrice, e che nessuna misura eseguita sul sistema le distingue. Ne derivano la nozione di entropia per gli stati quantistici, che von Neumann definì circa vent’anni prima di quella di Claude Shannon, e gli strumenti con i quali il modulo 1 descriverà la decoerenza.
+Per calcolare queste probabilità si usa la *matrice densità*, introdotta nel 1927 da John von Neumann nello studio delle miscele statistiche e da Lev Landau in quello di un atomo che emette radiazione. L’equivalenza fra preparazioni diverse dipende dall’uguaglianza delle rispettive matrici densità sul sistema accessibile all’osservatore. Lo spettro di questa matrice permette inoltre di definire l’entropia di uno stato quantistico, come fece von Neumann circa vent’anni prima che Claude Shannon introducesse l’entropia nella teoria dell’informazione.
 
-## Miscele statistiche di stati puri {#incerte}
+## Matrice densità di una miscela statistica {#incerte}
 
-Un apparecchio fornisca lo stato $\ket{\psi_j}$ con probabilità $w_j$. La probabilità che una misura dia il risultato associato al proiettore $P$ è la media
+Si consideri una sorgente che prepari lo stato normalizzato $\ket{\psi_j}$ con probabilità $w_j$. A ogni stato emesso la regola di Born associa una probabilità per ciascun esito di una misura. Quando l’indice della preparazione è ignoto, la probabilità dell’esito associato al proiettore $P$ è la media ponderata
 
 $$\sum_j w_j\,\bra{\psi_j}P\ket{\psi_j} = \text{Tr}(\rho P), \quad \rho = \sum_j w_j\,\ket{\psi_j}\bra{\psi_j},$$
 
-dove $\text{Tr}$ indica la traccia, e si è usata l’uguaglianza $\bra{\psi}P\ket{\psi} = \text{Tr}(\ket{\psi}\bra{\psi}P)$. Tutte le previsioni dipendono dalla sola matrice $\rho$, detta **matrice densità**. Essa è hermitiana, ha traccia 1, e il numero $\bra{\phi}\rho\ket{\phi}$, che è una probabilità, non è mai negativo. Viceversa, una matrice con queste tre proprietà ha per il teorema spettrale autovalori $\lambda_k$ non negativi e di somma 1, e descrive l’apparecchio che produce i suoi autovettori con quelle frequenze.
+dove $\text{Tr}$ indica la traccia e si è usata l’identità $\bra{\psi}P\ket{\psi} = \text{Tr}(\ket{\psi}\bra{\psi}P)$. La matrice $\rho$, detta **matrice densità**, contiene dunque tutte le informazioni necessarie per calcolare le probabilità di misura.
 
-Se lo stato è uno solo, $\rho = \ket{\psi}\bra{\psi}$ è un proiettore e si dice **puro**; negli altri casi è **misto**. La differenza si riconosce confrontando una sovrapposizione e una miscela con le stesse probabilità:
+I proiettori della somma (1) sono hermitiani e hanno traccia uno. Poiché i pesi sono probabilità, anche la media dei proiettori è hermitiana, ha traccia uno ed è positiva semidefinita. Infatti, per ogni vettore unitario, $\bra{\phi}\rho\ket{\phi}$ è la probabilità di proiezione sulla sua direzione. Viceversa, per il teorema spettrale ogni matrice con queste proprietà ha autovalori $\lambda_k$ non negativi di somma uno. La decomposizione spettrale descrive dunque una sorgente che emette gli autovettori di una base ortonormale con probabilità pari ai rispettivi autovalori.
+
+Uno stato è **puro** se e solo se la sua matrice densità è un proiettore di rango uno, $\rho = \ket{\psi}\bra{\psi}$. In ogni altro caso lo stato è **misto**. Per confrontare una sovrapposizione coerente con una miscela statistica si considerino le matrici
 
 $$\ket{+}\bra{+} = \frac{1}{2}\pmatrix{1 & 1 \\ 1 & 1}, \quad \frac{\ket{0}\bra{0} + \ket{1}\bra{1}}{2} = \frac{1}{2}\pmatrix{1 & 0 \\ 0 & 1}.$$
 
-La diagonale contiene le probabilità di lettura, che sono uguali. Gli elementi fuori dalla diagonale, chiamati **coerenze**, stabiliscono il risultato delle altre misure: nella base di $\ket{+}$ e $\ket{-}$ la prima matrice dà un risultato certo, la seconda è ancora del tutto casuale.
+Nella base di calcolo entrambe assegnano probabilità 1/2 a ciascun esito, come si legge sulla diagonale. Gli elementi fuori diagonale, detti **coerenze** in quella base, contribuiscono alle probabilità di misura in altre basi. Nella base formata da $\ket{+}$ e $\ket{-}$, per esempio, il primo stato dà con certezza l’esito positivo, mentre per il secondo i due esiti rimangono equiprobabili.
 
 ```figura nome=coerenze
-Nel passaggio dalla sovrapposizione alla miscela si annullano le coerenze fuori diagonale, mentre le probabilità sulla diagonale restano invariate.
+Quando le due coerenze reali scendono da 1/2 a 1/4 e infine a zero, la probabilità dell’esito + passa dal 100% al 75% e poi al 50%. Le probabilità nella base di calcolo rimangono entrambe pari a 1/2.
 ```
 
-## Preparazioni con la stessa matrice densità {#indistinguibili}
+## Decomposizioni di uno stato misto e sfera di Bloch {#indistinguibili}
 
-La seconda delle (2) è un multiplo dell’identità, e si ottiene ugualmente mescolando in parti uguali $\ket{+}$ e $\ket{-}$. Chi riceva i qubit prodotti da due apparecchi, uno che emette a caso $\ket{0}$ e $\ket{1}$ e uno che emette a caso $\ket{+}$ e $\ket{-}$, non può distinguerli con alcuna misura, poiché ogni previsione dipende soltanto da $\rho$. Affermare che il sistema si trovi in realtà in uno degli stati della miscela equivale dunque ad aggiungere un’informazione sulla preparazione che nel sistema è assente.
+La seconda matrice della (2) è metà dell’identità. Poiché i proiettori sui vettori di qualunque base ortonormale hanno per somma l’identità, si ottiene la stessa matrice mescolando in parti uguali $\ket{+}$ e $\ket{-}$. Se una sorgente sceglie con uguale probabilità fra $\ket{0}$ e $\ket{1}$ e l’altra fra $\ket{+}$ e $\ket{-}$, entrambe producono dunque la stessa $\rho$. Per distinguere le due procedure occorre un’informazione ulteriore, per esempio il registro delle scelte compiute dalla sorgente.
 
-Schrödinger dimostrò nel 1936 un enunciato generale, ritrovato più volte e noto soprattutto dal lavoro del 1993 di Lane Hughston, Richard Jozsa e William Wootters. Due miscele, con stati $\ket{\psi_j}$ e $\ket{\phi_i}$ e pesi $w_j$ e $q_i$, hanno la stessa matrice densità se e soltanto se
+La relazione generale fra le decomposizioni di uno stesso stato risale a Erwin Schrödinger, che la studiò nel 1936. Nella formulazione di Lane Hughston, Richard Jozsa e William Wootters del 1993, due miscele finite di stati $\ket{\psi_j}$ e $\ket{\phi_i}$, con pesi rispettivamente $w_j$ e $q_i$, hanno la stessa matrice densità se e solo se
 
 $$\sqrt{q_i}\,\ket{\phi_i} = \sum_j V_{ij}\,\sqrt{w_j}\,\ket{\psi_j},$$
 
-dove $V$ è una matrice unitaria, e alla miscela con meno elementi se ne aggiungono di nulli. Che la condizione sia sufficiente si verifica sostituendo; la necessità si ottiene confrontando ciascuna miscela con quella degli autovettori.
+dove $V$ è unitaria e le due liste sono state portate alla stessa lunghezza aggiungendo, ove occorra, stati di peso nullo. La sufficienza segue sostituendo la (3) nella (1), perché i prodotti scalari fra colonne distinte della matrice unitaria sono nulli.
 
-Per un qubit il fatto ha una rappresentazione geometrica. Ogni matrice hermitiana con traccia 1 si scrive
+Per la necessità si dispongano in colonna i vettori di ciascuna lista moltiplicati per la radice del rispettivo peso. Il prodotto di ciascuna delle due matrici così ottenute per la propria aggiunta è la stessa matrice densità. Le due famiglie di righe hanno quindi gli stessi prodotti scalari. La corrispondenza fra righe omologhe definisce un’isometria fra i sottospazi che esse generano, estendibile a una trasformazione unitaria completando due basi ortonormali. Scritta per colonne, questa relazione dà la (3).
+
+Per un qubit le diverse decomposizioni si possono rappresentare nella sfera di Bloch. Sviluppando una matrice hermitiana di traccia uno nella base dell’identità e delle tre matrici di Pauli e applicando la formula (6) della lezione 8 si ottiene
 
 $$\rho = \frac{1}{2}\left(I + \mathbf{r} \cdot \boldsymbol{\sigma}\right), \quad \lambda = \frac{1 \pm |\mathbf{r}|}{2},$$
 
-e gli autovalori sono non negativi quando $\mathbf{r}$ ha lunghezza al più 1. Gli stati puri occupano la superficie della sfera, quelli misti l’interno, e mescolare due stati significa prendere un punto del segmento che li unisce. Per ogni punto interno passano infinite corde, e ciascuna è una preparazione diversa dello stesso stato.
+da cui segue che la positività equivale alla condizione che il vettore $\mathbf{r}$ abbia norma al più uno. Sulla superficie della sfera uno degli autovalori è nullo e lo stato è puro. All’interno entrambi gli autovalori sono positivi e lo stato è misto.
+
+Per la linearità della (1), il vettore di Bloch di una miscela di due stati è la media ponderata dei loro vettori. Ogni corda che passa per un punto interno individua quindi due stati puri la cui miscela realizza lo stato assegnato. Il peso di ciascun estremo è il rapporto fra la distanza del punto dall’estremo opposto e la lunghezza della corda.
 
 ```figura nome=palla
-Le tre corde della sfera individuano altrettante decomposizioni della matrice densità rappresentata dal vettore blu nel loro punto d’incontro.
+Il vettore azzurro ha lunghezza 1/2. Il diametro che lo contiene individua la miscela dei due autostati con pesi 3/4 e 1/4. La corda perpendicolare al vettore dà due stati equiprobabili e la corda verticale una terza preparazione dello stesso stato.
 ```
 
-## La matrice densità ridotta {#parte}
+## Traccia parziale e stato di un sottosistema {#parte}
 
-Si consideri un sistema composto nello stato $\ket{\Psi} = \sum_{jk} C_{jk}\ket{jk}$, e si misuri una grandezza $A$ del solo primo sistema. Il valore medio è
+Sia $\ket{\Psi} = \sum_{jk} C_{jk}\ket{jk}$ lo stato puro di un sistema composto, scritto nella base delle coppie della lezione 9. A un’osservabile $A$ del primo sottosistema corrisponde sul sistema composto il suo prodotto tensoriale con l’identità del secondo. Nel calcolo del valore medio, per l’ortonormalità della seconda base, contribuiscono soltanto i termini con lo stesso secondo indice. La somma su tale indice dà
 
 $$\bra{\Psi}(A \otimes I)\ket{\Psi} = \text{Tr}(\rho_AA), \quad \rho_A = CC^\dagger.$$
 
-La matrice $\rho_A$ ha le tre proprietà enunciate sopra, e si chiama matrice densità **ridotta**. Si ottiene dalla matrice complessiva dividendola in blocchi e sostituendo ogni blocco con la sua traccia, operazione detta **traccia parziale**.
+La **matrice densità ridotta** $\rho_A$ è hermitiana e positiva semidefinita per la forma del prodotto nella (5). La traccia è uno perché coincide con la somma dei quadrati dei moduli delle ampiezze.
+
+La stessa somma sull’indice del secondo sistema si può eseguire direttamente sulla matrice densità complessiva, anche quando lo stato è misto. Se nella base delle coppie il secondo indice varia più rapidamente del primo, basta sostituire ogni blocco con la sua traccia. L’operazione prende il nome di **traccia parziale** sul secondo sistema.
 
 ```figura nome=traccia
-Dalla matrice densità dello stato a due qubit con tre ampiezze uguali, a sinistra, si ricava per traccia parziale la matrice ridotta del primo qubit, a destra.
+Per lo stato con tre ampiezze uguali della (8) della lezione 9, la traccia del blocco in alto a sinistra vale 2/3 e quella di ciascuno degli altri tre blocchi vale 1/3. I quattro numeri sono gli elementi della matrice densità del primo qubit.
 ```
 
-La dimostrazione del teorema di Schmidt, nella lezione precedente, era fondata proprio su $CC^\dagger$. I suoi autovalori sono i quadrati $s_k^2$, e lo stesso vale per il secondo sistema. Due parti di uno stato puro hanno dunque gli stessi autovalori, e la parte è pura soltanto se lo stato è un prodotto. Nel caso opposto, quello di una coppia con due coefficienti uguali, $\rho_A$ è metà dell’identità: ogni misura su un solo qubit ha esito casuale, benché lo stato della coppia sia noto perfettamente.
+Nella dimostrazione del teorema di Schmidt si è diagonalizzata proprio la matrice $CC^\dagger$. I suoi autovalori non nulli sono i quadrati $s_k^2$ dei coefficienti di Schmidt. Scambiando le due parti si ritrovano gli stessi autovalori non nulli con le stesse molteplicità, mentre il numero degli autovalori nulli può differire se gli spazi hanno dimensioni diverse.
 
-Il programma verifica gli autovalori per lo stato con tre ampiezze uguali. Letto nella base di partenza il primo qubit dà 0 con probabilità 2/3; nella base degli autovettori di $\rho_A$ la probabilità sale a 0,873, il valore più alto che una misura su quel solo qubit possa raggiungere.
+Per uno stato complessivo puro, lo stato ridotto è dunque puro se e solo se nella decomposizione di Schmidt compare un solo termine, ossia se lo stato complessivo è un prodotto. Per la coppia di Bell, che ha due coefficienti di Schmidt uguali, $\rho_A$ è metà dell’identità. Ogni misura proiettiva del primo qubit in una base ortonormale dà quindi due esiti equiprobabili, come per la miscela dell’esempio iniziale.
+
+Per lo stato della figura la probabilità di leggere 0 sul primo qubit nella base di calcolo è 2/3. Prima della misura il programma esegue la rotazione che porta gli autovettori di $\rho_A$ sui vettori della base di calcolo. La probabilità di 0 sale così a circa 0,873, il maggiore dei due autovalori. È il massimo ottenibile per un esito di una misura proiettiva di rango uno, poiché in una base qualsiasi tale probabilità è una media ponderata degli autovalori.
 
 ```esempio vista=results
-// Legge una parte di un sistema composto nella base in cui la sua matrice densità è diagonale.
+// Il circuito misura il primo qubit nella base degli autovettori del suo stato ridotto.
 
-// La parte che verrà letta.
+// Il qubit a è il sottosistema su cui si esegue la misura.
 qubit a;
-// La parte che verrà ignorata.
+// Il qubit b completa la coppia e rimane inosservato.
 qubit b;
-// Il risultato della lettura.
+// Il bit c registra l’esito della misura.
 bit c;
-// Assegna alla prima parte le probabilità 2/3 e 1/3.
+// La rotazione assegna ai valori 0 e 1 di a le probabilità 2/3 e 1/3.
 ry(2 * arccos(sqrt(2 / 3))) a;
-// Comincia una rotazione della seconda, che dipenderà dal valore della prima.
+// Il qubit b ruota di un ottavo di giro attorno all’asse y.
 ry(pi / 4) b;
-// La prima porta condizionata inverte la seconda metà della rotazione quando la prima parte vale 1.
+// Se a vale 1, la porta CNOT scambia le due ampiezze di b.
 cx a, b;
-// Completa la rotazione.
+// La seconda rotazione si somma alla prima nel ramo in cui a vale 0.
 ry(pi / 4) b;
-// Riporta a 0 la seconda parte quando la prima vale 1: le ampiezze di 00, 01 e 10 sono uguali.
+// La seconda CNOT completa la preparazione con ampiezze uguali per 00, 01 e 10.
 cx a, b;
-// Porta nella base di lettura gli autovettori della matrice densità ridotta.
+// La rotazione inversa allinea gli autovettori della matrice ridotta alla base di calcolo.
 ry(-arctan(2)) a;
-// Legge la prima parte.
+// Le probabilità di ottenere 0 e 1 misurando a coincidono con i due autovalori.
 c = measure a;
 ```
 ```uscita
@@ -91,97 +101,111 @@ c = measure a;
 1 0.1273220038
 ```
 
-Ne segue un risultato sui sistemi distanti. Qualunque operazione si esegua sul secondo sistema, comprese le misure, $\rho_A$ resta la stessa, come dimostra il secondo esercizio, sicché chi possiede il primo non può accorgersi di ciò che accade al secondo, e l’entanglement non trasmette messaggi.
+Se sul secondo sistema si esegue un’operazione locale che conserva la traccia, la matrice $\rho_A$ rimane invariata. Per una misura questo enunciato riguarda la media su tutti gli esiti. Se si conosce l’esito, lo stato condizionato del primo sistema può essere diverso, come mostra il secondo problema.
 
-Si può anche procedere in senso opposto, poiché ogni matrice densità è la riduzione di uno stato puro di un sistema più grande: basta prendere $\ket{\Psi} = \sum_k \sqrt{\lambda_k}\,\ket{u_k}\ket{k}$, con i suoi autovalori e autovettori. Le due origini dello stato misto, l’ignoranza e l’appartenenza a un intero, sono perciò intercambiabili nella descrizione.
+Viceversa, ogni matrice densità si può ottenere per traccia parziale da uno stato puro di un sistema più ampio. Dati gli autovalori e una base ortonormale di autovettori della matrice, si introduce un sistema ausiliario con una base ortonormale indicizzata nello stesso modo e si costruisce lo stato $\ket{\Psi} = \sum_k \sqrt{\lambda_k}\,\ket{u_k}\ket{k}$. La traccia parziale sul sistema ausiliario restituisce la decomposizione spettrale della matrice di partenza. Questa costruzione si chiama *purificazione*.
 
-## Evoluzione e coerenze {#evoluzione}
+## Evoluzione unitaria e perdita di coerenza {#evoluzione}
 
-In un sistema isolato ogni stato della miscela evolve con lo stesso operatore, e la matrice densità diventa $U\rho U^\dagger$. Gli autovalori restano invariati: sulla sfera la freccia ruota conservando la propria lunghezza, e nessuna porta può trasformare uno stato misto in uno puro.
+In un sistema isolato ciascuno stato della miscela evolve con lo stesso operatore unitario. Per la (1) la matrice densità si trasforma quindi in $U\rho U^\dagger$. Gli autovalori si conservano e, nel caso di un qubit, il vettore di Bloch ruota senza cambiare lunghezza. In particolare, una successione di porte unitarie applicate al solo qubit conserva la purezza dello stato.
 
-La lunghezza cambia quando il sistema interagisce con ciò che lo circonda. Un qubit nello stato $\alpha\ket{0} + \beta\ket{1}$ incontri un secondo sistema, che passa nello stato $\ket{e_0}$ oppure $\ket{e_1}$ secondo la cifra e che in seguito nessuno osserva. Lo stato complessivo è $\alpha\ket{0}\ket{e_0} + \beta\ket{1}\ket{e_1}$, e la traccia parziale dà
+Il vettore di Bloch può invece accorciarsi quando il qubit interagisce con l’ambiente. Si supponga che all’inizio il qubit sia nello stato $\alpha\ket{0} + \beta\ket{1}$ e l’ambiente in uno stato puro indipendente dal qubit. L’interazione lasci invariati i vettori 0 e 1 della base di calcolo e porti in loro corrispondenza l’ambiente rispettivamente negli stati $\ket{e_0}$ e $\ket{e_1}$. Per linearità lo stato complessivo diventa $\alpha\ket{0}\ket{e_0} + \beta\ket{1}\ket{e_1}$. Eseguendo la traccia parziale sull’ambiente si ottiene
 
 $$\rho = \pmatrix{|\alpha|^2 & \alpha\beta^*\braket{e_1}{e_0} \\ \alpha^*\beta\braket{e_0}{e_1} & |\beta|^2}.$$
 
-Le probabilità sono quelle di prima, le coerenze sono moltiplicate per un fattore di modulo al più 1. Se gli incontri si susseguono con sistemi sempre nuovi i fattori si moltiplicano, e le coerenze decrescono esponenzialmente: con un fattore 0,99, dopo mille incontri ne rimangono quattro centomillesimi. Questo meccanismo, detto decoerenza, sarà esaminato nel modulo 1 in un interferometro. La sovrapposizione si conserva nelle correlazioni fra il qubit e tutti i sistemi incontrati, e per recuperarla occorrerebbe agire su ciascuno di essi.
+Nella base di calcolo le probabilità rimangono invariate, mentre il modulo delle coerenze viene moltiplicato per il modulo del prodotto scalare fra i due stati dell’ambiente. Se questi sono ortogonali, le coerenze si annullano. Se differiscono soltanto per una fase, il modulo delle coerenze rimane invariato.
 
-## L’entropia di von Neumann {#entropia}
+Per interazioni successive con sistemi indipendenti preparati ogni volta nello stesso stato, i fattori si moltiplicano. A parità di interazione, se il loro modulo è minore di uno e diverso da zero, il decadimento è esponenziale. Con un fattore pari a 0,99, dopo mille interazioni rimangono circa 43 milionesimi della coerenza iniziale. Nel modello qui descritto la fase relativa rimane nello stato complessivo e può influire sulle misure congiunte. Il modulo 1 esamina questo processo di **decoerenza** in un interferometro.
 
-La quantità di incertezza si misura con l’entropia della distribuzione degli autovalori,
+## Entropia di von Neumann e informazione condizionata {#entropia}
+
+Gli autovalori della matrice densità formano una distribuzione di probabilità indipendente dalla scelta della base. L’entropia di Shannon di questa distribuzione, espressa in bit, è l’**entropia di von Neumann**
 
 $$S(\rho) = -\sum_k \lambda_k\log_2\lambda_k = -\text{Tr}(\rho\log_2\rho).$$
 
-È zero per gli stati puri, e per un qubit raggiunge al più 1 bit. Von Neumann la ricavò da un argomento termodinamico, mentre il significato per la comunicazione fu trovato nel 1995 da Benjamin Schumacher, in un articolo che introduceva anche la parola qubit: una lunga successione di $N$ segnali, prodotti secondo $\rho$, si può registrare fedelmente in circa $NS(\rho)$ qubit, e in un numero minore è impossibile.
+Agli autovalori nulli si assegna per continuità un contributo nullo. L’entropia si annulla per gli stati puri e, per un qubit, raggiunge il massimo di un bit quando i due autovalori sono uguali.
 
-Applicata alla matrice ridotta, l’entropia misura l’entanglement di uno stato puro. Per lo stato con tre ampiezze uguali è 0,550 bit, per la coppia con coefficienti uguali 1 bit, mentre l’entropia dell’insieme è in entrambi i casi zero. La differenza fra l’entropia di un sistema composto e quella di una sua parte è nella teoria di Shannon l’incertezza rimanente sull’altra, e non può essere negativa, laddove in questi esempi vale $-0{,}550$ e $-1$. Nicolas Cerf e Christoph Adami richiamarono l’attenzione su questo segno nel 1997, e nel 2005 Michał Horodecki, Jonathan Oppenheim e Andreas Winter ne diedero l’interpretazione: quando è positiva indica quanti qubit si devono inviare per completare l’informazione di chi possiede già una parte, quando è negativa quanti se ne potranno trasmettere in seguito grazie all’entanglement rimasto.
+Von Neumann giunse a questa grandezza per via termodinamica. Nel 1995 Benjamin Schumacher, nell’articolo in cui introdusse il termine *qubit*, ne stabilì il significato per la compressione di una sorgente quantistica senza memoria. Un blocco di $N$ segnali puri indipendenti, emessi con la stessa distribuzione e con stato medio $\rho$, si può codificare in circa $NS(\rho)$ qubit. Più precisamente, per ogni tasso di codifica, in qubit per segnale, superiore all’entropia la fedeltà della ricostruzione può tendere a uno al crescere della lunghezza del blocco. Per un tasso strettamente inferiore questo limite è irraggiungibile.
+
+Se lo stato complessivo di due sistemi è puro, le rispettive matrici ridotte hanno la stessa entropia perché coincidono i loro autovalori non nulli. L’entropia dello stato ridotto fornisce in questo caso una misura dell’**entanglement** fra le due parti. Per lo stato con tre ampiezze uguali si ottengono circa 0,550 bit e per la coppia di Bell un bit. In entrambi i casi l’entropia della coppia è nulla.
+
+Sottraendo dall’entropia della coppia quella di una delle due parti si ottiene l’entropia condizionata dell’altra. Per due variabili casuali classiche questa differenza è sempre non negativa, mentre negli esempi precedenti vale rispettivamente $-0{,}550$ e $-1$ bit. Nicolas Cerf e Christoph Adami studiarono nel 1997 le conseguenze di questo segno.
+
+Nel 2005 Michał Horodecki, Jonathan Oppenheim e Andreas Winter ne diedero un’interpretazione operativa. Si consideri il trasferimento di una parte dello stato a chi possiede già l’altra, preservando le correlazioni con un eventuale sistema esterno. Nel limite di molte copie indipendenti, se la comunicazione classica è gratuita, l’entropia condizionata esprime il costo netto di entanglement per copia, in unità di coppie di Bell. Se il valore è positivo, esso indica quante coppie si consumano in media. Se è negativo, il suo valore assoluto indica quante se ne ricavano.
+
+Nell’esperimento si fissi la probabilità di 00 a 0,75 e si ruoti la direzione di misura del secondo qubit. Variano i due stati condizionati del primo e i loro pesi, mentre il vettore di Bloch medio conserva lunghezza 1/2. Portando poi la probabilità di 00 a 0,5 e a 1 si confrontino le entropie del primo qubit con quella della coppia iniziale.
 
 ```esperimento nome=miscela
 ```
 
-## Distribuzioni classiche e matrici densità diagonali {#classico}
+## Distribuzioni classiche e trasformazioni delle matrici densità {#classico}
 
-Quando tutte le matrici densità considerate sono diagonali nella stessa base, i loro elementi diagonali definiscono distribuzioni di probabilità su un insieme comune di esiti. In queste condizioni le principali operazioni sugli stati ammettono una descrizione probabilistica classica.
+Quando gli stati sono diagonali in una stessa base, le loro diagonali definiscono distribuzioni di probabilità su un unico insieme di esiti. Una trasformazione fisica che conservi la traccia e mandi ogni matrice diagonale in una matrice diagonale agisce su tali distribuzioni mediante una matrice stocastica. La tabella confronta le operazioni classiche con le loro estensioni a stati quantistici arbitrari.
 
-| Distribuzioni | Matrici densità |
+| Descrizione probabilistica classica | Descrizione mediante matrici densità |
 |---|---|
-| probabilità non negative, di somma 1 | autovalori non negativi, traccia uguale a 1 |
-| distribuzione marginale | traccia parziale |
-| matrice stocastica | $\rho \mapsto \sum_k M_k\rho M_k^\dagger$ |
-| entropia di Shannon | entropia di von Neumann |
-| la parte è incerta al più quanto l’intero | la parte può essere più incerta dell’intero |
+| Probabilità non negative di somma uno | Autovalori non negativi e traccia uno |
+| Somma sugli esiti di un sottosistema | Traccia parziale su quel sottosistema |
+| Azione di una matrice stocastica | Trasformazione $\rho \mapsto \sum_k M_k\rho M_k^\dagger$ |
+| Entropia di Shannon | Entropia di von Neumann |
+| Entropia condizionata non negativa | Entropia condizionata anche negativa |
 
-La trasformazione della terza riga è quella delle misure generali della lezione 9 di Meccanica, sommata sui risultati, e descrive anche i disturbi. Si può costruire l’intera teoria del calcolo quantistico con questi oggetti, e Dorit Aharonov, Alexei Kitaev e Noam Nisan dimostrarono nel 1998 che i circuiti così generalizzati hanno la stessa potenza di quelli unitari: gli stati misti e le operazioni irreversibili si riproducono aggiungendo qubit che poi si ignorano.
+Per le misure generali della lezione 9 di Meccanica, la trasformazione della terza riga si ottiene sommando i contributi di tutti gli esiti. Quando gli operatori soddisfano la relazione di completezza usata nel secondo problema, la trasformazione conserva la traccia. La stessa forma descrive anche l’effetto del rumore.
 
-Il risultato vale per qubit iniziali in uno stato noto. Emanuel Knill e Raymond Laflamme studiarono nello stesso anno una macchina con un solo qubit in uno stato noto e tutti gli altri nello stato completamente misto, che da soli non contengono informazione. In presenza di oracoli essa è meno potente di un calcolatore quantistico ordinario, e tuttavia stima la traccia di una matrice unitaria di ordine $2^n$, divisa per $2^n$, un compito per il quale non si conoscono metodi classici efficienti. Il risultato risponde in parte alla questione, esposta alla fine della lezione 10 di Meccanica, di quale risorsa sia responsabile del vantaggio quantistico: uno stato quasi del tutto disordinato può ancora servire al calcolo, per quanto l’entanglement presente sia molto ridotto.
+Nel 1998 Dorit Aharonov, Alexei Kitaev e Noam Nisan dimostrarono l’equivalenza, a meno di un costo polinomiale, fra i circuiti con stati misti e operazioni locali di questa forma e quelli unitari con misura finale. Per riprodurre le probabilità di uscita si introducono qubit ausiliari in uno stato puro fissato e si omette di misurarli al termine del calcolo.
 
-## Problema: Due preparazioni di uno stesso stato {#due_preparazioni}
+Nello stesso anno Emanuel Knill e Raymond Laflamme studiarono un modello in cui soltanto un qubit è inizialmente puro e il resto del registro è nello stato massimamente misto. In alcuni problemi con accesso a un oracolo questa restrizione comporta una perdita di potenza di calcolo. Il modello permette tuttavia di stimare la traccia di una matrice unitaria di ordine $2^n$, divisa per $2^n$, quando la trasformazione è assegnata mediante un circuito efficiente. Per una precisione additiva fissata il numero delle ripetizioni richieste è indipendente dalla dimensione della matrice. Per circuiti arbitrari non si conosce un algoritmo classico efficiente che offra la stessa garanzia. Il modello permette così di esaminare il ruolo della purezza iniziale nello studio delle condizioni per un vantaggio quantistico, ripreso nella lezione 10 di Meccanica.
 
-Un apparecchio produce $\ket{0}$ con probabilità 3/4 e $\ket{1}$ con probabilità 1/4. Se ne costruisca un altro, indistinguibile, che emetta due stati con la stessa frequenza. Si dica se ne esista uno che emetta $\ket{0}$ con probabilità superiore a 3/4.
+## Problema: Peso massimo di uno stato puro in una miscela {#due_preparazioni}
+
+Una sorgente emette $\ket{0}$ con probabilità 3/4 e $\ket{1}$ con probabilità 1/4. Si trovi una preparazione con due stati equiprobabili che dia la stessa matrice densità. Si stabilisca inoltre se in una decomposizione di questa matrice lo stato $\ket{0}$ possa avere peso superiore a 3/4.
 
 ```svolgimento
-La matrice densità è diagonale, con elementi 3/4 e 1/4. Si provi con gli stati $\ket{\phi_\pm} = \sqrt{3/4}\,\ket{0} \pm \sqrt{1/4}\,\ket{1}$. La media dei due proiettori è
+La matrice densità assegnata è diagonale con elementi 3/4 e 1/4. Per riprodurli con due stati equiprobabili si scelgano le stesse probabilità nella base di calcolo e fasi relative che differiscano di mezzo giro. Con la scelta $\ket{\phi_\pm} = \sqrt{3/4}\,\ket{0} \pm \sqrt{1/4}\,\ket{1}$ si ha
 
 $$\frac{1}{2}\left(\ket{\phi_+}\bra{\phi_+} + \ket{\phi_-}\bra{\phi_-}\right) = \pmatrix{3/4 & 0 \\ 0 & 1/4},$$
 
-perché i termini fuori dalla diagonale hanno segno opposto. È la (3) della lezione con $V$ uguale alla matrice della porta H.
+poiché le coerenze dei due proiettori sono opposte e si annullano nella media. La trasformazione delle preparazioni è quella della (3) con $V$ uguale alla matrice della porta H.
 
-Sulla sfera lo stato è il punto dell’asse verticale ad altezza $3/4 - 1/4 = 1/2$. I due nuovi stati si trovano alla stessa altezza, da parti opposte, e il punto è a metà della corda orizzontale che li unisce. Le corde per quel punto sono infinite, e tutte forniscono una preparazione.
+Nella sfera di Bloch la miscela è rappresentata dal punto dell’asse verticale di quota $3/4 - 1/4 = 1/2$. I due stati puri appena trovati sono gli estremi di una corda orizzontale che ha il centro in quel punto. Ruotando la corda attorno all’asse verticale si ottengono infinite altre preparazioni con pesi uguali.
 
-Per la seconda domanda si scriva $\rho = q\ket{0}\bra{0} + (1 - q)\rho'$, dove $\rho'$ riunisce gli altri stati emessi. L’elemento $\bra{0}\rho\ket{0} = 3/4$ deve essere uguale a $q$ più una quantità non negativa, e quindi $q \leq 3/4$. Il valore massimo si raggiunge soltanto se $\rho' = \ket{1}\bra{1}$, cioè con l’apparecchio di partenza. Per ogni altro stato $\ket{\phi}$ il peso massimo è $1/\bra{\phi}\rho^{-1}\ket{\phi}$, che per $\ket{+}$ vale $3/8$ e per $\ket{1}$ il minimo possibile, 1/4.
+Per determinare il peso massimo dello stato 0 si scriva $\rho = q\ket{0}\bra{0} + (1 - q)\rho'$, dove $\rho'$ descrive la miscela dei rimanenti. L’elemento diagonale $\bra{0}\rho\ket{0} = 3/4$ è la somma di $q$ e di un contributo non negativo, per cui $q \leq 3/4$. L’uguaglianza richiede $\rho' = \ket{1}\bra{1}$ e si realizza con la sorgente iniziale.
+
+Per un vettore unitario arbitrario $\ket{\phi}$ si sottragga dalla matrice densità il proiettore corrispondente moltiplicato per il peso cercato. Il resto deve essere positivo semidefinito. Poiché in questo esempio la matrice densità è invertibile, si può moltiplicare il resto da entrambi i lati per l’inversa della sua radice quadrata senza alterare la condizione di positività. Si ottiene l’identità meno un operatore di rango uno il cui unico autovalore non nullo è il peso moltiplicato per la norma al quadrato del vettore trasformato. Imponendo che tale autovalore non superi uno si ricava il peso massimo $1/\bra{\phi}\rho^{-1}\ket{\phi}$. Per $\ket{+}$ si ottiene $3/8$, mentre per $\ket{1}$ si raggiunge il valore minimo di 1/4.
 ```
 
-## Problema: Impossibilità di trasmettere informazione con operazioni locali {#messaggio}
+## Problema: Invarianza dello stato ridotto per operazioni locali {#messaggio}
 
-Due persone possiedono ciascuna una parte di un sistema composto. Si dimostri che nessuna operazione eseguita dalla seconda modifica la matrice densità della prima. Si esamini il caso in cui la seconda misuri il proprio qubit di una coppia $(\ket{00} + \ket{11})/\sqrt{2}$ in una base oppure in un’altra.
+Si dimostri che un’operazione sul secondo sottosistema che conservi la traccia lascia invariato lo stato ridotto del primo. Per la coppia $(\ket{00} + \ket{11})/\sqrt{2}$ si confrontino gli stati del primo qubit condizionati agli esiti di due diverse misure del secondo e le medie sugli esiti.
 
 ```svolgimento
-Un’operazione della seconda persona è descritta da operatori $I \otimes M_k$, con $\sum_k M_k^\dagger M_k = I$. Se gli esiti non vengono comunicati la matrice complessiva diventa $\rho' = \sum_k (I \otimes M_k)\,\rho\,(I \otimes M_k^\dagger)$. Per ogni grandezza $A$ della prima, spostando un fattore dentro la traccia,
+Gli operatori che descrivono l’operazione locale sul sistema composto hanno la forma $I \otimes M_k$ e soddisfano la relazione di completezza $\sum_k M_k^\dagger M_k = I$. Sommando su tutti gli esiti si ottiene $\rho' = \sum_k (I \otimes M_k)\,\rho\,(I \otimes M_k^\dagger)$. Per ogni osservabile $A$ del primo sottosistema, la proprietà ciclica della traccia dà
 
 $$\text{Tr}\left(\rho'(A \otimes I)\right) = \text{Tr}\left(\rho\,\sum_k (I \otimes M_k^\dagger)(A \otimes I)(I \otimes M_k)\right) = \text{Tr}\left(\rho\,(A \otimes I)\right).$$
 
-Nel secondo passaggio si è usato il fatto che operatori su parti distinte commutano, così che i fattori $M_k^\dagger M_k$ si riuniscono e danno l’identità. I valori medi di tutte le grandezze della prima persona sono invariati, e con essi $\rho_A$.
+Nella seconda uguaglianza si è usata la commutatività degli operatori che agiscono su parti distinte per raccogliere i prodotti $M_k^\dagger M_k$, la cui somma è l’identità. Poiché sono invariati i valori medi di tutte le osservabili del primo sottosistema, anche la sua matrice densità $\rho_A$ è invariata.
 
-Nel caso della coppia, se la seconda misura nella base ordinaria la prima si trova con $\ket{0}$ o con $\ket{1}$, ciascuno con probabilità 1/2. Se misura nella base di $\ket{+}$ e $\ket{-}$, la prima si trova con uno di questi due stati, perché la coppia si scrive ugualmente $(\ket{++} + \ket{--})/\sqrt{2}$. Le due miscele sono diverse e hanno la stessa matrice densità, metà dell’identità: la scelta della seconda persona determina quale delle preparazioni possibili si realizzi, e la prima non può rilevarlo.
+Se si misura il secondo qubit nella base di calcolo, i due stati condizionati del primo sono $\ket{0}$ e $\ket{1}$, ciascuno con probabilità 1/2. Se invece si misura nella base di $\ket{+}$ e $\ket{-}$, gli stati condizionati coincidono con questi due vettori, ancora con probabilità uguali, perché lo stato della coppia si scrive anche $(\ket{++} + \ket{--})/\sqrt{2}$. In entrambi i casi la media dei due proiettori è metà dell’identità.
 
-La correlazione si manifesta quando le due persone confrontano i risultati, e per farlo devono comunicare con mezzi ordinari. Ogni protocollo del modulo 7 che impieghi l’entanglement, dalla codifica superdensa al teletrasporto, richiede l’invio di qualcosa che non superi la velocità della luce.
+Chi ha accesso soltanto al primo qubit non può dunque risalire alla base scelta per la misura del secondo. Le correlazioni si possono verificare confrontando gli esiti attraverso un canale di comunicazione. Nei protocolli del modulo 7 il teletrasporto richiede l’invio di bit classici e la codifica superdensa quello di un qubit.
 ```
 
-## Problema: Discriminazione di due stati con errore minimo {#meno_errori}
+## Problema: Misura ottima per distinguere due stati di un qubit {#meno_errori}
 
-Un qubit è stato preparato, con uguale probabilità, nello stato $\rho_0$ o nello stato $\rho_1$. Si trovi la massima probabilità di indovinare quale con una sola misura, e la si esprima mediante la distanza fra i due punti nella sfera. Si applichi il risultato a $\ket{0}$ e $\ket{+}$, e a due spin orientati in versi opposti con la polarizzazione di $10^{-5}$ tipica dei nuclei a temperatura ambiente.
+Una sorgente prepara con uguale probabilità uno dei due stati $\rho_0$ e $\rho_1$. Si determini la massima probabilità di identificare lo stato mediante una sola misura e la si esprima in funzione della distanza fra i due vettori di Bloch. Si applichi il risultato agli stati $\ket{0}$ e $\ket{+}$ e a due stati di spin nucleare con polarizzazioni opposte di modulo $10^{-5}$.
 
 ```svolgimento
-La misura è descritta da due operatori non negativi $E_0$ ed $E_1 = I - E_0$. La probabilità di rispondere correttamente è
+Ai due esiti della misura corrispondono due operatori positivi semidefiniti $E_0$ ed $E_1 = I - E_0$. Se a ciascun esito si associa lo stato con lo stesso indice, la probabilità di identificazione corretta è
 
 $$p = \frac{1}{2}\,\text{Tr}(\rho_0E_0) + \frac{1}{2}\,\text{Tr}(\rho_1E_1) = \frac{1}{2} + \frac{1}{2}\,\text{Tr}\left((\rho_0 - \rho_1)E_0\right).$$
 
-La traccia è massima quando $E_0$ è il proiettore sugli autovettori di $\rho_0 - \rho_1$ con autovalore positivo, e vale allora la somma di quegli autovalori. Per un qubit la (4) della lezione dà $\rho_0 - \rho_1 = \frac{1}{2}(\mathbf{r}_0 - \mathbf{r}_1) \cdot \boldsymbol{\sigma}$, i cui autovalori sono $\pm\frac{1}{2}|\mathbf{r}_0 - \mathbf{r}_1|$. Quindi
+Nella base degli autovettori della differenza, gli elementi diagonali di $E_0$ sono compresi fra zero e uno. Nella traccia ciascuno di essi moltiplica il corrispondente autovalore di $\rho_0 - \rho_1$. Il massimo si raggiunge pertanto scegliendo come primo operatore il proiettore sul sottospazio generato dagli autovettori con autovalore positivo. Per la (4) si ha $\rho_0 - \rho_1 = \frac{1}{2}(\mathbf{r}_0 - \mathbf{r}_1) \cdot \boldsymbol{\sigma}$, con autovalori $\pm\frac{1}{2}|\mathbf{r}_0 - \mathbf{r}_1|$. Sostituendo nella probabilità di successo si ottiene
 
 $$p = \frac{1}{2}\left(1 + \frac{|\mathbf{r}_0 - \mathbf{r}_1|}{2}\right).$$
 
-Il risultato generale è di Carl Helstrom. La misura migliore si esegue lungo la direzione che unisce i due punti.
+Questa espressione è il caso a un qubit del limite di Helstrom. Se i due vettori di Bloch sono distinti, la misura ottima ha l’asse parallelo alla loro differenza.
 
-Per $\ket{0}$ e $\ket{+}$ i vettori sono perpendicolari, la distanza è $\sqrt{2}$ e $p = 0{,}854$: lo stesso valore comparirà nella lezione 9 di Meccanica, espresso mediante l’angolo fra i due vettori di stato, che è di 45 gradi. Per due stati con la stessa matrice densità la distanza è zero, e la probabilità di riconoscerli non supera quella di una risposta data a caso.
+Per $\ket{0}$ e $\ket{+}$ i due vettori di Bloch sono perpendicolari, quindi la loro distanza vale $\sqrt{2}$ e si ottiene, arrotondando, $p = 0{,}854$. L’angolo fra i vettori di stato nello spazio di Hilbert è invece di 45°, come nella formulazione del problema della lezione 9 di Meccanica. Quando le matrici densità coincidono, la distanza si annulla e la probabilità massima di successo scende a 1/2.
 
-Per i nuclei $|\mathbf{r}| = 10^{-5}$, i punti distano $2 \cdot 10^{-5}$ e $p = 0{,}500005$. Un singolo nucleo non dà quasi informazione. Un campione ne contiene però un numero enorme, e lo scarto della somma da quella di un sistema disordinato cresce come il loro numero, mentre le fluttuazioni crescono come la radice: con $10^{18}$ nuclei il primo supera le seconde di diecimila volte, e il segnale si osserva facilmente.
+Per i due stati nucleari con $|\mathbf{r}| = 10^{-5}$ i vettori distano $2 \cdot 10^{-5}$ e la probabilità massima è $p = 0{,}500005$. Per un campione di nuclei indipendenti preparati nello stesso stato, il valore medio della somma delle componenti di spin lungo l’asse di polarizzazione cresce in proporzione al numero dei nuclei, mentre la deviazione standard cresce con la sua radice quadrata. Con $10^{18}$ nuclei il modulo del valore medio supera quindi la deviazione standard di circa diecimila volte.
 ```

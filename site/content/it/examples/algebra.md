@@ -1,51 +1,55 @@
 ---
 titolo: Algebra
-obiettivo: Verificare con tre programmi una composizione di riflessioni, una decomposizione di Schmidt e un sottospazio ortogonale.
+obiettivo: Verificare l’effetto di due riflessioni successive, l’invarianza dei coefficienti di Schmidt per rotazioni locali e la relazione fra un sottospazio binario e il suo ortogonale.
 ---
-## Composizione di due riflessioni {#riflessioni}
+## Rotazione nel piano delle ampiezze mediante le porte Z e H {#riflessioni}
 
-Nel piano degli stati con ampiezze reali, le porte Z e H rappresentano due riflessioni rispetto a rette inclinate di 0° e 22,5°. Come si è dimostrato nella lezione 5, la loro composizione produce una rotazione di 45°, pari al doppio dell’angolo fra le rette. Due applicazioni successive trasformano pertanto lo stato $\ket{0}$ nello stato $\ket{1}$ con una rotazione di 90°, mentre otto applicazioni riportano il vettore nella posizione iniziale.
+Nel piano delle ampiezze reali le porte Z e H rappresentano due riflessioni. L’asse di Z coincide con il primo asse coordinato, mentre quello di H forma con esso un angolo di 22,5°. Come si è dimostrato nel primo problema della lezione 5, applicando prima Z e poi H si ottiene una rotazione di 45°, pari al doppio dell’angolo fra i due assi.
+
+Il circuito ripete due volte la sequenza Z, H e trasforma così lo stato $\ket{0}$ nello stato $\ket{1}$ con una rotazione complessiva di 90°. Nella vista delle ampiezze si può osservare come, alla seconda applicazione di Z, il vettore passi da 45° a −45° per effetto del cambiamento di segno della seconda componente. Per compiere un giro completo occorrono otto applicazioni della sequenza.
 
 ```esempio vista=amplitudes
-// Applica due volte la rotazione composta dalle riflessioni Z e H.
+// Il circuito compone due volte le riflessioni Z e H.
 
-// Il vettore si trova inizialmente sul primo asse.
+// Lo stato iniziale è il primo vettore della base di calcolo.
 qubit q;
-// Riflette rispetto al primo asse, sul quale il vettore giace.
+// La riflessione Z lascia invariato il vettore iniziale.
 z q;
-// Riflette rispetto alla retta inclinata di 22,5 gradi: il vettore è ora a 45 gradi.
+// La riflessione H porta il vettore a 45° rispetto al primo asse.
 h q;
-// Riflette di nuovo rispetto al primo asse.
+// La porta Z cambia l’angolo da 45° a −45°.
 z q;
-// Completa la seconda rotazione, che porta il vettore a 90 gradi.
+// L’ultima riflessione porta il vettore a 90° e rende certo l’esito 1.
 h q;
 ```
 ```uscita
 1 1
 ```
 
-## Una decomposizione di Schmidt {#schmidt}
+## Invarianza dei coefficienti di Schmidt per rotazioni locali {#schmidt}
 
-Uno stato di due qubit si può sempre scrivere con due termini, scegliendo per ciascun qubit una base adatta. Il programma parte dallo stato $\frac{\sqrt{3}}{2}\ket{00} + \frac{1}{2}\ket{11}$, che ha già questa forma, la rende irriconoscibile ruotando i due qubit di angoli diversi, e la ripristina con le rotazioni inverse. I coefficienti non sono cambiati, poiché nessuna operazione unitaria eseguita separatamente sui due qubit li può modificare.
+La decomposizione di Schmidt di uno stato puro di due qubit contiene al più due termini. Nello stato $\frac{\sqrt{3}}{2}\ket{00} + \frac{1}{2}\ket{11}$ i vettori delle due basi di Schmidt coincidono con quelli delle basi di calcolo. Le rotazioni locali modificano i vettori delle due basi preservandone l’ortonormalità e lasciano quindi invariati i coefficienti di Schmidt, anche quando nella base di calcolo tutte e quattro le ampiezze sono diverse da zero.
+
+Eseguendo il circuito un passo alla volta, si possono confrontare le probabilità di 00 e 11 subito dopo la porta CNOT e dopo le due rotazioni inverse. In entrambi i casi le probabilità valgono rispettivamente 3/4 e 1/4, i quadrati dei coefficienti di Schmidt.
 
 ```esempio vista=bonds
-// Nasconde una decomposizione di Schmidt con due rotazioni locali e la ritrova.
+// Il circuito applica a ciascun qubit una rotazione e poi la sua inversa.
 
-// Il primo qubit della coppia.
+// Il qubit a funge da controllo della porta CNOT.
 qubit a;
-// Il secondo qubit.
+// Il qubit b è il bersaglio della porta CNOT.
 qubit b;
-// Assegna al primo qubit le ampiezze √3/2 e 1/2, che saranno i coefficienti di Schmidt.
+// La rotazione assegna al primo qubit le ampiezze √3/2 e 1/2.
 ry(pi/3) a;
-// Estende il valore al secondo qubit: lo stato ha due termini, 00 e 11.
+// La porta CNOT associa le due ampiezze ai vettori 00 e 11.
 cx a, b;
-// Ruota il primo qubit: nella base ordinaria compaiono altri termini.
+// La prima rotazione locale agisce sul qubit a con un angolo di 0,7 radianti.
 ry(0.7) a;
-// Ruota il secondo qubit di un angolo diverso.
+// Il qubit b ruota attorno allo stesso asse di un angolo di −1,1 radianti.
 ry(-1.1) b;
-// Torna alla base di Schmidt del primo qubit.
+// La rotazione inversa sul qubit a ripristina i vettori della prima base.
 ry(-0.7) a;
-// Torna a quella del secondo.
+// La rotazione inversa sul qubit b ripristina lo stato preparato dalla CNOT.
 ry(1.1) b;
 ```
 ```uscita
@@ -53,20 +57,22 @@ ry(1.1) b;
 11 1/4
 ```
 
-## Il complemento ortogonale di un sottospazio {#ortogonale}
+## Complemento ortogonale di un sottospazio di stringhe binarie {#ortogonale}
 
-Le stringhe 000 e 110 formano un sottospazio dello spazio dei tre bit. Preparandone la sovrapposizione uniforme e applicando una porta H a ciascun qubit si ottiene quella delle stringhe ortogonali a entrambe, che hanno le prime due cifre uguali. Il prodotto dei numeri di elementi dei due sottospazi è $2 \cdot 4 = 2^3$, come afferma il teorema della lezione 12. L’algoritmo di Simon, nel modulo 4, si fonda su questa trasformazione.
+Le stringhe 000 e 110 formano un sottospazio di dimensione uno nello spazio delle stringhe di tre bit. Ogni stringa è ortogonale a 000, mentre l’ortogonalità a 110 impone che la somma modulo due delle prime due cifre sia nulla, ossia che le due cifre coincidano.
+
+Il circuito prepara la sovrapposizione uniforme di 000 e 110 e applica una porta H a ciascun qubit. Le quattro stringhe che si osservano con probabilità 1/4 sono precisamente quelle che soddisfano la condizione di ortogonalità. Il prodotto delle cardinalità dei due sottospazi vale $2 \cdot 4 = 2^3$, in accordo con la formula delle dimensioni della lezione 12. La stessa trasformazione interviene nell’algoritmo di Simon del modulo 4.
 
 ```esempio vista=results
-// Trasforma un sottospazio di stringhe in quello ortogonale.
+// Il circuito prepara la sovrapposizione uniforme delle stringhe del complemento ortogonale.
 
-// Tre qubit rappresentano le tre cifre, da sinistra a destra.
+// Il registro q rappresenta tre cifre binarie, con la più significativa a sinistra.
 qubit[3] q;
-// Porta la prima cifra in una sovrapposizione di 0 e 1.
+// La porta H sovrappone con uguale ampiezza i due valori della prima cifra.
 h q[2];
-// Rende la seconda cifra uguale alla prima: le stringhe presenti sono 000 e 110.
+// La porta CNOT produce la sovrapposizione uniforme di 000 e 110.
 cx q[2], q[1];
-// Applica una porta H a ogni cifra, e passa alle stringhe ortogonali.
+// Le tre porte H annullano le ampiezze delle stringhe con le prime due cifre diverse.
 h q;
 ```
 ```uscita
