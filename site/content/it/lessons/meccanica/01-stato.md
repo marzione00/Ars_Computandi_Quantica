@@ -1,191 +1,207 @@
 ---
 titolo: Stato e hamiltoniana
-obiettivo: Ricavare dalle equazioni di Hamilton il moto nel piano delle fasi e individuare il ruolo delle parentesi di Poisson nella formulazione della dinamica.
+obiettivo: Ricavare dalle equazioni di Hamilton le traiettorie nel piano delle fasi e usare le parentesi di Poisson per individuare le grandezze che si conservano.
 simbolo: moto
 fonti: S.-D. Poisson, Mémoire sur la variation des constantes arbitraires dans les questions de mécanique, 1809 | W. R. Hamilton, On a General Method in Dynamics, 1834 | W. R. Hamilton, Second Essay on a General Method in Dynamics, 1835 | J. Liouville, Sur la théorie de la variation des constantes arbitraires, 1838 | P. A. M. Dirac, The Fundamental Equations of Quantum Mechanics, 1925 | L. Verlet, Computer “Experiments” on Classical Fluids, 1967 | E. Fredkin, T. Toffoli, Conservative Logic, 1982 | E. Hairer, C. Lubich, G. Wanner, Geometric Numerical Integration Illustrated by the Störmer–Verlet Method, 2003 | D. D. Nolte, The Tangled Tale of Phase Space, 2010 | Halliday, Resnick, Walker, §§8.3, 15.1–15.4 | Zee, §III.3
 ---
-Fra il 1834 e il 1835 William Rowan Hamilton mostrò come ricavare da un’unica funzione le equazioni del moto per la posizione e la quantità di moto, le due variabili che nella prima lezione storica definiscono lo stato di una particella. La formulazione hamiltoniana della meccanica classica permette di riconoscere l’origine di due elementi della teoria quantistica. Nell’equazione di Schrödinger alla funzione di Hamilton corrisponde l’operatore che governa l’evoluzione dello stato. Nella regola di quantizzazione proposta nel 1925 da Paul Dirac compare inoltre la parentesi introdotta nel 1809 da Siméon-Denis Poisson nello studio delle orbite planetarie.
+In un periodo di oscillazione una particella passa due volte per ogni posizione intermedia fra gli estremi, una volta in ciascun verso. Per prevederne il moto a partire da uno di questi passaggi occorre conoscere anche la quantità di moto. Come si è visto nella prima lezione di Origini, la coppia formata dalla posizione e dalla quantità di moto definisce lo stato della particella. Se si riportano le due grandezze sugli assi di un piano, detto *piano delle fasi*, ai due passaggi corrispondono punti distinti della stessa traiettoria.
 
-L’esposizione si limita per lo più a una sola coordinata, caso nel quale lo stato è un punto del piano, il moto è una curva, e tutte le proprietà che interessano si possono disegnare.
+Nei lavori del 1834 e del 1835 William Rowan Hamilton mostrò come ricavare da un’unica funzione le equazioni che determinano l’evoluzione delle due variabili. La formulazione di Hamilton permette di precisare in quale senso l’energia governi il moto, proprietà che in meccanica quantistica si ritrova nell’equazione di Schrödinger. Il confronto fra le due teorie si estende alle leggi di conservazione grazie a un’operazione introdotta nel 1809 da Siméon-Denis Poisson nello studio delle perturbazioni planetarie e ripresa da Paul Dirac nel 1925.
 
-## Dall’energia al moto {#energia}
+## Equazioni di Hamilton e conservazione dell’energia {#energia}
 
-Una particella di massa $m$ si muove lungo una retta sotto l’azione di una forza che dipende dalla sola posizione. Una forza di questo tipo si può sempre scrivere come l’opposto della derivata di una funzione $V(x)$, l’**energia potenziale**. Posto $p = m\,dx/dt$, la legge di Newton equivale alle due equazioni del primo ordine
+Per una particella di massa $m$ che si muove lungo una retta, una forza continua che dipenda dalla sola posizione si può esprimere come l’opposto della derivata di una funzione $V(x)$, detta **energia potenziale**. Introducendo la quantità di moto $p = m\,dx/dt$, si può scrivere la legge di Newton come un sistema di due equazioni del primo ordine,
 
 $$\frac{dx}{dt} = \frac{p}{m}, \quad \frac{dp}{dt} = -\frac{dV}{dx}.$$
 
-Si consideri ora l’energia totale, espressa mediante la posizione e la quantità di moto,
+I secondi membri si ricavano entrambi dall’energia totale, che in funzione delle due coordinate del piano delle fasi si scrive
 
 $$H(x, p) = \frac{p^2}{2m} + V(x).$$
 
-La sua derivata rispetto a $p$ è $p/m$, e quella rispetto a $x$ è $dV/dx$. La (1) si riscrive perciò nella forma
+Derivando l’energia rispetto a $p$ si ottiene la velocità $p/m$, mentre la derivata rispetto a $x$ è $dV/dx$, l’opposto della forza. Le equazioni (1) assumono quindi la forma
 
 $$\frac{dx}{dt} = \frac{\partial H}{\partial p}, \quad \frac{dp}{dt} = -\frac{\partial H}{\partial x},$$
 
-che vale anche quando $H$ è una funzione più complicata della (2), come accade per una particella in un campo magnetico o per coordinate diverse da quelle cartesiane. La funzione $H$, che si chiama **hamiltoniana**, riassume l’intera legge del moto, e assegnarla equivale a specificare il sistema.
+dove $H$ prende il nome di **hamiltoniana**. Le equazioni (3), dette *equazioni di Hamilton*, valgono anche in coordinate generalizzate, purché a ciascuna coordinata si associ il suo momento coniugato. La forma di $H$ dipende allora dalle coordinate scelte e dalle interazioni presenti. In un campo magnetico, per esempio, il momento canonico può differire dal prodotto della massa per la velocità.
 
-Ne segue immediatamente la conservazione dell’energia, perché lungo il moto la derivata di $H$ rispetto al tempo è
+Se l’hamiltoniana $H$ non dipende esplicitamente dal tempo, per calcolarne la derivata lungo una traiettoria basta tener conto di come variano la posizione e la quantità di moto. Sostituendo le (3) si ottiene
 
 $$\frac{dH}{dt} = \frac{\partial H}{\partial x}\frac{dx}{dt} + \frac{\partial H}{\partial p}\frac{dp}{dt} = \frac{\partial H}{\partial x}\frac{\partial H}{\partial p} - \frac{\partial H}{\partial p}\frac{\partial H}{\partial x} = 0.$$
 
-I due termini si annullano per effetto del segno negativo nella seconda equazione. Il punto che rappresenta lo stato resta quindi sulla linea del piano lungo la quale $H$ ha il valore iniziale, e la geometria delle linee di livello determina la forma dei moti possibili prima che si risolva alcuna equazione differenziale.
+I contributi delle due variabili si compensano per il segno meno nella seconda delle (3). Nel caso della (2) ciò esprime la conservazione dell’energia. La traiettoria appartiene dunque alla curva di livello di $H$ che passa per il punto iniziale. Dall’esame di queste curve si possono già individuare le regioni accessibili alla particella, prima di calcolare la sua posizione in funzione del tempo.
 
-## Traiettorie nel piano delle fasi {#piano}
+## Traiettorie in un potenziale a due minimi {#piano}
 
-Si prenda come esempio un’energia potenziale con due minimi separati da un rilievo,
+Si consideri il potenziale
 
 $$V(x) = \frac{x^4}{4} - \frac{x^2}{2},$$
 
-in unità nelle quali la massa vale 1. I minimi si trovano in $x = \pm 1$, dove $V = -1/4$, e il massimo intermedio nell’origine, dove $V = 0$. A ogni valore $E$ dell’energia corrisponde la quantità di moto $p = \pm\sqrt{2(E - V(x))}$, che esiste soltanto dove $V(x) \leq E$. Nei punti in cui $V(x) = E$ la particella si arresta e torna indietro.
+in unità tali che la massa valga uno. I due minimi si trovano in $x = \pm 1$, dove $V = -1/4$, e sono separati da un massimo locale nell’origine, dove $V = 0$. Fissata l’energia $E$, dalla (2) si ricavano i due rami $p = \pm\sqrt{2(E - V(x))}$ della curva di livello, definiti nelle regioni in cui $V(x) \leq E$. Nei punti in cui $V(x) = E$ la velocità si annulla. Se in uno di questi punti la forza è diversa da zero, la particella inverte il moto.
 
-Per $E$ negativo la condizione è soddisfatta in due intervalli distinti, e la linea di livello è composta di due curve chiuse. La particella rimane indefinitamente nella metà in cui si trova, poiché per passare nell’altra dovrebbe attraversare una regione nella quale la sua energia cinetica sarebbe negativa. Per $E$ positivo la curva è una sola e abbraccia entrambi i minimi, sicché il valore $E = 0$ separa i due comportamenti.
+Per $E$ compresa fra −1/4 e zero, estremi esclusi, le posizioni accessibili formano due intervalli disgiunti, a ciascuno dei quali corrisponde una curva chiusa nel piano delle fasi. La particella oscilla intorno a uno dei minimi e rimane nella buca di partenza. All’energia minima le due curve si riducono a due punti di equilibrio stabile.
+
+Per $E$ positiva la traiettoria è un’unica curva chiusa e la particella attraversa entrambe le buche. La curva di livello $E = 0$, detta *separatrice*, passa per il punto di equilibrio instabile nell’origine. Su questa curva, in prossimità dell’origine, il modulo della velocità è proporzionale, al primo ordine, alla distanza dall’equilibrio. Il tempo necessario a raggiungerlo diverge quindi come l’integrale del reciproco della distanza.
 
 ```figura nome=paesaggio
-La sfera nel potenziale a due minimi e il cubo nel piano delle fasi rappresentano lo stesso stato del sistema.
+La sfera indica la posizione della particella sul grafico del potenziale. Nel piano delle fasi il cubo indica anche la quantità di moto, che cambia segno a ogni inversione. Le due orbite interne corrispondono alla stessa energia, mentre l’orbita esterna rappresenta un moto al di sopra della barriera.
 ```
 
-La meccanica classica prevede dunque una separazione completa fra le due metà, che la teoria quantistica contraddice: la lezione 7 mostrerà che una particella con energia inferiore al rilievo passa da una parte all’altra, fenomeno impiegato nelle macchine con circuiti superconduttori o punti quantici.
+Nella lezione 7 si riprenderà il problema delle due buche in meccanica quantistica. Anche quando le energie in gioco sono inferiori all’altezza della barriera, uno stato inizialmente localizzato in una buca può evolvere fino a concentrarsi nell’altra per effetto tunnel. Questo fenomeno interviene nel funzionamento di dispositivi a punti quantici e di circuiti superconduttori.
 
-## L’oscillatore in una sola variabile {#oscillatore}
+## Rappresentazione complessa dell’oscillatore armonico {#oscillatore}
 
-Vicino a un minimo ogni energia potenziale regolare è approssimata da una parabola, e il moto da quello di un **oscillatore armonico**, con hamiltoniana
+In prossimità di un minimo in cui la derivata seconda del potenziale è positiva, il primo termine variabile dello sviluppo di Taylor è quadratico nello spostamento dall’equilibrio. Scegliendo il minimo come origine delle posizioni e ponendo uguale a zero il potenziale in quel punto, si ottiene nell’approssimazione quadratica l’hamiltoniana di un **oscillatore armonico**,
 
 $$H = \frac{p^2}{2m} + \frac{m\omega^2x^2}{2}.$$
 
-Le linee di livello sono ellissi. Scegliendo opportunamente le unità sui due assi esse diventano circonferenze, e conviene riunire le due variabili in un numero complesso:
+A ogni energia positiva corrisponde un’ellisse nel piano delle fasi. Si possono scegliere le scale sugli assi in modo che le ellissi diventino circonferenze, assumendo come coordinate la parte reale e la parte immaginaria del numero complesso
 
 $$a = \sqrt{\frac{m\omega}{2}}\,x + \frac{i}{\sqrt{2m\omega}}\,p.$$
 
-Dalla (3) si ottiene la legge del moto di $a$, che è una sola equazione, e l’energia assume una forma particolarmente semplice:
+Derivando la (7) rispetto al tempo e sostituendo le equazioni di Hamilton per l’oscillatore si ottiene un’equazione lineare per $a$. Integrando e confrontando il modulo al quadrato della (7) con l’energia nella (6) si trovano le relazioni
 
 $$\frac{da}{dt} = -i\omega a, \quad a(t) = a(0)\,e^{-i\omega t}, \quad H = \omega\,|a|^2.$$
 
-Lo stato percorre una circonferenza in verso orario con velocità angolare $\omega$, qualunque sia l’ampiezza. La posizione è proporzionale alla parte reale di $a$, la quantità di moto alla parte immaginaria, e l’energia al quadrato del raggio.
+Per qualunque ampiezza diversa da zero il punto rappresentativo ruota in senso orario con velocità angolare di modulo $\omega$. Le proiezioni di $a$ sui due assi danno, a meno dei fattori di scala della (7), la posizione e la quantità di moto. Il quadrato del raggio è proporzionale all’energia.
 
 ```figura nome=rotore
-La variabile complessa della (7) descrive due oscillatori di uguale pulsazione e di ampiezze diverse mediante circonferenze di raggio diverso.
+I raggi delle due circonferenze sono proporzionali alle ampiezze delle oscillazioni. Poiché i due oscillatori hanno la stessa pulsazione, i vettori descrivono angoli uguali in intervalli di tempo uguali.
 ```
 
-Fra tutte le forme delle equazioni classiche la (8) è la più vicina a quelle quantistiche: il fattore $e^{-i\omega t}$ è lo stesso che accompagna uno stato di energia definita, e un’equazione del primo ordine nel tempo con coefficiente immaginario ha la forma dell’equazione di Schrödinger. Nella lezione 8 la variabile $a$ diventerà l’operatore che sottrae un quanto di energia, e $|a|^2$, a meno di una costante, il numero dei quanti.
+Il fattore $e^{-i\omega t}$ della (8) descrive anche l’evoluzione della fase relativa fra due livelli consecutivi dell’oscillatore quantistico. La differenza fra le energie dei due livelli, divisa per la costante di Planck ridotta, è infatti la pulsazione dell’oscillatore. Nella lezione 8 si costruirà a partire da $a$, con un opportuno cambiamento di scala, l’operatore di annichilazione che abbassa di un quanto l’energia di uno stato eccitato. Al modulo quadrato $|a|^2$ corrisponderà, nella stessa scala, il prodotto dell’operatore aggiunto per quello di annichilazione, detto *operatore numero*.
 
-## Le parentesi di Poisson {#parentesi}
+## Parentesi di Poisson e costanti del moto {#parentesi}
 
-Una grandezza qualsiasi è una funzione $A(x, p)$ dello stato, e varia nel tempo perché lo stato si muove. Ripetendo per $A$ il calcolo svolto per l’energia si trova
+Se una grandezza $A(x, p)$ dipende dal tempo soltanto attraverso la posizione e la quantità di moto, la sua variazione lungo una traiettoria si calcola con la stessa regola usata nella (4). Per $A$ si ottiene
 
 $$\frac{dA}{dt} = \frac{\partial A}{\partial x}\frac{\partial H}{\partial p} - \frac{\partial A}{\partial p}\frac{\partial H}{\partial x} = \{A, H\},$$
 
-dove, per due funzioni qualsiasi, si è posto
+dove per due funzioni differenziabili sul piano delle fasi si è definita la **parentesi di Poisson**
 
 $$\{A, B\} = \frac{\partial A}{\partial x}\frac{\partial B}{\partial p} - \frac{\partial A}{\partial p}\frac{\partial B}{\partial x}.$$
 
-L’espressione, che si chiama **parentesi di Poisson**, è lineare in ciascun fattore, cambia segno scambiandoli, e soddisfa la regola della derivata di un prodotto, $\{A, BC\} = \{A, B\}C + B\{A, C\}$. Dalla definizione segue inoltre
+La parentesi è lineare in ciascuno dei due argomenti, cambia segno quando li si scambia e soddisfa la regola di derivazione del prodotto, $\{A, BC\} = \{A, B\}C + B\{A, C\}$. Applicando la (10) alle due coordinate del piano delle fasi si ottiene la relazione fondamentale
 
 $$\{x, p\} = 1.$$
 
-Le equazioni (3) sono i casi particolari della (9) in cui $A$ è la posizione oppure la quantità di moto. Una grandezza si conserva se la sua parentesi con $H$ è nulla, e poiché $\{A, H\} = -\{H, A\}$ la relazione è simmetrica: se $A$ si conserva quando il moto è generato da $H$, allora $H$ rimane invariata nella trasformazione generata da $A$. Prendendo per $A$ la quantità di moto, che genera le traslazioni, si ha un caso del legame fra simmetrie e leggi di conservazione stabilito in generale da Emmy Noether nel 1918.
+Scegliendo come $A$ la posizione o la quantità di moto si ritrovano nella (9) le due equazioni di Hamilton. Più in generale, una grandezza priva di dipendenza esplicita dal tempo si conserva lungo ogni traiettoria se la sua parentesi con $H$ è identicamente nulla.
 
-Le proprietà algebriche delle parentesi permettono di calcolarle senza ricorrere alle derivate: con le sole regole enunciate e con la (11) si trova, per esempio, $\{x, p^2\} = 2p$, e quindi $\{x, H\} = p/m$ per la (2). In meccanica quantistica la posizione e la quantità di moto cessano di essere funzioni e diventano operatori, per i quali l’ordine dei fattori è rilevante. La differenza $AB - BA$ soddisfa le stesse regole algebriche, e la proposta di Dirac consiste nel porla uguale a $i\hbar$ volte l’operatore che corrisponde alla parentesi. La (11) diventa così $xp - px = i\hbar$, la relazione dalla quale discende l’indeterminazione.
+L’antisimmetria $\{A, H\} = -\{H, A\}$ permette di interpretare questa condizione in termini di simmetria. Se $A$ è costante nel moto generato da $H$, anche $H$ è invariante lungo la trasformazione generata da $A$. Quando si sceglie come generatore $A$ la quantità di moto, dalla (11) segue che la posizione aumenta quanto il parametro della trasformazione e la quantità di moto resta costante. Si ottiene così una traslazione. L’invarianza dell’hamiltoniana per traslazioni implica la conservazione della quantità di moto, un caso del teorema di Emmy Noether del 1918.
 
-## La conservazione delle aree {#area}
+Per applicare la (9) si possono spesso evitare le derivate esplicite. Dalla regola del prodotto e dalla (11) segue $\{x, p^2\} = 2p$ e, poiché la parentesi della posizione con una funzione della sola posizione si annulla, dalla (2) si ricava $\{x, H\} = p/m$.
 
-Le equazioni di Hamilton possiedono una proprietà che le distingue dalle altre equazioni del primo ordine. Si consideri, in luogo di un solo stato, una regione del piano delle fasi, e la si lasci trasportare dal moto come una macchia in un fluido. La velocità del fluido nel punto $(x, p)$ ha per componenti $\partial H/\partial p$ e $-\partial H/\partial x$, e la sua divergenza, che misura l’espansione per unità di area e di tempo, è
+In meccanica quantistica alla posizione e alla quantità di moto si associano operatori. Il loro commutatore $AB - BA$ è bilineare, antisimmetrico e soddisfa anch’esso la regola del prodotto. Dirac propose di associare al commutatore $i\hbar$ volte l’operatore corrispondente alla parentesi classica. Per le variabili canoniche la (11) dà così $xp - px = i\hbar$, da cui discende la relazione di indeterminazione. L’estensione di questa corrispondenza a funzioni arbitrarie delle due variabili incontra difficoltà dovute all’ordine dei fattori.
+
+## Teorema di Liouville nel piano delle fasi {#area}
+
+Quando i dati iniziali sono noti soltanto entro certi limiti, una regione del piano delle fasi rappresenta l’insieme degli stati compatibili con le misure. Per seguire l’evoluzione di questa regione si considera il campo di velocità che le equazioni di Hamilton assegnano ai suoi punti. In $(x, p)$ le componenti del campo sono $\partial H/\partial p$ e $-\partial H/\partial x$. La variazione relativa di un elemento di area per unità di tempo è data dalla divergenza del campo,
 
 $$\frac{\partial}{\partial x}\frac{\partial H}{\partial p} - \frac{\partial}{\partial p}\frac{\partial H}{\partial x} = 0,$$
 
-perché l’ordine delle due derivate si può scambiare. L’area della regione resta dunque costante, per quanto la forma si deformi.
+poiché le derivate seconde miste coincidono se sono continue. Integrando sull’intera regione si conclude che il moto ne conserva l’area anche quando ne modifica la forma.
 
 ```figura nome=area
-Per seguire l’evoluzione di un insieme di stati del pendolo si calcola a ogni istante l’area delimitata dal suo contorno nel piano delle fasi.
+Nel piano delle fasi di un pendolo l’ascissa è l’angolo e l’ordinata il momento coniugato. Le oscillazioni di ampiezza maggiore hanno periodo più lungo, per cui la regione inizialmente ellittica si allunga e si incurva. I valori riportati nella figura si ottengono calcolando l’area racchiusa dal contorno in istanti successivi.
 ```
 
-Il teorema porta il nome di Joseph Liouville, il quale nel 1838 dimostrò una proprietà generale di certi sistemi di equazioni differenziali senza menzionare la meccanica; David Nolte ha ricostruito il percorso tortuoso attraverso il quale l’attribuzione si impose. Il risultato si può interpretare in termini di informazione, poiché due insiemi di stati disgiunti restano disgiunti e conservano la propria area, sicché la conoscenza imperfetta dello stato iniziale, misurata dall’area entro la quale esso è compreso, né aumenta né diminuisce. Il corrispettivo quantistico è l’unitarietà dell’evoluzione, che conserva i prodotti scalari e quindi la distinguibilità degli stati.
+In un sistema a più gradi di libertà si conserva analogamente il volume nello spazio delle fasi. Il risultato è noto come *teorema di Liouville*. Come ha ricostruito David Nolte, nel 1838 Joseph Liouville dimostrò una proprietà generale dei sistemi di equazioni differenziali da cui discende questo risultato, senza discuterne le applicazioni alla meccanica.
 
-## Il ruolo dell’hamiltoniana nella quantizzazione {#passaggio}
+L’unicità delle soluzioni, anche a ritroso nel tempo, garantisce che due regioni inizialmente disgiunte restino tali. Il teorema di Liouville aggiunge che ciascuna conserva il proprio volume. L’incertezza sulla sola posizione può quindi aumentare anche quando il volume degli stati compatibili con i dati iniziali rimane costante. Nei sistemi quantistici isolati l’evoluzione unitaria conserva i prodotti scalari e, con essi, la possibilità di distinguere gli stati mediante una misura.
 
-Nel passaggio alla meccanica quantistica si conservano l’hamiltoniana come generatrice del moto, la forma delle leggi algebriche e il carattere reversibile dell’evoluzione, mentre viene abbandonato il punto del piano delle fasi, cioè l’idea che posizione e quantità di moto abbiano insieme valori determinati. L’area assume un significato nuovo, poiché nessuno stato quantistico può essere concentrato in una regione molto più piccola di $\hbar$, e il numero degli stati distinguibili contenuti in una regione di area $\mathcal{A}$ è circa $\mathcal{A}/2\pi\hbar$. Il primo esercizio ricava dalla stessa area il periodo del moto, e mostra perché questa regola renda conto delle frequenze emesse dagli atomi.
+## Area nel piano delle fasi e quantizzazione semiclassica {#passaggio}
 
-## Reversibilità delle trasformazioni e costo della cancellazione {#classico}
+In meccanica quantistica l’hamiltoniana genera ancora l’evoluzione temporale. La descrizione dello stato richiede però di abbandonare la rappresentazione mediante un punto del piano delle fasi, poiché il prodotto delle deviazioni standard della posizione e della quantità di moto è almeno pari alla metà di $\hbar$.
 
-Un calcolatore che realizzi una porta AND manda quattro ingressi in due uscite, e fa quindi coincidere stati distinti, cosa che un sistema hamiltoniano isolato non può fare. La contraddizione apparente si risolve ampliando il sistema, dato che gli stati in eccesso vengono distribuiti sulle molecole dell’ambiente sotto forma di calore. Edward Fredkin e Tommaso Toffoli mostrarono nel 1982 che l’ampliamento può essere controllato: ogni funzione si calcola con porte reversibili, che conservano gli ingressi in uscite supplementari, e un insieme di sfere elastiche che si urtino fra pareti opportune è un sistema hamiltoniano in grado di eseguirle. Il modello è puramente teorico, perché ogni imprecisione nella posizione delle sfere si amplifica negli urti. Le stesse porte sono quelle di cui il modulo 3 si servirà per scrivere una funzione classica come circuito quantistico.
+L’area conserva un ruolo nel conteggio dei livelli di energia. Per un sistema con un solo grado di libertà si consideri la regione di area $\mathcal{A}$ in cui l’energia è inferiore a un valore assegnato. Se la regione è limitata e contiene molte unità di area pari alla costante di Planck, l’approssimazione semiclassica stima in $\mathcal{A}/2\pi\hbar$ il numero dei livelli al di sotto di quell’energia. Il primo problema mette in relazione la variazione dell’area con il periodo del moto e ne deduce una stima della frequenza della radiazione emessa in una transizione fra livelli consecutivi.
 
-Dalla conservazione delle aree dipende anche la qualità delle simulazioni numeriche. Un programma avanza a passi finiti, e ogni passo è una trasformazione approssimata del piano: se essa dilata le aree, anche di pochissimo, l’energia di un oscillatore cresce esponenzialmente con il numero dei passi, mentre, se le conserva esattamente, l’energia oscilla intorno al valore corretto per tempi lunghissimi. I metodi del secondo tipo si dicono **simplettici**. Il più diffuso è legato ai nomi di Carl Størmer, che lo usò nel 1907 per il moto di particelle cariche nel campo magnetico terrestre, e di Loup Verlet, che lo applicò nel 1967 ai fluidi; il secondo esercizio ne esamina la versione più semplice. Una considerazione analoga guida la simulazione quantistica, nella quale ogni passo approssimato è realizzato da porte, ed è perciò esattamente unitario.
+## Reversibilità del calcolo e integrazione numerica del moto {#classico}
 
-## Problema: Relazione fra periodo e area nel piano delle fasi {#periodo}
+La porta logica AND restituisce zero per tre diverse coppie di bit, che non si possono quindi distinguere conoscendo il solo risultato. In una realizzazione fisica reversibile la distinzione fra i tre casi deve quindi conservarsi in altri gradi di libertà del dispositivo o dell’ambiente. Per esempio, la porta di Toffoli con il terzo bit inizialmente a zero vi scrive il risultato della AND lasciando invariati i due ingressi. Il modulo 0 discute la dissipazione associata alla cancellazione dei dati ausiliari.
 
-Per un moto chiuso di energia $E$ sia $\mathcal{A}(E)$ l’area racchiusa dalla traiettoria nel piano delle fasi. Si dimostri che il periodo è $T = d\mathcal{A}/dE$. Si applichi il risultato all’oscillatore armonico e a una palla che rimbalza senza perdite sul pavimento. Se ne deducano le conseguenze per le energie ammesse quando l’area assume soltanto i valori $nh$, con $n$ intero.
+Nel 1982 Edward Fredkin e Tommaso Toffoli descrissero un modello di calcolo in cui sfere ideali, mediante urti elastici e riflessioni su pareti fisse, eseguono operazioni logiche reversibili. Invertendo le velocità di tutte le sfere in uscita si ripercorrono le traiettorie fino alla configurazione di ingresso. Nel modello gli urti devono avvenire in posizioni e istanti prestabiliti, condizione difficile da realizzare se le traiettorie iniziali sono imprecise. Il modulo 3 riprende la costruzione di circuiti reversibili per valutare funzioni classiche su registri quantistici.
+
+La scelta delle proprietà del moto da conservare interviene anche nell’integrazione numerica delle equazioni di Hamilton. Ogni passo del calcolo sostituisce all’evoluzione esatta una trasformazione approssimata. Per un sistema con un solo grado di libertà, un metodo è **simplettico** se la trasformazione conserva l’area orientata nel piano delle fasi. Il secondo problema confronta il metodo di Eulero esplicito, che a ogni passo dilata le orbite dell’oscillatore armonico, con una variante simplettica per la quale, a passi sufficientemente piccoli, l’errore sull’energia rimane limitato.
+
+Componendo in ordine opportuno due varianti del metodo di Eulero simplettico, ciascuna su mezzo passo, si ottiene il metodo di Størmer–Verlet. Carl Størmer lo impiegò nel 1907 per studiare il moto di particelle cariche nel campo magnetico terrestre e Loup Verlet nel 1967 per simulare un fluido. Nella simulazione di un sistema quantistico isolato, l’impiego di porte unitarie assicura che il circuito conservi i prodotti scalari, indipendentemente dalla precisione con cui approssima l’evoluzione desiderata.
+
+## Problema: Periodo di un’orbita e quantizzazione dell’area {#periodo}
+
+Per un moto periodico di energia $E$ si indichi con $\mathcal{A}(E)$ l’area racchiusa dall’orbita nel piano delle fasi. Si dimostri la relazione $T = d\mathcal{A}/dE$ e la si applichi all’oscillatore armonico e a una palla che rimbalza elasticamente sul pavimento. Assumendo che le sole aree ammesse siano i multipli $nh$ della costante di Planck, con $n$ intero, si ricavi la frequenza delle transizioni fra livelli consecutivi nel limite dei grandi numeri quantici.
 
 ```svolgimento
-L’area è l’integrale di $p$ lungo la traiettoria, percorsa nei due versi:
+Su un’orbita della (2) le quantità di moto corrispondenti a una stessa posizione hanno uguale modulo e segno opposto. L’area fra i due rami si ottiene quindi integrando il doppio del valore positivo di $p$ fra i punti di inversione,
 
 $$\mathcal{A}(E) = 2\int_{x_1}^{x_2} \sqrt{2m(E - V(x))}\,dx,$$
 
-dove $x_1$ e $x_2$ sono i punti di arresto. Derivando rispetto a $E$, i termini che provengono dagli estremi si annullano perché in essi $p = 0$, e resta
+dove $x_1$ e $x_2$ delimitano l’intervallo percorso. Nel derivare rispetto a $E$, i contributi dovuti alla variazione degli estremi si annullano perché $p = 0$ in entrambi i punti di inversione regolari. Per un’orbita di periodo finito resta
 
 $$\frac{d\mathcal{A}}{dE} = 2\int_{x_1}^{x_2} \frac{m}{p}\,dx = 2\int_{x_1}^{x_2} \frac{dx}{v} = T,$$
 
-giacché $dx/v$ è il tempo impiegato a percorrere $dx$ e il fattore 2 tiene conto del ritorno.
+poiché $dx/v$ è il tempo necessario a percorrere il tratto $dx$ sul ramo di andata e il ritorno richiede lo stesso tempo.
 
-Per l’oscillatore la traiettoria è un’ellisse con semiassi $\sqrt{2E/m\omega^2}$ e $\sqrt{2mE}$, di area
+Annullando a turno la quantità di moto e la posizione nella (6) si trovano i semiassi $\sqrt{2E/m\omega^2}$ e $\sqrt{2mE}$ dell’ellisse descritta dall’oscillatore armonico. Il loro prodotto, moltiplicato per π, dà l’area
 
 $$\mathcal{A} = \pi\sqrt{\frac{2E}{m\omega^2}}\,\sqrt{2mE} = \frac{2\pi E}{\omega},$$
 
-e la derivata è $2\pi/\omega$, indipendente dall’energia.
+la cui derivata rispetto all’energia restituisce il periodo $2\pi/\omega$, indipendente dall’ampiezza.
 
-Per la palla $V = mgx$ con $x \geq 0$, e l’altezza massima è $\ell = E/mg$. Si ottiene
+Misurando l’altezza dal pavimento, per la palla si ha $V = mgx$ con $x \geq 0$. Il punto di inversione superiore si trova all’altezza $\ell = E/mg$. All’urto con il pavimento la quantità di moto cambia segno senza annullarsi, ma l’estremo inferiore dell’integrale è fisso e non contribuisce alla derivata. Si ricavano così
 
 $$\mathcal{A} = 2\int_0^{\ell}\sqrt{2m(E - mgx)}\,dx = \frac{4\sqrt{2m}}{3mg}\,E^{3/2}, \quad T = \frac{2\sqrt{2mE}}{mg} = 2\sqrt{\frac{2\ell}{g}},$$
 
-cioè il doppio del tempo di caduta dall’altezza $\ell$, come deve essere.
+in accordo con il fatto che fra due urti successivi trascorre il doppio del tempo di caduta dall’altezza $\ell$.
 
-Se le aree permesse sono i multipli di $h$, la differenza di energia fra due livelli consecutivi è, per $n$ grande, $\Delta E \approx h/(d\mathcal{A}/dE) = h/T$. La radiazione emessa nel passaggio, di frequenza $\Delta E/h$, ha allora la frequenza $1/T$ del moto classico. La condizione sulle aree fu usata da Niels Bohr e Arnold Sommerfeld prima della meccanica quantistica; per l’oscillatore dà $E = n\hbar\omega$, che differisce dal risultato corretto soltanto per la costante $\hbar\omega/2$.
+Se fra due livelli consecutivi l’area aumenta di $h$ e il periodo varia poco nell’intervallo corrispondente, come avviene nei due esempi per $n$ grande, dalla (14) si ricava $\Delta E \approx h/(d\mathcal{A}/dE) = h/T$. La radiazione emessa nella transizione al livello inferiore ha quindi frequenza $\Delta E/h$, prossima alla frequenza $1/T$ del moto classico.
+
+Per l’oscillatore la dipendenza dell’area dall’energia è lineare e la regola di quantizzazione di Bohr e Sommerfeld dà esattamente $E = n\hbar\omega$. Come si vedrà nella lezione 8, i livelli quantistici sono tutti più alti di $\hbar\omega/2$, per cui la differenza di energia fra livelli consecutivi rimane la stessa.
 ```
 
-## Problema: Confronto fra due metodi di integrazione numerica {#programmi}
+## Problema: Energia dell’oscillatore nei metodi di Eulero esplicito e simplettico {#programmi}
 
-In unità nelle quali $m = \omega = 1$, un programma avanza di un passo $h$ calcolando $x' = x + hp$ e $p' = p - hx$. Un secondo programma calcola prima $p' = p - hx$ e poi $x' = x + hp'$, usando il valore già aggiornato. Si confronti il comportamento dell’energia nei due casi, con $h = 0{,}1$ e mille passi.
+Si scelgano le unità in modo che $m = \omega = 1$. Per un passo temporale $h$ il metodo di Eulero esplicito calcola $x' = x + hp$ e $p' = p - hx$ a partire dai dati iniziali del passo. Il metodo di Eulero simplettico calcola prima $p' = p - hx$ e poi $x' = x + hp'$. Si determini come varia l’energia dell’oscillatore nei due metodi dopo mille passi di ampiezza $h = 0{,}1$.
 
 ```svolgimento
-Nel primo programma si ha
+Nelle unità scelte, il doppio dell’energia è la somma dei quadrati della posizione e della quantità di moto. Per il metodo esplicito si ottiene
 
 $$x'^2 + p'^2 = (x + hp)^2 + (p - hx)^2 = (1 + h^2)(x^2 + p^2).$$
 
-L’energia viene moltiplicata a ogni passo per $1 + h^2 = 1{,}01$, e dopo mille passi per $1{,}01^{1000} \approx 21\,000$. La matrice del passo ha determinante $1 + h^2$, e le aree aumentano nella stessa proporzione, sicché una riduzione di $h$ rallenta la crescita senza eliminarla.
+Il rapporto fra l’energia alla fine e all’inizio di un passo è $1 + h^2 = 1{,}01$. Dopo mille passi l’energia è quindi $1{,}01^{1000} \approx 21\,000$ volte quella iniziale. Il determinante della matrice che descrive un passo vale anch’esso $1 + h^2$, per cui l’area racchiusa da un’orbita iniziale cresce nella stessa proporzione. Riducendo $h$ si rallenta la crescita, che rimane esponenziale nel numero di passi per ogni passo fissato e positivo.
 
-Il secondo programma applica la matrice
+Nel metodo simplettico la posizione finale dipende dalla quantità di moto già aggiornata. Sostituendo la prima istruzione nella seconda si ottiene la trasformazione
 
 $$\pmatrix{x' \\ p'} = \pmatrix{1 - h^2 & h \\ -h & 1}\pmatrix{x \\ p},$$
 
-il cui determinante è $(1 - h^2) + h^2 = 1$: le aree si conservano. L’energia non si conserva esattamente, e tuttavia esiste una grandezza vicina a essa che resta invariata. Si ponga
+il cui determinante vale $(1 - h^2) + h^2 = 1$. La conservazione delle aree, da sola, non basta a stabilire come vari l’energia. Per stimarne l’errore si consideri la forma quadratica
 
 $$Q(x, p) = x^2 + p^2 - hxp.$$
 
-Sostituendo $p = p' + hx$ si trova $Q(x, p) = x^2 + p'^2 + hxp'$, e sostituendo $x' = x + hp'$ si trova $Q(x', p') = x^2 + p'^2 + hxp'$. I due valori coincidono.
+Sostituendo $p = p' + hx$ nella (19) si ricava $Q(x, p) = x^2 + p'^2 + hxp'$. D’altra parte, sostituendo $x' = x + hp'$ nella stessa forma quadratica calcolata alla fine del passo si trova $Q(x', p') = x^2 + p'^2 + hxp'$. Il metodo conserva dunque esattamente questa forma quadratica.
 
-Poiché $|xp| \leq (x^2 + p^2)/2$, la somma $x^2 + p^2$ è sempre compresa fra $Q/(1 + h/2)$ e $Q/(1 - h/2)$, e l’energia oscilla entro circa il 5% di un valore medio, dopo mille passi come dopo un miliardo. I due programmi eseguono lo stesso numero di operazioni, e differiscono soltanto nell’ordine delle due istruzioni.
+Dalla disuguaglianza $|xp| \leq (x^2 + p^2)/2$ segue che, per passi positivi minori di due, la somma $x^2 + p^2$ rimane compresa fra $Q/(1 + h/2)$ e $Q/(1 - h/2)$. Con il passo assegnato, l’energia si discosta dalla metà del valore invariante al massimo del 5,27%. In aritmetica esatta la stima vale per qualunque numero di passi. I due metodi richiedono lo stesso numero di operazioni e differiscono soltanto per il valore della quantità di moto usato per aggiornare la posizione.
 ```
 
-## Problema: Il momento angolare {#momento}
+## Problema: Parentesi di Poisson e precessione del momento angolare {#momento}
 
-Per una particella nello spazio il momento angolare ha componenti $L_x = yp_z - zp_y$, $L_y = zp_x - xp_z$ e $L_z = xp_y - yp_x$, e la parentesi di Poisson è la somma dei termini relativi alle tre coordinate. Si calcoli $\{L_x, L_y\}$, e si studi il moto delle tre componenti quando $H = \Omega L_z$.
+Per una particella nello spazio le componenti del momento angolare sono $L_x = yp_z - zp_y$, $L_y = zp_x - xp_z$ e $L_z = xp_y - yp_x$. Nella (10) si sommino i contributi delle tre coppie di variabili canoniche. Si calcoli $\{L_x, L_y\}$ e si determini l’evoluzione del momento angolare quando l’hamiltoniana è $H = \Omega L_z$, con coefficiente costante.
 
 ```svolgimento
-Le sole parentesi fondamentali diverse da zero sono $\{x, p_x\} = \{y, p_y\} = \{z, p_z\} = 1$ e quelle con i fattori scambiati, che valgono $-1$. Sviluppando il prodotto,
+Le uniche parentesi fondamentali non nulle sono $\{x, p_x\} = \{y, p_y\} = \{z, p_z\} = 1$ e quelle che si ottengono invertendo l’ordine degli argomenti, di valore $-1$. Per bilinearità si ha
 
 $$\{L_x, L_y\} = \{yp_z, zp_x\} - \{yp_z, xp_z\} - \{zp_y, zp_x\} + \{zp_y, xp_z\}.$$
 
-Il secondo e il terzo termine non contengono coppie coniugate e sono nulli. Nel primo l’unica coppia è $p_z$ con $z$, nell’ultimo $z$ con $p_z$:
+Il secondo e il terzo termine si annullano perché nessuno dei due contiene una coordinata e il suo momento coniugato. Nel primo termine intervengono $p_z$ e $z$, nell’ultimo $z$ e $p_z$. Dalla regola del prodotto segue
 
 $$\{yp_z, zp_x\} = yp_x\{p_z, z\} = -yp_x, \quad \{zp_y, xp_z\} = xp_y\{z, p_z\} = xp_y.$$
 
-La somma è $xp_y - yp_x = L_z$. Permutando ciclicamente le coordinate si ottengono le altre due relazioni, e nel complesso
+Sommando i due contributi si ottiene $xp_y - yp_x = L_z$. Le permutazioni cicliche delle coordinate forniscono le altre due parentesi, sicché le tre componenti soddisfano le relazioni
 
 $$\{L_x, L_y\} = L_z, \quad \{L_y, L_z\} = L_x, \quad \{L_z, L_x\} = L_y.$$
 
-Se $H = \Omega L_z$, la legge del moto di ogni componente è la parentesi con $H$:
+Per $H = \Omega L_z$, dalla (9) applicata a ciascuna componente e dalla bilinearità della parentesi con $H$ si ottiene
 
 $$\frac{dL_x}{dt} = \Omega\{L_x, L_z\} = -\Omega L_y, \quad \frac{dL_y}{dt} = \Omega\{L_y, L_z\} = \Omega L_x, \quad \frac{dL_z}{dt} = 0.$$
 
-La terza componente è costante e le prime due ruotano con velocità angolare $\Omega$: il vettore descrive un cono intorno all’asse $z$, con lunghezza invariata. È il moto di precessione di un giroscopio, e di un ago magnetico dotato di rotazione propria in un campo.
+La componente lungo il terzo asse rimane costante, mentre la proiezione del momento angolare sul piano perpendicolare ruota con velocità angolare $\Omega$. La lunghezza del vettore si conserva e, se la componente trasversale è diversa da zero, la sua punta descrive una circonferenza intorno all’asse $z$. Si tratta di un moto di *precessione*.
 
-Il calcolo ha usato soltanto l’algebra delle parentesi. Le tre relazioni continueranno a valere, con la sostituzione di Dirac, per lo spin di un elettrone, che non è il prodotto di una posizione per una quantità di moto, e la precessione sarà il moto del vettore di Bloch di un qubit.
+Nel calcolo delle equazioni del moto sono intervenute soltanto le tre parentesi fra le componenti del momento angolare. Le relazioni corrispondenti fra commutatori valgono anche per lo spin dell’elettrone, un momento angolare intrinseco che si distingue da quello orbitale. Nella lezione 10 si vedrà come, in un campo magnetico uniforme e costante, la precessione dello spin si rappresenti mediante il moto del vettore di Bloch.
 ```

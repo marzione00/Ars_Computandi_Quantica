@@ -28,7 +28,7 @@ Le sigle O, A e M indicano rispettivamente le sezioni [Origini](../site/content/
 | 08 | A.4–A.6 | Continuità del discorso fra somme, integrali e sviluppi in serie | Completata |
 | 09 | A.7–A.9 | Ipotesi degli enunciati e passaggi fra basi e rappresentazioni | Completata |
 | 10 | A.10–A.12 ed esempi di Algebra | Cambiamenti di notazione e di dominio nelle operazioni | Parziale |
-| 11 | M.1–M.3 | Significato delle grandezze fisiche e limiti delle analogie fra ottica e meccanica | Da fare |
+| 11 | M.1–M.3 | Significato delle grandezze fisiche e limiti delle analogie fra ottica e meccanica | Completata |
 | 12 | M.4–M.5 | Raccordo fra equazioni, condizioni iniziali e interpretazione fisica | Da fare |
 | 13 | M.6–M.7 | Successione dei casi e riferimenti a intervalli, grafici e condizioni al contorno | Da fare |
 | 14 | M.8–M.10 ed esempi di Meccanica | Rapporto fra casi già svolti, postulati e terminologia dello spin | Da fare |
@@ -186,4 +186,18 @@ In Chromium, a 360 e 1366 pixel di larghezza, si sono eseguiti i sei programmi, 
 
 Sugli schermi più stretti una formula in uno svolgimento di A.11 allargava la pagina. Ora lo scorrimento orizzontale è limitato al capoverso che contiene la formula. La prova del laboratorio su telefono comprende l’apertura degli svolgimenti di questa lezione. Per A.10, A.11 e A.12 si è controllato in entrambe le lingue e alle quattro larghezze che il testo delle risposte rientri nella colonna e che rimanga spazio sufficiente in altezza per le formule.
 
-La tappa 11 comprende [Stato e hamiltoniana](../site/content/it/lessons/meccanica/01-stato.md), [Onde e modi](../site/content/it/lessons/meccanica/02-onde.md) e [Ottica e meccanica](../site/content/it/lessons/meccanica/03-ottica.md).
+### Tappa 11 · Dinamica hamiltoniana, onde e ottica geometrica
+
+La rilettura ha compreso le prime tre lezioni di Meccanica, gli obiettivi, le dieci didascalie, le due tabelle e i nove problemi con i relativi svolgimenti. Sono stati riformulati 29 titoli di sezione su 30.
+
+- In [Stato e hamiltoniana](../site/content/it/lessons/meccanica/01-stato.md) i due passaggi di una particella per la stessa posizione introducono la rappresentazione dello stato nel piano delle fasi. Nel potenziale a due minimi si distinguono i punti di inversione dagli equilibri e si descrive il moto sulla separatrice. Il confronto numerico riguarda le versioni esplicita e simplettica del metodo di Eulero. Si chiarisce come dalla composizione di due passi simplettici si ottenga il metodo di Størmer–Verlet.
+- In [Onde e modi](../site/content/it/lessons/meccanica/02-onde.md) si segue la deformazione di una corda pizzicata sia mediante la soluzione di d’Alembert sia mediante la serie di Fourier. Si confrontano la posizione della presa nella figura e quella nel terzo problema. Per il pacchetto d’onde si precisa quale approssimazione permetta di trattare l’inviluppo come un profilo che trasla senza deformarsi.
+- In [Ottica e meccanica](../site/content/it/lessons/meccanica/03-ottica.md) si distinguono la stazionarietà del cammino ottico e il minimo del tempo di percorrenza nell’esempio della rifrazione. Il confronto fra la funzione caratteristica di Hamilton e la fase dell’onda chiarisce il ruolo delle relazioni di de Broglie. Nell’ultimo problema il raggio della prima zona di Fresnel fornisce una stima dell’estensione trasversale dei cammini che contribuiscono maggiormente all’ampiezza.
+
+Nelle tre lezioni i termini «gruppo», «periodo» e «profondità» generavano rinvii automatici a voci di algebra e informatica. Il generatore degli indici ora permette di escludere questi abbinamenti senza modificare i rinvii espliciti del glossario. Una prova nelle due lingue controlla, fra l’altro, che la sezione sulla velocità di gruppo compaia sotto la voce di fisica e sia esclusa da quella sui gruppi algebrici.
+
+Rispetto alla 1.9.10 restano invariati le 305 espressioni in linea, le 58 formule isolate, i 30 identificatori di sezione e le fonti. Sono state superate 115 prove automatiche e le verifiche di integrità. Si sono ricalcolati l’errore sull’energia dell’oscillatore, le velocità di fase e di gruppo, le frazioni di energia delle armoniche, il tempo di percorrenza del raggio rifratto e i tre raggi della prima zona di Fresnel.
+
+In Chromium si sono seguiti dodici rinvii degli indici per lingua e si sono aperti e richiusi i nove svolgimenti nelle due lingue a 320, 360, 390 e 1366 pixel di larghezza. Alle stesse larghezze si è controllato che i 35 fotogrammi delle dieci figure italiane rientrino nelle rispettive cornici. I testi interni alle figure restano assegnati alla tappa 27.
+
+La tappa 12 comprende [L’equazione di Schrödinger](../site/content/it/lessons/meccanica/04-schroedinger.md) e [Particella libera e indeterminazione](../site/content/it/lessons/meccanica/05-indeterminazione.md).

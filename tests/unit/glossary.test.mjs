@@ -77,6 +77,18 @@ test('gli indici sono quelli ricavati dalle lezioni', () => {
   }
   assert.ok(read('index.html').includes(`${entries.it.length} voci, ciascuna con una figura`));
 });
+test('gli indici distinguono i termini della meccanica dagli omonimi di algebra e informatica', () => {
+  for (const language of LANGUAGES) {
+    const references = (id, lesson) =>
+      made[language].terms.find(term => term.id === id).places.some(([name]) => name === lesson);
+    assert.ok(references('velocita-gruppo', 'meccanica/02-onde'));
+    assert.ok(!references('gruppo', 'meccanica/02-onde'));
+    assert.ok(references('fermat', 'meccanica/03-ottica'));
+    assert.ok(!references('profondita', 'meccanica/03-ottica'));
+    for (const lesson of ['meccanica/01-stato', 'meccanica/02-onde', 'meccanica/03-ottica'])
+      assert.ok(!references('periodo', lesson));
+  }
+});
 test('un titolo che contiene un nome sta nell’indice sotto quel nome', () => {
   for (const [title, heading] of [
     ['Algoritmo di Grover', 'Grover, algoritmo di'],

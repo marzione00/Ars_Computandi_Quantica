@@ -41,11 +41,13 @@ const LETTER = '[\\p{L}\\p{N}]';
 const finder = forms => new RegExp(`(?<!${LETTER})(?:${forms.join('|')})(?!${LETTER})`, 'gu');
 
 /** Where a term is: [lesson, section, 1 if the section defines it], in the order of the lessons. */
-function placesOf(forms, lessons, defined = []) {
+function placesOf(forms, lessons, defined = [], excluded = []) {
   const search = finder(forms.flatMap(form => [form, form[0].toUpperCase() + form.slice(1)]));
   const found = [];
   for (const { name, sections } of lessons) {
     const main = defined.find(({ lesson }) => lesson === name);
+    // A word can have a different meaning in a particular lesson. Explicit references take precedence.
+    if (!main && excluded.includes(name)) continue;
     const counts = sections.map(({ text }) => text.match(search)?.length ?? 0);
     const all = counts.reduce((a, b) => a + b, 0);
     if (!main && !all) continue;
@@ -74,7 +76,9 @@ export function glossaryIndex() {
     LANGUAGES.map(language => [language, readGlossary(read(`${language}/glossario.md`))]),
   );
   const at = (forms, defined) => placesOf(forms, lessons[italian], defined);
-  const terms = entries[italian].map(({ id, places }) => at(TERMS.entries[id], places));
+  const terms = entries[italian].map(({ id, places }) =>
+    placesOf(TERMS.entries[id], lessons[italian], places, TERMS.excludeMatches[id]),
+  );
   const subjects = TERMS.subjects.map(({ forms }) => at(forms));
   const people = TERMS.people.map(({ forms }) => at(forms));
   return Object.fromEntries(
