@@ -2,7 +2,8 @@
   "excludeMatches": {
     "gruppo": ["meccanica/02-onde", "meccanica/03-ottica"],
     "periodo": ["meccanica/01-stato", "meccanica/02-onde", "meccanica/03-ottica"],
-    "profondita": ["meccanica/03-ottica"]
+    "profondita": ["meccanica/03-ottica"],
+    "fenditure": ["meccanica/05-indeterminazione"]
   },
   "entries": {
     "macchina-di-turing": ["macchin[ae] di Turing", "macchina universale"],

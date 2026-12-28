@@ -287,6 +287,13 @@ def phone(base):
                     "(p => p.scrollWidth - p.clientWidth)(document.querySelector('#panel-path'))"
                 )
                 assert wide <= 0, (lesson['file'], wide)
+        # If the longest word does not fit beside the symbol, let the heading use the full row.
+        page.set_viewport_size({'width': 320, 'height': 740})
+        ready(page, base + 'lab.html?modulo=meccanica&lezione=05-indeterminazione')
+        page.evaluate('document.fonts.ready')
+        for area in ('.lesson-head', '#panel-path'):
+            assert page.locator(area).evaluate('el => el.scrollWidth <= el.clientWidth')
+        page.set_viewport_size({'width': 360, 'height': 740})
         # A long inline expression can exceed the width of an expanded answer.
         ready(page, base + 'lab.html?modulo=algebra&lezione=11-gruppi')
         panel = page.locator('#panel-path')

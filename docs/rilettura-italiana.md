@@ -29,7 +29,7 @@ Le sigle O, A e M indicano rispettivamente le sezioni [Origini](../site/content/
 | 09 | A.7–A.9 | Ipotesi degli enunciati e passaggi fra basi e rappresentazioni | Completata |
 | 10 | A.10–A.12 ed esempi di Algebra | Cambiamenti di notazione e di dominio nelle operazioni | Parziale |
 | 11 | M.1–M.3 | Significato delle grandezze fisiche e limiti delle analogie fra ottica e meccanica | Completata |
-| 12 | M.4–M.5 | Raccordo fra equazioni, condizioni iniziali e interpretazione fisica | Da fare |
+| 12 | M.4–M.5 | Raccordo fra equazioni, condizioni iniziali e interpretazione fisica | Completata |
 | 13 | M.6–M.7 | Successione dei casi e riferimenti a intervalli, grafici e condizioni al contorno | Da fare |
 | 14 | M.8–M.10 ed esempi di Meccanica | Rapporto fra casi già svolti, postulati e terminologia dello spin | Da fare |
 | 15 | 1.1–1.4 ed esempi del modulo 1 | Passaggio dalle premesse fisiche al qubit e al ruolo dell’ambiente | Da fare |
@@ -200,4 +200,17 @@ Rispetto alla 1.9.10 restano invariati le 305 espressioni in linea, le 58 formul
 
 In Chromium si sono seguiti dodici rinvii degli indici per lingua e si sono aperti e richiusi i nove svolgimenti nelle due lingue a 320, 360, 390 e 1366 pixel di larghezza. Alle stesse larghezze si è controllato che i 35 fotogrammi delle dieci figure italiane rientrino nelle rispettive cornici. I testi interni alle figure restano assegnati alla tappa 27.
 
-La tappa 12 comprende [L’equazione di Schrödinger](../site/content/it/lessons/meccanica/04-schroedinger.md) e [Particella libera e indeterminazione](../site/content/it/lessons/meccanica/05-indeterminazione.md).
+### Tappa 12 · Equazione di Schrödinger e dispersione di un pacchetto libero
+
+La rilettura ha compreso obiettivi e testo delle due lezioni, i 19 titoli di sezione, le sei didascalie, i commenti dei due programmi, la consegna dell’esperimento e i sei problemi con i relativi svolgimenti.
+
+- In [L’equazione di Schrödinger](../site/content/it/lessons/meccanica/04-schroedinger.md) il confronto fra onde piane con quantità di moto opposte chiarisce perché occorra assegnare anche la fase della funzione d’onda iniziale. Il moto fra due siti introduce la conservazione della norma e l’equazione di continuità ne precisa il significato locale. Nel metodo di Crank–Nicolson si distingue la conservazione dei pesi dei livelli di energia dall’errore sulle fasi relative. L’ultimo problema precisa a quali transizioni si applica il limite sul tempo di evoluzione.
+- In [Particella libera e indeterminazione](../site/content/it/lessons/meccanica/05-indeterminazione.md) si confrontano due pacchetti con lo stesso moto del centro e larghezze iniziali diverse. Il minimo della larghezza finale calcolato nel primo problema riguarda i pacchetti gaussiani con fase iniziale lineare. Per la fenditura singola si distinguono la semilarghezza del massimo centrale e lo scarto quadratico medio. Il paragrafo sui segnali discreti e l’ultimo svolgimento si limitano alle proprietà dei supporti e della trasformata, eliminando l’inciso su Shor e la conclusione sulla singola misura.
+
+Rispetto alla tappa 11 restano invariati le 204 espressioni in linea, le 38 formule isolate, i 19 identificatori di sezione, le fonti, le istruzioni dei programmi e i risultati attesi. Sono state superate 115 prove automatiche e le verifiche di integrità. Si sono ricalcolati il tempo di ortogonalizzazione, le larghezze dei pacchetti, gli angoli dei primi minimi di diffrazione, le entropie del qubit e le stime per l’idrogeno.
+
+Gli indici distinguono le equazioni del moto fra due siti dalle equazioni binarie e la diffrazione da una fenditura dall’esperimento delle due fenditure. In Chromium si sono seguiti 14 rinvii per lingua e si sono eseguiti i due programmi a 360 e 1366 pixel di larghezza. Nell’esperimento, dopo 100 femtosecondi, le larghezze iniziali di 1 e 2 nanometri sono diventate rispettivamente 5,87 e 3,52 nanometri.
+
+A 320 pixel il titolo di M.5 superava di 18 pixel il bordo del pannello. Quando manca lo spazio accanto al simbolo, il titolo e l’obiettivo occupano ora la riga sottostante. Si è verificato l’ingombro delle 136 intestazioni italiane e inglesi a 320, 360, 375, 390 e 1366 pixel. A 320, 360, 390 e 1366 pixel si sono controllati anche i 21 fotogrammi delle sei figure italiane e l’apertura e la chiusura dei sei svolgimenti in entrambe le lingue.
+
+La tappa 13 comprende [Gradino e barriera](../site/content/it/lessons/meccanica/06-barriera.md) e [La buca e i livelli di energia](../site/content/it/lessons/meccanica/07-buca.md).

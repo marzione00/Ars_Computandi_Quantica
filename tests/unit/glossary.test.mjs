@@ -85,6 +85,10 @@ test('gli indici distinguono i termini della meccanica dagli omonimi di algebra 
     assert.ok(!references('gruppo', 'meccanica/02-onde'));
     assert.ok(references('fermat', 'meccanica/03-ottica'));
     assert.ok(!references('profondita', 'meccanica/03-ottica'));
+    assert.ok(references('hamiltoniana', 'meccanica/04-schroedinger'));
+    assert.ok(!references('equazioni-binarie', 'meccanica/04-schroedinger'));
+    assert.ok(references('indeterminazione', 'meccanica/05-indeterminazione'));
+    assert.ok(!references('fenditure', 'meccanica/05-indeterminazione'));
     for (const lesson of ['meccanica/01-stato', 'meccanica/02-onde', 'meccanica/03-ottica'])
       assert.ok(!references('periodo', lesson));
   }
