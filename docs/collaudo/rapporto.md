@@ -1,6 +1,6 @@
-# 1.9.6 · Stato delle verifiche
+# 1.9.7 · Stato delle verifiche
 
-Verifica locale del 28 dicembre 2026 con Node.js 24.24, Python 3.12, Playwright 1.62 e Chromium 158 su Linux. Le verifiche riguardano il ramo di revisione. Il controllo della versione pubblicata resta da eseguire dopo il rilascio.
+Verifica locale del 28 dicembre 2026 con Node.js 24.24, Python 3.12, Playwright 1.62 e Chromium 158 su Linux. Il rapporto documenta il collaudo del ramo di revisione prima della pubblicazione su GitHub Pages.
 
 ## Verifiche
 
@@ -16,8 +16,14 @@ Verifica locale del 28 dicembre 2026 con Node.js 24.24, Python 3.12, Playwright 
 | Accessibilità | `tests/browser/accessibility.py`: axe-core 4.14.1 in 44 situazioni, due temi e due larghezze, senza violazioni; schede, passi ed editor con la tastiera. |
 | Sicurezza | `tests/browser/attacks.py`: testo ostile, 11 valori in cinque parti dell’indirizzo, script modificati; il laboratorio non si avvia dentro un’altra pagina e si avvia nella finestra del sito personale di Marzio De Corato. |
 | Uso senza rete | `tests/browser/offline.py`, su HTTPS locale: apertura senza rete dopo la prima visita, copie alterate sostituite, passaggio a una versione nuova. |
-| Sito pubblicato | Da verificare dopo la pubblicazione, aprendo la pagina iniziale e una lezione per lingua e confrontando il numero di versione. |
+| Sito pubblicato | Il controllo successivo alla pubblicazione comprende la pagina iniziale, una lezione per lingua e il numero della versione nei crediti. |
 | Integrità | SHA-256 di 394 file pubblicati e SRI di 98 risorse locali verificati. |
+
+## Fondamenti classici nella 1.9.7
+
+Le [prime due tappe della rilettura italiana](../rilettura-italiana.md) comprendono le cinque lezioni del modulo 0 e i due esempi della raccolta. La revisione ha interessato anche le undici didascalie, i commenti ai sette programmi e i cinque esercizi. Nelle tre lezioni finali e nella raccolta sono cambiati undici titoli di sezione.
+
+Il confronto con la 1.9.6, condotto sui sei sorgenti Markdown del modulo, conferma che le 100 espressioni matematiche in linea, le 15 formule isolate, i 25 identificatori di sezione e le fonti coincidono nello stesso ordine. Sono rimasti invariati anche le istruzioni eseguibili e i risultati attesi. Gli indici delle due lingue sono stati rigenerati senza intervenire sulla prosa inglese.
 
 ## Revisione dell’edizione italiana nella 1.9.6
 
