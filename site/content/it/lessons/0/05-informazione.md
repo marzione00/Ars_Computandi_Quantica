@@ -4,70 +4,76 @@ obiettivo: Quantificare l’informazione di una sorgente e distinguere i requisi
 simbolo: chiave
 fonti: C. E. Shannon, A Mathematical Theory of Communication, 1948 | C. E. Shannon, Communication Theory of Secrecy Systems, 1949 | W. Diffie, M. E. Hellman, New Directions in Cryptography, 1976 | Wilde, §§2.1, 2.2, 10.1
 ---
-Nel 1948 Claude Shannon, allora ricercatore ai Bell Laboratories, formulò una teoria matematica della comunicazione per studiare la trasmissione dei messaggi lungo un canale soggetto a disturbi. Nella descrizione di Shannon la sorgente seleziona un messaggio fra più alternative, ciascuna delle quali ha una probabilità assegnata. Si può così quantificare l’informazione trasmessa a partire dalla distribuzione di probabilità dei messaggi, indipendentemente dal loro significato.
+La regola di maggioranza permette di ridurre sia la probabilità di errore di un algoritmo sia quella di ricevere un messaggio alterato dal rumore. Se si inviano tre copie di ogni bit, il destinatario può ricostruirne il valore anche quando il canale ne altera una. A parità di durata di ciascun invio, la trasmissione del messaggio richiede però un tempo triplo.
+
+Il rapporto fra quantità di informazione, velocità di trasmissione e probabilità di errore fu uno dei problemi che Claude Shannon affrontò nel 1948 nella sua teoria matematica della comunicazione. Nel suo modello la sorgente sceglie un messaggio fra più alternative, a ciascuna delle quali è assegnata una probabilità. Dalla distribuzione di queste probabilità si ricava una misura dell’informazione fornita dalla sorgente, indipendente dal significato dei messaggi.
 
 ## L’entropia di Shannon {#entropia}
 
-Se una sorgente emette i simboli $x$ con probabilità $p(x)$, la quantità di informazione fornita da un simbolo è tanto maggiore quanto più esso era improbabile, e la sua media è l’**entropia**
+Se una sorgente emette i simboli $x$ con probabilità $p(x)$, l’osservazione di un simbolo fornisce tanta più informazione quanto meno probabile era la sua emissione. La quantità media di informazione per simbolo prende il nome di **entropia** della sorgente e si esprime con la formula
 
 $$H(X) = - \sum_x p(x) \log_2 p(x),$$
 
-misurata in bit. Fra due alternative l’entropia raggiunge il valore massimo, 1 bit, quando esse sono equiprobabili, e si annulla quando il risultato è certo.
+nella quale la base due del logaritmo determina l’unità di misura, il bit. Per una sorgente con due soli simboli l’entropia raggiunge il massimo di un bit quando i simboli sono equiprobabili e si annulla quando uno dei due viene emesso con certezza.
 
 ```figura nome=entropia
-Al variare della probabilità di ottenere testa, l’altezza della colonna indica l’entropia della sorgente, espressa in bit per lancio.
+Ogni lancio della moneta produce uno dei due simboli, testa o croce. L’altezza della colonna indica l’entropia in bit per lancio al variare della probabilità di ottenere testa.
 ```
 
-La scelta di questa funzione è giustificata dal ruolo che essa svolge nei teoremi. Il primo teorema di Shannon stabilisce che una lunga successione di $N$ simboli indipendenti si può codificare con un numero di bit vicino quanto si vuole a $N H(X)$, e che nessun codice può scendere sotto tale valore senza perdere informazione, cosicché l’entropia rappresenta il limite della compressione. John von Neumann ne aveva introdotto fin dal 1927 l’analogo per gli stati quantistici, che verrà impiegato nella lezione 10 di Algebra e nei moduli 2 e 7.
+Il primo teorema di Shannon stabilisce in quale misura sia possibile comprimere i dati prodotti da una sorgente. Per codificare senza perdita un blocco di $N$ simboli indipendenti con la stessa distribuzione occorrono in media almeno $N H(X)$ bit. All’aumentare della lunghezza dei blocchi si possono scegliere codici per i quali il numero medio di bit per simbolo si avvicina quanto si vuole all’entropia della sorgente.
 
-## La trasmissione attraverso un canale {#canale}
+L’analogo dell’entropia di Shannon per gli stati quantistici era stato introdotto da John von Neumann nel 1927. La lezione 10 di Algebra ne presenta la definizione e i moduli 2 e 7 ne illustrano le applicazioni.
 
-Per ridurre gli effetti del rumore si può trasmettere ciascun bit tre volte e decidere a maggioranza in ricezione. Al prezzo di triplicare la lunghezza del messaggio, la probabilità di errore per bit passa da $p$ a
+## Il codice a ripetizione e la capacità del canale {#canale}
+
+Mentre la compressione riduce il numero di bit da trasmettere, la protezione del messaggio dai disturbi del canale richiede una certa ridondanza, di cui il destinatario si serve per correggere gli errori. Nel codice a ripetizione con tre copie la decisione a maggioranza è errata se il canale altera esattamente due copie oppure tutte e tre. Supponendo che ciascuna copia abbia una probabilità positiva $p$ di essere alterata e che le alterazioni siano indipendenti, si ottiene, sommando le probabilità dei due casi,
 
 $$p' = 3p^2(1 - p) + p^3,$$
 
-che è minore di $p$ quando $p < 1/2$, mentre la velocità di trasmissione si riduce a un terzo. Era opinione comune che per rendere l’errore arbitrariamente piccolo si dovesse accettare una velocità arbitrariamente bassa.
+un valore inferiore a $p$ quando $p < 1/2$. Poiché occorrono tre usi del canale per ogni bit del messaggio, la velocità di trasmissione dei dati utili si riduce a un terzo.
 
 ```figura nome=canale
-Nello schema di comunicazione di Shannon il destinatario può correggere un errore per blocco grazie alla ridondanza introdotta dal codice a ripetizione.
+Il codificatore trasmette 111 e il canale altera la seconda cifra. Dalla sequenza ricevuta, 101, il decodificatore ricostruisce il bit 1 scegliendo il valore che compare due volte.
 ```
 
-Shannon dimostrò invece che a ogni canale è associata una **capacità** $C$, uguale al massimo dell’informazione che l’uscita fornisce sull’ingresso, e che a qualunque velocità inferiore a $C$ esistono codici la cui probabilità di errore è piccola a piacere. Per un canale che inverte ogni bit con probabilità $p$ essa vale
+La **capacità** $C$ di un canale è il massimo, al variare della distribuzione degli ingressi, dell’informazione che l’uscita fornisce sull’ingresso. Shannon dimostrò che, a qualunque velocità di trasmissione inferiore a $C$, si può rendere la probabilità di errore arbitrariamente piccola scegliendo un codice opportuno e blocchi sufficientemente lunghi. Per un canale binario che inverte ciascun bit indipendentemente dagli altri con probabilità $p$, la capacità in bit per uso del canale vale
 
 $$C = 1 + p \log_2 p + (1 - p) \log_2 (1 - p).$$
 
-La dimostrazione assicura l’esistenza dei codici senza costruirli, e la loro ricerca impegnò la disciplina per mezzo secolo, a partire dai codici che Richard Hamming pubblicò nel 1950. Il codice di Steane, che nel modulo 7 proteggerà un qubit da qualunque errore singolo, è costruito a partire da uno di essi.
+La dimostrazione di Shannon garantiva l’esistenza di tali codici e lasciava aperto il problema di costruirli. Fra i primi risultati in questa direzione figurano i codici pubblicati nel 1950 da Richard Hamming. Da uno di essi deriva il codice di Steane, che nel modulo 7 sarà impiegato per correggere un errore su un singolo qubit.
 
-## La segretezza perfetta {#segreto}
+## La segretezza perfetta e il cifrario a blocco monouso {#segreto}
 
-Durante la guerra Shannon aveva applicato le stesse idee alla crittografia, in un rapporto pubblicato nel 1949. Un cifrario offre **segretezza perfetta** quando la conoscenza del cifrato lascia immutate le probabilità dei messaggi, e il cifrario a blocco monouso, descritto da Frank Miller nel 1882 e sviluppato di nuovo a partire dal dispositivo telegrafico che Gilbert Vernam ideò intorno al 1917, possiede questa proprietà. Esso somma al messaggio $m$ una chiave $k$ della stessa lunghezza, estratta a caso e impiegata una volta soltanto:
+Per studiare la segretezza di una comunicazione occorre precisare quanta informazione sul messaggio acquisti chi osserva il solo testo cifrato. In un lavoro pubblicato nel 1949, frutto delle ricerche condotte durante la guerra, Shannon definì la **segretezza perfetta** come la proprietà di un cifrario per cui l’osservazione del cifrato lascia invariata la probabilità attribuita a ciascun messaggio.
+
+Possiede questa proprietà il cifrario a blocco monouso, descritto da Frank Miller nel 1882 e sviluppato nuovamente a partire dal dispositivo telegrafico ideato da Gilbert Vernam intorno al 1917. Al messaggio $m$ si somma, bit per bit e modulo 2, una chiave $k$ della stessa lunghezza. La chiave è scelta con distribuzione uniforme, indipendentemente dal messaggio, e viene usata una volta sola. Le operazioni di cifratura e decifrazione sono espresse dalle relazioni
 
 $$c = m \oplus k, \quad c \oplus k = m.$$
 
-Per ogni cifrato e per ogni messaggio esiste una e una sola chiave che trasforma il secondo nel primo; essendo le chiavi equiprobabili, il cifrato è compatibile in ugual misura con tutti i messaggi.
+Fissati un messaggio e un cifrato della stessa lunghezza, esiste una sola chiave che trasforma il messaggio in quel cifrato. Poiché le chiavi sono equiprobabili, la probabilità di osservare il cifrato è la stessa per ogni scelta del messaggio.
 
 ```figura nome=cifrario
-Nel cifrario a blocco monouso, a uno stesso testo cifrato possono corrispondere messaggi diversi a seconda della chiave impiegata.
+Nelle prime due righe si leggono il messaggio e la chiave. Ogni cifra della terza riga vale 1 se le due cifre sovrastanti sono diverse e 0 se sono uguali.
 ```
 
-Il programma seguente cifra il messaggio 10 con una chiave casuale. La distribuzione del cifrato risulta uniforme, e sarebbe la stessa per qualunque altro messaggio.
+Nel programma seguente ciascuna delle quattro chiavi possibili trasforma il messaggio 10 in un cifrato diverso. Ai quattro esiti della tabella corrisponde quindi la stessa probabilità, pari a 1/4, qualunque sia il messaggio scelto.
 
 ```esempio vista=results
-// Cifra il messaggio 10 con una chiave di due bit estratta a caso.
+// Il circuito cifra il messaggio 10 con una chiave di due bit.
 
-// Il registro contiene la chiave.
+// Il registro k è destinato alla chiave.
 qubit[2] k;
-// Il registro contiene il messaggio, che diventerà il cifrato.
+// Il registro m contiene dapprima il messaggio e poi il cifrato.
 qubit[2] m;
-// Due bit conservano il cifrato.
+// Il registro c conserva il risultato della misura.
 bit[2] c;
-// Scrive il messaggio 10.
+// Il bit di peso maggiore viene posto a 1 per scrivere il messaggio 10.
 x m[1];
-// Estrae la chiave con probabilità uniforme.
+// Le porte H preparano una sovrapposizione uniforme delle quattro chiavi.
 h k;
-// Somma la chiave al messaggio, un bit alla volta.
+// Le due porte CNOT sommano la chiave al messaggio, cifra per cifra, modulo 2.
 cx k, m;
-// Legge il cifrato.
+// La misura del registro m restituisce il cifrato.
 c = measure m;
 ```
 ```uscita
@@ -77,17 +83,19 @@ c = measure m;
 11 1/4
 ```
 
-Shannon dimostrò inoltre che la segretezza perfetta esige una chiave lunga almeno quanto il messaggio, che deve a sua volta raggiungere entrambi gli interlocutori per una via sicura.
+Shannon dimostrò che, per garantire la segretezza perfetta di messaggi di lunghezza fissata, occorre una chiave lunga almeno quanto il messaggio. Mittente e destinatario devono quindi disporre di un mezzo sicuro per condividere in anticipo la chiave.
 
-## La segretezza computazionale {#computazionale}
+## Lo scambio di chiavi e la segretezza computazionale {#computazionale}
 
-Le comunicazioni odierne hanno abbandonato la segretezza perfetta a favore di una segretezza fondata sul costo del calcolo. Nel 1976 Whitfield Diffie e Martin Hellman mostrarono che due persone possono concordare una chiave attraverso una linea intercettata, a condizione che esista una **funzione unidirezionale**, facile da calcolare e difficile da invertire; l’anno seguente Ronald Rivest, Adi Shamir e Leonard Adleman costruirono su principi affini il sistema RSA. La sicurezza dipende in entrambi i casi dal costo dei migliori algoritmi conosciuti, e quindi da ipotesi di complessità che nessuno ha dimostrato.
+Nei sistemi che adottano un criterio di segretezza computazionale, la sicurezza dipende dalle risorse di calcolo necessarie per ricavare informazioni sul messaggio. In questo contesto ha particolare rilievo la nozione di **funzione unidirezionale**, una funzione che si può calcolare in modo efficiente e per la quale si ritiene difficile compiere l’operazione inversa.
 
-I moduli successivi riprendono la questione da tre lati. L’algoritmo di Shor invalida le ipotesi su cui poggiano Diffie–Hellman e RSA; la distribuzione quantistica delle chiavi, nel modulo 7, affronta con mezzi fisici il problema che il cifrario di Vernam lasciava irrisolto; la crittografia post-quantum, nel modulo 8, conserva l’impostazione computazionale e ne sostituisce i problemi difficili.
+Nel 1976 Whitfield Diffie e Martin Hellman proposero un metodo con cui due interlocutori possono concordare una chiave comunicando attraverso un canale pubblico. L’anno successivo Ronald Rivest, Adi Shamir e Leonard Adleman presentarono il sistema RSA. In entrambi i casi la sicurezza si fonda su ipotesi di complessità per le quali manca una dimostrazione.
+
+Il rapporto fra queste ipotesi e il modello di calcolo adottato sarà ripreso nel modulo 5, dedicato all’algoritmo di Shor, e nel modulo 8, dedicato alla crittografia post-quantum. Il problema di condividere la chiave del cifrario di Vernam motiva invece lo studio della distribuzione quantistica delle chiavi nel modulo 7.
 
 ## Esercizio: Decifrazione con chiave condivisa {#decifrare}
 
-Il registro `m` contiene il cifrato ottenuto sommando la chiave `k` al messaggio. Si aggiunga l’operazione con cui il destinatario ritrova il messaggio, in modo che l’esito sia 10 con certezza.
+Il registro `m` contiene il cifrato ottenuto sommando al messaggio la chiave `k`. Si completi il circuito del destinatario e si verifichi che, per qualunque valore della chiave condivisa, la misura restituisca il messaggio 10 con certezza.
 
 ```inizio
 qubit[2] k;
@@ -95,9 +103,9 @@ qubit[2] m;
 bit[2] c;
 x m[1];
 h k;
-// La cifratura.
+// Il mittente cifra il messaggio con la chiave condivisa.
 cx k, m;
-// La decifrazione.
+// Si inserisca qui l’operazione con cui il destinatario recupera il messaggio.
 
 c = measure m;
 ```
@@ -108,7 +116,7 @@ bit[2] c;
 x m[1];
 h k;
 cx k, m;
-// Sommare la chiave una seconda volta ne annulla l’effetto.
+// Il destinatario somma di nuovo la chiave per riottenere il messaggio.
 cx k, m;
 c = measure m;
 ```
@@ -123,8 +131,8 @@ h k;
 c = measure m;
 ```
 ```regola richiede="cx\s+k[^;]*;[\s\S]*cx\s+k[^;]*;"
-La decifrazione deve servirsi della chiave.
+Per decifrare il messaggio occorre usare la chiave condivisa.
 ```
 ```suggerimento
-Lo XOR con la stessa stringa, applicato due volte, restituisce il valore di partenza.
+Applicando due volte lo XOR con la stessa chiave si ottiene la stringa iniziale.
 ```

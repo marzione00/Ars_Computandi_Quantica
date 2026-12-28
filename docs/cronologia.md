@@ -2,6 +2,12 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 1.9.7
+
+La [rilettura integrale dell’edizione italiana](rilettura-italiana.md) inizia dalle cinque lezioni e dai due esempi dei Fondamenti classici. La revisione chiarisce i passaggi delle dimostrazioni, raccorda fra loro gli esempi sulla parità e sulla decisione a maggioranza e spiega come leggere i risultati dei circuiti. Comprende i titoli delle sezioni, le didascalie, i commenti ai programmi e le consegne degli esercizi.
+
+Le formule, le istruzioni eseguibili e gli indirizzi delle sezioni restano invariati. Sono stati aggiornati i rinvii degli indici nelle due lingue.
+
 ## 1.9.6
 
 La revisione dell’edizione italiana riguarda i titoli delle lezioni e dei paragrafi, gli obiettivi, la prosa espositiva, le consegne e le didascalie. I paragrafi di confronto con l’informatica classica indicano ora nell’indice il metodo o il risultato discusso. Restano invariati gli indirizzi delle sezioni, le formule e i programmi.

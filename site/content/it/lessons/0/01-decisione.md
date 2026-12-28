@@ -4,40 +4,46 @@ obiettivo: Definire la nozione di procedimento effettivo e dimostrare l’indeci
 simbolo: nastro
 fonti: D. Hilbert, W. Ackermann, Grundzüge der theoretischen Logik, 1928 | K. Gödel, Über formal unentscheidbare Sätze, 1931 | J. B. Rosser, Extensions of Some Theorems of Gödel and Church, 1936 | A. Church, An Unsolvable Problem of Elementary Number Theory, 1936 | A. Church, A Note on the Entscheidungsproblem, 1936 | A. M. Turing, On Computable Numbers, 1936
 ---
-Per stabilire che un problema ammette una soluzione algoritmica basta esibire un procedimento e dimostrarne la correttezza. La dimostrazione di impossibilità richiede invece una definizione di algoritmo tanto generale da comprendere ogni procedimento effettivo. La necessità di una simile definizione emerse con particolare chiarezza nella logica matematica, che aveva dato forma rigorosa al progetto, già concepito da Gottfried Wilhelm Leibniz nel Seicento, di tradurre il ragionamento in un calcolo simbolico.
+Per dimostrare che un problema è decidibile basta esibire un algoritmo che, per ogni ingresso ammesso, termini e dia la risposta corretta. Per dimostrare che è indecidibile occorre un argomento che valga per ogni possibile algoritmo, compresi quelli che ancora non si conoscono. La difficoltà consiste allora nel dare alla nozione intuitiva di procedimento effettivo una definizione matematica che ne conservi tutta la generalità.
 
 ## Il problema della decisione {#decisione}
 
-La questione acquistò importanza con il programma di David Hilbert, che intendeva porre l’intera matematica su basi assiomatiche di cui fosse dimostrabile la coerenza. Nel trattato pubblicato nel 1928 con Wilhelm Ackermann egli indicò come problema principale della logica l’**Entscheidungsproblem**, il problema della decisione: trovare un procedimento che, data una formula della logica del primo ordine, stabilisca in un numero finito di passi se essa sia universalmente valida.
+Già nel Seicento Gottfried Wilhelm Leibniz aveva concepito il progetto di tradurre il ragionamento in un calcolo simbolico. Il problema di verificare per via algoritmica la validità di un ragionamento acquistò particolare rilievo nel programma di David Hilbert, che si proponeva di fondare la matematica su un sistema di assiomi e di dimostrarne la coerenza.
 
-Nel 1931 Kurt Gödel dimostrò, sotto un’ipotesi di coerenza più forte di quella ordinaria, che in un sistema assiomatico sufficientemente espressivo e con assiomi riconoscibili per via effettiva esistono proposizioni che il sistema non può né dimostrare né confutare. Nel 1936 Barkley Rosser estese il risultato al caso della sola coerenza. L’incompletezza lasciava aperto il problema della decisione, poiché in linea di principio un algoritmo avrebbe potuto riconoscere le formule universalmente valide per una via diversa dalla dimostrazione interna al sistema.
+Nel trattato del 1928 Hilbert e Wilhelm Ackermann formularono l’**Entscheidungsproblem**, o problema della decisione. Si trattava di trovare un procedimento che, data una formula qualunque della logica del primo ordine, stabilisse in un numero finito di passi se fosse valida in ogni interpretazione.
+
+Nel 1931 Kurt Gödel studiò i sistemi formali che consentono di sviluppare una parte sufficiente dell’aritmetica e i cui assiomi si possono riconoscere per via effettiva. Sotto un’ipotesi di coerenza più forte di quella ordinaria, dimostrò che in ciascuno di questi sistemi esistono proposizioni che il sistema non può né dimostrare né confutare. Nel 1936 Barkley Rosser ottenne lo stesso risultato assumendo la sola coerenza ordinaria.
+
+L’incompletezza riguardava dunque la possibilità di dimostrare una proposizione a partire dagli assiomi di una data teoria. Restava aperto il problema di Hilbert e Ackermann, che chiedevano di decidere la validità di una formula rispetto a tutte le interpretazioni.
 
 ## La macchina di Turing {#macchina}
 
-Nel 1936 Alonzo Church e Alan Turing giunsero indipendentemente a una soluzione negativa del problema. Church propose di identificare le funzioni effettivamente calcolabili con quelle definibili nel suo $\lambda$-calcolo, e dimostrò che il problema della decisione è privo di soluzione, dapprima per i sistemi che contengono una parte dell’aritmetica e poi, in una breve nota dello stesso anno, per la logica considerata da Hilbert. Alan Turing, non ancora ventiquattrenne, pervenne alla stessa conclusione partendo dall’analisi di ciò che fa una persona quando esegue un calcolo con carta e matita: osserva un numero limitato di simboli, ne modifica qualcuno, sposta l’attenzione poco lontano e passa da una disposizione mentale a un’altra, scelta fra un numero finito di possibilità.
+Nel 1936 Alonzo Church e Alan Turing dimostrarono, indipendentemente l’uno dall’altro, che il problema della decisione è insolubile. Church, che aveva proposto di identificare le funzioni effettivamente calcolabili con quelle definibili nel suo $\lambda$-calcolo, stabilì dapprima un risultato di indecidibilità per l’aritmetica. In una breve nota dello stesso anno ne ricavò la risposta al problema di Hilbert e Ackermann.
 
-La macchina che ne risulta è composta da un nastro illimitato diviso in celle, da una testina che ne legge una alla volta e da una tabella. Formalmente essa è descritta da una funzione
+Turing prese in esame le operazioni di una persona che esegue un calcolo con carta e matita. A ogni passo chi calcola può osservare soltanto un numero limitato di simboli e, per proseguire, deve sapere in quale fase del procedimento si trova. Se le fasi possibili sono in numero finito, si può rappresentare ciascuna di esse con uno stato di una macchina.
+
+Nella macchina di Turing i simboli sono scritti nelle celle di un nastro illimitato, sul quale si muove una testina che legge e scrive un simbolo alla volta. Le istruzioni della macchina formano una tabella finita, descritta dalla funzione di transizione
 
 $$\delta : Q \times \Gamma \to \Gamma \times \{\leftarrow, \cdot, \rightarrow\} \times Q,$$
 
-dove $Q$ è l’insieme finito degli stati e $\Gamma$ quello dei simboli, la quale assegna a ogni coppia formata dallo stato e dal simbolo letto il simbolo da scrivere, il movimento della testina e il nuovo stato.
+dove $Q$ è l’insieme finito degli stati e $\Gamma$ è l’alfabeto del nastro. In base allo stato corrente e al simbolo letto, la funzione determina quale simbolo scrivere, come spostare la testina e in quale stato passare.
 
 ```figura nome=macchina
-Per calcolare il successore di un numero binario, la macchina ne percorre le cifre nello stato A, propaga il riporto verso sinistra nello stato B e si arresta nello stato F.
+Nello stato A la macchina percorre da sinistra a destra le cifre di 1011. Nello stato B propaga il riporto verso sinistra e, una volta scritto il successore 1100, si arresta nello stato F.
 ```
 
-Le stesse operazioni si possono descrivere con un circuito, che tratta numeri di lunghezza fissata. Il programma seguente calcola il successore di 011: ogni cifra cambia valore quando tutte quelle alla sua destra valgono 1, e l’ordine delle porte, dalla cifra di peso maggiore a quella di peso minore, assicura che ciascuna decisione si basi sulle cifre iniziali.
+Fissato il numero di cifre, si può calcolare il successore anche con un circuito. Quando si aggiunge un’unità, la cifra meno significativa cambia sempre, mentre ciascuna delle altre cambia soltanto se tutte le cifre alla sua destra valgono 1. Nel circuito che calcola il successore di 011 si procede dalla cifra di peso maggiore verso le unità, così che a ogni passo le cifre da cui dipende il riporto conservino ancora il valore iniziale.
 
 ```esempio vista=results
-// Calcola il successore del numero 011.
+// Il successore di 011 è 100.
 
-// Il registro contiene le tre cifre del numero, da q[2], di peso maggiore, a q[0].
+// La cifra più significativa occupa q[2] e quella delle unità q[0].
 qubit[3] q;
 // Tre bit conservano il risultato.
 bit[3] c;
-// Scrive la cifra di peso 2.
+// La cifra di peso 2 vale 1.
 x q[1];
-// Scrive la cifra delle unità.
+// Anche la cifra delle unità vale 1.
 x q[0];
 // La cifra di peso 4 cambia se le altre due valgono 1.
 ccx q[1], q[0], q[2];
@@ -45,55 +51,63 @@ ccx q[1], q[0], q[2];
 cx q[0], q[1];
 // La cifra delle unità cambia sempre.
 x q[0];
-// Legge il successore.
+// La misura trasferisce il risultato nel registro c.
 c = measure q;
 ```
 ```uscita
 100 1
 ```
 
-La tabella di una macchina è essa stessa un testo finito, e può quindi essere scritta sul nastro di un’altra macchina. Muovendo da questa osservazione Turing descrisse una macchina $U$, detta **universale**, che riceve la descrizione $\langle M \rangle$ di una macchina qualunque insieme con un ingresso $x$ e ne riproduce il comportamento:
+Poiché la tabella delle istruzioni è finita, la si può codificare come una sequenza di simboli e scriverla sul nastro di un’altra macchina. Turing descrisse così una macchina $U$, detta **universale**, che interpreta la descrizione $\langle M \rangle$ di una macchina ed esegue le istruzioni corrispondenti sull’ingresso $x$. I due calcoli sono legati dalla relazione
 
 $$U(\langle M \rangle, x) = M(x).$$
 
-La distinzione fra il dispositivo e il programma, sulla quale si fonda ogni calcolatore moderno, ha in questa costruzione la propria origine teorica.
+Per passare da un programma a un altro basta quindi cambiare la descrizione scritta sul nastro, lasciando inalterata la tabella della macchina universale. Su questa possibilità si fonda la distinzione fra calcolatore e programma.
 
 ## L’indecidibilità del problema dell’arresto {#arresto}
 
-Dalla possibilità di trattare una macchina come un dato discende anche l’esistenza di problemi insolubili. L’esempio che si è imposto come canonico, e che nella forma attuale è posteriore all’articolo di Turing, è il **problema dell’arresto**: data una macchina $M$ e un ingresso $x$, stabilire se il calcolo di $M$ su $x$ abbia termine.
+Finché la macchina universale continua a eseguire le istruzioni del programma, la sola osservazione dei passi già compiuti non consente in generale di distinguere un calcolo molto lungo da uno che proseguirà indefinitamente.
 
-Si supponga che una macchina $H$ risolva il problema, e si costruisca una macchina $D$ che, ricevuta la descrizione $\langle M \rangle$, consulta $H$ sul comportamento di $M$ quando riceve la propria descrizione e fa l’opposto di quanto le viene risposto:
+Nella formulazione oggi consueta, posteriore all’articolo di Turing, il **problema dell’arresto** consiste nello stabilire in tempo finito, dati una macchina $M$ e un ingresso $x$, se $M$ si arresti su $x$.
+
+Si supponga per assurdo che esista una macchina $H$ capace di dare sempre la risposta corretta in tempo finito. Si costruisca allora una macchina $D$ che, ricevuta la descrizione $\langle M \rangle$, ne trasmette due copie a $H$. La prima copia identifica la macchina $M$ da esaminare e la seconda ne costituisce l’ingresso. Se la risposta è affermativa, la macchina appena costruita entra in un ciclo infinito, mentre nel caso opposto si arresta subito. Vale dunque la relazione
 
 $$D(\langle M \rangle) \;\text{termina} \quad \Leftrightarrow \quad M(\langle M \rangle) \;\text{non termina}.$$
 
-Ponendo $M = D$ si ottiene che $D$, applicata alla propria descrizione, termina se e soltanto se non termina. La contraddizione mostra che $H$ non può esistere. La struttura dell’argomento è quella del procedimento diagonale con il quale Georg Cantor aveva provato, nel 1891, che le successioni infinite di due simboli non si possono elencare, ritrovando per altra via il risultato sui numeri reali da lui ottenuto nel 1874: si costruisce un oggetto che differisce da ciascun elemento della lista almeno nella posizione che gli corrisponde.
+Ponendo $M = D$ si conclude che $D$ si arresta sulla propria descrizione se e soltanto se non si arresta. La contraddizione esclude l’esistenza di $H$.
+
+Per riconoscere in questa dimostrazione il procedimento diagonale di Georg Cantor, si dispongano in una tabella le macchine per riga e le loro descrizioni per colonna, nello stesso ordine. Ogni casella indica se la macchina della riga si arresta sull’ingresso indicato dalla colonna. Sulla diagonale si legge quindi come si comporta ciascuna macchina sulla propria descrizione.
+
+Nel 1891 Cantor aveva costruito, a partire da un elenco di successioni infinite di due simboli, una successione che differiva dalla prima nel primo termine, dalla seconda nel secondo e così via. Poiché nessun elenco poteva esaurire tutte le successioni, Cantor ritrovava per questa via il risultato sulla non numerabilità dei reali ottenuto nel 1874.
 
 ```figura nome=diagonale
-La riga di D differisce da ogni riga della tabella almeno nella posizione corrispondente alla diagonale, della quale si sono invertiti i valori.
+La riga di D si ottiene invertendo le risposte sulla diagonale. Ogni altra riga differisce da quella di D almeno nella casella in cui interseca la diagonale.
 ```
 
-Dall’indecidibilità dell’arresto se ne ricavano molte altre per **riduzione**, mostrando cioè che un procedimento per il nuovo problema ne fornirebbe uno per quello già riconosciuto insolubile. Turing applicò il metodo al problema della decisione, traducendo il funzionamento di una macchina in una formula valida esattamente quando la macchina compie una certa azione.
+La **riduzione** estende il risultato ad altri problemi. Se un algoritmo per risolvere un dato problema permettesse di decidere l’arresto di una macchina su un ingresso qualunque, la contraddizione appena dimostrata escluderebbe anche l’esistenza di quell’algoritmo. Turing si servì di una riduzione analoga per il problema della decisione, traducendo le istruzioni di una macchina in una formula valida se e soltanto se la macchina compie una determinata azione.
 
 ## La tesi di Church–Turing {#tesi}
 
-La definizione di Turing e quella di Church, benché formulate in termini molto diversi, individuano la stessa classe di funzioni, come Turing dimostrò in appendice al proprio lavoro; altrettanto accade con le funzioni ricorsive di Gödel e Kleene e con tutti i modelli proposti in seguito. Su tale convergenza si fonda la **tesi di Church–Turing**, secondo la quale le funzioni calcolabili con un procedimento effettivo sono quelle calcolabili da una macchina di Turing. La tesi non è un teorema, perché uno dei suoi termini è una nozione intuitiva, e la fiducia di cui gode deriva dall’assenza di controesempi in circa novant’anni.
+Nell’appendice al suo articolo Turing dimostrò l’equivalenza fra il proprio modello e quello di Church. Entrambi individuano la stessa classe di funzioni, quella delle funzioni ricorsive di Gödel e Kleene. La dimostrazione di equivalenza è possibile perché per ciascuno dei modelli si dispone di una definizione matematica delle operazioni ammesse.
 
-Il confine fra problemi decidibili e indecidibili rimane lo stesso anche per il calcolo quantistico, poiché un circuito su $n$ qubit si può simulare con una macchina di Turing, conservando i $2^n$ numeri complessi che ne descrivono lo stato e aggiornandoli porta dopo porta con la precisione desiderata; ciò che è indecidibile per la seconda lo rimane per il primo. La differenza riguarda il costo della simulazione, e per discuterla occorrono gli strumenti che verranno introdotti nelle prossime lezioni.
+La **tesi di Church–Turing** afferma che ogni funzione calcolabile mediante un procedimento effettivo è calcolabile da una macchina di Turing. Qui l’espressione «procedimento effettivo» conserva il senso intuitivo da cui è partita l’indagine e per questo la tesi non si presta a una dimostrazione dello stesso tipo. La concordanza fra formalizzazioni indipendenti e l’assenza di controesempi costituiscono argomenti a suo favore.
+
+La classe dei problemi decidibili rimane invariata anche nei modelli di calcolo quantistico qui considerati. Una macchina di Turing può infatti simulare un circuito su $n$ qubit conservando i $2^n$ numeri complessi che ne descrivono lo stato e aggiornandoli, porta dopo porta, con la precisione desiderata. A parità di precisione, ogni qubit aggiunto raddoppia la memoria occupata da questi numeri. Per confrontare l’efficienza dei due modelli occorrerà quindi esaminare come variano il tempo di calcolo e la memoria richiesta al crescere della dimensione dell’ingresso.
 
 ## Esercizio: Il predecessore modulo 8 {#predecessore}
 
-Si costruisca il circuito che sostituisce ogni numero di tre cifre con il precedente, e 000 con 111. La verifica controlla l’effetto su tutti gli ingressi.
+Si costruisca un circuito che sottragga un’unità modulo 8 al numero binario di tre cifre contenuto nel registro. Fra gli otto ingressi su cui si verifica il circuito è compreso 000, il cui predecessore è 111.
 
 ```inizio
 qubit[3] q;
-// Il predecessore del numero contenuto in q.
+// Il registro q dovrà contenere il predecessore del numero iniziale.
 
 ```
 ```soluzione confronta=trasformazione
 qubit[3] q;
 // La cifra delle unità cambia sempre.
 x q[0];
-// Se ora vale 1, il numero terminava per 0: occorre un prestito dalla cifra di peso 2.
+// Se la cifra delle unità ora vale 1, prima valeva 0 e occorre un prestito dalla cifra di peso 2.
 cx q[0], q[1];
 // Se anche la cifra di peso 2 è passata da 0 a 1, il prestito prosegue fino alla cifra di peso 4.
 ccx q[1], q[0], q[2];
@@ -105,8 +119,8 @@ cx q[0], q[1];
 x q[0];
 ```
 ```suggerimento
-Il predecessore annulla l’effetto del successore, e ogni porta del programma precedente è l’inversa di sé stessa.
+Per risalire dal successore al numero di partenza occorre invertire il circuito precedente. Ciascuna delle sue porte è l’inversa di sé stessa.
 ```
 ```suggerimento
-Per invertire una successione di operazioni si eseguono le inverse nell’ordine opposto.
+Per ripristinare il valore di ciascuna cifra occorre applicare le porte in ordine inverso, a partire da quella che agisce sulle unità.
 ```
