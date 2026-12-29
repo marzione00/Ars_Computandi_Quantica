@@ -4,7 +4,7 @@ obiettivo: Dimostrare che tutte le basi di uno spazio vettoriale di dimensione f
 simbolo: vettori
 fonti: H. Grassmann, Die lineale Ausdehnungslehre, 1844 | G. Peano, Calcolo geometrico secondo l’Ausdehnungslehre di H. Grassmann, 1888 | P. A. M. Dirac, A New Notation for Quantum Mechanics, 1939 | I. S. Reed, G. Solomon, Polynomial Codes over Certain Finite Fields, 1960 | A. Shamir, How to Share a Secret, 1979 | J.-L. Dorier, A General Outline of the Genesis of Vector Space Theory, 1995 | Lay, §§1.3, 1.7, 4.1, 4.3–4.7 | Zee, pp. 29–31 | Mermin, app. A
 ---
-Un’oscillazione sinusoidale si può descrivere combinando un seno e un coseno oppure due esponenziali complessi. Le formule di Euler consentono di passare dai coefficienti della prima rappresentazione a quelli della seconda e viceversa, lasciando invariato il moto descritto.
+Le formule di Eulero permettono di scrivere un’oscillazione sinusoidale sia come combinazione di un seno e di un coseno sia come somma di due esponenziali complessi moltiplicati per opportuni coefficienti. Il passaggio da una rappresentazione all’altra è un esempio di cambiamento di base nello spazio delle soluzioni dell’equazione del moto.
 
 Nello studio dei moti di una corda vibrante e delle soluzioni dell’equazione di Schrödinger si incontrano esempi della stessa struttura algebrica, lo spazio vettoriale. Riprendendo il calcolo con grandezze geometriche in dimensione arbitraria introdotto da Hermann Grassmann nel 1844, Giuseppe Peano formulò nel 1888 gli assiomi degli spazi vettoriali in una forma prossima a quella attuale.
 
@@ -51,7 +51,7 @@ Una famiglia ordinata di vettori linearmente indipendenti che generano lo spazio
 
 Per l’oscillatore armonico, le soluzioni $\cos\omega t$ e $\sin\omega t$ sono indipendenti. Infatti, se $a\cos\omega t + b\sin\omega t$ si annulla a ogni istante, ponendo $t = 0$ si trova $a = 0$ e, dopo un quarto di periodo, per $t = \pi/2\omega$, si trova $b = 0$.
 
-Per verificare che le due funzioni generino lo spazio, si consideri una soluzione con posizione iniziale $u(0)$ e velocità iniziale $u'(0)$. La combinazione di coseno e seno con coefficienti $a = u(0)$ e $b = u'(0)/\omega$ soddisfa le stesse condizioni iniziali e dunque, per il teorema di unicità, coincide con la soluzione assegnata. Poiché le formule di Euler esprimono il seno e il coseno in funzione di $e^{i\omega t}$ ed $e^{-i\omega t}$ e viceversa, anche i due esponenziali formano una base dello spazio complesso delle soluzioni.
+Per verificare che le due funzioni generino lo spazio, si consideri una soluzione con posizione iniziale $u(0)$ e velocità iniziale $u'(0)$. La combinazione di coseno e seno con coefficienti $a = u(0)$ e $b = u'(0)/\omega$ soddisfa le stesse condizioni iniziali e dunque, per il teorema di unicità, coincide con la soluzione assegnata. Poiché le formule di Eulero esprimono il seno e il coseno in funzione di $e^{i\omega t}$ ed $e^{-i\omega t}$ e viceversa, anche i due esponenziali formano una base dello spazio complesso delle soluzioni.
 
 ## Il teorema di sostituzione e la dimensione dello spazio {#dimensione}
 
@@ -75,7 +75,7 @@ Le colonne con un solo 1 e zeri nelle altre posizioni costituiscono la base cano
 Il vettore in ambra è una combinazione dei vettori azzurri. Il secondo vettore, esterno alla retta generata dal primo, permette di raggiungere tutti i punti di un piano. Aggiungendo un terzo vettore esterno al piano si genera lo spazio tridimensionale.
 ```
 
-Nello spazio delle funzioni definite su un intervallo di lunghezza positiva, le potenze $1, x, x^2, \ldots$ formano una famiglia indipendente, perché un polinomio nullo su tutto l’intervallo ha tutti i coefficienti nulli. Il teorema esclude quindi l’esistenza di una base finita. Per estendere il calcolo delle combinazioni lineari alle serie di funzioni occorre precisare in quale senso le somme parziali convergano, come si farà nella lezione 6. Per un registro di $n$ qubit lo spazio degli stati ha invece dimensione finita, pari a $2^n$.
+Nello spazio delle funzioni definite su un intervallo di lunghezza positiva, le potenze $1, x, x^2, \ldots$ formano una famiglia indipendente, perché un polinomio nullo su tutto l’intervallo ha tutti i coefficienti nulli. Il teorema esclude quindi l’esistenza di una base finita. Per estendere il calcolo delle combinazioni lineari alle serie di funzioni occorre precisare in quale senso le somme parziali convergano, come si farà nella lezione A.6. Per un registro di $n$ qubit lo spazio degli stati ha invece dimensione finita, pari a $2^n$.
 
 ## Le coordinate di un vettore e il cambiamento di base {#cambio}
 
@@ -89,11 +89,11 @@ A ogni vettore corrisponde una sola colonna di coordinate, perciò la matrice $B
 Le linee sottili uniscono i punti che hanno una coordinata intera in comune. Nel passaggio dalla base canonica alla base obliqua cambiano le direzioni del reticolo, mentre il vettore in ambra conserva entrambi gli estremi.
 ```
 
-Per un qubit, gli stati $\ket{0}$ e $\ket{1}$ costituiscono la base computazionale. Un’altra base è formata dagli stati
+Per un qubit, gli stati $\ket{0}$ e $\ket{1}$ costituiscono la base di calcolo. Un’altra base è formata dagli stati
 
 $$\ket{+} = \frac{\ket{0} + \ket{1}}{\sqrt{2}}, \quad \ket{-} = \frac{\ket{0} - \ket{1}}{\sqrt{2}},$$
 
-le cui coordinate nella base computazionale sono le colonne della matrice di Hadamard. Poiché questa matrice coincide con la propria inversa, la si può usare in entrambi i versi del cambiamento di base. Per uno stato di ampiezze $3/5$ e $4/5$ nella base computazionale si ottengono, nella base degli stati più e meno, le coordinate
+le cui coordinate nella base di calcolo sono le colonne della matrice di Hadamard. Poiché questa matrice coincide con la propria inversa, la si può usare in entrambi i versi del cambiamento di base. Per uno stato di ampiezze $3/5$ e $4/5$ nella base di calcolo si ottengono, nella base degli stati più e meno, le coordinate
 
 $$\frac{1}{\sqrt{2}}\left(\frac{3}{5} + \frac{4}{5}\right) = \frac{7}{5\sqrt{2}}, \quad \frac{1}{\sqrt{2}}\left(\frac{3}{5} - \frac{4}{5}\right) = -\frac{1}{5\sqrt{2}}.$$
 
@@ -104,7 +104,7 @@ Il cambiamento di coordinate descritto dalla (7) lascia invariato lo stato. Nel 
 
 // Il qubit q si trova inizialmente nello stato zero.
 qubit q;
-// La rotazione prepara le ampiezze reali 3/5 e 4/5 nella base computazionale.
+// La rotazione prepara le ampiezze reali 3/5 e 4/5 nella base di calcolo.
 ry(2 * arccos(3/5)) q;
 // La porta H trasforma le ampiezze secondo la stessa matrice che interviene nel cambio di base.
 h q;
@@ -130,7 +130,7 @@ I tre polinomi sono dunque indipendenti e formano una base dello spazio di dimen
 Nei punti di ascissa 1, 2 e 3 sono prescritti i valori 2, 3 e 1,5. Ciascuna curva parziale passa per uno dei tre punti assegnati e si annulla alle altre due ascisse. La somma delle tre curve dà la parabola interpolante.
 ```
 
-Per moltiplicare due polinomi a partire dai coefficienti, l’applicazione diretta della proprietà distributiva richiede circa $d^2$ prodotti se entrambi i polinomi hanno grado $d$. Se invece si conoscono i valori, basta moltiplicare fra loro quelli corrispondenti alla stessa ascissa. Occorre però disporre di un numero di punti distinti superiore al grado del prodotto, che può essere doppio rispetto a quello dei fattori. Per due polinomi di secondo grado servono quindi, in generale, cinque punti. La lezione 4 mostra come la scelta delle radici dell’unità consenta di passare rapidamente dai coefficienti ai valori e viceversa.
+Per moltiplicare due polinomi a partire dai coefficienti, l’applicazione diretta della proprietà distributiva richiede circa $d^2$ prodotti se entrambi i polinomi hanno grado $d$. Se invece si conoscono i valori, basta moltiplicare fra loro quelli corrispondenti alla stessa ascissa. Occorre però disporre di un numero di punti distinti superiore al grado del prodotto, che può essere doppio rispetto a quello dei fattori. Per due polinomi di secondo grado servono quindi, in generale, cinque punti. La lezione A.4 mostra come la scelta delle radici dell’unità consenta di passare rapidamente dai coefficienti ai valori e viceversa.
 
 ## L’interpolazione nei codici di Reed–Solomon e nella condivisione di un segreto {#classico}
 
@@ -179,7 +179,7 @@ $$s_n = \frac{\varphi^n - \eta^n}{\sqrt{5}}.$$
 
 Per $n = 6$, arrotondando i termini intermedi alla terza cifra decimale, si trova $(17{,}944 - 0{,}056)/2{,}236 = 8$. Poiché il valore assoluto della seconda radice è minore di 1, il termine $\eta^n$ tende a zero. Per $n$ abbastanza grande, $s_n$ è quindi l’intero più vicino a $\varphi^n/\sqrt{5}$.
 
-Se si fa avanzare ciascuna progressione di un posto, si ottiene la stessa progressione moltiplicata per la sua ragione. Le due progressioni sono dunque autovettori dell’operazione che trasla una successione di un posto. Nella base che esse formano, la traslazione moltiplica separatamente le due coordinate per le rispettive ragioni, come si vedrà più in generale nella lezione 7.
+Se si fa avanzare ciascuna progressione di un posto, si ottiene la stessa progressione moltiplicata per la sua ragione. Le due progressioni sono dunque autovettori dell’operazione che trasla una successione di un posto. Nella base che esse formano, la traslazione moltiplica separatamente le due coordinate per le rispettive ragioni, come si vedrà più in generale nella lezione A.7.
 ```
 
 ## Problema: Interpolazione e soglia di ricostruzione nello schema di Shamir {#segreto}
@@ -197,5 +197,5 @@ Si considerino ora soltanto le prime due quote. Fissato uno dei tredici possibil
 
 Le coppie di coefficienti sono 169 ed equiprobabili. La probabilità di osservare le due quote assegnate è dunque 1/169 qualunque sia il segreto. Conoscere le quote lascia perciò invariate le probabilità iniziali dei possibili segreti, anche se queste erano diverse fra loro.
 
-Lo stesso argomento vale per ogni coppia di quote, perché le due ascisse sono distinte e diverse da zero. Tutti i denominatori che compaiono nell’interpolazione sono quindi invertibili modulo 13, come segue dalla proprietà dei numeri primi esaminata nella lezione 11.
+Lo stesso argomento vale per ogni coppia di quote, perché le due ascisse sono distinte e diverse da zero. Tutti i denominatori che compaiono nell’interpolazione sono quindi invertibili modulo 13, come segue dalla proprietà dei numeri primi esaminata nella lezione A.11.
 ```

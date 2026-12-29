@@ -1,10 +1,10 @@
 ---
-titolo: Il campo e l’onda
+titolo: Propagazione della luce e campo elettromagnetico
 obiettivo: Ricostruire il passaggio dalla teoria ondulatoria della luce all’elettromagnetismo e discutere la portata delle verifiche sperimentali.
 simbolo: campo
 fonti: C. Huygens, Traité de la lumière, 1690 | I. Newton, Opticks, 1704 | T. Young, On the Theory of Light and Colours, 1802 | A. Fresnel, Mémoire sur la diffraction de la lumière, 1819 | L. Foucault, Méthode générale pour mesurer la vitesse de la lumière dans l’air et les milieux transparents, 1850 | J. C. Maxwell, A Dynamical Theory of the Electromagnetic Field, 1865 | A. A. Michelson, E. W. Morley, On the Relative Motion of the Earth and the Luminiferous Ether, 1887 | A. Einstein, Zur Elektrodynamik bewegter Körper, 1905 | P. Duhem, La théorie physique, son objet et sa structure, 1906 | J. Worrall, Structural Realism: The Best of Both Worlds?, 1989
 ---
-Per descrivere lo stato di un pendolo bastano due numeri. Se si vuole descrivere lo stato di un’onda luminosa, occorre invece specificare, a uno stesso istante, il campo elettrico e il campo magnetico in ogni punto dello spazio. Questa formulazione della teoria della luce risale alla seconda metà dell’Ottocento. Quasi due secoli prima, Huygens aveva descritto la propagazione della luce in termini del moto di un mezzo materiale.
+Per assegnare lo stato del pendolo a un dato istante bastano l’angolo del filo con la verticale e la velocità angolare. Nel caso di un’onda luminosa occorre specificare, allo stesso istante, i valori del campo elettrico e del campo magnetico in ogni punto dello spazio. Questa descrizione della luce risale alla seconda metà dell’Ottocento, quasi due secoli dopo che Huygens ne aveva ricondotto la propagazione al moto di un mezzo materiale.
 
 ## Le teorie della luce e il principio di interferenza {#controversia}
 
@@ -58,9 +58,9 @@ dove $\varepsilon_0$ e $\mu_0$ sono costanti che si possono determinare mediante
 In ogni punto dell’asse le due frecce rappresentano il campo elettrico e quello magnetico. Entrambi sono perpendicolari alla direzione di propagazione dell’onda e perpendicolari fra loro.
 ```
 
-Fra il 1886 e il 1888 Heinrich Hertz produsse e rivelò in laboratorio onde elettromagnetiche. Alla concordanza fra due determinazioni indipendenti della velocità di propagazione si aggiungeva così la possibilità di studiare direttamente le onde previste dalle equazioni di Maxwell. Un altro confronto fra misure indipendenti avrà rilievo nella lezione 4, a proposito delle costanti ricavate da Planck.
+Fra il 1886 e il 1888 Heinrich Hertz produsse e rivelò in laboratorio onde elettromagnetiche. Alla concordanza fra due determinazioni indipendenti della velocità di propagazione si aggiungeva così la possibilità di studiare direttamente le onde previste dalle equazioni di Maxwell. Un altro confronto fra misure indipendenti avrà rilievo nella lezione O.4, a proposito delle costanti ricavate da Planck.
 
-Durante le stesse ricerche Hertz osservò che la luce ultravioletta facilitava lo scoccare di una scintilla fra due conduttori. Annotò il fenomeno senza darne una spiegazione. Come si vedrà nella lezione 5, il successivo studio dell’effetto fotoelettrico mise in evidenza i limiti della teoria ondulatoria nella descrizione degli scambi di energia fra luce e materia.
+Durante le stesse ricerche Hertz osservò che la luce ultravioletta facilitava lo scoccare di una scintilla fra due conduttori. Annotò il fenomeno senza darne una spiegazione. Come si vedrà nella lezione O.5, il successivo studio dell’effetto fotoelettrico mise in evidenza i limiti della teoria ondulatoria nella descrizione degli scambi di energia fra luce e materia.
 
 ## L’ipotesi dell’etere e il realismo strutturale {#etere}
 
@@ -76,7 +76,7 @@ Nel 1989 John Worrall richiamò l’attenzione sulle formule che Fresnel aveva d
 
 ## Modi del campo e ampiezze di un registro di qubit {#gradi}
 
-Per una particella libera di muoversi nello spazio occorrono sei numeri, mentre per descrivere un campo si assegnano una o più grandezze in ciascun punto. In una cavità si può rappresentare il campo come una sovrapposizione di oscillazioni elementari, dette **modi**, ciascuna con una frequenza caratteristica. Anziché specificare il campo punto per punto, si assegnano allora le ampiezze dei modi. L’analisi di Fourier, esposta nella lezione 4 di Algebra, permette di passare da una rappresentazione all’altra. Il modulo 5 ne studia la versione discreta per un registro di qubit.
+Per una particella libera di muoversi nello spazio occorrono sei numeri, mentre per descrivere un campo si assegnano una o più grandezze in ciascun punto. In una cavità si può rappresentare il campo come una sovrapposizione di oscillazioni elementari, dette **modi**, ciascuna con una frequenza caratteristica. Anziché specificare il campo punto per punto, si assegnano allora le ampiezze dei modi. L’analisi di Fourier, esposta nella lezione A.4, permette di passare da una rappresentazione all’altra. Il modulo 5 ne studia la versione discreta per un registro di qubit.
 
 La rappresentazione in termini di modi permette di confrontare le risorse necessarie per descrivere un insieme di onde classiche e un registro di qubit.
 
@@ -84,7 +84,7 @@ La rappresentazione in termini di modi permette di confrontare le risorse necess
 Per sei onde classiche a due componenti si contano dodici ampiezze, mentre per uno stato generico di sei qubit occorre un’ampiezza per ciascuna delle 64 configurazioni binarie.
 ```
 
-Per un’onda luminosa di direzione assegnata si possono scegliere due polarizzazioni ortogonali e specificare l’ampiezza di ciascuna. Anche lo stato puro di un qubit si descrive mediante due ampiezze. Se si considerano $n$ onde distinte, le rispettive coppie di ampiezze formano un elenco di $2n$ numeri. Per descrivere uno stato puro generico di $n$ qubit occorre invece assegnare un’ampiezza a ciascuna delle $2^n$ configurazioni della base computazionale.
+Per un’onda luminosa di direzione assegnata si possono scegliere due polarizzazioni ortogonali e specificare l’ampiezza di ciascuna. Anche lo stato puro di un qubit si descrive mediante due ampiezze. Se si considerano $n$ onde distinte, le rispettive coppie di ampiezze formano un elenco di $2n$ numeri. Per descrivere uno stato puro generico di $n$ qubit occorre invece assegnare un’ampiezza a ciascuna delle $2^n$ configurazioni della *base di calcolo*, detta anche *base computazionale*. A ogni configurazione corrisponde una stringa di bit, uno per ciascun qubit.
 
 Questa diversa legge di composizione, espressa in meccanica quantistica dal prodotto tensoriale, ha una conseguenza per la simulazione ottica di un circuito. Si può riprodurre l’interferenza fra i cammini di $n$ qubit associando a ciascuna configurazione un modo classico distinto, a condizione di disporre di $2^n$ modi. Alla descrizione dei sistemi composti mediante il prodotto tensoriale è dedicata la lezione 2.5.
 

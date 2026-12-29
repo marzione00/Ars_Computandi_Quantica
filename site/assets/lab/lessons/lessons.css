@@ -174,6 +174,11 @@
 }
 /* On a phone the formula starts at the margin; one that is still too long scrolls, with its number after it. */
 @media (max-width: 640px) {
+  /* An inline expression can be wider than a phone, as in the projection theorem in A.3. */
+  .prose > p:not(.formula):has(math) {
+    overflow-x: auto;
+    padding-block: 0.3em;
+  }
   .prose .formula {
     grid-template-columns: 0 max-content minmax(2.6em, 1fr);
   }

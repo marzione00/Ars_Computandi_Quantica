@@ -4,7 +4,7 @@ obiettivo: Interpretare il prodotto di numeri complessi nel piano e ricavare le 
 simbolo: rotazione
 fonti: R. Bombelli, L’Algebra, 1572 | L. Euler, Introductio in analysin infinitorum, 1748 | C. Wessel, Om Directionens analytiske Betegning, 1799 | J.-R. Argand, Essai sur une manière de représenter les quantités imaginaires dans les constructions géométriques, 1806 | W. R. Hamilton, Theory of Conjugate Functions, or Algebraic Couples, 1837 | C. P. Steinmetz, Complex Quantities and Their Use in Electrical Engineering, 1893 | E. Bernstein, U. Vazirani, Quantum Complexity Theory, 1997 | D. Aharonov, A Simple Proof that Toffoli and Hadamard are Quantum Universal, 2003 | M.-O. Renou e altri, Quantum Theory Based on Real Numbers Can Be Experimentally Falsified, 2021 | M.-C. Chen e altri, Ruling Out Real-Valued Standard Formalism of Quantum Theory, 2022 | Lay, app. B, §5.5
 ---
-Nell’esperimento delle due fenditure, un punto dello schermo che riceve luce da ciascuna fenditura aperta separatamente può rimanere al buio quando si aprono entrambe. Per calcolare l’intensità in quel punto occorre conoscere la differenza di fase fra le onde. Nel piano complesso, due onde di uguale ampiezza in opposizione di fase si rappresentano con due vettori di uguale lunghezza e verso opposto, la cui somma è nulla.
+Nell’esperimento delle due fenditure, ciascuna fenditura aperta da sola può illuminare un punto dello schermo che rimane al buio quando si aprono entrambe. In quel punto le due onde giungono con uguale ampiezza e in opposizione di fase. Nel piano complesso le oscillazioni si rappresentano allora con due vettori di uguale lunghezza e verso opposto, la cui somma è nulla.
 
 La possibilità di rappresentare un’oscillazione mediante un vettore rotante si comprende studiando la legge di moltiplicazione dei numeri complessi. La forma algebrica di questa legge si riconosce già nel calcolo con cui, nel 1572, Rafael Bombelli ricavò una soluzione reale di un’equazione di terzo grado passando per le radici quadrate di numeri negativi.
 
@@ -60,13 +60,13 @@ dove i coefficienti fra parentesi sono, per le formule di addizione, il coseno e
 Il primo fattore ha modulo 0,9 e argomento 35°. Per ottenere il prodotto, rappresentato in ambra, si ruota di 35° il secondo fattore, di argomento 70°, e si riduce la sua lunghezza da 1,2 a 1,08. L’argomento finale è 105°.
 ```
 
-## La formula di Euler e le funzioni trigonometriche {#esponenziale}
+## La formula di Eulero e le funzioni trigonometriche {#esponenziale}
 
 Sulla circonferenza unitaria, l’addizione degli argomenti corrisponde alla moltiplicazione dei numeri complessi. Per esprimere questa corrispondenza mediante l’esponenziale si consideri la funzione $f(\theta) = \cos\theta + i\sin\theta$. Derivando rispetto all’angolo espresso in radianti si ottiene
 
 $$f'(\theta) = -\sin\theta + i\cos\theta = i f(\theta), \quad f(0) = 1.$$
 
-La funzione esponenziale $e^{k\theta}$ è caratterizzata, per $k$ reale, dalla condizione che il suo valore nell’origine sia 1 e che la sua derivata sia il prodotto di $k$ per la funzione stessa. La (8) mostra che, estendendo questa caratterizzazione al caso $k = i$, si ottiene la **formula di Euler**, pubblicata nel 1748,
+La funzione esponenziale $e^{k\theta}$ è caratterizzata, per $k$ reale, dalla condizione che il suo valore nell’origine sia 1 e che la sua derivata sia il prodotto di $k$ per la funzione stessa. La (8) mostra che, estendendo questa caratterizzazione al caso $k = i$, si ottiene la **formula di Eulero**, pubblicata nel 1748,
 
 $$e^{i\theta} = \cos\theta + i\sin\theta.$$
 
@@ -112,7 +112,7 @@ A sinistra si elevano le otto radici ottave dell’unità, nell’ordine, agli e
 
 ## Fase globale e fase relativa di un qubit {#fasi}
 
-Lo stato puro di un qubit è rappresentato, nella base computazionale, da due ampiezze complesse $\alpha$ e $\beta$ che soddisfano la condizione $|\alpha|^2 + |\beta|^2 = 1$. I due addendi sono le probabilità degli esiti 0 e 1 in una misura nella stessa base. Moltiplicando entrambe le ampiezze per il fattore $e^{i\gamma}$ si introduce una **fase globale**. Per la linearità dell’evoluzione, il fattore comune si conserva anche dopo l’applicazione di altre porte e scompare nel calcolo delle probabilità.
+Lo stato puro di un qubit è rappresentato, nella base di calcolo, da due ampiezze complesse $\alpha$ e $\beta$ che soddisfano la condizione $|\alpha|^2 + |\beta|^2 = 1$. I due addendi sono le probabilità degli esiti 0 e 1 in una misura nella stessa base. Moltiplicando entrambe le ampiezze per il fattore $e^{i\gamma}$ si introduce una **fase globale**. Per la linearità dell’evoluzione, il fattore comune si conserva anche dopo l’applicazione di altre porte e scompare nel calcolo delle probabilità.
 
 Quando entrambe le ampiezze sono diverse da zero, la differenza fra gli argomenti di $\alpha$ e di $\beta$ ne definisce la **fase relativa**. Il suo effetto sulle probabilità si osserva combinando le ampiezze con una porta H. Nel circuito seguente la porta di fase introduce uno sfasamento $\varphi = \pi/3$ fra i due termini della sovrapposizione.
 

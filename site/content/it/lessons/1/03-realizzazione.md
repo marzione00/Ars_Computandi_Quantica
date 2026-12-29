@@ -24,7 +24,7 @@ Per un decadimento esponenziale, dopo un tempo caratteristico lo scostamento dal
 
 ## Controllo mediante impulsi risonanti {#rabi}
 
-Il metodo di controllo si ricava dalla teoria della risonanza sviluppata da Isidor Rabi negli anni Trenta e discussa nella lezione 10 di Meccanica. Per due livelli separati dall’energia $\Delta E$, un campo oscillante di frequenza $\nu = \Delta E / h$ è in risonanza con la transizione. Nel riferimento rotante il vettore di Bloch ruota attorno a un asse del piano equatoriale con velocità angolare $\Omega$ proporzionale all’ampiezza del campo. Se il sistema parte dal livello inferiore e l’ampiezza dell’impulso è costante, trascurando il rumore si ottiene per la probabilità di eccitazione
+Il metodo di controllo si ricava dalla teoria della risonanza sviluppata da Isidor Rabi negli anni Trenta e discussa nella lezione M.10. Per due livelli separati dall’energia $\Delta E$, un campo oscillante di frequenza $\nu = \Delta E / h$ è in risonanza con la transizione. Nel riferimento rotante il vettore di Bloch ruota attorno a un asse del piano equatoriale con velocità angolare $\Omega$ proporzionale all’ampiezza del campo. Se il sistema parte dal livello inferiore e l’ampiezza dell’impulso è costante, trascurando il rumore si ottiene per la probabilità di eccitazione
 
 $$P(1) = \sin^2\frac{\Omega t}{2}.$$
 
@@ -51,7 +51,7 @@ c = measure q;
 
 ## Giunzione Josephson e temperatura di esercizio {#superconduttori}
 
-In un circuito lineare costituito da un induttore e da un condensatore, la quantizzazione dell’energia dà luogo a livelli equidistanti. Un segnale risonante con la prima transizione può quindi eccitare anche le successive. Per selezionare due livelli si può introdurre una giunzione Josephson, nella quale coppie di elettroni passano per effetto tunnel attraverso una sottile barriera isolante fra due superconduttori. Come si è visto nella lezione 8 di Meccanica, la dipendenza non lineare della corrente dalla differenza di fase fra i due superconduttori rende diverse le frequenze delle transizioni.
+In un circuito lineare costituito da un induttore e da un condensatore, la quantizzazione dell’energia dà luogo a livelli equidistanti. Un segnale risonante con la prima transizione può quindi eccitare anche le successive. Per selezionare due livelli si può introdurre una giunzione Josephson, nella quale coppie di elettroni passano per effetto tunnel attraverso una sottile barriera isolante fra due superconduttori. Come si è visto nella lezione M.8, la dipendenza non lineare della corrente dalla differenza di fase fra i due superconduttori rende diverse le frequenze delle transizioni.
 
 Nel 1984 e nel 1985 John Clarke, Michel Devoret e John Martinis osservarono in circuiti di questo tipo l’effetto tunnel macroscopico e la quantizzazione dei livelli di energia, risultati per i quali ricevettero il premio Nobel per la fisica nel 2025. Nel 1999 Yasunobu Nakamura e collaboratori controllarono con brevi impulsi di tensione l’evoluzione coerente fra due stati di carica di un elettrodo superconduttore.
 

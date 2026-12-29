@@ -13,8 +13,9 @@ def pictures(page, base, language):
     figures = circuits = steps = 0
     for term in json.loads((SITE / f'content/{language}/glossario.json').read_text())['terms']:
         entry = page.locator('#' + term['id'])
-        entry.scroll_into_view_if_needed()
-        expect(entry.locator('.stage svg')).to_be_visible()
+        # Drawings are loaded on demand, after their placeholder enters the viewport.
+        entry.locator('figure').scroll_into_view_if_needed()
+        expect(entry.locator('.stage svg')).to_be_visible(timeout=18000)
         expect(entry.locator('figcaption')).not_to_be_empty()
         figure = entry.locator('.figure')
         if entry.locator('.count').count():

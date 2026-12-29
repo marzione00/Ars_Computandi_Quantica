@@ -4,9 +4,9 @@ obiettivo: Confrontare le due formulazioni della tesi di Church–Turing e disti
 simbolo: nastro
 fonti: A. M. Turing, On Computable Numbers, 1936 | R. P. Feynman, Simulating Physics with Computers, 1982 | D. Deutsch, Quantum Theory, the Church–Turing Principle and the Universal Quantum Computer, 1985 | F. Arute e altri, Quantum Supremacy Using a Programmable Superconducting Processor, 2019 | R. Raz, A. Tal, Oracle Separation of BQP and PH, 2019
 ---
-Nella lezione 0.1 la macchina universale di Turing riceveva sul nastro la descrizione di un’altra macchina e ne eseguiva le istruzioni. Quando legge la descrizione di un circuito quantistico e calcola le probabilità dei suoi esiti, il simulatore del laboratorio svolge un compito analogo.
+La macchina universale di Turing della lezione 0.1 esegue le istruzioni di un’altra macchina a partire dalla descrizione che ne riceve sul nastro. In modo analogo, il simulatore del laboratorio legge la descrizione di un circuito quantistico e calcola le probabilità dei suoi esiti.
 
-Un circuito di quattro qubit, come quello che conclude la lezione, si simula su un comune calcolatore conservando in memoria sedici numeri complessi. Se si passa a quaranta qubit, la stessa rappresentazione richiede oltre mille miliardi di numeri complessi. La possibilità di eseguire la simulazione e il costo che essa comporta intervengono in due formulazioni diverse della tesi di Church–Turing.
+Per rappresentare lo stato dei quattro qubit del circuito che conclude la lezione bastano sedici ampiezze complesse. Con quaranta qubit lo stesso metodo richiederebbe oltre mille miliardi di ampiezze. La distinzione fra la possibilità di simulare un calcolo e le risorse necessarie per eseguirlo è alla base del confronto fra la tesi di Church–Turing della lezione 0.1 e la sua formulazione estesa, discussa nella lezione 4.1.
 
 ```figura nome=storia
 Fra le sette date della cronologia, il 1936 e il 1985 corrispondono alle due nozioni di macchina universale discusse nel testo. La prima esegue le istruzioni di una macchina di Turing qualsiasi, la seconda estende la simulazione ai sistemi quantistici.

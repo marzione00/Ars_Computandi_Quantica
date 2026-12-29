@@ -4,7 +4,7 @@ obiettivo: Ricavare dalle misure di Alice le correzioni di Bob e distinguere lo 
 simbolo: teletrasporto
 fonti: C. H. Bennett e altri, Teleporting an Unknown Quantum State via Dual Classical and Einstein–Podolsky–Rosen Channels, 1993 | D. Bouwmeester e altri, Experimental Quantum Teleportation, 1997 | D. Boschi e altri, Experimental Realization of Teleporting an Unknown Pure Quantum State, 1998 | Mermin, §6.5 | Wilde, §6.2
 ---
-Nella codifica superdensa Alice invia un qubit e Bob ricava due bit da una misura congiunta. Nel **teletrasporto** la misura congiunta spetta ad Alice, che ne comunica a Bob i due bit di esito. Se i due interlocutori condividono una coppia di Bell, Bob può usare quei bit per riprodurre sul proprio qubit lo stato di un terzo qubit affidato ad Alice, anche quando nessuno dei due ne conosce le ampiezze.
+Nella codifica superdensa, una volta condivisa la coppia di Bell, Alice invia un qubit e Bob ricava due bit da una misura congiunta. Nel **teletrasporto** è Alice a eseguire la misura congiunta, sul proprio qubit della coppia e su un terzo qubit di cui intende trasferire lo stato. I due bit con cui comunica l’esito consentono a Bob di riprodurre quello stato sul proprio qubit, anche quando nessuno dei due ne conosce le ampiezze.
 
 Charles Bennett, Gilles Brassard, Claude Crépeau, Richard Jozsa, Asher Peres e William Wootters descrissero il protocollo nel 1993. Le prime realizzazioni con fotoni furono pubblicate nel 1997 dal gruppo di Anton Zeilinger a Innsbruck e nel 1998 da quello di Francesco De Martini a Roma.
 

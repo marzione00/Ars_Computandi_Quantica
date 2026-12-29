@@ -1,17 +1,17 @@
 ---
-titolo: Stati e vettori
+titolo: Vettori di stato e basi di misura
 obiettivo: Rappresentare uno stato puro in basi ortonormali diverse e ricavare dai prodotti scalari le probabilità di misura.
 simbolo: vettori
 slide: 319
 fonti: W. Heisenberg, Über quantentheoretische Umdeutung, 1925 | E. Schrödinger, Quantisierung als Eigenwertproblem, 1926 | P. A. M. Dirac, The Principles of Quantum Mechanics, 1930 | P. A. M. Dirac, A New Notation for Quantum Mechanics, 1939 | J. von Neumann, Mathematische Grundlagen der Quantenmechanik, 1932 | Mermin, app. A
 ---
-Nell’interferometro della lezione 1.1, la rivelazione lungo uno dei due cammini e la rivelazione all’uscita, dopo il secondo divisore, corrispondono a due misure diverse. Per calcolare le probabilità degli esiti a partire dallo stato che precede la ricombinazione, conviene esprimere il medesimo vettore in due basi, ciascuna associata a una delle misure.
+Nell’interferometro della lezione 1.1 si può scegliere se rivelare la particella lungo uno dei due cammini oppure a una delle uscite del secondo divisore di fascio. Le due misure si possono riferire entrambe allo stato che precede la ricombinazione. Le ampiezze da cui si ricavano le probabilità degli esiti sono allora le coordinate dello stesso vettore in due diverse basi ortonormali.
 
 La rappresentazione degli stati puri mediante vettori e delle grandezze fisiche mediante operatori lineari è comune alla meccanica delle matrici, elaborata nel 1925 da Werner Heisenberg, Max Born e Pascual Jordan, e alla meccanica ondulatoria, introdotta da Schrödinger nel 1926. Dirac ne diede una formulazione unitaria nel 1930 e von Neumann ne precisò i fondamenti matematici nel 1932. Poiché lo spazio degli stati di un registro di qubit ha dimensione finita, per introdurre la notazione di Dirac del 1939 bastano le operazioni sulle matrici studiate nella parte dedicata all’Algebra.
 
 ## Notazione di Dirac e prodotto scalare {#ket}
 
-Nella notazione di Dirac il simbolo $\ket{\psi}$, detto **ket**, indica il vettore di norma uno che rappresenta lo stato puro del qubit. Fissata una base ortonormale, si dispongono in colonna le sue due componenti complesse. Nella **base computazionale**, detta anche *base di calcolo*, le colonne che rappresentano i due vettori di base e una loro combinazione lineare sono
+Nella notazione di Dirac il simbolo $\ket{\psi}$, detto **ket**, indica il vettore di norma uno che rappresenta lo stato puro del qubit. Fissata una base ortonormale, si dispongono in colonna le sue due componenti complesse. Nella **base di calcolo**, detta anche *base computazionale*, le colonne che rappresentano i due vettori di base e una loro combinazione lineare sono
 
 $$\ket{0} = \pmatrix{1 \\ 0}, \quad \ket{1} = \pmatrix{0 \\ 1}, \quad \alpha\ket{0} + \beta\ket{1} = \pmatrix{\alpha \\ \beta}.$$
 

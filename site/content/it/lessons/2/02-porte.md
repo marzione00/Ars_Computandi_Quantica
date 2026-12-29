@@ -5,7 +5,7 @@ simbolo: matrice
 slide: 354
 fonti: A. Cayley, A Memoir on the Theory of Matrices, 1858 | M. H. Stone, Linear Transformations in Hilbert Space, 1930 | M. H. Stone, On One-Parameter Unitary Groups in Hilbert Space, 1932 | J. von Neumann, Mathematische Grundlagen der Quantenmechanik, 1932 | Mermin, §§1.3, 1.6
 ---
-La porta H che precede la lettura nella lezione 2.1 trasforma le ampiezze del qubit lasciando invariata la somma dei quadrati dei loro moduli. La stessa condizione deve valere per ogni porta di un registro isolato, qualunque sia lo stato iniziale. Per stabilire quali matrici la soddisfino conviene esaminare anzitutto come si ricava la matrice di una porta dalla sua azione sui vettori di base.
+La porta H che precede la lettura nella lezione 2.1 trasforma il vettore di stato conservandone la norma. Poiché questa proprietà deve valere per ogni stato iniziale di un registro isolato, essa impone un vincolo alla matrice che rappresenta la porta. Per ricavarlo conviene esaminare anzitutto come si costruisce la matrice a partire dalle immagini dei vettori di base.
 
 ## Linearità e matrice di una porta {#linearita}
 

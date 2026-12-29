@@ -5,7 +5,7 @@ simbolo: busta
 slide: 46
 fonti: C. H. Bennett, S. J. Wiesner, Communication via One- and Two-Particle Operators on Einstein–Podolsky–Rosen States, 1992 | K. Mattle e altri, Dense Coding in Experimental Quantum Communication, 1996 | Mermin, §6.4 | Wilde, §§6.2, 11.4
 ---
-Il limite di Holevo, discusso nella lezione 1.2, riguarda l’informazione che il destinatario può ricavare dal sistema ricevuto. Se Alice gli invia un qubit e Bob non dispone di altri sistemi correlati con esso, l’informazione accessibile non supera un bit. Se invece i due condividono già una coppia di Bell, all’arrivo del qubit di Alice Bob può eseguire una misura congiunta su due qubit.
+Nelle condizioni del teorema di Holevo discusse nella lezione 1.2, Bob può ricavare al più un bit di informazione dal qubit che Alice gli invia. Il limite si riferisce al caso in cui Bob disponga soltanto del sistema ricevuto. Se i due interlocutori condividono una coppia di Bell prima della scelta del messaggio, Bob può misurare congiuntamente il qubit che riceve da Alice e quello che possiede fin dall’inizio.
 
 Nel 1992 Charles Bennett e Stephen Wiesner dimostrarono che in queste condizioni è possibile comunicare due bit inviando un solo qubit. Il protocollo prende il nome di **codifica superdensa**. Nell’esperimento con fotoni pubblicato nel 1996, Klaus Mattle e i suoi collaboratori riuscirono a distinguere tre messaggi, mentre la misura ideale descritta qui ne distingue quattro.
 

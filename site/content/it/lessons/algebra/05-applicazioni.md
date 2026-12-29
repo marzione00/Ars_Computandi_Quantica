@@ -4,7 +4,7 @@ obiettivo: Costruire la matrice di un operatore in basi diverse e stabilire medi
 simbolo: circuito
 fonti: J. J. Sylvester, Additions to the Articles «On a New Class of Theorems», 1850 | A. Cayley, A Memoir on the Theory of Matrices, 1858 | M. Born, P. Jordan, Zur Quantenmechanik, 1925 | A. Wintner, The Unboundedness of Quantum-Mechanical Matrices, 1947 | H. Wielandt, Über die Unbeschränktheit der Operatoren der Quantenmechanik, 1949 | V. Strassen, Gaussian Elimination is Not Optimal, 1969 | N. J. Higham, Cayley, Sylvester, and Early Matrix Theory, 2008 | M. Shapiro, N. Preguiça, C. Baquero, M. Zawirski, Conflict-free Replicated Data Types, 2011 | Lay, §§1.8, 1.9, 2.1–2.4, 3.1–3.3, 5.4 | Zee, pp. 9–19, 25
 ---
-Nella base canonica la traslazione ciclica di una successione permuta le coordinate, mentre nella base di Fourier moltiplica ciascuna coordinata per un fattore di fase. Le due matrici rappresentano la stessa applicazione lineare. Per stabilire quali proprietà dell’applicazione si possano riconoscere in entrambe, conviene ricavare la regola che lega le matrici al cambiamento di base.
+La traslazione ciclica di una successione, studiata nella lezione A.4, permuta le coordinate nella base canonica e moltiplica ciascuna coordinata per un fattore di fase nella base di Fourier. A una stessa applicazione lineare corrispondono così due matrici di forma diversa. Dalla relazione che le lega si può stabilire quali proprietà della matrice siano indipendenti dalla scelta della base.
 
 Nel 1850 James Joseph Sylvester introdusse il termine *matrice* per indicare una tabella dalla quale si potevano estrarre determinanti. Otto anni più tardi Arthur Cayley ricavò la regola del prodotto di due matrici componendo due sostituzioni lineari e osservò che il risultato dipende in generale dal loro ordine. Nel 1925 Max Born riconobbe il prodotto matriciale nella regola di moltiplicazione introdotta da Werner Heisenberg per le grandezze quantistiche. Nella memoria che Born pubblicò con Pascual Jordan la differenza fra i prodotti della posizione e della quantità di moto, presi nei due ordini, compare nella condizione di quantizzazione.
 
@@ -20,7 +20,7 @@ Per un operatore lineare di uno spazio in sé, fissata una base $\mathbf{e}_1, \
 
 $$A\mathbf{e}_k = \sum_{j=1}^{n} A_{jk}\,\mathbf{e}_j,$$
 
-dove la colonna di indice $k$ contiene le coordinate dell’immagine di $\mathbf{e}_k$. In una base ortonormale, moltiplicando la (2) a sinistra per $\bra{e_j}$, si ottiene $A_{jk} = \bra{e_j}A\ket{e_k}$. Dalla relazione di completezza della lezione 3 segue quindi la rappresentazione $A = \sum_{jk} A_{jk}\ket{e_j}\bra{e_k}$.
+dove la colonna di indice $k$ contiene le coordinate dell’immagine di $\mathbf{e}_k$. In una base ortonormale, moltiplicando la (2) a sinistra per $\bra{e_j}$, si ottiene $A_{jk} = \bra{e_j}A\ket{e_k}$. Dalla relazione di completezza della lezione A.3 segue quindi la rappresentazione $A = \sum_{jk} A_{jk}\ket{e_j}\bra{e_k}$.
 
 Nello spazio dei polinomi di grado al più due, si scelga la base $1, x, x^2$. Poiché le derivate dei tre elementi sono rispettivamente $0$, $1$ e $2x$, disponendo le coordinate di queste derivate in colonna si ottiene la matrice
 
@@ -54,7 +54,7 @@ Sostituendo nella (5) le componenti di due vettori si ottiene l’area orientata
 Le frecce indicano nell’ordine la prima e la seconda colonna della matrice. Nelle prime due immagini i determinanti valgono 1,5 e −1,36. Nella terza le colonne sono parallele e il parallelogramma si riduce a un segmento.
 ```
 
-Nel piano il determinante è nullo quando le colonne sono linearmente dipendenti. In questo caso una combinazione delle colonne con coefficienti non tutti nulli dà il vettore nullo, per cui due vettori distinti hanno la stessa immagine. In dimensione finita una matrice quadrata è invertibile se e solo se il suo determinante è diverso da zero. La condizione $\det(A - \lambda I) = 0$, che si userà nella lezione 7, equivale perciò a richiedere che $A - \lambda I$ annulli almeno un vettore non nullo.
+Nel piano il determinante è nullo quando le colonne sono linearmente dipendenti. In questo caso una combinazione delle colonne con coefficienti non tutti nulli dà il vettore nullo, per cui due vettori distinti hanno la stessa immagine. In dimensione finita una matrice quadrata è invertibile se e solo se il suo determinante è diverso da zero. La condizione $\det(A - \lambda I) = 0$, che si userà nella lezione A.7, equivale perciò a richiedere che $A - \lambda I$ annulli almeno un vettore non nullo.
 
 ## Traccia e determinante nel cambiamento di base {#base}
 
@@ -98,7 +98,7 @@ Il prodotto della prima matrice per la seconda è la terza moltiplicata per l’
 
 $$[X, Y] = 2iZ, \quad [Y, Z] = 2iX, \quad [Z, X] = 2iY.$$
 
-A meno del fattore $2i$, le relazioni (12) hanno la stessa forma delle parentesi di Poisson fra le componenti del momento angolare, calcolate nel problema conclusivo della prima lezione di Meccanica. La lezione 10 di quella parte ne illustrerà il significato per lo spin.
+A meno del fattore $2i$, le relazioni (12) hanno la stessa forma delle parentesi di Poisson fra le componenti del momento angolare, calcolate nel problema conclusivo della lezione M.1. Nella lezione M.10 le stesse relazioni determinano le proprietà dello spin.
 
 Nel piano delle ampiezze reali, le porte Z e H agiscono come riflessioni. L’asse della prima coincide con la direzione di $\ket{0}$, quello della seconda è inclinato di 22,5° rispetto al primo. Come si dimostra nel primo problema, la composizione ruota il vettore di un angolo doppio di quello fra gli assi, nel verso che va dal primo al secondo. A partire da $\ket{0}$, applicando prima Z e poi H si ottiene $\ket{+}$, mentre nell’ordine inverso si ottiene $\ket{-}$.
 
@@ -140,7 +140,7 @@ $$[D, M]\,q = \frac{d}{dx}(xq) - x\,\frac{dq}{dx} = q,$$
 
 per cui il commutatore coincide con l’identità. Se i due operatori fossero rappresentati da matrici di ordine $n$, la traccia del commutatore sarebbe nulla per la (7), mentre quella dell’identità sarebbe $n$. In effetti lo spazio dei polinomi ha dimensione infinita, poiché le successive moltiplicazioni della costante 1 per $x$ generano le potenze della variabile, che sono linearmente indipendenti.
 
-Per osservare l’effetto di un troncamento, si conservino i soli polinomi di grado inferiore a $n$ e si modifichi l’operatore di moltiplicazione ponendo uguale a zero $x \cdot x^{n-1}$. Sui monomi di grado inferiore al massimo il commutatore agisce ancora come l’identità. Sull’ultimo monomio, invece, la moltiplicazione seguita dalla derivazione dà zero, mentre nell’ordine inverso si recupera il monomio moltiplicato per il suo grado. L’ultimo elemento diagonale del commutatore vale quindi $-(n - 1)$ e compensa esattamente la somma dei precedenti. Al crescere di $n$ lo scarto si sposta verso i gradi più alti, come accade per i livelli dell’oscillatore nella lezione 6 di Origini.
+Per osservare l’effetto di un troncamento, si conservino i soli polinomi di grado inferiore a $n$ e si modifichi l’operatore di moltiplicazione ponendo uguale a zero $x \cdot x^{n-1}$. Sui monomi di grado inferiore al massimo il commutatore agisce ancora come l’identità. Sull’ultimo monomio, invece, la moltiplicazione seguita dalla derivazione dà zero, mentre nell’ordine inverso si recupera il monomio moltiplicato per il suo grado. L’ultimo elemento diagonale del commutatore vale quindi $-(n - 1)$ e compensa esattamente la somma dei precedenti. Al crescere di $n$ lo scarto si sposta verso i gradi più alti, come accade per i livelli dell’oscillatore nella lezione O.6.
 
 Un operatore si dice **limitato** se la norma dell’immagine di ogni vettore è al più un multiplo fisso della norma del vettore. Aurel Wintner nel 1947 e Helmut Wielandt nel 1949 dimostrarono che neppure in dimensione infinita due operatori limitati definiti su tutto lo spazio possono soddisfare $[A, B] = cI$ con $c$ diverso da zero.
 

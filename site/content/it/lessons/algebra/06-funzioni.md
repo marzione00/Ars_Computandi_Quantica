@@ -4,7 +4,7 @@ obiettivo: Interpretare una serie di funzioni come limite in norma e stabilire s
 simbolo: spettro
 fonti: F. Riesz, Sur les systèmes orthogonaux de fonctions, 1907 | E. Fischer, Sur la convergence en moyenne, 1907 | E. Schmidt, Über die Auflösung linearer Gleichungen mit unendlich vielen Unbekannten, 1908 | P. A. M. Dirac, The Physical Interpretation of the Quantum Dynamics, 1927 | J. von Neumann, Mathematische Begründung der Quantenmechanik, 1927 | J. von Neumann, Mathematische Grundlagen der Quantenmechanik, 1932 | L. Schwartz, Théorie des distributions, 1950 | R. Bellman, Dynamic Programming, 1957 | F. Kronz, T. Lupher, Quantum Theory and Mathematical Rigor, Stanford Encyclopedia of Philosophy | Lay, §§4.1, 6.7
 ---
-Lo stato di una particella su una retta si può descrivere mediante una funzione d’onda oppure, scelta una base ortonormale, mediante i coefficienti del suo sviluppo. Perché le due descrizioni siano equivalenti occorre poter ricostruire la funzione a partire dai coefficienti, nel senso della convergenza in media quadratica già incontrata per le serie di Fourier.
+In uno spazio di dimensione finita si ricostruisce un vettore moltiplicando ciascun vettore di base per la coordinata corrispondente e sommando i risultati. Per una funzione d’onda sulla retta lo sviluppo in una base ortonormale richiede in generale una serie infinita. Occorre allora precisare in quale senso le somme parziali convergano alla funzione, come già per la serie di Fourier della lezione A.4.
 
 All’inizio del Novecento David Hilbert si servì delle successioni a quadrato sommabile nello studio delle equazioni integrali. Nel 1907 Frigyes Riesz ed Ernst Fischer dimostrarono indipendentemente che i termini di ciascuna di queste successioni sono i coefficienti di Fourier di una funzione a quadrato integrabile. L’anno seguente Erhard Schmidt introdusse nello spazio delle successioni le nozioni di lunghezza e di angolo.
 
@@ -36,7 +36,7 @@ La norma indotta dal prodotto scalare (2) permette di precisare il significato d
 
 $$\int |\psi_N(x) - \psi(x)|^2\,dx \rightarrow 0,$$
 
-ossia se la distanza fra la somma parziale e il limite tende a zero. La serie di seni della funzione costante uguale a 1, studiata nella lezione 4, soddisfa la (3) benché agli estremi tutte le somme parziali siano nulle. La convergenza in norma lascia quindi indeterminato il comportamento della successione in singoli punti.
+ossia se la distanza fra la somma parziale e il limite tende a zero. La serie di seni della funzione costante uguale a 1, studiata nella lezione A.4, soddisfa la (3) benché agli estremi tutte le somme parziali siano nulle. La convergenza in norma lascia quindi indeterminato il comportamento della successione in singoli punti.
 
 Per una successione ortonormale $e_1, e_2, \ldots$, il teorema di Pitagora esprime il quadrato della norma di una somma parziale $\sum c_ne_n$ come somma dei corrispondenti $|c_n|^2$. La differenza fra due somme parziali si calcola cancellando i termini comuni. Per stimare la distanza fra le somme bastano quindi i coefficienti della parte di serie compresa fra i due indici.
 
@@ -114,7 +114,7 @@ Le linee tratteggiate delimitano l’intervallo fra 0,1 e 0,4. L’area sotto la
 
 ## Le basi di posizione e di Fourier su un registro finito {#registro}
 
-Un registro di $n$ qubit rappresenta $N = 2^n$ posizioni su una griglia periodica. Le onde discrete della lezione 4 formano una base ortonormale nella quale l’indice di ciascuna onda specifica il numero di giri di fase lungo la griglia.
+Un registro di $n$ qubit rappresenta $N = 2^n$ posizioni su una griglia periodica. Le onde discrete della lezione A.4 formano una base ortonormale nella quale l’indice di ciascuna onda specifica il numero di giri di fase lungo la griglia.
 
 Nel programma le porte H preparano una sovrapposizione uniforme di otto posizioni. Le tre porte di fase introducono fra posizioni consecutive uno sfasamento di tre ottavi di giro, senza modificare le probabilità. Poiché la fase compie tre giri lungo il registro, dopo la trasformata quantistica inversa si legge con certezza la stringa 011. Il numero 3 è l’indice dell’onda. Per convertirlo in una quantità di moto occorre conoscere anche la lunghezza dell’intervallo.
 
@@ -154,7 +154,7 @@ Su un registro finito il commutatore delle matrici che rappresentano $X$ e $P$ h
 
 ## La proiezione su un sottospazio e il metodo di Galërkin {#classico}
 
-Se si conosce la funzione da approssimare, per il teorema della lezione 3 la sua proiezione ortogonale su un sottospazio di dimensione finita rende minima la distanza dalla funzione stessa. Quando si cerca la soluzione di un’equazione differenziale, si può valutare il residuo dell’equazione, ossia la differenza fra i due membri dopo avervi sostituito la funzione approssimante.
+Se si conosce la funzione da approssimare, per il teorema della lezione A.3 la sua proiezione ortogonale su un sottospazio di dimensione finita rende minima la distanza dalla funzione stessa. Quando si cerca la soluzione di un’equazione differenziale, si può valutare il residuo dell’equazione, ossia la differenza fra i due membri dopo avervi sostituito la funzione approssimante.
 
 Nel metodo pubblicato nel 1915 da Boris Galërkin, preceduto da un procedimento affine di Ivan Bubnov, si impone l’ortogonalità del residuo a ciascun elemento della base scelta, ottenendo un sistema di equazioni per i coefficienti dell’approssimazione. Nel metodo degli elementi finiti si usano spesso a questo scopo funzioni polinomiali a tratti, ciascuna diversa da zero soltanto in una piccola regione.
 
@@ -201,7 +201,7 @@ Per confrontare i domini si usa il risultato, qui assunto senza dimostrazione, c
 
 Nel primo caso il valore iniziale della seconda funzione è arbitrario. Raccogliendolo a fattor comune, si ricava per la prima funzione la stessa condizione di fase. I due domini coincidono e si ha **autoaggiunzione**. Nel secondo caso la seconda funzione si annulla a entrambi gli estremi, per cui il termine al bordo è nullo quali che siano i valori della prima. L’aggiunto ha quindi dominio più ampio.
 
-Per la particella confinata fra due pareti, l’equazione dell’energia contiene una derivata seconda e ammette soluzioni non nulle che si annullano a entrambi gli estremi. La lezione 7 di Meccanica ne ricaverà i livelli energetici.
+Per la particella confinata fra due pareti, l’equazione dell’energia contiene una derivata seconda e ammette soluzioni non nulle che si annullano a entrambi gli estremi. La lezione M.7 ne ricaverà i livelli energetici.
 ```
 
 ## Problema: L’identità di Parseval e la somma degli inversi dei quadrati {#basilea}

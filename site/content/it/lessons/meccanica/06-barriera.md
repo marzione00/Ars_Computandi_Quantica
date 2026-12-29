@@ -1,5 +1,5 @@
 ---
-titolo: Gradino e barriera
+titolo: Gradino di potenziale ed effetto tunnel
 obiettivo: Ricavare i coefficienti di riflessione e di trasmissione dalle condizioni di raccordo e stabilire come la probabilità di attraversare una barriera dipenda dalla sua altezza e dal suo spessore.
 simbolo: bivio
 fonti: H. Geiger, J. M. Nuttall, The Ranges of the α Particles from Various Radioactive Substances and a Relation between Range and Period of Transformation, 1911 | F. Hund, Zur Deutung der Molekelspektren, 1927 | L. Nordheim, Zur Theorie der thermischen Emission und der Reflexion von Elektronen an Metallen, 1928 | R. H. Fowler, L. Nordheim, Electron Emission in Intense Electric Fields, 1928 | G. Gamow, Zur Quantentheorie des Atomkernes, 1928 | R. W. Gurney, E. U. Condon, Quantum Mechanics and Radioactive Disintegration, 1929 | D. Kahng, S. M. Sze, A Floating Gate and Its Application to Memory Devices, 1967 | G. Binnig, H. Rohrer, C. Gerber, E. Weibel, Tunneling through a Controllable Vacuum Gap, 1982 | T. Kadowaki, H. Nishimori, Quantum Annealing in the Transverse Ising Model, 1998 | E. Merzbacher, The Early History of Quantum Tunneling, 2002 | S. V. Isakov e altri, Understanding Quantum Tunneling through Quantum Monte Carlo Simulations, 2016 | L. D. Landau, E. M. Lifshitz, Quantum Mechanics, §25 | Halliday, Resnick, Walker, §§38.8, 38.9
@@ -22,11 +22,11 @@ $$\varphi(x) = e^{ik_1x} + r\,e^{-ik_1x} \text{ per } x < 0, \quad \varphi(x) = 
 
 Si integri l’equazione di Schrödinger su un intervallo centrato in $x = 0$. Poiché $V$ è limitato, al restringersi dell’intervallo l’integrale del prodotto della funzione d’onda per la differenza fra potenziale ed energia tende a zero. La derivata prima di $\varphi$ ha quindi lo stesso limite da entrambi i lati. Anche $\varphi$ è continua, poiché un suo salto introdurrebbe nella derivata seconda una singolarità assente negli altri termini dell’equazione.
 
-Le condizioni di raccordo $1 + r = t$ e $k_1(1 - r) = k_2t$ coincidono con quelle ricavate nel primo problema della lezione 2 per la giunzione fra due corde tese. Risolvendo il sistema si ottiene
+Le condizioni di raccordo $1 + r = t$ e $k_1(1 - r) = k_2t$ coincidono con quelle ricavate nel primo problema della lezione M.2 per la giunzione fra due corde tese. Risolvendo il sistema si ottiene
 
 $$r = \frac{k_1 - k_2}{k_1 + k_2}, \quad t = \frac{2k_1}{k_1 + k_2}.$$
 
-Dalla formula per la corrente della lezione 4 si ricavano la corrente incidente $\hbar k_1/m$ e quella trasmessa $\hbar k_2|t|^2/m$. Rapportando alla corrente incidente i moduli delle correnti riflessa e trasmessa si ottengono rispettivamente il **coefficiente di riflessione** $R$ e il **coefficiente di trasmissione** $T$,
+Dalla formula per la corrente della lezione M.4 si ricavano la corrente incidente $\hbar k_1/m$ e quella trasmessa $\hbar k_2|t|^2/m$. Rapportando alla corrente incidente i moduli delle correnti riflessa e trasmessa si ottengono rispettivamente il **coefficiente di riflessione** $R$ e il **coefficiente di trasmissione** $T$,
 
 $$R = \left(\frac{k_1 - k_2}{k_1 + k_2}\right)^2, \quad T = \frac{4k_1k_2}{(k_1 + k_2)^2}, \quad R + T = 1.$$
 
@@ -40,7 +40,7 @@ Per un gradino a profilo continuo occorre confrontare le lunghezze d’onda con 
 
 $$R = \left(\frac{\sinh \pi(k_1 - k_2)a}{\sinh \pi(k_1 + k_2)a}\right)^2.$$
 
-Al tendere di $a$ a zero si ritrova la (4), mentre per $a$ grande rispetto a entrambe le lunghezze d’onda il coefficiente $R$ decresce come $e^{-4\pi k_2a}$. Per un elettrone di 1,2 elettronvolt e un gradino alto un elettronvolt, la frazione riflessa scende dal 17,7% del salto brusco al 4,4% per $a = 0{,}1$ nanometri e allo 0,3% per $a = 0{,}2$ nanometri. Come nel passaggio dall’ottica ondulatoria all’ottica geometrica della lezione 3, è il rapporto fra le due scale di lunghezza a determinare la validità della descrizione classica.
+Al tendere di $a$ a zero si ritrova la (4), mentre per $a$ grande rispetto a entrambe le lunghezze d’onda il coefficiente $R$ decresce come $e^{-4\pi k_2a}$. Per un elettrone di 1,2 elettronvolt e un gradino alto un elettronvolt, la frazione riflessa scende dal 17,7% del salto brusco al 4,4% per $a = 0{,}1$ nanometri e allo 0,3% per $a = 0{,}2$ nanometri. Come nel passaggio dall’ottica ondulatoria all’ottica geometrica della lezione M.3, è il rapporto fra le due scale di lunghezza a determinare la validità della descrizione classica.
 
 ## Riflessione totale e penetrazione dell’onda nel gradino {#totale}
 
@@ -134,7 +134,7 @@ rx(pi/3) lato;
 
 Si arriva a destra con una trasmissione seguita da una riflessione oppure con una riflessione seguita da una trasmissione. Per due urti indipendenti con probabilità di passaggio $1/4$, la somma delle probabilità dei percorsi darebbe $2 \cdot \frac{1}{4} \cdot \frac{3}{4} = 3/8$. Nel circuito i percorsi hanno la stessa ampiezza complessa, per cui il modulo quadrato della somma è quattro volte quello di ciascuno e la probabilità finale è tre quarti.
 
-Dopo $n$ urti coerenti gli angoli si sommano e la probabilità di trovarsi a destra vale $\sin^2(n\theta/2)$. Finché l’angolo complessivo rimane piccolo, la probabilità cresce come $n^2T$, mentre per urti indipendenti cresce come $nT$. Per piccole trasmissioni, il numero di urti necessario per avvicinarsi al primo massimo è proporzionale a $1/\sqrt{T}$. Per la (9) ne deriva il fattore $e^{\kappa b}$ che si ritroverà nel tempo di passaggio fra due buche nella lezione 7.
+Dopo $n$ urti coerenti gli angoli si sommano e la probabilità di trovarsi a destra vale $\sin^2(n\theta/2)$. Finché l’angolo complessivo rimane piccolo, la probabilità cresce come $n^2T$, mentre per urti indipendenti cresce come $nT$. Per piccole trasmissioni, il numero di urti necessario per avvicinarsi al primo massimo è proporzionale a $1/\sqrt{T}$. Per la (9) ne deriva il fattore $e^{\kappa b}$ che si ritroverà nel tempo di passaggio fra due buche nella lezione M.7.
 
 Nell’esperimento si confronti la trasmissione a 0,190 elettronvolt per una barriera spessa 0,5 nanometri e per due barriere uguali separate da un nanometro. Osservata la distribuzione della densità nel grafico superiore, si vari l’energia di 0,005 elettronvolt nei due versi per valutare la larghezza della risonanza nel grafico inferiore.
 

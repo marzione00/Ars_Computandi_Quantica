@@ -1,5 +1,5 @@
 ---
-titolo: Completezza e realtà
+titolo: Completezza della teoria quantistica e criterio di realtà
 obiettivo: Distinguere le ipotesi del teorema di Kochen e Specker da quelle del teorema di Bell e interpretare le correlazioni misurate in due laboratori distanti.
 simbolo: legami
 fonti: J. von Neumann, Mathematische Grundlagen der Quantenmechanik, 1932 | A. Einstein, B. Podolsky, N. Rosen, Can Quantum-Mechanical Description of Physical Reality Be Considered Complete?, 1935 | N. Bohr, Can Quantum-Mechanical Description of Physical Reality Be Considered Complete?, 1935 | G. Hermann, Die naturphilosophischen Grundlagen der Quantenmechanik, 1935 | D. Bohm, A Suggested Interpretation of the Quantum Theory in Terms of “Hidden” Variables, 1952 | J. S. Bell, On the Einstein Podolsky Rosen Paradox, 1964 | J. S. Bell, On the Problem of Hidden Variables in Quantum Mechanics, 1966 | S. Kochen, E. P. Specker, The Problem of Hidden Variables in Quantum Mechanics, 1967 | J. F. Clauser, M. A. Horne, A. Shimony, R. A. Holt, Proposed Experiment to Test Local Hidden-Variable Theories, 1969 | N. D. Mermin, Simple Unified Form for the Major No-Hidden-Variables Theorems, 1990 | B. Hensen e altri, Loophole-free Bell Inequality Violation Using Electron Spins Separated by 1.3 Kilometres, 2015 | S. Bravyi, D. Gosset, R. König, Quantum Advantage with Shallow Circuits, 2018
@@ -57,7 +57,7 @@ qubit[3] a;
 bit[3] c;
 // La porta H prepara q[0] nello stato più e lascia q[1] nello stato zero.
 h q[0];
-// Le due porte H portano gli autostati di X nella base computazionale.
+// Le due porte H portano gli autostati di X nella base di calcolo.
 h q;
 // Il qubit q[1] dà il primo contributo alla parità registrata in a[2].
 cx q[1], a[2];
@@ -71,7 +71,7 @@ cx q[1], a[1];
 cx q[0], a[1];
 // Le porte S inverse trasformano gli autostati di Y in autostati di X.
 sdg q;
-// Le porte H portano questi ultimi nella base computazionale.
+// Le porte H portano questi ultimi nella base di calcolo.
 h q;
 // Il qubit q[1] controlla la prima inversione condizionata di a[0].
 cx q[1], a[0];
@@ -146,7 +146,7 @@ Una sorgente invia ai due laboratori copie dello stesso bit, estratto a caso con
 ```risposta
 In entrambi i casi si ottengono soltanto le coppie 00 e 11, ciascuna con probabilità un mezzo. Se si dispone dei soli risultati di questa misura, la preparazione di due copie di un bit casuale rende conto dell’intera distribuzione osservata.
 
-Si codifichino ora le copie del bit nei corrispondenti stati della base computazionale. Misurando X da entrambe le parti si ottengono tutte e quattro le coppie con uguale probabilità, mentre per lo stato (1) gli esiti continuano a concordare. Per escludere anche i modelli locali che assegnano in anticipo risposte concordi per ciascuna delle due basi occorre un confronto ulteriore. Con le direzioni del modulo 2 il valore di $S$ raggiunge circa 2,83.
+Si codifichino ora le copie del bit nei corrispondenti stati della base di calcolo. Misurando X da entrambe le parti si ottengono tutte e quattro le coppie con uguale probabilità, mentre per lo stato (1) gli esiti continuano a concordare. Per escludere anche i modelli locali che assegnano in anticipo risposte concordi per ciascuna delle due basi occorre un confronto ulteriore. Con le direzioni del modulo 2 il valore di $S$ raggiunge circa 2,83.
 
 Le statistiche della misura di X distinguono dunque le due preparazioni considerate. La prova CHSH consente una conclusione più generale, poiché il limite superiore di 2 vale per ogni distribuzione dei sedici piani indipendente dalle scelte di misura.
 ```

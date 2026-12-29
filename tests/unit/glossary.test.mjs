@@ -159,6 +159,26 @@ test('gli indici sono quelli ricavati dalle lezioni', () => {
   }
   assert.ok(read('index.html').includes(`${entries.it.length} voci, ciascuna con una figura`));
 });
+test('i rinvii numerati nelle lezioni italiane hanno una destinazione nell’indice', () => {
+  const { lessons } = made.it;
+  const numbers = new Set(Object.values(lessons).map(lesson => lesson.number));
+  assert.equal(numbers.size, Object.keys(lessons).length);
+  for (const [file, { number }] of Object.entries(lessons)) {
+    const source = read(`content/it/lessons/${file}.md`);
+    for (const [, target] of source.matchAll(/\blezione ((?:[A-Z]|\d+)\.\d+)\b/gi)) {
+      assert.ok(numbers.has(target), `${number} → ${target}`);
+    }
+  }
+});
+test('le due denominazioni della base di calcolo rinviano alle lezioni sul qubit e sulle misure', () => {
+  for (const language of LANGUAGES) {
+    const title = language === 'it' ? 'Base di calcolo (base computazionale)' : 'Computational basis';
+    const { places } = made[language].subjects.find(subject => subject.title === title);
+    assert.ok(places.some(([lesson, part]) => lesson === '1/02-qubit' && part === 'ampiezze'));
+    assert.ok(places.some(([lesson, part]) => lesson === '2/01-vettori' && part === 'base'));
+    assert.equal(new Set(places.map(([name]) => name)).size, places.length);
+  }
+});
 test('il certificato di una soluzione è distinto dal certificato digitale', () => {
   for (const language of LANGUAGES) {
     const title = language === 'it' ? 'Certificato di una soluzione' : 'Certificate of a solution';

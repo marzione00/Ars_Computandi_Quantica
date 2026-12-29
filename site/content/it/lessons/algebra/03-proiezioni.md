@@ -26,7 +26,7 @@ Due vettori si dicono **ortogonali** quando il loro prodotto scalare è nullo. I
 
 $$\Vert \phi + \psi\Vert ^2 = \Vert \phi\Vert ^2 + \Vert \psi\Vert ^2.$$
 
-Per due funzioni continue su un intervallo chiuso e limitato si può definire il prodotto scalare sostituendo la somma della (1) con l’integrale di $f(x)^*g(x)$ sull’intervallo. Quando si passa alle funzioni a quadrato integrabile occorre identificare le funzioni che differiscono solo su un insieme di misura nulla, come si vedrà nella lezione 6.
+Per due funzioni continue su un intervallo chiuso e limitato si può definire il prodotto scalare sostituendo la somma della (1) con l’integrale di $f(x)^*g(x)$ sull’intervallo. Quando si passa alle funzioni a quadrato integrabile occorre identificare le funzioni che differiscono solo su un insieme di misura nulla, come si vedrà nella lezione A.6.
 
 ## La proiezione ortogonale su una retta {#proiezione}
 
@@ -52,7 +52,7 @@ $$|\braket{\phi}{\psi}| \leq \Vert \phi\Vert \,\Vert \psi\Vert ,$$
 
 con uguaglianza se e solo se i vettori sono linearmente dipendenti. Infatti, quando il primo vettore è diverso da zero, l’uguaglianza richiede che il residuo si annulli e che il secondo vettore appartenga alla retta generata dal primo. Se il primo è nullo, entrambi i membri sono nulli.
 
-Augustin-Louis Cauchy dimostrò la disuguaglianza per le somme nel 1821 e Viktor Bunjakovskij per gli integrali nel 1859. Hermann Schwarz ritrovò in seguito il risultato per gli integrali. Per due vettori reali non nulli, la (6) garantisce che il rapporto fra il prodotto scalare e il prodotto delle norme è compreso fra $-1$ e 1. Si può quindi definire l’angolo fra i vettori come l’arcocoseno di tale rapporto. La lezione 4 applicherà la stessa disuguaglianza alla relazione di indeterminazione per le onde.
+Augustin-Louis Cauchy dimostrò la disuguaglianza per le somme nel 1821 e Viktor Bunjakovskij per gli integrali nel 1859. Hermann Schwarz ritrovò in seguito il risultato per gli integrali. Per due vettori reali non nulli, la (6) garantisce che il rapporto fra il prodotto scalare e il prodotto delle norme è compreso fra $-1$ e 1. Si può quindi definire l’angolo fra i vettori come l’arcocoseno di tale rapporto. La lezione A.4 applicherà la stessa disuguaglianza alla relazione di indeterminazione per le onde.
 
 ## Basi ortonormali e procedimento di Gram e Schmidt {#ortonormali}
 
@@ -100,12 +100,12 @@ $$p_k = |\braket{e_k}{\psi}|^2,$$
 
 ossia il quadrato della norma della proiezione sulla direzione corrispondente. Una volta attribuito a questa quantità il significato fisico di probabilità, la normalizzazione segue dalla terza identità della (7). Qualunque sia la base ortonormale scelta per la misura, la somma delle probabilità coincide infatti con il quadrato della norma dello stato iniziale, che vale 1.
 
-Nel piano delle ampiezze reali, il programma prepara uno stato inclinato di 60° rispetto a $\ket{0}$ e calcola le probabilità per una base il cui primo vettore è inclinato di 15° rispetto allo stesso asse. La porta di rotazione attorno all’asse y richiede come parametro il doppio dell’angolo di rotazione nel piano delle ampiezze, come si vedrà nella lezione 8.
+Nel piano delle ampiezze reali, il programma prepara uno stato inclinato di 60° rispetto a $\ket{0}$ e calcola le probabilità per una base il cui primo vettore è inclinato di 15° rispetto allo stesso asse. La porta di rotazione attorno all’asse y richiede come parametro il doppio dell’angolo di rotazione nel piano delle ampiezze, come si vedrà nella lezione A.8.
 
 ```esempio vista=results
 // Il circuito calcola le probabilità di una misura in una base ruotata di 15°.
 
-// Lo stato iniziale del qubit coincide con il primo vettore della base computazionale.
+// Lo stato iniziale del qubit coincide con il primo vettore della base di calcolo.
 qubit q;
 // Il parametro di 120° produce una rotazione di 60° nel piano delle ampiezze reali.
 ry(2 * pi/3) q;

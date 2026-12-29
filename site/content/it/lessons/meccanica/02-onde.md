@@ -1,18 +1,18 @@
 ---
-titolo: Onde e modi
+titolo: Onde viaggianti e modi della corda vibrante
 obiettivo: Ricavare l’equazione delle onde per una corda tesa, descriverne il moto mediante onde viaggianti e modi stazionari e determinare la velocità di gruppo dalla relazione di dispersione.
 simbolo: onda
 fonti: J. le Rond d’Alembert, Recherches sur la courbe que forme une corde tenduë mise en vibration, 1747 | D. Bernoulli, Réflexions et éclaircissemens sur les nouvelles vibrations des cordes, 1753 | W. R. Hamilton, Researches Respecting Vibration, Connected with the Theory of Light, 1839 | Lord Rayleigh, On Progressive Waves, 1877 | T. H. Havelock, The Propagation of Disturbances in Dispersive Media, 1914 | R. Courant, K. Friedrichs, H. Lewy, Über die partiellen Differenzengleichungen der mathematischen Physik, 1928 | K. Karplus, A. Strong, Digital Synthesis of Plucked-String and Drum Timbres, 1983 | G. F. Wheeler, W. P. Crummett, The Vibrating String Controversy, 1987 | Halliday, Resnick, Walker, §§16.1–16.7 | Lay, §6.8
 ---
-Quando si pizzica una corda, la deformazione iniziale si propaga verso i due estremi e si riflette a ciascuno di essi. Il timbro del suono dipende dalle frequenze di oscillazione della corda e dalle ampiezze relative delle diverse componenti. Per seguire la propagazione della deformazione conviene descrivere il moto mediante onde viaggianti, mentre per individuarne le frequenze conviene scomporlo in oscillazioni stazionarie.
+L’oscillatore della lezione M.1 ha un solo grado di libertà. Per descrivere lo stato di una corda vibrante occorre invece assegnare lo spostamento trasversale e la velocità in ogni punto della corda. Se la si pizzica, la deformazione iniziale si propaga verso gli estremi e si riflette. La descrizione mediante onde viaggianti permette di seguire il moto della deformazione, mentre la scomposizione in modi stazionari ne mette in evidenza le frequenze e le ampiezze relative, dalle quali dipende il timbro del suono.
 
-Nelle memorie dell’Accademia di Berlino per il 1747, pubblicate nel 1749, Jean le Rond d’Alembert ricavò l’equazione del moto della corda e ne espresse la soluzione come somma di due onde che viaggiano in versi opposti. Pochi anni dopo Daniel Bernoulli propose la rappresentazione in modi stazionari. La controversia ricordata nella lezione 4 di Algebra riguardava in particolare la possibilità di rappresentare con una serie di sinusoidi una deformazione iniziale arbitraria.
+Nelle memorie dell’Accademia di Berlino per il 1747, pubblicate nel 1749, Jean le Rond d’Alembert ricavò l’equazione del moto della corda e ne espresse la soluzione come somma di due onde che viaggiano in versi opposti. Pochi anni dopo Daniel Bernoulli propose la rappresentazione in modi stazionari. La controversia ricordata nella lezione A.4 riguardava in particolare la possibilità di rappresentare con una serie di sinusoidi una deformazione iniziale arbitraria.
 
-Le due rappresentazioni hanno un impiego anche in meccanica quantistica. Negli esempi di confinamento che si studieranno nella lezione 7, ai modi stazionari corrispondono gli stati di energia definita. Per descrivere una particella libera localizzata in una regione limitata dello spazio occorre invece sovrapporre onde di diversa lunghezza. La velocità con cui si muove il pacchetto così formato può differire da quella delle singole creste.
+Le due rappresentazioni hanno un impiego anche in meccanica quantistica. Negli esempi di confinamento che si studieranno nella lezione M.7, ai modi stazionari corrispondono gli stati di energia definita. Per descrivere una particella libera localizzata in una regione limitata dello spazio occorre invece sovrapporre onde di diversa lunghezza. La velocità con cui si muove il pacchetto così formato può differire da quella delle singole creste.
 
 ## Equazione delle onde per una corda tesa {#corda}
 
-Per specificare lo stato della corda occorre assegnare lo spostamento trasversale e la velocità di ogni suo punto. Si consideri dapprima, come nella lezione 7 di Algebra, un filo teso di massa trascurabile su cui sono fissate perline di massa $m$ a intervalli regolari di lunghezza $a$. Indicando con $\tau$ la tensione del filo e con $u_j$ lo spostamento trasversale della perlina $j$, dalla legge di Newton per piccole pendenze del filo si ricava
+Per specificare lo stato della corda occorre assegnare lo spostamento trasversale e la velocità di ogni suo punto. Si consideri dapprima, come nella lezione A.7, un filo teso di massa trascurabile su cui sono fissate perline di massa $m$ a intervalli regolari di lunghezza $a$. Indicando con $\tau$ la tensione del filo e con $u_j$ lo spostamento trasversale della perlina $j$, dalla legge di Newton per piccole pendenze del filo si ricava
 
 $$m\,\frac{d^2u_j}{dt^2} = \frac{\tau}{a}\,(u_{j-1} - 2u_j + u_{j+1}).$$
 
@@ -60,7 +60,7 @@ La linea tratteggiata indica il profilo iniziale della corda, sollevata a un ter
 
 La (3) permette di seguire il moto del vertice del profilo triangolare. I due profili di ampiezza dimezzata traslano in versi opposti, per cui al posto del vertice iniziale compaiono due spigoli. Fino alla prima riflessione il tratto compreso fra gli spigoli si sposta mantenendo la stessa pendenza, data dalla media delle pendenze dei due lati del triangolo.
 
-La serie (6) descrive lo stesso moto mediante un’infinità di modi stazionari. Dalla formula per i coefficienti ricavata nella lezione 4 di Algebra si vede che, pizzicando la corda a un terzo della lunghezza, si annullano le armoniche di indice multiplo di tre. Il terzo problema considera invece la corda pizzicata nel punto medio.
+La serie (6) descrive lo stesso moto mediante un’infinità di modi stazionari. Dalla formula per i coefficienti ricavata nella lezione A.4 si vede che, pizzicando la corda a un terzo della lunghezza, si annullano le armoniche di indice multiplo di tre. Il terzo problema considera invece la corda pizzicata nel punto medio.
 
 ## Distribuzione dell’energia fra i modi normali {#energia}
 
@@ -80,7 +80,7 @@ $$\omega(k) = 2\omega_0\left|\sin\frac{ka}{2}\right|.$$
 
 Per numeri d’onda positivi e lunghezze d’onda molto maggiori di $a$ si può sostituire al seno il suo argomento. Si ritrova così, al primo ordine, la relazione $\omega = \omega_0ak = vk$ della corda continua. Quando la lunghezza d’onda diventa confrontabile con la distanza fra le perline, la pulsazione cresce più lentamente del numero d’onda $k$ fino a raggiungere il massimo $2\omega_0$.
 
-La relazione $\omega(k)$ dipende dal sistema fisico. Per le onde di gravità sulla superficie di acque profonde si ha $\omega = \sqrt{gk}$. Nel vetro la dipendenza della velocità della luce dalla frequenza determina la separazione dei colori prodotta da un prisma. Per un elettrone libero nel regime non relativistico si ricaverà nella lezione 4 la relazione $\omega = \hbar k^2/2m$.
+La relazione $\omega(k)$ dipende dal sistema fisico. Per le onde di gravità sulla superficie di acque profonde si ha $\omega = \sqrt{gk}$. Nel vetro la dipendenza della velocità della luce dalla frequenza determina la separazione dei colori prodotta da un prisma. Per un elettrone libero nel regime non relativistico si ricaverà nella lezione M.4 la relazione $\omega = \hbar k^2/2m$.
 
 ## Velocità di fase e velocità di gruppo {#gruppo}
 
@@ -94,7 +94,7 @@ $$v_g = \frac{d\omega}{dk},$$
 
 detta **velocità di gruppo**. Per interpretare la (10) si rappresenti un pacchetto come un integrale di onde $e^{i(kx - \omega(k)t)}$ con ampiezze concentrate in un piccolo intervallo intorno a $k_0$. Sviluppando la pulsazione al primo ordine si ha $\omega(k) \approx \omega_0 + v_g(k - k_0)$, dove il termine costante è ora la pulsazione centrale del pacchetto.
 
-Raccogliendo nell’integrale l’onda di numero d’onda $k_0$, rimane una funzione della sola variabile $x - v_gt$. A quest’ordine l’inviluppo si propaga dunque con la velocità di gruppo senza deformarsi. Se la curvatura della relazione di dispersione è apprezzabile nell’intervallo considerato, le componenti si sfasano progressivamente e il profilo cambia. Nella lezione 5 si calcolerà l’allargamento di un pacchetto che descrive un elettrone libero.
+Raccogliendo nell’integrale l’onda di numero d’onda $k_0$, rimane una funzione della sola variabile $x - v_gt$. A quest’ordine l’inviluppo si propaga dunque con la velocità di gruppo senza deformarsi. Se la curvatura della relazione di dispersione è apprezzabile nell’intervallo considerato, le componenti si sfasano progressivamente e il profilo cambia. Nella lezione M.5 si calcolerà l’allargamento di un pacchetto che descrive un elettrone libero.
 
 ```figura nome=gruppo
 La sfera segue una cresta di un’onda di gravità in acqua profonda. La cresta, inizialmente a sinistra del centro del pacchetto, lo supera perché la velocità di fase è doppia della velocità di gruppo.
@@ -137,7 +137,7 @@ $$k_1r^2 + k_2t^2 = \frac{k_1(k_1 - k_2)^2 + 4k_1^2k_2}{(k_1 + k_2)^2} = \frac{k
 
 che coincide con il valore relativo all’onda incidente. L’ampiezza trasmessa può dunque superare l’unità quando la seconda corda è meno densa, senza che la potenza trasmessa superi quella incidente.
 
-Aumentando la densità della seconda corda a tensione costante, $k_2$ cresce e il coefficiente di riflessione $r$ tende a $-1$, come per un estremo fisso. Per corde di uguale densità la riflessione si annulla. Nella lezione 6 si ritroveranno le stesse condizioni di continuità per la funzione d’onda di un elettrone che incontra un gradino finito di potenziale, se la massa dell’elettrone è la stessa nelle due regioni.
+Aumentando la densità della seconda corda a tensione costante, $k_2$ cresce e il coefficiente di riflessione $r$ tende a $-1$, come per un estremo fisso. Per corde di uguale densità la riflessione si annulla. Nella lezione M.6 si ritroveranno le stesse condizioni di continuità per la funzione d’onda di un elettrone che incontra un gradino finito di potenziale, se la massa dell’elettrone è la stessa nelle due regioni.
 ```
 
 ## Problema: Velocità di fase e di gruppo per tre leggi di dispersione {#mezzi}
@@ -173,7 +173,7 @@ All’istante del rilascio l’energia cinetica è nulla. Il profilo triangolare
 
 $$E = \frac{\tau}{2}\int_0^L\left(\frac{\partial u}{\partial x}\right)^2dx = \frac{\tau}{2}\,\frac{4h^2}{L^2}\,L = \frac{2\tau h^2}{L}.$$
 
-Come si è ricavato nella lezione 4 di Algebra, i coefficienti di Fourier del profilo iniziale hanno modulo $b_n = 8h/(\pi^2n^2)$ per $n$ dispari e si annullano per $n$ pari. Sostituendo nella (7) le pulsazioni $\omega_n = n\pi v/L$ e usando $v^2 = \tau/\mu$, per ciascun modo di indice $n$ dispari si ottiene
+Come si è ricavato nella lezione A.4, i coefficienti di Fourier del profilo iniziale hanno modulo $b_n = 8h/(\pi^2n^2)$ per $n$ dispari e si annullano per $n$ pari. Sostituendo nella (7) le pulsazioni $\omega_n = n\pi v/L$ e usando $v^2 = \tau/\mu$, per ciascun modo di indice $n$ dispari si ottiene
 
 $$E_n = \frac{\mu L}{4}\,\frac{n^2\pi^2\tau}{\mu L^2}\,\frac{64h^2}{\pi^4n^4} = \frac{16\,\tau h^2}{\pi^2L}\,\frac{1}{n^2}.$$
 

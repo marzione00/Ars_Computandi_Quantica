@@ -16,7 +16,7 @@ A una lunghezza d’onda più breve corrisponde, per la relazione di de Broglie,
 
 $$\Delta q\, \Delta p \sim h.$$
 
-Heisenberg collegò la (1) alla mancata commutazione delle matrici di posizione e quantità di moto e ne trasse una conseguenza per la concezione della causalità discussa nella lezione 1. La previsione di tutto il moto futuro a partire dallo stato presente, quale l’aveva concepita Laplace, presuppone che si possano determinare esattamente i dati iniziali. Secondo Heisenberg le leggi stesse della fisica impediscono di soddisfare questa premessa.
+Heisenberg collegò la (1) alla mancata commutazione delle matrici di posizione e quantità di moto e ne trasse una conseguenza per la concezione della causalità discussa nella lezione O.1. La previsione di tutto il moto futuro a partire dallo stato presente, quale l’aveva concepita Laplace, presuppone che si possano determinare esattamente i dati iniziali. Secondo Heisenberg le leggi stesse della fisica impediscono di soddisfare questa premessa.
 
 Nella prima formulazione dell’argomento Heisenberg aveva insistito sulla discontinuità dell’urto. Come riconobbe in un’aggiunta alle bozze, Niels Bohr gli fece osservare che, se si conoscesse con esattezza la quantità di moto trasferita, se ne potrebbe calcolare l’effetto. Il limite alla precisione dipende anche dalle proprietà ondulatorie della luce. Restringendo l’apertura si riduce l’incertezza sulla direzione del fotone, ma per effetto della diffrazione peggiora la risoluzione dell’immagine.
 
@@ -26,7 +26,7 @@ Si misuri la posizione su ciascun elettrone di un primo campione e la quantità 
 
 $$\Delta q\, \Delta p \geq \frac{h}{4\pi},$$
 
-dove $\Delta q$ e $\Delta p$ indicano ora gli scarti quadratici medi delle due distribuzioni. Ciascun elettrone è sottoposto a una sola misura, sicché il limite della (2) vale anche se gli errori degli strumenti sono trascurabili. Nel 1929 Howard Robertson estese il risultato a coppie di osservabili più generali. La lezione 5 di Meccanica ne presenta la dimostrazione e il modulo 2 ne discute l’applicazione ai qubit.
+dove $\Delta q$ e $\Delta p$ indicano ora gli scarti quadratici medi delle due distribuzioni. Ciascun elettrone è sottoposto a una sola misura, sicché il limite della (2) vale anche se gli errori degli strumenti sono trascurabili. Nel 1929 Howard Robertson estese il risultato a coppie di osservabili più generali. La lezione M.5 ne presenta la dimostrazione e il modulo 2 ne discute l’applicazione ai qubit.
 
 ```figura nome=pacchetto
 Le due gaussiane sono riportate alla stessa altezza per confrontarne le larghezze. Quando lo scarto quadratico medio della posizione scende da 1 a 0,4, quello della quantità di moto sale da 0,5 a 1,25. Nelle unità scelte, in cui h/2π vale 1, il prodotto conserva il valore minimo di 0,5.

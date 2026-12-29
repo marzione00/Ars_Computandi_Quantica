@@ -4,7 +4,7 @@ obiettivo: Precisare in quali condizioni le previsioni quantistiche si approssim
 simbolo: crescita
 fonti: P. Ehrenfest, Bemerkung über die angenäherte Gültigkeit der klassischen Mechanik innerhalb der Quantenmechanik, 1927 | G. Bachelard, La philosophie du non, 1940 | T. S. Kuhn, The Structure of Scientific Revolutions, 1962 | H. D. Zeh, On the Interpretation of Measurement in Quantum Theory, 1970 | H. R. Post, Correspondence, Invariance and Heuristics, 1971 | R. P. Feynman, Simulating Physics with Computers, 1982 | W. K. Wootters, W. H. Zurek, A Single Quantum Cannot Be Cloned, 1982 | S. Wiesner, Conjugate Coding, 1983 | D. Deutsch, Quantum Theory, the Church-Turing Principle and the Universal Quantum Computer, 1985 | W. H. Zurek, Decoherence and the Transition from Quantum to Classical, 1991 | N. P. Landsman, Between Classical and Quantum, 2007 | D. Kaiser, How the Hippies Saved Physics, 2011
 ---
-Nella descrizione classica di uno strumento di misura, le forze applicate all’indice ne determinano il moto a partire dalla posizione e dalla velocità iniziali. Nella lezione precedente lo stesso indice figurava in una sovrapposizione di stati con posizioni diverse. Per stabilire quando sia lecito trattarlo come un corpo classico occorre esaminare sia il moto di ciascun pacchetto d’onda sia la possibilità di osservare l’interferenza fra pacchetti distinti.
+Nella descrizione quantistica della misura, l’interazione con il sistema osservato può lasciare l’indice dello strumento in una sovrapposizione di stati localizzati in posizioni diverse. Nella descrizione classica, una volta assegnate la posizione e la velocità iniziali, le forze applicate all’indice ne determinano la traiettoria. Per stabilire quando sia giustificata questa seconda descrizione occorre esaminare come si muova ciascun pacchetto d’onda e in quali condizioni si possa osservare l’interferenza fra pacchetti distinti.
 
 ## Il teorema di Ehrenfest e il moto di un pacchetto d’onda {#limite}
 
@@ -89,7 +89,7 @@ Nell’analisi di Turing una persona che calcola su carta riconosce simboli dist
 
 Si supponga che un algoritmo generi il circuito per ogni dimensione dell’ingresso e che la probabilità della risposta corretta superi un mezzo di un margine fisso. Basta allora calcolare le probabilità con un errore inferiore a tale margine per riconoscere la risposta corretta. In queste condizioni la simulazione conserva la calcolabilità, anche quando il tempo richiesto cresce esponenzialmente. Per dimostrare un vantaggio quantistico occorre confrontare il circuito anche con i procedimenti classici che risolvono lo stesso problema senza simularne l’evoluzione.
 
-Lo studio delle probabilità di lettura richiede anzitutto di stabilire come si sommano le ampiezze complesse e quale effetto abbiano le loro fasi relative. La sezione di Algebra introduce queste operazioni a partire dalla rappresentazione geometrica dei numeri complessi. La sezione di Meccanica le applica alla descrizione degli stati e delle misure, che il modulo 1 riprende con l’esperimento di interferenza di una singola particella.
+Quando più cammini indistinguibili conducono allo stesso esito, per calcolarne la probabilità occorre sommare le rispettive ampiezze complesse e prendere il quadrato del modulo della somma. La parte di Algebra introduce la rappresentazione geometrica dei numeri complessi che permette di interpretare questa somma. In Meccanica la stessa operazione interviene nella descrizione degli stati e delle misure, che il modulo 1 riprende nell’esperimento di interferenza con singole particelle.
 
 ## Domanda: Il limite classico dell’oscillatore armonico {#riduzione}
 
@@ -120,7 +120,7 @@ Il principio di corrispondenza interessa entrambe le ricostruzioni. Aveva guidat
 Si confronti la descrizione dell’entanglement proposta da Schrödinger nel 1935 con quella richiesta per valutare il costo di un protocollo di teletrasporto.
 
 ```risposta
-Schrödinger osservò che la conoscenza più completa consentita dalla teoria per un sistema composto può lasciare indeterminati gli esiti di misure sulle singole parti. Per una coppia di Bell, ad esempio, si conosce lo stato puro della coppia eppure ogni misura locale nella base computazionale dà due esiti equiprobabili.
+Schrödinger osservò che la conoscenza più completa consentita dalla teoria per un sistema composto può lasciare indeterminati gli esiti di misure sulle singole parti. Per una coppia di Bell, ad esempio, si conosce lo stato puro della coppia eppure ogni misura locale nella base di calcolo dà due esiti equiprobabili.
 
 Nel teletrasporto di un qubit, una coppia di Bell condivisa permette di trasferire lo stato mediante operazioni locali e l’invio di due bit classici. Al termine del protocollo i due partecipanti non dispongono più della coppia iniziale. Per ripetere il trasferimento con lo stesso procedimento occorre procurarsene un’altra.
 

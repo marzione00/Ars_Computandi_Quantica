@@ -1,23 +1,31 @@
-# 1.9.15 · Stato delle verifiche
+# 1.9.16 · Stato delle verifiche
 
-Verifica locale del 29 dicembre 2026 con Node.js 24.24, Python 3.12, Playwright 1.62 e Chromium 131 su Linux. Il rapporto documenta il collaudo del ramo di revisione prima della pubblicazione su GitHub Pages.
+Il collaudo del 29 dicembre 2026 si è svolto su Linux con Node.js 24.24, Python 3.12, Playwright 1.62 e Chromium 131. Sul ramo editoriale si sono eseguiti in più sessioni i sette gruppi di prove in Chromium. Il confronto dei file prima e dopo l’aggiornamento del numero di versione ha rilevato modifiche nel sito soltanto nei crediti delle due lingue, nel *service worker* e nel file delle impronte. Sulla versione 1.9.16 si sono ripetuti i controlli di stile e integrità, le prove unitarie e quelle per l’uso senza rete.
 
 ## Verifiche
 
 | Verifica | Esito e perimetro |
 |---|---|
-| Forma del codice | Prettier, ESLint e Ruff senza segnalazioni. |
-| Prove unitarie | 149 superate. Le prove riguardano linguaggio, porte, risultati esatti, esperimenti, figure, parte storica, Algebra e Meccanica, contenuti, glossario e indici, bibliografia, traduzioni, pagine, dipendenze fra moduli, robustezza. |
-| Lezioni ed esempi | 103 programmi e 35 esercizi per ciascuna lingua. I risultati scritti nel testo coincidono con quelli calcolati; ogni soluzione è accettata, ogni testo di partenza e ogni risposta sbagliata sono respinti. In tre esempi i risultati sono troppi per essere scritti: viene controllata la sola esecuzione. |
-| Laboratorio | `tests/browser/laboratory.py`: tutte le lezioni aperte, tutti i programmi eseguiti dalla pagina, passi in cinque viste, editor, file, collegamenti, esercizi, 30 domande con risposta, 66 esercizi teorici con lo svolgimento, 19 esperimenti, larghezza di telefono. |
-| Figure | `tests/browser/figures.py`: 142 figure e 559 momenti per ciascuna lingua, disegnati per intero dentro la cornice; avvio, pausa e ripresa. |
-| Glossario | `tests/browser/glossary.py`: 141 voci per ciascuna lingua, con 121 figure, 471 momenti e 20 circuiti; ricerca, moduli, indice analitico e indice dei nomi, rinvii al paragrafo della lezione e ritorno, larghezza di telefono. |
-| Inglese | `tests/browser/english.py`: nessuna parola italiana in pagine, lezioni, viste, esercizi, guida ed esperimenti. |
-| Accessibilità | `tests/browser/accessibility.py`: axe-core 4.14.1 in 44 situazioni, due temi e due larghezze, senza violazioni; schede, passi ed editor con la tastiera. |
-| Sicurezza | `tests/browser/attacks.py`: testo ostile, 11 valori in cinque parti dell’indirizzo, script modificati; il laboratorio non si avvia dentro un’altra pagina e si avvia nella finestra del sito personale di Marzio De Corato. |
-| Uso senza rete | `tests/browser/offline.py`, su HTTPS locale: apertura senza rete dopo la prima visita, copie alterate sostituite, passaggio a una versione nuova. |
-| Sito pubblicato | Il controllo successivo alla pubblicazione comprende la pagina iniziale, una lezione per lingua e il numero della versione nei crediti. |
-| Integrità | SHA-256 di 394 file pubblicati e SRI di 98 risorse locali verificati. |
+| Forma del codice | Prettier, ESLint e Ruff non hanno rilevato errori. |
+| Prove unitarie | Le 151 prove sono state superate. Riguardano il linguaggio, il simulatore, gli esperimenti, le figure, i contenuti delle due edizioni, i rimandi, le traduzioni e le dipendenze fra moduli. |
+| Lezioni ed esempi | Per ciascuna lingua si sono verificati 103 programmi e 35 esercizi. Dove il testo riporta gli esiti, i valori coincidono con quelli calcolati. Per tre esempi con numerosi esiti si è controllata la sola esecuzione. Il correttore ha accettato le soluzioni e respinto i programmi iniziali e le risposte errate sottoposte alla prova. |
+| Laboratorio | In `laboratory.py` si sono aperte le 68 lezioni e si sono eseguiti i programmi dalle pagine. La prova comprende le cinque viste del circuito, l’editor, i file, i collegamenti, gli esercizi, 30 domande con risposta, 66 problemi con svolgimento e i comandi dei 19 esperimenti. |
+| Figure | Per ciascuna lingua `figures.py` ha verificato che i 559 fotogrammi delle 142 figure rientrassero nelle rispettive cornici. Si sono provati anche l’avvio, la pausa e la ripresa delle animazioni. |
+| Glossario | Per ciascuna lingua `glossary.py` ha controllato le 141 voci, con 121 figure, 471 fotogrammi e 20 circuiti. Si sono provati la ricerca, i filtri per modulo, i due indici, i rinvii fra le voci e le lezioni e la lettura su schermi stretti. |
+| Inglese | La prova `english.py` non ha rilevato parole italiane nelle pagine, nelle lezioni, nelle viste del laboratorio, negli esercizi, nella guida e negli esperimenti. |
+| Accessibilità | In `accessibility.py` axe-core 4.14.1 ha esaminato 44 schermate con due temi e a due larghezze, senza rilevare violazioni. Con la tastiera si sono provati il passaggio fra le schede, l’avanzamento nel circuito e l’uscita dall’editor. |
+| Sicurezza | La prova `attacks.py` ha verificato il trattamento di testi non attendibili e di 11 valori in cinque posizioni dell’indirizzo, oltre al rifiuto di uno script alterato. Fra le pagine esterne provate, soltanto il sito personale di Marzio De Corato ha potuto incorporare il laboratorio. |
+| Uso senza rete | Su un server HTTPS locale `offline.py` ha verificato la disponibilità dei 393 file memorizzati alla prima visita, il ripristino delle copie alterate o mancanti e il passaggio a una nuova versione. |
+| Sito pubblicato | Dopo la pubblicazione si confrontano con la versione locale le pagine iniziali, i crediti e le lezioni nelle due lingue. |
+| Integrità | Sono state verificate le impronte SHA-256 di 394 file e gli attributi di integrità di 98 risorse locali. |
+
+## Rinvii fra le lezioni e indice analitico nella 1.9.16
+
+Nella [tappa 31](../rilettura-italiana.md#tappa-31--raccordi-titoli-e-terminologia) si sono aperte le 50 lezioni riviste a 320 pixel di larghezza e le sette con un nuovo titolo anche a 360, 390 e 1366 pixel. Nella lezione A.3 si è verificato che la formula della proiezione si possa leggere per intero senza spostare lateralmente la pagina. Le ricerche di «base computazionale» e «base di calcolo» conducono alla stessa voce, da cui si raggiungono i paragrafi pertinenti delle lezioni 1.2 e 2.1.
+
+Nel glossario inglese il disegno della voce «Gram–Schmidt» non era comparso entro i cinque secondi previsti dalla prova iniziale. Ora la prova porta in vista lo spazio riservato al disegno e attende fino a diciotto secondi che la figura compaia. Lo stesso limite vale per la sfera di Bloch nella prova senza rete. Entrambe le prove sono riuscite.
+
+In una simulazione locale del passaggio dalla 1.9.15 alla 1.9.16, alla prima riapertura senza rete il browser ha mostrato ancora i crediti della versione precedente. Si è quindi ripetuta la prova controllando lo stato dell’installazione. Quando entrambe le copie contenevano tutti i 393 file, le due schede aperte mostravano ancora la 1.9.15. Dopo la chiusura delle schede e l’attivazione della 1.9.16, il browser ha eliminato la copia precedente. Senza rete si sono verificati i crediti in italiano e in inglese, il rinvio dall’indice al nuovo titolo di 2.1 e la larghezza della lezione A.3 a 320 pixel.
 
 ## Testi del laboratorio e documentazione nella 1.9.15
 

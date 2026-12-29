@@ -64,7 +64,7 @@ la cui dipendenza dalla densità di probabilità è analoga a quella dell’entr
 
 Secondo la lettura **epistemica**, la densità rappresenta le informazioni di cui si dispone sul sistema. Due osservatori che conoscano grandezze diverse possono allora assegnare allo stesso gas distribuzioni ed entropie diverse. Per mettere in relazione l’entropia con il lavoro che si può ricavare dal gas occorre precisare quali grandezze ciascun osservatore sia in grado di misurare e controllare.
 
-La lettura **oggettiva** attribuisce invece alla distribuzione un significato fisico indipendente dalle conoscenze dell’osservatore. In questo caso occorre spiegare quale proprietà del sistema sia rappresentata da una distribuzione estesa a un’intera regione dello spazio delle fasi, dato che il sistema occupa a ogni istante un solo punto. Su quest’ultimo presupposto concordano entrambe le letture classiche. La lezione 8 riprenderà, a proposito dell’obiezione di Einstein alla completezza della teoria quantistica, l’ipotesi che anche lo stato quantistico descriva statisticamente una realtà più dettagliata.
+La lettura **oggettiva** attribuisce invece alla distribuzione un significato fisico indipendente dalle conoscenze dell’osservatore. In questo caso occorre spiegare quale proprietà del sistema sia rappresentata da una distribuzione estesa a un’intera regione dello spazio delle fasi, dato che il sistema occupa a ogni istante un solo punto. Su quest’ultimo presupposto concordano entrambe le letture classiche. La lezione O.8 riprenderà, a proposito dell’obiezione di Einstein alla completezza della teoria quantistica, l’ipotesi che anche lo stato quantistico descriva statisticamente una realtà più dettagliata.
 
 Il confronto fra la teoria cinetica e i dati sperimentali mise in luce una difficoltà relativa al teorema di **equipartizione**. Secondo il teorema, a ogni oscillatore armonico classico in equilibrio alla temperatura $T$ corrisponde un’energia media $kT$. Nei gas i calori specifici misurati erano inferiori ai valori calcolati tenendo conto di tutti i moti interni delle molecole. La discrepanza, che Maxwell considerava una delle maggiori difficoltà della teoria, assume una forma ancora più netta nel caso della radiazione in una cavità. Poiché i modi del campo sono infiniti, attribuire a ciascuno la stessa energia media positiva condurrebbe a un’energia totale infinita. Da questo problema prende avvio la lezione sul corpo nero.
 
@@ -82,7 +82,7 @@ L’informazione necessaria per disporre il pistone è di un bit. Per ripetere i
 
 Nel 1961 Rolf Landauer stabilì il limite inferiore per il calore dissipato nella cancellazione di un bit, discusso nella lezione 0.3. Nel 1982 Charles Bennett mostrò che si può eseguire la misura in modo reversibile. Rimane tuttavia da cancellare il dato registrato. Poiché i due esiti sono equiprobabili, per ripristinare il valore iniziale della memoria alla stessa temperatura si deve cedere all’ambiente almeno tanto calore quanto il lavoro ricavato durante l’espansione.
 
-L’inclusione della memoria nel bilancio termodinamico rende così il funzionamento ciclico della macchina di Szilard compatibile con il secondo principio. Anche nella teoria quantistica della misura si può estendere la descrizione all’apparecchio. Rimane allora da spiegare il rapporto fra l’evoluzione del sistema complessivo e l’osservazione di un esito determinato, tema della lezione 9.
+L’inclusione della memoria nel bilancio termodinamico rende così il funzionamento ciclico della macchina di Szilard compatibile con il secondo principio. Anche nella teoria quantistica della misura si può estendere la descrizione all’apparecchio. Rimane allora da spiegare il rapporto fra l’evoluzione del sistema complessivo e l’osservazione di un esito determinato, tema della lezione O.9.
 
 ## Distribuzione degli ingressi e scelte casuali di un algoritmo {#classico}
 
@@ -90,7 +90,7 @@ Nell’analisi del costo medio di un algoritmo si assegna una distribuzione di p
 
 Per un algoritmo probabilistico si può invece fissare l’ingresso e considerare le scelte casuali compiute nel corso dell’esecuzione. Il limite sulla probabilità di errore nella definizione della classe **BPP**, introdotta nella lezione 0.4, deve valere per ogni singolo ingresso. Se la congettura che BPP coincida con P fosse vera, ciascuno di questi problemi di decisione ammetterebbe anche un algoritmo deterministico polinomiale.
 
-Un generatore pseudocasuale classico produce una successione determinata dallo stato iniziale e dalla regola di aggiornamento. Per chi conosca entrambi, ogni termine della successione si può calcolare in anticipo. Nel caso di misure su due sistemi quantistici, la violazione di una disuguaglianza di Bell permette, sotto le ipotesi che si discuteranno nella lezione 8, di porre un limite alla capacità di prevedere gli esiti anche quando si dispone di informazioni supplementari sui dispositivi. La portata di questa conclusione dipende dalle condizioni fisiche in cui sono state eseguite le misure.
+Un generatore pseudocasuale classico produce una successione determinata dallo stato iniziale e dalla regola di aggiornamento. Per chi conosca entrambi, ogni termine della successione si può calcolare in anticipo. Nel caso di misure su due sistemi quantistici, la violazione di una disuguaglianza di Bell permette, sotto le ipotesi che si discuteranno nella lezione O.8, di porre un limite alla capacità di prevedere gli esiti anche quando si dispone di informazioni supplementari sui dispositivi. La portata di questa conclusione dipende dalle condizioni fisiche in cui sono state eseguite le misure.
 
 ## Domanda: Distinguibilità delle particelle ed entropia di mescolamento {#entropia_di_chi}
 
@@ -118,12 +118,12 @@ Per valutare la probabilità del processo si è supposto di poter scegliere il m
 
 ## Domanda: Miscela statistica e sovrapposizione coerente {#mescolanza}
 
-Si usi il lancio di una moneta equa per preparare con uguale probabilità un qubit in uno dei due stati della base computazionale, tenendo nascosto l’esito del lancio. Si confronti questa miscela con un qubit preparato nello stato $\ket{+}$ e si descriva una misura che permetta di distinguere statisticamente le due preparazioni.
+Si usi il lancio di una moneta equa per preparare con uguale probabilità un qubit in uno dei due stati della base di calcolo, tenendo nascosto l’esito del lancio. Si confronti questa miscela con un qubit preparato nello stato $\ket{+}$ e si descriva una misura che permetta di distinguere statisticamente le due preparazioni.
 
 ```risposta
-Misurando direttamente nella base computazionale si ottengono 0 e 1 con uguale probabilità per entrambe le preparazioni. Si ripeta ora l’esperimento su nuovi esemplari, applicando una porta H prima della misura. Per la sovrapposizione coerente i contributi all’ampiezza dell’esito 1 si annullano e si ottiene sempre 0.
+Misurando direttamente nella base di calcolo si ottengono 0 e 1 con uguale probabilità per entrambe le preparazioni. Si ripeta ora l’esperimento su nuovi esemplari, applicando una porta H prima della misura. Per la sovrapposizione coerente i contributi all’ampiezza dell’esito 1 si annullano e si ottiene sempre 0.
 
 Nel caso della miscela, a seconda dell’esito del lancio, la porta H agisce su $\ket{0}$ oppure su $\ket{1}$. In entrambi i casi la misura dà 0 e 1 con uguale probabilità. Un solo esito 1 esclude quindi la sovrapposizione considerata, mentre un esito 0 è compatibile con entrambe le preparazioni.
 
-Il confronto esclude che lo stato $\ket{+}$ si possa descrivere come una miscela in parti uguali dei due stati della base computazionale. Il risultato lascia aperta la possibilità che la conoscenza incompleta riguardi altre variabili, come le posizioni nella teoria di de Broglie e Bohm. La lezione 8 discute i vincoli a cui sono soggette queste interpretazioni.
+Il confronto esclude che lo stato $\ket{+}$ si possa descrivere come una miscela in parti uguali dei due stati della base di calcolo. Il risultato lascia aperta la possibilità che la conoscenza incompleta riguardi altre variabili, come le posizioni nella teoria di de Broglie e Bohm. La lezione O.8 discute i vincoli a cui sono soggette queste interpretazioni.
 ```

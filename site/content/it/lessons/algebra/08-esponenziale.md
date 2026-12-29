@@ -20,11 +20,11 @@ La serie converge quindi assolutamente per ogni tempo e uniformemente su ogni in
 
 $$\frac{d}{dt}\,e^{tA} = A\,e^{tA}, \quad e^{sA}\,e^{tA} = e^{(s + t)A}.$$
 
-La prima identità, insieme al valore dell’esponenziale all’istante iniziale, mostra che $\mathbf{u}(t) = e^{tA}\mathbf{u}(0)$ risolve il sistema assegnato. Se $A$ è hermitiana, in una base ortonormale di autovettori $\ket{v_k}$ con autovalori $\lambda_k$ si può sommare la serie su ciascun autovettore separatamente. In accordo con la definizione della lezione 7 si trova
+La prima identità, insieme al valore dell’esponenziale all’istante iniziale, mostra che $\mathbf{u}(t) = e^{tA}\mathbf{u}(0)$ risolve il sistema assegnato. Se $A$ è hermitiana, in una base ortonormale di autovettori $\ket{v_k}$ con autovalori $\lambda_k$ si può sommare la serie su ciascun autovettore separatamente. In accordo con la definizione della lezione A.7 si trova
 
 $$e^{tA} = \sum_k e^{t\lambda_k}\,\ket{v_k}\bra{v_k}.$$
 
-La rappresentazione spettrale (3) presuppone che si disponga di una base ortonormale di autovettori. La serie (1) definisce l’esponenziale anche per matrici che non ammettono alcuna base di autovettori, come la matrice (6) della lezione 7.
+La rappresentazione spettrale (3) presuppone che si disponga di una base ortonormale di autovettori. La serie (1) definisce l’esponenziale anche per matrici che non ammettono alcuna base di autovettori, come la matrice (6) della lezione A.7.
 
 ## Evoluzione unitaria e unicità del generatore {#unitarie}
 
@@ -38,7 +38,7 @@ che moltiplica ciascuna coordinata per una fase il cui argomento varia linearmen
 Con ħ uguale a uno, i fattori di fase dei livelli di energia 1, 2 e 3,5 percorrono la circonferenza in senso orario. Nel tempo in cui il primo compie un giro, il secondo ne compie due e il terzo tre e mezzo. Occorre un secondo giro del primo perché tutti e tre ritornino insieme al punto di partenza.
 ```
 
-Per l’ultimo problema della lezione 7 ogni matrice unitaria $U$ ammette una base ortonormale di autovettori. Lo stesso risultato si ottiene riprendendo la dimostrazione per induzione del teorema spettrale. Se $U\ket{v} = \lambda\ket{v}$, la conservazione della norma implica $|\lambda| = 1$ e la conservazione del prodotto scalare garantisce che $U$ lasci invariante il complemento ortogonale di $\ket{v}$. La restrizione a questo sottospazio è ancora unitaria.
+Per l’ultimo problema della lezione A.7 ogni matrice unitaria $U$ ammette una base ortonormale di autovettori. Lo stesso risultato si ottiene riprendendo la dimostrazione per induzione del teorema spettrale. Se $U\ket{v} = \lambda\ket{v}$, la conservazione della norma implica $|\lambda| = 1$ e la conservazione del prodotto scalare garantisce che $U$ lasci invariante il complemento ortogonale di $\ket{v}$. La restrizione a questo sottospazio è ancora unitaria.
 
 Scrivendo gli autovalori nella forma $e^{-i\theta_k}$ si ottiene per la matrice la rappresentazione $e^{-iK}$, dove $K$ è la matrice hermitiana che nella stessa base ha per autovalori gli angoli $\theta_k$. A ciascuno di essi si può aggiungere un numero intero di giri, sicché una singola trasformazione ammette più di una scelta di $K$.
 
@@ -74,7 +74,7 @@ Si ottiene così la rappresentazione di ogni porta unitaria a un qubit come rota
 Il vettore di Bloch dello stato 0 descrive una circonferenza attorno alla bisettrice verde fra gli assi x e z. Dopo mezzo giro il vettore, inizialmente diretto lungo z, punta lungo x e rappresenta lo stato +.
 ```
 
-Dopo un giro completo il vettore di Bloch $\mathbf{r}$ torna alla posizione iniziale, mentre dalla (5) con $\theta = 2\pi$ si ottiene $-I$. Il cambiamento di segno lascia invariate le probabilità di misura del qubit isolato. Se la rotazione interessa un solo ramo di un interferometro, il segno diventa una fase relativa fra i rami, osservabile con il procedimento descritto nella lezione 10 di Meccanica.
+Dopo un giro completo il vettore di Bloch $\mathbf{r}$ torna alla posizione iniziale, mentre dalla (5) con $\theta = 2\pi$ si ottiene $-I$. Il cambiamento di segno lascia invariate le probabilità di misura del qubit isolato. Se la rotazione interessa un solo ramo di un interferometro, il segno diventa una fase relativa fra i rami, osservabile con il procedimento descritto nella lezione M.10.
 
 ## Formula di Lie e Trotter per l’esponenziale di una somma {#prodotti}
 
@@ -138,7 +138,7 @@ Per un registro di $n$ qubit la matrice dell’evoluzione ha ordine $2^n$. Anche
 
 Il metodo di simulazione proposto nel 1996 da Seth Lloyd presuppone che i termini locali abbiano norme limitate e che si possano realizzare efficientemente le rispettive evoluzioni. Se anche il numero di termini cresce al più come un polinomio nel numero delle particelle, a precisione fissata il numero di porte è polinomiale nel numero delle particelle e nel tempo di evoluzione. Nel 2021 Andrew Childs e collaboratori hanno ricavato stime dell’errore per formule di prodotto di ordine arbitrario mediante commutatori annidati, che generalizzano il commutatore della (9).
 
-Per le macchine probabilistiche della lezione 7 si possono considerare anche modelli a tempo continuo. Il generatore di una catena di Markov a tempo continuo è una matrice $Q$ con elementi non negativi fuori diagonale e colonne a somma nulla. Ne segue che $e^{Qt}$ è una matrice stocastica per ogni $t \geq 0$. Infatti, sommando all’identità la matrice generatrice moltiplicata per un intervallo di tempo sufficientemente breve si ottiene una matrice stocastica. Il prodotto di queste matrici per intervalli uguali converge all’esponenziale quando la durata degli intervalli tende a zero a tempo totale fissato.
+Per le macchine probabilistiche della lezione A.7 si possono considerare anche modelli a tempo continuo. Il generatore di una catena di Markov a tempo continuo è una matrice $Q$ con elementi non negativi fuori diagonale e colonne a somma nulla. Ne segue che $e^{Qt}$ è una matrice stocastica per ogni $t \geq 0$. Infatti, sommando all’identità la matrice generatrice moltiplicata per un intervallo di tempo sufficientemente breve si ottiene una matrice stocastica. Il prodotto di queste matrici per intervalli uguali converge all’esponenziale quando la durata degli intervalli tende a zero a tempo totale fissato.
 
 Gli autovalori di $Q$ hanno parte reale non positiva, poiché i loro esponenziali appartengono allo spettro di una matrice stocastica e hanno quindi modulo al più uno. I modi con parte reale strettamente negativa si attenuano, mentre le distribuzioni stazionarie appartengono al nucleo del generatore. L’inversa dell’evoluzione in generale non è stocastica. Nel caso quantistico gli autovalori di $-iH$ sono puramente immaginari e l’inversa di $U(t)$ è ancora unitaria, essendo uguale a $U(-t)$.
 

@@ -5,7 +5,7 @@ simbolo: rotazione
 slide: 123
 fonti: M. Boyer, G. Brassard, P. Høyer, A. Tapp, Tight Bounds on Quantum Searching, 1998 | C. H. Bennett, E. Bernstein, G. Brassard, U. Vazirani, Strengths and Weaknesses of Quantum Computing, 1997 | C. Zalka, Grover’s Quantum Searching Algorithm Is Optimal, 1999 | Mermin, §§4.2, 4.4
 ---
-Nella figura di 6.1 la seconda iterazione porta la probabilità di leggere 101 dal 78,1% al 94,5%. Una terza iterazione, pur ripetendo le stesse operazioni, la ridurrebbe al 33,0%. Per stabilire quando convenga fermarsi si può seguire l’evoluzione di due sole componenti dello stato, anche quando il registro comprende molti qubit.
+Nella figura della lezione 6.1, dedicata alla ricerca su tre qubit, la seconda iterazione porta la probabilità di leggere 101 dal 78,1% al 94,5%, mentre una terza iterazione la ridurrebbe al 33,0%. Per stabilire quando convenga fermarsi basta seguire l’evoluzione di due sole componenti dello stato, anche nel caso di un registro con molti qubit.
 
 Nel 1996 Michel Boyer, Gilles Brassard, Peter Høyer e Alain Tapp ricavarono la probabilità di successo in funzione del numero di iterazioni. Il loro lavoro, pubblicato nel 1998, tratta anche il caso in cui il numero delle soluzioni sia ignoto.
 

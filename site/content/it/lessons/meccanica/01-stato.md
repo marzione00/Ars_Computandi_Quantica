@@ -4,7 +4,7 @@ obiettivo: Ricavare dalle equazioni di Hamilton le traiettorie nel piano delle f
 simbolo: moto
 fonti: S.-D. Poisson, Mémoire sur la variation des constantes arbitraires dans les questions de mécanique, 1809 | W. R. Hamilton, On a General Method in Dynamics, 1834 | W. R. Hamilton, Second Essay on a General Method in Dynamics, 1835 | J. Liouville, Sur la théorie de la variation des constantes arbitraires, 1838 | P. A. M. Dirac, The Fundamental Equations of Quantum Mechanics, 1925 | L. Verlet, Computer “Experiments” on Classical Fluids, 1967 | E. Fredkin, T. Toffoli, Conservative Logic, 1982 | E. Hairer, C. Lubich, G. Wanner, Geometric Numerical Integration Illustrated by the Störmer–Verlet Method, 2003 | D. D. Nolte, The Tangled Tale of Phase Space, 2010 | Halliday, Resnick, Walker, §§8.3, 15.1–15.4 | Zee, §III.3
 ---
-In un periodo di oscillazione una particella passa due volte per ogni posizione intermedia fra gli estremi, una volta in ciascun verso. Per prevederne il moto a partire da uno di questi passaggi occorre conoscere anche la quantità di moto. Come si è visto nella prima lezione di Origini, la coppia formata dalla posizione e dalla quantità di moto definisce lo stato della particella. Se si riportano le due grandezze sugli assi di un piano, detto *piano delle fasi*, ai due passaggi corrispondono punti distinti della stessa traiettoria.
+Per una particella che oscilla lungo una retta, i due passaggi per una stessa posizione intermedia nel corso di un periodo corrispondono a quantità di moto di segno opposto. Come si è visto nella lezione O.1, la posizione e la quantità di moto individuano insieme lo stato della particella. Nel *piano delle fasi* i due passaggi sono dunque rappresentati da punti distinti della stessa traiettoria.
 
 Nei lavori del 1834 e del 1835 William Rowan Hamilton mostrò come ricavare da un’unica funzione le equazioni che determinano l’evoluzione delle due variabili. La formulazione di Hamilton permette di precisare in quale senso l’energia governi il moto, proprietà che in meccanica quantistica si ritrova nell’equazione di Schrödinger. Il confronto fra le due teorie si estende alle leggi di conservazione grazie a un’operazione introdotta nel 1809 da Siméon-Denis Poisson nello studio delle perturbazioni planetarie e ripresa da Paul Dirac nel 1925.
 
@@ -46,7 +46,7 @@ Per $E$ positiva la traiettoria è un’unica curva chiusa e la particella attra
 La sfera indica la posizione della particella sul grafico del potenziale. Nel piano delle fasi il cubo indica anche la quantità di moto, che cambia segno a ogni inversione. Le due orbite interne corrispondono alla stessa energia, mentre l’orbita esterna rappresenta un moto al di sopra della barriera.
 ```
 
-Nella lezione 7 si riprenderà il problema delle due buche in meccanica quantistica. Anche quando le energie in gioco sono inferiori all’altezza della barriera, uno stato inizialmente localizzato in una buca può evolvere fino a concentrarsi nell’altra per effetto tunnel. Questo fenomeno interviene nel funzionamento di dispositivi a punti quantici e di circuiti superconduttori.
+Nella lezione M.7 si riprenderà il problema delle due buche in meccanica quantistica. Anche quando le energie in gioco sono inferiori all’altezza della barriera, uno stato inizialmente localizzato in una buca può evolvere fino a concentrarsi nell’altra per effetto tunnel. Questo fenomeno interviene nel funzionamento di dispositivi a punti quantici e di circuiti superconduttori.
 
 ## Rappresentazione complessa dell’oscillatore armonico {#oscillatore}
 
@@ -68,7 +68,7 @@ Per qualunque ampiezza diversa da zero il punto rappresentativo ruota in senso o
 I raggi delle due circonferenze sono proporzionali alle ampiezze delle oscillazioni. Poiché i due oscillatori hanno la stessa pulsazione, i vettori descrivono angoli uguali in intervalli di tempo uguali.
 ```
 
-Il fattore $e^{-i\omega t}$ della (8) descrive anche l’evoluzione della fase relativa fra due livelli consecutivi dell’oscillatore quantistico. La differenza fra le energie dei due livelli, divisa per la costante di Planck ridotta, è infatti la pulsazione dell’oscillatore. Nella lezione 8 si costruirà a partire da $a$, con un opportuno cambiamento di scala, l’operatore di annichilazione che abbassa di un quanto l’energia di uno stato eccitato. Al modulo quadrato $|a|^2$ corrisponderà, nella stessa scala, il prodotto dell’operatore aggiunto per quello di annichilazione, detto *operatore numero*.
+Il fattore $e^{-i\omega t}$ della (8) descrive anche l’evoluzione della fase relativa fra due livelli consecutivi dell’oscillatore quantistico. La differenza fra le energie dei due livelli, divisa per la costante di Planck ridotta, è infatti la pulsazione dell’oscillatore. Nella lezione M.8 si costruirà a partire da $a$, con un opportuno cambiamento di scala, l’operatore di annichilazione che abbassa di un quanto l’energia di uno stato eccitato. Al modulo quadrato $|a|^2$ corrisponderà, nella stessa scala, il prodotto dell’operatore aggiunto per quello di annichilazione, detto *operatore numero*.
 
 ## Parentesi di Poisson e costanti del moto {#parentesi}
 
@@ -153,7 +153,7 @@ in accordo con il fatto che fra due urti successivi trascorre il doppio del temp
 
 Se fra due livelli consecutivi l’area aumenta di $h$ e il periodo varia poco nell’intervallo corrispondente, come avviene nei due esempi per $n$ grande, dalla (14) si ricava $\Delta E \approx h/(d\mathcal{A}/dE) = h/T$. La radiazione emessa nella transizione al livello inferiore ha quindi frequenza $\Delta E/h$, prossima alla frequenza $1/T$ del moto classico.
 
-Per l’oscillatore la dipendenza dell’area dall’energia è lineare e la regola di quantizzazione di Bohr e Sommerfeld dà esattamente $E = n\hbar\omega$. Come si vedrà nella lezione 8, i livelli quantistici sono tutti più alti di $\hbar\omega/2$, per cui la differenza di energia fra livelli consecutivi rimane la stessa.
+Per l’oscillatore la dipendenza dell’area dall’energia è lineare e la regola di quantizzazione di Bohr e Sommerfeld dà esattamente $E = n\hbar\omega$. Come si vedrà nella lezione M.8, i livelli quantistici sono tutti più alti di $\hbar\omega/2$, per cui la differenza di energia fra livelli consecutivi rimane la stessa.
 ```
 
 ## Problema: Energia dell’oscillatore nei metodi di Eulero esplicito e simplettico {#programmi}
@@ -203,5 +203,5 @@ $$\frac{dL_x}{dt} = \Omega\{L_x, L_z\} = -\Omega L_y, \quad \frac{dL_y}{dt} = \O
 
 La componente lungo il terzo asse rimane costante, mentre la proiezione del momento angolare sul piano perpendicolare ruota con velocità angolare $\Omega$. La lunghezza del vettore si conserva e, se la componente trasversale è diversa da zero, la sua punta descrive una circonferenza intorno all’asse $z$. Si tratta di un moto di *precessione*.
 
-Nel calcolo delle equazioni del moto sono intervenute soltanto le tre parentesi fra le componenti del momento angolare. Le relazioni corrispondenti fra commutatori valgono anche per lo spin dell’elettrone, un momento angolare intrinseco che si distingue da quello orbitale. Nella lezione 10 si vedrà come, in un campo magnetico uniforme e costante, la precessione dello spin si rappresenti mediante il moto del vettore di Bloch.
+Nel calcolo delle equazioni del moto sono intervenute soltanto le tre parentesi fra le componenti del momento angolare. Le relazioni corrispondenti fra commutatori valgono anche per lo spin dell’elettrone, un momento angolare intrinseco che si distingue da quello orbitale. Nella lezione M.10 si vedrà come, in un campo magnetico uniforme e costante, la precessione dello spin si rappresenti mediante il moto del vettore di Bloch.
 ```

@@ -45,9 +45,12 @@ def browser_environment():
             'Installare tests/requirements.txt e Chromium prima delle prove nel browser.'
         ) from error
     needs('openssl')
-    with sync_playwright() as playwright:
-        chosen = os.environ.get('CHROMIUM')
-        candidates = [chosen] if chosen else [playwright.chromium.executable_path, shutil.which('chromium')]
+    chosen = os.environ.get('CHROMIUM')
+    if chosen:
+        candidates = [chosen]
+    else:
+        with sync_playwright() as playwright:
+            candidates = [playwright.chromium.executable_path, shutil.which('chromium')]
     for candidate in filter(None, candidates):
         try:
             probe = subprocess.run([candidate, '--version'], capture_output=True, timeout=15, check=True)

@@ -5,7 +5,7 @@ simbolo: reversibile
 slide: 59
 fonti: C. H. Bennett, Logical Reversibility of Computation, 1973 | E. Fredkin, T. Toffoli, Conservative Logic, 1982 | C. H. Bennett, Time/Space Trade-Offs for Reversible Computation, 1989 | Mermin, §§2.1, 2.3
 ---
-La congiunzione di due bit vale zero per tre ingressi distinti. Se si conservasse soltanto il risultato, sarebbe impossibile stabilire quale fra 00, 01 e 10 lo abbia prodotto. In un circuito quantistico la difficoltà si presenta già al momento di scegliere la porta, poiché una trasformazione unitaria deve conservare l’ortogonalità dei tre stati di partenza.
+La congiunzione di due bit vale zero per tre ingressi distinti. Se si conservasse soltanto il risultato, sarebbe impossibile stabilire quale fra 00, 01 e 10 lo abbia prodotto. In un circuito quantistico i tre ingressi corrispondono a vettori ortogonali, che una porta unitaria deve trasformare in altrettanti vettori ortogonali. Per calcolare la congiunzione occorre quindi stabilire quali altri dati conservare insieme al risultato.
 
 Per incorporare una funzione booleana in un calcolo reversibile si può conservare l’ingresso e destinare al risultato un registro separato. Occorre allora stabilire quali altri dati si debbano conservare nel corso del calcolo e come liberare la memoria che li contiene prima di far interferire le ampiezze.
 

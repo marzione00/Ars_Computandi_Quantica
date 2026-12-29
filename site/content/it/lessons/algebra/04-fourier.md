@@ -20,7 +20,7 @@ L’integrale di $\cos(k\pi x/L)$ è nullo per $k$ intero diverso da zero e vale
 
 $$b_n = \frac{2}{L}\int_0^L f(x)\,\sin\frac{n\pi x}{L}\,dx.$$
 
-La somma parziale così ottenuta è la proiezione di $f$ sul sottospazio generato dai primi $N$ seni. Per il teorema della lezione 3, fra tutte le combinazioni di questi $N$ elementi essa rende minimo l’integrale del quadrato dello scarto. Al crescere di $N$, l’ortogonalità fra le sinusoidi assicura che i coefficienti già calcolati rimangano invariati.
+La somma parziale così ottenuta è la proiezione di $f$ sul sottospazio generato dai primi $N$ seni. Per il teorema della lezione A.3, fra tutte le combinazioni di questi $N$ elementi essa rende minimo l’integrale del quadrato dello scarto. Al crescere di $N$, l’ortogonalità fra le sinusoidi assicura che i coefficienti già calcolati rimangano invariati.
 
 Nel 1829 Peter Gustav Lejeune Dirichlet stabilì condizioni sufficienti per la convergenza puntuale delle serie trigonometriche. Per applicare il suo risultato alla serie di seni si estende la funzione a sinistra dell’origine per disparità e si ripete periodicamente il profilo così ottenuto. Se si può suddividere un periodo in un numero finito di tratti su ciascuno dei quali la funzione è continua e monotona con limiti finiti agli estremi, la serie converge al valore della funzione nei punti di continuità e alla media dei limiti laterali nei punti di salto. La dimostrazione, che richiede lo studio di un integrale oscillante, è omessa.
 
@@ -40,7 +40,7 @@ $$e_n(x) = \frac{1}{\sqrt{L}}\,e^{2\pi i n x/L}, \quad n = 0, \pm 1, \pm 2, \ldo
 
 che formano una base ortonormale rispetto al prodotto scalare su un periodo. Il prodotto $e_m^*e_n$ ha integrale nullo per $m \neq n$, poiché la fase compie un numero intero di giri. Per indici uguali l’integrando è costante e ha integrale 1.
 
-La variazione della fase per unità di lunghezza è il **numero d’onda** $k = 2\pi n/L$. Per un’armonica non costante la lunghezza d’onda è $\lambda = 2\pi/|k|$ e il segno di $k$ indica in quale verso cresce la fase. Le formule di Euler esprimono il seno e il coseno mediante due esponenziali di numeri d’onda opposti, ai quali in meccanica quantistica corrispondono quantità di moto opposte.
+La variazione della fase per unità di lunghezza è il **numero d’onda** $k = 2\pi n/L$. Per un’armonica non costante la lunghezza d’onda è $\lambda = 2\pi/|k|$ e il segno di $k$ indica in quale verso cresce la fase. Le formule di Eulero esprimono il seno e il coseno mediante due esponenziali di numeri d’onda opposti, ai quali in meccanica quantistica corrispondono quantità di moto opposte.
 
 ## I coefficienti della trasformata discreta di Fourier {#finita}
 
@@ -48,7 +48,7 @@ Si consideri una successione di $N$ numeri complessi $f_0, \ldots, f_{N-1}$ come
 
 $$e_y(x) = \frac{1}{\sqrt{N}}\,e^{2\pi i xy/N}, \quad x, y = 0, 1, \ldots, N - 1,$$
 
-Si ottengono così $N$ vettori in uno spazio di dimensione $N$. Il prodotto scalare di $e_y$ ed $e_z$ è la media delle potenze consecutive di una radice $N$-esima dell’unità, dall’esponente zero fino a quello immediatamente inferiore a $N$. Per l’identità della lezione 1 tale media vale 1 se $y = z$ e zero altrimenti. I vettori ortonormali sono indipendenti e il loro numero è pari alla dimensione dello spazio, per cui formano una base. Le coordinate della successione in questa base,
+Si ottengono così $N$ vettori in uno spazio di dimensione $N$. Il prodotto scalare di $e_y$ ed $e_z$ è la media delle potenze consecutive di una radice $N$-esima dell’unità, dall’esponente zero fino a quello immediatamente inferiore a $N$. Per l’identità della lezione A.1 tale media vale 1 se $y = z$ e zero altrimenti. I vettori ortonormali sono indipendenti e il loro numero è pari alla dimensione dello spazio, per cui formano una base. Le coordinate della successione in questa base,
 
 $$\hat{f}_y = \frac{1}{\sqrt{N}}\sum_{x=0}^{N-1} e^{-2\pi i xy/N} f_x$$
 
@@ -103,7 +103,7 @@ La distanza fra numeri d’onda consecutivi è $2\pi/L$ e tende a zero al cresce
 
 $$\hat{f}(k) = \frac{1}{\sqrt{2\pi}}\int e^{-ikx}f(x)\,dx, \quad f(x) = \frac{1}{\sqrt{2\pi}}\int e^{ikx}\hat{f}(k)\,dk,$$
 
-dove gli integrali si estendono a tutta la retta. Il teorema di Plancherel, di cui si omette la dimostrazione, consente di estendere la trasformata per continuità a tutte le funzioni a quadrato integrabile. Gli integrali di $|f|^2$ e di $|\hat{f}|^2$ coincidono e, quando gli integrali della (7) non convergono in senso ordinario, si ricorre al limite in media quadratica precisato nella lezione 6.
+dove gli integrali si estendono a tutta la retta. Il teorema di Plancherel, di cui si omette la dimostrazione, consente di estendere la trasformata per continuità a tutte le funzioni a quadrato integrabile. Gli integrali di $|f|^2$ e di $|\hat{f}|^2$ coincidono e, quando gli integrali della (7) non convergono in senso ordinario, si ricorre al limite in media quadratica precisato nella lezione A.6.
 
 Per una funzione liscia a decrescenza rapida si può derivare sotto il segno di integrale nella formula di inversione. Alla derivata di $f$ corrisponde quindi il prodotto di $\hat{f}$ per $ik$. La trasformata riduce così un’equazione differenziale lineare a coefficienti costanti a un’equazione algebrica per ciascun numero d’onda.
 
@@ -144,7 +144,7 @@ Per una durata di osservazione $D$ e frequenze inferiori a $F$, campionando al d
 
 Il calcolo diretto di tutti i coefficienti della (5) richiede $N^2$ prodotti. Quando il numero dei punti è una potenza di due, l’algoritmo di Cooley e Tukey per la trasformata rapida di Fourier richiede un numero di operazioni proporzionale a $N\log_2 N$. Per circa un milione di punti il rapporto fra le due espressioni è dell’ordine di cinquantamila. La scomposizione ricorsiva alla base del risparmio è esaminata nel modulo 5.
 
-Applicata ai coefficienti di un polinomio, la trasformata dà, a meno del fattore $\sqrt{N}$ e della convenzione sul segno dell’esponente, i valori del polinomio nelle radici dell’unità. Per moltiplicare due polinomi come nella lezione 2 si possono quindi calcolare i valori dei fattori, moltiplicarli a ogni ascissa e risalire ai coefficienti del prodotto con la trasformata inversa.
+Applicata ai coefficienti di un polinomio, la trasformata dà, a meno del fattore $\sqrt{N}$ e della convenzione sul segno dell’esponente, i valori del polinomio nelle radici dell’unità. Per moltiplicare due polinomi come nella lezione A.2 si possono quindi calcolare i valori dei fattori, moltiplicarli a ogni ascissa e risalire ai coefficienti del prodotto con la trasformata inversa.
 
 Nello standard JPEG del 1992 la trasformata discreta del coseno, proposta nel 1974 da Nasir Ahmed, T. Natarajan e K. R. Rao, si applica a blocchi di otto pixel per otto. Dove la luminosità varia lentamente, molti coefficienti delle alte frequenze sono così piccoli che la quantizzazione li arrotonda a zero. La quantità di dati da codificare si riduce, con una perdita di dettaglio che dipende dal passo di quantizzazione.
 

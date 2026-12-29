@@ -4,7 +4,7 @@ obiettivo: Costruire lo spazio degli stati di un sistema composto e stabilire, m
 simbolo: legami
 fonti: G. Zehfuss, Über eine gewisse Determinante, 1858 | E. Beltrami, Sulle funzioni bilineari, 1873 | C. Jordan, Mémoire sur les formes bilinéaires, 1874 | E. Schmidt, Zur Theorie der linearen und nichtlinearen Integralgleichungen, 1907 | J. von Neumann, Mathematische Grundlagen der Quantenmechanik, 1932 | E. Schrödinger, Discussion of Probability Relations between Separated Systems, 1935 | C. Eckart, G. Young, The Approximation of One Matrix by Another of Lower Rank, 1936 | H. V. Henderson, F. Pukelsheim, S. R. Searle, On the History of the Kronecker Product, 1983 | G. W. Stewart, On the Early History of the Singular Value Decomposition, 1993 | D. Loss, D. P. DiVincenzo, Quantum Computation with Quantum Dots, 1998 | R. Jozsa, N. Linden, On the Role of Entanglement in Quantum Computational Speed-Up, 2003 | G. Vidal, Efficient Classical Simulation of Slightly Entangled Quantum Computations, 2003 | J. R. Petta e altri, Coherent Manipulation of Coupled Electron Spins in Semiconductor Quantum Dots, 2005 | Lay, §§2.4, 7.4 | Zee, pp. 29, 98–99 | Wilde, §§3.5–3.8
 ---
-In meccanica classica, per specificare lo stato di un sistema di $n$ particelle si assegnano le posizioni e le quantità di moto delle $n$ particelle. Per due qubit, invece, anche la conoscenza delle probabilità di tutte le misure eseguibili su ciascun qubit preso separatamente può lasciare indeterminate le correlazioni fra gli esiti. Lo spazio degli stati del sistema composto deve contenere, oltre ai prodotti degli stati delle singole parti, tutte le loro combinazioni lineari.
+In meccanica classica lo stato di un sistema di $n$ particelle è determinato dalle posizioni e dalle quantità di moto delle $n$ particelle. Per due qubit, anche conoscendo le probabilità di tutte le misure eseguibili separatamente su ciascun qubit, possono rimanere indeterminate le correlazioni fra gli esiti. Lo spazio degli stati del sistema composto deve comprendere, oltre ai prodotti degli stati delle singole parti, tutte le loro combinazioni lineari.
 
 La costruzione di questo spazio conduce a un’operazione fra matrici di cui Georg Zehfuss studiò il determinante nel 1858. Il nome *prodotto di Kronecker* si diffuse in seguito, in relazione alle lezioni berlinesi di Leopold Kronecker. Nel 1873 Eugenio Beltrami e nel 1874 Camille Jordan dimostrarono che, scegliendo separatamente le basi nei due spazi, si può scrivere una forma bilineare in forma diagonale.
 
@@ -38,7 +38,7 @@ Quando la porta H agisce sul primo qubit e una rotazione sul secondo, i quattro 
 
 L’operazione che agisce sul solo primo sistema si rappresenta con $A \otimes I$ e quella che agisce sul solo secondo con $I \otimes B$. Per la (3) il loro prodotto è indipendente dall’ordine di applicazione.
 
-In assenza di interazione, l’hamiltoniana complessiva è $H_A \otimes I + I \otimes H_B$. Scelta per ciascun sistema una base ortonormale di autostati dell’energia, i prodotti dei vettori delle due basi costituiscono una base di autostati del sistema composto. Le energie corrispondenti sono le somme delle singole energie. Poiché i due addendi commutano, per la lezione 8 l’evoluzione con hamiltoniana costante si fattorizza nella forma
+In assenza di interazione, l’hamiltoniana complessiva è $H_A \otimes I + I \otimes H_B$. Scelta per ciascun sistema una base ortonormale di autostati dell’energia, i prodotti dei vettori delle due basi costituiscono una base di autostati del sistema composto. Le energie corrispondenti sono le somme delle singole energie. Poiché i due addendi commutano, per la lezione A.8 l’evoluzione con hamiltoniana costante si fattorizza nella forma
 
 $$e^{-iHt/\hbar} = e^{-iH_At/\hbar} \otimes e^{-iH_Bt/\hbar}.$$
 
@@ -170,7 +170,7 @@ $$X \otimes X + Y \otimes Y + Z \otimes Z = 2F - I, \quad H = \frac{J}{4}\,(2F -
 
 Dalla relazione $F^2 = I$ segue che i soli autovalori possibili di $F$ sono 1 e $-1$. Una base ortonormale dell’autospazio simmetrico è costituita da $\ket{00}$, $\ket{11}$ e $(\ket{01} + \ket{10})/\sqrt{2}$, tutti con energia $J/4$. L’autospazio antisimmetrico è generato da $(\ket{01} - \ket{10})/\sqrt{2}$, con energia $-3J/4$. Per la scelta positiva della costante di scambio i due livelli distano $J$ e lo stato fondamentale è massimamente entangled.
 
-Poiché il termine proporzionale all’identità contribuisce soltanto con una fase globale, dalla (5) della lezione 8 si ricava, a meno di tale fase,
+Poiché il termine proporzionale all’identità contribuisce soltanto con una fase globale, dalla (5) della lezione A.8 si ricava, a meno di tale fase,
 
 $$U(t) = e^{-iJtF/2\hbar} = \cos\frac{Jt}{2\hbar}\,I - i\,\sin\frac{Jt}{2\hbar}\,F.$$
 

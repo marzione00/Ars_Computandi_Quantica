@@ -1,4 +1,4 @@
-# Ars Computandi Quantica 1.9.15
+# Ars Computandi Quantica 1.9.16
 
 **Sito: <https://marzione00.github.io/Ars_Computandi_Quantica/>** · **In English: <https://marzione00.github.io/Ars_Computandi_Quantica/en/>**
 
