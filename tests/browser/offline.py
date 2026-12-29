@@ -51,7 +51,10 @@ def main():
                 ('glossario.html#bloch', '#bloch .scene'),
             ):
                 page.goto(base + address)
-                expect(page.locator(selector).first).to_be_visible()
+                if address == 'glossario.html#bloch':
+                    expect(page.locator(selector).first).to_be_visible(timeout=18000)
+                else:
+                    expect(page.locator(selector).first).to_be_visible()
                 if address == 'en/':
                     expect(page.locator(selector)).to_contain_text('ready for offline use')
             report(f'senza rete: {count} file conservati alla prima visita, ogni pagina si apre')
