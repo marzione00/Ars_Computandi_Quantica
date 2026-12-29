@@ -7,7 +7,9 @@ import { between, wall } from '../transition/plot.mjs';
 
 const VECTOR = [3, 2];
 export function nearest() {
-  const scene = new Scene(it`Un vettore e i punti di una retta a diverse distanze da esso`);
+  const scene = new Scene(
+    it`Distanza del punto (3, 2) da tre punti dell’asse orizzontale e proiezione ortogonale sull’asse`,
+  );
   const unit = 80;
   scene.board([5 * unit, 3.4 * unit]);
   const at = ([x, y]) => [unit * (x + 0.4), unit * (2.9 - y), 0];
@@ -20,9 +22,9 @@ export function nearest() {
   const places = [1.2, 4.2, 3];
   const told = places.map(x => number(Math.hypot(VECTOR[0] - x, VECTOR[1]), 2));
   const steps = [
-    it`Un multiplo troppo corto della direzione dista dal vettore ${told[0]}. Il segmento tratteggiato è la differenza.`,
-    it`Un multiplo troppo lungo dista ${told[1]}.`,
-    it`La distanza minima, ${told[2]}, si ha quando la differenza è perpendicolare alla direzione. La freccia in ambra è la proiezione.`,
+    it`Quando il vettore color ambra termina all’ascissa 1,2, il segmento tratteggiato che ne congiunge l’estremo al punto (3, 2) ha lunghezza circa ${told[0]}.`,
+    it`Portando l’ascissa a 4,2 si supera il piede della perpendicolare. La distanza dal punto (3, 2) è ora circa ${told[1]}.`,
+    it`All’ascissa 3 il segmento tratteggiato è perpendicolare all’asse e la distanza raggiunge il minimo, pari a ${told[2]}. Il vettore color ambra è la proiezione ortogonale del vettore iniziale.`,
   ];
   function show(k, t) {
     const x = between(places, k, t);
@@ -44,7 +46,7 @@ export function perpendicular(one = B1, two = B2) {
   return { first, part, rest, second: rest.map(v => v / Math.hypot(...rest)) };
 }
 export function gram() {
-  const scene = new Scene(it`Due vettori resi perpendicolari e di lunghezza 1`);
+  const scene = new Scene(it`Costruzione di una base ortonormale con il procedimento di Gram–Schmidt`);
   const unit = 104;
   scene.board([400, 330]);
   const at = ([x, y]) => [unit * (x + 0.7), unit * (2.75 - y), 0];
@@ -65,11 +67,11 @@ export function gram() {
   );
   const foot = first.map(v => v * part);
   const steps = [
-    it`I due vettori di partenza sono indipendenti, e formano un angolo minore di 90°.`,
-    it`Il primo viene diviso per la propria lunghezza, e fissa la prima direzione.`,
-    it`Si proietta il secondo sulla prima direzione: la proiezione è lunga ${number(part, 2)}.`,
-    it`Sottraendo la proiezione, il secondo vettore diventa perpendicolare al primo.`,
-    it`Diviso per la propria lunghezza, ${number(Math.hypot(...rest), 2)}, completa la base ortonormale.`,
+    it`I due vettori iniziali sono linearmente indipendenti. Poiché formano un angolo acuto, il secondo ha una componente positiva lungo il primo.`,
+    it`Dividendo il primo vettore per la sua norma si ottiene un vettore unitario con la stessa direzione e lo stesso verso.`,
+    it`La proiezione del secondo vettore sul primo ha lunghezza circa ${number(part, 2)}. È la componente da sottrarre per ottenere un vettore ortogonale al primo.`,
+    it`Sottratta la proiezione, il residuo è ortogonale al primo vettore. L’indipendenza dei due vettori iniziali garantisce che il residuo sia diverso da zero.`,
+    it`La norma del residuo vale circa ${number(Math.hypot(...rest), 2)}. Dividendo il residuo per questa norma si ottiene il secondo vettore della base ortonormale.`,
   ];
   function show(k, t) {
     one.aim(origin, at(k ? (k === 1 ? mixPoint(B1, first, t) : first) : B1));
@@ -85,7 +87,9 @@ const MEASURES = [1, 2, 2, 4];
 /** The sum of the squares of the differences between the measures and a + b·x. */
 export const squares = (a, b) => MEASURES.reduce((sum, y, x) => sum + (y - a - b * x) ** 2, 0);
 export function line() {
-  const scene = new Scene(it`Quattro misure e tre rette`);
+  const scene = new Scene(
+    it`Scarti verticali di quattro misure da tre rette e confronto fra le somme dei quadrati degli scarti`,
+  );
   const { at, marks, title } = wall(scene, { from: -0.3, to: 3.3, top: 4, wide: 400, tall: 170 });
   marks([0, 1, 2, 3]);
   title(it`Istante della misura`);
@@ -100,9 +104,9 @@ export function line() {
   ];
   const told = lines.map(([a, b]) => number(squares(a, b), 2));
   const steps = [
-    it`Una retta orizzontale all’altezza della media: la somma dei quadrati degli scarti, i segmenti in ambra, è ${told[0]}.`,
-    it`La retta 1 + x passa per tre delle quattro misure, e la somma scende a ${told[1]}.`,
-    it`La retta 0,9 + 0,9x non passa per alcuna misura, e la somma è ${told[2]}, la minima possibile.`,
+    it`La retta orizzontale ha per ordinata la media delle quattro misure. La somma dei quadrati degli scarti, rappresentati dai segmenti color ambra, vale ${told[0]}.`,
+    it`La retta y = 1 + x passa per tre dei quattro punti. La somma dei quadrati si riduce a ${told[1]}, il quadrato dello scarto dell’unico punto esterno alla retta.`,
+    it`Per la retta y = 0,9 + 0,9x tutti gli scarti sono diversi da zero. La somma dei loro quadrati raggiunge tuttavia il minimo di ${told[2]}.`,
   ];
   function show(k, t) {
     const [a, b] = lines[k].map((v, i) => mix(lines[Math.max(0, k - 1)][i], v, t));

@@ -12,7 +12,7 @@ export const within = ([a, b]) => [VALUES[1] * a, VALUES[2] * b];
 
 export function figure() {
   const scene = new Scene(
-    it`Un autovettore, il piano a esso perpendicolare e i due autovettori trovati nel piano`,
+    it`Piano ortogonale a un autovettore di una matrice simmetrica e costruzione di una base di autovettori`,
   );
   scene.board([420, 320]);
   const [centre, unit, up] = [[190, 145], 62, 130];
@@ -52,9 +52,9 @@ export function figure() {
     ],
   );
   const steps = [
-    it`Il teorema fondamentale dell’algebra fornisce un primo autovettore, in blu. La matrice lo moltiplica per ${number(VALUES[0], 2)}, e l’immagine, in ambra, resta sulla stessa retta.`,
-    it`I vettori perpendicolari al primo formano un piano. Quello verde, preso nel piano, viene trasformato in un altro vettore del piano, e il problema si è ridotto di una dimensione.`,
-    it`Lo stesso ragionamento, ripetuto nel piano, dà altri due autovettori perpendicolari fra loro, con autovalori ${number(VALUES[1], 0)} e ${number(VALUES[2], 2)}. Insieme al primo formano la base cercata.`,
+    it`L’immagine color ambra del primo autovettore è allineata con il vettore azzurro. Il rapporto fra le lunghezze è qui pari all’autovalore positivo, circa ${number(VALUES[0], 2)}.`,
+    it`Per la simmetria della matrice, l’immagine di ogni vettore ortogonale al primo autovettore rimane ortogonale a esso. Il vettore verde e la sua immagine giacciono perciò nello stesso piano.`,
+    it`Restringendo la trasformazione al piano si trovano due autovettori ortogonali, di autovalori ${number(VALUES[1], 0)} e circa ${number(VALUES[2], 2)}. Insieme al primo formano una base ortogonale dello spazio.`,
   ];
   function show(k, t) {
     plane.fade(0.2 + 0.35 * arrived(1, k, t));

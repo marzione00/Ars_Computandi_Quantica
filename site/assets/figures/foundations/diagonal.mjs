@@ -19,7 +19,9 @@ const letter = stops => (stops ? it`T` : it`C`);
 
 export function figure() {
   const size = TABLE.length;
-  const scene = new Scene(it`Una tabella delle macchine e la riga ottenuta invertendo la diagonale`);
+  const scene = new Scene(
+    it`Comportamento di cinque macchine su cinque ingressi e costruzione della riga di D a partire dalla diagonale`,
+  );
   scene.board([size * CELL + 90, size * CELL + 130]);
   const tiles = TABLE.map((row, i) => {
     scene.engrave([32, 62 + CELL * i, 0], `M${i + 1}`, { size: 18 });
@@ -49,11 +51,11 @@ export function figure() {
     ],
   );
   const steps = [
-    it`Si supponga che un procedimento sappia riempire la tabella: la casella in riga i e colonna j dice se la macchina Mi termina quando riceve la descrizione di Mj.`,
-    it`La diagonale raccoglie il comportamento di ciascuna macchina sulla propria descrizione.`,
-    it`Con quel procedimento si potrebbe costruire una macchina D che, ricevuta la descrizione di Mi, faccia l’opposto di ciò che fa Mi.`,
-    it`La riga di D differisce dalla prima riga nella prima casella, dalla seconda nella seconda, e così di seguito: D non compare nella tabella.`,
-    it`Poiché la tabella comprende per ipotesi tutte le macchine, D non può esistere, e con essa non può esistere il procedimento supposto.`,
+    it`Si supponga di poter stabilire per ogni casella se la macchina della riga termina (T) o continua indefinitamente (C) quando riceve la descrizione della macchina della colonna.`,
+    it`Sulla diagonale gli indici di riga e di colonna coincidono. Le cinque caselle in blu indicano quindi come si comporta ciascuna macchina sulla propria descrizione.`,
+    it`Ricevuta la descrizione di una macchina, D consulterebbe la relativa casella diagonale. Se vi trovasse T continuerebbe indefinitamente, mentre se vi trovasse C si arresterebbe.`,
+    it`Nella prima colonna la riga di D differisce da quella di M1, nella seconda da quella di M2. La stessa costruzione esclude la coincidenza con qualunque riga, anche oltre le cinque qui rappresentate.`,
+    it`Se esistesse il procedimento ipotizzato, anche D figurerebbe nella tabella. Applicata alla propria descrizione, D dovrebbe allora arrestarsi se e soltanto se continuasse indefinitamente.`,
   ];
   function show(k, t) {
     tiles.forEach((line, i) =>

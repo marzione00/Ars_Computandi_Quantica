@@ -28,7 +28,9 @@ const SHAPE = [
 ];
 const WIDER = 1.8;
 export function orders() {
-  const scene = new Scene(it`Un triangolo ruotato e allungato nei due ordini`);
+  const scene = new Scene(
+    it`Rotazione di un triangolo e dilatazione orizzontale applicate in ordine inverso nelle due immagini`,
+  );
   const [unit, side] = [72, 300];
   scene.board([side, side]);
   scene.board([side, side], 40, [side + 24, 0]);
@@ -39,12 +41,12 @@ export function orders() {
     scene.wire([...SHAPE, SHAPE[0]].map(at), 'track dashed');
     return scene.tile(SHAPE.map(at), i ? 'amber' : 'blue');
   });
-  scene.plate(planes[0]([0, 2.4]), [-30, -30], it`Prima ruota`, 'blue');
-  scene.plate(planes[1]([0, 2.4]), [30, -40], it`Prima allunga`, 'amber');
+  scene.plate(planes[0]([0, 2.4]), [-30, -30], it`Prima la rotazione`, 'blue');
+  scene.plate(planes[1]([0, 2.4]), [30, -40], it`Prima la dilatazione`, 'amber');
   const steps = [
-    it`Le due copie dello stesso triangolo si trovano nella posizione di partenza.`,
-    it`La prima viene ruotata di 90°, la seconda viene allungata in orizzontale nel rapporto ${number(WIDER, 1)}.`,
-    it`Si esegue l’altra operazione. La prima copia è alta 1 e larga ${number(0.7 * WIDER, 2)}, la seconda è alta ${number(WIDER, 1)} e larga 0,7.`,
+    it`I due triangoli iniziali hanno entrambi base 1 e altezza 0,7. Le trasformazioni sono le stesse nei due casi, ma cambia l’ordine di applicazione.`,
+    it`A sinistra si applica una rotazione di 90°, a destra una dilatazione orizzontale di fattore ${number(WIDER, 1)}.`,
+    it`Dopo la seconda operazione il triangolo a sinistra ha larghezza ${number(0.7 * WIDER, 2)} e altezza 1, quello a destra ha altezza ${number(WIDER, 1)} e larghezza 0,7. Le aree coincidono, le forme sono diverse.`,
   ];
   function show(k, t) {
     const [one, two] = [k === 1 ? t : k ? 1 : 0, k === 2 ? t : 0];
@@ -78,7 +80,9 @@ const MAPS = [
 ];
 export const determinant = ([[a, b], [c, d]]) => a * d - b * c;
 export function areas() {
-  const scene = new Scene(it`Un quadrato e le sue immagini per tre matrici`);
+  const scene = new Scene(
+    it`Immagini del quadrato unitario per tre trasformazioni con determinante positivo, negativo e nullo`,
+  );
   const unit = 116;
   scene.board([2.9 * unit, 2.5 * unit]);
   const at = ([x, y]) => [unit * (x + 0.4), unit * (2.1 - y), 0];
@@ -96,9 +100,9 @@ export function areas() {
   );
   const told = MAPS.map(map => number(determinant(map), 2));
   const steps = [
-    it`Le colonne della prima matrice sono i lati di un parallelogramma di area ${told[0]}. Tutte le figure del piano vengono ingrandite in questa proporzione.`,
-    it`Con la seconda matrice i due lati si sono scambiati di posto. Il determinante è ${told[1]}: il segno indica che l’orientamento è rovesciato.`,
-    it`Le colonne della terza matrice sono parallele. Il parallelogramma si riduce a un segmento, il determinante è zero e la trasformazione non si può invertire.`,
+    it`Le due colonne della prima matrice determinano i lati del parallelogramma. Il determinante è positivo e coincide con l’area, pari a ${told[0]}.`,
+    it`La seconda matrice ha determinante ${told[1]}. Il segno negativo indica che la trasformazione inverte l’orientamento, mentre il valore assoluto dà l’area del parallelogramma.`,
+    it`Poiché le colonne della terza matrice sono parallele, l’immagine del quadrato si riduce a un segmento. Il determinante si annulla e la trasformazione non è invertibile.`,
   ];
   const identity = [
     [1, 0],
@@ -124,7 +128,7 @@ const START = (50 * TURN) / 360;
 export const reflected = (start, axes) =>
   axes.reduce((list, axis) => [...list, 2 * axis - list.at(-1)], [start]);
 export function mirrors() {
-  const scene = new Scene(it`Un vettore riflesso rispetto a due rette, nei due ordini`);
+  const scene = new Scene(it`Composizione di due riflessioni rispetto ad assi inclinati di 22,5° fra loro`);
   const [side, r] = [270, 88];
   scene.board([side, side]);
   scene.board([side, side], 40, [side + 24, 0]);
@@ -142,9 +146,9 @@ export function mirrors() {
   scene.plate([1.5 * side + 24, 14, 0], [30, -40], it`Prima l’asse a 22,5°`, 'amber');
   const degrees = angle => number((angle * 360) / TURN, 0) + '°';
   const steps = [
-    it`Il vettore di partenza forma un angolo di 50° con il primo asse. Le linee tratteggiate sono gli assi delle due riflessioni.`,
-    it`La prima riflessione lo porta a ${degrees(plans[0].angles[1])} in un caso e a ${degrees(plans[1].angles[1])} nell’altro.`,
-    it`Dopo la seconda gli angoli sono ${degrees(plans[0].angles[2])} e ${degrees(plans[1].angles[2])}. Rispetto alla partenza il vettore ha ruotato di 45° in versi opposti.`,
+    it`In entrambe le immagini il vettore iniziale forma un angolo di 50° con l’orizzontale. Le rette tratteggiate sono gli assi di riflessione.`,
+    it`La riflessione rispetto all’asse orizzontale porta il vettore di sinistra a ${degrees(plans[0].angles[1])}. A destra si riflette rispetto all’asse inclinato e si ottiene l’angolo ${degrees(plans[1].angles[1])}.`,
+    it`Dopo la seconda riflessione il vettore forma con l’orizzontale un angolo di ${degrees(plans[0].angles[2])} a sinistra e di ${degrees(plans[1].angles[2])} a destra. Invertendo l’ordine delle riflessioni si inverte il verso della rotazione di 45°.`,
   ];
   function show(k, t) {
     for (const { angles, hand, lines, axes } of plans) {

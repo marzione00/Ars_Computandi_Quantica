@@ -368,7 +368,7 @@ vedi: autovettore | unitario
 Il determinante di una matrice quadrata reale misura il fattore di variazione del volume orientato sotto l’azione della trasformazione lineare associata. Il suo valore assoluto dà il rapporto fra il volume dell’immagine di un parallelepipedo di volume positivo e il volume iniziale, mentre il segno indica se l’orientamento si conserva o si inverte. Per matrici quadrate reali o complesse il determinante si annulla esattamente quando la matrice non è invertibile. Perciò gli autovalori di $A$ sono le soluzioni dell’equazione $\det(A - \lambda I) = 0$.
 
 ```figura nome=determinante momento=1
-Le colonne della matrice individuano i lati del parallelogramma in cui si trasforma il quadrato unitario. Scambiandole, l’area rimane 1,5 e il determinante cambia segno.
+Le colonne della prima matrice delimitano un parallelogramma di area 1,5. Con la seconda matrice cambia l’orientamento e l’area scende a 1,36. I determinanti valgono rispettivamente 1,5 e −1,36.
 ```
 
 ## Commutatore {#commutatore}

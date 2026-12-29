@@ -15,7 +15,9 @@ const MOMENTS = [
 const HEAT = [0, 1, 2, 3].map(i => [60 + 60 * i, D + 10, 10]);
 
 export function figure() {
-  const scene = new Scene(it`Una particella in una scatola, un setto e un pistone che la riporta a sinistra`);
+  const scene = new Scene(
+    it`Cancellazione di un bit mediante la compressione isoterma di un gas di una particella`,
+  );
   scene.board([W + 130, D + 110]);
   scene.box([0, 0, 0], [W, D, 4]);
   scene.engrave([75, 80, 4], '0', { size: 46, name: 'quiet' });
@@ -37,10 +39,10 @@ export function figure() {
   scene.room([W / 2, 0, H + 110]);
 
   const steps = [
-    it`La particella si trova a sinistra o a destra del setto, e la sua posizione rappresenta un bit, di valore 0 oppure 1. Qui vale 1.`,
-    it`Rimosso il setto, la particella può muoversi in tutta la scatola: il valore precedente è perduto.`,
-    it`Il pistone comprime il volume fino alla metà sinistra. Il lavoro compiuto, che a temperatura costante è almeno kT ln 2, viene ceduto all’ambiente come calore.`,
-    it`Rimesso il setto e ritirato il pistone, il bit vale 0 qualunque fosse il valore iniziale: due stati diversi hanno avuto lo stesso esito, e l’operazione è irreversibile.`,
+    it`Il bit vale 0 se la particella si trova a sinistra del setto e 1 se si trova a destra. Nella configurazione iniziale qui rappresentata il bit vale 1.`,
+    it`Una volta rimosso il setto, la particella può occupare l’intera scatola. All’equilibrio la sua posizione non consente più di stabilire da quale metà provenisse.`,
+    it`Il pistone dimezza il volume accessibile alla particella mantenendo costante la temperatura T. Nella compressione il gas cede all’ambiente almeno kT ln 2 di calore.`,
+    it`Ripristinato il setto e ritirato il pistone, la particella rimane a sinistra. La cancellazione è logicamente irreversibile perché entrambi i valori iniziali del bit conducono a 0.`,
   ];
   function show(k, t) {
     const [now, before] = [MOMENTS[k], MOMENTS[Math.max(0, k - 1)]];

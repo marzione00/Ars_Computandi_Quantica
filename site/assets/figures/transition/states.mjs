@@ -18,7 +18,9 @@ function orbit(value) {
   return value < 1 ? [...upper, ...upper.toReversed().map(([a, p]) => [a, -p])] : upper;
 }
 export function pendulum() {
-  const scene = new Scene(it`Lo spazio delle fasi di un pendolo, con quattro traiettorie`);
+  const scene = new Scene(
+    it`Traiettorie di un pendolo nel piano dell’angolo e del momento coniugato per quattro valori dell’energia`,
+  );
   scene.board([460, 300]);
   const at = ([angle, momentum]) => [230 + angle * 66, 150 - momentum * 52, 0];
   scene.wire([at([-Math.PI, 0]), at([Math.PI, 0])], 'axis');
@@ -31,16 +33,16 @@ export function pendulum() {
     'curve dashed',
   );
   scene.plate(at([Math.PI, 0]), [36, 40], it`Angolo`);
-  scene.plate(at([0, -2.6]), [-50, 34], it`Quantità di moto`);
+  scene.plate(at([0, -2.6]), [-50, 34], it`Momento coniugato`);
   scene.plate(at(wide[30]), [70, -74], it`Oscillazioni`, 'blue');
   scene.plate(at(turning[50]), [40, -40], it`Rotazioni`, 'amber');
   const packet = scene.packet('teal');
   const routes = [slow.slice(0, 1), slow, wide, turning];
   const steps = [
-    it`Un punto del piano è uno stato: indica insieme l’angolo e la quantità di moto. Qui il pendolo è fermo nel punto di massima inclinazione.`,
-    it`La legge del moto assegna a ogni punto il successivo. Il pendolo che oscilla percorre una linea chiusa, sulla quale l’energia resta costante.`,
-    it`Con un’energia maggiore la linea chiusa è più ampia. Per ogni punto passa una sola traiettoria, e due traiettorie non si incontrano mai.`,
-    it`Oltre la linea tratteggiata il pendolo compie giri completi, e la traiettoria attraversa tutto il diagramma.`,
+    it`L’angolo e il momento coniugato individuano lo stato del pendolo. Nel punto evidenziato l’inclinazione è massima per questa oscillazione e il momento si annulla.`,
+    it`In assenza di attrito l’energia si conserva. Dopo un’oscillazione completa il punto torna ai valori iniziali dell’angolo e del momento, chiudendo la traiettoria.`,
+    it`La seconda traiettoria chiusa corrisponde a un’energia maggiore. Le due curve non si intersecano perché a ogni coppia di valori dell’angolo e del momento corrisponde una sola energia.`,
+    it`Per energie superiori a quella della separatrice tratteggiata, il momento conserva il proprio segno e il pendolo compie rotazioni complete.`,
   ];
   function show(k, t) {
     const [angle, momentum] = routes[k].length > 1 ? along(routes[k], t) : routes[k][0];
@@ -61,7 +63,7 @@ export function after(steps) {
 }
 export function forecast() {
   const scene = new Scene(
-    it`Due stati iniziali quasi uguali, scritti in base due, e la loro distanza dopo alcuni passi`,
+    it`Evoluzione di due numeri con dieci cifre binarie iniziali in comune per iterazione della mappa del raddoppiamento`,
   );
   scene.board([570, 210]);
   const rows = [30, 94].map(y =>
@@ -73,10 +75,10 @@ export function forecast() {
   const distance = gauge(scene, [490, 62], it`distanza`, { tall: 120 });
   const stops = [0, 4, 8, 10];
   const steps = [
-    it`Ogni passo raddoppia un numero compreso fra 0 e 1 e ne toglie la parte intera. I due stati iniziali hanno le prime dieci cifre uguali: con dieci cifre di precisione sono lo stesso stato.`,
-    it`In base due un passo elimina la prima cifra e ne fa comparire una nuova. Dopo quattro passi le cifre che distinguono i due stati, in ambra, sono entrate nella finestra.`,
-    it`Dopo otto passi le cifre comuni sono due, e la distanza è ${number(after(8).apart, 2)}.`,
-    it`Dopo dieci passi delle cifre note all’inizio non ne rimane alcuna. Ogni passaggio è stato determinato dalla legge, e tuttavia lo stato non è più prevedibile.`,
+    it`I due numeri coincidono nelle prime dieci cifre binarie dopo la virgola. A ogni passo si raddoppia ciascun numero e si conserva la sola parte frazionaria.`,
+    it`A ogni raddoppiamento la prima cifra dopo la virgola scompare e una nuova cifra entra da destra. Dopo quattro passi restano sei delle dieci cifre iniziali.`,
+    it`Dopo otto passi restano soltanto due cifre del prefisso comune. I due numeri distano ora circa ${number(after(8).apart, 2)}.`,
+    it`Dopo dieci passi tutte le cifre visibili provengono dalla parte inizialmente esclusa dal confronto. Le prime dieci cifre, da sole, non consentivano quindi di prevedere lo stato attuale.`,
   ];
   function show(k, t) {
     const seen = after(stops[t < 0.5 && k ? k - 1 : k]);

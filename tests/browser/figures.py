@@ -1,6 +1,7 @@
 """The figures of the lessons: every one appears, and every moment is drawn inside its frame, forwards and backwards."""
 
 import json
+import re
 
 from playwright.sync_api import expect
 from served import MODULES, SITE, chromium, ready, report, serve, watched
@@ -54,6 +55,32 @@ def every(page, base, language):
     report(f'{language}: {figures} figure, {steps} momenti disegnati nella loro cornice')
 
 
+def captions(page, base):
+    """Compare the dates and signed areas in lesson captions with the figures they describe."""
+    for place, separator in [
+        ('lab.html?modulo={}&lezione={}', ','),
+        ('en/lab.html?module={}&lesson={}', '.'),
+    ]:
+        ready(page, base + place.format('fisica', '10-ritorno'))
+        timeline = page.locator('.figure').filter(has=page.locator('figcaption', has_text='1687'))
+        expect(timeline).to_have_count(1)
+        years = sorted(
+            int(year) for year in timeline.locator('.scene text').all_text_contents() if year.isdigit()
+        )
+        assert len(years) == 8
+        caption = timeline.locator('figcaption').inner_text()
+        assert re.findall(r'\b\d{4}\b', caption) == [str(years[0]), str(years[-1])], caption
+
+        ready(page, base + place.format('algebra', '05-applicazioni'))
+        values = [f'1{separator}5', f'−1{separator}36']
+        area = page.locator('.figure').filter(has=page.locator('figcaption', has_text=values[1]))
+        expect(area.locator('figcaption')).to_contain_text(values[0])
+        expect(area.locator('.moment')).to_contain_text(values[0])
+        area.locator('.tools button').nth(2).click()
+        expect(area.locator('.moment')).to_contain_text(values[1])
+    report('didascalie: date della cronologia e determinanti nelle due lingue')
+
+
 def moving(page, base):
     """The animation goes on by itself, stops when asked and never leaves a moment half drawn."""
     ready(page, base + 'lab.html?modulo=0&lezione=01-decisione')
@@ -76,6 +103,7 @@ def main():
     with serve() as base:
         with chromium(reduced_motion='reduce') as context:
             page = watched(context, base)
+            captions(page, base)
             every(page, base, 'it')
             every(page, base, 'en')
             assert not page.wrong, page.wrong

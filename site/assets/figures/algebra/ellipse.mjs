@@ -16,7 +16,9 @@ const TURN = 2 * Math.PI;
 const degrees = angle => number((angle * 360) / TURN, 0) + '°';
 
 export function figure() {
-  const scene = new Scene(it`Un vettore di lunghezza 1 e la sua immagine, per tre direzioni`);
+  const scene = new Scene(
+    it`Immagini di tre vettori unitari per una trasformazione che manda la circonferenza unitaria in un’ellisse`,
+  );
   scene.board([440, 330]);
   // The eigenvectors lie along the edges of the board, where the projection keeps the proportions of the lengths.
   const { at: drawn, arrow } = dial(scene, [205, 175], 84);
@@ -46,9 +48,9 @@ export function figure() {
   const angles = [0, TURN / 8, (3 * TURN) / 8];
   const first = image(0);
   const steps = [
-    it`Il vettore è diretto lungo il primo asse delle coordinate. L’immagine ha lunghezza ${number(first.length, 2)} e forma con esso un angolo di ${degrees(first.angle)}: la matrice cambia sia la lunghezza sia la direzione.`,
-    it`A 45° l’immagine ha la stessa direzione del vettore e lunghezza ${number(image(angles[1]).length, 0)}. È il primo autovettore, e coincide con l’asse maggiore dell’ellisse.`,
-    it`A 135°, in direzione perpendicolare alla precedente, le due frecce sono di nuovo allineate, e l’immagine è lunga ${number(image(angles[2]).length, 1)}. È il secondo autovettore, sull’asse minore.`,
+    it`L’immagine del primo vettore della base canonica ha lunghezza ${number(first.length, 2)} e forma un angolo di ${degrees(first.angle)} con il vettore iniziale. La trasformazione ne modifica quindi anche la direzione.`,
+    it`A 45° il vettore unitario è un autovettore. La sua immagine ha lo stesso verso e lunghezza ${number(image(angles[1]).length, 0)}, pari al semiasse maggiore dell’ellisse.`,
+    it`Il vettore unitario a 135° è ortogonale al precedente ed è anch’esso un autovettore. La sua immagine ha lunghezza ${number(image(angles[2]).length, 1)}, pari al semiasse minore.`,
   ];
   function show(k, t) {
     const angle = mix(angles[Math.max(0, k - 1)], angles[k], t);

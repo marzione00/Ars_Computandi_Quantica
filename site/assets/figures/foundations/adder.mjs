@@ -49,7 +49,9 @@ const PAIRS = [
 export const add = ([a, b]) => ({ sum: GATES.xor.run(a, b), carry: GATES.and.run(a, b) });
 
 export function figure() {
-  const scene = new Scene(it`Un semisommatore composto da una porta XOR e da una porta AND`);
+  const scene = new Scene(
+    it`Semisommatore con due ingressi e due uscite, una per la cifra delle unità e una per il riporto`,
+  );
   scene.board([430, 280]);
   const lines = Object.fromEntries(Object.entries(WIRES).map(([name, points]) => [name, scene.wire(points)]));
   const pad = (point, colour) => scene.disc([...point, 0], 15, 6, colour);
@@ -80,7 +82,7 @@ export function figure() {
 
   const steps = PAIRS.map(pair => {
     const { sum, carry } = add(pair);
-    return it`Con a = ${pair[0]} e b = ${pair[1]} la porta XOR dà la cifra ${sum} e la porta AND dà il riporto ${carry}: la somma in base due è ${carry}${sum}.`;
+    return it`Per a = ${pair[0]} e b = ${pair[1]}, la porta XOR restituisce ${sum} come cifra delle unità e la porta AND produce il riporto ${carry}. Scrivendo il riporto a sinistra delle unità si ottiene ${carry}${sum}.`;
   });
   function show(k, t) {
     const pair = PAIRS[k];

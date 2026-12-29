@@ -44,7 +44,7 @@ Le sigle O, A e M indicano rispettivamente le sezioni [Origini](../site/content/
 | 24 | Voci 50–101, da Hamiltoniana ad Algoritmo di Deutsch–Jozsa | Coerenza fra lessico fisico e matematico, didascalie e simboli | Completata |
 | 25 | Voci 102–141, da Oracolo e interrogazioni a ML-KEM | Terminologia, rinvii incrociati e leggibilità delle voci isolate | Parziale |
 | 26 | Guida, pagina iniziale, laboratorio, glossario, bibliografia e crediti | Presentazioni, indice, metadati, testi alternativi e 77 note bibliografiche | Parziale |
-| 27 | Figure nelle cartelle `foundations`, `transition`, `algebra` e `concepts` | Lettura consecutiva dei fotogrammi e confronto con le didascalie | Da fare |
+| 27 | Figure nelle cartelle `foundations`, `transition`, `algebra` e `concepts` | Lettura consecutiva dei fotogrammi e confronto con le didascalie | Parziale |
 | 28 | Tutte le altre cartelle di `site/assets/figures`, compresa `mechanics` | Variazioni fra fotogrammi, descrizioni accessibili, legende e unità | Da fare |
 | 29 | Testi dinamici del sito e del laboratorio, compresi i 19 esperimenti | Lessico delle azioni, parametri inseriti nelle frasi, messaggi di esito, errore e aiuto | Da fare |
 | 30 | README, documentazione in `docs` e altre istruzioni italiane del repository | Corrispondenza con i nomi dell’interfaccia, chiarezza delle istruzioni e integrità delle citazioni | Da fare |
@@ -433,4 +433,18 @@ La revisione riguarda la [guida](../site/content/it/guida.md), le presentazioni 
 
 Nel confronto con la versione 1.9.13 sono rimasti invariati, per ciascuna lingua, i 77 riferimenti bibliografici, i 67 DOI e i 261 collegamenti della pagina, oltre alle due formule e alle 13 istruzioni della tabella della guida. I testi rivisti sono stati allineati in inglese. In Chromium si sono controllate le dieci pagine a 320, 360, 390 e 1366 pixel di larghezza, con una verifica di accessibilità a 360 e 1366 pixel. Si sono provati anche l’inserimento delle porte dalla guida, la scelta dell’esito alternativo e l’uso senza rete. Sono state superate 143 prove unitarie e le verifiche di stile e integrità.
 
-La tappa 27 riguarda le figure delle cartelle `foundations`, `transition`, `algebra` e `concepts`. Per ciascuna figura si leggeranno in successione i testi dei fotogrammi e si confronteranno con la didascalia e con il disegno al quale si riferiscono.
+### Tappa 27 · Testi delle animazioni dei moduli 0, O e A e del glossario
+
+Nelle cartelle `foundations`, `transition`, `algebra` e `concepts` si sono confrontati i testi di 100 figure su 105 con i disegni e le didascalie delle lezioni e del glossario. La revisione rimane parziale. Conservano il testo precedente le figure `potenze`, `orologio`, `accorcia`, `margine` e `matrici`, oltre ai due fotogrammi della storia del calcolo relativi al 1994 e al 2005.
+
+- Nella [macchina di Turing](../site/assets/figures/foundations/turing.mjs) si segue la lettura di 1011 fino alla prima cella vuota e poi il riporto da destra a sinistra. Nell’automa che riconosce i multipli di tre si mostra il prefisso già letto, così da poter verificare a ogni passo il resto della divisione.
+- Nella [lezione O.10](../site/content/it/lessons/fisica/10-ritorno.md) la didascalia della cronologia riprende ora le otto date comprese fra il 1687 e il 1985. La precedente si riferiva alla storia del calcolo dal 1936 al 2024. Nel confronto fra le leggi di Wien e di Planck, una cifra decimale rende visibile lo scarto fra le due previsioni anche per hν = 6kT.
+- Per cento molecole, le tre colonne centrali della [distribuzione](../site/assets/figures/transition/chances.mjs) comprendono le ripartizioni con un numero di molecole a sinistra compreso fra 35 e 64. Una prova confronta la probabilità di ciascuna colonna con la somma delle probabilità delle dieci ripartizioni che vi contribuiscono.
+- In [A.4](../site/content/it/lessons/algebra/04-fourier.md) i dieci intervalli di campionamento individuano undici punti, estremi compresi. Nel [grafico del determinante](../site/assets/figures/algebra/mappings.mjs) la seconda trasformazione inverte l’orientamento e riduce l’area da 1,5 a 1,36. Il semplice scambio delle colonne descritto in precedenza avrebbe conservato l’area.
+- Nell’esempio della [CNOT](../site/assets/figures/concepts/protection.mjs) il 50% misura la fedeltà fra lo stato di Bell ottenuto e il prodotto di due copie dello stato iniziale del controllo. Nei quattro stati di Bell si distinguono gli esiti delle misure nella base di calcolo da quelli della misura congiunta nella base di Bell.
+
+Il confronto con la tappa 26, eseguito separatamente nelle due lingue, ha rilevato modifiche ai testi di 363 fotogrammi su 365, alle descrizioni accessibili di 75 figure e alle scritte nei disegni di dieci figure. Nei sette file delle lezioni e del glossario interessati dalle correzioni cambia soltanto la riga della didascalia.
+
+In Chromium si sono percorsi nei due sensi i 365 fotogrammi per lingua a 320, 360, 390 e 1366 pixel di larghezza. Si sono verificati anche l’avanzamento automatico, la pausa e l’uso senza rete. Una nuova prova confronta le date e i determinanti delle didascalie con quelli delle animazioni in italiano e in inglese. Sono state superate 144 prove unitarie e le verifiche di stile e integrità.
+
+La tappa 28 riguarda le altre cartelle di `site/assets/figures`, a partire da `mechanics`. Per l’effetto Zenone in M.9 si riprenderà la distinzione fra la probabilità della sequenza di soli zeri e quella di un singolo esito.

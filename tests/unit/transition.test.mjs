@@ -56,6 +56,14 @@ test('probabilità: le ripartizioni delle molecole e il modello dell’urna', ()
   assert.equal(counts[0], 40);
   counts.slice(1).forEach((count, i) => assert.equal(Math.abs(count - counts[i]), 1));
 });
+test('Le colonne del 40%, 50% e 60% comprendono da 35 a 64 molecole su cento', () => {
+  const columns = shares(100);
+  for (const index of [4, 5, 6]) {
+    const first = 10 * index - 5;
+    const counts = Array.from({ length: 10 }, (_, offset) => ways(100, first + offset));
+    near(columns[index], sum(counts) / 2 ** 100, 1e-12);
+  }
+});
 test('corpo nero: le leggi, le misure del 1900 e il conteggio di Planck', () => {
   near(remaining(3), 0.008, 1e-12);
   for (const [celsius, seen] of MEASURES) near(foreseen('planck', celsius), seen, 4.5, celsius + ' °C');

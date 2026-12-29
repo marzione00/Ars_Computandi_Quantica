@@ -31,9 +31,9 @@ export function list() {
   scene.room([24, 34, 150], [24 + wide, 34, 150]);
   scene.engrave([24 + wide / 2, 100, 0], it`posizione`, { size: 17, name: 'quiet' });
   const steps = [
-    it`Con 8 intervalli lo stato è una lista di 8 ampiezze, e bastano 3 qubit.`,
-    it`Raddoppiando gli intervalli ogni probabilità si dimezza all’incirca, e le altezze, che sono probabilità per unità di lunghezza, restano confrontabili.`,
-    it`Con 64 intervalli, cioè 6 qubit, il profilo si distingue appena da quello di una funzione continua.`,
+    it`Gli otto intervalli corrispondono agli otto stati di base di tre qubit. L’area di ogni colonna è la probabilità di trovare la particella nell’intervallo corrispondente.`,
+    it`Con 16 intervalli la larghezza di ciascuna colonna si dimezza. La sua altezza, ottenuta dividendo la probabilità per la larghezza, rappresenta la densità media sul nuovo intervallo.`,
+    it`Con sei qubit si distinguono 64 intervalli. I gradini più stretti riproducono con maggiore precisione il profilo della densità continua.`,
   ];
   function show(k, t) {
     sets.forEach((parts, i) => {
@@ -51,7 +51,9 @@ const probe = x => 0.5 + 4 * (x - 0.5) ** 2 - 0.4 * (x - 0.5);
 /** The mean of the function of the figure with the weight of a bell. */
 export const smeared = spread => sum(x => bell(x, spread) * probe(x), -1, 2, 3000);
 export function spike() {
-  const scene = new Scene(it`Tre curve a campana con area 1 e una funzione della quale danno la media`);
+  const scene = new Scene(
+    it`Tre gaussiane di area unitaria e medie di una funzione calcolate usando ciascuna gaussiana come peso`,
+  );
   const { at, points, title } = wall(scene, { to: 1, top: 8, wide: 420, tall: 200 });
   const curves = SPREADS.map(spread =>
     scene.wire(
@@ -68,9 +70,9 @@ export function spike() {
   scene.room(at(0.5, 8.4));
   const told = SPREADS.map(spread => number(smeared(spread), 3));
   const steps = [
-    it`La curva più larga pesa i valori della funzione in un ampio intervallo. La media è ${told[0]}, lontana dal valore nel centro.`,
-    it`Dimezzando la larghezza e raddoppiando l’altezza l’area resta 1, e la media scende a ${told[1]}.`,
-    it`Con una curva ancora più stretta la media è ${told[2]}. Al limite si ottiene il valore nel punto, 0,5, e nessuna funzione raggiunge quel limite.`,
+    it`Con la gaussiana di deviazione standard 0,2 contribuiscono alla media anche valori della funzione lontani dal centro. La media pesata vale circa ${told[0]}.`,
+    it`Riducendo la deviazione standard a 0,1 si raddoppia l’altezza del picco senza modificarne l’area. La media pesata scende a circa ${told[1]}.`,
+    it`Con una deviazione standard di 0,05 la media vale circa ${told[2]}. Al tendere a zero della larghezza, la media converge a 0,5, il valore della funzione nel centro comune delle gaussiane.`,
   ];
   function show(k, t) {
     curves.forEach((curve, i) =>
@@ -104,9 +106,9 @@ export function interval() {
     'curve teal',
   );
   const steps = [
-    it`La funzione d’onda di una particella fra due pareti. Le linee tratteggiate delimitano l’intervallo controllato dal rivelatore.`,
-    it`In ambra il quadrato del modulo. L’area compresa nell’intervallo è la probabilità che il rivelatore segnali la particella, ${percent(inside)}.`,
-    it`Se la particella è stata rivelata, lo stato è la parte interna della funzione, moltiplicata per ${number(scale, 2)} affinché l’area complessiva del quadrato torni a 1.`,
+    it`Sulla curva della funzione d’onda le linee tratteggiate delimitano la regione controllata dal rivelatore, fra le ascisse 0,1 e 0,4.`,
+    it`La curva color ambra rappresenta il quadrato del modulo della funzione d’onda. L’area sottesa fra le due linee è la probabilità di rivelazione, pari al ${percent(inside)}.`,
+    it`Dopo la rivelazione la funzione d’onda si annulla fuori dall’intervallo. Moltiplicando la parte rimasta per ${number(scale, 2)} si riporta a 1 l’integrale del quadrato del modulo.`,
   ];
   function show(k, t) {
     const second = k === 1 ? t : k === 2 ? 1 - t : 0;

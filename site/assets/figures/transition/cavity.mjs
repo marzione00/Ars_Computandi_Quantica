@@ -19,7 +19,7 @@ const PATH = [
 
 export function figure() {
   const scene = new Scene(
-    it`Una cavità con un piccolo foro, vista senza il coperchio, e un raggio che vi entra`,
+    it`Assorbimento di un raggio dopo tre riflessioni in una cavità e radiazione termica uscente dal foro`,
   );
   scene.board([480, 280]);
   const walls = [
@@ -38,11 +38,11 @@ export function figure() {
   scene.plate([200, 47, HIGH], [30, -34], it`Parete a temperatura uniforme`);
   const packet = scene.packet('blue');
   const steps = [
-    it`Le pareti di una cavità hanno la stessa temperatura in ogni punto. Un piccolo foro la mette in comunicazione con l’esterno; nel disegno il coperchio è omesso.`,
-    it`Un raggio entra dal foro e incontra una parete, che ne assorbe l’80% e diffonde il resto: ne rimane il ${percent(remaining(1), 0)}.`,
-    it`Dopo la seconda parete ne rimane il ${percent(remaining(2), 0)}.`,
-    it`Dopo la terza ne rimane lo ${percent(remaining(3), 1)}. Quasi nulla ritrova l’uscita: visto dall’esterno il foro assorbe ogni radiazione, e si comporta come un corpo nero.`,
-    it`Anche le pareti emettono. La radiazione che esce dal foro è un campione di quella in equilibrio nella cavità, e dipende dalla sola temperatura.`,
+    it`Le pareti della cavità sono mantenute a temperatura uniforme. Il foro è l’unica apertura verso l’esterno, poiché il coperchio è stato omesso solo nel disegno.`,
+    it`Alla prima riflessione la parete assorbe l’80% dell’energia del raggio entrato dal foro. Prosegue nella cavità il restante ${percent(remaining(1), 0)}.`,
+    it`La seconda parete assorbe l’80% dell’energia che le arriva. Dopo due riflessioni rimane quindi il ${percent(remaining(2), 0)} dell’energia iniziale.`,
+    it`Dopo tre riflessioni rimane lo ${percent(remaining(3), 1)} dell’energia iniziale. Poiché solo una minima parte può uscire di nuovo dal foro, l’apertura si comporta con buona approssimazione come un corpo nero.`,
+    it`Le frecce uscenti dal foro rappresentano la radiazione termica delle pareti. All’equilibrio la sua distribuzione spettrale dipende soltanto dalla temperatura della cavità.`,
   ];
   function show(k, t) {
     const touched = Math.min(k, 3);

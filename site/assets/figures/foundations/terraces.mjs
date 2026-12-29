@@ -30,27 +30,27 @@ function terraces(label, intro, list) {
 export const languages = () =>
   terraces(
     it`I quattro livelli della gerarchia di Chomsky`,
-    it`Ogni livello contiene quelli superiori: una macchina più potente riconosce tutti i linguaggi delle macchine più semplici.`,
+    it`Nella gerarchia di Chomsky ogni ripiano comprende tutti i linguaggi dei ripiani superiori e ne contiene altri che i modelli precedenti non riconoscono.`,
     [
       {
         name: it`Regolari`,
         plate: it`Automa finito`,
-        text: it`I linguaggi regolari sono riconosciuti da un automa finito, la cui memoria si riduce allo stato in cui si trova.`,
+        text: it`Un automa finito conserva nello stato corrente tutta l’informazione sul prefisso letto che gli occorre per riconoscere un linguaggio regolare.`,
       },
       {
         name: it`Liberi dal contesto`,
         plate: it`Automa a pila`,
-        text: it`Aggiungendo una pila si riconoscono i linguaggi liberi dal contesto, come quello delle parentesi bilanciate.`,
+        text: it`Gli automi a pila non deterministici riconoscono i linguaggi liberi dal contesto. Nel caso delle parentesi bilanciate, la pila conserva le parentesi aperte in attesa di chiusura.`,
       },
       {
         name: it`Dipendenti dal contesto`,
         plate: it`Nastro limitato`,
-        text: it`I linguaggi dipendenti dal contesto richiedono un nastro di lunghezza proporzionale a quella dell’ingresso.`,
+        text: it`Per riconoscere i linguaggi dipendenti dal contesto basta una macchina di Turing non deterministica che disponga di un nastro di lunghezza proporzionale a quella dell’ingresso.`,
       },
       {
         name: it`Ricorsivamente enumerabili`,
         plate: it`Macchina di Turing`,
-        text: it`Una macchina di Turing, con un nastro illimitato, riconosce i linguaggi ricorsivamente enumerabili. Oltre questo livello non si conosce alcun procedimento effettivo.`,
+        text: it`Una macchina di Turing riconosce un linguaggio ricorsivamente enumerabile se accetta tutte e sole le parole che vi appartengono. Su una parola estranea al linguaggio il calcolo può proseguire indefinitamente.`,
       },
     ],
   );
@@ -58,27 +58,27 @@ export const languages = () =>
 export const classes = () =>
   terraces(
     it`Le classi di complessità P, NP, PSPACE ed EXP`,
-    it`Le quattro classi sono contenute l’una nell’altra. È dimostrato che P è diversa da EXP, sicché almeno una delle inclusioni è propria, ma non si sa quale.`,
+    it`Ogni ripiano contiene la classe che lo sovrasta. Poiché P è strettamente contenuta in EXP, almeno una delle tre inclusioni è propria, anche se non si sa quale.`,
     [
       {
         name: 'P',
         plate: it`Tempo polinomiale`,
-        text: it`P raccoglie i problemi risolubili in tempo polinomiale, come la ricerca di un cammino in un grafo o il test di primalità.`,
+        text: it`Appartengono a P i problemi di decisione risolubili in tempo polinomiale, come stabilire se in un grafo esista un cammino fra due vertici assegnati.`,
       },
       {
         name: 'NP',
         plate: it`Soluzioni verificabili`,
-        text: it`In NP una soluzione proposta si verifica in tempo polinomiale: vi appartengono la soddisfacibilità delle formule e la fattorizzazione.`,
+        text: it`Per un problema in NP ogni risposta affermativa ammette un certificato verificabile in tempo polinomiale. Per la soddisfacibilità basta esibire un’assegnazione che renda vera la formula.`,
       },
       {
         name: 'PSPACE',
         plate: it`Memoria polinomiale`,
-        text: it`PSPACE limita la memoria e lascia libero il tempo: comprende la ricerca di una strategia vincente in molti giochi.`,
+        text: it`Un algoritmo che decide un problema in spazio polinomiale può riutilizzare più volte le stesse celle di memoria. Il tempo impiegato può quindi superare un limite polinomiale.`,
       },
       {
         name: 'EXP',
         plate: it`Tempo esponenziale`,
-        text: it`EXP ammette un tempo esponenziale, sufficiente a esaminare tutte le configurazioni di una memoria polinomiale.`,
+        text: it`Una macchina deterministica che usa spazio polinomiale ha al più un numero esponenziale di configurazioni. Se termina, non ne ripete alcuna, da cui segue l’inclusione di PSPACE in EXP.`,
       },
     ],
   );
@@ -86,23 +86,27 @@ export const classes = () =>
 export const quantum = () =>
   terraces(
     it`Le classi P, BPP, BQP e PSPACE`,
-    it`Le quattro classi della relazione (1), dalla più ristretta alla più ampia. Di nessuna inclusione si sa dimostrare che sia propria.`,
+    it`Le inclusioni fra P, BPP, BQP e PSPACE si leggono dall’alto verso il basso. Per ciascuna coppia di classi consecutive resta aperta la possibilità che le due classi coincidano.`,
     [
-      { name: 'P', plate: it`Deterministico`, text: it`P: tempo polinomiale, senza ricorso al caso.` },
+      {
+        name: 'P',
+        plate: it`Deterministico`,
+        text: it`Per i problemi di P una macchina deterministica decide la risposta in un tempo limitato da un polinomio nella lunghezza dell’ingresso.`,
+      },
       {
         name: 'BPP',
         plate: it`Probabilistico`,
-        text: it`BPP: la macchina può estrarre bit a caso e sbagliare con probabilità limitata. Si congettura che coincida con P.`,
+        text: it`Una macchina probabilistica decide un problema di BPP in tempo polinomiale con probabilità di errore al più 1/3 su ciascun ingresso. Ogni algoritmo deterministico di P soddisfa questo vincolo.`,
       },
       {
         name: 'BQP',
         plate: it`Quantistico`,
-        text: it`BQP: un calcolatore quantistico simula ogni calcolo probabilistico e, secondo le congetture correnti, risolve problemi che un calcolatore classico non può affrontare.`,
+        text: it`In BQP il calcolo quantistico soddisfa gli stessi limiti di tempo e di errore. Poiché può simulare anche le scelte casuali di una macchina probabilistica, BQP comprende BPP.`,
       },
       {
         name: 'PSPACE',
         plate: it`Memoria polinomiale`,
-        text: it`PSPACE: le probabilità di un circuito quantistico si calcolano sommando un cammino alla volta, con poca memoria e molto tempo.`,
+        text: it`Per simulare un circuito quantistico si possono sommare i contributi dei cammini riutilizzando la memoria a ogni passo. Lo spazio richiesto resta polinomiale anche quando il numero dei cammini è esponenziale.`,
       },
     ],
   );

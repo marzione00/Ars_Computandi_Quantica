@@ -49,7 +49,7 @@ $$\det\pmatrix{a & b \\ c & d} = ad - bc.$$
 Since every figure can be subdivided into squares as small as one pleases, all areas are multiplied by the same factor. It follows that $\det(BA) = \det B\,\det A$, a property that extends to matrices of any order, where the determinant expresses the ratio between volumes; the general definition and the proof are found in Lay, §§3.1–3.3.
 
 ```figura nome=determinante
-The unit square and its image for three matrices. The area of the image is the determinant.
+The arrows represent the first and second columns of each matrix in order. The first two determinants are 1.5 and −1.36. The area is the absolute value of the determinant. In the third case the columns are parallel and the parallelogram collapses to a line segment.
 ```
 
 When the determinant vanishes the image is reduced to a segment, different vectors have the same image, and the transformation cannot be inverted; in the contrary case the inverse exists, and is itself linear. The condition $\det(A - \lambda I) = 0$, on which lesson 7 is based, therefore expresses the fact that $A - \lambda I$ annihilates some non-zero vector.

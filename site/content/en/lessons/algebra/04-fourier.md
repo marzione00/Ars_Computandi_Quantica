@@ -121,7 +121,7 @@ The experiment makes it possible to compose some forms with a variable number of
 A computer receives a function through the values that it takes at points separated by an interval $a$. Two waves whose wave numbers differ by $2\pi/a$ have at those points the same values, because their phase differs by a whole number of turns, and the computer cannot distinguish them.
 
 ```figura nome=campioni
-Two sinusoids that take the same values at the same ten points.
+The blue sinusoid completes one cycle while the amber one completes nine, starting with the opposite slope. Dividing the slower wave’s period into ten equal intervals gives eleven sample points, including both endpoints. The two curves agree at every sample point.
 ```
 
 The ambiguity disappears if it is known in advance that the function contains only wavenumbers between $-\pi/a$ and $\pi/a$, an interval of length exactly $2\pi/a$, since in this case the values at the points determine the function everywhere. The **sampling theorem** has a composite history: Edmund Whittaker obtained it in 1915 in a study on interpolation, Harry Nyquist found in 1928 its counterpart for telegraph signals, Vladimir Kotelnikov stated it in 1933 for radio communications, and Claude Shannon, who made it well known in 1949, already regarded it as common property among engineers. Compact discs record 44 100 values per second, and can thus reproduce frequencies up to 22 050 hertz, a little beyond the limit of hearing.

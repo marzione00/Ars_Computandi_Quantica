@@ -16,7 +16,7 @@ const curve = (law, end) => Array.from({ length: 121 }, (_, i) => at((end * i) /
 
 export function figure() {
   const scene = new Scene(
-    it`La densità di energia della radiazione secondo tre leggi, in funzione della frequenza`,
+    it`Densità spettrale di energia del corpo nero secondo la legge di Planck, la legge di Wien e l’equipartizione classica`,
   );
   scene.board([WIDE + 70, 140]);
   scene.wire([at(0, 0), at(MOST + 0.4, 0)], 'axis');
@@ -35,11 +35,11 @@ export function figure() {
       ['red', it`Equipartizione`],
     ],
   );
-  const share = q => percent(SPECTRA.wien(q) / SPECTRA.planck(q), 0);
+  const share = q => percent(SPECTRA.wien(q) / SPECTRA.planck(q), 1);
   const steps = [
-    it`La formula di Planck, espressa in funzione di hν/kT, è una sola curva per tutte le temperature. Il massimo si trova a hν = ${number(2.82, 2)} kT, e si sposta quindi in proporzione alla temperatura.`,
-    it`La legge di Wien ne riproduce il ramo di destra: a hν = 6kT vale il ${share(6)} di quella di Planck, a hν = kT/2 soltanto il ${share(0.5)}.`,
-    it`L’equipartizione dell’energia ne riproduce l’inizio, e cresce poi senza limite: attribuirebbe alla radiazione un’energia totale infinita.`,
+    it`Nelle unità del grafico la curva di Planck ha la stessa forma a ogni temperatura. Il massimo si ha per hν ≈ ${number(2.82, 2)} kT, quindi la frequenza del massimo cresce in proporzione alla temperatura assoluta.`,
+    it`Alle alte frequenze la curva di Wien si avvicina a quella di Planck. Per hν = 6kT il rapporto fra i due valori è circa il ${share(6)}, mentre per hν = kT/2 scende al ${share(0.5)}.`,
+    it`Alle basse frequenze l’equipartizione classica approssima la legge di Planck. Prolungando la curva classica a tutte le frequenze si otterrebbe un’energia totale infinita.`,
   ];
   function show(k, t) {
     planck.reveal(k ? 1 : t);

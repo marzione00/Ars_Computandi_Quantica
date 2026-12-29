@@ -33,14 +33,17 @@ export function run(tape) {
   }
   return out;
 }
-const MOVES = { '-1': it`si sposta a sinistra`, 0: it`resta ferma`, 1: it`si sposta a destra` };
-const sentence = ({ rule, state }) => {
+
+const sentence = ({ rule, state, head }) => {
   if (!rule)
-    return it`Il nastro contiene il numero 1011. La testina si trova sulla prima cifra e la macchina è nello stato A.`;
-  const text = it`Nello stato ${rule.state} la macchina legge ${rule.read}, scrive ${rule.write}, ${MOVES[rule.move]} e passa allo stato ${state}.`;
-  return state === 'F'
-    ? text + it` Il nastro contiene ora 1100, il successore di 1011, e il calcolo termina.`
-    : text;
+    return it`Sul nastro è scritto 1011 in base due. A partire dalla prima cifra, la testina cerca l’estremità destra del numero per avviare l’addizione di 1.`;
+  if (state === 'F')
+    return it`La testina sostituisce ${rule.read} con ${rule.write} e si ferma nello stato F. Sul nastro si legge 1100, il successore binario di 1011.`;
+  if (rule.state === 'B')
+    return it`Per propagare il riporto, la testina sostituisce 1 con 0 nella cella ${head + 1} e si sposta a sinistra. La macchina rimane nello stato B.`;
+  if (state === 'B')
+    return it`Il simbolo · indica la prima cella vuota dopo il numero. La macchina passa allo stato B e la testina torna sull’ultima cifra per aggiungere 1.`;
+  return it`Nello stato A la testina lascia invariata la cifra ${rule.read} della cella ${head - 1} e avanza di una posizione verso destra.`;
 };
 
 export function figure() {

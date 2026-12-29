@@ -54,10 +54,13 @@ export function figure() {
   scene.plate([260, 397, 10], [60, 30], it`Parola letta`);
 
   const steps = states.map((state, k) => {
-    if (!k) return it`L’automa parte dallo stato 0 e legge la parola 10010, cioè 18, una cifra alla volta.`;
+    if (!k)
+      return it`Dallo stato iniziale 0 l’automa legge da sinistra a destra le cifre di 10010. A ogni passo lo stato indica il resto della divisione per 3 del numero letto fino a quel punto.`;
     const read = INPUT.slice(0, k);
-    const text = it`Letta la cifra ${INPUT[k - 1]}, il numero diventa ${parseInt(read, 2)} e lo stato è ${state}, il resto della divisione per 3.`;
-    return k < states.length - 1 ? text : text + it` La parola è accettata: 18 è un multiplo di 3.`;
+    const text = it`Il prefisso binario ${read} rappresenta il numero ${parseInt(read, 2)}. Lo stato evidenziato indica il resto della divisione per 3, pari a ${state}.`;
+    return k < states.length - 1
+      ? text
+      : text + it` Il ritorno allo stato 0 alla fine della lettura indica che l’automa accetta la parola.`;
   });
   function show(k, t) {
     const moving = k > 0 && t < 1;

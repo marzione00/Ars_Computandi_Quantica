@@ -12,7 +12,9 @@ export const xor = (a, b) => a.map((bit, i) => bit ^ b[i]);
 
 export function figure() {
   const cipher = xor(MESSAGE, KEY);
-  const scene = new Scene(it`Messaggio, chiave e cifrato come tre righe di bit`);
+  const scene = new Scene(
+    it`Messaggio, chiave e cifrato di otto bit disposti in tre righe con le cifre corrispondenti allineate`,
+  );
   scene.board([150 + CELL * MESSAGE.length, 230]);
   const row = (name, y, colour) => {
     scene.engrave([62, y + 27, 0], name, { size: 17, name: colour });
@@ -31,10 +33,10 @@ export function figure() {
   const rows = [row(it`Messaggio`, 24, 'blue'), row(it`Chiave`, 94, 'teal'), row(it`Cifrato`, 164, 'amber')];
   scene.room([128 + CELL * 4, 24, 90]);
   const steps = [
-    it`Il messaggio è una stringa di otto bit.`,
-    it`La chiave è una stringa della stessa lunghezza, scelta a caso e usata una volta sola.`,
-    it`Il cifrato è lo XOR delle due righe, bit per bit. Chi possiede la chiave lo somma di nuovo e ritrova il messaggio.`,
-    it`Chi intercetta il solo cifrato può immaginare una chiave diversa, altrettanto probabile, che lo trasforma in un altro messaggio: il cifrato è compatibile con tutti i messaggi di quella lunghezza.`,
+    it`La prima riga contiene il messaggio 10110010. A ciascuna delle otto cifre corrisponde una colonna.`,
+    it`Nella seconda riga compare la chiave, scelta con probabilità uniforme fra le stringhe di otto bit, indipendentemente dal messaggio, e utilizzata una sola volta.`,
+    it`Nella terza riga lo XOR produce 1 nelle colonne in cui le cifre superiori sono diverse. Applicando di nuovo lo XOR con la stessa chiave, il destinatario recupera il messaggio.`,
+    it`Le prime due righe sono cambiate, mentre il cifrato è rimasto invariato. Con una chiave uniforme usata una sola volta, osservare il cifrato lascia inalterata la probabilità di ciascun messaggio.`,
   ];
   function show(k, t) {
     const fake = k === 3;

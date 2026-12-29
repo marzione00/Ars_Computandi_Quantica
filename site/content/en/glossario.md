@@ -368,7 +368,7 @@ vedi: autovettore | unitario
 For a real square matrix the determinant gives the scale factor for oriented volume under the associated linear map. Its absolute value is the ratio of the volume of the image of a nondegenerate parallelepiped to the original volume. Its sign records whether orientation is preserved or reversed. A real or complex square matrix has zero determinant exactly when it is singular. The eigenvalues of $A$ are therefore the solutions of $\det(A - \lambda I) = 0$.
 
 ```figura nome=determinante momento=1
-The columns of the matrix give the sides of the parallelogram that is the image of the unit square. Swapping them preserves its area of 1.5 and reverses the sign of the determinant.
+The columns of the first matrix span a parallelogram of area 1.5. The second matrix reverses the orientation and reduces the area to 1.36. The respective determinants are 1.5 and −1.36.
 ```
 
 ## Commutator {#commutatore}
