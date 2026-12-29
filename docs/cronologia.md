@@ -2,6 +2,12 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 1.9.16
+
+La [tappa 31 della rilettura italiana](rilettura-italiana.md#tappa-31--raccordi-titoli-e-terminologia) riguarda i passaggi fra le lezioni e i termini che ricorrono in più parti del corso. Il termine «stato», per esempio, assume un significato diverso a seconda del sistema descritto. All’automa della lezione 0.2 basta un bit per ricordare se ha letto un numero pari o dispari di cifre 1. Per prevedere il moto del pendolo in O.1 occorrono l’angolo e la velocità angolare. In 1.2 due stati del qubit che assegnano le stesse probabilità ai cammini di un interferometro si distinguono con una misura all’uscita, dopo la ricombinazione dei fasci.
+
+Nell’indice analitico si può cercare la base di calcolo anche sotto il nome di «base computazionale». I rinvii conducono alla definizione nella lezione 1.2 e al confronto fra le basi nella 2.1. Sugli schermi più stretti, quando una formula in linea supera la larghezza della colonna, si può scorrere in orizzontale il solo capoverso che la contiene.
+
 ## 1.9.15
 
 Le [tappe 29 e 30 della rilettura italiana](rilettura-italiana.md) riguardano i messaggi del laboratorio, le sei schede dei risultati, i testi di 14 esperimenti e 18 documenti del progetto. Quando il programma contiene un errore, il correttore riporta insieme al numero di riga il suggerimento del compilatore. Nella lettura del circuito passo per passo si distingue l’effetto di una fase globale da quello di una variazione delle fasi relative.
