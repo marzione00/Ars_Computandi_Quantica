@@ -108,7 +108,7 @@ export function mount(host) {
           },
           {
             class: letter === 'I' ? 'code-qubit' : 'code-qubit hit',
-            'aria-label': it`Qubit ${i}, operatore ${letter}. Premi per cambiare l’operatore sul qubit ${i}.`,
+            'aria-label': it`${i} ${letter}. Premi per cambiare l’operatore sul qubit ${i}.`,
           },
         ),
       ),

@@ -2117,8 +2117,8 @@ export default {
   '9 qubit, Shor': '9 qubits, Shor',
   'Errore su ciascun qubit': 'Error on each qubit',
   'Controlli del codice': 'Controls of the code',
-  'Qubit {0}, operatore {1}. Premi per cambiare l’operatore sul qubit {2}.':
-    'Qubit {0}, operator {1}. Press to change the operator on qubit {2}.',
+  '{0} {1}. Premi per cambiare l’operatore sul qubit {2}.':
+    '{0} {1}. Press to change the operator on qubit {2}.',
   Controllo: 'Control',
   'Bit letto': 'Bit read',
   Errore: 'Error',

@@ -3,7 +3,7 @@
 //
 // A new release arrives with a new number: the browser downloads it beside the old one, which goes on serving the open
 // pages, and uses it when they have all been closed.
-const VERSION = '1.9.14';
+const VERSION = '1.9.15';
 const PREFIX = `computandi-quantica ${new URL(self.registration.scope).pathname} `;
 const NAME = PREFIX + VERSION;
 const SCOPE = self.registration.scope;
@@ -81,7 +81,7 @@ const SUMS = {
   'assets/common/offline.mjs': 'qahw/tQb0o7j3kDj8xXetHTmlSfsiOb+3ysDQxVI+P8=',
   'assets/common/portal.mjs': 'IauB0DP8ViWzvf18y2DxCv7F4OrI9MQf/Bm+ntcNt18=',
   'assets/common/signature.css': 'uzXp3vlD1K7xhIdoVG53FwPTgDZ+7+zzlaVkLKBLkbA=',
-  'assets/common/texts-en.mjs': 'FgfTyEoCSoyyFO69ddlIGVJ1VpVtkfPcFdqQYxFZjlI=',
+  'assets/common/texts-en.mjs': 'HRweHKJ6ajOwIK3XwQXcUti2yfgyGDJVqRacDOWnqgk=',
   'assets/common/theme-button.mjs': 'h/0+v+xLKrMiSu+puNlCN5MP8o4pWf4qrUieYpc4tB0=',
   'assets/common/theme-page.mjs': 'tDp/vFcWiFwBxtNg0E9ZQLo10rl2mYcZFk6RDPN1DAg=',
   'assets/common/theme.css': 'dlDitiTdLKYuXnTCfyKxxgIArBtY4m9ZGpGlTeNztwA=',
@@ -207,7 +207,7 @@ const SUMS = {
   'assets/images/symbols.svg': 'P+B6xpYHINxGKAXbSOxU2z/ErKw4zgza34Sh4tvE9tw=',
   'assets/lab/experiments/barrier.mjs': 'DbuYN0JqrzH+U+eUgp9HCKDgtj5nD+80dQDRm/Bz9CM=',
   'assets/lab/experiments/bb84.mjs': 'VLDePwiFVN4o2h4g4vI/mxXWf8z/4qOp5C23+178/fo=',
-  'assets/lab/experiments/codes.mjs': 'CpMFWJOXrgCA1GZ56ATzH6a0R9tMvGsi+9I18niP94o=',
+  'assets/lab/experiments/codes.mjs': 'qD8YaYsg840MGTYgtpMK5XS/en6AyQGcpnFd9bEovjw=',
   'assets/lab/experiments/congruences.mjs': 'CGTBHdinL3jcCnTg566g53d0CE4Ra7gJeAcWoWdujwk=',
   'assets/lab/experiments/controls.mjs': '3y3+tATe5G6EudrJzpYk7lZy/2UoZaV1VOe2wQqX/oM=',
   'assets/lab/experiments/eigenvectors.mjs': 'Jd/OSPD95v4ohc0x93wyUU+IS+nayHg4tJ7SXd4794s=',
@@ -444,9 +444,9 @@ const SUMS = {
   'content/it/lessons/meccanica/09-postulati.md': 'lvDRxf/3Eor2MXHyP40Bc0wy4tTxG6oURzwPg6aCy0I=',
   'content/it/lessons/meccanica/10-spin.md': 'm5lqURInJ20jCQigUaJ42QC+/4mgqvS9fuHoBWkFIAQ=',
   'content/it/lessons/meccanica/indice.json': '2f5BXr7+aLioS3w7ZnEV7Z0ggK5toQ+HdK3BOfit45o=',
-  'crediti.html': 'iOdUVuns3apFrJVl0Q7/ZPV5LC3PSWoEaxtcCb+m0Yk=',
+  'crediti.html': 'OltJKdnnMV6rv81iUrT85H7VCRNQHFOR+26dFscLSmA=',
   'en/bibliography.html': 'RkTK5eYMY1+G3ZOsMDq9rjrbQ9AICl5R0Z0GZu1G16g=',
-  'en/credits.html': 'JTYsO1n2pkrMOZCwUm3xvchcR9OE+WRM2fpt2uvDQ9U=',
+  'en/credits.html': '9WOBbC5dHC9fLUX7XNBSocR4xXPXKlsQE/hafn2xNuM=',
   'en/glossary.html': 'cBMZCX0kHi+7M8kEBWb6imeAguVFsNCXWEDeGhmhg/A=',
   'en/index.html': 'GZTj9sM5IxcCOXfOMUuxNTzej2xb6klZCd1ktVu7f9Q=',
   'en/lab.html': 'qt5ky6L+SVyQZqoBAvVu3ZaEEXo3VSiXLKCTNCA8pg4=',
