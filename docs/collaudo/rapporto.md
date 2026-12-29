@@ -1,4 +1,4 @@
-# 1.9.13 · Stato delle verifiche
+# 1.9.14 · Stato delle verifiche
 
 Verifica locale del 29 dicembre 2026 con Node.js 24.24, Python 3.12, Playwright 1.62 e Chromium 131 su Linux. Il rapporto documenta il collaudo del ramo di revisione prima della pubblicazione su GitHub Pages.
 
@@ -7,7 +7,7 @@ Verifica locale del 29 dicembre 2026 con Node.js 24.24, Python 3.12, Playwright 
 | Verifica | Esito e perimetro |
 |---|---|
 | Forma del codice | Prettier, ESLint e Ruff senza segnalazioni. |
-| Prove unitarie | 143 superate. Le prove riguardano linguaggio, porte, risultati esatti, esperimenti, figure, parte storica, Algebra e Meccanica, contenuti, glossario e indici, bibliografia, traduzioni, pagine, dipendenze fra moduli, robustezza. |
+| Prove unitarie | 145 superate. Le prove riguardano linguaggio, porte, risultati esatti, esperimenti, figure, parte storica, Algebra e Meccanica, contenuti, glossario e indici, bibliografia, traduzioni, pagine, dipendenze fra moduli, robustezza. |
 | Lezioni ed esempi | 103 programmi e 35 esercizi per ciascuna lingua. I risultati scritti nel testo coincidono con quelli calcolati; ogni soluzione è accettata, ogni testo di partenza e ogni risposta sbagliata sono respinti. In tre esempi i risultati sono troppi per essere scritti: viene controllata la sola esecuzione. |
 | Laboratorio | `tests/browser/laboratory.py`: tutte le lezioni aperte, tutti i programmi eseguiti dalla pagina, passi in cinque viste, editor, file, collegamenti, esercizi, 30 domande con risposta, 66 esercizi teorici con lo svolgimento, 19 esperimenti, larghezza di telefono. |
 | Figure | `tests/browser/figures.py`: 142 figure e 559 momenti per ciascuna lingua, disegnati per intero dentro la cornice; avvio, pausa e ripresa. |
@@ -18,6 +18,17 @@ Verifica locale del 29 dicembre 2026 con Node.js 24.24, Python 3.12, Playwright 
 | Uso senza rete | `tests/browser/offline.py`, su HTTPS locale: apertura senza rete dopo la prima visita, copie alterate sostituite, passaggio a una versione nuova. |
 | Sito pubblicato | Il controllo successivo alla pubblicazione comprende la pagina iniziale, una lezione per lingua e il numero della versione nei crediti. |
 | Integrità | SHA-256 di 394 file pubblicati e SRI di 98 risorse locali verificati. |
+
+## Guida, bibliografia e figure nella 1.9.14
+
+Nelle [tappe 26–28](../rilettura-italiana.md) si sono confrontati i testi italiani e inglesi con i dati che compaiono nel laboratorio. Per ciascuna lingua il collaudo ha compreso le prove seguenti.
+
+- Il programma della guida è stato eseguito due volte con le impostazioni iniziali del simulatore. Su cento misure l’esito 1 si è presentato 47 volte nel primo campione e 51 nel secondo, a parità di probabilità.
+- Dopo la revisione di 67 note su 77, il confronto con la bibliografia della versione 1.9.13 ha confermato che i riferimenti, i 67 DOI e i 261 collegamenti sono rimasti invariati.
+- Per le 159 figure esaminate si sono percorsi nei due sensi 604 fotogrammi a 320, 360, 390 e 1366 pixel di larghezza. Sono cambiati i testi di 602 fotogrammi e le descrizioni accessibili di 134 figure. Le prove sulle didascalie confrontano le date della cronologia di O.10 e i determinanti delle matrici di A.5 con i valori nelle animazioni.
+- In M.9, con sedici misure, la probabilità di ottenere sempre zero è circa l’85,7%, mentre quella di ottenere zero all’ultima misura è circa l’86,7%. Una prova verifica anche che lo svolgimento distingua il minimo di 246 misure dalla stima di 247 ricavata con l’approssimazione al primo ordine.
+
+Il registro della rilettura elenca le presentazioni, le note bibliografiche e le sei figure che conservano la formulazione precedente.
 
 ## Comunicazione quantistica, modelli di calcolo e glossario nella 1.9.13
 

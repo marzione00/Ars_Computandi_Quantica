@@ -2,6 +2,12 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 1.9.14
+
+Le [tappe 26–28 della rilettura italiana](rilettura-italiana.md) riguardano la guida del laboratorio, le pagine del sito, 67 note bibliografiche e 159 figure. Nella guida due campioni di cento misure illustrano la differenza fra la probabilità di un esito e la frequenza osservata. Le descrizioni delle animazioni indicano come leggere i grafici e quali grandezze cambiano da un fotogramma al successivo.
+
+In O.10 la cronologia va dai Principia di Newton al modello di calcolo di Deutsch. In A.5 il confronto fra due matrici mostra come cambiano l’area e l’orientamento del parallelogramma. In M.9 si distingue la probabilità di ottenere zero a ogni misura da quella di ottenerlo all’ultima. Lo svolgimento inglese riporta anche il numero minimo di misure calcolato nella lezione italiana.
+
 ## 1.9.13
 
 Le [tappe 21–25 della rilettura italiana](rilettura-italiana.md) riguardano la comunicazione quantistica, la correzione degli errori, il confronto fra modelli di calcolo e il glossario. Nei programmi di teletrasporto e di misura della sindrome si può seguire il passaggio dai risultati delle misure alle operazioni sui qubit. Il laboratorio controlla la codifica anche per un ingresso arbitrario e ammette operazioni equivalenti sullo zero logico già preparato.
