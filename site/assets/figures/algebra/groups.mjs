@@ -45,10 +45,10 @@ export function cycles() {
     return scene.ball(at(x), invertible.has(x) ? 8 : 4);
   });
   const steps = [
-    it`I dodici punti più grandi sono i resti privi di divisori comuni con 21, che hanno un inverso.`,
-    it`Partendo da 1 e moltiplicando per 2 si incontrano 2, 4 e 8.`,
-    it`Seguono 16 e 11, perché 32 diviso per 21 dà resto 11, e poi di nuovo 1. L’ordine di 2 è 6.`,
-    it`Partendo da 5, che non è fra le potenze di 2, si percorre un secondo ciclo di sei resti. I due insiemi esauriscono i dodici resti invertibili.`,
+    it`I dodici punti di diametro maggiore rappresentano le classi dei numeri primi con 21. Sono precisamente le classi che ammettono inverso rispetto alla moltiplicazione.`,
+    it`Le prime tre frecce a partire da 1 conducono nell’ordine a 2, 4 e 8. Ogni freccia rappresenta la stessa moltiplicazione per 2.`,
+    it`Con le tre frecce successive si passa per 16 e 11 e si ritorna a 1. La lunghezza del ciclo coincide con l’ordine di 2 nel gruppo, pari a 6.`,
+    it`Il ciclo che contiene 5 comprende i sei elementi rimasti. I dodici elementi del gruppo si ripartiscono così in due cicli disgiunti della stessa lunghezza.`,
   ];
   /** When the j-th place of a cycle is reached, as a moment and a share of it. */
   const reached = (k, t, moment, from, count) => j => {
@@ -96,10 +96,10 @@ export function square() {
   scene.room([20, 20, 80]);
   const limits = [3, 7, N, N];
   const steps = [
-    it`La riga indica il resto per 3, la colonna quello per 7. I numeri 0, 1 e 2 scendono in diagonale.`,
-    it`Il numero 3 torna alla prima riga e prosegue verso destra, fino a 6.`,
-    it`Il numero 7 torna alla prima colonna, e così di seguito. Al termine ogni casella contiene un solo numero.`,
-    it`Le radici quadrate di 1 hanno resti 1 o −1 nelle due direzioni: sono 1, 8, 13 e 20.`,
+    it`La riga indica il resto modulo 3 e la colonna il resto modulo 7. Per 0, 1 e 2 i due resti coincidono e le caselle occupate si dispongono in diagonale.`,
+    it`A 3 il resto modulo 3 torna a zero. Fino a 6 la colonna avanza di un posto a ogni passo, mentre le righe si ripetono ogni tre passi.`,
+    it`A 7 si torna alla prima colonna. Quando si arriva a 20, ciascuna delle 21 coppie di resti individua una sola casella occupata.`,
+    it`Le quattro caselle color ambra corrispondono ai resti 1 e −1 su ciascun asse. I numeri che vi compaiono, 1, 8, 13 e 20, hanno quadrato congruo a 1 modulo 21.`,
   ];
   function show(k, t) {
     const seen = mix(k ? limits[k - 1] : 0, limits[k], t);
@@ -123,7 +123,9 @@ export const characters = (list, n) =>
   });
 const LISTS = [[0, 4], [1, 5], [1, 3, 5, 7], [3]];
 export function dual() {
-  const scene = new Scene(it`Gli elementi sovrapposti di un gruppo e le probabilità dei suoi caratteri`);
+  const scene = new Scene(
+    it`Probabilità di misura nella base dei caratteri per diverse sovrapposizioni nel gruppo dei resti modulo 8`,
+  );
   const [GAP, SIDE, TALL] = [54, 36, 130];
   scene.board([8 * GAP + 24, 230]);
   const rows = [22, 126].map(y => {
@@ -136,10 +138,10 @@ export function dual() {
   const before = LISTS.map(list => rows[0].map((_, i) => (list.includes(i) ? 1 / list.length : 0)));
   const after = LISTS.map(list => characters(list, 8));
   const steps = [
-    it`Nella fila posteriore sono sovrapposti gli elementi 0 e 4, che formano un sottogruppo. In quella anteriore compaiono i caratteri 0, 2, 4 e 6, ciascuno con probabilità ${percent(0.25)}.`,
-    it`Con la classe laterale formata da 1 e 5 le probabilità dei caratteri restano le stesse.`,
-    it`Con i quattro numeri dispari, classe del sottogruppo dei pari, restano due caratteri, 0 e 4, con probabilità ${percent(0.5)}.`,
-    it`Con un solo elemento i caratteri sono tutti possibili, con probabilità ${percent(0.125)}. Più grande è il sottogruppo, meno sono i caratteri: il prodotto dei due numeri è sempre ${number(8, 0)}.`,
+    it`La fila posteriore rappresenta la sovrapposizione uniforme degli elementi 0 e 4. Nella base dei caratteri si ottengono gli indici 0, 2, 4 e 6, ciascuno con probabilità del ${percent(0.25)}.`,
+    it`Traslando di una posizione il sottogruppo si ottiene la classe laterale formata da 1 e 5. Nella fila anteriore le quattro probabilità rimangono invariate.`,
+    it`I quattro resti dispari formano una classe laterale del sottogruppo dei resti pari. Nella base dei caratteri i soli esiti possibili sono 0 e 4, ciascuno con probabilità del ${percent(0.5)}.`,
+    it`Se lo stato iniziale corrisponde a un solo elemento, ciascun carattere ha probabilità del ${percent(0.125)}. Nei quattro esempi il prodotto fra la cardinalità del sottogruppo e il numero degli esiti possibili vale ${number(8, 0)}.`,
   ];
   function show(k, t) {
     const last = Math.max(0, k - 1);

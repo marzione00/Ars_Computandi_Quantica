@@ -17,7 +17,7 @@ export const ends = {
   quantum: PATHS.map(paths => paths.reduce((sum, a) => sum + a, 0) ** 2),
 };
 export function paths() {
-  const scene = new Scene(it`I quattro cammini di un calcolo in due passi, che conducono a due conclusioni`);
+  const scene = new Scene(it`Quattro cammini di un calcolo in due passi con esiti 0 e 1`);
   scene.board([470, 260]);
   const start = [50, 130];
   const middle = [
@@ -41,9 +41,9 @@ export function paths() {
   scene.room([330, 60, 150]);
   const kinds = ['choice', 'chance', 'quantum'];
   const steps = [
-    it`Macchina non deterministica: una conclusione è raggiunta quando esiste almeno un cammino che vi conduce, e qui lo sono entrambe.`,
-    it`Macchina probabilistica: ogni cammino ha probabilità 1/4, e i contributi si sommano. Le due conclusioni hanno probabilità ${percent(ends.chance[0], 0)} ciascuna.`,
-    it`Macchina quantistica: si sommano le ampiezze, e una delle quattro, in rosso, è negativa. I due contributi alla conclusione 1 si elidono, e la conclusione 0 è certa.`,
+    it`Nel modello non deterministico un esito è possibile se almeno un cammino lo raggiunge. Qui due cammini conducono a 0 e due a 1.`,
+    it`Nel modello probabilistico i quattro cammini sono equiprobabili. Sommando le probabilità dei due cammini che conducono allo stesso esito si ottiene il ${percent(ends.chance[0], 0)} per ciascun esito.`,
+    it`Nel calcolo quantistico si sommano le ampiezze. Per l’esito 1 l’ampiezza negativa, in rosso, annulla quella positiva, per cui la misura dà 0 con certezza.`,
   ];
   function show(k, t) {
     wires.forEach((wire, i) => wire.colour(k === 2 && i === 3 ? 'red' : k === 2 ? 'blue' : ''));
@@ -57,9 +57,7 @@ export function paths() {
 }
 
 export function reduction() {
-  const scene = new Scene(
-    it`Una riduzione: la domanda di un problema viene tradotta in una domanda di un altro`,
-  );
+  const scene = new Scene(it`Riduzione di un problema di decisione A a un problema B`);
   scene.board([560, 170]);
   scene.wire(
     [
@@ -75,11 +73,11 @@ export function reduction() {
   const packet = scene.packet('teal');
   scene.room([60, 85, 60], [500, 85, 60]);
   const stops = [60, 270, 480];
-  const tags = [it`domanda di A`, it`domanda di B`, it`risposta`];
+  const tags = [it`istanza di A`, it`istanza di B`, it`risposta`];
   const steps = [
-    it`Si vuole rispondere a una domanda del problema A disponendo soltanto di un procedimento per il problema B.`,
-    it`Il traduttore trasforma la domanda in una del problema B che ha la stessa risposta.`,
-    it`Il solutore di B risponde, e la risposta vale anche per A. Se è noto che A non ha soluzione efficiente, e il traduttore è efficiente, non può averne neppure B.`,
+    it`Per decidere se un’istanza di A ammetta risposta affermativa si dispone di un algoritmo che risolve B.`,
+    it`Il traduttore costruisce un’istanza di B che ammette risposta affermativa se e solo se la ammette l’istanza di A.`,
+    it`La risposta del solutore di B vale anche per l’istanza di A. Se entrambe le operazioni richiedono tempo polinomiale, la loro composizione risolve A in tempo polinomiale.`,
   ];
   function show(k, t) {
     const at = mix(stops[Math.max(0, k - 1)], stops[k], t);
@@ -100,14 +98,14 @@ export function wrong(m, p) {
 }
 const TRIALS = [1, 3, 5, 11, 21, 41];
 export function majority() {
-  const scene = new Scene(it`La probabilità di errore della maggioranza al crescere delle ripetizioni`);
+  const scene = new Scene(it`Probabilità di errore del voto a maggioranza in prove indipendenti`);
   const { set } = row(scene, TRIALS.map(String));
   const errors = TRIALS.map(m => wrong(m, 1 / 3));
   const shown = [1, 2, TRIALS.length];
   const steps = [
-    it`Un procedimento probabilistico sbaglia con probabilità 1/3, qui ${percent(errors[0])}.`,
-    it`Ripetendolo tre volte e adottando la risposta più frequente l’errore scende a ${percent(errors[1])}.`,
-    it`Con 41 ripetizioni è ${percent(errors.at(-1))}. La diminuzione è esponenziale, e il valore iniziale di 1/3 è quindi convenzionale.`,
+    it`In una singola prova l’algoritmo dà una risposta errata con probabilità 1/3, pari a circa il ${percent(errors[0])}.`,
+    it`Su tre prove indipendenti la maggioranza sbaglia se almeno due risposte sono errate. La probabilità di errore scende così al ${percent(errors[1])}.`,
+    it`Su 41 prove occorrono almeno 21 risposte errate perché la maggioranza sbagli. La probabilità di questo evento è circa l’${percent(errors.at(-1))} e decresce esponenzialmente al crescere del numero di prove.`,
   ];
   function show(k, t) {
     errors.forEach((error, i) => {

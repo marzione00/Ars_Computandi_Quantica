@@ -30,7 +30,9 @@ export const syndrome = qubit => CHECKS.map(check => Number(check.includes(qubit
 const ERRORS = [null, 6, 4, 0, 5];
 
 export function figure() {
-  const scene = new Scene(it`I sette qubit del codice di Steane e i tre controlli che li ricoprono`);
+  const scene = new Scene(
+    it`Tre controlli di parità per individuare una singola inversione fra i sette qubit del codice di Steane`,
+  );
   scene.board([400, 370]);
   const regions = REGIONS.map(corners => scene.tile(corners.map(i => [...PLACES[i], 1])));
   const discs = Object.entries(PLACES).map(([i, [x, y]]) => {
@@ -58,15 +60,15 @@ export function figure() {
   );
   const steps = ERRORS.map(qubit => {
     if (qubit === null)
-      return it`Ogni controllo misura la parità dei quattro qubit di una regione. Senza errori le tre parità valgono 0.`;
+      return it`Ogni regione comprende quattro qubit. In assenza di errori le tre parità, lette nell’ordine M2, M1, M0, danno la sindrome 000.`;
     const found = syndrome(qubit);
     const count = found.filter(Boolean).length;
     const digits = found.join('');
     if (count === 3)
-      return it`Un errore sul qubit ${qubit}, comune alle tre regioni, viola tutti i controlli: la sindrome è ${digits}.`;
+      return it`Il qubit ${qubit} al centro appartiene a tutte e tre le regioni. Una sua inversione modifica i tre esiti e produce la sindrome ${digits}.`;
     return count === 2
-      ? it`Un errore sul qubit ${qubit} viola i due controlli delle regioni che lo contengono: la sindrome è ${digits}.`
-      : it`Un errore sul qubit ${qubit} viola un solo controllo: la sindrome è ${digits}. I sette errori singoli danno sette sindromi diverse.`;
+      ? it`Il qubit ${qubit} appartiene a due regioni. La sua inversione dà la sindrome ${digits}, in cui le due cifre uguali a uno identificano i controlli interessati.`
+      : it`Il qubit ${qubit} al vertice inferiore sinistro appartiene alla sola regione M0. Se si inverte questo qubit, la sindrome è ${digits}.`;
   });
   function show(k, t) {
     const found = ERRORS[k] === null ? [0, 0, 0] : syndrome(ERRORS[k]);

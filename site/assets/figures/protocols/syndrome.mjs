@@ -14,7 +14,7 @@ export const recovered = found =>
   [0, 1, 2].find(i => String(syndrome([i])) === String(found) && found.some(Boolean)) ?? null;
 
 export function figure() {
-  const scene = new Scene(it`I tre qubit del codice a ripetizione e i due controlli di parità`);
+  const scene = new Scene(it`Sindrome di una o due inversioni nel codice a ripetizione su tre qubit`);
   scene.board([460, 240]);
   // From left to right q2, q1, q0, as in the labels.
   const x = i => 80 + 150 * (2 - i);
@@ -47,10 +47,10 @@ export function figure() {
     const [left, right] = syndrome(flipped);
     const fixed = recovered([left, right]);
     if (!flipped.length)
-      return it`Senza errori le due parità valgono 0, sia nel termine 000 sia nel termine 111. La loro misura non distingue i due termini.`;
+      return it`Nei due termini |000⟩ e |111⟩ le cifre adiacenti sono uguali. I controlli danno quindi la stessa sindrome 00 e conservano la sovrapposizione fra i due termini.`;
     if (flipped.length === 1)
-      return it`Un’inversione di q${flipped[0]} dà la sindrome ${left}${right}, che nessun altro errore singolo produce: il recupero inverte q${fixed}.`;
-    return it`Se vengono invertiti sia q0 sia q1 la sindrome è ${left}${right}, uguale a quella di un errore su q${fixed}. Il recupero completa l’inversione dei tre qubit, e il dato risulta alterato.`;
+      return it`L’inversione di q${flipped[0]} cambia la parità delle coppie che lo contengono. Se si ammette una sola inversione, la sindrome ${left}${right} identifica senza ambiguità il qubit q${fixed} da correggere.`;
+    return it`Invertendo q0 e q1 si ottiene la sindrome ${left}${right}, identica a quella di una sola inversione su q${fixed}. La correzione inverte anche il terzo qubit e scambia i due stati logici.`;
   });
   function show(k, t) {
     const flipped = ERRORS[k];

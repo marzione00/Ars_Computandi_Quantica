@@ -27,7 +27,9 @@ export function moments() {
 
 export function figure() {
   const states = moments();
-  const scene = new Scene(it`Le otto ampiezze del registro durante l’algoritmo di Bernstein e Vazirani`);
+  const scene = new Scene(
+    it`Variazioni delle otto ampiezze del registro d’ingresso nell’algoritmo di Bernstein e Vazirani per s = 101`,
+  );
   scene.board([520, 160]);
   const columns = states[0].map((_, i) => {
     const corner = [26 + 60 * i, 36, 0];
@@ -44,11 +46,11 @@ export function figure() {
     ],
   );
   const steps = [
-    it`Dopo le prime porte di Hadamard le otto ampiezze sono uguali, e una misura darebbe ogni stringa con la stessa probabilità.`,
-    it`L’oracolo cambia il segno delle ampiezze per le quali s · x = 1. I moduli restano uguali, e con essi le probabilità.`,
-    it`La porta di Hadamard sul primo qubit somma e sottrae le ampiezze delle etichette che differiscono per la prima cifra: metà di esse si annulla.`,
-    it`La porta sul secondo qubit compie la stessa operazione sulla cifra centrale e concentra lo stato su due etichette.`,
-    it`La terza porta lascia una sola ampiezza diversa da zero, uguale a 1: la misura restituisce la stringa 101 con certezza.`,
+    it`Le prime tre porte H preparano una sovrapposizione uniforme delle otto stringhe. In questa fase ciascuna stringa ha probabilità 1/8.`,
+    it`Per s = 101 il prodotto s · x vale 1 modulo due quando la prima e l’ultima cifra di x sono diverse. L’oracolo cambia il segno delle quattro ampiezze corrispondenti e ne conserva il modulo.`,
+    it`La porta H sul qubit di sinistra combina a due a due le ampiezze delle stringhe che differiscono per la prima cifra. Si annullano quelle delle quattro stringhe che iniziano per 0.`,
+    it`Applicando H al qubit centrale si annullano anche le ampiezze delle stringhe con la seconda cifra uguale a 1. Restano soltanto i contributi di 100 e 101.`,
+    it`La porta H sul qubit di destra combina le due ampiezze opposte. Quella di 100 si annulla e quella di 101 diventa uno, perciò la misura restituisce 101 con certezza.`,
   ];
   function show(k, t) {
     const [now, before] = [states[k], states[Math.max(0, k - 1)]];

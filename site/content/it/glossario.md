@@ -368,7 +368,7 @@ vedi: autovettore | unitario
 Il determinante di una matrice quadrata reale misura il fattore di variazione del volume orientato sotto l’azione della trasformazione lineare associata. Il suo valore assoluto dà il rapporto fra il volume dell’immagine di un parallelepipedo di volume positivo e il volume iniziale, mentre il segno indica se l’orientamento si conserva o si inverte. Per matrici quadrate reali o complesse il determinante si annulla esattamente quando la matrice non è invertibile. Perciò gli autovalori di $A$ sono le soluzioni dell’equazione $\det(A - \lambda I) = 0$.
 
 ```figura nome=determinante momento=1
-Le colonne della matrice individuano i lati del parallelogramma in cui si trasforma il quadrato unitario. Scambiandole, l’area rimane 1,5 e il determinante cambia segno.
+Le colonne della prima matrice delimitano un parallelogramma di area 1,5. Con la seconda matrice cambia l’orientamento e l’area scende a 1,36. I determinanti valgono rispettivamente 1,5 e −1,36.
 ```
 
 ## Commutatore {#commutatore}
@@ -558,7 +558,7 @@ vedi: hamiltoniana | stato-stazionario | esponenziale
 L’equazione pubblicata da Erwin Schrödinger nel 1926, $i\hbar\,d\ket{\psi}/dt = H\ket{\psi}$, descrive l’evoluzione dello stato di un sistema quantistico isolato con hamiltoniana $H$. Poiché l’equazione è del primo ordine nel tempo, una volta assegnata l’hamiltoniana basta conoscere lo stato a un istante per determinarne l’evoluzione. La linearità dell’equazione consente di sovrapporre soluzioni, mentre dal carattere autoaggiunto di $H$ segue la conservazione della norma e quindi della probabilità totale. Per una particella su una retta si può scrivere l’equazione in termini della funzione d’onda.
 
 ```figura nome=elica momento=2
-Invertendo la quantità di moto si inverte il senso di avvolgimento dell’elica. La parte reale della funzione d’onda e la densità di probabilità restano invariate.
+Invertendo la quantità di moto si inverte il senso di avvolgimento dell’elica. La distanza dall’asse rimane invariata e con essa la densità di probabilità.
 ```
 
 ## Corrente di probabilità {#corrente}
@@ -628,7 +628,7 @@ vedi: born | contestualita
 Si assegni a ogni proiettore una probabilità che dipenda soltanto dal proiettore e che, sommata a quelle degli altri esiti di qualunque misura proiettiva completa a cui appartiene, dia uno. Nel 1957 Andrew Gleason dimostrò che, in uno spazio di Hilbert di dimensione finita maggiore o uguale a tre, ogni assegnazione di questo tipo si ottiene applicando la regola di Born a un unico operatore densità. Per un singolo qubit le stesse ipotesi ammettono anche assegnazioni diverse.
 
 ```figura nome=terna momento=2
-Ruotando la terna ortonormale cambiano le proiezioni del vettore di stato. I quadrati delle loro lunghezze valgono ora 0, 0,22 e 0,78 e hanno ancora somma uno.
+Dopo la rotazione le probabilità, arrotondate ai centesimi, sono 0, 0,22 e 0,78. Il primo asse è quasi perpendicolare al vettore di stato e il quadrato della proiezione su di esso vale circa 0,0025.
 ```
 
 ## Effetto Zenone quantistico {#zenone}
@@ -966,7 +966,7 @@ vedi: tensore | stati-di-bell | disuguaglianza
 Nel 1935 Erwin Schrödinger introdusse il termine tedesco *Verschränkung*, che tradusse in inglese con *entanglement*. Uno stato puro di due sistemi presenta questa proprietà se il suo vettore di stato non si può scrivere come prodotto tensoriale di due vettori, uno per ciascun sistema. In tal caso ciascun sistema considerato separatamente si trova in uno stato misto. Più in generale, uno stato misto è entangled quando non ammette alcuna decomposizione in una miscela statistica di stati prodotto. Le correlazioni fra le misure sui due sistemi possono violare una disuguaglianza di Bell, pur senza consentire la trasmissione di segnali fra i due osservatori.
 
 ```figura nome=coppia momento=3
-La CNOT trasferisce a 11 l’ampiezza di 10 e lascia invariata quella di 00. Nella coppia di Bell così ottenuta le letture dei due qubit coincidono sempre.
+La CNOT trasferisce a 11 l’ampiezza di 10 e lascia invariata quella di 00. Nello stato di Bell così ottenuto le misure dei due qubit nella base di calcolo danno sempre lo stesso esito.
 ```
 
 ## Disuguaglianza di Bell {#disuguaglianza}

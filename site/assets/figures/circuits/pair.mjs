@@ -17,7 +17,7 @@ const MOMENTS = [
 
 export function figure() {
   const scene = new Scene(
-    it`Le ampiezze dei quattro stati di base durante la preparazione di una coppia di Bell`,
+    it`Ampiezze nella base di calcolo durante la preparazione e la misura di una coppia di Bell`,
   );
   scene.board([430, 190]);
   const corner = i => [40 + 96 * i, 60, 0];
@@ -31,10 +31,10 @@ export function figure() {
   const packet = scene.packet('amber');
   scene.room([corner(0)[0], 60, TALL], [corner(3)[0] + 25, 60, TALL]);
   const steps = [
-    it`All’inizio entrambi i qubit valgono 0, e tutta l’ampiezza si trova nello stato 00.`,
-    it`La porta H sul primo qubit ripartisce l’ampiezza fra 00 e 10.`,
-    it`La porta CNOT inverte il secondo qubit nel solo termine in cui il primo vale 1: l’ampiezza di 10 passa a 11. I due qubit sono ora entangled.`,
-    it`La misura del primo qubit estrae un esito, qui 1, e lascia il solo termine 11: il valore del secondo qubit è determinato.`,
+    it`I due qubit sono preparati nello stato |00⟩. La prima colonna ha altezza uno e le altre tre ampiezze sono nulle.`,
+    it`La porta H applicata al primo qubit produce una sovrapposizione di |00⟩ e |10⟩, entrambi con ampiezza 1/√2.`,
+    it`La CNOT lascia invariato |00⟩ e trasforma |10⟩ in |11⟩. Nello stato di Bell così ottenuto una misura nella base di calcolo dà 00 oppure 11 con uguale probabilità.`,
+    it`In questa prova la misura del primo qubit ha dato 1 e ha proiettato la coppia su |11⟩. Misurando il secondo qubit nella stessa base si ottiene quindi 1 con certezza.`,
   ];
   function show(k, t) {
     const now = MOMENTS[k];

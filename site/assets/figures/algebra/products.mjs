@@ -57,10 +57,10 @@ export function blocks() {
   ];
   const wholes = pairs.map(pair => tensor(...pair));
   const steps = [
-    it`I due operatori sono identici a I, e il prodotto è l’identità dei due qubit.`,
-    it`Una porta H agisce sul primo qubit. Ogni suo elemento, 0,71 o −0,71, moltiplica un blocco uguale all’identità.`,
-    it`Una rotazione agisce sul secondo. La sua matrice compare due volte, nei blocchi sulla diagonale, e gli altri due sono nulli.`,
-    it`Agiscono entrambe. Ogni blocco contiene la rotazione moltiplicata per un elemento di H, e nell’ultimo tutti i segni sono invertiti.`,
+    it`Se su ciascun qubit agisce l’identità, il prodotto tensoriale è l’identità di ordine quattro. Solo i quattro elementi diagonali valgono 1.`,
+    it`Con la porta H sul primo qubit e l’identità sul secondo, ciascun blocco è la matrice identità moltiplicata per l’elemento corrispondente di H, circa 0,71 o −0,71.`,
+    it`Se si ruota soltanto il secondo qubit, la matrice di rotazione compare nei due blocchi diagonali. Gli altri due blocchi sono nulli.`,
+    it`Quando agiscono entrambe le porte, ogni blocco è la matrice di rotazione moltiplicata per un elemento di H. Il segno negativo in basso a destra inverte i segni dell’intero blocco.`,
   ];
   function show(k, t) {
     const last = Math.max(0, k - 1);
@@ -93,7 +93,9 @@ export function seen(matrix, angle) {
   return times(times(turn, matrix), back);
 }
 export function schmidt() {
-  const scene = new Scene(it`I quattro coefficienti di uno stato di due qubit in basi che ruotano`);
+  const scene = new Scene(
+    it`Ampiezze di uno stato di due qubit al variare delle basi locali fino alle basi di Schmidt`,
+  );
   scene.board([500, 230]);
   const { arrow } = dial(scene, [120, 115], 82);
   const [first, second] = ['blue', 'teal'].map(arrow);
@@ -104,9 +106,9 @@ export function schmidt() {
   const told = list => list.flat().map(value => number(value, 2));
   const [, half, full] = lists.map(told);
   const steps = [
-    it`Nella base di partenza tre coefficienti sono uguali a ${number(THIRD, 2)} e il quarto è nullo.`,
-    it`Le due basi sono ruotate di 15,9 gradi. I coefficienti fuori dalla diagonale scendono a ${half[1]}, e il primo sale a ${half[0]}.`,
-    it`A 31,7 gradi i coefficienti fuori dalla diagonale si annullano. Rimangono due termini, ${full[0]} e ${full[3]}: in valore assoluto, i coefficienti di Schmidt.`,
+    it`Nelle basi iniziali le ampiezze di 00, 01 e 10 valgono circa ${number(THIRD, 2)} ciascuna. L’ampiezza di 11 è nulla.`,
+    it`Dopo una rotazione di 15,9° di entrambe le basi, le due ampiezze fuori diagonale scendono a circa ${half[1]} e quella in alto a sinistra sale a circa ${half[0]}.`,
+    it`A 31,7° si annullano le ampiezze fuori diagonale. I due elementi diagonali valgono circa ${full[0]} e ${full[3]}. I loro valori assoluti sono i coefficienti di Schmidt.`,
   ];
   function show(k, t) {
     const angle = between(angles, k, t);
@@ -132,7 +134,9 @@ export const ROWS = [
   [2, 4, 8, 16, 8, 4, 2],
 ];
 export function chain() {
-  const scene = new Scene(it`Otto qubit in fila e il rango di Schmidt di ciascun taglio`);
+  const scene = new Scene(
+    it`Ranghi di Schmidt per i sette tagli fra qubit consecutivi di un registro di otto qubit`,
+  );
   const GAP = 72;
   scene.board([8 * GAP, 100]);
   const links = ROWS[0].map((_, i) => scene.column([(i + 0.76) * GAP, 32, 0], [36, 36]));
@@ -142,10 +146,10 @@ export function chain() {
   scene.room([4 * GAP, 50, tall(16) + 50]);
   const costs = ROWS.map(ranks => number(cost(ranks), 0));
   const steps = [
-    it`Se i qubit sono indipendenti il rango di ogni taglio è 1, e ${costs[0]} numeri descrivono lo stato.`,
-    it`La sovrapposizione di tutti 0 e tutti 1 ha rango 2 in ogni taglio, per quanto lunga sia la fila. Occorrono ${costs[1]} numeri.`,
-    it`Con ranghi non superiori a 4 ne occorrono ${costs[2]}, e aggiungendo un qubit se ne aggiungono sempre 32.`,
-    it`In uno stato generico il rango raddoppia a ogni posto fino al centro, dove vale 16. Occorrerebbero ${costs[3]} numeri, più delle 256 ampiezze: la rappresentazione non conviene.`,
+    it`In uno stato prodotto il rango di Schmidt è 1 per ogni taglio. Per gli otto qubit bastano quindi ${costs[0]} ampiezze, due per qubit.`,
+    it`Per la sovrapposizione delle due stringhe di tutti 0 e di tutti 1, ciascun taglio ha rango 2. Le matrici associate agli otto qubit contengono in totale ${costs[1]} elementi.`,
+    it`Con i ranghi indicati, il numero di elementi sale a ${costs[2]}. Un qubit inserito fra due tagli di rango 4 richiede due matrici di ordine quattro, ossia altri 32 elementi.`,
+    it`Per uno stato generico il rango raddoppia a ogni taglio fino a raggiungere 16 al centro. La rappresentazione matriciale richiede allora ${costs[3]} elementi, più delle 256 ampiezze dello stato.`,
   ];
   function show(k, t) {
     links.forEach((link, i) => {

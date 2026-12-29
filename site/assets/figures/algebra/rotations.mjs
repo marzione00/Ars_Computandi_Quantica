@@ -32,7 +32,7 @@ export const distance = (a, b) => Math.hypot(...a.map((value, i) => value - b[i]
 const ENERGIES = [1, 2, 3.5];
 const COLOURS = ['blue', 'amber', 'teal'];
 export function winding() {
-  const scene = new Scene(it`Tre energie su una retta e le fasi corrispondenti su un cerchio`);
+  const scene = new Scene(it`Evoluzione dei fattori di fase di tre autostati di energia 1, 2 e 3,5`);
   scene.board([520, 250]);
   const { arrow } = dial(scene, [130, 125], 88);
   const place = energy => [270 + 60 * energy, 125, 0];
@@ -43,10 +43,10 @@ export function winding() {
   const hands = COLOURS.map(arrow);
   const times = [0, 0.6, 2 * Math.PI, 4 * Math.PI];
   const steps = [
-    it`All’inizio le tre fasi sono uguali, e l’evoluzione è la matrice identica.`,
-    it`Trascorso un tempo di 0,6 ogni freccia è ruotata in senso orario di un angolo proporzionale all’energia. Nessuna ha cambiato lunghezza.`,
-    it`Al tempo 2π le prime due hanno compiuto uno e due giri, e la terza tre e mezzo: ha la fase opposta alle altre.`,
-    it`Al tempo 4π anche la terza ha compiuto un numero intero di giri, e l’evoluzione è di nuovo la matrice identica.`,
+    it`Al tempo iniziale i tre fattori di fase valgono 1. Le frecce si sovrappongono e l’operatore di evoluzione coincide con l’identità.`,
+    it`Al tempo 0,6 le frecce hanno percorso in senso orario angoli proporzionali alle rispettive energie. La lunghezza di ciascuna è rimasta unitaria.`,
+    it`Al tempo 2π le prime due frecce hanno compiuto uno e due giri rispettivamente. La terza, dopo tre giri e mezzo, punta in verso opposto.`,
+    it`Al tempo 4π le tre frecce hanno compiuto rispettivamente due, quattro e sette giri. Tutti i fattori di fase valgono di nuovo 1 e l’operatore di evoluzione torna a essere l’identità.`,
   ];
   function show(k, t) {
     const time = between(times, k, t);
@@ -58,17 +58,17 @@ export function winding() {
 
 const OBLIQUE = [HALF, 0, HALF];
 export function cone() {
-  const scene = new Scene(it`Una freccia che ruota attorno a un asse obliquo su una sfera`);
+  const scene = new Scene(it`Rotazione del vettore di Bloch attorno alla bisettrice fra gli assi x e z`);
   const { at, path, hand } = globe(scene);
   scene.wire([at(OBLIQUE.map(v => -1.25 * v)), at(OBLIQUE.map(v => 1.25 * v))], 'curve green');
   const trail = path('amber');
   const arrow = hand('blue');
   const angles = [0, 90, 180, 360].map(degrees => (degrees * Math.PI) / 180);
   const steps = [
-    it`Lo stato 0 è rappresentato dalla freccia verticale. L’asse di rotazione si trova a 45 gradi, fra x e z.`,
-    it`Dopo un quarto di giro la freccia ha percorso un arco attorno all’asse, conservando l’angolo che forma con esso.`,
-    it`Dopo mezzo giro si trova lungo x: è lo stato +, il risultato della porta H.`,
-    it`Dopo un giro completo la freccia è tornata al principio. La matrice corrispondente è l’opposto dell’identità.`,
+    it`Il vettore di Bloch dello stato 0 punta lungo l’asse z e forma un angolo di 45° con l’asse di rotazione, indicato in verde.`,
+    it`Dopo un quarto di giro il vettore forma ancora un angolo di 45° con l’asse verde. Durante la rotazione il suo estremo descrive una circonferenza.`,
+    it`Dopo mezzo giro il vettore punta lungo l’asse x e rappresenta lo stato +. Sullo stato iniziale la porta H produce lo stesso risultato a meno di una fase globale.`,
+    it`Dopo un giro completo la matrice di evoluzione è −I. Il vettore di stato cambia segno, mentre il vettore di Bloch torna nella posizione iniziale.`,
   ];
   function show(k, t) {
     const angle = between(angles, k, t);
@@ -105,7 +105,7 @@ export function compared(count, axis = X) {
 const COUNTS = [1, 2, 4, 8];
 export function stairs() {
   const scene = new Scene(
-    it`Il percorso di uno stato sulla sfera, ottenuto con un numero crescente di passi`,
+    it`Approssimazione di una rotazione sulla sfera di Bloch mediante rotazioni alternate attorno agli assi z e x`,
   );
   const { path, hand } = globe(scene);
   const exact = path('green');
@@ -114,10 +114,10 @@ export function stairs() {
   const arrow = hand('blue');
   const told = COUNTS.map(count => percent((1 + stepped(count).at(-1)[2]) / 2, 1));
   const steps = [
-    it`Un solo passo: una rotazione attorno a z, che lascia fermo lo stato 0, e una attorno a x. Il punto d’arrivo è lontano da quello esatto, e la probabilità di leggere 0 è ${told[0]} in luogo del 50%.`,
-    it`Due passi: il percorso è una spezzata di archi, e la probabilità diventa ${told[1]}.`,
-    it`Quattro passi: la spezzata si avvicina all’arco esatto, e la probabilità è ${told[2]}.`,
-    it`Otto passi: ${told[3]}. Raddoppiando il numero dei passi la distanza fra le due rotazioni si dimezza all’incirca.`,
+    it`Con un solo passo, la rotazione attorno a z lascia invariato il vettore iniziale. Dopo la rotazione attorno a x la probabilità di leggere 0 è del ${told[0]}, a fronte del 50% previsto dal calcolo esatto.`,
+    it`Con due passi si dimezza l’angolo di ciascuna rotazione attorno a z e a x. La probabilità finale di leggere 0 sale al ${told[1]}.`,
+    it`Con quattro passi gli archi color ambra seguono più da vicino la circonferenza verde. La probabilità di leggere 0 raggiunge il ${told[2]}.`,
+    it`Con otto passi la probabilità di leggere 0 è il ${told[3]}. Lo scarto dal valore esatto del 50% è ormai di circa mezzo punto percentuale.`,
   ];
   const paths = COUNTS.map(count => stepped(count, X, Math.max(3, 24 / count)));
   function show(k, t) {

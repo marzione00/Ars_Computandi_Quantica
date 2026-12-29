@@ -13,7 +13,7 @@ const COSTS = [
 
 export function figure() {
   const scene = new Scene(
-    it`Il numero delle operazioni al crescere dell’ingresso, per tre leggi di crescita`,
+    it`Numero di operazioni in funzione della lunghezza dell’ingresso per le leggi n, n² e 2ⁿ`,
   );
   scene.board([60 + 46 * MOST, 200]);
   // The highest row stands behind the others.
@@ -31,13 +31,13 @@ export function figure() {
   scene.plate([440, 180, 0], [30, 30], it`Dimensione dell’ingresso`);
 
   const sentence = n =>
-    it`Con un ingresso di dimensione ${n} i tre costi valgono ${n}, ${n ** 2} e ${2 ** n} operazioni.`;
+    it`Per un ingresso di lunghezza ${n} il costo lineare è di ${n} operazioni, quello quadratico di ${n ** 2} e quello esponenziale di ${2 ** n}. Le tre file di colonne hanno la stessa scala.`;
   const steps = [
     sentence(2),
     sentence(4),
     sentence(6),
     sentence(8),
-    it`A un miliardo di operazioni al secondo, un ingresso di dimensione 100 richiede 10 microsecondi con la legge n² e circa quarantamila miliardi di anni con la legge 2ⁿ.`,
+    it`Estendendo il confronto da 8 a 100 cifre, a un miliardo di operazioni al secondo il calcolo richiederebbe 10 microsecondi per n² operazioni e circa quarantamila miliardi di anni per 2ⁿ operazioni.`,
   ];
   const seen = [2, 4, 6, 8, 8];
   function show(k, t) {

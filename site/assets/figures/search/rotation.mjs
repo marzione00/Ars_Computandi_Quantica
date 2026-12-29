@@ -16,7 +16,9 @@ export function figure() {
   const angle = theta(1, N);
   // The angle of the state at each moment, in units of θ.
   const turns = [1, -1, 3, -3, 5];
-  const scene = new Scene(it`Lo stato dell’algoritmo di Grover nel piano dei vettori A e B`);
+  const scene = new Scene(
+    it`Riflessioni del vettore di stato nel piano di |A⟩ e |B⟩ durante due iterazioni di Grover`,
+  );
   scene.board([360, 420]);
   const at = (a, r = 1) => [OX + UNIT * r * Math.cos(a), OY - UNIT * r * Math.sin(a), 0];
   scene.wire([at(Math.PI, 0.3), at(0, 1.15)], 'axis');
@@ -31,11 +33,11 @@ export function figure() {
   const arrow = scene.arrow(at(0, 0), at(angle), 'arrow bright bold');
   const degrees = units => number((units * angle * 180) / Math.PI, 1);
   const steps = [
-    it`Lo stato iniziale forma con |A⟩ un angolo θ di ${degrees(1)}°, il cui seno è la radice di 1/8.`,
-    it`L’oracolo cambia segno alla componente lungo |B⟩: è una riflessione rispetto all’asse |A⟩.`,
-    it`Il diffusore è una riflessione rispetto allo stato iniziale, e porta l’angolo a 3θ = ${degrees(3)}°. Le due riflessioni equivalgono a una rotazione di 2θ.`,
-    it`La seconda iterazione comincia con un’altra riflessione rispetto ad |A⟩.`,
-    it`L’angolo è ora 5θ = ${degrees(5)}°, vicino alla direzione delle soluzioni, e la probabilità di successo ${percent(success(2, angle), 1)}. Una terza iterazione porterebbe a ${degrees(7)}°.`,
+    it`Con una soluzione fra otto elementi, la proiezione dello stato iniziale sulla direzione |B⟩ della soluzione vale 1/√8. L’angolo θ con |A⟩ è quindi circa ${degrees(1)}°.`,
+    it`L’oracolo inverte il segno della componente lungo |B⟩ e conserva quella lungo |A⟩. La riflessione rispetto all’asse |A⟩ porta l’angolo da θ a −θ.`,
+    it`Il diffusore riflette il vettore rispetto alla direzione iniziale. L’angolo con |A⟩ passa da −θ a 3θ, circa ${degrees(3)}°. Le due riflessioni producono così una rotazione di 2θ.`,
+    it`Alla seconda interrogazione l’oracolo riflette di nuovo il vettore rispetto all’asse |A⟩, portando l’angolo da 3θ a −3θ.`,
+    it`A 5θ, circa ${degrees(5)}°, il vettore ha superato l’asse |B⟩ e la probabilità di successo è del ${percent(success(2, angle), 1)}. Una terza iterazione porterebbe l’angolo a ${degrees(7)}°, allontanando il vettore dalla direzione della soluzione.`,
   ];
   function show(k, t) {
     const [from, to] = [turns[Math.max(0, k - 1)] * angle, turns[k] * angle];

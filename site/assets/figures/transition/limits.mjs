@@ -34,9 +34,9 @@ export function packet() {
   const widths = [1, 0.4, 2];
   const say = width => [number(width, 1), number(least(width), 2)];
   const steps = [
-    it`Uno stato di minima indeterminazione: le due curve sono le distribuzioni degli esiti di molte misure. Le larghezze sono ${say(1)[0]} e ${say(1)[1]}, in unità scelte in modo che il loro prodotto non possa scendere sotto 0,5.`,
-    it`Uno stato nel quale la posizione è meglio definita, ${say(0.4)[0]}, ha una quantità di moto più dispersa, ${say(0.4)[1]}.`,
-    it`Nel caso opposto, con una posizione larga ${say(2)[0]}, la quantità di moto è concentrata: ${say(2)[1]}. Il prodotto è lo stesso nei tre casi.`,
+    it`Gli scarti quadratici medi della posizione e della quantità di moto valgono rispettivamente ${say(1)[0]} e ${say(1)[1]}. Nelle unità scelte il loro prodotto raggiunge il minimo consentito, pari a 0,5.`,
+    it`Quando lo scarto quadratico medio della posizione si riduce a ${say(0.4)[0]}, quello della quantità di moto sale a ${say(0.4)[1]}. La prima gaussiana si restringe e la seconda si allarga.`,
+    it`Allargando la distribuzione della posizione fino a uno scarto quadratico medio di ${say(2)[0]}, si riduce a ${say(2)[1]} quello della quantità di moto. Il prodotto dei due scarti vale ancora 0,5.`,
   ];
   function show(k, t) {
     const width = Math.exp(between(widths.map(Math.log), k, t));
@@ -50,7 +50,7 @@ export function packet() {
 export const pair = angle => ({ fringes: Math.cos(angle), path: Math.sin(angle) });
 export function duality() {
   const scene = new Scene(
-    it`Il contrasto delle frange e la conoscenza del cammino, legati da una circonferenza`,
+    it`Arco di circonferenza che lega la visibilità delle frange alla distinguibilità dei due cammini`,
   );
   scene.board([500, 250]);
   const at = angle => [40 + 180 * pair(angle).fringes, 215 - 180 * pair(angle).path, 0];
@@ -82,9 +82,9 @@ export function duality() {
   const angles = [0, Math.PI / 5, Math.PI / 2];
   const middle = pair(angles[1]);
   const steps = [
-    it`Se nulla distingue i due cammini le frange hanno contrasto massimo, e un’ipotesi sul cammino percorso è corretta in metà dei casi.`,
-    it`Una traccia parziale offre una conoscenza parziale: qui il ${percent(middle.path, 0)} di quella possibile, con frange ancora visibili al ${percent(middle.fringes, 0)}. I quadrati delle due quantità sommano a 1.`,
-    it`Quando la traccia identifica il cammino con certezza le frange scompaiono. Fra i due estremi il passaggio è continuo.`,
+    it`Quando i due cammini equiprobabili sono indistinguibili, la visibilità delle frange è massima. La probabilità di indovinare il cammino è 1/2.`,
+    it`Nel punto intermedio dell’arco la distinguibilità dei cammini è circa il ${percent(middle.path, 0)} e la visibilità delle frange circa l’${percent(middle.fringes, 0)}. Prima dell’arrotondamento, la somma dei quadrati delle due grandezze vale 1.`,
+    it`All’estremo superiore dell’arco la distinguibilità raggiunge il 100%. Si può identificare con certezza il cammino e il contrasto delle frange si annulla.`,
   ];
   function show(k, t) {
     const angle = between(angles, k, t);

@@ -36,9 +36,9 @@ export function waves() {
   scene.room([40, 46, 110]);
   const phases = [0, TURN / 4, TURN / 2];
   const steps = [
-    it`Due onde con la stessa fase si sommano cresta con cresta: l’ampiezza raddoppia, e l’intensità, che ne è il quadrato, è quattro volte quella di una sola.`,
-    it`Con uno sfasamento di un quarto di lunghezza d’onda l’intensità è ${number(intensity(phases[1]), 0)} volte quella di una sola onda, la semplice somma delle due.`,
-    it`Con uno sfasamento di mezza lunghezza d’onda le creste coincidono con i ventri, e le due onde si annullano. In quei punti l’intensità è nulla, benché vi giungano entrambe.`,
+    it`Quando le due onde sono in fase, l’ampiezza risultante è doppia. Poiché l’intensità è proporzionale al quadrato dell’ampiezza, diventa quattro volte quella di una singola onda.`,
+    it`Una differenza di fase di un quarto di periodo porta l’intensità risultante a ${number(intensity(phases[1]), 0)} volte quella di una singola onda. In questo caso le due intensità si sommano.`,
+    it`In opposizione di fase, al massimo dell’una corrisponde il minimo dell’altra. Le ampiezze si cancellano in ogni punto e l’intensità risultante è nulla.`,
   ];
   function show(k, t) {
     const phase = between(phases, k, t);
@@ -76,9 +76,9 @@ export function radiation() {
   );
   scene.room([20, y, z + size + 10], [480, y + size, z]);
   const steps = [
-    it`Il campo elettrico e quello magnetico sono perpendicolari fra loro e alla direzione di propagazione. In ogni punto dello spazio una coppia di frecce ne dà il valore.`,
-    it`Un campo elettrico che varia genera un campo magnetico, e questo, variando, genera un campo elettrico: la configurazione avanza senza che alcun corpo si sposti.`,
-    it`La velocità dell’avanzamento dipende da due costanti che si misurano con cariche e correnti, e coincide con quella della luce.`,
+    it`Le frecce blu e quelle color ambra rappresentano il campo elettrico e il campo magnetico. Le due direzioni di oscillazione sono ortogonali fra loro e alla direzione di propagazione.`,
+    it`Durante la propagazione, i massimi dei due campi avanzano insieme. In ogni punto dell’asse il campo elettrico e quello magnetico si annullano nello stesso istante.`,
+    it`Nel vuoto la velocità di propagazione che si ricava dalle equazioni di Maxwell dipende dalla permittività e dalla permeabilità del vuoto e coincide con la velocità della luce.`,
   ];
   function show(k, t) {
     const moved = between([0, 0.5, 1], k, t);
@@ -99,12 +99,14 @@ const SIZES = [1, 2, 3, 4, 5, 6];
 /** How many amplitudes describe n waves that do not touch each other, and n qubits. */
 export const amplitudes = n => ({ waves: 2 * n, qubits: 2 ** n });
 export function modes() {
-  const scene = new Scene(it`Quante ampiezze descrivono un numero crescente di onde, e altrettanti qubit`);
+  const scene = new Scene(
+    it`Numero di ampiezze per n onde classiche a due componenti e per lo stato puro di n qubit`,
+  );
   const { set } = row(scene, SIZES.map(String), { gap: 72, side: 42, tall: 150, size: 22 });
   const most = 2 ** SIZES.at(-1);
   const steps = [
-    it`Sulla base è indicato il numero dei sistemi. Per descrivere n onde classiche, ciascuna con due componenti, bastano 2n ampiezze: ogni onda ha le proprie.`,
-    it`Per n qubit ne occorrono 2ⁿ, una per ogni combinazione dei valori: con sei qubit sono già ${whole(most)}. L’interferenza è comune ai due casi, il numero delle ampiezze li distingue.`,
+    it`Per ogni onda classica si specificano le ampiezze delle due componenti. Con n onde occorrono quindi 2n ampiezze, ossia 12 per le sei onde dell’ultima colonna.`,
+    it`Lo sviluppo di uno stato puro di n qubit nella base computazionale ha un’ampiezza per ciascuna delle 2ⁿ stringhe binarie. Per sei qubit le ampiezze sono ${whole(most)}.`,
   ];
   function show(k, t) {
     SIZES.forEach((n, i) => {

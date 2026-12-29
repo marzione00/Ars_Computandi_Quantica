@@ -45,16 +45,18 @@ const MIDDLE = [310, Y - 20];
 const between = (from, to, t) => [mix(from[0], to[0], t), mix(from[1], to[1], t)];
 
 export function dense() {
-  const { scene, bond } = places(it`La codifica superdensa: due bit trasmessi inviando un solo qubit`);
+  const { scene, bond } = places(
+    it`Trasmissione di due bit mediante codifica superdensa con una coppia di Bell condivisa`,
+  );
   const gate = scene.box([ALICE - 60, Y - 50, 10], [50, 50, 24], 'teal');
   const name = scene.engrave([ALICE - 35, Y - 18, 34], 'ZX', { size: 24, name: 'bright' });
   const [a, b] = [scene.packet('blue').write('a'), scene.packet('amber').write('b')];
-  const result = scene.plate([BOB, Y - 60, 30], [50, -80], it`Messaggio letto: 11`, 'green');
+  const result = scene.plate([BOB, Y - 60, 30], [50, -80], it`Messaggio 11`, 'green');
   const steps = [
-    it`Una sorgente produce una coppia di Bell e ne invia una metà ad Alice, l’altra a Bob. La coppia non contiene ancora alcun messaggio.`,
-    it`Alice codifica due bit applicando al solo qubit a una di quattro operazioni: per il messaggio 11 le porte X e Z.`,
-    it`Alice invia a Bob il proprio qubit. È l’unico oggetto che viene trasmesso dopo la scelta del messaggio.`,
-    it`Bob misura i due qubit insieme, e distingue con certezza i quattro stati possibili della coppia: ottiene entrambi i bit.`,
+    it`Prima che Alice scelga il messaggio, una sorgente distribuisce i qubit di una coppia di Bell. Alice riceve il qubit a e Bob il qubit b.`,
+    it`A ciascun messaggio di due bit corrisponde una delle quattro operazioni sul qubit a. Per codificare 11 Alice applica prima X e poi Z.`,
+    it`Alice invia a Bob il qubit a. Poiché Bob possiede già il qubit b, dopo la codifica basta trasmettere un solo qubit.`,
+    it`La misura congiunta nella base di Bell permette a Bob di distinguere i quattro stati ortogonali della coppia. In questo caso l’esito identifica il messaggio 11.`,
   ];
   function show(k, t) {
     const place = {
@@ -75,7 +77,9 @@ export function dense() {
 }
 
 export function teleport() {
-  const { scene, bond } = places(it`Il teletrasporto: uno stato trasferito con una coppia di Bell e due bit`);
+  const { scene, bond } = places(
+    it`Teletrasporto dello stato di un qubit mediante una coppia di Bell condivisa e due bit classici`,
+  );
   const start = [ALICE - 35, Y - 20];
   const [a, b] = [scene.packet('amber').write('a'), scene.packet('amber').write('b')];
   const m = scene.packet('blue').write('m: ψ');
@@ -90,11 +94,11 @@ export function teleport() {
     ),
   );
   const steps = [
-    it`Alice possiede il qubit m in uno stato ψ che ignora. Alice e Bob condividono una coppia di Bell, formata dai qubit a e b.`,
-    it`Alice misura insieme m e a. La misura ha quattro esiti equiprobabili, distrugge lo stato di m e consuma la coppia.`,
-    it`Il qubit di Bob si trova ora nello stato ψ, alterato da un’operazione che dipende dall’esito. Prima di conoscerlo Bob non può ricavarne alcuna informazione.`,
-    it`Alice comunica i due bit dell’esito, qui 10, su un canale ordinario.`,
-    it`Bob applica la correzione indicata dai due bit, qui la porta Z, e il suo qubit assume lo stato ψ. L’originale non esiste più.`,
+    it`Alice dispone del qubit m nello stato incognito ψ e del qubit a, che forma una coppia di Bell con il qubit b di Bob.`,
+    it`Alice misura m e a nella base di Bell. I quattro esiti sono equiprobabili e, dopo la misura, il qubit m non conserva più lo stato ψ.`,
+    it`Per l’esito 10 il qubit di Bob si trova nello stato Zψ. Finché ignora l’esito di Alice, Bob descrive il proprio qubit con lo stesso stato massimamente misto per ogni ψ.`,
+    it`Alice trasmette sul canale classico i due bit 10 che identificano l’esito della misura. Da questi bit Bob ricava quale operazione applicare al qubit b.`,
+    it`Bob applica Z al qubit b. Poiché due applicazioni successive di Z equivalgono all’identità, il qubit b assume lo stato iniziale ψ del qubit m.`,
   ];
   function show(k, t) {
     const apart = k === 0 ? t : 1;

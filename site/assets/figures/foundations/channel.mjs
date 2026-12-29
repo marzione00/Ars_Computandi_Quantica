@@ -25,7 +25,7 @@ export const majority = bits => Number(bits.reduce((sum, bit) => sum + bit, 0) *
 
 export function figure() {
   const scene = new Scene(
-    it`Lo schema di una comunicazione, dalla sorgente alla destinazione attraverso un canale disturbato`,
+    it`Trasmissione di un bit con un codice a ripetizione e correzione di un errore per voto di maggioranza`,
   );
   scene.board([660, 230]);
   scene.wire([
@@ -45,11 +45,11 @@ export function figure() {
   const packets = [0, 1, 2].map(() => scene.packet('blue'));
   scene.room([68, Y, 120]);
   const steps = [
-    it`La sorgente produce un bit, di valore 1.`,
-    it`Il codificatore aggiunge ridondanza: ripete il bit tre volte.`,
-    it`Il canale altera una delle copie. Il destinatario ignora se sia accaduto e quale copia sia stata colpita.`,
-    it`Il decodificatore riceve 101 e decide a maggioranza: un solo errore su tre copie viene corretto.`,
-    it`La destinazione riceve il valore originario. La velocità di trasmissione si riduce però a un terzo; Shannon dimostrò che esistono codici molto più economici.`,
+    it`Il bit prodotto dalla sorgente vale 1. Il suo valore deve giungere a destinazione anche se il canale altera una cifra durante la trasmissione.`,
+    it`Per rappresentare il bit 1, il codificatore trasmette la sequenza 111. Ogni bit della sorgente richiede quindi tre usi del canale.`,
+    it`Nel canale la seconda cifra passa da 1 a 0. Al decodificatore giunge la sequenza 101, senza alcuna indicazione della posizione dell’errore.`,
+    it`Poiché in 101 il valore 1 compare due volte, il decodificatore sceglie 1. La stessa regola corregge un errore in qualunque posizione della terna.`,
+    it`La destinazione riceve il bit 1 prodotto dalla sorgente. Il rapporto fra bit d’informazione e bit trasmessi, detto tasso del codice, è 1/3.`,
   ];
   function show(k, t) {
     const [now, before] = [MOMENTS[k], MOMENTS[Math.max(0, k - 1)]];

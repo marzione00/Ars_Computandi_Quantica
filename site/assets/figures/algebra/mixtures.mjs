@@ -18,9 +18,9 @@ export function coherences() {
   const plus = gauge(scene, [330, 60], it`probabilità di +`, { side: 58, tall: 120 });
   const kept = [1, 0.5, 0];
   const steps = [
-    it`Lo stato è la sovrapposizione +. Le quattro colonne valgono 1/2, e una lettura nella base di + e − dà + con certezza.`,
-    it`Metà dei qubit ha perso la fase. Le coerenze scendono a 1/4, le probabilità sulla diagonale restano invariate, e l’esito + ha probabilità ${percent(0.75)}.`,
-    it`Le coerenze sono nulle: è la miscela di 0 e 1 in parti uguali. L’esito + ha probabilità ${percent(0.5)}, e nessuna base dà un risultato prevedibile.`,
+    it`Per lo stato + tutti e quattro gli elementi della matrice densità valgono 1/2. Una misura nella base degli stati + e − dà quindi l’esito + con certezza.`,
+    it`Quando gli elementi fuori diagonale si riducono a 1/4, la probabilità di ottenere + scende al ${percent(0.75)}. Le probabilità di 0 e 1, date dagli elementi diagonali, restano entrambe pari a 1/2.`,
+    it`Quando le coerenze si annullano, la matrice descrive una miscela in parti uguali degli stati 0 e 1. La probabilità di ottenere + è del ${percent(0.5)} e in ogni base ortonormale i due esiti sono equiprobabili.`,
   ];
   function show(k, t) {
     const share = between(kept, k, t);
@@ -53,7 +53,9 @@ const CHORDS = [
   { direction: [0, 0, 1], colour: 'green' },
 ];
 export function ball() {
-  const scene = new Scene(it`Un punto all’interno di una sfera e tre corde che lo attraversano`);
+  const scene = new Scene(
+    it`Tre preparazioni di uno stesso stato misto rappresentate da corde della sfera di Bloch`,
+  );
   const { at, hand } = globe(scene);
   const chords = CHORDS.map(({ direction, colour }) => {
     const { ends, weights } = chord(INSIDE, direction);
@@ -64,10 +66,10 @@ export function ball() {
   hand('blue').aim(INSIDE);
   const told = chords.map(({ weights }) => weights.map(value => percent(value, 1)));
   const steps = [
-    it`La freccia ha lunghezza 1/2 e termina all’interno della sfera: lo stato è misto.`,
-    it`Il prolungamento della freccia incontra la superficie nei due autovettori della matrice densità, che compaiono nella miscela con pesi ${told[0][0]} e ${told[0][1]}.`,
-    it`La corda perpendicolare alla freccia dà una seconda preparazione dello stesso stato, con due stati di uguale frequenza.`,
-    it`La corda verticale ne dà una terza, con pesi ${told[2][0]} e ${told[2][1]}. Nessuna misura distingue le tre.`,
+    it`Il vettore di Bloch ha lunghezza 1/2. Il suo estremo cade all’interno della sfera e rappresenta dunque uno stato misto.`,
+    it`Gli estremi del diametro parallelo al vettore rappresentano i due autostati della matrice densità. Nella miscela i loro pesi sono rispettivamente il ${told[0][0]} e il ${told[0][1]}.`,
+    it`Il vettore termina nel punto medio della corda perpendicolare. Una miscela in parti uguali degli stati ai due estremi dà quindi la stessa matrice densità.`,
+    it`Sulla corda verticale i pesi sono il ${told[2][0]} e il ${told[2][1]}. Le tre preparazioni danno la stessa matrice densità e quindi le stesse probabilità per ogni misura sul qubit.`,
   ];
   function show(k, t) {
     chords.forEach((one, i) => one.fade(arrived(i + 1, k, t)));
@@ -79,7 +81,9 @@ export function ball() {
 export const reduced = rho => [0, 1].map(i => [0, 1].map(j => rho[2 * i][2 * j] + rho[2 * i + 1][2 * j + 1]));
 export const WHOLE = [0, 1, 2, 3].map(i => [0, 1, 2, 3].map(j => (i < 3 && j < 3 ? 1 / 3 : 0)));
 export function trace() {
-  const scene = new Scene(it`La matrice densità di due qubit divisa in blocchi e quella ridotta del primo`);
+  const scene = new Scene(
+    it`Traccia parziale sui blocchi della matrice densità di due qubit per ricavare lo stato del primo`,
+  );
   scene.board([480, 240]);
   const whole = table(scene, [30, 26], 4, { split: 18, tall: 150 });
   const part = table(scene, [330, 60], 2, { side: 52, gap: 66, tall: 150 });
@@ -91,9 +95,9 @@ export function trace() {
   ];
   const fractions = ['2/3', '1/3', '1/3', '1/3'];
   const steps = [
-    it`Lo stato contiene 00, 01 e 10 con ampiezze uguali. Nove elementi della matrice valgono 1/3, gli altri sono nulli.`,
-    it`La matrice si divide in quattro blocchi, uno per ogni coppia di valori del primo qubit. Di ciascuno contano i due elementi sulla diagonale, nei quali il secondo qubit ha lo stesso valore.`,
-    it`La somma dei due elementi di ogni blocco è un elemento della matrice ridotta: 2/3 per il primo, 1/3 per gli altri. Le coerenze sono minori di quelle di uno stato puro con le stesse probabilità, che sarebbero ${number(Math.SQRT2 / 3, 2)}.`,
+    it`Le sole ampiezze non nulle sono quelle di 00, 01 e 10, tutte uguali. I loro prodotti danno i nove elementi della matrice densità di valore 1/3.`,
+    it`La riga e la colonna di ciascun blocco fissano i due indici del primo qubit. Sulla diagonale interna al blocco coincidono gli indici del secondo, sui quali si esegue la somma.`,
+    it`Le tracce dei blocchi danno 2/3 in alto a sinistra e 1/3 nelle altre tre posizioni della matrice ridotta. In uno stato puro con la stessa diagonale il modulo delle coerenze sarebbe circa ${number(Math.SQRT2 / 3, 2)}.`,
   ];
   function show(k, t) {
     whole.set(WHOLE, WHOLE, 1);

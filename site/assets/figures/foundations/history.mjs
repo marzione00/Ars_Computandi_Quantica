@@ -7,22 +7,22 @@ const STAGES = [
   {
     year: 1936,
     colour: 'blue',
-    text: it`Church e Turing definiscono la calcolabilità e dimostrano che esistono problemi privi di soluzione algoritmica.`,
+    text: it`Con due formulazioni equivalenti della calcolabilità, Church e Turing dimostrano che esistono problemi di decisione per i quali nessun algoritmo dà sempre una risposta corretta.`,
   },
   {
     year: 1948,
     colour: 'blue',
-    text: it`Shannon misura l’informazione e ne stabilisce i limiti di compressione e di trasmissione.`,
+    text: it`Shannon introduce l’entropia di una sorgente e la capacità di un canale per stabilire i limiti della compressione e della trasmissione affidabile dei dati.`,
   },
   {
     year: 1973,
     colour: 'blue',
-    text: it`Bennett dimostra che ogni calcolo si può rendere reversibile; pochi anni prima Cook aveva individuato i problemi NP-completi.`,
+    text: it`Due anni dopo il lavoro di Cook sulla completezza per NP, Bennett dimostra che ogni calcolo classico si può eseguire in modo reversibile.`,
   },
   {
     year: 1985,
     colour: 'amber',
-    text: it`Deutsch definisce il calcolatore quantistico universale, quattro anni dopo l’osservazione di Feynman sulla simulazione dei sistemi fisici.`,
+    text: it`Riprendendo il problema della simulazione dei sistemi fisici posto da Feynman nel 1981, Deutsch formula un modello di calcolatore quantistico universale.`,
   },
   {
     year: 1994,
@@ -37,7 +37,7 @@ const STAGES = [
   {
     year: 2024,
     colour: 'teal',
-    text: it`Il NIST pubblica i primi standard post-quantum, e un codice di superficie mostra errori logici che diminuiscono al crescere delle dimensioni.`,
+    text: it`Nel 2024 il NIST pubblica i primi standard post-quantistici. Nello stesso anno un esperimento con un codice di superficie documenta la diminuzione dell’errore logico al crescere della distanza del codice.`,
   },
 ];
 const [RUN, RISE, DEPTH] = [74, 20, 110];
@@ -73,42 +73,42 @@ const PASSAGE = [
   {
     year: 1687,
     colour: 'teal',
-    text: it`Newton formula le leggi del moto: lo stato presente di un sistema ne determina il futuro.`,
+    text: it`Nella meccanica di Newton, note le forze e assegnate le posizioni e le velocità iniziali dei corpi, le equazioni del moto ne determinano l’evoluzione.`,
   },
   {
     year: 1865,
     colour: 'teal',
-    text: it`Maxwell descrive la luce come un campo, un ente esteso nello spazio e retto da equazioni proprie.`,
+    text: it`Dalle equazioni del campo elettromagnetico Maxwell ricava una velocità di propagazione delle onde vicina a quella misurata per la luce e ne deduce la natura elettromagnetica.`,
   },
   {
     year: 1900,
     colour: 'amber',
-    text: it`Planck deduce lo spettro del corpo nero contando elementi finiti di energia, e lascia aperto il loro significato.`,
+    text: it`Per ricavare la legge dello spettro del corpo nero, Planck conta i modi in cui si possono distribuire elementi di energia fra i risonatori. Il significato fisico di questa suddivisione rimane controverso.`,
   },
   {
     year: 1913,
     colour: 'amber',
-    text: it`Bohr attribuisce all’atomo stati stazionari, e fra l’uno e l’altro passaggi privi di descrizione.`,
+    text: it`Nel modello di Bohr l’atomo emette o assorbe radiazione nel passaggio fra due stati stazionari. La frequenza dipende dalla differenza fra le energie dei due stati.`,
   },
   {
     year: 1925,
     colour: 'blue',
-    text: it`Heisenberg, Born e Jordan costruiscono la meccanica delle matrici; pochi mesi dopo Schrödinger scrive l’equazione delle onde.`,
+    text: it`Nel 1925 Heisenberg, Born e Jordan elaborano la meccanica delle matrici. L’anno successivo Schrödinger formula la meccanica ondulatoria.`,
   },
   {
     year: 1927,
     colour: 'blue',
-    text: it`Heisenberg formula le relazioni di indeterminazione, Bohr la complementarità; a Bruxelles l’interpretazione resta controversa.`,
+    text: it`Nel 1927 Heisenberg enuncia le relazioni di indeterminazione e Bohr presenta il principio di complementarità. Al convegno Solvay di Bruxelles rimangono aperte le questioni interpretative.`,
   },
   {
     year: 1964,
     colour: 'blue',
-    text: it`Bell trasforma una discussione sulla realtà e sulla località in una disuguaglianza che si può sottoporre a esperimento.`,
+    text: it`Bell ricava un limite alle correlazioni previste dalle teorie locali a variabili nascoste. Poiché alcune previsioni quantistiche superano tale limite, il confronto ammette una verifica sperimentale.`,
   },
   {
     year: 1985,
     colour: 'green',
-    text: it`Deutsch definisce il calcolatore quantistico universale, fondato sulle stesse proprietà che erano apparse come limiti della teoria.`,
+    text: it`Deutsch estende il concetto di macchina universale alla simulazione di sistemi che obbediscono alle leggi della meccanica quantistica.`,
   },
 ];
 export const passage = () =>

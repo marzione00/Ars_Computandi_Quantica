@@ -5,7 +5,9 @@ import { Scene } from '../engine/scene.mjs';
 import { arrived } from './plot.mjs';
 
 export function trilemma() {
-  const scene = new Scene(it`Tre affermazioni sulla teoria quantistica, che non possono essere vere insieme`);
+  const scene = new Scene(
+    it`Trilemma della misura e ipotesi a cui rinunciano le tre interpretazioni considerate`,
+  );
   scene.board([460, 200]);
   const names = [it`Stato completo`, it`Evoluzione lineare`, it`Esiti unici`];
   const blocks = names.map((name, i) => {
@@ -24,10 +26,10 @@ export function trilemma() {
     return base;
   });
   const steps = [
-    it`La prima affermazione dice che il vettore di stato descrive il sistema per intero, la seconda che evolve sempre secondo un’equazione lineare, la terza che ogni misura ha un solo esito. Insieme si contraddicono.`,
-    it`La teoria di de Broglie e Bohm rinuncia alla completezza: oltre allo stato esistono le posizioni delle particelle.`,
-    it`Le teorie del collasso modificano l’equazione: lo stato di un corpo macroscopico si riduce spontaneamente a una sola alternativa.`,
-    it`L’interpretazione di Everett rinuncia all’unicità degli esiti: tutti si realizzano, ciascuno rispetto a un diverso stato dell’osservatore.`,
+    it`Se il vettore di stato descrive interamente il sistema e la sua evoluzione è sempre lineare, una misura su una sovrapposizione di autostati con esiti diversi pone un problema per l’unicità dell’esito.`,
+    it`Nella teoria di de Broglie e Bohm una descrizione completa del sistema richiede, oltre alla funzione d’onda, le posizioni delle particelle. Si attenua quindi il primo riquadro.`,
+    it`Nelle teorie del collasso spontaneo, le localizzazioni casuali interrompono l’evoluzione lineare di Schrödinger. Il secondo riquadro indica l’ipotesi che si modifica.`,
+    it`Nell’interpretazione di Everett l’unicità dell’esito vale per l’osservatore in ciascun ramo. Lo stato complessivo contiene termini associati a registrazioni diverse.`,
   ];
   function show(k, t) {
     blocks.forEach((block, i) => {
@@ -44,7 +46,9 @@ const WEIGHTS = [0.36, 0.64];
 export const branches = count =>
   Array.from({ length: count }).reduce(list => list.flatMap(w => WEIGHTS.map(p => w * p)), [1]);
 export function tree() {
-  const scene = new Scene(it`Le alternative che si formano con due misure successive, e il loro peso`);
+  const scene = new Scene(
+    it`Pesi dei rami dopo la misura di due qubit preparati indipendentemente nello stesso stato`,
+  );
   scene.board([460, 280]);
   const levels = [
     [[40, 140]],
@@ -65,9 +69,9 @@ export function tree() {
   );
   scene.plate([40, 140, 108], [-20, -40], it`Prima della misura`);
   const steps = [
-    it`Un qubit ha ampiezze 3/5 e 4/5. Prima della misura l’osservatore si trova in un solo stato, qui rappresentato dalla colonna di peso 1.`,
-    it`Trattando la misura come un’interazione ordinaria si ottengono due termini, in ciascuno dei quali l’osservatore ha registrato un esito. I pesi sono i quadrati delle ampiezze.`,
-    it`La misura di un secondo qubit preparato allo stesso modo divide di nuovo ogni termine. I termini non interferiscono più fra loro, e i pesi continuano a sommare a 1.`,
+    it`Prima della misura, al solo stato iniziale dell’osservatore corrisponde la colonna di peso 1. Le ampiezze dei due esiti per il primo qubit sono 3/5 e 4/5.`,
+    it`Dopo la prima misura ciascun ramo contiene una diversa registrazione dell’esito. I quadrati delle ampiezze, 9/25 e 16/25, danno i pesi del 36% e del 64%.`,
+    it`La seconda misura divide ciascun ramo nelle stesse proporzioni. I due rami con esiti diversi hanno entrambi peso 0,36 × 0,64, circa il 23% del totale.`,
   ];
   function show(k, t) {
     wires.forEach((list, i) =>
@@ -147,9 +151,9 @@ export function guided() {
   );
   starts.first(2 * STARTS.length);
   const steps = [
-    it`Ogni particella parte da un punto preciso di una delle due fenditure. La posizione iniziale è ignota, e le possibili posizioni sono distribuite secondo la regola di Born.`,
-    it`La velocità in ogni punto è determinata dall’onda, che ha attraversato entrambe le fenditure. Le traiettorie si addensano nelle direzioni delle frange chiare.`,
-    it`Le traiettorie delle due fenditure non attraversano mai l’asse centrale: dalla posizione dell’arrivo si risale alla fenditura. Le previsioni sull’insieme degli arrivi sono quelle della teoria ordinaria.`,
+    it`I punti presso le fenditure rappresentano possibili posizioni iniziali, distribuite secondo la regola di Born. Nella teoria di de Broglie e Bohm ogni particella ha una posizione determinata.`,
+    it`La particella attraversa una sola fenditura, mentre l’onda che ne determina la velocità passa per entrambe. In corrispondenza delle frange chiare le traiettorie si addensano.`,
+    it`Nella figura, simmetrica rispetto all’asse tratteggiato, le traiettorie rimangono dalla parte della fenditura di provenienza. La distribuzione degli arrivi segue la regola di Born.`,
   ];
   function show(k, t) {
     for (const path of paths) path.reveal(arrived(1, k, t)).fade(k ? 1 : 0);

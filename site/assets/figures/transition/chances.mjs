@@ -20,15 +20,15 @@ export function shares(n) {
 }
 export function halves() {
   const scene = new Scene(
-    it`La probabilità di ogni ripartizione delle molecole fra le due metà di un recipiente`,
+    it`Distribuzione di probabilità della frazione di molecole nella metà sinistra di un recipiente, per 10 e per 100 molecole`,
   );
   const names = Array.from({ length: 11 }, (_, i) => `${10 * i}%`);
   const { set } = row(scene, names, { gap: 46, side: 28, tall: 170, size: 14 });
   const [few, many] = [shares(10), shares(100)];
   const near = many.slice(4, 7).reduce((a, b) => a + b, 0);
   const steps = [
-    it`Sulla base è indicata la parte di molecole che si trova a sinistra. Con dieci molecole la ripartizione in parti uguali si realizza in ${whole(ways(10, 5))} modi su ${whole(1024)}, quella con tutte a sinistra in uno solo.`,
-    it`Con cento molecole la probabilità si concentra: la parte a sinistra è compresa fra il 35% e il 65% nel ${percent(near, 1)} dei casi. Per un grammo di gas ogni scarto osservabile dalla metà è praticamente impossibile.`,
+    it`Con dieci molecole, ${whole(ways(10, 5))} delle ${whole(1024)} configurazioni equiprobabili ne collocano cinque a sinistra. Una sola configurazione le colloca tutte a sinistra.`,
+    it`Con cento molecole le tre colonne del 40%, 50% e 60% comprendono i casi in cui a sinistra si trovano da 35 a 64 molecole. La loro probabilità complessiva è circa il ${percent(near, 1)}.`,
   ];
   function show(k, t) {
     names.forEach((_, i) => {
@@ -56,7 +56,7 @@ export function urn() {
 }
 export function forgetting() {
   const scene = new Scene(
-    it`Il numero di palline a sinistra in un modello di mescolamento, e lo stesso percorso a ritroso`,
+    it`Numero di palline nell’urna di sinistra durante le estrazioni e durante la loro ripetizione in ordine inverso`,
   );
   const { at, marks, title } = wall(scene, { to: 2 * MOVES, top: BALLS, wide: 430, tall: 160 });
   const counts = urn();
@@ -71,10 +71,10 @@ export function forgetting() {
   scene.room(at(0, BALLS + 12));
   const half = counts.findIndex(count => count <= BALLS / 2);
   const steps = [
-    it`Quaranta palline numerate si trovano a sinistra. A ogni passo se ne estrae una a caso, che cambia lato.`,
-    it`Il numero di quelle a sinistra scende verso la metà, raggiunta dopo ${number(half, 0)} estrazioni.`,
-    it`In seguito oscilla intorno alla metà. Nessuna regola vieta il ritorno alla condizione iniziale: è soltanto improbabile, una volta ogni 2⁴⁰ passi circa.`,
-    it`Ripetendo le stesse mosse nell’ordine opposto si torna all’inizio. Il percorso a ritroso è altrettanto lecito, e richiede una sequenza di estrazioni particolarissima.`,
+    it`Inizialmente l’urna di sinistra contiene tutte le 40 palline. A ogni estrazione si sceglie a caso un numero da 1 a 40 e si trasferisce la pallina corrispondente nell’altra urna.`,
+    it`In questa sequenza, dopo ${number(half, 0)} estrazioni le due urne contengono per la prima volta lo stesso numero di palline, 20 ciascuna.`,
+    it`Il numero di palline a sinistra oscilla intorno a 20. Il tempo medio di ritorno alla configurazione con tutte le palline a sinistra è di 2⁴⁰ estrazioni.`,
+    it`Ripercorrendo in ordine inverso la sequenza dei numeri estratti, ogni pallina torna nell’urna da cui proveniva. Il tratto rosso riproduce così a ritroso tutte le variazioni del tratto blu.`,
   ];
   const stops = [0, half, MOVES, 2 * MOVES];
   function show(k, t) {

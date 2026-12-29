@@ -8,7 +8,7 @@
   <meta name="author" content="Marzio De Corato, Danilo Bruschi">
   <meta name="theme-color" content="#090b0d">
   <meta name="color-scheme" content="dark light">
-  <meta name="description" content="A laboratory of quantum computing and post-quantum cryptography in the browser: lessons, circuits followed gate by gate, experiments.">
+  <meta name="description" content="Lessons on quantum computing and post-quantum cryptography with a browser laboratory for simulating circuits and experiments.">
   <title>Ars Computandi Quantica · Quantum and post-quantum computing</title>
   <link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
   <link rel="alternate" hreflang="it" href="../">
@@ -66,7 +66,7 @@
         <h1>Ars <em>Computandi Quantica</em></h1>
         <p class="ask">Foundations of quantum computing and interactive laboratory</p>
       </div>
-      <p class="lead">An online book on quantum computing, which presents its foundations, its history and its relation to the classical theory of computation, joined to a laboratory that runs every circuit one gate at a time and shows its amplitudes, interference and entanglement. No knowledge of physics or of linear algebra is required: readers who already have it can begin from module 1. The calculations take place in the browser, without registration or installation.</p>
+      <p class="lead">The book introduces quantum computing through classical models of computation and the physical phenomena that led to quantum theory. The sections on algebra and mechanics develop the mathematics and physics used from Module 1 onwards. In the laboratory that accompanies the lessons, you can run a circuit one gate at a time to see how the amplitudes and the correlations between qubits change. Simulations run in your browser without installation or registration.</p>
     </div>
     <h2 class="part" id="scelta">Premises</h2>
     <ol class="choices">
@@ -76,7 +76,7 @@
           <p class="eyebrow">Module 0</p>
           <h3><a href="lab.html?module=0">The classical foundations</a></h3>
           <p class="use">Machines, languages, complexity, information.</p>
-          <p>The classical theory of computation, from which the quantum one moves: the Turing machine and its limits, circuits and the cost of irreversibility, complexity classes, entropy and secrecy.</p>
+          <p>The Turing model characterises the class of decidable problems. For each algorithm that solves such a problem we can estimate the time and space it requires as a function of input length. The module also examines the physical cost of erasing a bit and Shannon’s measure of information.</p>
         </div>
         <figure data-program="qubit a;&#10;qubit b;&#10;qubit r;&#10;bit[2] c;&#10;x a;&#10;x b;&#10;ccx a, b, r;&#10;cx a, b;&#10;c[1] = measure r;&#10;c[0] = measure b;"></figure>
       </li>
@@ -86,9 +86,9 @@
           <p class="eyebrow">Origins</p>
           <h3><a href="lab.html?module=fisica">From classical mechanics to quantum mechanics</a></h3>
           <p class="use">State, field, probability, quanta, interpretations.</p>
-          <p>How classical physics arrived at quantum physics, from 1687 to 1985: the problems, the experiments and the hypotheses of every passage, and the epistemological questions that it raised, some of which remain open.</p>
+          <p>Planck introduced energy elements in his study of radiation in thermal equilibrium. Contemporary sources trace the debate over the nature of light and the competing interpretations of quantum theory.</p>
         </div>
-        <figure id="spectrum"></figure>
+        <figure id="spectrum" aria-label="As frequency increases, Planck’s spectrum rises to a peak and then falls, while the classical curve continues to rise."></figure>
       </li>
     </ol>
     <h2 class="part">Theory</h2>
@@ -99,9 +99,9 @@
           <p class="eyebrow">Algebra</p>
           <h3><a href="lab.html?module=algebra">The algebra of quantum theory</a></h3>
           <p class="use">Complex numbers, operators, tensor product, groups.</p>
-          <p>The mathematics of the book, with the proofs and the history of the ideas: complex numbers, vector spaces, Fourier analysis, the spectral theorem, the tensor product, density matrices, groups and linear algebra on bits.</p>
+          <p>In a complex vector space, the spectral theorem relates the possible outcomes of a measurement to the eigenvalues of an operator. For a system with two parts, the Schmidt decomposition tells us when a pure state of the whole system can be written as a product of two states.</p>
         </div>
-        <figure id="ellipse"></figure>
+        <figure id="ellipse" aria-label="The transformation maps the unit circle to an ellipse. The two vectors along the eigendirections have lengths 1.4 and 0.5."></figure>
       </li>
       <li>
         <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="../assets/images/symbols.svg#atomo"/></svg></span>
@@ -109,9 +109,9 @@
           <p class="eyebrow">Mechanics</p>
           <h3><a href="lab.html?module=meccanica">From waves to energy levels</a></h3>
           <p class="use">Schrödinger’s equation, barriers, levels, spin.</p>
-          <p>From classical waves to the postulates of quantum mechanics. The course covers the Hamiltonian, Schrödinger’s equation, uncertainty, tunnelling, the oscillator and spin, leading to the two-state systems that realise a qubit.</p>
+          <p>Boundary conditions select the modes of a vibrating string and, in the Schrödinger equation for a potential well, determine the energies of the bound states. The two components of an electron’s spin state provide a first physical example of a qubit.</p>
         </div>
-        <figure id="well"></figure>
+        <figure id="well" aria-label="In the infinite well, the wave functions of the three lowest energy levels have zero, one and two interior nodes, respectively."></figure>
       </li>
     </ol>
     <h2 class="part">Quantum computing</h2>
@@ -122,7 +122,7 @@
           <p class="eyebrow">Module 1</p>
           <h3><a href="lab.html?module=1">From phenomena to the qubit</a></h3>
           <p class="use">Waves, paths and environment.</p>
-          <p>The interference between two paths, the definition of qubit, the effect of the environment on superpositions and the devices with which a qubit is realised.</p>
+          <p>When the paths of an interferometer meet again, the detection probabilities depend on the relative phase of the amplitudes. If the environment retains information about the path taken, the interference fringes lose contrast.</p>
         </div>
         <figure data-program="qubit q;&#10;bit c;&#10;h q;&#10;p(pi) q;&#10;h q;&#10;c = measure q;"></figure>
       </li>
@@ -132,7 +132,7 @@
           <p class="eyebrow">Module 2</p>
           <h3><a href="lab.html?module=2">The mathematical tools</a></h3>
           <p class="use">Vectors, matrices, tensor product.</p>
-          <p>The tools of linear algebra necessary for the rest of the course, each verified with a program: vectors, unitary matrices, eigenvalues, observables and the tensor product.</p>
+          <p>The ordered product of the gate matrices determines the final amplitudes. We can compare the resulting probabilities with the frequencies observed in repeated simulated measurements, including measurements on multi-qubit registers.</p>
         </div>
         <figure data-program="qubit q;&#10;h q;&#10;z q;&#10;h q;"></figure>
       </li>
@@ -142,7 +142,7 @@
           <p class="eyebrow">Module 3</p>
           <h3><a href="lab.html?module=3">From the qubit to the program</a></h3>
           <p class="use">Circuits, reversibility, Deutsch–Jozsa.</p>
-          <p>The reading and writing of a circuit, the reversibility required of every quantum computation and the first problem solved with a single query.</p>
+          <p>A network of reversible gates can evaluate a function on a superposition of inputs. In the Deutsch and Deutsch–Jozsa algorithms, a single query distinguishes constant functions from balanced ones under the promise that the function belongs to one of these two classes.</p>
         </div>
         <figure data-program="qubit a;&#10;qubit b;&#10;bit[2] c;&#10;h a;&#10;cx a, b;&#10;c[1] = measure a;&#10;c[0] = measure b;"></figure>
       </li>
@@ -152,7 +152,7 @@
           <p class="eyebrow">Module 4</p>
           <h3><a href="lab.html?module=4">Information hidden in a function</a></h3>
           <p class="use">Bernstein–Vazirani and Simon.</p>
-          <p>The notion of oracle and two problems in which a function depends on an unknown string: the first requires a single query, the second a system of equations.</p>
+          <p>In the Bernstein–Vazirani and Simon problems, we compare classical and quantum algorithms by counting queries to the same oracle. The gap grows at different rates with the input length in the two problems.</p>
         </div>
         <figure data-program="qubit[3] a;&#10;qubit b;&#10;bit[3] c;&#10;x b;&#10;h a;&#10;h b;&#10;cx a[2], b;&#10;cx a[0], b;&#10;h a;&#10;c = measure a;"></figure>
       </li>
@@ -172,7 +172,7 @@
           <p class="eyebrow">Module 6</p>
           <h3><a href="lab.html?module=6">Quantum search</a></h3>
           <p class="use">Search and amplitude amplification.</p>
-          <p>A search that employs a number of queries proportional to the square root of the possibilities, its geometric interpretation, the proof that the advantage is the greatest possible and the extension to any algorithm.</p>
+          <p>Each iteration of Grover’s algorithm rotates the state vector in a plane. The angle of rotation determines how many iterations to perform before measuring the register. The same geometry applies to amplifying the success probability of other algorithms.</p>
         </div>
         <figure data-program="qubit[2] q;&#10;bit[2] c;&#10;h q;&#10;cz q[1], q[0];&#10;h q;&#10;x q;&#10;cz q[1], q[0];&#10;x q;&#10;h q;&#10;c = measure q;"></figure>
       </li>
@@ -182,7 +182,7 @@
           <p class="eyebrow">Module 7</p>
           <h3><a href="lab.html?module=7">Communicating and protecting</a></h3>
           <p class="use">BB84, superdense coding, teleportation, codes.</p>
-          <p>The distribution of keys and the impossibility of copying, dense coding and teleportation, the codes that protect quantum information from errors.</p>
+          <p>In quantum teleportation, the recipient uses two bits from the sender to choose a correction for the receiving qubit. In a quantum code, a syndrome measurement supplies the information needed to correct errors without revealing the encoded state.</p>
         </div>
         <figure data-program="qubit[3] q;&#10;bit[2] c;&#10;x q[1];&#10;qubit[2] a;&#10;cx q[2], a[1];&#10;cx q[1], a[1];&#10;cx q[1], a[0];&#10;cx q[0], a[0];&#10;c = measure a;"></figure>
       </li>
@@ -192,43 +192,43 @@
           <p class="eyebrow">Module 8</p>
           <h3><a href="lab.html?module=8">Resisting a quantum computer</a></h3>
           <p class="use">Exposed ciphers, lattices, equations with errors.</p>
-          <p>The effects of quantum algorithms on the ciphers in use, the problems on lattices, on which the new standards are founded, and a concluding assessment of the Church–Turing thesis.</p>
+          <p>The transition to post-quantum standards calls for a distinction between key establishment and digital signatures. The module introduces lattice-based constructions and revisits the Church–Turing thesis in the light of the comparison between classical simulation and quantum computation.</p>
         </div>
-        <figure id="lattice"></figure>
+        <figure id="lattice" aria-label="Two basis vectors define a lattice in the plane. A line segment joins the highlighted point to a lattice point."></figure>
       </li>
     </ol>
-    <p class="note samples">Modules 0 to 7 are accompanied by one of their circuits, in which time runs from left to right and each line is a qubit; module 8 by a lattice. The three introductory parts are accompanied by the spectrum of a black body, by an ellipse with its eigenvectors and by a well with its first three levels.</p>
+    <p class="note samples">In the circuits for Modules 0 to 7, each horizontal line represents a qubit. Gates act from left to right. The arrows below the measurement symbols point to the bits that store the outcomes.</p>
     <div class="pair">
       <section class="machine-path">
         <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="../assets/images/symbols.svg#circuito"/></svg></span>
         <div>
           <h2><a href="lab.html?module=3&amp;section=guida">Writing a circuit</a></h2>
-          <p>The language is OpenQASM 3. The guide lists the gates and inserts them in the program; the drawing follows the text as you write.</p>
+          <p>Use the gate table in the guide to insert the corresponding OpenQASM 3 instruction into the editor. The circuit diagram updates as you edit the program.</p>
         </div>
       </section>
       <section class="machine-path">
         <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="../assets/images/symbols.svg#fenditure"/></svg></span>
         <div>
           <h2><a href="lab.html?module=1&amp;experiment=fenditure">Experiments</a></h2>
-          <p>Two slits with a detector, an electron against a barrier, a spin in resonance, the eigenvectors of a matrix, BB84 with an eavesdropper, a lattice and others.</p>
+          <p>In the electron transmission experiment, you can vary the thickness of the potential barrier and see how the transmission probability changes. In the spin experiment, you can observe the response as the frequency of the field approaches resonance.</p>
         </div>
       </section>
       <section class="machine-path">
         <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="../assets/images/symbols.svg#glossario"/></svg></span>
         <div>
           <h2><a href="glossary.html">Glossary and indexes</a></h2>
-          <p>141 entries, each with a figure or a circuit, the analytical index and the index of names, with references to the lessons.</p>
+          <p>The glossary contains 141 entries, each with a diagram or circuit and links to the relevant sections. The subject and name indexes list the lessons in which a term or a person’s name appears.</p>
         </div>
       </section>
       <section class="machine-path">
         <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="../assets/images/symbols.svg#biblioteca"/></svg></span>
         <div>
           <h2><a href="bibliography.html">Annotated bibliography</a></h2>
-          <p>77 works to read beside the lessons, from the primary sources to the historical studies, with the reason for reading them.</p>
+          <p>The bibliography lists 77 works to read alongside the lessons. Each note describes the authors’ contribution to the subject and offers guidance on reading the text.</p>
         </div>
       </section>
     </div>
-    <p class="note">68 lessons in nine modules and three introductory parts. Modules 1 to 7 follow the slides of the course “Quantum and post-quantum computing” of the University of Milan, by Marzio De Corato and Danilo Bruschi.</p>
+    <p class="note">The book comprises 68 lessons in nine modules and three introductory sections. Modules 1 to 7 follow the lecture slides for the course “Quantum e post-quantum computing” taught by Marzio De Corato and Danilo Bruschi at the University of Milan.</p>
     <p class="note" role="status" id="offline" hidden></p>
   </main>
   <footer class="signature">

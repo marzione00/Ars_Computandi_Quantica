@@ -13,7 +13,7 @@ const QUERIES = [0, 1, 2, 5];
 
 export function figure() {
   const scene = new Scene(
-    it`Gli otto ingressi della funzione e i valori scoperti con una interrogazione alla volta`,
+    it`Valori della funzione di Simon su otto ingressi nel corso di quattro interrogazioni classiche`,
   );
   scene.board([330, 220]);
   const columns = Array.from({ length: 8 }, (_, x) => {
@@ -28,15 +28,24 @@ export function figure() {
   const name = scene.plate([200, 100, 50], [150, -80], 's = 000 XOR 101 = 101', 'red');
   scene.room([62, 52, 90]);
   const steps = [
-    it`Gli otto ingressi sono ripartiti in quattro coppie, ma chi interroga la funzione ignora quali siano.`,
+    it`A ciascuno dei quattro valori della funzione corrispondono due ingressi. Il procedimento classico cerca una coppia di ingressi distinti che diano la stessa risposta.`,
     ...QUERIES.map((x, i) => {
-      const text = it`Interrogazione ${i + 1}: f(${label(x)}) = ${f(x)}.`;
+      const text = it`Con l’interrogazione numero ${i + 1} si ottiene f(${label(x)}) = ${f(x)}.`;
+      if (!i) return text + it` Un solo valore non consente ancora di confrontare due ingressi.`;
+      if (i === 1)
+        return (
+          text +
+          it` Le prime due risposte sono diverse. Si esclude quindi 001, lo XOR dei primi due ingressi.`
+        );
       if (i < QUERIES.length - 1)
         return (
           text +
-          it` Nessun valore si è ancora ripetuto, e si può soltanto escludere che s sia la differenza fra due degli ingressi esaminati.`
+          it` I tre valori distinti escludono come possibili stringhe s i risultati dello XOR fra due degli ingressi esaminati, ossia 001, 010 e 011.`
         );
-      return text + it` Il valore era già comparso per l’ingresso 000: la collisione rivela la stringa.`;
+      return (
+        text +
+        it` Anche l’ingresso 000 aveva dato 00. Lo XOR dei due ingressi con la stessa risposta determina la stringa s = 101.`
+      );
     }),
   ];
   function show(k, t) {

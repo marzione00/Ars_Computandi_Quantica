@@ -18,7 +18,7 @@ export const MODULES = [
     name: it`Fondamenti`,
     title: it`Teoria classica della computazione`,
     use: it`Macchine, linguaggi, complessità, informazione.`,
-    about: it`Il modello di Turing delimita la classe dei problemi decidibili. Lo studio dei circuiti e della complessità consente di valutare il costo del calcolo, mentre la teoria di Shannon quantifica l’informazione trasmessa.`,
+    about: it`Il modello di Turing delimita la classe dei problemi decidibili. Per ciascun algoritmo che risolve uno di questi problemi si possono stimare il tempo e la memoria necessari in funzione della lunghezza dell’ingresso. Il modulo affronta inoltre il costo fisico della cancellazione di un bit e la misura dell’informazione proposta da Shannon.`,
     pdf: null,
   },
   {
@@ -29,7 +29,7 @@ export const MODULES = [
     name: it`Origini`,
     title: it`Origini della meccanica quantistica`,
     use: it`Stato, campo, probabilità, quanti, interpretazioni.`,
-    about: it`Le controversie sulla natura della luce e sull’equilibrio termico della radiazione chiariscono l’origine dell’ipotesi dei quanti. Le fonti storiche documentano la formazione della teoria e il dibattito sulla sua interpretazione.`,
+    about: it`Nello studio della radiazione in equilibrio termico, Planck introdusse gli elementi di energia. Le fonti dell’epoca documentano il dibattito sulla natura della luce e sulle diverse interpretazioni della teoria quantistica.`,
     pdf: null,
   },
   {
@@ -40,7 +40,7 @@ export const MODULES = [
     name: it`Algebra`,
     title: it`Algebra lineare e teoria dei gruppi`,
     use: it`Numeri complessi, operatori, prodotto tensoriale, gruppi.`,
-    about: it`Gli spazi vettoriali complessi forniscono il linguaggio per descrivere gli stati quantistici. Le dimostrazioni del teorema spettrale e della decomposizione di Schmidt ne illustrano le applicazioni alle misure e ai sistemi composti.`,
+    about: it`Negli spazi vettoriali complessi il teorema spettrale lega i possibili esiti di una misura agli autovalori di un operatore. Per un sistema composto da due parti, la decomposizione di Schmidt stabilisce quando lo stato puro del sistema si possa scrivere come prodotto di due stati.`,
     pdf: null,
   },
   {
@@ -51,7 +51,7 @@ export const MODULES = [
     name: it`Meccanica`,
     title: it`Dinamica e quantizzazione dei sistemi fisici`,
     use: it`Equazione di Schrödinger, barriere, livelli, spin.`,
-    about: it`Il confronto fra le onde classiche e le soluzioni dell’equazione di Schrödinger chiarisce l’origine dei livelli discreti di energia. Lo studio dello spin introduce il modello fisico di un qubit.`,
+    about: it`Le condizioni al contorno selezionano i modi di vibrazione di una corda e, nell’equazione di Schrödinger per una buca di potenziale, determinano i livelli di energia degli stati legati. Le due componenti dello stato di spin di un elettrone forniscono un primo esempio fisico di qubit.`,
     pdf: null,
   },
   {
@@ -61,7 +61,7 @@ export const MODULES = [
     name: it`Fenomeni`,
     title: it`Il qubit e i fenomeni di interferenza`,
     use: it`Onde, cammini e ambiente.`,
-    about: it`In un interferometro a due cammini la probabilità di ciascun esito dipende dalla fase relativa delle ampiezze. Il modello permette di studiare gli effetti dell’interazione di un qubit con l’ambiente.`,
+    about: it`Quando i due cammini di un interferometro si ricongiungono, le probabilità di rivelazione dipendono dalla fase relativa delle ampiezze. Se l’ambiente conserva informazioni sul cammino percorso, il contrasto delle frange si attenua.`,
     pdf: PDF + 'M01_fondamenti-fisici-e-simulazione.pdf',
   },
   {
@@ -71,7 +71,7 @@ export const MODULES = [
     name: it`Matematica`,
     title: it`Stati, operatori e misure`,
     use: it`Vettori, matrici, prodotto tensoriale.`,
-    about: it`La rappresentazione matriciale delle porte permette di calcolare le probabilità di misura e di confrontarle con i risultati simulati. Il prodotto tensoriale estende la descrizione ai sistemi di più qubit.`,
+    about: it`Moltiplicando le matrici delle porte nell’ordine prescritto dal circuito si ricavano le ampiezze finali. Le probabilità che se ne deducono si possono confrontare con le frequenze osservate in una serie di misure simulate, anche su registri di più qubit.`,
     pdf: PDF + 'M02_fondamenti-matematici.pdf',
   },
   {
@@ -81,7 +81,7 @@ export const MODULES = [
     name: it`Circuiti`,
     title: it`Circuiti quantistici e calcolo reversibile`,
     use: it`Circuiti, reversibilità, Deutsch–Jozsa.`,
-    about: it`Per valutare una funzione su una sovrapposizione di ingressi occorre realizzarla con porte reversibili. Gli algoritmi di Deutsch e di Deutsch–Jozsa mostrano come ricavarne una proprietà con una sola interrogazione.`,
+    about: it`Una rete di porte reversibili può valutare una funzione su una sovrapposizione di ingressi. Negli algoritmi di Deutsch e di Deutsch–Jozsa una sola interrogazione basta a distinguere, fra le funzioni ammesse, quelle costanti da quelle bilanciate.`,
     pdf: PDF + 'M03_circuiti-quantistici-deutsch-jozsa.pdf',
   },
   {
@@ -91,7 +91,7 @@ export const MODULES = [
     name: it`Stringhe nascoste`,
     title: it`Complessità degli algoritmi a oracolo`,
     use: it`Bernstein–Vazirani e Simon.`,
-    about: it`Il numero di interrogazioni a un oracolo fornisce un criterio per confrontare algoritmi classici e quantistici. I problemi di Bernstein e Vazirani e di Simon illustrano due forme di vantaggio quantistico.`,
+    about: it`Nei problemi di Bernstein e Vazirani e di Simon il confronto fra algoritmi classici e quantistici si fonda sul numero di interrogazioni rivolte allo stesso oracolo. Nei due casi il divario cresce in modo diverso con la lunghezza dell’ingresso.`,
     pdf: PDF + 'M04_algoritmi-bernstein-vazirani-simon.pdf',
   },
   {
@@ -111,7 +111,7 @@ export const MODULES = [
     name: 'Grover',
     title: it`La ricerca quantistica`,
     use: it`Ricerca e amplificazione di ampiezza.`,
-    about: it`L’interpretazione geometrica dell’algoritmo di Grover permette di determinare il numero di iterazioni che massimizza la probabilità di successo e di estendere il procedimento ad altri algoritmi.`,
+    about: it`Ogni iterazione dell’algoritmo di Grover ruota il vettore di stato in un piano. L’angolo di rotazione determina dopo quante iterazioni convenga misurare il registro. La stessa costruzione geometrica si applica all’amplificazione della probabilità di successo di altri algoritmi.`,
     pdf: PDF + 'M06_grover-amplificazione-ampiezza.pdf',
   },
   {
@@ -121,7 +121,7 @@ export const MODULES = [
     name: it`Protocolli`,
     title: it`Comunicazione quantistica e correzione degli errori`,
     use: it`BB84, codifica superdensa, teletrasporto, codici.`,
-    about: it`I protocolli di comunicazione mostrano il ruolo delle misure e dell’entanglement nella trasmissione dell’informazione. I codici quantistici permettono di rilevare e correggere errori senza misurare direttamente lo stato protetto.`,
+    about: it`Nel teletrasporto quantistico il destinatario sceglie la correzione da applicare al proprio qubit in base a due bit ricevuti dal mittente. Nei codici quantistici la misura della sindrome fornisce l’informazione necessaria per la correzione senza rivelare lo stato protetto.`,
     pdf: PDF + 'M07_protocolli-qkd-codifica-errori.pdf',
   },
   {
@@ -131,7 +131,7 @@ export const MODULES = [
     name: 'Post-quantum',
     title: it`Crittografia post-quantistica`,
     use: it`Cifrari esposti, reticoli, equazioni con errori.`,
-    about: it`La transizione agli standard post-quantistici richiede di distinguere gli impieghi dei diversi sistemi crittografici. Il modulo introduce le costruzioni basate sui reticoli e riprende la discussione sulla tesi di Church–Turing.`,
+    about: it`La transizione agli standard post-quantistici richiede di distinguere lo scambio delle chiavi dalla firma digitale. Il modulo introduce le costruzioni basate sui reticoli e riprende la tesi di Church–Turing alla luce del confronto fra simulazione classica e calcolo quantistico.`,
     pdf: null,
   },
 ];

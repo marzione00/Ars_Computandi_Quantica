@@ -12,7 +12,7 @@ const SLOPE = Math.atan2(4, 3);
 const between = (list, k, t) => mix(list[Math.max(0, k - 1)], list[k], t);
 
 export function product() {
-  const scene = new Scene(it`Il bra di uno stato moltiplicato per il suo ket, componente per componente`);
+  const scene = new Scene(it`Calcolo del prodotto scalare ⟨ψ|ψ⟩ a partire dalle due ampiezze complesse`);
   scene.board([520, 200]);
   const cell = (x, y, text, colour) => {
     const box = scene.box([x, y, 0], [74, 52, 12], colour);
@@ -26,10 +26,10 @@ export function product() {
   scene.engrave([100, 150, 0], '⟨ψ|', { size: 24, name: 'amber' });
   scene.engrave([261, 176, 0], '|ψ⟩', { size: 24 });
   const steps = [
-    it`Il ket è la colonna delle ampiezze, qui 3/5 e 4i/5.`,
-    it`Il bra è la riga delle ampiezze coniugate: il segno della parte immaginaria si inverte.`,
-    it`Ogni elemento della riga si moltiplica per quello corrispondente della colonna: 9/25 e, poiché −4i per 4i è 16, 16/25.`,
-    it`La somma dei due prodotti è 1. Per qualunque stato il prodotto ⟨ψ|ψ⟩ è la somma delle probabilità.`,
+    it`Nella base scelta le ampiezze 3/5 e 4i/5 formano la colonna che rappresenta il ket |ψ⟩.`,
+    it`Per ottenere il bra ⟨ψ| si traspone la colonna e si coniuga ciascuna ampiezza. Il coefficiente reale 3/5 rimane invariato, mentre 4i/5 diventa −4i/5.`,
+    it`Moltiplicando ciascuna ampiezza per la sua complessa coniugata si ottengono 9/25 e 16/25. Nel secondo prodotto il fattore (−i)i vale 1.`,
+    it`La somma 9/25 + 16/25 = 1 esprime la normalizzazione di |ψ⟩. I due addendi sono le probabilità dei possibili esiti di una misura nella base scelta.`,
   ];
   function show(k, t) {
     const seen = moment => (k > moment ? 1 : k === moment ? t : 0);
@@ -44,7 +44,7 @@ export function product() {
 /** The probabilities of the two outcomes of a state at an angle, in a basis turned by another angle. */
 export const inBasis = (angle, basis) => [Math.cos(angle - basis) ** 2, Math.sin(angle - basis) ** 2];
 export function bases() {
-  const scene = new Scene(it`Lo stesso stato proiettato sugli assi di due basi`);
+  const scene = new Scene(it`Proiezioni dello stesso vettore di stato nelle basi di calcolo e di Hadamard`);
   scene.board([540, 260]);
   const { at, arrow } = dial(scene, [135, 140], 98);
   const turned = [0, TURN / 8];
@@ -66,8 +66,8 @@ export function bases() {
   ];
   const told = turned.map(basis => inBasis(SLOPE, basis).map(p => percent(p, 0)));
   const steps = [
-    it`Lo stato ha ampiezze 3/5 e 4/5. Nella base di |0⟩ e |1⟩ le sue proiezioni danno le probabilità ${told[0][0]} e ${told[0][1]}.`,
-    it`Nella base di |+⟩ e |−⟩ la stessa freccia dà ${told[1][0]} e ${told[1][1]}. Lo stato è lo stesso, e cambia soltanto la base nella quale viene misurato.`,
+    it`Nella base di calcolo il vettore ha componenti 3/5 e 4/5. I quadrati dei loro moduli danno le probabilità di leggere 0 e 1, rispettivamente ${told[0][0]} e ${told[0][1]}.`,
+    it`Proiettando lo stesso vettore sugli assi della base di Hadamard si ottengono probabilità del ${told[1][0]} per |+⟩ e del ${told[1][1]} per |−⟩.`,
   ];
   function show(k, t) {
     axes.forEach((pair, b) => pair.forEach(axis => axis.fade(b === k ? 1 : 0.15)));
@@ -89,7 +89,7 @@ export function bases() {
 export const told = angle => (1 + Math.sqrt(1 - Math.cos(angle) ** 2)) / 2;
 export function overlap() {
   const scene = new Scene(
-    it`Due stati nel piano delle ampiezze, il loro prodotto scalare e la possibilità di distinguerli`,
+    it`Prodotto scalare di due stati equiprobabili e probabilità massima di distinguerli con una misura`,
   );
   scene.board([500, 250]);
   const { at, arrow } = dial(scene, [130, 135], 94);
@@ -98,13 +98,13 @@ export function overlap() {
   const shadow = scene.wire([at(0), at(0)], 'track dashed');
   const values = [
     gauge(scene, [300, 85], it`prodotto`, { side: 42 }),
-    gauge(scene, [400, 85], it`riconoscerli`, { side: 42 }),
+    gauge(scene, [400, 85], it`successo`, { side: 42 }),
   ];
   const angles = [TURN / 4, TURN / 8, TURN / 36];
   const steps = [
-    it`I due stati sono perpendicolari: il prodotto scalare è 0, e una misura li distingue con certezza.`,
-    it`Con un angolo di 45° il prodotto è ${number(Math.cos(TURN / 8), 3)}, e la migliore misura riconosce lo stato preparato con probabilità ${percent(told(TURN / 8), 0)}.`,
-    it`Con un angolo di 10° il prodotto è ${number(Math.cos(TURN / 36), 3)}. La probabilità è ${percent(told(TURN / 36), 0)}, vicina a quella di una risposta a caso.`,
+    it`Si prepara con uguale probabilità uno dei due stati. Quando i vettori sono ortogonali, il prodotto scalare si annulla e una misura nella base che formano identifica lo stato con certezza.`,
+    it`Per un angolo di 45° il prodotto scalare vale circa ${number(Math.cos(TURN / 8), 3)}. La misura ottimale identifica lo stato preparato con una probabilità di successo dell’${percent(told(TURN / 8), 0)}.`,
+    it`Quando l’angolo si riduce a 10° il prodotto scalare sale a circa ${number(Math.cos(TURN / 36), 3)} e la probabilità di successo scende al ${percent(told(TURN / 36), 0)}, poco al di sopra del 50% di una scelta casuale.`,
   ];
   function show(k, t) {
     const angle = between(angles, k, t);
@@ -119,9 +119,7 @@ export function overlap() {
 /** The gate X exchanges the two amplitudes: in the plane it reflects an arrow about the bisector. */
 export const exchanged = angle => TURN / 4 - angle;
 export function eigenvectors() {
-  const scene = new Scene(
-    it`Quattro stati nel piano delle ampiezze e le loro immagini attraverso la porta X`,
-  );
+  const scene = new Scene(it`Azione della porta X su quattro vettori nel piano delle ampiezze reali`);
   scene.board([330, 300]);
   const { at, arrow } = dial(scene, [165, 150], 112);
   scene.wire([at(TURN / 8, -1.1), at(TURN / 8, 1.1)], 'axis dashed');
@@ -131,14 +129,14 @@ export function eigenvectors() {
   const state = arrow('blue');
   scene.key(at(-TURN / 8, 1.75), [
     ['blue', it`Stato`],
-    ['amber', it`Immagine attraverso X`],
+    ['amber', it`Immagine tramite X`],
   ]);
   const angles = [0, TURN / 18, TURN / 8, -TURN / 8];
   const steps = [
-    it`La porta X trasforma |0⟩ in |1⟩: l’immagine ha un’altra direzione, e |0⟩ non è un autovettore.`,
-    it`Uno stato a 20° viene portato a 70°. Per quasi tutte le direzioni l’immagine è diversa dallo stato.`,
-    it`Lo stato |+⟩, a 45°, coincide con la propria immagine: è un autovettore, con autovalore +1.`,
-    it`Lo stato |−⟩ viene rovesciato e conserva la propria retta: è un autovettore, con autovalore −1.`,
+    it`La porta X scambia le componenti del vettore. Poiché manda |0⟩ nel vettore ortogonale |1⟩, lo stato |0⟩ non è un autovettore di X.`,
+    it`Scambiare le componenti equivale a riflettere il vettore rispetto alla bisettrice a 45°. Il vettore che formava un angolo di 20° con l’asse orizzontale ne forma ora uno di 70°.`,
+    it`Le componenti di |+⟩, inclinato di 45°, sono uguali. Il loro scambio lascia invariato il vettore, che è quindi un autovettore di X con autovalore +1.`,
+    it`Le componenti di |−⟩ sono opposte. Scambiandole si ottiene il vettore di verso contrario, perciò |−⟩ è un autovettore di X con autovalore −1.`,
   ];
   function show(k, t) {
     const angle = between(angles, k, t);
@@ -153,7 +151,7 @@ const ANGLE = Math.SQRT1_2;
 export const TERMS = { classical: [1, 1, 1, -1], quantum: [ANGLE, ANGLE, ANGLE, ANGLE] };
 export const total = terms => terms.reduce((sum, term) => sum + term, 0);
 export function inequality() {
-  const scene = new Scene(it`I quattro termini della disuguaglianza di Bell e la loro somma`);
+  const scene = new Scene(it`I quattro contributi alla somma di Bell nella formulazione CHSH`);
   const { set } = row(scene, ['AB', 'AB′', 'A′B', '−A′B′', 'S'], { gap: 78, side: 46, tall: 120 });
   scene.above(() =>
     scene.wire(
@@ -165,11 +163,11 @@ export function inequality() {
       'curve red',
     ),
   );
-  scene.plate([382, 47, 80], [40, -40], it`Limite classico, 2`, 'red');
+  scene.plate([382, 47, 80], [40, -40], it`Limite locale, 2`, 'red');
   scene.room([336, 24, 175]);
   const steps = [
-    it`Se le quattro grandezze hanno valori fissati in anticipo, per esempio tutti uguali a 1, i termini sono 1, 1, 1 e −1. La somma S è 2, e nessuna scelta la supera.`,
-    it`Una coppia di Bell dà a ciascun termine il valore ${number(ANGLE, 3)}, con il segno che compare nella somma: S raggiunge ${number(total(TERMS.quantum), 2)} e supera il limite.`,
+    it`Se A, A′, B e B′ valgono tutti 1, i quattro contributi sono 1, 1, 1 e −1. La somma S = 2 raggiunge il massimo consentito da un modello locale a variabili nascoste.`,
+    it`Per la coppia di Bell e le direzioni di misura scelte, tenuto conto del segno meno davanti alla quarta correlazione, ogni termine contribuisce per circa ${number(ANGLE, 3)}. La somma S vale quindi circa ${number(total(TERMS.quantum), 2)}.`,
   ];
   function show(k, t) {
     const lists = [TERMS.classical, TERMS.quantum];
@@ -185,9 +183,7 @@ export function inequality() {
 export const uncertainty = length => entropy((1 + length) / 2);
 export function mixed() {
   const R = 92;
-  const scene = new Scene(
-    it`La freccia di un qubit nella sfera di Bloch, che si accorcia quando il qubit è legato ad altri`,
-  );
+  const scene = new Scene(it`Lunghezza del vettore di Bloch ed entropia di un qubit`);
   scene.ball([0, 0, 0], R * Math.sqrt(3 / 2), 'glass');
   for (const across of ['xy', 'xz', 'yz']) scene.wire(circle([0, 0, 0], R, { across }), 'axis');
   scene.text([0, 0, R * 1.2], '0', 'large');
@@ -201,9 +197,9 @@ export function mixed() {
   ]);
   const lengths = [1, 0.6, 0];
   const steps = [
-    it`Una freccia di lunghezza 1 termina sulla superficie: il qubit possiede uno stato proprio, e la sua entropia è nulla.`,
-    it`Una freccia di lunghezza 0,6 rappresenta uno stato misto. L’entropia è ${number(uncertainty(0.6), 2)} bit.`,
-    it`Al centro la freccia si annulla e ogni misura dà esiti equiprobabili: è la condizione di ciascun qubit di una coppia di Bell, con entropia 1 bit.`,
+    it`Il vettore di lunghezza 1 termina sulla superficie della sfera di Bloch e rappresenta uno stato puro, la cui entropia è nulla.`,
+    it`Al vettore di lunghezza 0,6 corrisponde uno stato misto con autovalori 0,8 e 0,2. Da questi si ricava un’entropia di circa ${number(uncertainty(0.6), 2)} bit.`,
+    it`Al centro della sfera si trova lo stato massimamente misto, di entropia 1 bit. È lo stato di ciascun qubit di una coppia di Bell preso separatamente e dà esiti equiprobabili in ogni base.`,
   ];
   function show(k, t) {
     const length = between(lengths, k, t);

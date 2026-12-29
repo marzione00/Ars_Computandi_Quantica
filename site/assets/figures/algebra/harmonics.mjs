@@ -20,7 +20,9 @@ export const missing = terms => {
 };
 const TERMS = [1, 2, 3, 10];
 export function series() {
-  const scene = new Scene(it`Le somme di 1, 2, 3 e 10 sinusoidi e la funzione costante`);
+  const scene = new Scene(
+    it`Approssimazioni della funzione costante 1 mediante somme di una, due, tre e dieci armoniche dispari`,
+  );
   const { at, points, title } = wall(scene, { to: 1, top: 1.3, wide: 430, tall: 150 });
   scene.room(at(0, 1.4), at(1, 1.4));
   scene.wire([at(0), at(0, 1), at(1, 1), at(1)], 'curve teal');
@@ -33,10 +35,10 @@ export function series() {
   title(it`Posizione fra 0 e L`);
   const told = TERMS.map(terms => percent(missing(terms)));
   const steps = [
-    it`Una sola sinusoide si avvicina alla funzione costante soltanto in media. Il quadrato medio dell’errore è il ${told[0]}.`,
-    it`Con la terza armonica il centro si appiattisce, e l’errore scende al ${told[1]}. Le armoniche pari hanno coefficiente nullo.`,
-    it`Con tre termini l’errore è il ${told[2]}. La somma oscilla intorno al valore corretto.`,
-    it`Con dieci termini è il ${told[3]}. Vicino agli estremi la somma supera ancora 1 di circa il 18%, in una zona più stretta.`,
+    it`Con la sola armonica fondamentale, la media del quadrato dello scarto dalla costante 1 è pari al ${told[0]}.`,
+    it`Poiché i coefficienti delle armoniche pari si annullano, il secondo termine della somma è la terza armonica. L’errore quadratico medio scende al ${told[1]}.`,
+    it`Aggiungendo la quinta armonica si ottiene la somma di tre termini. La curva oscilla intorno a 1 con un errore quadratico medio del ${told[2]}.`,
+    it`Con dieci termini l’errore quadratico medio scende al ${told[3]}. Vicino agli estremi il massimo supera ancora 1 di circa il 18%, ma la regione in cui si osserva questo eccesso si restringe.`,
   ];
   function show(k, t) {
     curves.forEach((curve, i) => curve.fade(i === k ? (k ? t : 1) : i === k - 1 ? 1 - t : 0));
@@ -63,7 +65,9 @@ export function transform(list) {
 }
 const SHIFTS = [0, 1, 2];
 export function shift() {
-  const scene = new Scene(it`Una successione di otto valori che si sposta, e la sua trasformata`);
+  const scene = new Scene(
+    it`Moduli e fasi dei coefficienti di Fourier di una successione di otto valori sottoposta a due traslazioni cicliche`,
+  );
   const [gap, side, deep] = [38, 26, 250];
   scene.board([8 * gap + 24, 104]);
   scene.board([8 * gap + 24, deep - 126], 40, [0, 146]);
@@ -81,9 +85,9 @@ export function shift() {
   scene.room([left(0), 30, 110]);
   const parts = transform(SEQUENCE);
   const steps = [
-    it`La successione è concentrata nei primi tre posti. Nella base delle onde le coordinate con frequenza bassa sono le maggiori.`,
-    it`Spostandola di un posto i moduli restano identici, e ogni fase ruota di un angolo proporzionale alla frequenza.`,
-    it`Un secondo spostamento ruota ancora le fasi della stessa quantità. La misura, che dipende dai moduli, non lo rivela.`,
+    it`Le prime tre colonne azzurre rappresentano i valori 1, 2 e 1 della successione, seguiti da cinque zeri. Le colonne color ambra indicano i moduli dei coefficienti di Fourier.`,
+    it`La traslazione di un posto verso destra lascia invariati i moduli. Per ciascun coefficiente non nullo la fase varia di un angolo proporzionale all’indice della frequenza.`,
+    it`Al secondo spostamento ciascuna lancetta ruota dello stesso angolo del passo precedente. Dai soli moduli dei coefficienti non si può distinguere la successione traslata da quella iniziale.`,
   ];
   function show(k, t) {
     const moved = between(SHIFTS, k, t);
@@ -108,7 +112,9 @@ export function shift() {
 
 const WIDTHS = [1, 0.5, 2];
 export function widths() {
-  const scene = new Scene(it`Una gaussiana e la sua trasformata, con tre larghezze`);
+  const scene = new Scene(
+    it`Larghezze di una distribuzione gaussiana in posizione e della corrispondente distribuzione dei numeri d’onda`,
+  );
   // Two walls on one board: the wave behind, the transform in front.
   const [wide, tall] = [380, 130];
   scene.board([wide + 48, 250]);
@@ -129,9 +135,9 @@ export function widths() {
   const steps = WIDTHS.map((spread, i) => {
     const [a, b] = [number(spread, 1), number(1 / (2 * spread), 2)];
     return [
-      it`Con Δx = ${a} si ha Δk = ${b}. Le due curve sono i quadrati dei moduli, e i segmenti hanno lunghezza doppia della deviazione standard.`,
-      it`Dimezzando la larghezza della forma d’onda, quella della trasformata raddoppia: Δx = ${a} e Δk = ${b}.`,
-      it`Una forma d’onda larga, con Δx = ${a}, richiede un intervallo ristretto di numeri d’onda, Δk = ${b}. Il prodotto è sempre 1/2.`,
+      it`Le deviazioni standard delle due distribuzioni sono Δx = ${a} e Δk = ${b}. Ciascun segmento si estende per una deviazione standard da ogni lato del centro.`,
+      it`Dimezzando la dispersione delle posizioni fino a Δx = ${a}, raddoppia quella dei numeri d’onda, che raggiunge Δk = ${b}.`,
+      it`Alla distribuzione più larga in posizione, con Δx = ${a}, corrisponde la più stretta in numero d’onda, con Δk = ${b}. In tutti e tre i casi il prodotto vale 1/2.`,
     ][i];
   });
   function show(k, t) {
@@ -155,7 +161,9 @@ const [SAMPLES, SLOW] = [10, 1];
 /** The two waves that agree on ten points of an interval of length 1. */
 export const twins = [x => Math.sin(TURN * SLOW * x), x => -Math.sin(TURN * (SAMPLES - SLOW) * x)];
 export function samples() {
-  const scene = new Scene(it`Due onde che coincidono in dieci punti`);
+  const scene = new Scene(
+    it`Due sinusoidi che coincidono negli undici punti di campionamento, estremi compresi`,
+  );
   const { at, points } = wall(scene, { to: 1, top: 1, wide: 440, tall: 62, depth: 110 });
   const lift = list => list.map(([x, y, z]) => [x, y, z + 80]);
   scene.wire(lift([at(0), at(1)]), 'axis');
@@ -167,8 +175,8 @@ export function samples() {
     scene.ball(lift([at(i / SAMPLES, twins[0](i / SAMPLES))])[0], 6, 'teal'),
   );
   const steps = [
-    it`Un programma conosce soltanto i valori nei punti. Una sinusoide che compie un’oscillazione li attraversa tutti.`,
-    it`Anche una sinusoide con nove oscillazioni passa per gli stessi punti. Senza un’ulteriore ipotesi le due sono indistinguibili.`,
+    it`I punti suddividono l’intervallo in dieci parti uguali. La sinusoide azzurra li attraversa tutti nel corso di un’oscillazione completa.`,
+    it`La sinusoide color ambra compie nove oscillazioni e parte con pendenza opposta. Poiché i valori campionati coincidono, per distinguere le due onde occorrono altre informazioni sulle frequenze presenti.`,
   ];
   function show(k, t) {
     slow.reveal(k ? 1 : t || 1);

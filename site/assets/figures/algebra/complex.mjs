@@ -28,9 +28,9 @@ export function product() {
   const length = ONE.length * TWO.length;
   const angle = ONE.angle + TWO.angle;
   const steps = [
-    it`I due fattori hanno moduli 0,9 e 1,2 e fasi 35° e 70°, misurate dall’asse reale in senso antiorario.`,
-    it`La moltiplicazione ruota il secondo fattore di un angolo uguale alla fase del primo, e lo porta a ${number(angle, 0)}°.`,
-    it`La lunghezza viene moltiplicata per 0,9 e diventa ${number(length, 2)}, prodotto dei due moduli.`,
+    it`A partire dal semiasse reale positivo, gli argomenti dei due fattori misurano 35° e 70° in senso antiorario. I moduli sono rispettivamente 0,9 e 1,2.`,
+    it`Per ottenere l’argomento del prodotto si ruota di 35° il secondo vettore. Sommando i due angoli si ottiene ${number(angle, 0)}°.`,
+    it`La rotazione ha conservato la lunghezza 1,2 del secondo vettore. Moltiplicandola per 0,9 si ottiene il modulo del prodotto, pari a ${number(length, 2)}.`,
   ];
   function show(k, t) {
     made.fade(k ? 1 : 0);
@@ -43,7 +43,9 @@ export function product() {
 }
 
 export function shadow() {
-  const scene = new Scene(it`Un numero complesso che ruota e la sua parte reale nel tempo`);
+  const scene = new Scene(
+    it`Proiezione di un vettore in rotazione uniforme sull’asse reale e andamento della parte reale nel tempo`,
+  );
   const [r, cx, cy, wide] = [64, 300, 96, 300];
   scene.board([400, 480]);
   const { at, arrow } = dial(scene, [cx, cy], r);
@@ -61,10 +63,10 @@ export function shadow() {
   scene.plate(place(1, 2), [30, -30], it`Parte reale`, 'amber');
   const ends = [0, 0.25, 1, 2];
   const steps = [
-    it`All’istante iniziale la fase è nulla, e la parte reale è uguale al modulo.`,
-    it`Dopo un quarto di periodo il numero è puramente immaginario, e la parte reale vale zero.`,
-    it`In un periodo la fase compie un giro, e la parte reale descrive un’oscillazione completa.`,
-    it`Il moto si ripete. Una rotazione uniforme e un’oscillazione sono la stessa legge, vista per intero o in proiezione.`,
+    it`All’istante iniziale il vettore è diretto lungo il semiasse reale positivo. La parte reale coincide quindi con il modulo.`,
+    it`Dopo un quarto di periodo il vettore giace sull’asse immaginario. La sua proiezione sull’asse reale si annulla.`,
+    it`Al termine del primo giro la parte reale ha compiuto un’oscillazione completa ed è tornata al valore massimo.`,
+    it`Durante il secondo giro la curva color ambra ripete il profilo del primo. Il periodo dell’oscillazione coincide con il tempo che il vettore impiega a compiere una rotazione completa.`,
   ];
   function show(k, t) {
     const turns = mix(ends[Math.max(0, k - 1)], ends[k], t);
@@ -105,10 +107,10 @@ export function roots() {
   scene.engrave([400, 246, 0], it`somma`, { size: 17, name: 'quiet' });
   const powers = [1, 2, 3, 0];
   const steps = [
-    it`Le otto radici, disposte una di seguito all’altra, formano un ottagono regolare. La spezzata si chiude, e la somma è zero.`,
-    it`I quadrati percorrono due volte le radici quarte: la spezzata è un quadrato descritto due volte, e la somma è ancora zero.`,
-    it`Le terze potenze sono di nuovo le otto radici, in un altro ordine. La spezzata è una stella chiusa.`,
-    it`Con l’esponente 0, oppure 8, tutti gli addendi valgono 1. Le frecce sono allineate, e la somma è 8.`,
+    it`Disponendo in successione i vettori delle otto radici si ottiene un ottagono regolare. L’ultimo vertice coincide con il punto di partenza, quindi la somma è nulla.`,
+    it`Elevando al quadrato le otto radici si ottengono due volte le quattro radici quarte dell’unità. La spezzata percorre due volte il contorno del quadrato e la somma rimane nulla.`,
+    it`L’elevamento al cubo permuta le otto radici. Il nuovo ordine produce una spezzata a stella che si chiude ancora nel punto di partenza.`,
+    it`Per l’esponente 0 gli otto vettori sono tutti uguali a 1 e la somma vale 8. Si avrebbe lo stesso risultato scegliendo come esponente un multiplo di 8.`,
   ];
   // The arrows have a length for each moment, so that the sum is as large as the board allows.
   const scales = [1, 1.6, 2, 0.5];

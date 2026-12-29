@@ -26,7 +26,7 @@ const LEVELS = [-0.15, 0, 0.3];
 /** The furthest point on the right for an energy. */
 const reach = energy => Math.sqrt(1 + Math.sqrt(1 + 4 * energy));
 export function landscape() {
-  const scene = new Scene(it`Un potenziale con due minimi e tre traiettorie nel piano delle fasi`);
+  const scene = new Scene(it`Moto in un potenziale a due minimi e tre orbite nel piano delle fasi`);
   scene.board([440, 330]);
   const across = x => 220 + 112 * x;
   const at = ([x, p]) => [across(x), 215 - 78 * p, 0];
@@ -71,9 +71,9 @@ export function landscape() {
     period(motion([reach(LEVELS[2]), 0], push, 14)),
   ];
   const steps = [
-    it`Con un’energia negativa la particella oscilla intorno al minimo di destra. La sfera ne mostra la posizione, il cubo anche la quantità di moto.`,
-    it`Con la stessa energia esiste un secondo moto, intorno al minimo di sinistra. Nessuna traiettoria collega i due.`,
-    it`Con un’energia superiore al rilievo la particella attraversa entrambe le regioni, e rallenta passando sopra l’origine.`,
+    it`La sfera segue la particella che oscilla intorno al minimo di destra. Nel piano delle fasi le coordinate del cubo ne indicano la posizione e la quantità di moto.`,
+    it`Alla stessa energia, inferiore alla sommità della barriera, la particella può oscillare anche intorno al minimo di sinistra. Le due orbite sono separate dalla regione classicamente inaccessibile.`,
+    it`Quando l’energia supera il valore del potenziale alla sommità della barriera, l’orbita racchiude entrambi i minimi. La particella rallenta in prossimità dell’origine e passa da una buca all’altra.`,
   ];
   function show(k, t) {
     const path = paths[k];
@@ -85,7 +85,9 @@ export function landscape() {
 }
 
 export function turning() {
-  const scene = new Scene(it`Due oscillatori nel piano della variabile complessa`);
+  const scene = new Scene(
+    it`Orbite circolari di due oscillatori armonici di uguale frequenza e diversa ampiezza`,
+  );
   scene.board([400, 360]);
   const { at, arrow } = dial(scene, [190, 180], 78);
   const wide = 1.7;
@@ -101,10 +103,10 @@ export function turning() {
   const drops = [0, 1].map(() => scene.wire([at(0)], 'track dashed'));
   const turns = [0, 0.125, 0.25, 1];
   const steps = [
-    it`I due oscillatori partono da fermi, con spostamenti diversi. L’energia è proporzionale al quadrato del raggio.`,
-    it`Dopo un ottavo di periodo entrambi hanno ruotato di 45° in verso orario. La perpendicolare sull’asse orizzontale dà la posizione.`,
-    it`Dopo un quarto di periodo passano insieme per l’origine, e la quantità di moto è massima in valore assoluto.`,
-    it`Il periodo è lo stesso per le due ampiezze. Tutti i punti del piano ruotano come un disco rigido.`,
+    it`I due oscillatori partono da fermi a distanze diverse dalla posizione di equilibrio. Nelle coordinate scelte l’energia di ciascuno è proporzionale al quadrato del raggio della sua orbita.`,
+    it`In un ottavo di periodo i due vettori ruotano di 45° in senso orario. Le loro proiezioni sull’asse orizzontale danno gli spostamenti dall’equilibrio.`,
+    it`Dopo un quarto di periodo entrambi gli oscillatori attraversano la posizione di equilibrio. I vettori giacciono sull’asse verticale perché la posizione è nulla e il modulo della quantità di moto è massimo.`,
+    it`I due vettori completano un giro nello stesso tempo. Per l’oscillatore armonico il periodo è indipendente dall’ampiezza, perciò l’intero piano delle fasi ruota rigidamente.`,
   ];
   function show(k, t) {
     const angle = -TURN * between(turns, k, t);
@@ -138,7 +140,9 @@ export function carried(time) {
   return BLOB.map(start => motion(start, swing, time, 0.02).at(-1));
 }
 export function region() {
-  const scene = new Scene(it`Un insieme di stati di un pendolo che si deforma conservando l’area`);
+  const scene = new Scene(
+    it`Deformazione a parità di area di una regione del piano delle fasi di un pendolo`,
+  );
   scene.board([480, 300]);
   const at = ([angle, momentum]) => [240 + angle * 66, 150 - momentum * 52, 0];
   scene.wire([at([-3.4, 0]), at([3.4, 0])], 'axis');
@@ -153,7 +157,7 @@ export function region() {
   for (const value of [-0.6, 0.2, 1]) scene.wire(orbit(value), 'track');
   const shape = scene.tile(BLOB.map(at), 'blue');
   scene.plate(at([3.4, 0]), [20, 40], it`Angolo`);
-  scene.plate(at([0, -2.6]), [-50, 34], it`Quantità di moto`);
+  scene.plate(at([0, -2.6]), [-50, 34], it`Momento coniugato`);
   // One position every fifth of a unit of time, found when the figure is made.
   const every = 0.1;
   const paths = BLOB.map(start => motion(start, swing, TIMES.at(-1), 0.02));
@@ -163,10 +167,10 @@ export function region() {
   };
   const told = TIMES.map(time => number(area(frame(time)), 2));
   const steps = [
-    it`L’insieme degli stati possibili ha la forma di un’ellisse, e un’area di ${told[0]}.`,
-    it`Le oscillazioni più ampie sono più lente, e la regione comincia ad allungarsi. L’area è ${told[1]}.`,
-    it`Gli stati interni precedono quelli esterni. L’area è ancora ${told[2]}.`,
-    it`Dopo un tempo maggiore la regione è una striscia ricurva, e la sua area è ${told[3]}.`,
+    it`Ogni punto dell’ellisse rappresenta uno stato iniziale del pendolo, individuato dall’angolo e dal momento coniugato. L’area racchiusa dal contorno è ${told[0]}.`,
+    it`Le oscillazioni di maggiore ampiezza hanno un periodo più lungo. La regione comincia perciò ad allungarsi, conservando un’area di ${told[1]}.`,
+    it`I punti del bordo interno, che descrivono oscillazioni di minore ampiezza, sopravanzano quelli del bordo esterno. L’area racchiusa è ancora ${told[2]}.`,
+    it`L’ellisse iniziale si è allungata fino a formare una fascia ricurva. La sua area è ancora ${told[3]}, come prevede il teorema di Liouville.`,
   ];
   function show(k, t) {
     shape.draw(frame(mix(TIMES[Math.max(0, k - 1)], TIMES[k], t)).map(at));

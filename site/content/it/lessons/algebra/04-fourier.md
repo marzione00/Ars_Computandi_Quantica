@@ -131,7 +131,7 @@ Nell’esperimento si confrontino la corda pizzicata e la funzione costante sceg
 Si campionino a partire dall’origine, con passo $a$, due onde di uguale ampiezza e fase iniziale i cui numeri d’onda differiscano di $2\pi/a$. Poiché la differenza di fase cresce di un giro a ogni passo, le onde assumono gli stessi valori in tutti i punti della griglia.
 
 ```figura nome=campioni
-La sinusoide azzurra compie un’oscillazione nell’intervallo illustrato, quella in ambra ne compie nove e parte con pendenza opposta. Con dieci passi di campionamento per periodo dell’onda più lenta, le due curve coincidono in ogni punto campionato.
+La sinusoide azzurra compie un’oscillazione nell’intervallo illustrato, quella in ambra ne compie nove e parte con pendenza opposta. Dividendo il periodo dell’onda più lenta in dieci intervalli uguali, si ottengono undici punti di campionamento, estremi compresi, nei quali le due curve coincidono.
 ```
 
 Per una funzione a quadrato integrabile il cui spettro sia contenuto fra $-\pi/a$ e $\pi/a$, il **teorema del campionamento** assicura che i campioni sull’intera griglia determinano univocamente il suo rappresentante continuo. In effetti, a meno di un fattore costante e dell’ordine degli indici, i campioni sono i coefficienti di Fourier dello spettro su un intervallo di ampiezza $2\pi/a$. Conosciuti questi coefficienti, si ricostruisce lo spettro e dalla (7) si ricava la funzione. Per sinusoidi pure occorre escludere l’ambiguità fra le due frequenze estreme, che sulla griglia danno gli stessi valori.

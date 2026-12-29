@@ -53,7 +53,7 @@ export const slope = p => Math.asin(Math.sqrt(p));
 export function amplified() {
   const start = slope(0.1);
   const scene = new Scene(
-    it`L’angolo dello stato e la probabilità di successo durante l’amplificazione di ampiezza`,
+    it`Angolo del vettore di stato e probabilità di successo durante l’amplificazione di ampiezza`,
   );
   scene.board([460, 260]);
   const { at, arrow } = dial(scene, [130, 145], 98);
@@ -70,9 +70,9 @@ export function amplified() {
   const degrees = k => number((angle(k) * 360) / TURN, 1) + '°';
   const said = k => percent(Math.sin(angle(k)) ** 2, 1);
   const steps = [
-    it`Un procedimento ha successo con probabilità ${said(0)}: lo stato forma con la direzione degli insuccessi |A⟩ un angolo di ${degrees(0)}.`,
-    it`Un’iterazione triplica l’angolo, ${degrees(1)}, e la probabilità sale a ${said(1)}.`,
-    it`Una seconda lo porta a ${degrees(2)}, quasi sulla direzione dei successi |B⟩: la probabilità è ${said(2)}.`,
+    it`Alla probabilità iniziale di successo del ${said(0)} corrisponde un angolo di ${degrees(0)} fra il vettore di stato e la direzione |A⟩ degli insuccessi.`,
+    it`Dopo la prima iterazione l’angolo è il triplo di quello iniziale e misura ${degrees(1)}. Il quadrato del suo seno dà la nuova probabilità di successo, pari al ${said(1)}.`,
+    it`Alla seconda iterazione l’angolo raggiunge ${degrees(2)}. Il vettore di stato ha appena superato la direzione |B⟩ dei successi e la probabilità di successo è del ${said(2)}.`,
   ];
   function show(k, t) {
     const now = mix(angle(Math.max(0, k - 1)), angle(k), t);
@@ -88,7 +88,7 @@ const SIZES = [4, 6, 8, 10, 12];
 export const queries = n => ({ classical: 2 ** (n / 2), quantum: n });
 export function advantage() {
   const scene = new Scene(
-    it`Le interrogazioni necessarie al problema di Simon, con un procedimento classico e con quello quantistico`,
+    it`Crescita del numero di interrogazioni classiche e quantistiche nel problema di Simon`,
   );
   scene.board([430, 230]);
   const lines = [
@@ -108,9 +108,9 @@ export function advantage() {
   SIZES.forEach((n, i) => scene.engrave([50 + 78 * i, 206, 0], String(n), { size: 18, name: 'quiet' }));
   scene.room([28 + 78 * 4, 24, 190]);
   const steps = [
-    it`Con stringhe di 4 bit i due procedimenti si equivalgono: circa 4 interrogazioni ciascuno, a meno di fattori costanti.`,
-    it`Con 8 bit il procedimento classico ne richiede circa ${queries(8).classical}, quello quantistico circa ${queries(8).quantum}.`,
-    it`Con 12 bit sono circa ${queries(12).classical} e ${queries(12).quantum}: la prima quantità raddoppia ogni due bit, la seconda cresce in proporzione.`,
+    it`Le curve descrivono gli ordini di crescita a meno di fattori costanti. Per n = 4 le due funzioni di confronto, 2^(n/2) e n, valgono entrambe 4.`,
+    it`Per stringhe di 8 bit l’ordinata della curva classica è ${queries(8).classical}, quella della curva quantistica è ${queries(8).quantum}.`,
+    it`A 12 bit le ordinate sono rispettivamente ${queries(12).classical} e ${queries(12).quantum}. A ogni aumento di due bit il valore sulla curva classica raddoppia, mentre quello sulla curva quantistica aumenta di due.`,
   ];
   const seen = [1, 3, 5];
   function show(k, t) {

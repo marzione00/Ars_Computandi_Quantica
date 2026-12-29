@@ -37,7 +37,9 @@ const TRIALS = [
 ];
 
 export function figure() {
-  const scene = new Scene(it`Un interferometro con due divisori, due specchi e due rivelatori`);
+  const scene = new Scene(
+    it`Probabilità di rivelazione alle due uscite di un interferometro al variare della fase relativa e con un cammino chiuso`,
+  );
   scene.board([500, 290]);
   scene.wire([START, PATHS[0][0]]);
   for (const path of PATHS) scene.wire(path);
@@ -63,15 +65,15 @@ export function figure() {
   scene.plate([LEFT, FAR, 22], [-20, -90], it`Divisore`, 'amber');
   scene.plate([438, NEAR + 18, 10], [30, 60], it`Uscita 0`, 'green');
   scene.plate([RIGHT + 18, 19, 40], [90, -70], it`Uscita 1`, 'teal');
-  scene.plate([210, FAR + 16, 8], [-40, 60], it`Ritardo`, 'blue');
+  scene.plate([210, FAR + 16, 8], [-40, 60], it`Sfasamento`, 'blue');
   scene.room([RIGHT, 19, TALL + 30], [438, NEAR, TALL + 30]);
 
   const steps = [
-    it`Il primo divisore ripartisce la particella fra due cammini, il secondo li ricongiunge. Due rivelatori registrano l’uscita.`,
-    it`Con i cammini di uguale lunghezza la particella esce sempre dall’uscita 0: i due contributi all’uscita 1 hanno segno opposto e si elidono.`,
-    it`Un ritardo di 90° su uno dei cammini rende le due uscite equiprobabili.`,
-    it`Con un ritardo di 180° i ruoli si scambiano e la particella esce sempre dall’uscita 1, benché il ritardo non abbia modificato la probabilità di alcun cammino.`,
-    it`Se un cammino viene chiuso, metà delle particelle è assorbita e le altre si dividono in parti uguali. L’uscita 1, prima irraggiungibile a cammini uguali, riceve ora un quarto delle particelle.`,
+    it`Il primo divisore prepara una sovrapposizione dei due cammini. Al secondo divisore le ampiezze si ricombinano e determinano le probabilità di rivelazione alle due uscite.`,
+    it`A parità di cammino ottico, le ampiezze che contribuiscono all’uscita 1 sono opposte e si annullano. Tutte le particelle raggiungono l’uscita 0.`,
+    it`Uno sfasamento di 90° fra i due cammini annulla il termine d’interferenza. Ciascun rivelatore registra in media metà delle particelle incidenti.`,
+    it`Con uno sfasamento di 180° l’interferenza diventa distruttiva all’uscita 0 e costruttiva all’uscita 1, dove si registrano tutte le particelle.`,
+    it`Chiudendo un cammino si assorbe metà del fascio incidente. Il secondo divisore ripartisce in parti uguali il fascio rimanente, perciò ciascun rivelatore riceve un quarto delle particelle iniziali.`,
   ];
   function show(k, t) {
     const { phase, exit, closed } = TRIALS[k];

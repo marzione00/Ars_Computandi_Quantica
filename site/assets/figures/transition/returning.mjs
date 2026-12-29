@@ -18,7 +18,7 @@ export const classical = share => 1 / (Math.PI * Math.sqrt(1 - share * share));
 
 export function limit() {
   const scene = new Scene(
-    it`La probabilità di trovare un oscillatore in ogni punto, a tre livelli di energia`,
+    it`Densità di probabilità della posizione di un oscillatore armonico e confronto con la distribuzione classica a tre diverse energie`,
   );
   const { curve, points, marks, title } = wall(scene, {
     from: -1.3,
@@ -28,7 +28,7 @@ export function limit() {
     tall: 190,
   });
   marks([-1, 0, 1]);
-  title(it`Posizione, come parte dell’ampiezza`);
+  title(it`Posizione divisa per l’ampiezza`);
   curve(classical, 'amber', -0.968, 0.968);
   const LEVELS = [1, 6, 40];
   const lines = LEVELS.map(n =>
@@ -45,9 +45,9 @@ export function limit() {
     ],
   );
   const steps = [
-    it`Un oscillatore classico si trova più spesso vicino agli estremi, dove rallenta. Al primo livello eccitato la distribuzione quantistica non le somiglia affatto, ed è nulla al centro.`,
-    it`Al sesto livello le oscillazioni si infittiscono, e la loro media si avvicina alla curva classica.`,
-    it`Al quarantesimo uno strumento di risoluzione limitata vedrebbe soltanto la media, che coincide con la distribuzione classica. Le oscillazioni restano, e una misura abbastanza fine le rivelerebbe.`,
+    it`La densità classica aumenta verso i punti di inversione, dove l’oscillatore rallenta. La densità quantistica del primo stato eccitato presenta due massimi e si annulla al centro.`,
+    it`Al livello n = 6 la densità quantistica oscilla più rapidamente. Per confrontarla con la curva classica si può calcolarne la media su intervalli che comprendono più oscillazioni.`,
+    it`Al livello n = 40 le oscillazioni sono ancora visibili, ma la densità media su intervalli che ne comprendono parecchie si avvicina alla distribuzione classica.`,
   ];
   function show(k, t) {
     lines.forEach((line, i) => {

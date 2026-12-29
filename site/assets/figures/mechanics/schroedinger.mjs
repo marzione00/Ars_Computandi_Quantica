@@ -8,7 +8,9 @@ import { between, wall } from '../transition/plot.mjs';
 
 const TURN = 2 * Math.PI;
 export function helix() {
-  const scene = new Scene(it`Una funzione d’onda disegnata come una curva nello spazio`);
+  const scene = new Scene(
+    it`Parte reale e parte immaginaria della funzione d’onda lungo l’asse della posizione e corrispondente densità di probabilità`,
+  );
   const [wide, r, axis, height] = [440, 42, 84, 74];
   scene.board([wide + 40, 230]);
   const along = x => 20 + wide * x;
@@ -38,9 +40,9 @@ export function helix() {
     { turns: 8, width: 0.13, middle: 0.55 },
   ];
   const steps = [
-    it`Un’onda con quantità di moto definita è un’elica. La distanza dall’asse, e quindi la densità, è la stessa in ogni punto, e l’elica ruota su sé stessa.`,
-    it`Con la quantità di moto opposta l’elica è avvolta nell’altro verso. La sola parte reale non permetterebbe di distinguere i due casi.`,
-    it`Un pacchetto è un’elica limitata a una regione. La densità è diversa da zero soltanto dove la curva si allontana dall’asse.`,
+    it`Per un’onda piana la fase varia linearmente con la posizione. La curva descrive un’elica di raggio costante, il cui quadrato dà la densità di probabilità.`,
+    it`Invertendo la quantità di moto si inverte il senso di avvolgimento dell’elica. La densità di probabilità rimane invariata perché dipende soltanto dal modulo della funzione d’onda.`,
+    it`Nel pacchetto gaussiano il raggio dell’elica diminuisce allontanandosi dal centro. La curva in ambra mostra come varia il quadrato di questo raggio con la posizione.`,
   ];
   function show(k, t) {
     const [a, b] = [states[Math.max(0, k - 1)], states[k]];
@@ -78,7 +80,9 @@ export function flow(x, share) {
   ];
 }
 export function current() {
-  const scene = new Scene(it`La densità di probabilità e la corrente di una particella fra due pareti`);
+  const scene = new Scene(
+    it`Densità e corrente di probabilità per la sovrapposizione dei due livelli più bassi di una buca a pareti impenetrabili`,
+  );
   const { at, points, title } = wall(scene, { to: 1, top: 3.4, wide: 420, tall: 150, depth: 130 });
   for (const x of [0, 1]) scene.wire([at(x), at(x, 3.4)], 'track');
   title(it`Posizione fra le pareti`);
@@ -97,10 +101,10 @@ export function current() {
   );
   const shares = [0, 0.25, 0.5, 0.75];
   const steps = [
-    it`All’inizio la probabilità è concentrata a sinistra, e la corrente è nulla in ogni punto.`,
-    it`Dopo un quarto di periodo la corrente verso destra è massima al centro. Alle pareti è sempre nulla, perché nessuna probabilità le attraversa.`,
-    it`Dopo mezzo periodo la probabilità è a destra, e la corrente è di nuovo nulla.`,
-    it`Nella seconda metà del periodo la corrente è diretta verso sinistra, e la distribuzione ritorna alla forma iniziale.`,
+    it`All’istante iniziale la densità è maggiore nella metà sinistra della buca. La corrente di probabilità si annulla in ogni punto perché la funzione d’onda è reale.`,
+    it`Dopo un quarto di periodo la corrente verso destra raggiunge il massimo al centro della buca. Alle pareti la corrente rimane nulla per tutta la durata del moto.`,
+    it`Dopo mezzo periodo la densità è l’immagine speculare del profilo iniziale, con il massimo nella metà destra. In questo istante la corrente si annulla di nuovo in tutta la buca.`,
+    it`A tre quarti del periodo la densità ha lo stesso profilo che aveva dopo un quarto di periodo, mentre la corrente ha verso opposto e la probabilità nella metà sinistra cresce.`,
   ];
   function show(k, t) {
     const share = between(shares, k, t);
@@ -121,7 +125,9 @@ export const falling = time => ({
   width: Math.hypot(FALL.width, time / (2 * FALL.width)),
 });
 export function fall() {
-  const scene = new Scene(it`Un pacchetto d’onda in presenza di una forza uniforme`);
+  const scene = new Scene(
+    it`Centro e larghezza di un pacchetto gaussiano soggetto a una forza uniforme, a confronto con la traiettoria classica`,
+  );
   const { at, points, title } = wall(scene, {
     from: -5,
     to: 14,
@@ -148,10 +154,10 @@ export function fall() {
   const times = [0, 4 / 3, 3, 5];
   const told = times.map(time => number(falling(time).width, 1));
   const steps = [
-    it`Il pacchetto parte con una velocità diretta verso sinistra, mentre la forza agisce verso destra. La larghezza è ${told[0]}, in unità nelle quali ħ e la massa valgono 1.`,
-    it`Il centro si arresta e torna indietro nello stesso istante della particella classica.`,
-    it`Il moto è uniformemente accelerato. La larghezza è cresciuta a ${told[2]}.`,
-    it`Il centro coincide ancora con la posizione classica. La larghezza, ${told[3]}, è quella che il pacchetto avrebbe senza alcuna forza.`,
+    it`La velocità iniziale del centro è diretta verso sinistra e la forza verso destra. Nelle unità in cui ħ e la massa valgono uno, la larghezza iniziale del pacchetto è ${told[0]}.`,
+    it`Nel punto di inversione la velocità del centro si annulla insieme a quella della particella classica. Il pacchetto continua intanto ad allargarsi.`,
+    it`Dopo l’inversione del moto il centro accelera verso destra insieme alla particella classica. La larghezza del pacchetto è ora circa ${told[2]}.`,
+    it`La forza uniforme modifica il moto del centro senza alterare la dispersione del pacchetto. La larghezza di circa ${told[3]} coincide con quella che si avrebbe nel moto libero allo stesso istante.`,
   ];
   function show(k, t) {
     const { middle, width } = falling(between(times, k, t));

@@ -78,7 +78,7 @@ Nel maggio 1981, in una relazione al Massachusetts Institute of Technology pubbl
 Feynman propose di riprodurre l’evoluzione di un sistema quantistico mediante le interazioni controllate di un altro. Nel 1985 David Deutsch definì un calcolatore quantistico universale e formulò un principio fisico ispirato alla tesi di Church e Turing. Secondo tale principio, ogni sistema fisico realizzabile con mezzi finiti ammette una simulazione perfetta da parte di una macchina universale che operi con mezzi finiti. La portata di questa congettura dipende dalle leggi fisiche che governano tanto il sistema quanto il simulatore.
 
 ```figura nome=passaggio
-Ogni gradino corrisponde a una tappa della storia del calcolo, dagli studi di Church e Turing del 1936 agli sviluppi del 2024. Per valutare il tempo trascorso fra due risultati occorre confrontare le date, poiché i gradini sono equidistanti.
+Gli otto gradini ripercorrono le tappe della lezione, dai Principia di Newton del 1687 al modello di calcolo quantistico di Deutsch del 1985. Le date permettono di confrontare gli intervalli di tempo fra un risultato e l’altro, poiché i gradini sono equidistanti.
 ```
 
 ## Calcolabilità e costo della simulazione {#classico}

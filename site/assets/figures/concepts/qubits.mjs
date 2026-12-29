@@ -14,7 +14,9 @@ const SLOPE = Math.atan2(4, 3);
 const between = (list, k, t) => mix(list[Math.max(0, k - 1)], list[k], t);
 
 export function amplitude() {
-  const scene = new Scene(it`Un’ampiezza come freccia nel piano complesso, con la probabilità che ne deriva`);
+  const scene = new Scene(
+    it`Modulo e fase di un’ampiezza nel piano complesso e probabilità dell’esito corrispondente`,
+  );
   scene.board([430, 240]);
   const { at, arrow } = dial(scene, [125, 125], 92);
   scene.engrave(at(0, 1.3), it`reale`, { size: 15, name: 'quiet' });
@@ -23,9 +25,9 @@ export function amplitude() {
   const lengths = [0.8, 0.8, 0.5];
   const angles = [0, TURN / 3, TURN / 3];
   const steps = [
-    it`L’ampiezza è un numero complesso, rappresentato da una freccia di lunghezza ${number(lengths[0])} e direzione ${degrees(angles[0])}. Il quadrato della lunghezza, ${percent(lengths[0] ** 2, 0)}, è la probabilità.`,
-    it`La fase cambia da ${degrees(angles[0])} a ${degrees(angles[1])}: la freccia ruota, la lunghezza e la probabilità restano le stesse.`,
-    it`Se la lunghezza si riduce a ${number(lengths[2])} la probabilità scende a ${percent(lengths[2] ** 2, 0)}.`,
+    it`La freccia rappresenta un’ampiezza di modulo ${number(lengths[0])} e fase ${degrees(angles[0])}. Elevando al quadrato il modulo si ottiene la probabilità dell’esito corrispondente, pari al ${percent(lengths[0] ** 2, 0)}.`,
+    it`Quando la fase passa da ${degrees(angles[0])} a ${degrees(angles[1])}, la freccia ruota conservando la propria lunghezza. La probabilità dell’esito rimane quindi invariata.`,
+    it`A parità di fase, se il modulo diminuisce fino a ${number(lengths[2])}, la probabilità scende al ${percent(lengths[2] ** 2, 0)}.`,
   ];
   function show(k, t) {
     const length = between(lengths, k, t);
@@ -36,7 +38,7 @@ export function amplitude() {
 }
 
 export function bit() {
-  const scene = new Scene(it`Un bit con le sue due posizioni accanto a un qubit con le sue ampiezze`);
+  const scene = new Scene(it`Valori di un bit e stati di un qubit con ampiezze reali`);
   scene.board([500, 240]);
   scene.box([30, 90, 0], [150, 60, 8]);
   const slide = scene.box([34, 94, 8], [68, 52, 26], 'amber');
@@ -50,9 +52,9 @@ export function bit() {
   const angles = [0, TURN / 4, SLOPE];
   const places = [0, 1, 1];
   const steps = [
-    it`Un bit occupa una di due posizioni. Il qubit possiede due stati corrispondenti, |0⟩ e |1⟩, rappresentati da due direzioni perpendicolari.`,
-    it`Il bit passa da 0 a 1 scambiando posizione, il qubit con una rotazione di un quarto di giro.`,
-    it`Il qubit ammette anche ogni direzione intermedia: qui le ampiezze sono 3/5 e 4/5, e una lettura restituisce 1 con probabilità ${percent(0.64, 0)}. Il bit non ha posizioni corrispondenti.`,
+    it`Ai valori 0 e 1 del bit corrispondono i due stati ortogonali |0⟩ e |1⟩ della base di calcolo. Inizialmente il bit vale 0 e il qubit si trova in |0⟩.`,
+    it`Mentre il bit passa a 1, il vettore di stato ruota di un quarto di giro nel piano delle ampiezze e raggiunge |1⟩.`,
+    it`La direzione intermedia rappresenta la sovrapposizione con ampiezze 3/5 e 4/5. Per ottenere la probabilità di leggere 1, pari al ${percent(0.64, 0)}, si eleva al quadrato la seconda ampiezza.`,
   ];
   function show(k, t) {
     slide.shift([between(places, k, t) * 74, 0]);
@@ -65,7 +67,7 @@ export function bit() {
 export const zeroAfterH = (a, b) => (1 + Math.cos(a - b)) / 2;
 export function phases() {
   const scene = new Scene(
-    it`Le frecce delle due ampiezze di un qubit, e la probabilità dell’esito 0 dopo la porta H`,
+    it`Effetto della fase relativa fra due ampiezze sulla probabilità di leggere 0 dopo la porta H`,
   );
   scene.board([540, 200]);
   const hands = [90, 260].map((x, i) => {
@@ -79,9 +81,9 @@ export function phases() {
     [0, TURN / 4, (3 * TURN) / 4],
   ];
   const steps = [
-    it`Le due ampiezze hanno la stessa lunghezza e la stessa fase: dopo una porta H l’esito 0 è certo.`,
-    it`Una fase globale ruota insieme le due frecce. Il loro angolo reciproco non cambia, e con esso nessuna probabilità.`,
-    it`Una fase relativa ruota una sola freccia: ora le due sono opposte, e dopo la porta H l’esito 0 è impossibile.`,
+    it`Le due ampiezze hanno lo stesso modulo e la stessa fase. La porta H ne somma i contributi all’esito 0, che si ottiene con certezza.`,
+    it`La rotazione di entrambe le frecce di 90° aggiunge una fase globale. Poiché la differenza di fase rimane nulla, dopo H si legge ancora 0 con certezza.`,
+    it`Ruotando la seconda freccia di altri 180° si ottengono due ampiezze opposte. La loro somma è nulla, perciò dopo H si legge sempre 1.`,
   ];
   function show(k, t) {
     const [a, b] = [between(first, k, t), between(second, k, t)];
@@ -93,7 +95,7 @@ export function phases() {
 }
 
 export function reading() {
-  const scene = new Scene(it`Uno stato nel piano di |0⟩ e |1⟩ prima e dopo una lettura`);
+  const scene = new Scene(it`Stato di un qubit prima e dopo due misure consecutive nella base di calcolo`);
   scene.board([480, 250]);
   const { at, arrow } = dial(scene, [130, 135], 92);
   scene.engrave(at(0, 1.32), '|0⟩', { size: 20 });
@@ -106,9 +108,9 @@ export function reading() {
   ];
   const angles = [SLOPE, TURN / 4, TURN / 4];
   const steps = [
-    it`Con ampiezze 3/5 e 4/5 la lettura dà 0 con probabilità ${percent(0.36, 0)} e 1 con probabilità ${percent(0.64, 0)}. Quale dei due si presenterà è impossibile da prevedere.`,
-    it`La lettura ha dato 1, e lo stato è diventato |1⟩. Le ampiezze precedenti non si possono più ricavare.`,
-    it`Una seconda lettura immediata conferma l’esito: lo stato è già |1⟩.`,
+    it`Per lo stato con ampiezze 3/5 e 4/5, i quadrati dei moduli danno le probabilità dei due esiti nella base di calcolo, ${percent(0.36, 0)} per 0 e ${percent(0.64, 0)} per 1.`,
+    it`In questa prova la misura ha dato 1 e ha proiettato il qubit sullo stato |1⟩. Il solo esito della misura non consente di ricostruire le ampiezze iniziali.`,
+    it`Poiché il qubit si trova già in |1⟩, una seconda misura immediata nella stessa base dà 1 con certezza.`,
   ];
   function show(k, t) {
     const angle = between(angles, k, t);
@@ -133,7 +135,9 @@ const curve = (of, most, from = 0, to = most) =>
 const [T1, T2] = [100, 60]; // microseconds, as an example
 export const left = (time, constant) => Math.exp(-time / constant);
 export function times() {
-  const scene = new Scene(it`La perdita di energia e la perdita di fase di un qubit nel tempo`);
+  const scene = new Scene(
+    it`Decadimento della popolazione del livello eccitato e del contrasto d’interferenza nel tempo`,
+  );
   const most = 240;
   scene.board([WIDE + 60, 120]);
   scene.wire(
@@ -153,13 +157,13 @@ export function times() {
   );
   for (const time of [0, 60, 120, 180, 240])
     scene.engrave([30 + (time / most) * WIDE, 92, 0], String(time), { size: 15, name: 'quiet' });
-  scene.plate([30 + (150 / most) * WIDE, 60, left(150, T1) * TALL], [40, -40], it`Energia, T₁`, 'blue');
-  scene.plate([30 + (60 / most) * WIDE, 60, left(60, T2) * TALL], [-70, 96], it`Fase, T₂`, 'amber');
+  scene.plate([30 + (150 / most) * WIDE, 60, left(150, T1) * TALL], [40, -40], it`Popolazione, T₁`, 'blue');
+  scene.plate([30 + (60 / most) * WIDE, 60, left(60, T2) * TALL], [-70, 96], it`Contrasto, T₂`, 'amber');
   const seen = [0, T2, T1, most];
   const said = time =>
-    it`Dopo ${time} microsecondi il qubit è ancora in |1⟩ con probabilità ${percent(left(time, T1), 0)}, e il contrasto dell’interferenza è ${percent(left(time, T2), 0)}.`;
+    it`Dopo ${time} microsecondi la probabilità di trovare il primo qubit in |1⟩ è del ${percent(left(time, T1), 0)}. Per il secondo qubit il contrasto d’interferenza si è ridotto al ${percent(left(time, T2), 0)} del valore iniziale.`;
   const steps = [
-    it`Due qubit partono al tempo 0: uno nello stato |1⟩, l’altro in una sovrapposizione. I valori T₁ = ${T1} e T₂ = ${T2} microsecondi sono di esempio.`,
+    it`Si prepara un qubit in |1⟩ e un secondo qubit in sovrapposizione. Per il primo si segue il rilassamento con tempo T₁ = ${T1} μs, per il secondo la perdita di coerenza con tempo T₂ = ${T2} μs.`,
     said(T2),
     said(T1),
     said(most),
@@ -173,7 +177,7 @@ export function times() {
 
 export const excited = angle => Math.sin(angle / 2) ** 2;
 export function pulse() {
-  const scene = new Scene(it`La probabilità del livello superiore in funzione della durata di un impulso`);
+  const scene = new Scene(it`Probabilità di eccitazione del qubit in funzione dell’area dell’impulso`);
   const most = TURN * 1.25;
   scene.board([WIDE + 60, 120]);
   scene.wire(curve(excited, most), 'track');
@@ -188,10 +192,10 @@ export function pulse() {
   scene.room([30, 60, TALL + 44]);
   const angles = [0, TURN / 4, TURN / 2, TURN];
   const steps = [
-    it`Il qubit si trova nel livello inferiore, |0⟩, e l’impulso comincia ad agire.`,
-    it`Un impulso con Ωt = π/2 porta la probabilità di |1⟩ al ${percent(excited(TURN / 4), 0)}: è una sovrapposizione con ampiezze di uguale modulo.`,
-    it`Prolungato fino a π, l’impulso inverte il qubit, come la porta X.`,
-    it`Con 2π il qubit è tornato al livello inferiore: la durata dell’impulso determina quale porta venga eseguita.`,
+    it`All’inizio dell’impulso il qubit si trova nel livello inferiore |0⟩. Lungo l’asse orizzontale si legge l’area Ωt dell’impulso.`,
+    it`Per Ωt = π/2 i due livelli hanno ampiezze di uguale modulo, quindi la probabilità di trovare il qubit in |1⟩ è del ${percent(excited(TURN / 4), 0)}.`,
+    it`Quando l’area dell’impulso raggiunge π, il qubit passa interamente al livello eccitato |1⟩.`,
+    it`Per Ωt = 2π si completa un’oscillazione e la probabilità di ritrovare il qubit nel livello iniziale torna al 100%.`,
   ];
   function show(k, t) {
     const angle = between(angles, k, t);
@@ -202,7 +206,9 @@ export function pulse() {
 }
 
 export function ions() {
-  const scene = new Scene(it`Una fila di ioni sospesi fra gli elettrodi di una trappola`);
+  const scene = new Scene(
+    it`Catena di ioni fra gli elettrodi di una trappola e impulsi laser diretti su singoli ioni`,
+  );
   scene.board([500, 190]);
   scene.box([20, 16, 0], [460, 26, 26]);
   const place = i => [70 + 72 * i, 95, 40];
@@ -216,9 +222,9 @@ export function ions() {
   scene.plate([420, 30, 26], [30, -40], it`Elettrodo`);
   scene.plate([70 + 72 * 4, 95, 130], [50, -10], it`Laser`, 'amber');
   const steps = [
-    it`I campi elettrici tengono sospesi nel vuoto alcuni ioni, che si respingono e si dispongono in fila. Due livelli interni di ciascuno rappresentano 0 e 1.`,
-    it`Un impulso laser diretto su un solo ione ne ruota lo stato: è una porta su un qubit.`,
-    it`Due impulsi su ioni diversi ne accoppiano gli stati attraverso la vibrazione comune della fila, e realizzano una porta su due qubit.`,
+    it`Per effetto del confinamento elettrico e della repulsione reciproca, gli ioni si dispongono in fila. In ciascuno ione due livelli interni rappresentano gli stati |0⟩ e |1⟩.`,
+    it`Un impulso laser diretto su un singolo ione realizza una porta a un qubit mediante una rotazione del suo stato.`,
+    it`I due impulsi laser agiscono su ioni distinti. Una vibrazione collettiva della catena permette di accoppiarne gli stati interni e di realizzare una porta a due qubit.`,
   ];
   function show(k, t) {
     beams[0].fade(k === 1 ? t : k ? 1 : 0);

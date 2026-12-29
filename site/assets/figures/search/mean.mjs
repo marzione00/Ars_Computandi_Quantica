@@ -20,7 +20,9 @@ export function figure() {
     states.push(marked(states.at(-1)));
     states.push(reflected(states.at(-1)));
   }
-  const scene = new Scene(it`Le ampiezze di otto caselle durante due iterazioni dell’algoritmo di Grover`);
+  const scene = new Scene(
+    it`Ampiezze di otto stati di base e loro media durante due iterazioni dell’algoritmo di Grover`,
+  );
   scene.board([520, 150]);
   const columns = start.map((_, x) => {
     scene.engrave([43 + 60 * x, 124, 0], label(x), { size: 19, name: x === SOLUTION ? '' : 'quiet' });
@@ -39,11 +41,11 @@ export function figure() {
   scene.room([26 + 60 * SOLUTION, 34, TALL], [60 + 60 * SOLUTION, 68, -TALL * 0.75], [570, 34, 0]);
   const chance = k => percent(states[k][SOLUTION] ** 2, 1);
   const steps = [
-    it`Le otto ampiezze sono uguali a ${number(start[0], 3)}. La linea rossa è la loro media.`,
-    it`L’oracolo cambia il segno dell’ampiezza della soluzione, 101, e la media si abbassa a ${number(mean(states[1]), 3)}.`,
-    it`Il diffusore riflette ogni ampiezza rispetto alla media: la soluzione sale a ${number(states[2][SOLUTION], 3)}, le altre diminuiscono. La probabilità di successo è ${chance(2)}.`,
-    it`La seconda applicazione dell’oracolo inverte di nuovo il segno, e la media si avvicina a zero.`,
-    it`Dopo la seconda riflessione la probabilità di successo è ${chance(4)}. La media delle ampiezze è ora inferiore a quella iniziale, e una terza iterazione sarebbe dannosa.`,
+    it`Nella sovrapposizione uniforme ogni ampiezza vale 1/√8, circa ${number(start[0], 3)}. La linea rossa che rappresenta la media passa per la sommità delle otto colonne.`,
+    it`L’oracolo cambia il segno della sola ampiezza associata alla soluzione 101. La media delle otto ampiezze scende a circa ${number(mean(states[1]), 3)}.`,
+    it`Il diffusore riflette le otto ampiezze rispetto alla media. L’ampiezza di 101 sale a circa ${number(states[2][SOLUTION], 3)} e il suo quadrato dà una probabilità di successo del ${chance(2)}.`,
+    it`La seconda applicazione dell’oracolo rende negativa l’ampiezza di 101. Poiché questa ha ora modulo maggiore, la media si abbassa fin quasi a zero.`,
+    it`Dopo la seconda riflessione le sette ampiezze delle altre stringhe sono negative. La probabilità di leggere 101 sale al ${chance(4)} e diminuirebbe alla successiva iterazione.`,
   ];
   function show(k, t) {
     const [before, now] = [states[Math.max(0, k - 1)], states[k]];

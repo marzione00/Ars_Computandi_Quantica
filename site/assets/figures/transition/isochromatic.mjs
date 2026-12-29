@@ -60,10 +60,10 @@ export function figure() {
   const last = MEASURES.at(-1);
   const end = name => number(foreseen(name, last[0]), 0);
   const steps = [
-    it`Le deviazioni dello strumento, in millimetri, sono quelle pubblicate nel 1900. Fra 20 °C e 1500 °C l’intensità cresce quasi in proporzione alla temperatura.`,
-    it`La legge di Wien, adattata alla misura di 1000 °C, prevede una saturazione: a 1500 °C dà ${end('wien')}, contro ${number(last[1], 1)} osservato.`,
-    it`La legge di Rayleigh segue l’andamento, con uno scarto sistematico: ${end('rayleigh')} a 1500 °C, e un valore troppo basso alle temperature inferiori.`,
-    it`La formula di Planck resta entro pochi millimetri da ogni misura; a 1500 °C dà ${end('planck')}.`,
+    it`I punti riportano le deviazioni dello strumento misurate da Rubens e Kurlbaum a 51,2 micrometri. Fra 20 °C e 1500 °C l’andamento è quasi lineare.`,
+    it`La curva di Wien passa per il punto misurato a 1000 °C, ma alle temperature superiori si appiattisce. A 1500 °C la deviazione prevista è di ${end('wien')} mm, quella osservata di ${number(last[1], 1)} mm.`,
+    it`La curva di Rayleigh passa al di sotto delle misure intermedie fra 20 °C e 1000 °C. A 1500 °C la deviazione prevista, ${end('rayleigh')} mm, supera quella osservata.`,
+    it`A 1500 °C la legge di Planck prevede una deviazione di circa ${end('planck')} mm. Anche alle altre temperature lo scarto fra curva e misure rimane entro pochi millimetri.`,
   ];
   function show(k, t) {
     curves.forEach((one, i) => {

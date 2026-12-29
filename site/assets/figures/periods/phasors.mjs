@@ -12,7 +12,9 @@ const INPUTS = [0, 1, 2, 3];
 export const phases = (x, size = Q) => Array.from({ length: size }, (_, y) => (x * y) / size);
 
 export function figure() {
-  const scene = new Scene(it`Le otto ampiezze della trasformata di Fourier di uno stato di base`);
+  const scene = new Scene(
+    it`Fasi delle otto ampiezze della trasformata di Fourier per quattro stati della base di calcolo`,
+  );
   scene.board([540, 130]);
   const centre = y => [44 + 64 * y, 50, 8];
   const arrows = Array.from({ length: Q }, (_, y) => {
@@ -21,13 +23,14 @@ export function figure() {
     return scene.arrow(centre(y), centre(y), 'arrow blue bold');
   });
   scene.plate([centre(0)[0], 26, 8], [-20, -60], it`Fase dell’ampiezza`, 'blue');
-  scene.plate([centre(7)[0], 116, 0], [30, 40], it`Etichetta y`);
+  scene.plate([centre(7)[0], 116, 0], [30, 40], it`Indice y`);
   const steps = INPUTS.map(x => {
-    if (!x) return it`Con l’ingresso x = 0 le otto ampiezze hanno la stessa fase.`;
+    if (!x)
+      return it`Per l’ingresso x = 0 le otto ampiezze hanno fase nulla e modulo 1/√8. Le frecce sono quindi parallele e concordi.`;
     const turn = number((360 * x) / Q, 0);
     return x === 1
-      ? it`Con l’ingresso x = 1 la fase avanza di ${turn}° da un’etichetta alla successiva, e compie un giro lungo il registro. I moduli sono tutti uguali.`
-      : it`Con l’ingresso x = ${x} l’avanzamento è di ${turn}°, e i giri sono ${x}.`;
+      ? it`Per x = 1 la fase aumenta di ${turn}° ogni volta che l’indice y cresce di uno. Includendo il passaggio dall’ultima freccia alla prima si completa un giro.`
+      : it`Per x = ${x} lo sfasamento fra frecce consecutive è di ${turn}°. Negli otto passaggi, compreso il ritorno alla prima freccia, la fase compie ${x} giri completi.`;
   });
   function show(k, t) {
     const x = mix(INPUTS[Math.max(0, k - 1)], INPUTS[k], t);

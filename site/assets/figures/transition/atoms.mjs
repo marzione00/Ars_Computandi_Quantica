@@ -14,7 +14,7 @@ const [SODIUM, ZINC] = [2.3, 4.3];
 
 export function photoelectric() {
   const scene = new Scene(
-    it`L’energia massima degli elettroni liberati dalla luce, in funzione della frequenza`,
+    it`Energia cinetica massima dei fotoelettroni in funzione della frequenza della luce incidente sul sodio e sullo zinco`,
   );
   const { at, marks, title } = wall(scene, { to: 2, top: 6, tall: 150, rising: true });
   marks([0, 0.5, 1, 1.5, 2], x => number(x, 1));
@@ -32,9 +32,9 @@ export function photoelectric() {
     ],
   );
   const steps = [
-    it`Sotto una frequenza di soglia, per il sodio circa ${number(SODIUM / H, 2)}, nessun elettrone viene liberato, per quanto intensa sia la luce.`,
-    it`Oltre la soglia l’energia massima degli elettroni cresce linearmente con la frequenza. Una luce più intensa ne libera un numero maggiore, con la stessa energia massima.`,
-    it`Con un altro metallo cambia la soglia, e la retta resta parallela alla prima: la pendenza è la costante di Planck, la stessa per tutti.`,
+    it`Per il sodio la soglia di emissione è circa ${number(SODIUM / H, 2)} × 10¹⁵ Hz. Al di sotto di questa frequenza l’energia di un fotone è inferiore al lavoro di estrazione.`,
+    it`Oltre la soglia, l’energia cinetica massima dei fotoelettroni cresce linearmente con la frequenza. A frequenza costante, un aumento dell’intensità fa crescere il numero di elettroni emessi.`,
+    it`Per estrarre un elettrone dallo zinco occorre più energia che dal sodio. La retta dello zinco incontra perciò l’asse a una frequenza maggiore, con la stessa pendenza h.`,
   ];
   function show(k, t) {
     flat.reveal(k ? 1 : t);
@@ -49,7 +49,7 @@ const RYDBERG = 13.598; // the energy that frees the electron of hydrogen, in el
 export const emitted = (from, to) => HC / (RYDBERG * (1 / to ** 2 - 1 / from ** 2));
 export function levels() {
   const scene = new Scene(
-    it`I livelli di energia dell’idrogeno a partire dal secondo, e tre passaggi che emettono luce visibile`,
+    it`Livelli dell’idrogeno da 2 a 6 e transizioni verso il livello 2 che producono le prime tre righe della serie di Balmer`,
   );
   scene.board([400, 200]);
   const height = n => 190 * (1 - 4 / n ** 2);
@@ -75,14 +75,16 @@ export function levels() {
   );
   const packet = scene.packet('red');
   const say = n =>
-    it`Passando dal livello ${n} al livello 2 l’atomo emette luce di ${number(emitted(n, 2), 0)} nanometri.`;
+    it`Nella transizione dal livello ${n} al livello 2 l’atomo emette un fotone di lunghezza d’onda pari a circa ${number(emitted(n, 2), 0)} nm.`;
   const steps = [
-    it`L’elettrone può possedere soltanto le energie indicate dai piani, che si infittiscono verso l’alto. Il livello più basso, il primo, si trova molto al di sotto ed è omesso.`,
-    say(3) + ' ' + it`È la riga rossa dello spettro.`,
-    say(4) + ' ' + it`È una riga azzurra.`,
-    say(5) +
+    it`I piani rappresentano i livelli di energia dell’idrogeno da 2 a 6. La distanza fra livelli consecutivi si riduce al crescere di n. Il livello fondamentale si trova al di sotto della porzione rappresentata.`,
+    say(3) +
       ' ' +
-      it`Le tre lunghezze d’onda sono quelle misurate da Ångström e riassunte da Balmer in una formula.`,
+      it`Alla freccia più corta corrisponde la riga rossa, di lunghezza d’onda maggiore fra le tre.`,
+    say(4) +
+      ' ' +
+      it`Rispetto alla riga rossa, questa riga azzurra corrisponde a un fotone di energia maggiore.`,
+    say(5) + ' ' + it`La riga violetta completa il gruppo delle prime tre righe della serie di Balmer.`,
   ];
   function show(k, t) {
     falls.forEach((fall, i) => fall.fade(arrived(i + 1, k, t)));
@@ -102,7 +104,9 @@ const STEP = 2.4263; // h/(mc), in picometres
 /** How much longer the wave becomes when it is turned by an angle. */
 export const longer = angle => STEP * (1 - Math.cos(angle));
 export function collision() {
-  const scene = new Scene(it`Un raggio X deviato da un elettrone, e l’aumento della sua lunghezza d’onda`);
+  const scene = new Scene(
+    it`Diffusione di un fotone X da parte di un elettrone e aumento della lunghezza d’onda al crescere dell’angolo di diffusione`,
+  );
   scene.board([460, 270]);
   const { at, arrow } = dial(scene, [140, 140], 100);
   scene.arrow([25, 128, 0], [128, 128, 0], 'arrow blue bold');
@@ -113,9 +117,9 @@ export function collision() {
   const angles = [Math.PI / 6, Math.PI / 2, Math.PI];
   const say = angle => number(longer(angle), 2);
   const steps = [
-    it`Il raggio colpisce un elettrone e viene deviato, qui di 30°. La sua lunghezza d’onda aumenta di ${say(angles[0])} picometri, millesimi di miliardesimo di metro.`,
-    it`Con una deviazione di 90° l’aumento è di ${say(angles[1])} picometri, qualunque sia la lunghezza d’onda iniziale.`,
-    it`Quando il raggio torna indietro l’aumento è massimo, ${say(angles[2])} picometri. È il valore che si ottiene trattando l’urto come quello fra due particelle, con energia e quantità di moto conservate.`,
+    it`Dopo l’urto con un elettrone inizialmente a riposo, il fotone emerge a 30° rispetto alla direzione incidente. La lunghezza d’onda aumenta di ${say(angles[0])} picometri.`,
+    it`Per una deviazione di 90° l’aumento è di ${say(angles[1])} picometri, indipendentemente dalla lunghezza d’onda del fotone incidente.`,
+    it`A 180° il fotone si propaga in verso opposto a quello iniziale. L’aumento della lunghezza d’onda raggiunge il massimo di ${say(angles[2])} picometri, il doppio del valore a 90°.`,
   ];
   function show(k, t) {
     const angle = between(angles, k, t);

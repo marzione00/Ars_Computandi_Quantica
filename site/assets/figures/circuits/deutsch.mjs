@@ -19,7 +19,9 @@ export function amplitudes([f0, f1]) {
 }
 
 export function figure() {
-  const scene = new Scene(it`I segni prodotti dall’oracolo di Deutsch e le ampiezze dopo l’ultima porta`);
+  const scene = new Scene(
+    it`Segni delle ampiezze dopo l’oracolo e risultato dell’ultima porta H per le quattro funzioni dell’algoritmo di Deutsch`,
+  );
   scene.board([480, 170]);
   const place = x => [x, 50, 0];
   const signs = [40, 120].map(x => scene.column(place(x), [48, 48]));
@@ -38,10 +40,10 @@ export function figure() {
   scene.room([344, 50, TALL + 30], [64, 98, -TALL], [448, 98, -TALL]);
   const steps = FUNCTIONS.map(({ values: [f0, f1], name }) => {
     const { ends: result } = amplitudes([f0, f1]);
-    const text = it`${name}: i segni sono ${f0 ? '−' : '+'} e ${f1 ? '−' : '+'}, e le ampiezze finali ${number(result[0], 0)} e ${number(result[1], 0)}.`;
+    const text = it`Per ${name} le ampiezze dopo l’oracolo hanno segni ${f0 ? '−' : '+'} e ${f1 ? '−' : '+'}. Dividendo per √2 la loro somma e la loro differenza si ottengono le ampiezze finali ${number(result[0], 0)} e ${number(result[1], 0)}.`;
     return f0 === f1
-      ? text + it` L’esito 0 indica che la funzione è costante.`
-      : text + it` L’esito 1 indica che i due valori sono diversi.`;
+      ? text + it` La misura dà 0 con certezza perché f(0) = f(1).`
+      : text + it` La misura dà 1 con certezza perché f(0) e f(1) sono diversi.`;
   });
   const paint = (column, value) =>
     column.grow(value * TALL).colour(Math.abs(value) < 0.01 ? '' : value > 0 ? 'blue' : 'amber');

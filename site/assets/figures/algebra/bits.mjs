@@ -28,7 +28,9 @@ export const SYSTEM = [
   [1, 0, 1, 0, 1],
 ];
 export function elimination() {
-  const scene = new Scene(it`Un sistema di quattro equazioni sui bit durante l’eliminazione`);
+  const scene = new Scene(
+    it`Eliminazione di Gauss nella matrice completa di un sistema di quattro equazioni sul campo di due elementi`,
+  );
   const [GAP, SIDE, TALL] = [64, 46, 40];
   scene.board([5 * GAP + 50, 4 * GAP + 44]);
   const left = j => 24 + j * GAP + (j === 4 ? 22 : 0);
@@ -41,10 +43,10 @@ export function elimination() {
   scene.room([24, 20, TALL + 10]);
   const stages = eliminated(SYSTEM, 4);
   const steps = [
-    it`Le colonne alte sono i coefficienti uguali a 1. La prima incognita compare in tre equazioni.`,
-    it`La prima equazione viene sommata alla seconda e alla quarta, e la prima incognita vi scompare. La terza e la quarta sono ora uguali.`,
-    it`La seconda equazione viene sommata alle altre tre. Nella terza e nella quarta rimane una sola incognita.`,
-    it`La terza equazione viene sommata alla prima e alla quarta, che si annulla. Restano x₁ + x₃ = 1, x₂ + x₃ = 1 e x₄ = 1.`,
+    it`Ogni colonna in rilievo indica un 1 nella matrice completa. Nella prima colonna gli 1 occupano le righe 1, 2 e 4, che corrispondono alle equazioni in cui compare la prima incognita.`,
+    it`Sommando la prima riga alla seconda e alla quarta, modulo 2, si elimina da entrambe la prima incognita. La terza e la quarta riga ora coincidono.`,
+    it`La somma della seconda riga con ciascuna delle altre elimina la seconda incognita da tutte e tre. Nelle ultime due righe rimane soltanto x₄.`,
+    it`Sommando la terza riga alla prima e alla quarta si ottengono x₁ + x₃ = 1, x₂ + x₃ = 1 e x₄ = 1. La quarta riga si annulla e x₃ rimane libera.`,
   ];
   function show(k, t) {
     const [was, is] = [stages[Math.max(0, k - 1)], stages[k]];
@@ -82,7 +84,7 @@ function cube(scene, lines = () => []) {
 }
 export function subspaces() {
   const scene = new Scene(
-    it`Le stringhe di tre bit ai vertici di un cubo, con un sottospazio e quello ortogonale`,
+    it`Un sottospazio delle stringhe di tre bit e il suo complemento ortogonale ai vertici del cubo`,
   );
   const { balls } = cube(scene);
   const cases = [
@@ -92,10 +94,10 @@ export function subspaces() {
     { first: [0], second: orthogonal([0], 3) },
   ];
   const steps = [
-    it`Le stringhe 000 e 110 formano un sottospazio di dimensione 1.`,
-    it`Le stringhe ortogonali a 110 hanno le prime due cifre uguali: sono 000, 001, 110 e 111. Anche 110 vi appartiene.`,
-    it`Il sottospazio formato da 000 e 111 ha per ortogonale quello delle stringhe con un numero pari di 1. In comune resta la sola stringa 000.`,
-    it`Il sottospazio nullo è ortogonale a tutte le stringhe. In ogni caso il prodotto dei due numeri di elementi è 8.`,
+    it`I soli multipli di 110 nel campo di due elementi sono 000 e 110. I due vertici evidenziati formano quindi un sottospazio di dimensione 1.`,
+    it`Per essere ortogonale a 110 una stringa deve avere le prime due cifre uguali. Fra le quattro stringhe che soddisfano la condizione compare 110, che è dunque ortogonale a sé stessa.`,
+    it`Il complemento ortogonale del sottospazio generato da 111 comprende le stringhe con un numero pari di 1. L’unico vertice comune ai due sottospazi è ora 000.`,
+    it`Il complemento ortogonale del sottospazio nullo comprende tutti gli otto vertici. Come nei casi precedenti, moltiplicando le cardinalità dei due sottospazi si ottiene 8.`,
   ];
   function show(k) {
     const { first, second } = cases[k];
@@ -117,9 +119,9 @@ export function neighbours() {
     ),
   );
   const steps = [
-    it`Le parole del codice sono 000 e 111, e distano tre bit.`,
-    it`Alterando un bit di 000 si raggiungono 100, 010 e 001.`,
-    it`Alterando un bit di 111 si raggiungono 011, 101 e 110. Gli otto vertici sono divisi in due gruppi di quattro, e un errore singolo si corregge tornando al centro del proprio gruppo.`,
+    it`I vertici opposti 000 e 111 rappresentano le due parole del codice. Poiché differiscono in tutte e tre le posizioni, la loro distanza di Hamming è 3.`,
+    it`I tre spigoli che partono da 000 conducono alle stringhe 100, 010 e 001, ciascuna delle quali differisce da 000 in una sola posizione.`,
+    it`I tre vertici adiacenti a 111 sono 011, 101 e 110. I due gruppi di quattro vertici sono disgiunti, perciò in presenza di un solo errore la parola più vicina è quella trasmessa.`,
   ];
   function show(k, t) {
     balls.forEach(ball => ball.colour(''));

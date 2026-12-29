@@ -66,7 +66,7 @@ In each of these cases, listed in the table, a property regarded as a limit has 
 Simulation, which occupies the last row, was discussed by Richard Feynman in May 1981, in a talk given at a conference at the Massachusetts Institute of Technology. A classical computer that imitates $n$ quantum particles must update an exponential number of amplitudes, and if the probabilities are simulated by drawing local values Bell’s theorem guarantees that the accounts do not balance. Feynman drew a proposal from the difficulty: to use a quantum system as a computer. In 1985 David Deutsch defined the universal quantum computer, and accompanied it with a thesis, according to which every finite physical system can be simulated perfectly by a universal machine that operates by finite means. The thesis of Church and Turing, stated as a claim about the procedures of a human being, was turned into a physical principle, whose truth depends on the laws of nature.
 
 ```figura nome=passaggio
-The main stages of the history set out in this part. The height of the steps indicates only the succession.
+The eight steps trace the developments discussed in the lesson, from Newton’s Principia in 1687 to Deutsch’s model of quantum computation in 1985. The steps are equally spaced, so the dates give the time elapsed between successive results.
 ```
 
 ## The classical counterpart {#classico}

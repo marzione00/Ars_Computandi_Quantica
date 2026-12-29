@@ -1,6 +1,7 @@
 """The figures of the lessons: every one appears, and every moment is drawn inside its frame, forwards and backwards."""
 
 import json
+import re
 
 from playwright.sync_api import expect
 from served import MODULES, SITE, chromium, ready, report, serve, watched
@@ -54,6 +55,52 @@ def every(page, base, language):
     report(f'{language}: {figures} figure, {steps} momenti disegnati nella loro cornice')
 
 
+def captions(page, base):
+    """Compare the dates and signed areas in lesson captions with the figures they describe."""
+    for place, separator in [
+        ('lab.html?modulo={}&lezione={}', ','),
+        ('en/lab.html?module={}&lesson={}', '.'),
+    ]:
+        ready(page, base + place.format('fisica', '10-ritorno'))
+        timeline = page.locator('.figure').filter(has=page.locator('figcaption', has_text='1687'))
+        expect(timeline).to_have_count(1)
+        years = sorted(
+            int(year) for year in timeline.locator('.scene text').all_text_contents() if year.isdigit()
+        )
+        assert len(years) == 8
+        caption = timeline.locator('figcaption').inner_text()
+        assert re.findall(r'\b\d{4}\b', caption) == [str(years[0]), str(years[-1])], caption
+
+        ready(page, base + place.format('algebra', '05-applicazioni'))
+        values = [f'1{separator}5', f'−1{separator}36']
+        area = page.locator('.figure').filter(has=page.locator('figcaption', has_text=values[1]))
+        expect(area.locator('figcaption')).to_contain_text(values[0])
+        expect(area.locator('.moment')).to_contain_text(values[0])
+        area.locator('.tools button').nth(2).click()
+        expect(area.locator('.moment')).to_contain_text(values[1])
+    report('didascalie: date della cronologia e determinanti nelle due lingue')
+
+
+def zeno(page, base):
+    """The curve counts all-zero sequences. The worked problem also gives the final population."""
+    for path, separator in [
+        ('lab.html?modulo=meccanica&lezione=09-postulati', ','),
+        ('en/lab.html?module=meccanica&lesson=09-postulati', '.'),
+    ]:
+        ready(page, base + path)
+        figure = page.locator('.figure').filter(has=page.locator('figcaption', has_text='16'))
+        for value in ('25%', f'53{separator}1%', f'85{separator}7%'):
+            figure.locator('.tools button').nth(2).click()
+            expect(figure.locator('.moment')).to_contain_text(value)
+        expect(figure.locator('.moment')).to_contain_text(f'86{separator}7%')
+        problem = page.locator('.question').filter(has_text=f'0{separator}99')
+        problem.locator('button').click()
+        answer = problem.locator('[role=status]')
+        for value in ('246', f'0{separator}990020', f'0{separator}8666', f'0{separator}8569'):
+            expect(answer).to_contain_text(value)
+    report('Zenone, probabilità congiunta e popolazione finale nelle due lingue')
+
+
 def moving(page, base):
     """The animation goes on by itself, stops when asked and never leaves a moment half drawn."""
     ready(page, base + 'lab.html?modulo=0&lezione=01-decisione')
@@ -76,6 +123,8 @@ def main():
     with serve() as base:
         with chromium(reduced_motion='reduce') as context:
             page = watched(context, base)
+            captions(page, base)
+            zeno(page, base)
             every(page, base, 'it')
             every(page, base, 'en')
             assert not page.wrong, page.wrong

@@ -41,10 +41,10 @@ export function square() {
   );
   scene.room([30, 30, 40]);
   const steps = [
-    it`Ogni casella è un’osservabile di due qubit, con i soli valori +1 e −1: XI misura X sul primo, ZZ il prodotto delle due Z. Le tre caselle di una riga, o di una colonna, si possono misurare insieme.`,
-    it`Il prodotto dei tre esiti di una riga vale sempre +1.`,
-    it`Il prodotto dei tre esiti vale +1 anche nelle prime due colonne, e −1 nella terza.`,
-    it`Si supponga che ogni casella possieda un valore prima della misura. Il prodotto dei nove valori sarebbe +1 calcolato per righe e −1 calcolato per colonne: qualunque assegnazione, come questa, viola almeno una condizione.`,
+    it`Ogni casella rappresenta un’osservabile con esiti +1 e −1. Per esempio, XI indica X sul primo qubit e ZZ il prodotto delle due Z. Le tre osservabili di una stessa riga o colonna sono compatibili.`,
+    it`I segni a destra indicano che, qualunque sia lo stato dei due qubit, il prodotto dei tre esiti di ogni riga vale +1.`,
+    it`Nelle prime due colonne il prodotto vale ancora +1. Nell’ultima, indicata dal segno rosso, le tre osservabili hanno prodotto −I e i loro esiti danno −1.`,
+    it`Assegnando +1 a ogni casella si viola l’ultimo vincolo. Nessuna assegnazione indipendente dal contesto soddisfa tutti e sei i vincoli, poiché il prodotto dei nove valori dovrebbe dare +1 per righe e −1 per colonne.`,
   ];
   function show(k, t) {
     rows.forEach(one => one.fade(arrived(1, k, t)));
@@ -66,7 +66,9 @@ export const PLANS = Array.from({ length: 16 }, (_, i) => {
   return a * c + a * d + b * c - b * d;
 });
 export function plans() {
-  const scene = new Scene(it`La somma S per ognuno dei sedici piani possibili, e il valore quantistico`);
+  const scene = new Scene(
+    it`Valori della combinazione CHSH per le sedici assegnazioni locali deterministiche e per una coppia di Bell`,
+  );
   scene.board([590, 150]);
   const level = value => 90 + value * 30;
   PLANS.forEach((value, i) => {
@@ -92,11 +94,11 @@ export function plans() {
   scene.text([4, 65, level(2) + 8], '2');
   scene.text([4, 65, level(-2) - 12], '−2');
   scene.room([4, 65, level(2) + 18]);
-  scene.engrave([280, 122, 0], it`I sedici piani`, { size: 18 });
+  scene.engrave([280, 122, 0], it`Risposte locali`, { size: 18 });
   const steps = [
-    it`Se i risultati sono fissati in anticipo, ciascuno dei due osservatori dispone di due risposte, una per ogni domanda. I piani possibili sono sedici, e la somma S vale sempre 2 oppure −2.`,
-    it`Una teoria che scelga il piano a caso ottiene una media dei sedici valori, compresa quindi fra −2 e 2.`,
-    it`Una coppia di Bell dà ${number(2 * Math.SQRT2, 2)}. Nessuna mescolanza di piani la può imitare, comunque sia costruita.`,
+    it`Per ciascuno dei due osservatori si fissano due risposte, una per ogni direzione di misura. Le quattro risposte, ciascuna pari a +1 o −1, ammettono sedici assegnazioni e danno sempre S = 2 oppure S = −2.`,
+    it`Scegliendo a caso fra le sedici assegnazioni si ottiene una media ponderata dei valori di S. Quali che siano i pesi, la media rimane fra le due linee tratteggiate, a −2 e a 2.`,
+    it`Per una coppia di Bell e le direzioni di misura scelte, la meccanica quantistica prevede S ≈ ${number(2 * Math.SQRT2, 2)}. L’altezza della colonna di destra supera dunque il limite di 2 imposto dai modelli locali.`,
   ];
   function show(k, t) {
     mean.reveal(arrived(1, k, t)).fade(arrived(1, k, t) ? 1 : 0);

@@ -104,19 +104,21 @@ A fixed vector and a rotating triple of perpendicular axes. The three bars are t
 
 In dimension 2 the statement is false, because every direction has a single perpendicular, every projector appears in a single complete measurement, and the second condition is empty of content: the probabilities can be fixed at will on a quarter of the circumference and completed elsewhere. The theorem therefore shows how much weight is carried by the hypothesis that a probability is independent of the other questions asked together with it, the same that in the historical part was called independence of the context.
 
-## The Zeno effect {#zenone}
+## Repeated measurements and the quantum Zeno effect {#zenone}
 
-The fourth and the fifth statement describe two ways of evolving, and their alternation produces measurable effects. A system that starts from $\ket{0}$ and that in the absence of observations passes into $\ket{1}$ after the time $T$ is still in $\ket{0}$, at time $t$, with probability $\cos^2(\pi t/2T)$. If in the meantime $n$ measurements are carried out at equal intervals, the last at time $T$, each finds the system in $\ket{0}$ with probability $\cos^2(\pi/2n)$ and in that case brings it back to the initial state. The probability that all give 0 is
+A resonant pulse of constant amplitude transfers a two-level system from $\ket{0}$ to $\ket{1}$ in time $T$ in the absence of measurements. As derived in lesson 10, the probability of finding the system in $\ket{0}$ at time $t$ is $\cos^2(\pi t/2T)$.
+
+Suppose we make $n$ equally spaced measurements, the last at time $T$. If all earlier outcomes were zero, the system starts the next interval in $\ket{0}$. The conditional probability of another zero is then $\cos^2(\pi/2n)$. Multiplying these conditional probabilities gives the probability of obtaining zero at every measurement,
 
 $$P_n = \left(\cos^2\frac{\pi}{2n}\right)^n \approx 1 - \frac{\pi^2}{4n}.$$
 
-It tends to 1 as $n$ grows, so that a system observed with ever greater frequency remains in the initial state. The reason is the quadratic behaviour of the probabilities for short times, which when the time is divided into $n$ parts reduces each term by $n^2$ times. A transition at constant rate, like that of a classical bit disturbed by heat, would not be affected by the observations.
+This probability tends to one as $n$ increases. For short times the transition probability grows quadratically with time. Dividing a pulse of fixed duration into $n$ equal intervals thus reduces the transition probability per interval by a factor of order $n^2$, while the number of intervals grows only linearly.
 
 ```figura nome=zenone
-The probability that a system has remained in the initial state, with 1, 2, 4 and 16 measurements. In each case the result is supposed to have been 0.
+The curves correspond to 1, 2, 4 and 16 measurements. At each time on the horizontal axis the ordinate gives the probability of obtaining zero at every earlier scheduled measurement and at a measurement made at that time.
 ```
 
-Baidyanath Misra and George Sudarshan gave the phenomenon the name of Zeno in 1977. Wayne Itano and his collaborators observed it in 1990 with about five thousand beryllium ions, subjected to a signal that would have transferred them from one level to another and to a number of light pulses between 1 and 64. The measured frequencies followed (4), corrected for the imperfections of the apparatus.
+Baidyanath Misra and George Sudarshan named this inhibition of transitions the **quantum Zeno effect** in 1977. In 1990 Wayne Itano and colleagues applied a radiofrequency pulse to beryllium ions, interspersing up to 64 light pulses to measure their state. The fraction of ions in the initial level at the end included those that had left it and returned. A comparison with this observation therefore requires summing the probabilities of several sequences of outcomes, as in the second problem.
 
 ## More general measurements {#generali}
 
@@ -156,20 +158,20 @@ It is the best value, found between 1987 and 1988 by Igor Ivanovic, Dennis Dieks
 With an ordinary measurement with two results, chosen in the basis of the eigenvectors of one of the two states at random, one obtains a certain answer with probability $\frac{1}{2}\sin^2\theta$, that is 0.25 in the same example. It is what happens in quantum cryptography, in module 7, when the receiver reads a digit in a basis chosen at random. The measurement that errs as little as possible, but that sometimes errs, guesses instead with probability $\frac{1}{2}(1 + \sin\theta)$, 0.854, according to the formula proved in an exercise of lesson 10 of Algebra. Which of the three measurements is preferable depends on the cost attributed to an error and on that attributed to the absence of an answer.
 ```
 
-## Problem: Watching over a passage {#sorvegliare}
+## Problem: Joint probability of the outcomes and final population {#sorvegliare}
 
-With the hypotheses of (4) compute how many measurements are needed for the system to remain in the initial state with probability greater than 0.99. Then compute the probability of finding it in $\ket{0}$ at time $T$ when the intermediate outcomes are not recorded.
+Under the assumptions of (4), find the smallest number of measurements for which the probability of obtaining only zeros exceeds 0.99. Then calculate the probability of finding the system in $\ket{0}$ at time $T$ regardless of earlier outcomes.
 
 ```svolgimento
-For large $n$ $P_n \approx 1 - \pi^2/4n$, and the condition $\pi^2/4n < 0.01$ gives $n > 247$. The exact value for $n = 247$ is 0.9901, and the estimate is adequate. With 64 measurements, the greatest number of the experiment cited, the theoretical value is 0.962.
+For large $n$ the first-order approximation $P_n \approx 1 - \pi^2/4n$ gives $\pi^2/4n < 0.01$, hence $n \geq 247$ for integer $n$. At $n = 247$ the exact expression gives 0.9901 to four decimal places. Evaluating (4) for successive integers starting at one shows that the probability first exceeds 0.99 between 245 and 246 measurements, rising from 0.989979 to 0.990020. The minimum is therefore 246, one fewer than the first-order estimate. For 64 measurements the probability of obtaining only zeros is about 0.9622.
 
-If the intermediate outcomes are not recorded one must add the probabilities of all the histories that end in $\ket{0}$, including those in which the system has passed into $\ket{1}$ and has come back. Between one measurement and the next the system changes state with probability $s = \sin^2(\pi/2n)$, whatever the starting one, and is like a probabilistic machine with two states. The difference between the probabilities of 0 and of 1 is multiplied at every step by $1 - 2s = \cos(\pi/n)$, and after $n$ steps
+To find the final population of $\ket{0}$, sum the probabilities of all sequences ending in zero, including those in which the system reached $\ket{1}$ and returned. In each interval the transition probability is $s = \sin^2(\pi/2n)$ from either state. Each step multiplies the population difference by $1 - 2s = \cos(\pi/n)$. Since the initial difference is one and the populations always sum to one, after $n$ measurements the population of the initial level is
 
 $$p_0 = \frac{1}{2}\left(1 + \cos^n\frac{\pi}{n}\right).$$
 
-For $n = 1$ it is zero, for $n = 2$ it is 1/2, for $n = 16$ it is 0.866, and it tends to 1 as in the preceding case. The difference with respect to (4) is small when $n$ is large, because two passages are much less probable than none.
+For $n = 1$ the final population is zero and for $n = 2$ it is 1/2. For $n = 16$ it is about 0.8666, compared with 0.8569 for the sequence of zeros. Both probabilities approach one as $n$ increases. The difference comes from sequences with at least two transitions, one to leave the initial level and another to return to it.
 
-Although nobody reads the intermediate outcomes, the evolution is slowed down, because it is sufficient that the result be recorded by another system, by the process of decoherence described in lesson 10 of Algebra.
+Adding the probabilities assumes that the intermediate measurements have left physically distinguishable records in another system. Through the decoherence mechanism described in Algebra lesson 10, interference between different sequences disappears even if nobody reads those records.
 ```
 
 ## Problem: Preserving another sum {#altra_somma}

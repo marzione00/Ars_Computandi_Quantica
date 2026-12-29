@@ -23,7 +23,9 @@ export function means(count) {
 }
 
 export function figure() {
-  const scene = new Scene(it`La media dei risultati al crescere del numero delle misure`);
+  const scene = new Scene(
+    it`Media progressiva delle misure di Z e fascia di un errore standard intorno al valore atteso`,
+  );
   const values = means(COUNTS.at(-1));
   scene.board([WIDTH + 90, 130]);
   // The number of measurements is on a logarithmic scale.
@@ -43,13 +45,21 @@ export function figure() {
   for (const n of COUNTS) scene.engrave([at(n, 0)[0], 80, 0], whole(n), { size: 17, name: 'quiet' });
   scene.engrave([240, 114, 0], it`Numero delle misure`, { size: 17 });
   scene.plate(at(10000, EXPECTED), [26, -60], it`Valore atteso`, 'blue');
-  scene.plate(at(4, EXPECTED + DEVIATION / 2), [60, -60], it`Deviazione standard della media`, 'teal');
+  scene.plate(at(4, EXPECTED + DEVIATION / 2), [60, -60], it`Errore standard`, 'teal');
   scene.room(at(1, 1.6));
-  const steps = COUNTS.map((n, k) =>
-    k === 0
-      ? it`La prima misura fornisce uno dei due valori possibili, qui ${number(values[0], 0)}. Il valore atteso è ${number(EXPECTED, 2)}, che nessuna singola misura può restituire.`
-      : it`Dopo ${whole(n)} misure la media è ${number(values[n - 1], 3)}, e la sua deviazione standard ${number(DEVIATION / Math.sqrt(n), 3)}.`,
-  );
+  const steps = COUNTS.map((n, k) => {
+    if (!k)
+      return it`Nella prima prova si ottiene ${number(values[0], 0)}. I soli esiti di una misura di Z sono +1 e −1, mentre il valore atteso ${number(EXPECTED, 2)} è la loro media ponderata con le rispettive probabilità.`;
+    const average = number(values[n - 1], 3);
+    const error = number(DEVIATION / Math.sqrt(n), 4);
+    if (k === 1)
+      return it`Su ${whole(n)} misure la media osservata è ${average}. Le due curve delimitano una fascia che si estende per un errore standard, qui circa ${error}, da ciascun lato del valore atteso.`;
+    if (k === 2)
+      return it`Dopo ${whole(n)} prove la media è ${average}. Lo scarto dal valore atteso supera un errore standard, pari a ${error}. La media può quindi uscire dalla fascia fra le due curve.`;
+    if (k === 3)
+      return it`Su ${whole(n)} misure la media è ${average} e rientra nella fascia. L’errore standard è circa ${error} e diminuisce in proporzione all’inverso della radice del numero di prove.`;
+    return it`Dopo ${whole(n)} misure la media è ${average}. Rispetto al campione di cento misure l’errore standard si è ridotto a un decimo, cioè a ${error}.`;
+  });
   function show(k, t) {
     const n = 10 ** mix(Math.max(0, k - 1), k, t);
     // A hundred points for each factor of ten are more than the eye can tell.

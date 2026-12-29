@@ -23,7 +23,7 @@ export function commutator(n) {
 const SHOWN = 8;
 export function order() {
   const scene = new Scene(
-    it`La differenza fra i due prodotti di posizione e quantità di moto, livello per livello`,
+    it`Elementi diagonali del commutatore qp − pq per l’oscillatore troncato a quattro, sei e otto livelli`,
   );
   scene.board([SHOWN * 54 + 30, 170]);
   const columns = Array.from({ length: SHOWN }, (_, i) => {
@@ -40,9 +40,9 @@ export function order() {
   );
   const sizes = [4, 6, 8];
   const steps = [
-    it`Troncando le tabelle ai primi quattro livelli, la differenza fra i prodotti nei due ordini vale 1 sui primi tre e ${number(commutator(4)[3])} sull’ultimo: la somma degli elementi è sempre zero.`,
-    it`Con sei livelli il valore anomalo si sposta all’ultimo posto, e vale ${number(commutator(6)[5])}.`,
-    it`Con otto livelli accade lo stesso. La regola, che richiede il valore 1 ovunque, è soddisfatta soltanto da tabelle infinite: nessun sistema con un numero finito di stati possiede una posizione e una quantità di moto di questo genere.`,
+    it`Con quattro livelli, i primi tre elementi diagonali di qp − pq valgono 1 in unità di iħ e il quarto vale ${number(commutator(4)[3])}. La somma si annulla, come richiede la traccia di un commutatore di matrici finite.`,
+    it`Portando il numero di livelli a sei, anche la quarta e la quinta colonna raggiungono il valore 1. La sesta le compensa tutte con un valore di ${number(commutator(6)[5])}.`,
+    it`Con otto livelli si hanno sette valori uguali a 1 e un ultimo valore pari a −7. Qualunque sia la dimensione finita delle matrici, il vincolo sulla traccia impedisce che tutti i valori siano 1.`,
   ];
   function show(k, t) {
     const [was, is] = [sizes[Math.max(0, k - 1)], sizes[k]].map(commutator);
@@ -65,7 +65,9 @@ export function order() {
 /** The wave of a particle held in a box of unit width, at its n-th level. */
 export const standing = (n, x) => Math.sqrt(2) * Math.sin(n * Math.PI * x);
 export function box() {
-  const scene = new Scene(it`Le prime tre onde stazionarie di una particella chiusa in una scatola`);
+  const scene = new Scene(
+    it`Funzioni d’onda dei primi tre livelli di una buca a pareti infinite e densità di probabilità del terzo livello`,
+  );
   const { points } = wall(scene, { to: 1, top: 2, wide: 300, tall: 66, depth: 150, beside: 100 });
   const lift = list => list.map(([x, y, z]) => [x, y, z + 70]);
   scene.wire(lift(points(() => 0)), 'axis');
@@ -83,14 +85,14 @@ export function box() {
   scene.key(
     [130, 40, 236],
     [
-      ['blue', it`Onda`],
-      ['amber', it`Probabilità`],
+      ['blue', it`Funzione d’onda`],
+      ['amber', it`Densità di probabilità`],
     ],
   );
   const steps = [
-    it`Un’onda chiusa fra due pareti deve annullarsi agli estremi, come quella di una corda. La più semplice compie mezza oscillazione.`,
-    it`La seconda ne compie due mezze, e la sua energia è quattro volte quella della prima. I valori intermedi sono esclusi dalla condizione agli estremi.`,
-    it`La terza ha energia nove volte maggiore. Il quadrato dell’onda, in ambra, è la probabilità di trovare la particella in ciascun punto.`,
+    it`La funzione d’onda si annulla sulle due pareti della buca. Nello stato fondamentale fra le pareti è compresa una semionda, priva di nodi interni.`,
+    it`Al secondo livello le due semionde si raccordano in un nodo al centro della buca. Il numero d’onda raddoppia e l’energia, proporzionale al suo quadrato, quadruplica.`,
+    it`Al terzo livello l’energia è nove volte quella dello stato fondamentale. La curva color ambra rappresenta la densità di probabilità, pari al quadrato del modulo della funzione d’onda in blu.`,
   ];
   function show(k, t) {
     const [was, is] = [Math.max(1, k), k + 1];

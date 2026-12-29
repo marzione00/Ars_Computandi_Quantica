@@ -8,7 +8,7 @@ const pulse = x => Math.exp(-((x / 0.07) ** 2));
 /** A string that begins at 0 and has no other end: a pulse goes to the left and comes back. The speed is 1. */
 export const returning = (x, time, from = 0.62) => pulse(x - from + time) - pulse(-x - from + time);
 export function reflection() {
-  const scene = new Scene(it`Un impulso che si riflette all’estremo fisso di una corda`);
+  const scene = new Scene(it`Riflessione di un impulso gaussiano all’estremo fisso di una corda`);
   const { points, at } = wall(scene, { to: 1, top: 1, wide: 440, tall: 78, depth: 110 });
   const lift = list => list.map(([x, y, z]) => [x, y, z + 96]);
   const [post] = [at(0)];
@@ -18,10 +18,10 @@ export function reflection() {
   scene.room(...lift([at(0.6, 1.15), at(0.6, -1.05)]));
   const times = [0, 0.4, 0.62, 1.1];
   const steps = [
-    it`L’impulso si trova al centro della corda e si muove verso l’estremo fisso, a sinistra.`,
-    it`Avanza senza deformarsi, perché tutte le onde che lo compongono hanno la stessa velocità.`,
-    it`Nell’istante in cui raggiunge l’estremo, l’onda incidente e quella riflessa si annullano quasi dovunque.`,
-    it`L’impulso torna indietro rovesciato, con la stessa altezza e la stessa larghezza.`,
+    it`L’impulso si propaga verso sinistra, dove un vincolo mantiene l’estremo della corda nella posizione di equilibrio.`,
+    it`Finché è lontano dal vincolo, l’impulso conserva il profilo iniziale perché tutte le sue componenti si propagano alla stessa velocità.`,
+    it`Quando il centro dell’impulso raggiunge il vincolo, i profili dell’onda incidente e di quella riflessa sono opposti. In quell’istante lo spostamento si annulla lungo tutta la corda.`,
+    it`L’impulso riflesso si propaga verso destra con la stessa larghezza e la stessa ampiezza dell’impulso incidente, ma lo spostamento ha segno opposto.`,
   ];
   function show(k, t) {
     const time = between(times, k, t);
@@ -40,7 +40,7 @@ export function plucked(x, time, place = 1 / 3) {
   return (first(x - time) + first(x + time)) / 2;
 }
 export function string() {
-  const scene = new Scene(it`Una corda pizzicata in cinque istanti`);
+  const scene = new Scene(it`Quattro profili di una corda pizzicata a un terzo della lunghezza`);
   const { points, at } = wall(scene, { to: 1, top: 1, wide: 420, tall: 84, depth: 110 });
   const lift = list => list.map(([x, y, z]) => [x, y, z + 104]);
   for (const x of [0, 1]) {
@@ -53,10 +53,10 @@ export function string() {
   scene.room(...lift([at(1 / 3, 1.1), at(2 / 3, -1.05)]));
   const times = [0, 0.2, 0.5, 1];
   const steps = [
-    it`La corda viene tirata a un terzo della lunghezza e lasciata andare da ferma.`,
-    it`La punta si divide in due spigoli che si allontanano con velocità v. Fra di essi la corda è un segmento rettilineo che trasla.`,
-    it`Dopo un quarto di periodo uno spigolo si è già riflesso a un estremo, e la forma è diversa da quella di partenza.`,
-    it`Dopo mezzo periodo la corda ha la forma iniziale, rovesciata nei due sensi. Nell’altra metà del periodo ripercorre il moto all’indietro.`,
+    it`Si solleva la corda a un terzo della distanza fra i due estremi fissi e la si lascia libera con velocità iniziale nulla. Il tratteggio indica il profilo iniziale.`,
+    it`Dal vertice iniziale si allontanano due spigoli con velocità v. Il tratto di corda compreso fra gli spigoli si sposta mantenendosi rettilineo.`,
+    it`Dopo un quarto di periodo della fondamentale, lo spigolo diretto a sinistra ha già raggiunto il vincolo e si è riflesso, mentre l’altro si avvicina all’estremo destro.`,
+    it`Dopo mezzo periodo il vertice si trova a due terzi della lunghezza, sotto la posizione di equilibrio. Nella seconda metà del periodo i profili si susseguono in ordine inverso.`,
   ];
   function show(k, t) {
     start.fade(k ? 0.8 : 0);
@@ -84,7 +84,7 @@ export function group(x, time) {
   return [re / WHOLE, Math.hypot(re, im) / WHOLE];
 }
 export function packet() {
-  const scene = new Scene(it`Un gruppo di onde sull’acqua e una delle sue creste`);
+  const scene = new Scene(it`Velocità di una cresta e dell’inviluppo di un gruppo di onde in acqua profonda`);
   const { points, at } = wall(scene, { from: -45, to: 85, top: 1, wide: 520, tall: 62, depth: 110 });
   const lift = list => list.map(([x, y, z]) => [x, y, z + 84]);
   scene.wire(lift([at(-45), at(85)]), 'axis');
@@ -95,9 +95,9 @@ export function packet() {
   const start = -4 * Math.PI; // two crests behind the middle
   const times = [0, 20, 55];
   const steps = [
-    it`Il gruppo è centrato nell’origine, e la cresta segnata si trova due lunghezze d’onda dietro il centro.`,
-    it`La cresta avanza con velocità doppia, e ha quasi raggiunto il centro del gruppo.`,
-    it`La cresta ha superato il centro e si abbassa. Quando uscirà dal gruppo sarà scomparsa.`,
+    it`L’inviluppo è centrato nell’origine. La sfera individua una cresta dell’onda centrale a due lunghezze d’onda di distanza, a sinistra del centro del pacchetto.`,
+    it`In acqua profonda la velocità di fase delle onde di gravità è doppia della velocità di gruppo. La cresta segnata ha quindi quasi raggiunto il centro dell’inviluppo.`,
+    it`Superato il centro del pacchetto, la cresta si sposta verso la parte anteriore dell’inviluppo, dove l’ampiezza diminuisce.`,
   ];
   function show(k, t) {
     const time = mix(times[Math.max(0, k - 1)], times[k], t);

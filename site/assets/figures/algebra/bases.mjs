@@ -11,7 +11,9 @@ const FIRST = [
   [30, 20, 130],
 ];
 export function span() {
-  const scene = new Scene(it`Lo spazio generato da uno, due e tre vettori`);
+  const scene = new Scene(
+    it`Una retta, un piano e lo spazio tridimensionale generati aggiungendo un vettore indipendente a ogni passo`,
+  );
   scene.board([420, 320]);
   const origin = [130, 100, 0];
   const point = parts => origin.map((v, i) => v + parts.reduce((sum, c, j) => sum + c * FIRST[j][i], 0));
@@ -41,9 +43,9 @@ export function span() {
   const targets = [[1.5], [0.8, 0.7], [1, 0.3, 0.6]];
   const foot = scene.wire([point([1, 0.3]), point([1, 0.3, 0.6])], 'track dashed');
   const steps = [
-    it`I multipli di un solo vettore formano una retta, di dimensione 1.`,
-    it`Due vettori con direzioni diverse generano un piano. Ogni suo punto si raggiunge con una sola coppia di coefficienti, che qui sono 0,8 e 0,7.`,
-    it`Un terzo vettore, esterno al piano, permette di raggiungere ogni punto dello spazio. Un quarto sarebbe una combinazione dei primi tre.`,
+    it`I multipli del vettore azzurro, che è diverso da zero, formano una retta. Il vettore color ambra ha lo stesso verso e lunghezza pari a una volta e mezzo quella del primo.`,
+    it`I due vettori azzurri formano una base del piano che generano. Il vettore color ambra ha in questa base un’unica coppia di coordinate, 0,8 e 0,7.`,
+    it`Con il terzo vettore, esterno al piano, si ottiene una base dello spazio tridimensionale. Le coordinate del vettore color ambra sono ora 1, 0,3 e 0,6.`,
   ];
   function show(k, t) {
     line.fade(k ? 1 - arrived(1, k, t) * 0.7 : 1);
@@ -68,7 +70,7 @@ export function coordinates([x, y], [[a, b], [c, d]]) {
   return [(x * d - y * c) / area, (a * y - b * x) / area];
 }
 export function grids() {
-  const scene = new Scene(it`Un vettore in due sistemi di coordinate`);
+  const scene = new Scene(it`Coordinate dello stesso vettore nella base canonica e in una base obliqua`);
   const [unit, across, deep] = [44, 7, 6];
   scene.box([0, 0, -8], [across * unit, deep * unit, 8], 'board');
   const at = ([x, y]) => [unit * (x + 0.5), unit * (deep - 0.5 - y), 0];
@@ -108,8 +110,8 @@ export function grids() {
     ],
   );
   const steps = [
-    it`Nella base ordinaria il vettore ha coordinate 4 e 5: quattro passi lungo il primo asse e cinque lungo il secondo.`,
-    it`Nella base formata da (2, 1) e (1, 2) bastano un passo lungo il primo vettore e due lungo il secondo. La freccia in ambra è rimasta la stessa.`,
+    it`Nella base canonica le coordinate 4 e 5 del vettore color ambra si leggono lungo gli assi della griglia, a partire dall’origine.`,
+    it`Sommando al vettore (2, 1) il doppio di (1, 2) si ottiene ancora (4, 5). Nella base obliqua lo stesso vettore ha dunque coordinate 1 e 2.`,
   ];
   function show(k, t) {
     nets.forEach((net, i) => net.forEach(part => part.fade(i === k ? (k ? t : 1) : i < k ? 1 - t : 0)));
@@ -133,7 +135,7 @@ export const single = (j, x) =>
     1,
   );
 export function values() {
-  const scene = new Scene(it`Una parabola come somma di tre polinomi`);
+  const scene = new Scene(it`Interpolazione di tre punti mediante la somma di tre polinomi di secondo grado`);
   const { at, curve, marks, title } = wall(scene, { from: 0.5, to: 3.5, top: 3, wide: 420, tall: 150 });
   marks(PLACES);
   title(it`Variabile x`);
@@ -150,9 +152,9 @@ export function values() {
   const steps = [
     ...PLACES.map(
       (x, j) =>
-        it`Il polinomio che si annulla negli altri due punti, moltiplicato per ${told[j]}, assume questo valore per x = ${x}.`,
+        it`Il polinomio evidenziato assume il valore ${told[j]} per x = ${x} e si annulla nelle altre due ascisse assegnate. Il suo contributo modifica quindi una sola delle tre ordinate.`,
     ),
-    it`La somma dei tre passa per tutti i punti. I valori ${told[0]}, ${told[1]} e ${told[2]} sono le sue coordinate in questa base.`,
+    it`La parabola color ambra è il grafico della somma dei tre polinomi. Nella base di Lagrange le sue coordinate coincidono con le ordinate assegnate, ${told[0]}, ${told[1]} e ${told[2]}.`,
   ];
   function show(k, t) {
     parts.forEach((part, j) => part.fade(k === 3 ? 0.45 : j === k ? (k ? t : 1) : j < k ? 0.45 : 0));

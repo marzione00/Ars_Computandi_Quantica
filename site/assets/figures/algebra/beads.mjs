@@ -23,9 +23,7 @@ const PLUCKED = [1, 0, 0];
 const LAST = 9; // the time shown at the end of the first moment, in units of 1/ω₀
 
 export function figure() {
-  const scene = new Scene(
-    it`Tre perline su un filo teso, in un moto qualsiasi e nei tre modi di oscillazione`,
-  );
+  const scene = new Scene(it`Moto di tre perline su un filo teso e scomposizione nei tre modi normali`);
   const [gap, y, z, size] = [112, 76, 84, 52];
   scene.board([4 * gap + 48, 152]);
   const x = j => 24 + gap * j;
@@ -44,10 +42,10 @@ export function figure() {
   const ends = [position(PLUCKED, LAST), ...MODES.map(({ shape }) => shape.map(v => v * Math.SQRT2))];
   const told = MODES.map(({ square }) => number(Math.sqrt(square)));
   const steps = [
-    it`La sola prima perlina è stata spostata e lasciata andare. Il movimento si trasmette alle altre, e la forma del filo cambia di continuo senza una regola apparente.`,
-    it`Primo modo: le tre perline oscillano nello stesso verso, con la frequenza più bassa, ${told[0]} volte ω₀. La forma si conserva, e ne varia soltanto l’ampiezza.`,
-    it`Secondo modo: la perlina centrale resta ferma e le altre due si muovono in versi opposti. La frequenza è ${told[1]} volte ω₀.`,
-    it`Terzo modo: ogni perlina si muove in verso opposto alle vicine. I tratti di filo sono i più inclinati, il richiamo è il più intenso, e la frequenza sale a ${told[2]} volte ω₀.`,
+    it`Se si sposta soltanto la prima perlina e la si lascia libera, il moto che ne segue è la sovrapposizione dei tre modi normali. Poiché le frequenze sono diverse, la forma del filo varia nel tempo.`,
+    it`Nel primo modo le tre perline si muovono nello stesso verso e quella centrale ha l’ampiezza maggiore. La pulsazione è la più bassa delle tre, pari a ${told[0]} ω₀.`,
+    it`Nel secondo modo, di pulsazione ${told[1]} ω₀, la perlina centrale rimane ferma e quelle esterne oscillano in opposizione di fase.`,
+    it`Nel terzo modo la perlina centrale si muove in verso opposto alle due esterne. La pulsazione raggiunge il valore più alto, ${told[2]} ω₀.`,
   ];
   function show(k, t) {
     const moving = k ? ends[k].map(v => v * Math.cos(2 * Math.PI * t)) : position(PLUCKED, LAST * t);

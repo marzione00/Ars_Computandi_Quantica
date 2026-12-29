@@ -20,12 +20,18 @@ const INPUTS = [
 export const times = (matrix, vector) =>
   matrix.map(row => row.reduce((sum, entry, i) => sum + entry * vector[i], 0));
 const written = value =>
-  Math.abs(value) < 1e-9 ? '0' : Math.abs(value - S) < 1e-9 ? '1/√2' : number(value, 2);
+  Math.abs(value) < 1e-9
+    ? '0'
+    : Math.abs(Math.abs(value) - S) < 1e-9
+      ? value < 0
+        ? '−1/√2'
+        : '1/√2'
+      : number(value, 2);
 
 const ending = ([a, b]) => it` Le ampiezze in uscita sono ${written(a)} e ${written(b)}.`;
 
 export function figure() {
-  const scene = new Scene(it`La matrice della porta H applicata a uno stato, colonna per colonna`);
+  const scene = new Scene(it`Prodotto della matrice di Hadamard per i vettori di quattro stati di ingresso`);
   scene.board([430, 330]);
   const place = (r, c) => [90 + 80 * c, 40 + 80 * r, 0];
   const cells = H.map((row, r) =>
@@ -42,10 +48,10 @@ export function figure() {
   scene.plate([394, 60, 20], [40, -70], it`Ampiezze in uscita`, 'blue');
   scene.room([367, 40, TALL + 20], [117, 40, TALL]);
   const steps = [
-    it`L’ingresso |0⟩ seleziona la prima colonna della matrice, che compare in uscita: le due ampiezze valgono 1/√2.`,
-    it`L’ingresso |1⟩ seleziona la seconda colonna, il cui ultimo elemento è negativo.`,
-    it`Con entrambe le ampiezze in ingresso le colonne si combinano: nella prima riga i contributi si sommano, nella seconda si elidono, e il risultato è |0⟩.`,
-    it`Cambiando segno alla seconda ampiezza i ruoli delle righe si scambiano, e il risultato è |1⟩.`,
+    it`Per l’ingresso |0⟩ contribuisce soltanto la prima colonna di H, che rappresenta lo stato |+⟩.`,
+    it`Per l’ingresso |1⟩ si ottiene la seconda colonna di H. Il segno negativo della seconda componente caratterizza lo stato |−⟩.`,
+    it`Per l’ingresso |+⟩ le due colonne hanno lo stesso peso. Nella prima riga i contributi si sommano e nella seconda si annullano, dando lo stato |0⟩.`,
+    it`Per l’ingresso |−⟩ la seconda colonna cambia segno. I contributi si annullano nella prima riga e si sommano nella seconda, dando lo stato |1⟩.`,
   ].map((text, k) => text + ending(times(H, INPUTS[k])));
   const paint = (column, value) =>
     column.grow(value * TALL).colour(Math.abs(value) < 0.01 ? '' : value > 0 ? 'blue' : 'amber');

@@ -19,7 +19,9 @@ const CHOICES = [
   [3, 1, 2],
 ];
 export function figure() {
-  const scene = new Scene(it`Tre risonatori che si dividono la stessa energia, composta di elementi uguali`);
+  const scene = new Scene(
+    it`Ripartizioni di una stessa energia totale fra tre risonatori con elementi di energia di due diverse grandezze`,
+  );
   scene.board([400, 200]);
   const left = i => 40 + 120 * i;
   CHOICES[0].forEach((_, i) => {
@@ -48,10 +50,10 @@ export function figure() {
   scene.room([40, 36, UNIT + 20]);
   const [few, many] = [complexions(3, 3), complexions(3, 6)];
   const steps = [
-    it`Tre risonatori possiedono insieme l’energia E, divisa in tre elementi uguali: qui due al primo, uno al secondo, nessuno al terzo. Una distribuzione di questo genere si chiama complessione.`,
-    it`Assegnando tutti gli elementi al secondo si ha un’altra complessione. Scambiare fra loro due elementi non ne produce una nuova: conta quanti ne riceve ciascuno.`,
-    it`Sulla base la complessione è scritta con una stringa: 1 per ogni elemento, 0 per ogni passaggio al risonatore seguente. Tre cifre 1 si collocano in cinque posti in ${few} modi.`,
-    it`Dimezzando gli elementi, a parità di energia, le complessioni diventano ${many}. Il loro numero cresce senza limite quando gli elementi si riducono.`,
+    it`Dei tre elementi uguali in cui è divisa l’energia E, il primo risonatore ne riceve due, il secondo uno e il terzo nessuno. Planck chiama «complessione» una ripartizione di questo tipo.`,
+    it`I tre elementi sono ora assegnati al secondo risonatore. Poiché gli elementi sono indistinguibili, scambiarli fra loro lascia invariata la complessione.`,
+    it`Nella stringa 10101 ogni 1 indica un elemento e ogni 0 separa due risonatori consecutivi. Scegliendo le tre posizioni degli 1 fra le cinque disponibili si ottengono ${few} complessioni.`,
+    it`Dimezzando l’energia di ciascun elemento, per rappresentare la stessa energia totale occorrono sei elementi. Le posizioni possibili per i due separatori in una stringa di otto cifre danno ${many} complessioni.`,
   ];
   function show(k, t) {
     const now = t < 0.5 && k ? k - 1 : k;

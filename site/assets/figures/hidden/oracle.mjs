@@ -10,7 +10,9 @@ const lane = i => 40 + 50 * i;
 const [IN, BOX, OUT] = [30, 210, 420];
 
 export function figure() {
-  const scene = new Scene(it`Un oracolo interrogato con un ingresso alla volta e con una sovrapposizione`);
+  const scene = new Scene(
+    it`Interrogazioni dell’oracolo della congiunzione logica su singoli ingressi e su una loro sovrapposizione`,
+  );
   scene.board([470, 250]);
   INPUTS.forEach((x, i) => {
     scene.wire([
@@ -25,11 +27,11 @@ export function figure() {
   scene.plate([BOX + 90, 14, 70], [60, -60], it`Oracolo`, 'teal');
   scene.room([IN, lane(0), 60]);
   const steps = [
-    it`L’oracolo riceve un ingresso x e restituisce la coppia formata da x e da f(x), qui la congiunzione delle due cifre.`,
-    it`Un procedimento classico lo interroga con un ingresso per volta: per x = 01 ottiene f(x) = 0.`,
-    it`Un’altra interrogazione, con x = 11, dà f(x) = 1. Ogni valore richiede una consultazione.`,
-    it`Un procedimento quantistico può interrogarlo con la sovrapposizione dei quattro ingressi: lo stato in uscita contiene le quattro coppie.`,
-    it`La misura ne conserva una sola, estratta a caso. L’informazione su tutti i valori si perde, se prima non si fanno interferire i termini.`,
+    it`Il primo registro contiene due bit e il secondo parte da zero. L’oracolo conserva l’ingresso x e scrive nell’altro registro la congiunzione f(x) delle due cifre.`,
+    it`Per l’ingresso 01 la prima cifra è zero. La risposta alla prima interrogazione classica è quindi f(01) = 0.`,
+    it`La seconda interrogazione classica riguarda 11, l’unico ingresso per cui entrambe le cifre valgono uno e quindi f(11) = 1.`,
+    it`Con i quattro ingressi in sovrapposizione uniforme, una sola interrogazione produce quattro termini di uguale ampiezza. Il secondo registro vale uno soltanto nel termine associato a 11.`,
+    it`La misura dei due registri seleziona una delle quattro coppie equiprobabili. In questa prova la lettura 100 corrisponde all’ingresso 10 e al valore f(10) = 0.`,
   ];
   const ASKED = [[], [1], [3], [0, 1, 2, 3], [0, 1, 2, 3]];
   function show(k, t) {
