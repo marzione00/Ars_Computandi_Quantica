@@ -1,54 +1,56 @@
 ---
 titolo: Gli algoritmi di Deutsch e di Deutsch–Jozsa
-obiettivo: Determinare una proprietà globale di una funzione con una sola interrogazione.
+obiettivo: Ricavare dalle ampiezze finali il criterio che distingue una funzione costante da una bilanciata e confrontare il numero di interrogazioni nei modelli classico e quantistico.
 simbolo: oracolo
 slide: 94
 fonti: D. Deutsch, Quantum Theory, the Church–Turing Principle and the Universal Quantum Computer, 1985 | D. Deutsch, R. Jozsa, Rapid Solution of Problems by Quantum Computation, 1992 | R. Cleve, A. Ekert, C. Macchiavello, M. Mosca, Quantum Algorithms Revisited, 1998 | Mermin, §2.2
 ---
-Nel 1985 David Deutsch propose di confrontare le risorse necessarie a un calcolatore classico e a uno quantistico per determinare se una funzione di un bit sia costante. Il procedimento codifica i valori della funzione nelle fasi relative delle ampiezze e ne sfrutta l’interferenza. Nella versione originaria si otteneva una risposta conclusiva in metà dei casi. La variante deterministica oggi in uso fu pubblicata nel 1998 da Richard Cleve, Artur Ekert, Chiara Macchiavello e Michele Mosca nell’ambito di uno studio sulla struttura comune a diversi algoritmi quantistici.
+Nella lezione 3.2, misurando i registri dopo il calcolo di una funzione, si otteneva il valore della funzione per un solo ingresso. Per stabilire se una funzione di un bit sia costante occorre invece confrontare i valori che essa assume su entrambi gli ingressi. Nel 1985 David Deutsch mostrò come ricavare questa informazione con una sola interrogazione e una probabilità di risposta conclusiva pari a 1/2.
 
-## Il problema di Deutsch {#problema}
+La versione pubblicata nel 1998 da Richard Cleve, Artur Ekert, Chiara Macchiavello e Michele Mosca dà una risposta certa. Il circuito riproduce il principio dell’interferometro della lezione 1.1. Ai due cammini corrispondono i due ingressi della funzione e lo sfasamento relativo determina quale delle due uscite si osserva.
 
-Delle quattro funzioni da un bit a un bit due sono **costanti**, $f(x) = 0$ e $f(x) = 1$, e due **bilanciate**, $f(x) = x$ e $f(x) = 1 \oplus x$. La funzione è accessibile soltanto attraverso un oracolo, cioè un dispositivo che ne calcola i valori e del quale si ignora la costruzione, e si chiede se sia costante oppure bilanciata, ossia di determinare il bit $f(0) \oplus f(1)$.
+## Funzioni costanti e bilanciate di un bit {#problema}
 
-Un procedimento classico deve interrogare l’oracolo due volte, poiché dopo una sola risposta, per esempio $f(0) = 0$, rimangono possibili sia una funzione costante sia una bilanciata, e nessuna elaborazione di quel valore permette di decidere.
+Delle quattro funzioni da un bit a un bit, $f(x) = 0$ e $f(x) = 1$ sono **costanti** perché ciascuna assume lo stesso valore sui due ingressi. Le altre due, $f(x) = x$ e $f(x) = 1 \oplus x$, si dicono **bilanciate** perché assumono una volta il valore zero e una volta il valore uno. Distinguere le due classi equivale a determinare il bit $f(0) \oplus f(1)$, che vale zero nel primo caso e uno nel secondo.
 
-## La soluzione quantistica {#deutsch}
+Si suppone di poter valutare la funzione soltanto mediante un **oracolo**, del quale si conosce la modalità d’uso e si ignora la realizzazione interna. Come unità di costo si assume una chiamata all’oracolo, detta *interrogazione*. Se, per esempio, la prima interrogazione classica dà $f(0) = 0$, restano possibili la funzione costante zero e l’identità. Poiché per ciascuna risposta al primo ingresso rimangono due funzioni di classi diverse, per decidere con certezza occorre interrogare l’oracolo anche sull’altro ingresso.
 
-Si prepari il bersaglio dell’oracolo nello stato $\ket{-}$. Per il ritorno di fase esposto nella prima lezione, l’oracolo moltiplica ciascun termine per un segno determinato dal valore della funzione:
+## Interferenza delle ampiezze nell’algoritmo di Deutsch {#deutsch}
+
+Nella versione quantistica si usa l’oracolo reversibile definito dalla formula (1) nella lezione 3.2. Se si prepara il bersaglio nello stato $\ket{-}$, la somma modulo due agisce come l’identità quando la funzione vale zero e come la porta X quando vale uno. Per il ritorno di fase della lezione 3.1 si ha quindi
 
 $$U_f \ket{x}\ket{-} = (-1)^{f(x)}\ket{x}\ket{-}.$$
 
-Se il registro d’ingresso si trova nello stato $\ket{+}$, dopo l’interrogazione esso contiene $((-1)^{f(0)}\ket{0} + (-1)^{f(1)}\ket{1})/\sqrt{2}$, e l’ultima porta H lo trasforma in
+Si prepari ora il qubit d’ingresso nello stato $\ket{+}$. Per linearità, dopo una sola applicazione dell’oracolo il suo stato è $((-1)^{f(0)}\ket{0} + (-1)^{f(1)}\ket{1})/\sqrt{2}$, mentre quello del bersaglio rimane invariato. Applicando H al qubit d’ingresso si ottiene
 
 $$\frac{(-1)^{f(0)} + (-1)^{f(1)}}{2}\ket{0} + \frac{(-1)^{f(0)} - (-1)^{f(1)}}{2}\ket{1}.$$
 
-Se i due valori coincidono la seconda ampiezza è nulla, e la misura dà 0; se sono diversi è nulla la prima, e la misura dà 1. L’esito è uguale a $f(0) \oplus f(1)$ con certezza, dopo una sola interrogazione.
+Quando i valori della funzione coincidono, la differenza dei due segni si annulla e si legge zero. Quando i valori sono diversi, si annulla la somma dei segni e si legge uno. La misura restituisce dunque $f(0) \oplus f(1)$ con certezza.
 
 ```figura nome=deutsch
-Per ciascuna delle quattro funzioni si confrontano le ampiezze del registro dopo l’oracolo e prima della misura, rappresentando con colonne rivolte verso il basso i valori negativi.
+A sinistra della porta H sono rappresentate le ampiezze dopo l’interrogazione, a destra quelle che precedono la misura. Le colonne rivolte verso il basso indicano ampiezze negative. Scorrendo le quattro funzioni si osserva quale colonna si annulla in uscita.
 ```
 
 ```esempio vista=interference
-// Riconosce che la funzione f(x) = 1 XOR x è bilanciata.
+// Il circuito riconosce che la funzione f(x) = 1 XOR x è bilanciata.
 
-// Il registro contiene l’ingresso della funzione.
+// Il qubit a rappresenta l’ingresso della funzione.
 qubit a;
 // Il qubit è il bersaglio dell’oracolo.
 qubit b;
-// Il bit riceve la risposta.
+// Il bit c distingue il caso costante dal caso bilanciato.
 bit c;
-// Porta il bersaglio nello stato 1.
+// La porta X prepara il bersaglio nello stato 1.
 x b;
-// Porta il bersaglio nello stato meno.
+// La porta H trasforma lo stato 1 nello stato meno.
 h b;
-// Prepara la sovrapposizione dei due ingressi.
+// La porta H prepara l’ingresso nello stato più.
 h a;
-// L’oracolo somma al bersaglio il valore di x.
+// La CNOT somma x al bersaglio modulo due.
 cx a, b;
-// L’oracolo somma al bersaglio 1, e l’interrogazione è conclusa.
+// La porta X aggiunge 1 modulo due e completa l’unica interrogazione.
 x b;
-// Fa interferire i due segni.
+// Dopo la porta H i due contributi all’ampiezza di 0 si annullano.
 h a;
 // L’esito 1 indica che i due valori della funzione sono diversi.
 c = measure a;
@@ -57,38 +59,40 @@ c = measure a;
 1 1
 ```
 
-L’algoritmo stabilisce la relazione fra i due valori e lascia ignoti i valori stessi: per la funzione $f(x) = x$ e per la sua negazione l’esito è identico, e gli stati finali differiscono per un segno complessivo, inosservabile. Si ricava un solo bit di informazione, quanto ne fornirebbe un’interrogazione classica, relativo però a entrambi i valori della funzione.
+Nel programma la CNOT e la successiva X costituiscono insieme una sola chiamata all’oracolo. Per la funzione $f(x) = x$ basterebbe la sola CNOT. In entrambi i casi si legge uno, perché negare la funzione cambia simultaneamente i segni delle due ampiezze della (2). Il segno complessivo è una fase globale, per cui dall’esito si risale alla relazione fra i valori della funzione senza poter stabilire quale dei due ingressi dia uno.
 
-## La generalizzazione a molti ingressi {#jozsa}
+## Ampiezza della stringa nulla nell’algoritmo di Deutsch–Jozsa {#jozsa}
 
-Nel 1992 Deutsch e Richard Jozsa estesero il problema a funzioni di $n$ bit, delle quali si sa in anticipo che sono costanti oppure bilanciate, assumono cioè il valore 1 esattamente su metà degli ingressi. Il circuito è quello già descritto, con $n$ qubit nel registro. Dopo l’oracolo lo stato è una somma di $2^n$ termini con segni $(-1)^{f(x)}$; l’applicazione di H a ciascun qubit trasforma ogni $\ket{x}$ in una combinazione nella quale $\ket{0 \ldots 0}$ compare sempre con il coefficiente $1/\sqrt{2^n}$, e l’ampiezza di questo esito risulta
+Nel 1992 Deutsch e Richard Jozsa estesero il problema a funzioni da $n$ bit a un bit. Una funzione si dice bilanciata se vale uno per esattamente metà degli ingressi. Già con due bit la congiunzione, che vale uno soltanto per 11, non è né costante né bilanciata. Si restringe perciò il problema alle funzioni che appartengono a una delle due classi. Questa ipotesi prende il nome di *promessa*.
+
+Nella versione a una sola interrogazione, una porta H su ciascuno degli $n$ qubit d’ingresso prepara una sovrapposizione uniforme di $2^n$ termini. L’oracolo ne modifica le ampiezze introducendo i segni $(-1)^{f(x)}$. Il secondo strato di porte H trasforma ciascun vettore $\ket{x}$ in una sovrapposizione in cui il coefficiente di $\ket{0 \ldots 0}$ è sempre $1/\sqrt{2^n}$. Moltiplicando questo coefficiente per l’ampiezza di ciascun termine in ingresso e sommando i contributi si ottiene
 
 $$A_{0 \ldots 0} = \frac{1}{2^n}\sum_x (-1)^{f(x)}.$$
 
-Essa è la media dei segni, e vale $\pm 1$ per una funzione costante, 0 per una bilanciata. Se la misura dà $0 \ldots 0$ la funzione è costante; qualunque altro esito prova che è bilanciata.
+Per una funzione costante tutti i segni coincidono e la loro media vale $\pm 1$. Per una funzione bilanciata, a ogni termine positivo ne corrisponde uno negativo e la media è nulla. Sotto la promessa data, la misura restituisce dunque $0 \ldots 0$ con certezza nel primo caso e con probabilità zero nel secondo.
 
 ```esempio vista=amplitudes
-// Riconosce che la funzione f(x) = x2 XOR (x1 AND x0) è bilanciata.
+// Il circuito verifica che la funzione f(x) = x2 XOR (x1 AND x0) è bilanciata.
 
-// Il registro contiene i tre bit dell’ingresso.
+// Il registro a contiene le tre cifre dell’ingresso.
 qubit[3] a;
 // Il qubit è il bersaglio dell’oracolo.
 qubit b;
-// Tre bit conservano la lettura del registro.
+// I tre bit registrano gli esiti delle misure sui qubit di a.
 bit[3] c;
-// Porta il bersaglio nello stato 1.
+// La porta X prepara il bersaglio nello stato 1.
 x b;
-// Porta il bersaglio nello stato meno.
+// La porta H prepara il bersaglio nello stato meno.
 h b;
-// Prepara la sovrapposizione degli otto ingressi.
+// Il primo strato di porte H assegna la stessa ampiezza agli otto ingressi.
 h a;
-// L’oracolo somma al bersaglio la cifra x2.
+// La CNOT somma al bersaglio la cifra x2 modulo due.
 cx a[2], b;
-// L’oracolo somma al bersaglio la congiunzione delle altre due cifre.
+// La Toffoli somma la congiunzione di x1 e x0 e completa l’interrogazione.
 ccx a[1], a[0], b;
-// Fa interferire gli otto segni.
+// Il secondo strato di porte H annulla le ampiezze delle stringhe che iniziano per 0.
 h a;
-// Un esito diverso da 000 prova che la funzione è bilanciata.
+// La lettura dà sempre una stringa diversa da 000.
 c = measure a;
 ```
 ```uscita
@@ -98,23 +102,27 @@ c = measure a;
 111 1/4
 ```
 
-La funzione dell’esempio vale 1 su quattro degli otto ingressi, e l’esito 000 ha probabilità nulla in accordo con la (3).
+Fissate le due cifre di destra, invertire la prima cifra cambia sempre il valore della funzione. Gli otto ingressi si dividono quindi in quattro coppie, ciascuna con un valore zero e un valore uno. Poiché i due termini di ciascuna coppia hanno segni opposti, la porta H sul primo qubit annulla le ampiezze delle stringhe che iniziano per zero.
 
-## Il confronto con i procedimenti classici {#confronto}
+Alle coppie di cifre 00, 01, 10 e 11 la congiunzione associa rispettivamente i segni +, +, + e −. Formando le somme e le differenze di questi quattro termini, le due porte H rimanenti danno per le stringhe 100, 101, 110 e 111 del registro d’ingresso le ampiezze 1/2, 1/2, 1/2 e −1/2, a meno di una fase globale.
 
-Un procedimento deterministico che debba rispondere con certezza può essere costretto a eseguire $2^{n-1} + 1$ interrogazioni: finché ha esaminato al più metà degli ingressi, ottenendo sempre lo stesso valore, entrambe le possibilità restano aperte. Rispetto a questo termine di paragone il vantaggio dell’algoritmo quantistico è esponenziale.
+Al passo 10, subito prima delle misure, la scheda **Ampiezze** riporta anche la cifra del bersaglio, che si trova ancora nello stato meno. Alla stringa 100 del registro d’ingresso corrispondono perciò le due righe 1000 e 1001, ciascuna con probabilità 1/8. Sommandole si ritrova la probabilità 1/4 indicata nella tabella per 100. Lo stesso vale per le altre tre stringhe.
 
-Il vantaggio si riduce a un numero costante di interrogazioni se si ammette una piccola probabilità di errore. Un procedimento probabilistico interroga la funzione su $k$ ingressi casuali e dichiara che è costante se le risposte sono tutte uguali, sicché sbaglia soltanto quando la funzione è bilanciata, con probabilità
+## Numero di interrogazioni e probabilità di errore {#confronto}
+
+Nel caso peggiore un algoritmo classico deterministico richiede $2^{n-1} + 1$ interrogazioni. Infatti, se ha esaminato soltanto metà degli ingressi e ha ricevuto sempre la stessa risposta, la funzione può ancora essere costante oppure assumere il valore opposto su tutti gli ingressi restanti. Basta interrogare un nuovo ingresso per distinguere i due casi. Se invece compaiono prima due risposte diverse, la promessa assicura che la funzione sia bilanciata.
+
+Ammettendo una probabilità di errore prefissata, si possono estrarre $k$ ingressi in modo indipendente e uniforme, con reinserimento. Si dichiara che la funzione è costante se tutte le risposte coincidono. La decisione è sempre corretta per una funzione costante. Per una funzione bilanciata si commette un errore se le risposte sono tutte zero oppure tutte uno, due eventi disgiunti ed equiprobabili. La probabilità di errore in questo caso è
 
 $$P_{\text{errore}} = 2 \cdot \frac{1}{2^k} = \frac{1}{2^{k-1}},$$
 
-indipendente da $n$, e undici interrogazioni sono sufficienti a ridurre l’errore a meno di uno su mille. Il problema appartiene dunque alla classe BPP, e la separazione dimostrata da Deutsch e Jozsa riguarda i soli procedimenti esatti.
+indipendente da $n$. Con undici interrogazioni l’errore è pari a 1/1024, inferiore a un millesimo.
 
-Questa constatazione orientò le ricerche successive: la richiesta di un problema nel quale il vantaggio resistesse anche al confronto con gli algoritmi probabilistici condusse nel giro di due anni ai lavori di Bernstein e Vazirani, di Simon e di Shor, che sono l’argomento dei prossimi due moduli.
+Nel problema di Deutsch–Jozsa, dunque, se si richiede una risposta certa, il numero di interrogazioni classiche nel caso peggiore cresce esponenzialmente, mentre al circuito quantistico ne basta una. Se si ammette una probabilità di errore piccola ma costante, anche il campionamento classico richiede un numero di interrogazioni indipendente dalla lunghezza dell’ingresso. La lezione 4.1 distingue il costo delle interrogazioni da quello delle altre operazioni del circuito.
 
-## Esercizio: Una funzione costante {#costante}
+## Esercizio: Oracolo della funzione costante uno {#costante}
 
-Si scriva l’oracolo della funzione che vale 1 su ogni ingresso. L’esito della misura deve essere 00.
+Si completi il circuito inserendo sul solo bersaglio b, fra i due strati di porte H sul registro di ingresso, l’oracolo che somma uno modulo due per ogni ingresso. La misura deve dare 00. Poiché anche la funzione costante zero darebbe 00, la verifica controlla inoltre l’azione dell’oracolo sul bersaglio.
 
 ```inizio
 qubit[2] a;
@@ -123,7 +131,7 @@ bit[2] c;
 x b;
 h b;
 h a;
-// L’oracolo.
+// Si inseriscano qui le porte che realizzano l’oracolo sul qubit b.
 
 h a;
 c = measure a;
@@ -135,7 +143,7 @@ bit[2] c;
 x b;
 h b;
 h a;
-// Il valore 1 viene sommato al bersaglio qualunque sia l’ingresso.
+// La porta X somma 1 al bersaglio modulo due per tutti e quattro gli ingressi.
 x b;
 h a;
 c = measure a;
@@ -151,9 +159,9 @@ cx a[0], b;
 h a;
 c = measure a;
 ```
-```regola richiede="x\s+b\s*;[\s\S]*\bx\s+b\s*;"
-L’oracolo è ancora vuoto, e realizza la funzione che vale sempre 0.
+```regola dopo=4 bersaglio=b
+Si mantengano la preparazione e la lettura del circuito iniziale. Il blocco inserito deve scambiare le due ampiezze del qubit b senza controlli né sfasamenti relativi.
 ```
 ```suggerimento
-Il valore da sommare non dipende dal registro `a`, e l’oracolo è privo di controlli.
+Per la funzione costante uno il bersaglio deve passare da 0 a 1 e da 1 a 0 qualunque sia il contenuto del registro `a`.
 ```

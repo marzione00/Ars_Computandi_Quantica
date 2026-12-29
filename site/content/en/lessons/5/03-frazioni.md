@@ -108,7 +108,7 @@ A **continued fraction** expresses a number as a succession of divisions:
 
 $$\frac{11}{16} = \frac{1}{1 + \frac{5}{11}} = \frac{1}{1 + \frac{1}{2 + \frac{1}{5}}}.$$
 
-The terms 1, 2, 5 are the quotients of the successive divisions of 16 by 11, of 11 by 5 and of 5 by 1, that is, those of Euclid’s algorithm for the greatest common divisor. Interrupting the expansion one obtains the **convergents**, in order 1/1, 2/3 and 11/16, each of which is the best approximation among all the fractions with a denominator not greater than its own.
+The quotients 1, 2 and 5 are those of Euclid’s algorithm for the greatest common divisor of 16 and 11. The integer part of 11/16 is zero. Starting with that term and including one more quotient at each step gives the **convergents** 0/1, 1/1, 2/3 and 11/16.
 
 ```figura nome=quoziente
 The expansion of 11/16 represented by means of a rectangle filled with squares. The number of squares of each size is a term of the continued fraction.

@@ -1,74 +1,78 @@
 ---
 titolo: L’amplificazione di ampiezza
-obiettivo: Estendere la ricerca a un algoritmo qualsiasi e stimarne la probabilità di successo.
+obiettivo: Costruire la riflessione rispetto allo stato preparato da un circuito unitario e distinguere l’amplificazione della probabilità di successo dalla sua stima.
 simbolo: crescita
 fonti: G. Brassard, P. Høyer, An Exact Quantum Polynomial-Time Algorithm for Simon’s Problem, 1997 | G. Brassard, P. Høyer, M. Mosca, A. Tapp, Quantum Amplitude Amplification and Estimation, 2002 | S. A. Cook, The Complexity of Theorem-Proving Procedures, 1971 | Mermin, §4.4
 ---
-Lo stato iniziale dell’algoritmo di Grover assegna la stessa probabilità a ogni elemento. Se si dispone già di un procedimento quantistico che prepara la soluzione con probabilità maggiore, è utile conservare questo vantaggio nella fase di amplificazione. Nel 1997 Gilles Brassard e Peter Høyer mostrarono che la costruzione geometrica si estende agli stati preparati da un algoritmo quantistico arbitrario. Insieme a Michele Mosca e Alain Tapp svilupparono poi la teoria generale dell’**amplificazione di ampiezza**.
+Nella lezione 0.4 un circuito verifica una formula booleana su otto assegnazioni equiprobabili. La misura del qubit che contiene il valore della formula dà uno con probabilità 3/8, senza indicare quale assegnazione abbia reso vera la formula. Se si conserva la sovrapposizione delle otto assegnazioni, si può usare l’esito della verifica per modificare le loro ampiezze prima di misurare il registro.
 
-## Dalla ricerca all’amplificazione {#generale}
+La stessa idea si applica quando la preparazione favorisce già alcune assegnazioni. In tal caso la costruzione geometrica di 6.2 si estende sostituendo alla riflessione rispetto allo stato uniforme quella rispetto allo stato effettivamente preparato. Il procedimento prende il nome di **amplificazione di ampiezza**.
 
-Sia $W$ un circuito privo di misure che trasforma $\ket{0 \ldots 0}$ in uno stato $\ket{\psi}$, e sia $p$ la probabilità che una misura di $\ket{\psi}$ fornisca una soluzione. Separando le componenti si ha
+## Riflessione rispetto allo stato preparato dal circuito {#generale}
+
+Sia $W$ un circuito unitario che porta il registro dallo stato $\ket{0 \ldots 0}$ allo stato $\ket{\psi}$. Si indichi con $p$ la probabilità di ottenere una soluzione misurando $\ket{\psi}$ nella base di calcolo. Se tale probabilità è compresa strettamente fra zero e uno, si possono raccogliere i termini dello sviluppo in due somme ortogonali, una per gli esiti che non soddisfano la condizione e una per quelli che la soddisfano. Normalizzando separatamente le due somme si ottengono i vettori A e B della decomposizione
 
 $$\ket{\psi} = \sqrt{1 - p}\,\ket{A} + \sqrt{p}\,\ket{B},$$
 
-identica alla (1) della lezione precedente con $\sin\theta = \sqrt{p}$. La riflessione rispetto a $\ket{A}$ si ottiene come prima dall’oracolo; quella rispetto a $\ket{\psi}$ si realizza applicando l’inverso di $W$, che riporta $\ket{\psi}$ in $\ket{0 \ldots 0}$, poi il cambio di segno relativo a questo stato, e di nuovo $W$:
+in cui $\sin\theta = \sqrt{p}$, come nella (1) di 6.2. L’oracolo cambia il segno delle ampiezze delle soluzioni e realizza quindi, nel piano dei due vettori, la riflessione rispetto alla retta generata da $\ket{A}$. Per riflettere rispetto a $\ket{\psi}$ si applica anzitutto l’inverso di $W$, che trasforma $\ket{\psi}$ in $\ket{0 \ldots 0}$. In questa base si lascia invariata la componente lungo lo stato di tutti zeri, indicato nella (2) con un solo zero, e si inverte il segno della componente ortogonale. Riapplicando $W$ si ottiene
 
 $$2\ket{\psi}\bra{\psi} - I = W\left(2\ket{0}\bra{0} - I\right)W^{-1}.$$
 
-Quando $W$ è composto di sole porte H si ritrova il diffusore di Grover. Dopo $k$ iterazioni la probabilità di successo è $\sin^2((2k+1)\theta)$, e per renderla prossima a 1 ne occorrono circa $\pi/(4\sqrt{p})$.
+Se $W$ applica una porta H a ciascun qubit, la (2) coincide con il diffusore di Grover, ossia con la riflessione rispetto allo stato uniforme. Con una preparazione diversa cambia l’angolo iniziale, mentre la dipendenza dal numero delle iterazioni conserva la forma ricavata in 6.2. Dopo $k$ iterazioni la probabilità di successo vale $\sin^2((2k+1)\theta)$ e, se quella iniziale è piccola, il primo massimo si raggiunge dopo circa $\pi/(4\sqrt{p})$ iterazioni.
 
-## Una formula booleana {#formula}
+## Verifica di una formula booleana e ripristino del qubit ausiliario {#formula}
 
-Si riprenda la formula del modulo 0, $(x_2 \vee x_1) \wedge \neg x_0$, soddisfatta da tre assegnazioni su otto. Un’estrazione casuale riesce con probabilità $p = 3/8$. Una sola iterazione porta l’angolo da $\theta$ a $3\theta$, e con l’identità $\sin 3\theta = 3\sin\theta - 4\sin^3\theta$ si calcola
+Affinché la formula di 0.4, $(x_2 \vee x_1) \wedge \neg x_0$, sia vera, l’ultima cifra deve valere zero e almeno una delle prime due deve valere uno. Fra le otto assegnazioni equiprobabili soltanto 010, 100 e 110 soddisfano la condizione, per cui $p = 3/8$. Poiché una sola iterazione porta l’angolo da $\theta$ a $3\theta$, applicando l’identità $\sin 3\theta = 3\sin\theta - 4\sin^3\theta$ e raccogliendo il seno dell’angolo iniziale si ricava
 
 $$P_1 = p\,(3 - 4p)^2 = \frac{3}{8} \cdot \left(\frac{3}{2}\right)^2 = \frac{27}{32} \approx 0{,}844.$$
 
-Il programma mostra come una verifica classica diventi un oracolo: il valore della disgiunzione viene calcolato su un ausiliario, impiegato per cambiare il segno e poi cancellato ripetendo le stesse operazioni nell’ordine opposto, perché altrimenti l’ausiliario resterebbe entangled con il registro e il diffusore non avrebbe effetto.
+Per costruire l’oracolo si registra temporaneamente nel qubit ausiliario w il valore della disgiunzione delle prime due variabili. Una volta invertita l’ultima cifra, la porta CZ cambia il segno dell’ampiezza quando sia w sia la cifra appena invertita valgono uno.
+
+Perché tutte le assegnazioni possano interferire quando il diffusore agisce sul registro, il qubit ausiliario deve trovarsi nello stesso stato per tutte. Si ripristina quindi l’ultima cifra e si applica l’inversa della disgiunzione reversibile di 3.2. L’ausiliario torna a zero, mentre i segni introdotti dalla CZ rimangono associati alle tre assegnazioni cercate.
 
 ```esempio vista=results
-// Cerca un’assegnazione che soddisfi la formula (x2 OR x1) AND NOT x0.
+// Il circuito amplifica le tre assegnazioni che soddisfano (x2 OR x1) AND NOT x0.
 
-// Il registro contiene le tre variabili.
+// I qubit di a rappresentano le variabili nell’ordine x2, x1, x0 da sinistra a destra.
 qubit[3] a;
-// L’ausiliario riceve il valore della disgiunzione.
+// Il qubit ausiliario w parte dallo stato zero.
 qubit w;
-// Tre bit conservano l’assegnazione trovata.
+// I tre bit di c conservano l’assegnazione misurata.
 bit[3] c;
-// Definisce la disgiunzione di p e q, sommata al qubit r.
+// La porta somma a r, modulo due, la disgiunzione di p e q.
 gate disgiunzione p, q, r {
-  // Nega entrambi gli ingressi, secondo la legge di De Morgan.
+  // Le due X negano gli ingressi per applicare la legge di De Morgan.
   x p; x q;
-  // Somma al terzo qubit la congiunzione delle negazioni.
+  // La Toffoli somma a r il prodotto delle due negazioni.
   ccx p, q, r;
-  // Ripristina gli ingressi.
+  // Le due X ripristinano i valori di p e q.
   x p; x q;
-  // Nega il risultato e ottiene la disgiunzione.
+  // L’ultima X completa la disgiunzione negando il risultato intermedio.
   x r;
 }
-// Prepara la sovrapposizione delle otto assegnazioni.
+// Le tre H preparano le otto assegnazioni con la stessa ampiezza.
 h a;
-// Calcola nell’ausiliario il valore di x2 OR x1.
+// Il qubit w riceve il valore di x2 OR x1.
 disgiunzione a[2], a[1], w;
-// Nega x0.
+// Il qubit a[0] assume il valore di NOT x0.
 x a[0];
-// Cambia il segno delle assegnazioni che soddisfano entrambe le condizioni.
+// La CZ cambia il segno dell’ampiezza quando w e a[0] valgono entrambi uno.
 cz w, a[0];
-// Ripristina x0.
+// La seconda X ripristina il valore di x0.
 x a[0];
-// Cancella l’ausiliario con la trasformazione inversa.
+// L’inversa della disgiunzione riporta w a zero per tutte le assegnazioni.
 inv @ disgiunzione a[2], a[1], w;
-// Il diffusore comincia riportando lo stato uniforme in 000.
+// Le tre H portano la componente uniforme nella direzione di 000.
 h a;
-// Trasforma 000 in 111.
+// Le tre X scambiano ciascuna stringa con il suo complemento.
 x a;
-// Cambia il segno quando le tre cifre valgono 1.
+// La Z con due controlli cambia il segno della sola ampiezza di 111.
 ctrl(2) @ z a[2], a[1], a[0];
-// Riporta 111 in 000.
+// Le tre X riportano la componente di segno invertito in 000.
 x a;
-// Conclude il diffusore.
+// Le tre H completano il diffusore a meno del segno globale di 6.1.
 h a;
-// Legge un’assegnazione, corretta con probabilità 27/32.
+// La misura dà una delle tre assegnazioni cercate con probabilità complessiva 27/32.
 c = measure a;
 ```
 ```uscita
@@ -82,37 +86,49 @@ c = measure a;
 111 1/32
 ```
 
-Le tre assegnazioni che soddisfano la formula, 010, 100 e 110, hanno ciascuna probabilità 9/32. Una seconda iterazione condurrebbe l’angolo oltre 180° e farebbe diminuire la probabilità, perché $\theta$ è già grande: l’amplificazione è utile quando le soluzioni sono rare.
+Nella tabella ciascuna delle tre soluzioni ha probabilità 9/32, mentre a ciascuna delle altre cinque assegnazioni corrisponde una probabilità di 1/32. Se si omette la sola istruzione che riporta w a zero, le assegnazioni con valori diversi della disgiunzione restano associate a stati ortogonali dell’ausiliario. Fra i due gruppi viene così a mancare l’interferenza e la probabilità complessiva di successo scende a 15/32.
 
-## Amplificazione con probabilità di successo unitaria {#esatta}
+Nel circuito completo la prima iterazione porta già il vettore oltre l’asse verticale. Poiché $\theta$ vale circa 37,8°, dopo due iterazioni l’angolo sarebbe di circa 188,8°, vicino alla direzione orizzontale, e la probabilità di successo scenderebbe a 3/128.
 
-Se $p$ è nota, l’ultimo passo si può correggere in modo che l’angolo finale sia esattamente 90°, diminuendo opportunamente la probabilità di partenza oppure sostituendo ai cambi di segno fasi più piccole, e l’algoritmo diventa esatto. In questo modo Brassard e Høyer resero deterministico l’algoritmo di Simon, e la stessa tecnica si applica a ogni algoritmo quantistico la cui probabilità di successo sia conosciuta.
+## Amplificazione esatta per una probabilità iniziale nota {#esatta}
 
-## La stima dell’ampiezza {#stima}
+Nell’esempio precedente l’angolo supera i 90° già al termine della prima iterazione. Se la probabilità iniziale $p$ è nota e positiva, si può scegliere un angolo iniziale minore, tale che un suo multiplo dispari valga 90°.
 
-L’iterazione è una rotazione di $2\theta$, e i suoi autovalori sono $e^{\pm 2 i \theta}$. La stima della fase del modulo 5, applicata a questo operatore, fornisce dunque $\theta$ e con esso $p = \sin^2\theta$. Con $T$ applicazioni dell’iterazione l’errore sulla stima di $p$ è dell’ordine di
+Nel caso della (3), per esempio, si prepari un qubit indipendente che dia uno con probabilità 2/3. Se l’oracolo richiede sia che l’assegnazione soddisfi la formula sia che il nuovo qubit valga uno, la probabilità iniziale si riduce da 3/8 a 1/4. Con il nuovo angolo di 30° basta una sola iterazione, purché anche la riflessione si riferisca allo stato congiunto. In alternativa, si può mantenere la preparazione iniziale e modificare le fasi delle due operazioni nell’ultima iterazione.
+
+Nel 1997 Gilles Brassard e Peter Høyer impiegarono una forma di amplificazione esatta per il problema di Simon. La costruzione generale per una probabilità nota è esposta nel teorema 4 del lavoro di Brassard, Høyer, Michele Mosca e Alain Tapp pubblicato nel 2002.
+
+## Stima della probabilità di successo e conteggio delle soluzioni {#stima}
+
+Se interessa la frequenza delle soluzioni fra le assegnazioni, si può ricavare l’angolo iniziale dalle fasi dell’operatore di iterazione. Nel piano della (1) questo operatore è una rotazione di $2\theta$ e ha autovalori $e^{\pm 2 i \theta}$. Le due fasi hanno segno opposto, ma a entrambe corrisponde lo stesso valore di $\theta$ nell’intervallo fra zero e un quarto di giro e quindi la stessa probabilità $p = \sin^2\theta$.
+
+La stima della fase di 5.1 richiede qui di applicare l’iterazione sotto il controllo di altri qubit. In questa circostanza il segno globale del diffusore di 6.1 diventa una fase relativa fra i due valori del controllo e occorre tenerne conto.
+
+Per una probabilità fissata fra zero e uno, con un numero $T$ di applicazioni dell’iterazione sufficientemente grande, il termine principale del limite sull’errore assoluto nella stima di $p$ è proporzionale a
 
 $$\frac{\sqrt{p\,(1-p)}}{T},$$
 
-mentre con $T$ campioni indipendenti sarebbe $\sqrt{p(1-p)/T}$. Per ottenere una cifra decimale in più bastano dieci volte le operazioni, invece di cento. Quando la probabilità cercata è la frazione $M/N$ delle soluzioni il procedimento le conta, e questa applicazione è nota come conteggio quantistico; in generale esso accelera quadraticamente qualunque metodo Monte Carlo il cui campionamento si possa eseguire in modo reversibile.
+mentre la deviazione standard della frequenza su $T$ prove indipendenti è $\sqrt{p(1-p)/T}$. Il limite completo del teorema 12 del lavoro del 2002 comprende anche un termine inversamente proporzionale al quadrato del numero di applicazioni e vale con probabilità almeno pari all’81%. Quest’ultimo termine può incidere sensibilmente quando la probabilità è molto vicina a zero o a uno.
 
-## Ripetizioni indipendenti e amplificazione quantistica {#classico}
+Se la preparazione è uniforme, la probabilità di successo vale $M/N$. Il **conteggio quantistico** consiste nel moltiplicare la stima di questa probabilità per il numero degli elementi, così da stimare quante soluzioni vi siano nell’insieme.
 
-L’amplificazione classica della probabilità, introdotta nel modulo 0, consiste nella ripetizione: se un algoritmo riesce con probabilità $p$ e il successo è riconoscibile, occorrono in media $1/p$ esecuzioni, contro le $1/\sqrt{p}$ della versione quantistica. Le esecuzioni classiche sono però indipendenti, si possono interrompere e distribuire fra più macchine, mentre le iterazioni quantistiche devono susseguirsi nello stesso stato coerente, sicché la profondità del circuito cresce in proporzione al loro numero.
+## Costo delle prove indipendenti e profondità del circuito {#classico}
 
-Il guadagno è limitato, ma il metodo si applica in condizioni molto generali. Gli algoritmi classici per la soddisfacibilità, che esplorano un albero di scelte escludendo in anticipo i rami inutili, oppure partono da un’assegnazione casuale e la correggono a piccoli passi, hanno una probabilità di successo per singola esecuzione molto superiore a $2^{-n}$, e l’amplificazione, applicata a quegli stessi algoritmi, ne dimezza l’esponente. Dal punto di vista pratico bisogna però tenere conto della lentezza delle porte protette dagli errori: un vantaggio soltanto quadratico viene assorbito dalla differenza di velocità fra i due tipi di calcolatore, a meno che il problema sia abbastanza grande da richiedere un tempo di calcolo molto lungo.
+Quando si può verificare il risultato di ogni prova, un procedimento che riesce con probabilità $p$ richiede in media $1/p$ esecuzioni indipendenti per ottenere il primo successo. Se la probabilità è piccola e la preparazione è reversibile, l’amplificazione richiede un numero di applicazioni del circuito e del suo inverso dell’ordine di $1/\sqrt{p}$. Le prove indipendenti si possono distribuire fra più macchine, mentre in un singolo circuito di amplificazione ogni iterazione agisce sullo stato prodotto dalla precedente.
 
-## Esercizio: Amplificazione per una formula con due soluzioni {#altra_formula}
+Nel caso di una formula di n variabili con un’unica assegnazione che la soddisfa, un’estrazione uniforme ha probabilità di successo $2^{-n}$. Un metodo Monte Carlo che tenga conto delle clausole può assegnare alla soluzione una probabilità maggiore. Per confrontare i tempi di esecuzione occorre allora stabilire quanto costi preparare in modo reversibile questa distribuzione, eseguire il circuito inverso e verificare la formula a ogni iterazione.
 
-Si scriva l’oracolo per la formula $x_2 \wedge \neg x_0$, soddisfatta da due assegnazioni su otto. Con $p = 1/4$ una sola iterazione è sufficiente per ottenere il successo certo.
+## Esercizio: Oracolo per una formula indipendente dalla cifra centrale {#altra_formula}
+
+Si completi il circuito con l’oracolo di fase per $x_2 \wedge \neg x_0$, lasciando invariate la preparazione, il diffusore e la misura. Si individuino le due assegnazioni che soddisfano la formula e si verifichi che, partendo da $p = 1/4$, dopo una sola iterazione ciascuna delle due si ottenga con probabilità 1/2.
 
 ```inizio
 qubit[3] a;
 bit[3] c;
 h a;
-// L’oracolo.
+// Si inserisca qui l’oracolo per la formula assegnata.
 
-// Il diffusore.
+// Il diffusore agisce sulle tre variabili.
 h a;
 x a;
 ctrl(2) @ z a[2], a[1], a[0];
@@ -124,7 +140,7 @@ c = measure a;
 qubit[3] a;
 bit[3] c;
 h a;
-// La negazione di x0 permette di usare una fase controllata; la variabile x1 non interviene.
+// Le due X su a[0] fanno agire la CZ quando x2 vale uno e x0 vale zero.
 x a[0];
 cz a[2], a[0];
 x a[0];
@@ -147,6 +163,9 @@ x a;
 h a;
 c = measure a;
 ```
+```regola dopo=3
+Si conservino la preparazione, il diffusore e la misura. L’oracolo deve cambiare il segno delle sole ampiezze di 100 e 110.
+```
 ```suggerimento
-Per questa formula non serve alcun ausiliario: è sufficiente una porta `cz` fra due porte X.
+Poiché la variabile centrale è libera, si può applicare la CZ ai soli qubit esterni. Si consideri quale dei due debba essere invertito prima della porta e ripristinato dopo.
 ```

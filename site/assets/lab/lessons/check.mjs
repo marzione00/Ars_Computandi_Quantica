@@ -28,7 +28,7 @@ export function check(text, exercise) {
   if (!same(mine, right))
     return no(it`Le dichiarazioni dei qubit e dei bit devono rimanere quelle del testo di partenza.`);
   for (const rule of exercise.rules) {
-    if (rule.gates && !allowed(mine, rule)) return no(rule.message);
+    if (rule.after === undefined && !allowed(mine, rule)) return no(rule.message);
     if (rule.after !== undefined && !completion(mine, right, compile(exercise.start), rule))
       return no(rule.message);
   }
@@ -65,6 +65,7 @@ function gateName(op) {
 
 // Count logical layers from dependencies on wires, not from crossings in the drawing.
 function allowed(program, rule) {
+  if (!rule.gates && rule.count === undefined && rule.depth === undefined) return true;
   const layers = program.qubits.map(() => 0);
   let count = 0;
   for (const op of program.ops) {
@@ -72,7 +73,8 @@ function allowed(program, rule) {
       layers.fill(Math.max(...layers));
       continue;
     }
-    if (op.kind !== 'gate' || op.condition || !rule.gates.includes(gateName(op))) return false;
+    if (op.kind !== 'gate' || op.condition) return false;
+    if (rule.gates && !rule.gates.includes(gateName(op))) return false;
     count++;
     const wires = [...op.targets, ...op.controls.map(c => c.wire)];
     const layer = 1 + Math.max(...wires.map(i => layers[i]));
@@ -104,7 +106,6 @@ function sameOperation(a, b) {
 
 function completion(mine, right, start, rule) {
   const { after, controls } = rule;
-  const target = start.qubits.indexOf(rule.target);
   const fixed = start.ops.filter(op => op.kind !== 'barrier');
   const end = fixed.length - after;
   const cut = program => {
@@ -118,9 +119,21 @@ function completion(mine, right, start, rule) {
   };
   const given = cut(mine);
   const wanted = cut(right);
+  if (!given || !wanted) return false;
+  const block = { ...mine, ops: given };
+  if (!allowed(block, rule)) return false;
+  // Compare the full transformation, including relative phases across inputs.
+  if (rule.target === undefined || rule.complement !== undefined) {
+    if (given.some(op => op.condition)) return false;
+    const reference = { ...right, ops: wanted };
+    if (rule.complement === undefined) return transformation(block, reference).passed;
+    // A Boolean oracle and its complement differ by a single X on the output.
+    const wire = start.qubits.indexOf(rule.complement);
+    if (wire < 0) return false;
+    return transformation(block, reference).passed || transformation(block, reference, wire).passed;
+  }
+  const target = start.qubits.indexOf(rule.target);
   if (
-    !given ||
-    !wanted ||
     given.some(
       op =>
         op.kind !== 'gate' ||
@@ -153,21 +166,26 @@ function completion(mine, right, start, rule) {
   return true;
 }
 
-function transformation(mine, right) {
+function transformation(mine, right, flip = null) {
   if ([mine, right].some(one => one.ops.some(op => op.kind !== 'gate' && op.kind !== 'barrier')))
     return no(it`L’esercizio richiede soltanto porte, senza misure.`);
   const n = right.qubits.length;
+  const matches = state => {
+    const result = act(mine.ops, state.copy());
+    if (flip !== null) result.flip(flip);
+    return result.overlap(act(right.ops, state)) >= 1 - 1e-9;
+  };
   for (let i = 0; i < 2 ** n; i++) {
     const start = new State(n);
     start.re[0] = 0;
     start.re[i] = 1;
-    if (act(mine.ops, start.copy()).overlap(act(right.ops, start.copy())) < 1 - 1e-9)
+    if (!matches(start))
       return no(it`Con l’ingresso |${start.label(i)}⟩ il risultato è diverso da quello richiesto.`);
   }
   // The same phase for every input: it is checked on the sum of all of them.
   const sum = new State(n);
   sum.re.fill(2 ** (-n / 2));
-  if (act(mine.ops, sum.copy()).overlap(act(right.ops, sum.copy())) < 1 - 1e-9)
+  if (!matches(sum))
     return no(
       it`La trasformazione è corretta sui singoli stati di base, mentre le fasi relative sono diverse da quelle richieste.`,
     );

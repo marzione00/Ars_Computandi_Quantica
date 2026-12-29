@@ -1,74 +1,84 @@
 ---
 titolo: Oracoli, interrogazioni e complessità
-obiettivo: Definire il costo di un algoritmo nel modello a interrogazioni e precisare la portata del confronto fra algoritmi classici e quantistici.
+obiettivo: Distinguere il tempo e lo spazio richiesti da un calcolo dal numero di interrogazioni a un oracolo e interpretare le inclusioni fra P, BPP, BQP e PSPACE.
 simbolo: oracolo
 fonti: A. M. Turing, On Computable Numbers, 1936 | A. M. Turing, Systems of Logic Based on Ordinals, 1939 | T. Baker, J. Gill, R. Solovay, Relativizations of the P =? NP Question, 1975 | D. Deutsch, Quantum Theory, the Church–Turing Principle and the Universal Quantum Computer, 1985 | E. Bernstein, U. Vazirani, Quantum Complexity Theory, 1997 | R. P. Feynman, Simulating Physics with Computers, 1982 | Mermin, §2.1
 ---
-Nel confronto fra due algoritmi si possono contare le operazioni elementari oppure, quando i dati sono accessibili attraverso una funzione, le interrogazioni necessarie a ricavarne una proprietà. La distinzione è essenziale per interpretare i risultati di Bernstein e Vazirani e di Simon. Un limite sul numero di interrogazioni riguarda l’accesso alla funzione e, da solo, non determina il costo complessivo del calcolo.
+Per eseguire il circuito a tre bit d’ingresso della lezione 3.3 occorrono dieci porte prima della misura. Cinque preparano i registri, due realizzano l’oracolo e le ultime tre fanno interferire le ampiezze. Per calcolare il costo in interrogazioni si conta invece quante volte il circuito consulta la funzione. In questo esempio la CNOT e la porta di Toffoli che costituiscono l’oracolo valgono insieme una sola chiamata.
 
-## Dalla calcolabilità al costo del calcolo {#calcolabilita}
+Scegliere quale risorsa misurare è il primo passo per confrontare due algoritmi. Nelle lezioni 4.2 e 4.3 si studierà quante interrogazioni occorrano per ricostruire i coefficienti di una funzione lineare o per trovare il periodo di una funzione assegnata.
 
-La **tesi di Church–Turing**, introdotta nel modulo 0, identifica le funzioni calcolabili per mezzo di un procedimento effettivo con quelle calcolabili dalla macchina che Alan Turing definì nel 1936. Il problema dell’arresto offre un esempio dei limiti che questa caratterizzazione impone all’esistenza di una soluzione algoritmica.
+## Tempo, spazio e probabilità di errore nelle classi di complessità {#calcolabilita}
 
-Per i problemi che ammettono una soluzione algoritmica resta da determinare il costo del procedimento. La teoria della complessità studia, fra le altre risorse, il tempo di esecuzione in funzione della lunghezza $n$ dell’ingresso e assume la crescita al più polinomiale di tale tempo come criterio di efficienza. La tabella riassume le **classi di complessità** rilevanti per i problemi di decisione, nei quali la risposta è espressa da un solo bit.
+Secondo la **tesi di Church–Turing**, ogni funzione calcolabile mediante un procedimento effettivo è calcolabile da una macchina di Turing. Nella lezione 0.1 si è visto che nessuna macchina del tipo definito da Alan Turing nel 1936 può decidere il problema dell’arresto in tutti i casi. La tesi permette di estendere questa conclusione a ogni procedimento effettivo.
 
-| Classe | Problemi di decisione che ammettono un procedimento |
+Per i problemi decidibili, la teoria della complessità studia come varino il tempo di esecuzione e lo spazio di memoria al crescere della lunghezza $n$ dell’ingresso. Come nella lezione 0.4, si considera efficiente un algoritmo il cui tempo di esecuzione nel caso peggiore sia limitato da un polinomio in tale lunghezza. La tabella riassume le condizioni di appartenenza a quattro **classi di complessità** per i problemi di decisione.
+
+| Classe | Condizione sul procedimento che decide il problema |
 |---|---|
-| P | deterministico, in tempo polinomiale |
-| BPP | probabilistico, in tempo polinomiale, con probabilità di errore non superiore a 1/3 per ogni ingresso |
-| BQP | quantistico, in tempo polinomiale, con la medesima tolleranza |
-| PSPACE | deterministico, con memoria polinomiale e senza limiti di tempo |
+| P | deterministico, con tempo di esecuzione polinomiale |
+| BPP | probabilistico classico, in tempo polinomiale, con probabilità di errore al più 1/3 su ogni ingresso |
+| BQP | quantistico, in tempo polinomiale, con probabilità di errore al più 1/3 su ogni ingresso |
+| PSPACE | deterministico, con spazio di memoria polinomiale, senza richiedere un limite polinomiale sul tempo |
 
-Il valore 1/3 è convenzionale, poiché la ripetizione del calcolo, seguita da una decisione a maggioranza, riduce la probabilità di errore in misura esponenziale rispetto al numero delle ripetizioni. Fra le classi elencate sussistono le inclusioni
+La soglia di errore di 1/3 fissata per BPP e BQP è convenzionale. Se si ripete il calcolo sullo stesso ingresso in prove indipendenti e si decide a maggioranza, la probabilità di errore decresce esponenzialmente con il numero delle prove. Per scendere sotto qualunque altra soglia positiva prefissata basta quindi un numero di ripetizioni indipendente dalla lunghezza dell’ingresso. Fra le quattro classi valgono le inclusioni
 
 $$\mathrm{P} \subseteq \mathrm{BPP} \subseteq \mathrm{BQP} \subseteq \mathrm{PSPACE}.$$
 
 ```figura nome=quantistiche
-La disposizione delle classi riflette le inclusioni dimostrate fra i tre modelli di calcolo, mentre le differenze di estensione delle regioni rappresentano separazioni congetturali.
+Ciascun livello contiene tutte le classi raffigurate sopra di esso. La diversa larghezza dei ripiani serve a rendere visibili le inclusioni anche quando si ignora se due classi consecutive coincidano.
 ```
 
-Ogni procedimento deterministico è un caso particolare di procedimento probabilistico, da cui segue la prima inclusione. Per la seconda bastano la costruzione reversibile del modulo 3, che simula il calcolo classico con un aumento polinomiale delle risorse, e la possibilità di generare un bit casuale misurando lo stato $H\ket{0}$. La terza inclusione riguarda lo spazio di memoria necessario per calcolare la probabilità di un esito. Benché i cammini di calcolo possano essere in numero esponenziale, se ne possono accumulare i contributi uno alla volta riutilizzando la stessa memoria.
+Poiché un algoritmo probabilistico può anche rinunciare a ogni scelta casuale, P è contenuta in BPP. Un circuito quantistico, a sua volta, può generare un bit casuale uniforme misurando lo stato $H\ket{0}$. Ripetendo la preparazione su qubit distinti si ottengono i bit indipendenti necessari all’algoritmo probabilistico, le cui operazioni deterministiche si possono eseguire in forma reversibile come nella lezione 3.2. La simulazione richiede tempo polinomiale, da cui segue la seconda inclusione.
 
-Per nessuna delle inclusioni nella (1) è stata dimostrata la disuguaglianza fra le due classi. Poiché BPP e BQP sono entrambe comprese fra P e PSPACE, una dimostrazione che separasse BPP da BQP implicherebbe anche la separazione fra P e PSPACE, uno dei problemi aperti della teoria classica della complessità.
+Per dimostrare l’inclusione di BQP in PSPACE si sfrutta il divario fra le due soglie di accettazione. Una stima della probabilità con errore inferiore a 1/6 permette di distinguere i valori fino a 1/3 da quelli a partire da 2/3. Per ciascun esito favorevole si sommano le ampiezze dei cammini che vi conducono e si calcola il quadrato del modulo della somma. Si sommano quindi le probabilità così ottenute, riutilizzando la stessa memoria per ciascun esito. Benché i cammini possano essere in numero esponenziale, per enumerarli ed eseguire il calcolo con la precisione richiesta basta uno spazio polinomiale, come dimostrano Bernstein e Vazirani nel teorema 8.4.
 
-## I vincoli fisici dei modelli di calcolo {#fisica}
+Per nessuna delle tre inclusioni della (1) si sa se le due classi coincidano. Se P coincidesse con PSPACE, anche le due classi intermedie sarebbero uguali. Dimostrare che BPP è diversa da BQP risolverebbe dunque anche il problema, tuttora aperto, della separazione fra P e PSPACE.
 
-La versione quantitativa della tesi di Church–Turing afferma che una macchina di Turing probabilistica può simulare ogni modello di calcolo fisicamente realizzabile con un aumento al più polinomiale del tempo di esecuzione. Il riferimento alla realizzabilità del modello rende la validità della tesi dipendente dalle leggi fisiche che governano il dispositivo.
+## La tesi di Church–Turing estesa e la simulazione dei sistemi fisici {#fisica}
 
-In una relazione del 1981, pubblicata l’anno successivo, Richard Feynman osservò che le risorse necessarie alla simulazione classica di un sistema quantistico sembravano crescere esponenzialmente con il numero dei suoi componenti. Propose quindi di affidare la simulazione a un dispositivo che obbedisse alle stesse leggi del sistema studiato. Nel 1985 David Deutsch definì una macchina di Turing quantistica, ne costruì un modello universale e propose di interpretare la tesi di Church–Turing come un principio fisico. Nel 1993 Ethan Bernstein e Umesh Vazirani applicarono al modello di Deutsch i metodi della teoria della complessità, definendo la classe BQP e dimostrandone le prime relazioni con le classi di complessità già note.
+La tesi formulata nella lezione 0.1 non pone limiti al tempo necessario per simulare un calcolo. Una sua versione quantitativa, detta *tesi di Church–Turing estesa*, afferma che una macchina di Turing probabilistica può simulare ogni calcolo fisicamente realizzabile con un aumento al più polinomiale del tempo di esecuzione. La validità di questa seconda affermazione dipende anche dalle leggi fisiche che regolano l’evoluzione del dispositivo.
 
-## Il modello a interrogazioni {#interrogazioni}
+Per descrivere lo stato puro di un sistema di qubit nella base di calcolo occorre, in generale, raddoppiare il numero delle ampiezze ogni volta che si aggiunge un qubit. Nella relazione del 1981 pubblicata l’anno successivo, Richard Feynman propose di studiare l’evoluzione di un sistema quantistico mediante un altro sistema quantistico. La crescita del numero delle ampiezze spiega la difficoltà della simulazione diretta, senza escludere l’esistenza di metodi classici più economici.
 
-Poiché una separazione assoluta delle classi è fuori dalla portata dei metodi conosciuti, il confronto viene condotto in un modello più semplice, nel quale si conta soltanto il numero delle volte in cui un procedimento consulta una funzione assegnata. L’idea risale ancora a Turing, che nella tesi di dottorato pubblicata nel 1939 considerò macchine autorizzate a rivolgersi a un **oracolo**, ossia a un dispositivo capace di rispondere in un solo passo alle domande di un certo tipo, e del quale non si chiede di spiegare il funzionamento.
+Nel 1985 David Deutsch propose di interpretare la tesi di Church–Turing come un principio fisico di simulazione universale e descrisse un modello quantistico della macchina di Turing. Il costo della simulazione fu oggetto del lavoro che Ethan Bernstein e Umesh Vazirani presentarono nel 1993 e pubblicarono in forma estesa nel 1997. A loro si devono la definizione di BQP e lo studio delle sue relazioni con le classi della (1).
 
-Sia dunque $f$ una funzione che associa a ogni stringa di $n$ bit una stringa di $m$ bit, e si supponga di sapere soltanto che essa appartiene a una famiglia determinata. Un procedimento classico sceglie un ingresso $x_1$, ne ottiene il valore $f(x_1)$, sceglie in base a questo un secondo ingresso, e così di seguito. La **complessità in interrogazioni** di un problema è il minimo numero di consultazioni che permette di risolverlo per ogni funzione della famiglia, con certezza oppure con una probabilità di errore prefissata.
+## Interrogazioni classiche e quantistiche a una funzione {#interrogazioni}
 
-Nel caso quantistico l’oracolo deve essere una trasformazione unitaria, e la scelta usuale è
+Nella tesi di dottorato, pubblicata nel 1939, Turing introdusse la nozione di **oracolo** per studiare quali problemi diventino risolubili quando una macchina può ottenere dall’esterno la risposta a domande di un tipo assegnato. Nel modello a interrogazioni si assume come unità di costo una chiamata all’oracolo e si escludono dal conteggio sia le operazioni interne all’oracolo sia quelle eseguite fra una chiamata e la successiva.
+
+Sia $f$ una funzione che a ogni stringa di $n$ bit associa una stringa di $m$ bit. Della funzione si conosce soltanto la famiglia a cui appartiene. Un algoritmo classico sceglie un ingresso $x_1$ e, ricevuta la risposta $f(x_1)$, può tenerne conto nella scelta dell’ingresso successivo.
+
+Fissati il modello di calcolo e la soglia di errore, per ciascun algoritmo che rispetti tale soglia su ogni funzione della famiglia si conta il numero di chiamate nel caso peggiore. La **complessità in interrogazioni** del problema è il minimo di questo numero al variare dell’algoritmo.
+
+Per interrogare la funzione su una sovrapposizione di ingressi si impiega la trasformazione unitaria della lezione 3.2,
 
 $$U_f \ket{x}\ket{t} = \ket{x}\ket{t \oplus f(x)},$$
 
-dove il primo registro contiene l’ingresso e il secondo, detto bersaglio, riceve il valore della funzione mediante uno XOR bit a bit. L’operatore è invertibile qualunque sia $f$, giacché applicandolo due volte si ottiene $t \oplus f(x) \oplus f(x) = t$; esso si riduce all’interrogazione classica quando il registro d’ingresso si trova in uno stato di base e il bersaglio in $\ket{0}$. Il confronto fra i due modelli è inoltre equo, perché da un circuito classico che calcoli $f$ si ricava, con la costruzione del modulo 3, un circuito per $U_f$ di dimensione paragonabile.
+dove il primo registro conserva l’ingresso e il secondo, detto bersaglio, riceve la somma modulo due, cifra per cifra, del proprio contenuto e del valore della funzione. Qualunque sia $f$, due applicazioni successive ripristinano il bersaglio, poiché $t \oplus f(x) \oplus f(x) = t$. Quando il primo registro è in uno stato della base di calcolo e il bersaglio è nello stato $\ket{0}$, la misura del secondo registro fornisce la stessa risposta di un’interrogazione classica.
 
-La linearità consente di applicare la (2) a una sovrapposizione di tutti gli ingressi. Il programma seguente interroga in questo modo, una volta sola, la funzione $f(x) = x_1 \wedge x_0$.
+Se si dispone di un circuito booleano per $f$, il procedimento di Bennett permette di costruire un circuito per $U_f$. Il numero di porte necessario alla costruzione concorre al costo complessivo del calcolo, mentre nel modello a interrogazioni l’intero circuito conta come una chiamata.
+
+Nel programma seguente l’oracolo della congiunzione $f(x) = x_1 \wedge x_0$ è una sola porta di Toffoli. Rispetto al primo programma della lezione 3.2 si sono aggiunte le misure di entrambi i registri.
 
 ```esempio vista=amplitudes
-// Interroga la funzione AND su tutti gli ingressi e legge entrambi i registri.
+// Il circuito calcola la congiunzione e misura i due ingressi e il risultato.
 
-// Il registro dell’ingresso contiene due qubit.
+// Le due cifre di a rappresentano l’ingresso della funzione.
 qubit[2] a;
-// Il bersaglio riceve il valore della funzione.
+// Il bersaglio b parte dallo stato zero.
 qubit b;
-// Tre bit conservano l’ingresso letto e il valore corrispondente.
+// In c le prime due cifre indicano l’ingresso e la terza il valore della funzione.
 bit[3] c;
-// Prepara la sovrapposizione dei quattro ingressi.
+// Le due porte H assegnano la stessa ampiezza a ciascuno dei quattro ingressi.
 h a;
-// Applica l’oracolo una sola volta.
+// La Toffoli inverte b soltanto nel termine in cui a vale 11.
 ccx a[1], a[0], b;
-// Legge la prima cifra dell’ingresso.
+// La prima misura registra la cifra di sinistra dell’ingresso.
 c[2] = measure a[1];
-// Legge la seconda cifra dell’ingresso.
+// La seconda misura completa la lettura dell’ingresso.
 c[1] = measure a[0];
-// Legge il valore della funzione per quell’ingresso.
+// L’ultima misura dà 1 se e solo se le prime due hanno dato entrambe 1.
 c[0] = measure b;
 ```
 ```uscita
@@ -79,43 +89,47 @@ c[0] = measure b;
 ```
 
 ```figura nome=oracolo
-Il confronto fra interrogazioni su singoli ingressi e su una loro sovrapposizione comprende la misura finale del registro.
+Le interrogazioni classiche sugli ingressi 01 e 11 danno rispettivamente 0 e 1. Nell’ultima scena, dopo l’interrogazione in sovrapposizione, la misura ha selezionato la coppia formata dall’ingresso 10 e dal valore 0, ossia la riga 100 della tabella.
 ```
 
-Dopo l’oracolo lo stato contiene i quattro valori di $f$, ma la misura ne restituisce uno soltanto, relativo a un ingresso estratto a sorte, e un procedimento classico otterrebbe la medesima informazione scegliendo $x$ a caso prima di interrogare la funzione. Il cosiddetto parallelismo quantistico è quindi, preso isolatamente, privo di utilità, e il vantaggio dei procedimenti che seguono deriva dalle operazioni eseguite fra l’oracolo e la misura, le quali fanno interferire i termini della sovrapposizione in modo che l’esito dipenda da una proprietà globale della funzione.
+Dopo l’interrogazione, a ciascuno dei quattro ingressi è associato il corrispondente valore di $f$. Poiché i quattro termini hanno la stessa ampiezza, la misura restituisce ciascuna coppia con probabilità 1/4. Un algoritmo classico che estraesse $x$ uniformemente prima di interrogare la funzione produrrebbe esattamente la stessa distribuzione.
 
-## La portata dei risultati relativi a un oracolo {#relativizzazione}
+Nella lezione 3.3, invece, fra l’interrogazione e la misura si applicava una porta H a ciascun qubit d’ingresso. Per effetto dell’interferenza, la probabilità della stringa nulla dipendeva dal numero di ingressi sui quali la funzione valeva uno. Il confronto con la misura diretta chiarisce il ruolo delle operazioni che il modello esclude dal conteggio.
 
-Le conclusioni che si possono trarre dagli oracoli sono limitate, come la teoria classica ha chiarito con esattezza. Nel 1975 Theodore Baker, John Gill e Robert Solovay costruirono due oracoli $A$ e $B$ tali che
+## Relativizzazione delle classi di complessità {#relativizzazione}
+
+Quando si concede a tutte le macchine che definiscono una classe l’accesso allo stesso oracolo, si dice che la classe è *relativizzata* a quell’oracolo. La relazione fra due classi può allora dipendere dall’oracolo scelto. Nel 1975 Theodore Baker, John Gill e Robert Solovay costruirono due oracoli $A$ e $B$ tali che
 
 $$\mathrm{P}^A = \mathrm{NP}^A, \quad \mathrm{P}^B \neq \mathrm{NP}^B,$$
 
-dove l’esponente indica che ogni macchina della classe può consultare l’oracolo e NP è la classe dei problemi le cui soluzioni si verificano in tempo polinomiale. Il teorema mostra che la relazione fra due classi può cambiare con l’oracolo, e che un ragionamento valido in presenza di qualunque oracolo è insufficiente a decidere se P e NP coincidano.
+dove l’esponente indica l’oracolo a disposizione delle macchine. Come si è visto nella lezione 0.4, un problema di decisione appartiene a NP se per ogni ingresso con risposta affermativa esiste un certificato di lunghezza polinomiale verificabile in tempo polinomiale, mentre per gli ingressi con risposta negativa nessun certificato supera la verifica.
 
-La medesima cautela si applica ai risultati di questo modulo. L’algoritmo di Simon dimostra che esiste un oracolo rispetto al quale BQP contiene problemi estranei a BPP, e quindi che nessuna simulazione classica efficiente dei calcolatori quantistici può trattare le funzioni consultate come scatole chiuse. Rimane possibile, in linea di principio, una simulazione che sfrutti la struttura interna dei circuiti, e l’esempio di Bernstein e Vazirani mostrerà che in alcuni casi essa esiste davvero.
+Se una dimostrazione dell’uguaglianza fra P e NP restasse valida in presenza di qualunque oracolo, contraddirebbe la seconda relazione della (3). Una dimostrazione della disuguaglianza con la stessa proprietà contraddirebbe la prima.
 
-Entro questi limiti il modello conserva un duplice interesse. Esso permette in primo luogo di stabilire limiti inferiori incondizionati, poiché il numero delle interrogazioni necessarie si dimostra con argomenti combinatori elementari; indica in secondo luogo quali strutture un calcolatore quantistico sappia riconoscere, e la periodicità, individuata in questo modo, condusse Peter Shor dall’algoritmo di Simon alla fattorizzazione degli interi, che sarà l’argomento del modulo 5.
+Anche per BPP e BQP occorre specificare quali informazioni sulla funzione siano accessibili all’algoritmo. Nella lezione 4.2, per esempio, dai fili di controllo delle CNOT si ricostruisce direttamente la stringa cercata. Se si dispone soltanto delle risposte classiche dell’oracolo occorrono tante interrogazioni quante sono le cifre della stringa.
 
-## Esercizio: Un oracolo per la disgiunzione {#disgiunzione}
+Il risultato di Daniel Simon, discusso nella lezione 4.3, implica l’esistenza di un oracolo rispetto al quale BPP è strettamente contenuta in BQP. Si esclude così una simulazione classica efficiente che debba funzionare per qualunque oracolo e possa soltanto interrogarlo. Resta aperto il problema generale della simulazione efficiente quando si dispone della descrizione completa del circuito.
 
-Si costruisca l’operatore $U_f$ definito dalla (2) per la funzione $f(x) = x_1 \vee x_0$, che vale 1 quando almeno una delle due cifre dell’ingresso vale 1. Il registro `a` deve risultare invariato alla fine del circuito, e la verifica controlla l’effetto su tutti gli stati di base e sulle loro sovrapposizioni.
+## Esercizio: Disgiunzione mediante la legge di De Morgan {#disgiunzione}
+
+Si realizzi l’operatore $U_f$ della (2) per la disgiunzione $f(x) = x_1 \vee x_0$. Come nell’esercizio della lezione 3.2, il registro `a` deve conservare l’ingresso e al bersaglio si deve applicare X se e solo se almeno una cifra dell’ingresso vale uno. Per applicare la legge di De Morgan si consideri l’unico ingresso per cui la disgiunzione vale zero. La verifica confronta anche le fasi relative dei termini di una sovrapposizione.
 
 ```inizio
 qubit[2] a;
 qubit b;
-// L’oracolo.
+// Si inseriscano le porte che sommano al bersaglio la disgiunzione dei due bit.
 
 ```
 ```soluzione confronta=trasformazione
 qubit[2] a;
 qubit b;
-// Per le leggi di De Morgan la disgiunzione è la negazione dell’AND delle negazioni: si negano gli ingressi.
+// Le due porte X negano le cifre dell’ingresso.
 x a;
-// Si calcola l’AND delle cifre negate.
+// La Toffoli inverte il bersaglio soltanto se l’ingresso originario era 00.
 ccx a[1], a[0], b;
-// Si ripristinano gli ingressi.
+// Le due porte X ripristinano l’ingresso.
 x a;
-// Si nega il risultato.
+// L’ultima X annulla l’inversione per 00 e inverte il bersaglio negli altri tre casi.
 x b;
 ```
 ```sbagliata
@@ -132,8 +146,8 @@ ccx a[1], a[0], b;
 x b;
 ```
 ```suggerimento
-Per una delle leggi di De Morgan, $x_1 \vee x_0$ è la negazione della congiunzione fra le negazioni di $x_1$ e di $x_0$.
+Per la legge di De Morgan, $x_1 \vee x_0$ si ottiene negando la congiunzione delle negazioni di $x_1$ e di $x_0$.
 ```
 ```suggerimento
-Gli ingressi negati prima della `ccx` devono essere negati una seconda volta, affinché il registro `a` torni al valore iniziale.
+Dopo la `ccx` occorre ripristinare entrambe le cifre del registro `a`. Si controlli infine in quali casi il bersaglio deve ancora essere invertito.
 ```

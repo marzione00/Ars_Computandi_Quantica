@@ -114,7 +114,7 @@ This observation directed the research that followed: the demand for a problem i
 
 ## Exercise: A constant function {#costante}
 
-Write the oracle of the function that is 1 on every input. The outcome of the measurement must be 00.
+Insert the oracle for the constant function 1 between the two layers of Hadamard gates on the input register. The oracle must act on the target b alone and add 1 modulo two for every input. Both constant functions give the measurement outcome 00, so the checker also tests how the oracle acts on the target.
 
 ```inizio
 qubit[2] a;
@@ -151,8 +151,8 @@ cx a[0], b;
 h a;
 c = measure a;
 ```
-```regola richiede="x\s+b\s*;[\s\S]*\bx\s+b\s*;"
-The oracle is still empty, and realises the function that is always 0.
+```regola dopo=4 bersaglio=b
+Keep the original preparation and readout. The inserted gates must swap the two amplitudes of b without using controls or introducing a relative phase.
 ```
 ```suggerimento
 The value to be added does not depend on the register `a`, and the oracle has no controls.

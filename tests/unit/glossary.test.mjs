@@ -77,6 +77,15 @@ test('gli indici sono quelli ricavati dalle lezioni', () => {
   }
   assert.ok(read('index.html').includes(`${entries.it.length} voci, ciascuna con una figura`));
 });
+test('il determinismo fisico è distinto dagli algoritmi deterministici', () => {
+  for (const language of LANGUAGES) {
+    const places = made[language].terms.find(term => term.id === 'caos').places;
+    const lessons = places.map(([name]) => name);
+    assert.ok(lessons.includes('fisica/01-stato'));
+    assert.ok(lessons.includes('fisica/06-matrici-onde'));
+    for (const name of ['4/01-oracoli', '4/02-bernstein']) assert.ok(!lessons.includes(name));
+  }
+});
 test('gli indici distinguono i termini della meccanica dagli omonimi di algebra e informatica', () => {
   for (const language of LANGUAGES) {
     const references = (id, lesson) =>

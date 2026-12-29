@@ -99,6 +99,97 @@ for (const language of ['it', 'en']) {
     assert.ok(check('qubit[4] q; h q[0]; cx q[0],q[2]; cx q[0],q[3]; cx q[2],q[1];', ghz).passed);
     assert.ok(!check('qubit[4] q; h q[0]; cx q[0],q[2]; cx q[0],q[3]; barrier q; cx q[2],q[1];', ghz).passed);
   });
+  test(`${language}: la disgiunzione con la legge di De Morgan richiede anche la negazione del bersaglio`, () => {
+    const disjunction = exercise('3/02-reversibile');
+    const circuit = 'qubit[2] a; qubit b; x a; ccx a[1], a[0], b; x a;';
+    assert.ok(!check(circuit, disjunction).passed);
+    assert.ok(check(circuit + ' x b;', disjunction).passed);
+  });
+  test(`${language}: Deutsch–Jozsa distingue gli oracoli costanti anche se entrambi danno 00`, () => {
+    const oracle = exercise('3/03-deutsch');
+    const insert = gates => oracle.solution.replace(/x b;(?=\s*h a;)/, gates);
+    assert.ok(check(insert('h b; z b; h b;'), oracle).passed);
+    for (const gates of ['x b; x b;', 'x b; z b;']) {
+      const wrong = insert(gates);
+      const [[label, p]] = outcomes(compile(wrong)).table;
+      assert.equal(label, '00');
+      assert.ok(p > 1 - 1e-9);
+      assert.ok(!check(wrong, oracle).passed);
+    }
+  });
+  test(`${language}: Bernstein–Vazirani controlla le CNOT dell’oracolo dopo l’espansione`, () => {
+    const bv = exercise('4/02-bernstein');
+    const insert = gates => bv.start.replace('h a;', 'h a; ' + gates);
+    assert.ok(check(insert('CX a[1], b; ctrl @ x a[2], b;'), bv).passed);
+    assert.ok(check(insert('for int k in {2, 1} { cx a[k], b; }'), bv).passed);
+    for (const gates of ['z a[1]; z a[2];', 'x b; cx a[1], b; cx a[2], b;']) {
+      const wrong = insert(gates);
+      assert.deepEqual(outcomes(compile(wrong)).table, outcomes(compile(bv.solution)).table);
+      assert.ok(!check(wrong, bv).passed);
+    }
+    assert.ok(!check(bv.solution.replace('h b;', 'h b; h b; h b;'), bv).passed);
+  });
+  test(`${language}: gli oracoli di periodo 11 ammettono entrambi i valori iniziali della funzione`, () => {
+    const simon = exercise('4/03-simon');
+    const insert = gates => simon.start.replace('h a;', 'h a; ' + gates);
+    const parity = 'cx a[0], b; cx a[1], b;';
+    assert.ok(check(insert(parity), simon).passed);
+    assert.ok(check(insert(parity + ' x b;'), simon).passed);
+    assert.ok(check(insert('cx a[0], a[1]; cx a[1], b; cx a[0], a[1];'), simon).passed);
+    for (const gates of ['z b; ' + parity, parity + ' z b;', parity + ' h b;']) {
+      const wrong = insert(gates);
+      const table = outcomes(compile(wrong)).table;
+      assert.equal(table.length, 2);
+      assert.ok(table.every(([label, p]) => ['00', '11'].includes(label) && Math.abs(p - 0.5) < 1e-9));
+      assert.ok(!check(wrong, simon).passed);
+    }
+    assert.ok(!check(insert(parity + ' reset b;'), simon).passed);
+  });
+  test(`${language}: la trasformata di 00 richiede due porte, anche con una sola istruzione`, () => {
+    const zero = exercise('5/01-fourier');
+    const prepare = gates => check('qubit[2] q; ' + gates, zero).passed;
+    assert.ok(prepare('h q;'));
+    assert.ok(prepare('h q[1]; barrier q; ry(pi/2) q[0];'));
+    assert.ok(prepare('for int k in [0:1] { h q[k]; }'));
+    assert.ok(!prepare('h q[0]; h q[0];'));
+    assert.ok(!prepare('h q; swap q[0], q[1];'));
+    assert.ok(!prepare('gate pair a,b { h a; h b; cx a,b; } pair q[0],q[1];'));
+  });
+  test(`${language}: gli oracoli di fase devono agire correttamente anche su ingressi diversi da quello uniforme`, () => {
+    for (const [file, register, high] of [
+      ['6/01-quattro', 'q', 1],
+      ['6/03-amplificazione', 'a', 2],
+    ]) {
+      const task = exercise(file);
+      const insert = gates => task.start.replace(`h ${register};`, `h ${register}; ${gates}`);
+      const low = `${register}[0]`;
+      const oracle = `negctrl @ z ${low}, ${register}[${high}];`;
+      assert.ok(check(insert(oracle), task).passed);
+      assert.ok(check(insert(`x ${low}; z ${low}; x ${low}; z ${low}; ${oracle}`), task).passed);
+      const wrong = insert(`x ${low}; ${oracle}`);
+      assert.deepEqual(outcomes(compile(wrong)).table, outcomes(compile(task.solution)).table);
+      assert.ok(!check(wrong, task).passed);
+      assert.ok(!check(insert(`reset ${low}; ${oracle}`), task).passed);
+    }
+  });
+  test(`${language}: il diffusore conserva le fasi relative tra le due soluzioni`, () => {
+    const task = exercise('6/02-rotazione');
+    const insert = gates => task.start.replace('c = measure q;', gates + ' c = measure q;');
+    const diffuser = 'h q; x q; h q[0]; ccx q[2], q[1], q[0]; h q[0]; x q; h q;';
+    assert.ok(check(insert(diffuser), task).passed);
+    for (const wrong of [
+      insert(diffuser + ' z q[2];'),
+      'qubit[3] q; bit[3] c; h q[2]; x q[0]; c = measure q;',
+    ]) {
+      const table = outcomes(compile(wrong)).table;
+      assert.deepEqual(
+        table.map(([label]) => label),
+        ['001', '101'],
+      );
+      assert.ok(table.every(([, p]) => Math.abs(p - 0.5) < 1e-9));
+      assert.ok(!check(wrong, task).passed);
+    }
+  });
   test(`${language}: codifica e correzioni equivalenti, senza sostituire il protocollo`, () => {
     const pair = exercise('7/02-superdensa');
     const transfer = exercise('7/03-teletrasporto');

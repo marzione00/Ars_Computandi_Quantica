@@ -97,7 +97,7 @@ The strings $y$ that satisfy $s \cdot y = 0$ form a vector space of dimension $n
 | 111 | $s_2 \oplus s_1 \oplus s_0 = 0$ | sum of the previous two |
 
 ```figura nome=candidati
-The strings compatible with the readings. Every independent equation halves the space of the solutions.
+The figure shows only the seven nonzero candidates. The outcome 010 leaves 001, 100 and 101. The next outcome, 111, leaves only 101. Each independent equation halves the number of solutions if the zero string is included in the count.
 ```
 
 Two distinct non-null readings give $s_1 = 0$ and $s_2 = s_0$, and therefore $s = 101$. The number of runs needed varies, because a reading may turn out to depend on the previous ones. When $k$ independent equations are available, the strings that add no information are $2^k$ out of $2^{n-1}$, and the probability that the next reading is useful is
@@ -128,7 +128,7 @@ An application to cryptography, foreign to the original intentions, emerged many
 
 ## Exercise: The period 11 {#periodo_11}
 
-Build an oracle on two bits whose period is $s = 11$, using only the qubit `b` for the value of the function. By (5) the possible outcomes must be 00 and 11.
+Insert the oracle (2) of lesson 4.1 between the two layers of Hadamard gates. The function must have period $s = 11$ and take a different value on each of the two pairs. Add the value modulo two to qubit `b`, leaving the input unchanged. Either assignment of the two values is valid. By (5), the outcomes 00 and 11 must each have probability 1/2.
 
 ```inizio
 qubit[2] a;
@@ -159,6 +159,9 @@ h a;
 cx a[1], b;
 h a;
 c = measure a;
+```
+```regola dopo=2 complemento=b
+Keep the preparation and readout unchanged. The oracle must preserve the input and add either parity or its complement to the target without introducing relative phases.
 ```
 ```suggerimento
 What is needed is a function of two bits that keeps its value when both are flipped, and changes it when only one is.
