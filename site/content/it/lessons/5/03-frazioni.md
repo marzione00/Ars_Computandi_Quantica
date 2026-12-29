@@ -102,19 +102,21 @@ c = measure a;
 
 I tre massimi corrispondono a 0, 5 e 11, gli interi più vicini a 0, 5,33 e 10,67.
 
-## L’algoritmo di Euclide {#euclide}
+## Quozienti dell’algoritmo di Euclide e frazioni continue {#euclide}
 
-Una **frazione continua** esprime un numero come successione di divisioni:
+Per sviluppare 11/16 in **frazione continua** si separano a ogni divisione la parte intera e la parte frazionaria del quoziente. Il rapporto 16/11 vale uno più 5/11. Poiché il reciproco di 5/11 vale due più 1/5, si ottiene
 
 $$\frac{11}{16} = \frac{1}{1 + \frac{5}{11}} = \frac{1}{1 + \frac{1}{2 + \frac{1}{5}}}.$$
 
-I termini 1, 2, 5 sono i quozienti delle divisioni successive di 16 per 11, di 11 per 5 e di 5 per 1, vale a dire quelli dell’algoritmo di Euclide per il massimo comune divisore. Interrompendo lo sviluppo si ottengono i **convergenti**, nell’ordine 1/1, 2/3 e 11/16, ciascuno dei quali è la migliore approssimazione fra tutte le frazioni con denominatore non superiore al proprio.
+I quozienti interi 1, 2 e 5 sono quelli dell’algoritmo di Euclide per il massimo comune divisore di 16 e 11. La prima divisione lascia resto 5, la seconda resto 1 e la terza, esatta, conclude il calcolo.
+
+La parte intera di 11/16 è zero. Fermandosi a questo primo termine e poi includendo un quoziente alla volta si ottengono i **convergenti** 0/1, 1/1, 2/3 e 11/16. Per esempio, con i soli quozienti 1 e 2 si prende il reciproco di uno più un mezzo, cioè 2/3.
 
 ```figura nome=quoziente
-Nella rappresentazione geometrica dello sviluppo di 11/16 in frazione continua, ciascun termine indica quanti quadrati della stessa dimensione si dispongono nel rettangolo.
+Dal rettangolo di lati 16 e 11 si ritaglia un quadrato di lato 11. Nel rettangolo rimasto, di lati 11 e 5, entrano due quadrati di lato 5. La striscia residua si divide in cinque quadrati di lato 1. I tre quozienti indicano quanti quadrati si ritagliano a ciascun passo.
 ```
 
-Se $p_j/q_j$ sono i convergenti e $c_j$ i termini, numeratori e denominatori si calcolano con la regola
+Se $p_j/q_j$ è il convergente di indice j e $c_j$ il corrispondente termine dello sviluppo, il numeratore e il denominatore soddisfano le relazioni
 
 $$p_j = c_j\, p_{j-1} + p_{j-2}, \quad q_j = c_j\, q_{j-1} + q_{j-2}.$$
 

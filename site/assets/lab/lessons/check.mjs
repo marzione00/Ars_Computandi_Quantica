@@ -28,7 +28,7 @@ export function check(text, exercise) {
   if (!same(mine, right))
     return no(it`Le dichiarazioni dei qubit e dei bit devono rimanere quelle del testo di partenza.`);
   for (const rule of exercise.rules) {
-    if (rule.after === undefined && rule.gates && !allowed(mine, rule)) return no(rule.message);
+    if (rule.after === undefined && !allowed(mine, rule)) return no(rule.message);
     if (rule.after !== undefined && !completion(mine, right, compile(exercise.start), rule))
       return no(rule.message);
   }
@@ -65,6 +65,7 @@ function gateName(op) {
 
 // Count logical layers from dependencies on wires, not from crossings in the drawing.
 function allowed(program, rule) {
+  if (!rule.gates && rule.count === undefined && rule.depth === undefined) return true;
   const layers = program.qubits.map(() => 0);
   let count = 0;
   for (const op of program.ops) {
@@ -72,7 +73,8 @@ function allowed(program, rule) {
       layers.fill(Math.max(...layers));
       continue;
     }
-    if (op.kind !== 'gate' || op.condition || !rule.gates.includes(gateName(op))) return false;
+    if (op.kind !== 'gate' || op.condition) return false;
+    if (rule.gates && !rule.gates.includes(gateName(op))) return false;
     count++;
     const wires = [...op.targets, ...op.controls.map(c => c.wire)];
     const layer = 1 + Math.max(...wires.map(i => layers[i]));
@@ -120,7 +122,7 @@ function completion(mine, right, start, rule) {
   const wanted = cut(right);
   if (!given || !wanted) return false;
   const block = { ...mine, ops: given };
-  if (rule.gates && !allowed(block, rule)) return false;
+  if (!allowed(block, rule)) return false;
   // A Boolean oracle and its complement differ by a single X on the output.
   // Compare the entire block, including relative phases across different inputs.
   if (rule.complement !== undefined) {

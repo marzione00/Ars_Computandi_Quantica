@@ -80,6 +80,7 @@ Un esercizio comincia con `## Esercizio: Titolo {#nome}`. Il nome contiene lette
 | `regola vieta="espressione"` | respinge il programma se il codice, tolti i commenti, contiene l’espressione regolare; il contenuto è il messaggio |
 | `regola richiede="espressione"` | respinge il programma se l’espressione manca |
 | `regola porte="h x"` | controlla le porte dopo l’espansione. Per CNOT sono equivalenti `cx`, `CX` e `ctrl @ x`. |
+| `regola numero=2` | richiede due porte senza limitarne il tipo. Il conteggio avviene dopo l’espansione delle istruzioni sui registri, dei cicli e delle porte definite nel programma. Una barriera non conta come porta. |
 | `regola porte="h cx" numero=4 profondita=3` | richiede quattro porte in tre strati logici. Ogni controllo o bersaglio impegna il suo filo. Una barriera separa gli strati. |
 | `regola dopo=5 bersaglio=b controlli="m a"` | si completa il programma dopo le prime cinque operazioni di `inizio`, senza contare le barriere. La parte inserita può agire soltanto sul bersaglio, con i controlli indicati. Senza `controlli` sono ammesse soltanto porte sul bersaglio. |
 | `regola dopo=6 bersaglio=b controlli="a[2] a[1]" porte="cx"` | quando si specifica `dopo`, i vincoli sulle porte si applicano alla sola parte inserita. Nell’esempio si accettano le tre scritture della CNOT con uno dei controlli indicati e bersaglio b. |

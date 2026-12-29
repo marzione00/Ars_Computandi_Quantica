@@ -145,6 +145,16 @@ for (const language of ['it', 'en']) {
     }
     assert.ok(!check(insert(parity + ' reset b;'), simon).passed);
   });
+  test(`${language}: la trasformata di 00 richiede due porte, anche con una sola istruzione`, () => {
+    const zero = exercise('5/01-fourier');
+    const prepare = gates => check('qubit[2] q; ' + gates, zero).passed;
+    assert.ok(prepare('h q;'));
+    assert.ok(prepare('h q[1]; barrier q; ry(pi/2) q[0];'));
+    assert.ok(prepare('for int k in [0:1] { h q[k]; }'));
+    assert.ok(!prepare('h q[0]; h q[0];'));
+    assert.ok(!prepare('h q; swap q[0], q[1];'));
+    assert.ok(!prepare('gate pair a,b { h a; h b; cx a,b; } pair q[0],q[1];'));
+  });
   test(`${language}: codifica e correzioni equivalenti, senza sostituire il protocollo`, () => {
     const pair = exercise('7/02-superdensa');
     const transfer = exercise('7/03-teletrasporto');

@@ -36,7 +36,7 @@ Le sigle O, A e M indicano rispettivamente le sezioni [Origini](../site/content/
 | 16 | 2.1–2.5 ed esempi del modulo 2 | Concordanza con l’Algebra e precisione dei riferimenti a stati e misure | Completata |
 | 17 | 3.1–3.3 ed esempi del modulo 3 | Ordine delle operazioni nel disegno, nella prosa e nei commenti | Completata |
 | 18 | 4.1–4.3 ed esempi del modulo 4 | Enunciazione delle ipotesi, denominazione delle risorse e rinvii ai fondamenti | Parziale |
-| 19 | 5.1–5.4 ed esempi del modulo 5 | Sintassi dei periodi che includono formule, antecedenti e rinvii fra sezioni | Da fare |
+| 19 | 5.1–5.4 ed esempi del modulo 5 | Sintassi dei periodi che includono formule, antecedenti e rinvii fra sezioni | Parziale |
 | 20 | 6.1–6.3 ed esempi del modulo 6 | Lessico geometrico e corrispondenza fra testo e figure | Da fare |
 | 21 | 7.1–7.5 ed esempi del modulo 7 | Soggetto delle operazioni, successione temporale e terminologia | Da fare |
 | 22 | 8.1–8.4 ed esempi del modulo 8 | Uniformità linguistica, qualificazioni delle affermazioni e richiamo alla tesi di Church–Turing | Da fare |
@@ -310,4 +310,18 @@ In Chromium si sono seguiti 18 rinvii per lingua. A 320, 360, 390 e 1366 pixel d
 
 Alle stesse due larghezze si sono eseguiti i sei programmi italiani. In 4.2 la scheda *Legami* riporta entropia nulla per ogni qubit dopo ciascuna delle dieci porte. Nell’esempio a sei bit la sostituzione dell’indice 1 con 0 cambia la lettura da 110010 a 110001. Nello SWAP test si ottengono le probabilità 3/4 e 1/4.
 
-La tappa 19 comprende le lezioni 5.1–5.4 e gli [esempi del modulo 5](../site/content/it/examples/5.md). Il primo testo è [La trasformata di Fourier quantistica](../site/content/it/lessons/5/01-fourier.md).
+### Tappa 19 · Trasformata di Fourier, stima della fase e frazioni continue
+
+La revisione comprende la lezione 5.1, la sezione di 5.3 sull’algoritmo di Euclide e il primo esempio del modulo 5. Si sono rivisti sette titoli, le due didascalie, i commenti dei tre programmi e l’esercizio di 5.1. Restano fuori dalla rilettura le lezioni 5.2 e 5.4, le altre sezioni di 5.3 e il secondo esempio. La tappa rimane parziale.
+
+- In [La trasformata di Fourier quantistica](../site/content/it/lessons/5/01-fourier.md) si riprende la misura di A.6 e si chiarisce perché l’esponente nella (1) abbia segno opposto a quello della (5) di A.4. La scomposizione dell’indice di uscita in cifre binarie permette di passare dalla somma nella (2) al prodotto tensoriale nella (3). Nel confronto fra i costi della trasformata rapida e del circuito si precisano i dati di partenza e il risultato a cui una misura dà accesso.
+- Nella stima della fase si distingue la probabilità di leggere il punto della griglia più vicino dalla probabilità che l’errore rientri in una tolleranza fissata. La variante del programma di 5.1 e il [primo esempio](../site/content/it/examples/5.md) usano entrambi una fase di 0,3 giri. Passando da tre a quattro qubit, la lettura più probabile cambia da 010 a 0101 e lo scarto dalla fase assegnata scende da 0,05 a 0,0125 giri.
+- In [Frazioni continue](../site/content/it/lessons/5/03-frazioni.md#euclide) si distinguono lo zero iniziale dello sviluppo di 11/16 e i tre quozienti delle divisioni successive. La didascalia associa ciascun quoziente al numero di quadrati di uno stesso lato che si possono ritagliare dal rettangolo.
+
+L’esercizio di 5.1 chiedeva il minor numero possibile di porte, ma il controllo accettava anche uno scambio superfluo dopo le due H. Ora si contano le porte dopo l’espansione delle istruzioni, senza imporre un’unica soluzione. Le [istruzioni per gli autori](scrivere-le-lezioni.md) descrivono il vincolo. Nell’edizione inglese si sono aggiornati l’esercizio, i passi sulle convenzioni di segno e sulla misura della fase e l’elenco dei convergenti. Resta da riallineare il resto della prosa inglese.
+
+Nei passi italiani rivisti sono rimasti invariati rispetto alla tappa 18 le 48 espressioni in linea, le cinque formule isolate, i sette identificatori di sezione, le fonti, le istruzioni eseguibili e i risultati attesi. Si sono confrontate le quattro ampiezze del primo programma con la (2) e le distribuzioni delle tre misure di fase con il calcolo diretto. Sono state superate 127 prove automatiche e le verifiche di integrità.
+
+In Chromium si sono seguiti 19 rinvii per lingua. A 320, 360, 390 e 1366 pixel di larghezza si sono controllati gli otto fotogrammi delle due figure, il suggerimento e la soluzione in entrambe le lingue. A 360 e 1366 pixel il laboratorio ha respinto il programma iniziale e le due varianti errate, accettando sia la soluzione proposta sia le due rotazioni di un quarto di giro attorno all’asse y. Alle stesse larghezze si sono eseguiti i tre programmi italiani e la variante a tre qubit. Sono state superate anche le prove senza rete.
+
+La tappa 20 comprende le lezioni 6.1–6.3 e gli [esempi del modulo 6](../site/content/it/examples/6.md). Si comincia da [La ricerca senza struttura](../site/content/it/lessons/6/01-quattro.md).

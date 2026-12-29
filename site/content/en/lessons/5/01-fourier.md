@@ -13,6 +13,8 @@ A sequence of $Q$ complex numbers $a_0, \ldots, a_{Q-1}$ has as its transform th
 
 $$\hat{a}_y = \frac{1}{\sqrt{Q}} \sum_{x=0}^{Q-1} a_x\, e^{2\pi i\, x y / Q}.$$
 
+The positive sign in the exponent makes (1) the inverse of equation (5) in lesson A.4. Both conventions use the same normalisation.
+
 The direct calculation requires $Q$ products for each of the $Q$ values of $y$, and therefore $Q^2$ operations. In 1965 James Cooley and John Tukey published a procedure which, by repeatedly dividing the sum into the terms of even and of odd position, performs a number of them proportional to $Q \log_2 Q$. The **fast transform** made the numerical processing of signals possible; the idea had been found by Carl Friedrich Gauss, in a study on the orbits of the asteroids that historians date to 1805 and that remained unpublished until the collection of his works.
 
 ## The quantum version {#quantistica}
@@ -62,7 +64,7 @@ The circuit contains $n$ gates H and $n(n-1)/2$ controlled phases. In 1994 Don C
 
 ## The measurement of a phase {#frequenza}
 
-The inverse transform recognises a state whose phases increase regularly. If the amplitudes of a register have phase $2\pi\phi y$, with $\phi = m/2^n$ and $m$ an integer, the state coincides with the right-hand side of (2) for $x = m$, and the inverse QFT brings it back to $\ket{m}$, so that a single readout gives the exact value of $\phi$.
+Suppose the amplitudes have equal magnitude and the phase of each term relative to the first is $2\pi\phi y$ radians, where the increment is measured in turns from zero up to, but excluding, one. If $\phi = m/2^n$ for an integer $m$, the state is precisely the right-hand side of (2) for $x = m$. The inverse QFT therefore returns $\ket{m}$, and a single measurement gives the exact value of $\phi$.
 
 On this observation rests the algorithm of **phase estimation**, which Alexei Kitaev formulated in 1995 and which brings most of the algorithms of this module under a single scheme. The eigenvalues of a unitary operator are numbers of the form $e^{2\pi i \phi}$; if an eigenvector is available and the powers of the operator are applied under the control of a register, the phase kickback deposits in the register precisely the phases required, and the inverse transform extracts $\phi$ from them. The following program is limited to the last part: the phases are prepared directly, with an advance of 3/8 of a turn.
 
@@ -106,7 +108,7 @@ c = measure q;
 011 1
 ```
 
-If $\phi$ is not an exact multiple of $2^{-n}$ the reading gives with high probability one of the two nearest multiples. The probability of obtaining the better one is never lower than $4/\pi^2 \approx 0.405$, and by adding a few qubits to the register the error can be made as improbable as one wishes. The phenomenon can be observed by replacing 3/8 with 0.3 in the program.
+When $\phi$ is not an exact multiple of $2^{-n}$, several outcomes are possible. Distance is measured around the circle, where one full turn is equivalent to zero. The probability of reading the closest grid point is at least $4/\pi^2 \approx 0.405$. In a tie this bound applies to each of the two closest points. For a proof see Appendix C of the paper by Cleve, Ekert, Macchiavello and Mosca cited in lesson 3.3. More qubits can make the probability of exceeding a fixed angular tolerance arbitrarily small. The probability of reading the single closest point need not increase at every step. Replace 3/8 with 0.3 in the phase gate and compare the results with the four-qubit example.
 
 ## The classical counterpart {#classico}
 
@@ -114,22 +116,25 @@ The comparison between $n^2$ quantum gates and $n 2^n$ classical operations seem
 
 ## Exercise: The transform of zero {#qft_zero}
 
-Prepare the transform of $\ket{00}$, whose amplitudes all have the same phase, with the smallest possible number of gates.
+Prepare the Fourier transform of $\ket{00}$ with as few gates as possible. The four amplitudes must have equal magnitudes and equal phases. Applying the same gate to each qubit in one instruction counts as two gates.
 
 ```inizio
 qubit[2] q;
-// The gates necessary.
+// Insert the gates that prepare four equal amplitudes.
 
 ```
 ```soluzione confronta=stato
 qubit[2] q;
-// When the input is zero the controlled phases have no effect, and the gates H are left.
+// Each H prepares the plus state, so all four amplitudes are 1/2.
 h q;
 ```
 ```sbagliata
 qubit[2] q;
 h q[1];
 ```
+```regola numero=2
+Count the gates after expanding instructions on the register. Two gates suffice to prepare four equal amplitudes.
+```
 ```suggerimento
-A controlled phase acts only if both qubits are 1.
+Check the value of the control when the phase gate acts. Determine whether the final swap changes a product of two identical states.
 ```
