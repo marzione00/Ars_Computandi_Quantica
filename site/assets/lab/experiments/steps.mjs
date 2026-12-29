@@ -77,7 +77,7 @@ export function mount(host) {
     el(
       'p',
       {},
-      it`Una rotazione di mezzo giro attorno alla bisettrice di due assi viene sostituita da piccole rotazioni alternate attorno all’uno e all’altro. Il primo diagramma mostra il percorso dello stato 0 sulla sfera, in ambra, e quello esatto tratteggiato. Il secondo mostra la distanza fra le due rotazioni per un numero di passi da 1 a ${MOST}, e il limite teorico tratteggiato.`,
+      it`Per approssimare una rotazione di π attorno alla bisettrice di due assi si alternano piccole rotazioni attorno ai singoli assi. Partendo dallo stato |0⟩, la curva in ambra descrive il percorso approssimato sulla sfera di Bloch e la linea tratteggiata quello esatto. Per un numero di passi da 1 a ${MOST}, il secondo grafico confronta la distanza fra le due rotazioni con la sua maggiorazione teorica, indicata dal tratteggio.`,
     ),
     svg(
       'svg',
@@ -102,7 +102,7 @@ export function mount(host) {
         class: 'plot',
         viewBox: `0 0 ${W} ${LOW}`,
         role: 'img',
-        'aria-label': it`La distanza dalla rotazione esatta al crescere dei passi`,
+        'aria-label': it`Distanza dalla rotazione esatta in funzione del numero di passi`,
       },
       svg('path', { class: 'axis', d: `M0 ${LOW - 14}H${W}` }),
       law,
@@ -134,7 +134,7 @@ export function mount(host) {
     el(
       'p',
       { class: 'aside' },
-      it`Quando i due assi sono quasi paralleli le rotazioni quasi commutano, e un solo passo è già accurato. La distanza decresce in ogni caso come l’inverso del numero dei passi.`,
+      it`Quando gli assi sono quasi paralleli, invertire l’ordine delle due rotazioni incide poco sul risultato e già un solo passo dà una buona approssimazione. A parità di angolo fra gli assi, raddoppiando il numero dei passi si dimezza il limite superiore dell’errore.`,
     ),
   );
   draw();

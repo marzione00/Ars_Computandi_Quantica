@@ -33,7 +33,7 @@ export function mount(host) {
       figures([
         [it`Probabilità di 1`, percent(now), 'cool'],
         [it`Massimo raggiungibile`, percent(1 / (1 + set.detuning ** 2))],
-        [it`Velocità della rotazione`, number(Math.hypot(1, set.detuning), 2) + ' Ω'],
+        [it`Velocità angolare`, number(Math.hypot(1, set.detuning), 2) + ' Ω'],
         [it`Angolo percorso`, number(set.time * 180 * Math.hypot(1, set.detuning), 0) + '°'],
       ]),
     );
@@ -53,7 +53,7 @@ export function mount(host) {
     el(
       'p',
       {},
-      it`Uno spin preparato nel livello 0 è sottoposto a un impulso di intensità Ω. Il primo grafico mostra la probabilità di occupazione del livello 1 fino all’istante 4π/Ω. Il secondo riporta la stessa probabilità al termine dell’impulso per scarti di frequenza compresi fra −6Ω e 6Ω.`,
+      it`Uno spin inizialmente nel livello 0 è sottoposto a un impulso con frequenza angolare di Rabi Ω alla risonanza. Il primo grafico mostra come varia fino a 4π/Ω la probabilità di trovare lo spin nel livello 1. Il secondo mostra come questa probabilità, calcolata al termine dell’impulso, dipenda dallo scarto dalla risonanza fra −6Ω e 6Ω.`,
     ),
     plot(
       it`La probabilità del livello 1 nel tempo`,
@@ -72,7 +72,7 @@ export function mount(host) {
       'div',
       { class: 'sliders' },
       slider({
-        label: it`Differenza di frequenza`,
+        label: it`Scarto dalla risonanza`,
         min: -FAR,
         max: FAR,
         step: 0.1,
@@ -81,7 +81,7 @@ export function mount(host) {
         change: change('detuning'),
       }),
       slider({
-        label: it`Durata del segnale`,
+        label: it`Durata dell’impulso`,
         min: 0.05,
         max: LONG,
         step: 0.05,
@@ -93,7 +93,7 @@ export function mount(host) {
     el(
       'p',
       { class: 'aside' },
-      it`Alla risonanza una durata di π/Ω rovescia lo spin, una di 2π/Ω lo riporta al livello iniziale. Allungando il segnale il massimo centrale del secondo diagramma si restringe, e la frequenza dello spin viene determinata con maggiore precisione.`,
+      it`Alla risonanza un impulso di durata π/Ω porta lo spin nel livello 1. Se la durata raddoppia, lo spin torna al livello 0. Nel secondo grafico, in corrispondenza della risonanza, il massimo di probabilità del primo caso lascia quindi il posto a un minimo nel secondo.`,
     ),
   );
   draw();

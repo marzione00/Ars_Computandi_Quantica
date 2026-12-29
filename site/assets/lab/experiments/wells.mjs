@@ -84,9 +84,9 @@ export function mount(host) {
     const gap = found.energies[1] - found.energies[0];
     numbers.replaceChildren(
       figures([
-        [it`Distanza fra i due livelli`, number(1000 * gap, gap < 0.001 ? 3 : 2) + ' meV'],
+        [it`Separazione fra i livelli`, number(1000 * gap, gap < 0.001 ? 3 : 2) + ' meV'],
         [
-          it`Tempo di passaggio`,
+          it`Tempo fino al primo massimo`,
           HALF_TURN / gap < 1000
             ? number(HALF_TURN / gap, 0) + ' fs'
             : number(HALF_TURN / gap / 1000, 2) + ' ps',
@@ -153,7 +153,7 @@ export function mount(host) {
     el(
       'p',
       {},
-      it`Un elettrone in due buche larghe un nanometro e profonde un elettronvolt. Il primo diagramma mostra il potenziale, i due livelli inferiori e la densità di probabilità; il secondo la probabilità di trovare l’elettrone a destra nel corso di due oscillazioni complete.`,
+      it`Un elettrone si muove in due buche larghe un nanometro ciascuna. In assenza di dislivello entrambe sono profonde 1 eV. Il primo grafico mostra il potenziale, i due livelli di energia più bassi e la densità di probabilità. Il secondo segue per due periodi la probabilità di trovare l’elettrone a destra.`,
     ),
     svg(
       'svg',
@@ -194,7 +194,7 @@ export function mount(host) {
         change: change('barrier'),
       }),
       slider({
-        label: it`Rialzo della buca di sinistra`,
+        label: it`Innalzamento del fondo della buca sinistra`,
         min: 0,
         max: 40,
         step: 1,
@@ -206,7 +206,7 @@ export function mount(host) {
     el(
       'p',
       { class: 'aside' },
-      it`Lo stato iniziale è la combinazione dei due livelli inferiori che si trova il più possibile a sinistra. L’animazione ha sempre la stessa durata, e il tempo reale è quello indicato. Basta una differenza fra le buche pari a poche volte la distanza dei livelli perché il passaggio resti incompleto.`,
+      it`Fra le sovrapposizioni dei due autostati di energia più bassa si sceglie come stato iniziale quella che massimizza la probabilità di trovare l’elettrone a sinistra. Il tempo necessario per raggiungere il primo massimo a destra dipende dalla separazione fra i livelli, mentre la durata dell’animazione rimane fissa. Alzando il fondo della buca sinistra si riduce la probabilità massima di passaggio.`,
     ),
   );
   begin();

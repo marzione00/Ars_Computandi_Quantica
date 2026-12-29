@@ -142,6 +142,39 @@ def guide_samples(page, base):
     report('guida: il programma in entrambe le lingue riproduce i due campioni di 100 misure')
 
 
+def messages(page, base):
+    """The counts, error location and hints must agree with the program in both languages."""
+    for en in (False, True):
+        ready(page, base + ('en/lab.html?module=2' if en else 'lab.html?modulo=2'))
+        status = page.locator('#status')
+        for source, italian, english in (
+            ('qubit q; h q;', 'un qubit in una sola operazione', 'one qubit in one operation'),
+            ('qubit[2] q; h q;', '2 qubit in 2 operazioni', '2 qubits in 2 operations'),
+            ('qubit q; h q\nx q;', 'Manca «;» prima di «x»', 'Expected “;” before “x”'),
+            ('qubit q; h q', 'termina prima di «;»', 'ends before “;”'),
+            ('qubit q; gate g a { h q; } g q;', 'fra i parametri', 'not a parameter'),
+            ('qubit q; rx q;', 'un angolo e ne riceve 0', 'one angle and received 0'),
+        ):
+            page.fill('#editor', source)
+            page.click('#run')
+            expect(status).to_contain_text(english if en else italian)
+        ready(
+            page,
+            base
+            + (
+                'en/lab.html?module=algebra&experiment=autovettori'
+                if en
+                else 'lab.html?modulo=algebra&esperimento=autovettori'
+            ),
+        )
+        panel = page.locator('#panel-experiment')
+        for slider in panel.locator('input[type=range]').all():
+            slider.fill('0')
+        expect(panel).to_contain_text('zero vector' if en else 'vettore nullo')
+        expect(panel).to_contain_text('eigenvalue 0' if en else 'autovalore 0')
+    report('messaggi: conteggi, errori del programma e autovalore nullo nelle due lingue')
+
+
 def regressions(page, base):
     """Check the actual results, step narrative, matrix and visible rows."""
     ready(page, base + 'lab.html?modulo=2&lezione=02-porte')
@@ -355,6 +388,7 @@ def main():
                 steps,
                 editor,
                 guide_samples,
+                messages,
                 regressions,
                 reading,
                 exercises,

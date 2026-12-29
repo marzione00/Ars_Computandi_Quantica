@@ -46,7 +46,7 @@ Le sigle O, A e M indicano rispettivamente le sezioni [Origini](../site/content/
 | 26 | Guida, pagina iniziale, laboratorio, glossario, bibliografia e crediti | Presentazioni, indice, metadati, testi alternativi e 77 note bibliografiche | Parziale |
 | 27 | Figure nelle cartelle `foundations`, `transition`, `algebra` e `concepts` | Lettura consecutiva dei fotogrammi e confronto con le didascalie | Parziale |
 | 28 | Tutte le altre cartelle di `site/assets/figures`, compresa `mechanics` | Variazioni fra fotogrammi, descrizioni accessibili, legende e unità | Parziale |
-| 29 | Testi dinamici del sito e del laboratorio, compresi i 19 esperimenti | Lessico delle azioni, parametri inseriti nelle frasi, messaggi di esito, errore e aiuto | Da fare |
+| 29 | Testi dinamici del sito e del laboratorio, compresi i 19 esperimenti | Lessico delle azioni, parametri inseriti nelle frasi, messaggi di esito, errore e aiuto | Parziale |
 | 30 | README, documentazione in `docs` e altre istruzioni italiane del repository | Corrispondenza con i nomi dell’interfaccia, chiarezza delle istruzioni e integrità delle citazioni | Da fare |
 | 31 | Rilettura trasversale e collaudo | Raccordi fra tutte le lezioni, indice dei titoli, terminologia comune e riscontro sul sito | Da fare |
 
@@ -461,4 +461,16 @@ Il confronto con la tappa 27 ha rilevato modifiche in ciascuna lingua ai testi d
 
 In Chromium si sono percorsi nei due sensi i 239 fotogrammi per lingua a 320, 360, 390 e 1366 pixel di larghezza. Si sono aperti lo svolgimento di M.9 e le quattro voci di glossario relative alle tre didascalie e all’effetto Zenone. Una nuova prova controlla i valori mostrati nella figura e nello svolgimento nelle due lingue. Sono state superate 145 prove unitarie e le verifiche di stile, integrità e consultazione senza rete.
 
-La tappa 29 riguarda i testi dinamici del sito e del laboratorio, compresi i 19 esperimenti. Si confronteranno le istruzioni con le azioni disponibili e si leggeranno i messaggi di esito, errore e aiuto dopo l’inserimento dei valori scelti nel laboratorio.
+### Tappa 29 · Messaggi del laboratorio e istruzioni degli esperimenti
+
+La rilettura ha riguardato i messaggi del compilatore e del correttore, i commenti dei singoli passi, le spiegazioni delle sei schede dei risultati e i testi di 14 esperimenti su 19. La tappa rimane parziale. Conservano la formulazione precedente gli esperimenti `congruenze`, `disturbo`, `bb84`, `reticolo` ed `equazioni`.
+
+- Se il corpo di una porta usa il nome di un qubit esterno, il [compilatore](../site/assets/circuit/compile.mjs) invita a controllare i parametri della porta. Il suggerimento di dichiarare un registro compare solo dove la dichiarazione può risolvere l’errore. Anche il correttore degli esercizi riporta il suggerimento insieme al numero di riga.
+- Nel [programma iniziale](../site/assets/lab/page/main.mjs) il commento della CNOT individua la componente sulla quale cambia il bersaglio. Le cinque istruzioni restano invariate nelle due lingue. Nella [descrizione del passo](../site/assets/lab/page/story.mjs) si distingue una fase globale, irrilevante per qualunque misura, da una variazione delle fasi relative che lascia invariate le probabilità nella base di calcolo.
+- Nell’esperimento sugli [autovettori](../site/assets/lab/experiments/eigenvectors.mjs), se la matrice annulla il vettore unitario scelto, l’autovalore è zero e l’angolo con l’immagine non è definito. Quando la matrice è un multiplo dell’identità, ogni vettore non nullo è un autovettore.
+- Per i [pendoli](../site/assets/lab/experiments/pendulums.mjs) l’indicatore identifica il primo istante campionato in cui la distanza supera 1. La distanza può scendere di nuovo sotto la soglia. Per lo [spin alla risonanza](../site/assets/lab/experiments/resonance.mjs) si è controllato nelle due lingue che la probabilità di trovare il sistema nel livello 1 sia del 100% dopo un impulso di durata π/Ω e dello 0% dopo un impulso di durata 2π/Ω.
+- Nella [ricostruzione dell’immagine](../site/assets/lab/experiments/ranks.mjs) la percentuale esprime la frazione della somma dei quadrati dei valori singolari conservata nell’approssimazione. Per una matrice di 32 righe e 32 colonne la rappresentazione richiede meno di 1024 numeri se si conservano meno di 16 termini.
+
+Il confronto con la versione 1.9.14 ha individuato 186 nuove voci nel dizionario inglese. Tutte le 1590 voci hanno una traduzione. In Chromium si sono aperti i 14 esperimenti in italiano e in inglese a 320, 360, 390 e 1366 pixel di larghezza. A 1366 pixel si sono provati anche i pulsanti e gli estremi dei cursori. Le nuove prove riguardano il numero di qubit e di operazioni, gli errori del programma, le fasi e il caso della matrice nulla. Si sono verificati i passi nelle cinque viste, la scelta dell’esito di misura, i due campioni della guida e la consultazione senza rete. Sono state superate 147 prove unitarie e le verifiche di stile e integrità.
+
+La tappa 30 riguarda il README e la documentazione italiana del repository. Si confronteranno le istruzioni con i comandi e i nomi dell’interfaccia attuale, conservando la formulazione delle citazioni e dei documenti storici.

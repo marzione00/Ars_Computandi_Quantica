@@ -44,7 +44,7 @@ function grid(op, program) {
     el(
       'caption',
       {},
-      it`Le colonne corrispondono agli stati in ingresso, le righe agli stati in uscita, nell’ordine ` +
+      it`Le colonne corrispondono agli stati in ingresso e le righe a quelli in uscita. In entrambi i casi l’ordine è ` +
         wires.map(wire => program.qubits[wire]).join(' '),
     ),
     el(
@@ -80,7 +80,11 @@ export function matrix({ op, before, chances, outcome, skipped }, program) {
   const still = () => {};
   if (!op)
     return {
-      node: el('p', { class: 'empty' }, it`Procedendo di un passo compare qui la matrice della porta.`),
+      node: el(
+        'p',
+        { class: 'empty' },
+        it`Seleziona «Passo» per esaminare la matrice della porta o i proiettori della misura.`,
+      ),
       update: still,
     };
   const title = el('h3', { class: 'mono' }, describe(op, program));
@@ -95,8 +99,8 @@ export function matrix({ op, before, chances, outcome, skipped }, program) {
           'p',
           {},
           op.kind === 'measure'
-            ? it`Una misura non è rappresentata da una matrice unitaria. A ogni esito corrisponde un proiettore, che conserva le componenti compatibili con esso e annulla le altre.`
-            : it`L’istruzione reset misura il qubit e lo inverte se l’esito è 1, sicché al termine il qubit vale 0.`,
+            ? it`A ogni esito della misura corrisponde un proiettore che conserva le componenti compatibili con l’esito e annulla le altre. Il quadrato della norma del vettore ottenuto dà la probabilità dell’esito.`
+            : it`L’istruzione reset misura il qubit e applica X se l’esito è 1. In entrambi i casi il qubit si trova infine nello stato |0⟩.`,
         ),
         el(
           'ul',
@@ -123,16 +127,16 @@ export function matrix({ op, before, chances, outcome, skipped }, program) {
       el(
         'p',
         {},
-        `${op.label}: ${GATES[op.name].does}.` +
+        it`La porta ${op.label} ${GATES[op.name].does}.` +
           (op.controls.length
-            ? it` Con i controlli la matrice resta l’identità dove la condizione non è soddisfatta.`
+            ? it` Sui vettori della base che non soddisfano i controlli, la porta agisce come l’identità.`
             : ''),
       ),
       table ??
         el(
           'p',
           { class: 'aside' },
-          it`La porta coinvolge più di tre qubit, e la sua matrice completa sarebbe troppo estesa per essere mostrata. Essa agisce sui soli stati per i quali tutti i controlli sono soddisfatti.`,
+          it`La vista mostra la matrice completa per porte su un massimo di tre qubit. Questa porta ne coinvolge di più e lascia invariati i vettori della base per i quali almeno un controllo non è soddisfatto.`,
         ),
     ),
     update: still,

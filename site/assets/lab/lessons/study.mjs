@@ -103,7 +103,7 @@ export class Study {
       el(
         'p',
         { class: 'aside' },
-        it`Le lezioni seguono un ordine progressivo, e ciascuna si può leggere anche separatamente. Gli esempi si aprono nell’editor, dove è possibile eseguirli una porta alla volta.`,
+        it`Le lezioni si possono consultare singolarmente o seguire nell’ordine proposto. Gli esempi si aprono nell’editor, dove si può eseguire il programma per intero oppure esaminare l’effetto di ciascuna operazione.`,
       ),
       el(
         'p',
@@ -247,7 +247,7 @@ export class Study {
       el(
         'p',
         {},
-        el('a', { href: `${BIBLIOGRAPHY}#parte-${module.id}` }, it`Le opere da leggere per questa parte`),
+        el('a', { href: `${BIBLIOGRAPHY}#parte-${module.id}` }, it`Letture consigliate per questa sezione`),
       ),
     );
   }

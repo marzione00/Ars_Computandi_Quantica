@@ -19,7 +19,10 @@ export async function offline() {
     const update = () => {
       if (worker.state === 'activated') show(it`Il libro e il laboratorio sono pronti per l’uso senza rete.`);
       else if (worker.state === 'redundant') show(failed);
-      else show(it`Preparazione della copia per l’uso senza rete. Lascia aperta la pagina fino al termine.`);
+      else
+        show(
+          it`È in corso la preparazione della copia per l’uso senza rete. Lascia aperta la pagina fino al termine.`,
+        );
     };
     worker.addEventListener('statechange', update);
     update();

@@ -2,7 +2,7 @@
 import { $ } from '../../common/dom.mjs';
 import { it } from '../../common/i18n.mjs';
 import { compile } from '../../circuit/compile.mjs';
-import { drawCircuit } from '../../circuit/drawing.mjs';
+import { circuitSize, drawCircuit } from '../../circuit/drawing.mjs';
 import { outcomes, record } from '../../circuit/run.mjs';
 import { area, showView } from './layout.mjs';
 import { lab, say, state } from './state.mjs';
@@ -54,9 +54,8 @@ export function run() {
   if (!readProgram()) return area('code');
   if (!results()) return showStep(false);
   showView('results');
-  say(
-    it`Eseguito: ${state.program.qubits.length} qubit, ${state.steps.length} operazioni. Con «Passo» il programma si segue dall’inizio.`,
-  );
+  const { size, count } = circuitSize(state.program.qubits.length, state.steps.length);
+  say(it`Eseguito il programma su ${size} in ${count}. Con «Passo» puoi ripercorrerlo dall’inizio.`);
   area('result');
 }
 /** Opens a program in the editor: ready at its first step, run at once, or followed in slow motion in a view. */
@@ -86,7 +85,7 @@ export function edited() {
     if (!readProgram({ mark: false })) return;
     state.at = 0;
     showStep(false);
-    say(it`Circuito aggiornato. Premi Esegui per i risultati.`);
+    say(it`Il circuito è aggiornato. Seleziona «Esegui» per calcolare i risultati.`);
   }, 350);
 }
 export function connect() {

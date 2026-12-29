@@ -15,7 +15,7 @@ import { connect as connectSharing, sharedProgram } from './sharing.mjs';
 import { asked, lab, module, state } from './state.mjs';
 import { connect as connectSteps } from './steps.mjs';
 
-const BLANK = it`// Prepara una coppia di qubit entangled e la misura; il programma si può modificare ed eseguire di nuovo.\n\n// Il registro contiene due qubit, inizialmente in 0.\nqubit[2] q;\n// Due bit conservano gli esiti.\nbit[2] c;\n\n// Porta il primo qubit in una sovrapposizione.\nh q[1];\n// Estende il valore del primo qubit al secondo, e crea l’entanglement.\ncx q[1], q[0];\n// Legge i due qubit, che danno sempre esiti uguali.\nc = measure q;\n`;
+const BLANK = it`// Il circuito prepara una coppia di Bell e misura entrambi i qubit.\n\n// I due qubit si trovano inizialmente nello stato |00⟩.\nqubit[2] q;\n// Il registro classico conserva gli esiti delle misure.\nbit[2] c;\n\n// H prepara q[1] in una sovrapposizione con ampiezze uguali.\nh q[1];\n// La CNOT inverte q[0] nella sola componente in cui q[1] vale 1.\ncx q[1], q[0];\n// Gli esiti 00 e 11 hanno entrambi probabilità 1/2.\nc = measure q;\n`;
 
 function header() {
   $('title').textContent = module.title;
@@ -59,7 +59,7 @@ function discardEdits() {
   return (
     !lab.editor.changed ||
     window.confirm(
-      it`Il programma contiene modifiche. Vuoi abbandonarle? Per conservarle, annulla e scarica il file.`,
+      it`Se prosegui, perderai le modifiche al programma. Per conservarle, annulla questa operazione e scarica il file.`,
     )
   );
 }
@@ -132,7 +132,7 @@ async function start() {
 }
 
 if (!(await admitted())) {
-  document.body.replaceChildren(it`Apri il laboratorio in una scheda propria.`);
-  throw Error(it`Il laboratorio non si apre dentro un’altra pagina.`);
+  document.body.replaceChildren(it`Apri il laboratorio in una scheda separata.`);
+  throw Error(it`Questa pagina non consente di avviare il laboratorio al suo interno.`);
 }
 await start();

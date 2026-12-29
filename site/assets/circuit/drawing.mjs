@@ -255,12 +255,15 @@ export function describe(op, program) {
   const name = op.controls.length > 2 ? `${op.label}` : op.name;
   return `${name}${angles} ${[...signs, ...op.targets.map(wire => program.qubits[wire])].join(', ')}`;
 }
+export function circuitSize(qubits, operations) {
+  return {
+    size: qubits === 1 ? it`un qubit` : it`${qubits} qubit`,
+    count: operations === 1 ? it`una sola operazione` : it`${operations} operazioni`,
+  };
+}
 function summary(program) {
   const ops = program.ops.filter(op => op.kind !== 'barrier');
+  const { size, count } = circuitSize(program.qubits.length, ops.length);
   const some = ops.slice(0, 30).map(op => describe(op, program));
-  return (
-    it`Circuito di ${program.qubits.length} qubit e ${ops.length} operazioni: ` +
-    some.join('; ') +
-    (ops.length > 30 ? '…' : '')
-  );
+  return it`Il circuito comprende ${size} e ${count}. ` + some.join('; ') + (ops.length > 30 ? '…' : '');
 }

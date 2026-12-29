@@ -74,10 +74,10 @@ export function mount(host) {
     );
     numbers.replaceChildren(
       figures([
-        [it`Probabilità conservata`, percent(held(terms, set.count), 1), 'cool'],
-        [it`Rango dell’immagine`, number(terms.filter(({ value }) => value > 1e-9).length, 0)],
+        [it`Quota della norma al quadrato`, percent(held(terms, set.count), 1), 'cool'],
+        [it`Rango della matrice iniziale`, number(terms.filter(({ value }) => value > 1e-9).length, 0)],
         [it`Numeri da conservare`, number(set.count * 2 * N, 0)],
-        [it`Punti dell’immagine`, number(N * N, 0)],
+        [it`Pixel dell’immagine`, number(N * N, 0)],
       ]),
     );
   };
@@ -92,7 +92,7 @@ export function mount(host) {
     el(
       'p',
       {},
-      it`A sinistra un’immagine di ${N} righe e ${N} colonne, a destra quella ricostruita con i termini più grandi della sua decomposizione. Le colonne in basso sono i coefficienti in ordine decrescente, e quelle piene i termini usati.`,
+      it`L’immagine a sinistra è una matrice di ${N} righe e ${N} colonne. Per ricostruirla a destra si conservano i termini della decomposizione associati ai valori singolari maggiori. Le barre in basso rappresentano i valori singolari in ordine decrescente. Le barre piene indicano i termini inclusi nella ricostruzione.`,
     ),
     options(
       it`Immagine`,
@@ -122,7 +122,7 @@ export function mount(host) {
         class: 'plot',
         viewBox: `0 0 ${2 * SIDE + GAP} ${LOW}`,
         role: 'img',
-        'aria-label': it`I coefficienti della decomposizione`,
+        'aria-label': it`Valori singolari della matrice`,
       },
       bars,
     ),
@@ -146,7 +146,7 @@ export function mount(host) {
     el(
       'p',
       { class: 'aside' },
-      it`Ogni termine richiede i ${N} valori di una colonna e i ${N} di una riga. La rappresentazione conviene quando i termini necessari sono meno di ${N / 2}.`,
+      it`La percentuale indica quale frazione della somma dei quadrati dei valori singolari si conserva nella ricostruzione. Ogni termine richiede ${N} numeri per una colonna e ${N} per una riga, con il valore singolare incluso in uno dei due fattori. Con meno di ${N / 2} termini si memorizzano quindi meno numeri che per l’immagine originale.`,
     ),
   );
   choose(set.name);

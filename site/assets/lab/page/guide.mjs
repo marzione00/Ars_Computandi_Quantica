@@ -36,12 +36,12 @@ export async function showGuide(host, insert) {
     el(
       'p',
       { class: 'aside' },
-      it`Nel disegno sono in ambra le porte che modificano soltanto le fasi, e in blu quelle che combinano o scambiano le ampiezze.`,
+      it`Nel circuito il colore ambra identifica le porte che modificano soltanto le fasi e il blu quelle che combinano o scambiano le ampiezze.`,
     ),
     el(
       'p',
       { class: 'aside' },
-      it`Altri 87 esperimenti dello stesso corso sono in `,
+      it`Il corso comprende altri 87 esperimenti, raccolti in `,
       el('a', { href: QUANTUM_LAB, target: '_blank', rel: 'noopener' }, 'Quantum Lab'),
       it`.`,
     ),

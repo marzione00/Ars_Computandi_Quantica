@@ -24,8 +24,8 @@ export function spheres({ op, before, after, skipped }, program) {
       length > 0.9995
         ? it`stato puro`
         : length < 0.0005
-          ? it`nessuna informazione propria`
-          : it`stato misto, lunghezza ${number(length, 2)}`;
+          ? it`stato massimamente misto`
+          : it`stato misto, vettore di lunghezza ${number(length, 2)}`;
     return {
       node: el(
         'li',
@@ -54,7 +54,7 @@ export function spheres({ op, before, after, skipped }, program) {
     el(
       'p',
       { class: 'aside' },
-      it`Il polo superiore corrisponde allo stato 0. La direzione + indica la sovrapposizione delle due alternative con la stessa fase, la direzione +i quella con una differenza di fase di 90°. Una freccia più corta del raggio indica che il qubit è entangled con gli altri.`,
+      it`Il polo nord rappresenta lo stato |0⟩. Le direzioni + e +i corrispondono a sovrapposizioni di |0⟩ e |1⟩ con ampiezze di uguale modulo e fase relativa rispettivamente di 0° e 90°. Poiché lo stato del registro è puro, un vettore più corto del raggio della sfera indica entanglement fra il qubit e il resto del registro.`,
     ),
   );
   return { node, update: share => balls.forEach(one => one.update(share)) };
