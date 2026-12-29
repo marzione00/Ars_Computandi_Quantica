@@ -1,9 +1,9 @@
 {
 "lessons": {
-"0/01-decisione": {"number":"0.1","title":"Il calcolo come problema matematico","sections":{"decisione":"Il problema della decisione","macchina":"La macchina di Turing","arresto":"L’indecidibilità del problema dell’arresto","tesi":"La tesi di Church–Turing"}},
-"0/02-automi": {"number":"0.2","title":"Automi, linguaggi e modelli di calcolo","sections":{"linguaggi":"Problemi e linguaggi","automi":"Gli automi finiti","gerarchia":"La gerarchia di Chomsky","nondeterminismo":"Nondeterminismo e calcolo probabilistico"}},
+"0/01-decisione": {"number":"0.1","title":"Il calcolo come problema matematico","sections":{"decisione":"Il problema della decisione nella logica del primo ordine","macchina":"La macchina di Turing","arresto":"L’indecidibilità del problema dell’arresto","tesi":"La tesi di Church–Turing"}},
+"0/02-automi": {"number":"0.2","title":"Automi, linguaggi e modelli di calcolo","sections":{"linguaggi":"Problemi di decisione e linguaggi","automi":"La memoria di un automa finito","gerarchia":"La gerarchia di Chomsky","nondeterminismo":"Nondeterminismo e calcolo probabilistico"}},
 "0/03-circuiti": {"number":"0.3","title":"Circuiti booleani, energia e reversibilità","sections":{"porte":"Porte logiche e famiglie di circuiti","landauer":"La cancellazione di un bit e il limite di Landauer","reversibile":"Il calcolo reversibile e la porta di Toffoli"}},
-"0/04-complessita": {"number":"0.4","title":"La complessità del calcolo","sections":{"tempo":"Il tempo di esecuzione e la classe P","np":"Verifica dei certificati e problemi NP-completi","caso":"Algoritmi probabilistici e amplificazione"}},
+"0/04-complessita": {"number":"0.4","title":"Tempo di calcolo e classi di complessità","sections":{"tempo":"Il tempo di esecuzione e la classe P","np":"Verifica dei certificati e problemi NP-completi","caso":"La classe BPP e la decisione a maggioranza"}},
 "0/05-informazione": {"number":"0.5","title":"Informazione e segretezza","sections":{"entropia":"L’entropia di Shannon","canale":"Il codice a ripetizione e la capacità del canale","segreto":"La segretezza perfetta e il cifrario a blocco monouso","computazionale":"Lo scambio di chiavi e la segretezza computazionale"}},
 "fisica/01-stato": {"number":"O.1","title":"Stato ed evoluzione nella meccanica classica","sections":{"leggi":"Le equazioni di Newton e le condizioni iniziali","fasi":"Lo spazio delle fasi","determinismo":"Determinismo, prevedibilità e causalità","previsione":"La sensibilità alle condizioni iniziali","cupola":"La non unicità delle soluzioni nel modello di Norton","classico":"Configurazione e determinismo nelle macchine di Turing"}},
 "fisica/02-campo": {"number":"O.2","title":"Propagazione della luce e campo elettromagnetico","sections":{"controversia":"Le teorie della luce e il principio di interferenza","macchia":"La diffrazione e la macchia di Poisson","cruciale":"L’esperimento di Foucault e la critica di Duhem","campo":"Il campo elettromagnetico e la velocità della luce","etere":"L’ipotesi dell’etere e il realismo strutturale","gradi":"Modi del campo e ampiezze di un registro di qubit","classico":"Ipotesi ausiliarie e verifica dei programmi"}},
@@ -71,7 +71,7 @@
 },
 "terms": [
 {"id":"macchina-di-turing","title":"Macchina di Turing","heading":"Turing, macchina di","other":"Turing machine","places":[["0/01-decisione","macchina",1],["0/02-automi","gerarchia",1],["0/03-circuiti","reversibile",0],["0/04-complessita","tempo",0],["fisica/01-stato","classico",0],["3/01-leggere",null,0],["4/01-oracoli","fisica",1],["8/04-conclusione","tesi",0]]},
-{"id":"arresto","title":"Problema dell’arresto","other":"Halting problem","places":[["0/01-decisione","arresto",1],["fisica/01-stato","classico",0],["4/01-oracoli","calcolabilita",0],["8/04-conclusione","tesi",0]]},
+{"id":"arresto","title":"Problema dell’arresto","other":"Halting problem","places":[["0/01-decisione","arresto",1],["0/02-automi","linguaggi",0],["fisica/01-stato","classico",0],["4/01-oracoli","calcolabilita",0],["8/04-conclusione","tesi",0]]},
 {"id":"church-turing","title":"Tesi di Church–Turing","heading":"Church–Turing, tesi di","other":"Church–Turing thesis","places":[["0/01-decisione","tesi",1],["4/01-oracoli","fisica",1],["8/04-conclusione","tesi",1]]},
 {"id":"linguaggio","title":"Linguaggio formale","other":"Formal language","places":[["0/02-automi","linguaggi",1]]},
 {"id":"automa","title":"Automa finito","other":"Finite automaton","places":[["0/02-automi","automi",1],["0/03-circuiti",null,0]]},
@@ -304,7 +304,7 @@
 {"title":"Risonanza magnetica","places":[["meccanica/10-spin","precessione",0]]},
 {"title":"Diffie e Hellman, scambio di chiavi di","places":[["0/05-informazione","computazionale",0],["5/04-rsa",null,0],["7/01-bb84","classico",0],["8/01-minaccia","famiglie",0]]},
 {"title":"Separabilità di uno stato","places":[["algebra/09-tensori","matrice",0],["meccanica/10-spin","classico",0],["2/05-tensore","criterio",0]]},
-{"title":"Simulazione classica","places":[["0/04-complessita","tempo",0]]},
+{"title":"Simulazione classica","places":[["0/01-decisione","tesi",0],["0/04-complessita","tempo",0],["fisica/06-matrici-onde","classico",0],["algebra/09-tensori","classico",0],["meccanica/05-indeterminazione","classico",0],["meccanica/10-spin","classico",0],["1/04-ambiente","classico",0],["3/01-leggere","classico",0]]},
 {"title":"Simulazione quantistica","places":[["fisica/10-ritorno","risorsa",0],["8/04-conclusione","aperto",0]]},
 {"title":"Soddisfacibilità di una formula","places":[["0/04-complessita","np",0],["fisica/08-realta","classico",0],["6/01-quattro","problema",0],["6/02-rotazione","classico",0],["6/03-amplificazione",null,0],["8/04-conclusione","vantaggi",0]]},
 {"title":"Sommatore","places":[["0/03-circuiti","reversibile",0]]},

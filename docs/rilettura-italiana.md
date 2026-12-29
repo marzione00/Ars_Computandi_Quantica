@@ -49,6 +49,7 @@ Le sigle O, A e M indicano rispettivamente le sezioni [Origini](../site/content/
 | 29 | Testi dinamici del sito e del laboratorio, compresi i 19 esperimenti | Lessico delle azioni, parametri inseriti nelle frasi, messaggi di esito, errore e aiuto | Parziale |
 | 30 | README, documentazione in `docs` e altre istruzioni italiane del repository | Corrispondenza con i nomi dell’interfaccia, chiarezza delle istruzioni e integrità delle citazioni | Parziale |
 | 31 | Rilettura trasversale e collaudo | Raccordi fra le lezioni, indice dei titoli, terminologia comune e riscontro sul sito | Parziale |
+| 32 | Seconda lettura dei Fondamenti classici | Rapporto fra le dimostrazioni, i circuiti e le tabelle dei risultati nelle lezioni 0.1–0.5 e nei due esempi | Parziale |
 
 ## Verifica e registro
 
@@ -522,3 +523,19 @@ Dopo la pubblicazione della [versione 1.9.15](https://github.com/marzione00/Ars_
 Nel laboratorio si sono aperte le 68 lezioni e si sono eseguiti i 74 programmi delle lezioni e i 29 delle raccolte. Per ciascuna lingua si sono controllati i 559 fotogrammi delle 142 figure delle lezioni. Nel glossario la verifica ha riguardato, sempre in entrambe le lingue, 121 figure con 471 fotogrammi e 20 circuiti. Le verifiche automatiche di accessibilità, ripetute su 44 schermate a due larghezze e con entrambi i temi, non hanno rilevato violazioni. La prova senza rete ha verificato la disponibilità dei 393 file memorizzati alla prima visita, il ripristino delle copie alterate o mancanti e il passaggio a una nuova versione dopo la chiusura delle pagine aperte.
 
 Alla prima esecuzione la prova del glossario inglese si era interrotta alla voce «Gram–Schmidt» perché la figura non era apparsa entro cinque secondi. Poiché il glossario carica i disegni quando si avvicinano alla parte visibile della pagina, la prova porta ora in vista lo spazio riservato alla figura. Il tempo massimo di attesa sale a diciotto secondi per la comparsa del disegno nel glossario e per quella della sfera di Bloch nella prova senza rete. Queste modifiche riguardano soltanto le prove. Quando la variabile `CHROMIUM` indica già il percorso del browser, lo script di collaudo verifica direttamente l’eseguibile, evitando di aprire una sessione di Playwright per individuarlo.
+
+La tappa 31 è confluita nella [versione 1.9.16](https://github.com/marzione00/Ars_Computandi_Quantica/pull/13).
+
+### Tappa 32 · Seconda lettura dei Fondamenti classici
+
+Nelle cinque lezioni del modulo 0 e nei [due esempi della raccolta](../site/content/it/examples/0.md) si sono confrontati i passaggi delle dimostrazioni con gli esempi che li illustrano. La tappa rimane parziale perché sono esclusi da questa seconda lettura il capoverso sulla fattorizzazione nella lezione 0.4 e la parte della lezione 0.5 che comincia con la sezione sulla segretezza perfetta.
+
+In [0.1](../site/content/it/lessons/0/01-decisione.md) il testo precisa in quali condizioni la simulazione si arresta e perché la macchina costruita nella dimostrazione per assurdo dovrebbe poter ricevere anche la propria descrizione. In [0.2](../site/content/it/lessons/0/02-automi.md) la didascalia dell’automa riporta i resti successivi della divisione per 3 durante la lettura di 10010. Nel circuito con le porte H le due misure successive di `q[0]` sono indipendenti. Nel registro `c` il secondo risultato sostituisce il primo. La tabella riporta soltanto l’ultima misura di ciascun qubit.
+
+In [0.3](../site/content/it/lessons/0/03-circuiti.md) si spiega perché il semisommatore restituisca 101 quando la somma, scritta in base due, è 10. La lezione [0.4](../site/content/it/lessons/0/04-complessita.md), ora intitolata *Tempo di calcolo e classi di complessità*, distingue la misura del valore di una formula dalla lettura di un’assegnazione che la soddisfa. In [0.5](../site/content/it/lessons/0/05-informazione.md) il fattore 3 nella probabilità di errore del codice a ripetizione corrisponde alle tre possibilità di scegliere quale copia rimanga intatta quando le altre due sono alterate.
+
+Si sono rivisti anche quattro titoli di sezione. L’indice analitico riconosce ora l’espressione «simulazione classica» anche nei titoli e rinvia a otto lezioni, fra cui la 0.4, che prima era l’unica segnalata. Una [prova automatica](../tests/unit/glossary.test.mjs) controlla in entrambe le lingue le destinazioni dei rimandi a 0.1, 0.4, 1.4 e 3.1. La voce sul problema dell’arresto rinvia anche all’esempio di linguaggio in 0.2.
+
+Rispetto alla versione 1.9.16 sono rimasti invariati i 25 identificatori di sezione, le 100 espressioni matematiche in linea, le 15 formule isolate, le fonti, i programmi e i risultati attesi. La bibliografia conserva i 261 indirizzi. Sono state superate 152 prove unitarie e le verifiche di stile e integrità.
+
+In Chromium si sono aperte le cinque lezioni e la raccolta a 320 e 1366 pixel di larghezza. A entrambe le larghezze si sono verificati gli esiti dei quattro programmi delle lezioni 0.1–0.4 e dei due esempi della raccolta. A 1366 pixel il correttore ha respinto i quattro programmi iniziali degli esercizi e accettato le rispettive soluzioni. Si sono seguiti il collegamento dalla bibliografia a 0.4 e, nelle due lingue, i quattro rimandi dell’indice sottoposti alla prova automatica.

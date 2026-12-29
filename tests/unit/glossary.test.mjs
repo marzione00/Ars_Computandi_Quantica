@@ -179,6 +179,23 @@ test('le due denominazioni della base di calcolo rinviano alle lezioni sul qubit
     assert.equal(new Set(places.map(([name]) => name)).size, places.length);
   }
 });
+test('la simulazione classica rinvia ai modelli di calcolo e alle lezioni sui circuiti', () => {
+  for (const language of LANGUAGES) {
+    const title = language === 'it' ? 'Simulazione classica' : 'Classical simulation';
+    const { places } = made[language].subjects.find(subject => subject.title === title);
+    for (const [file, section] of [
+      ['0/01-decisione', 'tesi'],
+      ['0/04-complessita', 'tempo'],
+      ['1/04-ambiente', 'classico'],
+      ['3/01-leggere', 'classico'],
+    ]) {
+      assert.ok(
+        places.some(([lesson, part]) => lesson === file && part === section),
+        file,
+      );
+    }
+  }
+});
 test('il certificato di una soluzione è distinto dal certificato digitale', () => {
   for (const language of LANGUAGES) {
     const title = language === 'it' ? 'Certificato di una soluzione' : 'Certificate of a solution';
