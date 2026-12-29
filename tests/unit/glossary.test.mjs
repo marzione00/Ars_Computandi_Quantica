@@ -65,6 +65,35 @@ test('i circuiti delle voci danno i risultati descritti', () => {
   }
   assert.deepEqual(exact, {});
 });
+test('calcolo reversibile: la seconda Toffoli ripristina il bersaglio anche con i controlli a uno', () => {
+  for (const language of LANGUAGES) {
+    const { program } = entries[language].find(entry => entry.id === 'reversibile');
+    const original = statements(program).trim();
+    const first = original.indexOf('ccx');
+    assert.ok(first > 0);
+    const prepared = original.slice(0, first) + 'x a; x b;\n' + original.slice(first);
+    const table = text => outcomes(compile(text)).table;
+    assert.deepEqual(table(original), [['000', 1]]);
+    assert.deepEqual(table(prepared.slice(0, prepared.lastIndexOf('ccx'))), [['111', 1]]);
+    assert.deepEqual(table(prepared), [['110', 1]]);
+  }
+});
+test('i rinvii del glossario distinguono i termini tecnici dagli usi omonimi', () => {
+  for (const language of LANGUAGES) {
+    const references = (id, lesson) =>
+      made[language].terms.find(term => term.id === id).places.some(([name]) => name === lesson);
+    for (const [id, yes, no] of [
+      ['quanto', 'fisica/04-corpo-nero', '0/05-informazione'],
+      ['contestualita', 'meccanica/09-postulati', '0/02-automi'],
+      ['collasso', 'fisica/07-indeterminazione', '0/04-complessita'],
+      ['esponenziale', 'algebra/08-esponenziale', 'algebra/01-complessi'],
+      ['gruppo', 'algebra/11-gruppi', '7/05-codici'],
+    ]) {
+      assert.ok(references(id, yes), id);
+      assert.ok(!references(id, no), id);
+    }
+  }
+});
 test('gli indici sono quelli ricavati dalle lezioni', () => {
   for (const language of LANGUAGES) {
     assert.equal(

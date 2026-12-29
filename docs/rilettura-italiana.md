@@ -40,7 +40,7 @@ Le sigle O, A e M indicano rispettivamente le sezioni [Origini](../site/content/
 | 20 | 6.1–6.3 ed esempi del modulo 6 | Lessico geometrico e corrispondenza fra testo e figure | Completata |
 | 21 | 7.1–7.5 ed esempi del modulo 7 | Soggetto delle operazioni, successione temporale e terminologia | Parziale |
 | 22 | 8.1–8.4 ed esempi del modulo 8 | Uniformità linguistica, qualificazioni delle affermazioni e richiamo alla tesi di Church–Turing | Parziale |
-| 23 | Voci 1–49, da Macchina di Turing a Codice lineare | Autonomia delle definizioni e rapporto con le prime occorrenze nelle lezioni | Da fare |
+| 23 | Voci 1–49, da Macchina di Turing a Codice lineare | Autonomia delle definizioni e rapporto con le prime occorrenze nelle lezioni | Completata |
 | 24 | Voci 50–101, da Hamiltoniana ad Algoritmo di Deutsch–Jozsa | Coerenza fra lessico fisico e matematico, didascalie e simboli | Da fare |
 | 25 | Voci 102–141, da Oracolo e interrogazioni a ML-KEM | Terminologia, rinvii incrociati e leggibilità delle voci isolate | Da fare |
 | 26 | Guida, pagina iniziale, laboratorio, glossario, bibliografia e crediti | Presentazioni, indice, metadati, testi alternativi e 77 note bibliografiche | Da fare |
@@ -376,4 +376,19 @@ Nelle tre lezioni modificate il confronto con la tappa 21 conferma che le 44 esp
 
 Sono state superate 139 prove automatiche, le verifiche di integrità e le prove senza rete. In Chromium si sono seguiti per ciascuna lingua 55 rinvii alle parti riviste del modulo 8 e tre rinvii alle lezioni 0.4 e 7.4. A 320, 360, 390 e 1366 pixel di larghezza si sono controllati gli undici fotogrammi delle due figure, la lettura delle tabelle e l’apertura del suggerimento e della soluzione. A 360 e 1366 pixel si sono eseguiti il programma di campionamento e la variante senza le ultime quattro H, verificando anche le variazioni dei conteggi su cento ripetizioni e il giudizio del correttore sui circuiti proposti per l’esercizio.
 
-La tappa 23 comprende le prime 49 voci del [glossario](../site/content/it/glossario.md), da «Macchina di Turing» a «Codice lineare». Si confrontano le definizioni con le prime occorrenze dei termini nelle lezioni e si verifica che ciascuna voce sia comprensibile anche se letta separatamente.
+### Tappa 23 · Le prime 49 voci del glossario
+
+Si sono rilette le definizioni e le didascalie da [Macchina di Turing](../site/content/it/glossario.md#macchina-di-turing) a [Codice lineare](../site/content/it/glossario.md#codice-lineare), confrontandole con le lezioni che introducono i termini. Ogni definizione precisa il modello o le ipotesi che servono a interpretare l’enunciato. Le didascalie accompagnano la lettura del fotogramma iniziale o indicano il passaggio in cui si osserva il risultato descritto.
+
+- La voce sulla tesi di Church–Turing distingue il procedimento effettivo della lezione 0.1 dalla simulazione in tempo polinomiale discussa in 4.1 e 8.4. Nelle voci su P, NP e BPP si specificano il ruolo del certificato e la probabilità di errore a ingresso fissato. Per la maggioranza su 41 prove indipendenti si è ricalcolata la probabilità di almeno 21 errori, pari a circa l’1,4% quando la singola prova ha probabilità di errore 1/3.
+- Nella voce sul principio di Landauer si esplicita l’ipotesi di equiprobabilità dei due valori iniziali. Nel circuito del calcolo reversibile entrambi i controlli partono da zero, per cui il bersaglio rimane invariato. La didascalia propone di preparare i controlli a uno per osservare la successione 110, 111, 110. Una prova automatica verifica il programma originale e la variante in entrambe le lingue.
+- Nelle voci di fisica si distingue l’energia cinetica massima degli elettroni emessi dall’energia del fotone incidente. Per la misura si confrontano le ipotesi di completezza, linearità e unicità dell’esito con le formulazioni di de Broglie e Bohm, di Everett e delle teorie del collasso spontaneo.
+- La voce sul determinante distingue il rapporto fra i volumi dal segno che determina l’orientamento. La didascalia di Gram e Schmidt separa la sottrazione della proiezione dalla normalizzazione del residuo. Nella decomposizione di Schmidt si passa dalla rotazione di 15,9° visibile all’apertura a quella di 31,7° che annulla le ampiezze fuori diagonale. Nella voce sul prodotto di matrici si sono contati 168 elementi per i sette ranghi della catena di otto qubit.
+
+L’indice analitico distingueva solo in parte gli usi tecnici di «quanto», «contesto», «riduzione», «esponenziale» e «gruppo». Si sono corretti, fra gli altri, il rinvio dalla contestualità quantistica ai linguaggi liberi dal contesto e quello dalla riduzione dello stato alla riduzione fra problemi di decisione. Una nuova prova controlla per ciascuna voce un riferimento pertinente e uno da escludere.
+
+L’edizione inglese è stata allineata nelle stesse 49 voci. Per ciascuna lingua il confronto con la tappa 22 ha confermato l’identità dei titoli, degli identificatori, delle 70 espressioni matematiche, dei 96 rinvii alle lezioni, dei 125 collegamenti ad altre voci e delle istruzioni eseguibili. Dalla voce 50 in poi i due testi sorgente sono rimasti invariati.
+
+In Chromium si sono controllate le 49 voci italiane e le corrispondenti inglesi a 320, 360, 390 e 1366 pixel di larghezza. Si sono confrontati i collegamenti con le rispettive destinazioni e verificati i 185 fotogrammi delle 48 figure per lingua. A 360 e 1366 pixel si sono provate anche la ricerca e l’apertura del circuito nel laboratorio. Per ciascuna lingua si sono seguiti sei rinvii dell’indice alle lezioni. Sono state superate 141 prove automatiche e le verifiche di integrità e di consultazione senza rete.
+
+La tappa 24 comprende le voci 50–101 del [glossario](../site/content/it/glossario.md), da «Hamiltoniana» ad «Algoritmo di Deutsch–Jozsa». Si controllano in particolare il significato dei simboli e la coerenza fra le definizioni fisiche e quelle matematiche.

@@ -2,503 +2,503 @@
 rinvii: 0/01-decisione#macchina | 0/02-automi#gerarchia | 4/01-oracoli#fisica
 vedi: arresto | church-turing | automa
 
-La macchina di Turing è un modello di calcolo introdotto da Alan Turing nel 1936. Una testina scorre lungo un nastro illimitato suddiviso in celle e, a ogni passo, legge un simbolo. In base al simbolo e allo stato interno, una tabella finita di regole determina la scrittura, il movimento della testina e lo stato successivo. La distinzione fra calcolatore e programma si fonda sulla possibilità di costruire una macchina universale che riproduca il comportamento di un’altra macchina a partire dalla descrizione ricevuta sul nastro.
+Una macchina di Turing dispone di un nastro suddiviso in celle, di una testina che legge e scrive un simbolo alla volta e di un insieme finito di stati interni. Nel modello introdotto da Alan Turing nel 1936, lo stato corrente e il simbolo letto determinano, mediante una tabella di istruzioni, il simbolo da scrivere, lo spostamento della testina e lo stato successivo. Una macchina universale può eseguire le istruzioni di un’altra macchina ricevendone sul nastro la descrizione insieme ai dati d’ingresso.
 
 ```figura nome=macchina momento=3
-La macchina attraversa tre stati nel calcolo del successore di un numero binario.
+Nello stato A la testina percorre verso destra la parola 1011. Nello stato B torna verso sinistra propagando il riporto, finché sul nastro rimane il successore 1100 e la macchina si arresta nello stato F.
 ```
 
 ## Problema dell’arresto {#arresto}
 rinvii: 0/01-decisione#arresto
 vedi: macchina-di-turing | riduzione
 
-Dati una macchina e un ingresso, il problema dell’arresto consiste nello stabilire se l’esecuzione abbia termine. L’esistenza di un algoritmo generale di decisione condurrebbe, per diagonalizzazione, a una macchina che sulla propria descrizione termina se e soltanto se non termina. L’indecidibilità si estende per riduzione ad altri problemi e vale anche per i calcolatori quantistici, simulabili da una macchina di Turing.
+Il problema dell’arresto consiste nel decidere, data la descrizione di una macchina e di un suo ingresso, se l’esecuzione terminerà. Un algoritmo che decidesse il problema in tutti i casi permetterebbe di costruire una macchina D che, ricevuta la descrizione di una macchina M, si arresta se e soltanto se M continua indefinitamente sulla propria descrizione. Applicando D alla descrizione di D si ottengono due conclusioni incompatibili, da cui segue l’indecidibilità del problema.
 
 ```figura nome=diagonale momento=4
-La riga di D si ottiene invertendo la diagonale, e differisce da ogni riga della tabella.
+Ogni casella della diagonale indica il comportamento di una macchina sulla propria descrizione. Scambiando T e C lungo la diagonale si ottiene una riga che differisce da ciascuna delle precedenti in almeno una casella.
 ```
 
 ## Tesi di Church–Turing {#church-turing}
 rinvii: 0/01-decisione#tesi | 4/01-oracoli#fisica | 8/04-conclusione#tesi
 vedi: macchina-di-turing | bqp
 
-Secondo la tesi di Church–Turing, ogni funzione calcolabile mediante un procedimento effettivo è calcolabile da una macchina di Turing. Il carattere intuitivo della nozione di procedimento effettivo distingue questa tesi da un teorema di equivalenza fra modelli formali. La versione estesa riguarda il costo della simulazione e postula che, per ogni modello fisicamente realizzabile, l’aumento del tempo di calcolo sia al più polinomiale. È su questa seconda formulazione che verte il confronto con il calcolo quantistico.
+La tesi di Church–Turing afferma che ogni funzione calcolabile mediante un procedimento effettivo è calcolabile da una macchina di Turing. Mentre l’equivalenza fra i modelli di Church e di Turing si dimostra a partire dalle rispettive definizioni, la tesi mette in relazione questi modelli con la nozione intuitiva di procedimento effettivo. Nella versione estesa si richiede inoltre che una macchina di Turing probabilistica possa simulare ogni calcolo fisicamente realizzabile con un aumento al più polinomiale del tempo di esecuzione.
 
 ```figura nome=storia momento=4
-La cronologia collega la formulazione della nozione di calcolabilità allo sviluppo dei modelli di calcolo successivi.
+Al 1936 risalgono le formulazioni di Church e di Turing della nozione di calcolabilità. Nel 1985 Deutsch descrisse un modello quantistico di macchina universale.
 ```
 
 ## Linguaggio formale {#linguaggio}
 rinvii: 0/02-automi#linguaggi | 0/02-automi#gerarchia
 vedi: automa | macchina-di-turing
 
-Insieme di parole finite composte con i simboli di un alfabeto. Un problema che ammetta come risposta sì oppure no si identifica con il linguaggio delle parole per le quali la risposta è affermativa, e risolverlo significa riconoscere se una parola vi appartenga. La gerarchia di Chomsky ordina i linguaggi in quattro livelli, secondo la memoria di cui deve disporre la macchina che li riconosce.
+Fissato un alfabeto, si chiama linguaggio formale un insieme di parole finite composte con i simboli di quell’alfabeto. Su un alfabeto binario, per esempio, le parole che contengono un numero dispari di cifre 1 formano un linguaggio. A ogni problema di decisione, una volta scelta la codifica degli ingressi, corrisponde il linguaggio delle parole per cui la risposta è affermativa. Decidere il problema equivale a stabilire per ogni parola se appartenga al linguaggio.
 
 ```figura nome=linguaggi momento=3
-La memoria disponibile per il riconoscimento di un linguaggio distingue i quattro livelli della gerarchia di Chomsky.
+Nella gerarchia di Chomsky il passaggio dai linguaggi regolari a quelli liberi dal contesto corrisponde al passaggio da un automa finito a un automa a pila non deterministico. La pila consente di riconoscere le parentesi bilanciate.
 ```
 
 ## Automa finito {#automa}
 rinvii: 0/02-automi#automi
 vedi: linguaggio | macchina-di-turing
 
-Macchina che legge una parola da sinistra a destra, un simbolo alla volta, e conserva come unica memoria lo stato in cui si trova, scelto in un insieme finito. La parola è accettata quando la lettura si conclude in uno degli stati designati a questo scopo. La memoria limitata ha conseguenze dimostrabili: nessun automa riconosce, per esempio, le parole formate da un certo numero di zeri seguiti dallo stesso numero di uni.
+Un automa finito legge una parola un simbolo alla volta e conserva in uno stato, scelto fra un numero finito di possibilità, tutta l’informazione che potrà usare sui simboli già letti. Nel modello deterministico, lo stato corrente e il simbolo in lettura determinano univocamente lo stato successivo. L’automa accetta la parola se alla fine della lettura si trova in uno degli stati designati per l’accettazione. I linguaggi riconosciuti dagli automi finiti si chiamano regolari.
 
 ```figura nome=automa momento=4
-L’automa determina il resto della divisione per 3 leggendo una alla volta le cifre binarie del numero.
+I tre stati rappresentano i resti della divisione per 3. Dopo la lettura del prefisso binario 100, che vale 4, l’automa si trova nello stato 1.
 ```
 
 ## Macchina non deterministica, probabilistica, quantistica {#nondeterminismo}
 rinvii: 0/02-automi#nondeterminismo | 0/04-complessita#caso
 vedi: bpp | interferenza | p-np
 
-Nei modelli di calcolo nondeterministico, probabilistico e quantistico, da una configurazione possono derivare più configurazioni successive. Nel primo modello basta che esista un cammino di accettazione. Nel secondo la probabilità di accettazione si ottiene sommando le probabilità dei cammini favorevoli. Nel terzo, i cammini che conducono allo stesso esito contribuiscono con ampiezze complesse che possono annullarsi per interferenza. L’esistenza di un cammino favorevole è quindi insufficiente a garantire il successo del calcolo quantistico.
+Una macchina non deterministica accetta un ingresso se almeno uno dei cammini di calcolo conduce all’accettazione. In una macchina probabilistica, invece, la probabilità di accettazione è la somma delle probabilità dei cammini favorevoli. Nel calcolo quantistico si sommano dapprima le ampiezze complesse dei cammini indistinguibili che conducono allo stesso stato di base e si prende il quadrato del modulo della somma. Per ottenere la probabilità di accettazione si sommano infine le probabilità degli esiti favorevoli.
 
 ```figura nome=percorsi momento=3
-Il contributo dei quattro cammini all’accettazione dipende dal modello di calcolo adottato.
+Dei quattro cammini, due conducono all’esito 1 con ampiezze opposte. Poiché la loro somma è nulla, la misura dà 0 con certezza.
 ```
 
 ## Riduzione {#riduzione}
 rinvii: 0/01-decisione#arresto | 0/04-complessita#np | 5/04-rsa#fattori
 vedi: arresto | p-np | shor
 
-Procedimento che trasforma ogni istanza di un problema A in un’istanza di un problema B con la stessa risposta. Una soluzione di B ne fornisce allora una di A, e la difficoltà di A si trasmette a B. Le riduzioni dimostrano l’insolubilità di molti problemi a partire da quello dell’arresto, definiscono i problemi NP-completi, e nell’algoritmo di Shor collegano la fattorizzazione alla ricerca di un periodo.
+Una riduzione molti a uno da un problema di decisione A a un problema di decisione B trasforma ciascun ingresso di A in un ingresso di B per cui la risposta è la stessa. Se la trasformazione è calcolabile, un algoritmo che decide B permette quindi di decidere anche A. Per dimostrare che B è indecidibile basta allora scegliere come A un problema di cui si conosce già l’indecidibilità. Nello studio della complessità si impone anche un limite al costo della trasformazione.
 
 ```figura nome=riduzione momento=2
-La riduzione trasforma ogni istanza del problema A in un’istanza del problema B con la stessa risposta.
+Il traduttore riceve un’istanza di A e ne produce una di B. La risposta restituita dal solutore di B vale anche per l’istanza di partenza.
 ```
 
 ## Circuito booleano {#circuito-booleano}
 rinvii: 0/03-circuiti#porte
 vedi: circuito | universale
 
-Rete priva di cicli, formata da porte che ricevono uno o due bit e ne restituiscono uno. Con le porte AND, OR e NOT, o con la sola NAND, si realizza qualunque funzione da un numero fissato di bit a un bit. Poiché un circuito tratta ingressi di una sola lunghezza, a un algoritmo corrisponde una famiglia di circuiti, uno per ogni lunghezza, che un procedimento efficiente deve essere in grado di costruire.
+Un circuito booleano è una rete di porte logiche priva di cicli, nella quale ciascuna porta calcola una funzione dei bit ricevuti in ingresso. Con le sole porte NAND si può realizzare qualunque funzione booleana di un numero fissato di variabili. Poiché ogni circuito ha un numero prestabilito di ingressi, per trattare parole di lunghezza arbitraria occorre una famiglia di circuiti. Si parla di uniformità quando un unico algoritmo ne genera le descrizioni a partire dalla lunghezza dell’ingresso, entro i limiti di risorse prescritti.
 
 ```figura nome=sommatore momento=4
-Nel semisommatore la porta XOR determina la cifra delle unità e la porta AND il riporto.
+Nel semisommatore, con entrambi gli ingressi a 1, la porta XOR restituisce 0 come cifra delle unità e la porta AND produce il riporto 1. La somma in base due si scrive 10.
 ```
 
 ## Principio di Landauer {#landauer}
 rinvii: 0/03-circuiti#landauer
 vedi: reversibile | entropia
 
-Limite inferiore al calore prodotto dalla cancellazione di un bit, enunciato da Rolf Landauer nel 1961: almeno $kT\ln 2$, dove $k$ è la costante di Boltzmann e $T$ la temperatura assoluta. La cancellazione porta due stati possibili a uno solo e riduce l’entropia del sistema, che deve quindi aumentare nell’ambiente. Il principio riguarda le sole operazioni che perdono informazione, e lascia aperta la possibilità di calcolare senza cancellare.
+Secondo il principio formulato da Rolf Landauer nel 1961, per azzerare un bit i cui valori iniziali sono equiprobabili occorre cedere all’ambiente, in media, una quantità di calore almeno pari a $kT\ln 2$, dove $k$ è la costante di Boltzmann e $T$ la temperatura assoluta dell’ambiente. La cancellazione riduce l’entropia della memoria, perché le due configurazioni iniziali confluiscono nella stessa configurazione logica. L’aumento di entropia dell’ambiente deve compensare almeno questa diminuzione.
 
 ```figura nome=cancellazione momento=3
-Il pistone porta la particella nello stesso stato finale da entrambe le posizioni iniziali, dissipando energia sotto forma di calore.
+Una particella rappresenta il valore del bit mediante la metà del recipiente che occupa. La compressione isoterma la confina nella metà sinistra, qualunque fosse la sua posizione iniziale.
 ```
 
 ## Calcolo reversibile {#reversibile}
 rinvii: 0/03-circuiti#reversibile | 3/02-reversibile#forma
 vedi: landauer | toffoli | ausiliario
 
-Calcolo nel quale ogni passo si può invertire, perché configurazioni diverse conducono a configurazioni diverse. Charles Bennett dimostrò nel 1973 che ogni calcolo si può rendere reversibile conservando i valori intermedi, copiando il risultato e percorrendo poi le operazioni a ritroso. Nel calcolo quantistico la reversibilità è obbligatoria, perché le porte sono operatori unitari, e il procedimento di Bennett diventa la tecnica con la quale si liberano i qubit ausiliari.
+Un calcolo è reversibile se da ogni configurazione si può risalire univocamente a quella precedente. Nel 1973 Charles Bennett dimostrò che un calcolo classico si può rendere reversibile registrando i risultati intermedi, copiando il risultato finale e ripercorrendo in ordine inverso le operazioni eseguite. In un circuito quantistico ogni porta unitaria ammette un’inversa. Applicando le inverse delle porte che hanno prodotto un dato ausiliario si può riportare il registro di lavoro allo stato iniziale, purché siano ancora disponibili gli ingressi necessari.
 
 ```circuito
-// Nega il terzo bit quando i primi due valgono 1, poi ripete l’operazione e la annulla.
+// Le porte di Toffoli hanno gli stessi controlli e lo stesso bersaglio.
 
-// Il primo ingresso.
+// Il primo controllo parte dallo stato zero.
 qubit a;
-// Il secondo ingresso.
+// Anche il secondo controllo parte da zero.
 qubit b;
-// Il bit del risultato.
+// Il bersaglio conserva il risultato intermedio.
 qubit r;
-// Scrive in r la congiunzione di a e b.
+// La prima Toffoli inverte r se a e b valgono entrambi uno.
 ccx a, b, r;
-// La stessa porta riporta r al valore iniziale.
+// La seconda ripristina il valore iniziale di r.
 ccx a, b, r;
 ---
-La porta di Toffoli applicata due volte: la seconda annulla l’effetto della prima.
+Con i controlli a zero le due porte di Toffoli lasciano invariato il bersaglio. Per osservare i due cambiamenti, nel laboratorio si applichi una porta X a ciascuno dei due controlli subito dopo le dichiarazioni dei qubit e si proceda per passi.
 ```
 
 ## Costo di un algoritmo {#costo}
 rinvii: 0/04-complessita#tempo
 vedi: p-np | vantaggio
 
-Numero delle operazioni elementari compiute nel caso peggiore, espresso in funzione della lunghezza $n$ dell’ingresso. Interessa il suo andamento, che la notazione $O(g(n))$ descrive trascurando i fattori costanti e gli ingressi più piccoli. Un problema è considerato trattabile quando ammette un algoritmo di costo polinomiale; la distanza fra una legge polinomiale e una esponenziale supera, già per ingressi modesti, ogni progresso prevedibile dei dispositivi.
+Il costo di un algoritmo dipende dalla risorsa che si misura e dal modello di calcolo adottato. Per il tempo di esecuzione nel caso peggiore si considera, fra tutti gli ingressi di lunghezza $n$, il massimo numero di operazioni elementari richieste. Scrivere che il costo è $O(g(n))$ significa che, a partire da una certa lunghezza, esso è limitato superiormente da un multiplo costante del valore che la funzione g assume a quella lunghezza. Lo stesso criterio permette di descrivere la crescita della memoria occupata.
 
 ```figura nome=crescita momento=4
-Le tre curve confrontano sulla stessa scala la crescita del costo di calcolo al variare della dimensione dell’ingresso.
+Per ingressi di lunghezza otto, le tre leggi di crescita danno rispettivamente 8 operazioni nel caso lineare, 64 nel caso quadratico e 256 nel caso esponenziale raffigurato.
 ```
 
 ## P e NP {#p-np}
 rinvii: 0/04-complessita#np | 4/01-oracoli#calcolabilita
 vedi: costo | bqp | riduzione
 
-P è la classe dei problemi risolubili in tempo polinomiale; NP quella dei problemi le cui soluzioni, una volta proposte, si verificano in tempo polinomiale. Ogni problema di P appartiene a NP, e se valga anche l’inclusione opposta è una questione aperta. Un problema è NP-completo quando appartiene a NP e ogni altro problema della classe vi si riduce. Per i problemi NP-completi non si conosce alcun algoritmo quantistico efficiente.
+La classe P comprende i problemi di decisione che una macchina deterministica risolve in tempo polinomiale nella lunghezza dell’ingresso. Un problema appartiene a NP se ogni risposta affermativa ammette un certificato di lunghezza polinomiale verificabile in tempo polinomiale, mentre per una risposta negativa nessun certificato supera la verifica. Poiché per un problema in P il verificatore può calcolare direttamente la risposta, P è contenuta in NP. Resta aperto se le due classi coincidano. Un problema di NP è NP-completo se ogni problema di NP vi si riduce in tempo polinomiale.
 
 ```figura nome=classi momento=3
-Nell’ordine P, NP, PSPACE ed EXP, ciascuna classe è contenuta nella successiva.
+Ciascuna delle classi P, NP e PSPACE è contenuta in quella che la segue nella figura. La diversa larghezza dei ripiani permette di leggere le inclusioni anche quando si ignora se siano strette.
 ```
 
 ## Classe BPP {#bpp}
 rinvii: 0/04-complessita#caso | 4/01-oracoli#calcolabilita
 vedi: nondeterminismo | bqp
 
-Classe dei problemi risolubili in tempo polinomiale da una macchina che può estrarre bit a caso, con probabilità di errore non superiore a 1/3. Il valore della soglia è convenzionale: ripetendo il calcolo e adottando la risposta più frequente l’errore diminuisce esponenzialmente con il numero delle ripetizioni. Per un calcolatore quantistico, anch’esso soggetto a errori di questo genere, BPP costituisce il termine di paragone classico.
+Un problema di decisione appartiene alla classe BPP se una macchina probabilistica lo risolve in tempo polinomiale con probabilità di errore al più 1/3 su ciascun ingresso. La probabilità si riferisce alle scelte casuali della macchina, tenuto fisso l’ingresso. Ripetendo il calcolo un numero dispari di volte con scelte indipendenti e decidendo a maggioranza, si ottiene un limite sull’errore che decresce esponenzialmente con il numero delle prove. Per questo qualunque soglia costante strettamente compresa fra zero e 1/2 definisce la stessa classe.
 
 ```figura nome=maggioranza momento=3
-La probabilità di errore della decisione a maggioranza dipende dal numero di prove indipendenti.
+Se ogni prova ha probabilità di errore 1/3, la maggioranza su 41 prove sbaglia quando almeno 21 risposte sono errate. La probabilità di questo evento è circa l’1,4%.
 ```
 
 ## Entropia di Shannon {#entropia}
 rinvii: 0/05-informazione#entropia
 vedi: canale | misto
 
-Quantità media di informazione, misurata in bit, fornita da un simbolo di una sorgente casuale: $H = -\sum_x p(x)\log_2 p(x)$. Raggiunge il massimo quando i simboli sono equiprobabili e si annulla quando il risultato è certo. Shannon dimostrò nel 1948 che essa è il limite della compressione, perché nessun codice può rappresentare i simboli con un numero medio di bit inferiore. L’analogo per gli stati quantistici è l’entropia di von Neumann.
+Per una sorgente che emette il simbolo x con probabilità p(x), l’entropia di Shannon $H = -\sum_x p(x)\log_2 p(x)$ misura in bit l’informazione media fornita da un’emissione. A parità di alfabeto il massimo si raggiunge quando tutti i simboli sono equiprobabili, mentre l’entropia si annulla se il simbolo è noto con certezza. Per una sorgente senza memoria, codificando blocchi di lunghezza crescente si può far tendere all’entropia il numero medio di bit per simbolo richiesto da una codifica senza perdita.
 
 ```figura nome=entropia momento=3
-L’entropia del lancio di una moneta varia con la probabilità di ottenere testa.
+Una moneta equilibrata fornisce un bit per lancio. Quando la probabilità di testa sale a 0,9, l’entropia scende a circa 0,469 bit per lancio.
 ```
 
 ## Canale e capacità {#canale}
 rinvii: 0/05-informazione#canale
 vedi: entropia | correzione
 
-Un canale è un mezzo di trasmissione che può alterare i simboli inviati; la sua capacità è la massima quantità di informazione che l’uscita fornisce sull’ingresso. A ogni velocità inferiore alla capacità esistono codici la cui probabilità di errore è piccola a piacere, mentre a velocità superiori l’errore è inevitabile. Il codice a ripetizione è l’esempio più semplice di ridondanza, e il più dispendioso.
+Un canale discreto senza memoria è descritto dalle probabilità dei diversi simboli in uscita per ciascun simbolo trasmesso. La capacità, espressa in bit per uso del canale, è il massimo dell’informazione mutua fra ingresso e uscita al variare della distribuzione degli ingressi. Il teorema di codifica di Shannon garantisce che, a ogni velocità inferiore alla capacità, si possono scegliere codici a blocchi sufficientemente lunghi da rendere la probabilità di errore inferiore a qualunque soglia positiva prefissata.
 
 ```figura nome=canale momento=4
-Nello schema di comunicazione di Shannon il codificatore trasmette tre copie di ciascun bit.
+Il codificatore trasmette 111 per rappresentare il bit 1. Ricevuta la sequenza 101, il decodificatore decide a maggioranza e recupera il valore trasmesso.
 ```
 
 ## Cifrario a blocco monouso {#cifrario}
 rinvii: 0/05-informazione#segreto | 7/01-bb84#protocollo
 vedi: simmetrica | bb84
 
-Cifrario che somma al messaggio, bit per bit, una chiave casuale della stessa lunghezza, impiegata una volta soltanto. Offre segretezza perfetta: il cifrato è compatibile in ugual misura con ogni messaggio, e la sua conoscenza lascia immutate le probabilità di partenza. Shannon dimostrò che una chiave più breve del messaggio esclude questa garanzia, e la difficoltà si trasferisce così alla consegna della chiave.
+Nel cifrario a blocco monouso, detto anche cifrario di Vernam, ogni bit del messaggio si somma modulo due al bit corrispondente di una chiave segreta della stessa lunghezza. Se la chiave è scelta uniformemente e indipendentemente dal messaggio e viene usata una sola volta, la distribuzione del cifrato è la stessa per ogni messaggio di quella lunghezza. La conoscenza del cifrato lascia quindi invariate le probabilità che si attribuivano ai messaggi prima della trasmissione. Questa proprietà prende il nome di segretezza perfetta.
 
 ```figura nome=cifrario momento=4
-Chiavi diverse associano allo stesso testo cifrato messaggi distinti.
+Le tre righe riportano il messaggio, la chiave e il cifrato. Leggendo una colonna alla volta, si ottiene 1 nell’ultima riga quando le due cifre superiori sono diverse.
 ```
 
 ## Funzione unidirezionale {#unidirezionale}
 rinvii: 0/05-informazione#computazionale | 8/01-minaccia#famiglie
 vedi: pubblica | rsa | shor
 
-Funzione facile da calcolare e difficile da invertire. Ne è un esempio l’elevamento a potenza modulo un numero primo, la cui inversa prende il nome di logaritmo discreto ed è alla base dello scambio di chiavi di Diffie e Hellman. L’esistenza di funzioni unidirezionali è un’ipotesi mai dimostrata, sulla quale poggia tutta la crittografia a chiave pubblica, e che cade per il logaritmo discreto e per la fattorizzazione quando l’avversario dispone dell’algoritmo di Shor.
+Una funzione si dice unidirezionale se si può calcolare in tempo polinomiale e se, dato il valore assunto su un ingresso scelto uniformemente a caso, ogni algoritmo probabilistico di tempo polinomiale ha probabilità trascurabile di trovare un ingresso che produca quel valore. Una probabilità è trascurabile se, per ogni polinomio positivo fissato, rimane inferiore al suo inverso da una certa lunghezza dell’ingresso in poi. L’esistenza di funzioni con queste proprietà è un’ipotesi della crittografia computazionale.
 
 ```figura nome=potenze momento=3
-I resti di 3ˣ modulo 17: calcolarne uno è rapido, risalire all’esponente richiede una ricerca.
+Per ciascun esponente la figura riporta il resto della divisione della corrispondente potenza di 3 per 17. La tabella illustra la valutazione di una funzione su un insieme finito.
 ```
 
 ## Spazio delle fasi {#spazio-fasi}
 rinvii: fisica/01-stato#fasi | meccanica/01-stato#piano
 vedi: caos | meccanica-statistica
 
-Insieme di tutti gli stati di un sistema classico, ciascuno individuato dalle posizioni $q$ e dalle quantità di moto $p$. Per $N$ particelle libere di muoversi in tre dimensioni ha $6N$ dimensioni. Le equazioni di Hamilton assegnano a ogni punto il successivo: per ciascuno passa una sola traiettoria, e il volume di una regione trasportata dal moto rimane costante. Ogni grandezza del sistema è una funzione del punto, e possiede perciò un valore determinato prima di essere misurata.
+Nella meccanica hamiltoniana lo spazio delle fasi raccoglie gli stati di un sistema, ciascuno rappresentato da un punto le cui coordinate sono le posizioni generalizzate $q$ e i momenti coniugati $p$. Per $N$ particelle senza vincoli nello spazio ordinario occorrono tre coordinate di posizione e tre componenti della quantità di moto per ciascuna particella, per un totale di $6N$ dimensioni. Le equazioni di Hamilton determinano il moto del punto e conservano il volume di ogni regione che si sposta con il flusso.
 
 ```figura nome=pendolo momento=2
-Il moto periodico del pendolo descrive una traiettoria chiusa nel piano delle fasi.
+Per il pendolo si riportano sugli assi l’angolo e il momento coniugato. A ogni oscillazione completa il punto ripercorre la stessa curva chiusa, tornando ai valori iniziali di entrambe le coordinate.
 ```
 
 ## Determinismo e caos {#caos}
 rinvii: fisica/01-stato#previsione | fisica/01-stato#determinismo
 vedi: spazio-fasi | meccanica-statistica
 
-Una teoria è deterministica quando le sue leggi assegnano a ogni stato un solo futuro. La proprietà riguarda le equazioni, e va distinta dalla prevedibilità, che dipende dalla precisione con cui lo stato è noto. In un sistema caotico la distanza fra due stati vicini cresce in modo esponenziale, e la durata di una previsione aumenta soltanto con il logaritmo della precisione iniziale, sicché un sistema deterministico può essere imprevedibile.
+Un sistema dinamico è deterministico se le equazioni del moto e lo stato iniziale ne determinano univocamente l’evoluzione. La durata di una previsione attendibile dipende anche dalla precisione con cui si conosce quello stato. In un regime caotico, piccoli scarti nelle condizioni iniziali possono amplificarsi esponenzialmente finché le traiettorie restano vicine. Se il tasso di crescita è costante, ogni dimezzamento dell’incertezza iniziale prolunga di uno stesso intervallo di tempo la previsione entro una tolleranza fissata.
 
 ```figura nome=previsione momento=3
-Dopo otto iterazioni della stessa legge deterministica si confrontano due stati le cui prime dieci cifre inizialmente coincidevano.
+A ogni passo si raddoppia il numero e se ne conserva la parte frazionaria. Nella scrittura binaria scompare così la prima cifra dopo la virgola. Delle dieci cifre inizialmente comuni ai due numeri ne restano due dopo otto passi.
 ```
 
 ## Campo {#campo}
 rinvii: fisica/02-campo#campo | fisica/02-campo#gradi
 vedi: interferenza | spazio-fasi
 
-Ente fisico esteso nello spazio, il cui stato è costituito da uno o più valori per ogni punto. Il campo elettromagnetico, descritto dalle equazioni di Maxwell, possiede energia e quantità di moto proprie, e si propaga senza bisogno di un mezzo. In un volume limitato si scompone in oscillazioni elementari, i modi, ciascuna con una frequenza. Onde classiche e stati quantistici seguono lo stesso principio di sovrapposizione lineare; la differenza sta nel numero delle ampiezze, $2n$ per $n$ onde con due componenti e $2^n$ per $n$ qubit.
+Un campo associa a ogni punto dello spazio, in ciascun istante, il valore di una o più grandezze fisiche. Nel campo elettromagnetico si assegnano due vettori, il campo elettrico e il campo magnetico, la cui evoluzione è descritta dalle equazioni di Maxwell. Per specificare le due componenti di polarizzazione di ciascuna onda occorrono complessivamente $2n$ ampiezze per $n$ onde classiche distinte. Nella base di calcolo servono invece $2^n$ ampiezze per rappresentare uno stato puro generico di $n$ qubit, una per ciascuna configurazione dell’intero registro.
 
 ```figura nome=campo momento=2
-Le frecce rappresentano le componenti elettrica e magnetica dell’onda elettromagnetica.
+Nell’onda piana raffigurata il campo elettrico e il campo magnetico oscillano lungo direzioni perpendicolari fra loro ed entrambe trasversali alla direzione di propagazione.
 ```
 
 ## Meccanica statistica {#meccanica-statistica}
 rinvii: fisica/03-probabilita#distribuzione | fisica/03-probabilita#obiezioni | fisica/03-probabilita#ignoranza
 vedi: entropia | landauer | corpo-nero
 
-Teoria che deduce le proprietà dei corpi macroscopici dal moto di un gran numero di particelle. Un macrostato, descritto da poche grandezze osservabili, è realizzato da $W$ microstati, e la sua entropia è $S = k \ln W$. L’avvicinamento all’equilibrio è il passaggio verso macrostati con un numero di microstati immensamente maggiore. La probabilità vi esprime una conoscenza incompleta, poiché dietro a ogni distribuzione esiste un microstato determinato.
+La meccanica statistica collega le proprietà macroscopiche di un sistema alla distribuzione di probabilità dei suoi stati microscopici. Per un gas classico, a una stessa pressione e temperatura possono corrispondere molte configurazioni delle posizioni e delle quantità di moto delle molecole. Se a un macrostato corrispondono $W$ microstati equiprobabili, la sua entropia di Boltzmann è $S = k \ln W$, dove k è la costante di Boltzmann. All’equilibrio prevalgono i valori delle grandezze macroscopiche compatibili con il maggior numero di microstati accessibili.
 
 ```figura nome=meta momento=2
-La distribuzione assegna una probabilità a ogni ripartizione di cento molecole fra le due metà del recipiente.
+Per cento molecole la barra in corrispondenza del 50% raggruppa i casi in cui da 45 a 54 molecole si trovano a sinistra. La sua altezza dà la probabilità complessiva di queste ripartizioni.
 ```
 
 ## Corpo nero {#corpo-nero}
 rinvii: fisica/04-corpo-nero#universale | fisica/04-corpo-nero#ottobre
 vedi: quanto | meccanica-statistica
 
-Corpo che assorbe tutta la radiazione ricevuta. Lo spettro che esso emette dipende soltanto dalla temperatura, e si realizza in laboratorio con una cavità dotata di un piccolo foro. L’equipartizione classica dell’energia prevede un’emissione che cresce senza limite con la frequenza; la legge di Wien è corretta soltanto alle frequenze alte. La formula proposta da Planck nell’ottobre del 1900 comprende i due casi, e la sua derivazione introdusse la costante $h$ nel conteggio degli stati.
+Un corpo nero assorbe tutta la radiazione incidente e, in equilibrio termico, emette radiazione con uno spettro che dipende soltanto dalla temperatura. In laboratorio ne approssima il comportamento un piccolo foro nella parete di una cavità mantenuta a temperatura uniforme. Nell’ottobre del 1900 Max Planck propose una formula per la densità spettrale di energia che si accordava con le misure anche alle basse frequenze. Nella derivazione statistica di dicembre si servì della costante $h$ per legare alla frequenza dell’oscillatore la grandezza degli elementi di energia.
 
 ```figura nome=spettro momento=3
-Le tre curve confrontano le previsioni della legge di Planck, della legge di Wien e del principio di equipartizione per la densità di energia.
+Alle basse frequenze la curva di Planck si avvicina alla previsione dell’equipartizione classica, alle alte frequenze a quella di Wien. Solo la curva dell’equipartizione cresce senza limite.
 ```
 
 ## Quanto di energia {#quanto}
 rinvii: fisica/04-corpo-nero#dicembre | fisica/05-quanti#luce | fisica/05-quanti#fotoelettrico
 vedi: corpo-nero | modello-bohr
 
-Quantità $h\nu$ nella quale un oscillatore o una radiazione di frequenza $\nu$ scambia energia, dove $h$ è la costante di Planck. L’elemento finito compare nel 1900 come mezzo di conteggio; nel 1905 Einstein lo attribuì alla luce stessa, e ne dedusse che l’energia degli elettroni liberati da un metallo è $h\nu - W$. L’effetto Compton assegna al quanto di luce, che prese più tardi il nome di fotone, anche una quantità di moto, $h\nu/c$.
+Nel conteggio introdotto da Planck nel 1900, l’elemento di energia $h\nu$ è proporzionale alla frequenza $\nu$ dell’oscillatore mediante la costante di Planck $h$. Nel 1905 Einstein attribuì questa energia a ciascun quanto di luce e ne ricavò una previsione per l’effetto fotoelettrico. Se il lavoro necessario a estrarre un elettrone dal metallo è W, al di sopra della soglia di emissione l’energia cinetica massima degli elettroni emessi è $h\nu - W$. Al quanto di luce, oggi chiamato fotone, compete nel vuoto una quantità di moto di modulo $h\nu/c$, dove c è la velocità della luce.
 
 ```figura nome=fotoelettrico momento=3
-Per entrambi i metalli la pendenza della retta che lega l’energia cinetica massima alla frequenza della luce incidente è la costante di Planck.
+Le rette del sodio e dello zinco hanno la stessa pendenza, pari alla costante di Planck. Le diverse intersezioni con l’asse delle frequenze indicano le rispettive soglie di emissione.
 ```
 
 ## Modello atomico di Bohr {#modello-bohr}
 rinvii: fisica/05-quanti#bohr
 vedi: quanto | corrispondenza
 
-Modello del 1913, nel quale l’atomo può trovarsi soltanto in certi stati stazionari, privi di irraggiamento, e la luce viene emessa o assorbita nel passaggio fra due di essi, con frequenza data da $h\nu = E_m - E_n$. Per l’idrogeno le energie sono proporzionali a $-1/n^2$, e riproducono la formula di Balmer. Le orbite sono calcolate con la meccanica classica e l’assenza di irraggiamento la contraddice: il modello guidò la ricerca fino al 1925 malgrado l’incoerenza.
+Nel modello atomico proposto da Niels Bohr nel 1913 l’elettrone può percorrere alcune orbite senza irradiare energia. Se l’atomo passa da uno stato stazionario di energia maggiore a uno di energia minore, la frequenza ν della luce emessa soddisfa la relazione $h\nu = E_m - E_n$, dove h è la costante di Planck e i due termini a destra sono rispettivamente l’energia iniziale e quella finale. Per l’idrogeno le energie dei livelli sono proporzionali a $-1/n^2$, con n intero positivo. Le transizioni che terminano sul secondo livello riproducono la serie di Balmer.
 
 ```figura nome=atomo momento=2
-La transizione dal terzo al secondo livello dell’idrogeno determina la frequenza della radiazione emessa.
+Nel passaggio dal terzo al secondo livello l’idrogeno emette luce di lunghezza d’onda prossima a 656 nanometri, a cui corrisponde la riga rossa della serie di Balmer.
 ```
 
 ## Principio di corrispondenza {#corrispondenza}
 rinvii: fisica/05-quanti#programma | fisica/10-ritorno#limite | fisica/10-ritorno#rivoluzione
 vedi: modello-bohr | decoerenza
 
-Regola formulata da Bohr, e così chiamata nel 1920, che a ogni passaggio consentito fra due stati stazionari fa corrispondere una componente armonica del moto classico. Bohr la considerava una legge della teoria quantistica, valida per ogni numero quantico, della quale l’accordo con la fisica classica per numeri elevati è una conseguenza. I manuali chiamano spesso con lo stesso nome il solo accordo, o il requisito generale che una teoria spieghi il successo della precedente. Il limite classico richiede ipotesi ulteriori: la media su intervalli piccoli, l’interazione con l’ambiente e pacchetti stretti rispetto alla scala delle forze.
+Nel principio di corrispondenza di Bohr, le transizioni consentite fra gli stati stazionari di un atomo si collegano alle componenti armoniche presenti nel moto classico dell’elettrone. Per numeri quantici elevati, la frequenza della radiazione emessa in una transizione fra livelli vicini si avvicina a quella dell’armonica corrispondente. In senso più ampio si parla di corrispondenza quando si precisano le condizioni in cui le previsioni quantistiche si accordano, entro la risoluzione di una misura, con quelle della meccanica classica.
 
 ```figura nome=limite momento=3
-La distribuzione della posizione dell’oscillatore al quarantesimo livello è confrontata con quella del moto classico.
+Per l’oscillatore al quarantesimo livello la densità di probabilità presenta ancora rapide oscillazioni. La media su intervalli che comprendono più oscillazioni si avvicina alla densità classica della posizione.
 ```
 
 ## Complementarità {#complementarita}
 rinvii: fisica/07-indeterminazione#complementarita | fisica/07-indeterminazione#fenditure
 vedi: indeterminazione | fenditure | bb84
 
-Bohr introdusse nel 1927 la nozione di complementarità per descrivere il rapporto fra descrizioni che richiedono condizioni sperimentali incompatibili e che sono entrambe necessarie per esaurire le informazioni accessibili sul sistema. In un interferometro a due cammini il contrasto $V$ delle frange e la distinguibilità $D$ dei percorsi soddisfano la disuguaglianza $D^2 + V^2 \leq 1$. La registrazione del percorso in un altro sistema può quindi limitare il contrasto anche quando il dato rimane inutilizzato.
+Con il termine complementarità Niels Bohr indicò nel 1927 il rapporto fra descrizioni di uno stesso sistema che richiedono condizioni sperimentali incompatibili. In un interferometro a due cammini, per esempio, la visibilità $V$ delle frange misura il contrasto fra i massimi e i minimi di intensità, mentre la distinguibilità $D$ esprime quanto si possono discriminare i percorsi. La relazione $D^2 + V^2 \leq 1$ limita il contrasto osservabile quando i due percorsi lasciano tracce distinguibili in un altro sistema, anche se nessuno ne legge il contenuto.
 
 ```figura nome=dualita momento=2
-Una registrazione parziale del cammino consente di osservare ancora le frange con un contrasto ridotto.
+Nel caso raffigurato la distinguibilità dei percorsi è circa 0,59 e la visibilità delle frange circa 0,81. Tenuto conto dell’arrotondamento, la somma dei quadrati dei due valori è uno.
 ```
 
 ## Contestualità {#contestualita}
 rinvii: fisica/08-realta#contestualita
 vedi: variabili-nascoste | osservabile | pauli
 
-Impossibilità di assegnare a ogni osservabile un valore indipendente dalle altre grandezze misurate con essa. Fu dimostrata da Kochen e Specker nel 1967, per ogni sistema con almeno tre stati distinguibili. Nel quadrato di Mermin e Peres nove osservabili di due qubit sono disposte in una tabella: il prodotto dei valori dovrebbe risultare $+1$ calcolato per righe e $-1$ calcolato per colonne. La conclusione non dipende dallo stato del sistema, e ha impieghi nel calcolo quantistico a profondità costante.
+Un insieme di osservabili misurabili congiuntamente costituisce un contesto. Un’assegnazione non contestuale attribuisce a ogni osservabile lo stesso valore in tutti i contesti in cui compare, rispettando le relazioni funzionali fra le osservabili di ciascun contesto. Il teorema di Kochen e Specker esclude una simile assegnazione per tutte le osservabili di uno spazio di Hilbert di dimensione almeno tre. Nel quadrato di Mermin e Peres il prodotto dei nove valori dovrebbe dare $+1$ se calcolato per righe e $-1$ se calcolato per colonne, benché i fattori siano gli stessi.
 
 ```figura nome=quadrato momento=4
-L’assegnazione proposta viola il vincolo sul prodotto dei valori della terza colonna.
+Ogni casella appartiene a due contesti, la riga e la colonna che la contengono. L’assegnazione raffigurata soddisfa i tre vincoli di riga e i primi due di colonna, ma viola quello dell’ultima colonna.
 ```
 
 ## Variabili nascoste {#variabili-nascoste}
 rinvii: fisica/08-realta#epr | fisica/08-realta#von_neumann | fisica/08-realta#bell
 vedi: disuguaglianza | contestualita | onda-pilota
 
-Grandezze che, aggiunte allo stato quantistico, determinerebbero gli esiti delle misure o le loro probabilità. L’argomento di Einstein, Podolsky e Rosen le richiede, se vale la località. Il teorema di Bell mostra che, quando ogni esito dipende soltanto da circostanze locali e le scelte delle misure ne sono indipendenti, la somma $S$ non supera 2; le coppie entangled raggiungono 2,83. Restano ammissibili variabili nascoste non locali, come le posizioni nella teoria di de Broglie e Bohm.
+In un modello a variabili nascoste si specificano, oltre allo stato quantistico, altre grandezze da cui dipendono gli esiti delle misure o le loro probabilità. Nell’esperimento di Bell con due osservatori, ciascuno dei quali sceglie fra due misure, la quantità $S$ della disuguaglianza CHSH si ottiene sommando tre delle quattro correlazioni fra gli esiti e sottraendo la quarta. Se il modello soddisfa la condizione di località di Bell e le variabili nascoste sono statisticamente indipendenti dalle scelte di misura, il valore assoluto di questa combinazione non supera 2. La violazione del limite esclude i modelli che soddisfano entrambe le ipotesi.
 
 ```figura nome=piani momento=3
-Il valore ottenuto con una coppia di Bell supera quelli delle sedici assegnazioni predeterminate degli esiti.
+Le sedici assegnazioni deterministiche di risposte locali danno ciascuna 2 o −2. Nessuna loro media ponderata raggiunge il valore di circa 2,83 ottenibile con una coppia di Bell e opportune direzioni di misura.
 ```
 
 ## Problema della misura {#problema-misura}
 rinvii: fisica/09-interpretazioni#misura | fisica/09-interpretazioni#schema
 vedi: misura | decoerenza | molti-mondi | onda-pilota | collasso
 
-Il problema della misura nasce dall’incompatibilità fra la completezza della descrizione mediante il vettore di stato, la validità universale dell’evoluzione lineare e l’unicità dell’esito di ciascuna misura. Applicata al sistema e all’apparecchio, l’evoluzione lineare produce infatti una sovrapposizione di indicazioni diverse. La decoerenza spiega la soppressione dell’interferenza fra queste indicazioni, lasciando aperto il problema della selezione di un singolo esito.
+Se uno strumento distingue due stati di un sistema, l’evoluzione lineare associa a una loro sovrapposizione una sovrapposizione di stati con indicazioni diverse dello strumento. Il problema della misura consiste nel conciliare questa previsione con l’unicità dell’esito osservato, quando si assume che il vettore di stato descriva completamente il sistema e lo strumento. La decoerenza rende trascurabili, per le osservazioni sullo strumento, gli effetti di interferenza fra indicazioni macroscopicamente diverse. Rimane da spiegare perché in una singola prova si registri una determinata indicazione.
 
 ```figura nome=trilemma momento=1
-Ciascuna interpretazione modifica almeno una delle tre ipotesi all’origine del problema della misura.
+I tre riquadri rappresentano le ipotesi del problema della misura. Nei passaggi successivi si attenua, per ciascuna teoria, il riquadro che corrisponde all’ipotesi modificata.
 ```
 
 ## Teoria di de Broglie e Bohm {#onda-pilota}
 rinvii: fisica/09-interpretazioni#bohm
 vedi: variabili-nascoste | problema-misura | fenditure
 
-Teoria proposta da de Broglie nel 1927 e sviluppata da Bohm nel 1952, detta anche dell’onda pilota. Le particelle possiedono in ogni istante una posizione, e la funzione d’onda ne determina la velocità con una legge deterministica. La probabilità esprime l’ignoranza della posizione iniziale, e le previsioni coincidono con quelle ordinarie. La velocità di una particella entangled dipende dalla posizione istantanea dell’altra, a qualunque distanza: la non località è esplicita, e non permette di trasmettere segnali.
+Nella teoria dell’onda pilota, proposta da Louis de Broglie nel 1927 e sviluppata da David Bohm nel 1952, la descrizione di un sistema di particelle comprende la funzione d’onda e le posizioni effettive delle particelle. L’equazione di guida determina le velocità a partire dalla funzione d’onda e dalla configurazione istantanea dell’intero sistema. Per uno stato entangled, la velocità di una particella può dipendere dalla posizione di un’altra anche a grande distanza. In equilibrio quantistico le posizioni sono distribuite secondo il quadrato del modulo della funzione d’onda e si ritrovano le probabilità della regola di Born.
 
 ```figura nome=guida momento=2
-Le traiettorie descrivono il moto delle particelle oltre lo schermo con le due fenditure.
+Ciascuna traiettoria attraversa una sola fenditura, mentre l’onda che guida il moto attraversa entrambe. Le traiettorie si addensano in corrispondenza delle frange chiare.
 ```
 
 ## Interpretazione di Everett {#molti-mondi}
 rinvii: fisica/09-interpretazioni#everett
 vedi: problema-misura | decoerenza
 
-Interpretazione del 1957, nota anche come interpretazione a molti mondi, che applica l’equazione di Schrödinger a ogni sistema, osservatore compreso. Dopo una misura lo stato contiene un termine per ogni esito, in ciascuno dei quali l’osservatore ne ha registrato uno solo, e la decoerenza impedisce ai termini di interferire. Il punto più discusso è il significato della probabilità quando ogni esito si realizza. Deutsch vi trovò la motivazione per definire il calcolatore quantistico universale.
+Nella formulazione degli stati relativi proposta da Hugh Everett nel 1957, l’equazione di Schrödinger descrive anche l’interazione fra il sistema misurato, lo strumento e l’osservatore. Dopo la misura, a ciascuna indicazione dello strumento corrisponde un termine della sovrapposizione nel quale l’osservatore ha registrato proprio quell’esito. Nelle interpretazioni a molti mondi, la decoerenza spiega perché l’interferenza fra questi termini diventi trascurabile su scala macroscopica. Resta oggetto di discussione il significato probabilistico dei pesi attribuiti ai diversi rami.
 
 ```figura nome=rami momento=3
-Alle quattro sequenze di esiti delle due misure corrispondono altrettanti termini con i rispettivi pesi.
+Per due misure indipendenti con pesi iniziali 0,36 e 0,64, il peso di ciascuna sequenza è il prodotto dei due fattori corrispondenti. Le sequenze con esiti diversi hanno quindi lo stesso peso, circa il 23% ciascuna.
 ```
 
 ## Riduzione dello stato {#collasso}
 rinvii: fisica/09-interpretazioni#collasso | fisica/09-interpretazioni#wigner
 vedi: problema-misura | misura | born
 
-Passaggio dello stato, a seguito di una misura, a quello corrispondente all’esito ottenuto. Nella formulazione dei manuali è una regola distinta dall’equazione di Schrödinger, e il momento in cui si applica non è definito. Le teorie del collasso, come quella di Ghirardi, Rimini e Weber del 1986, la trasformano in un processo fisico spontaneo, rarissimo per una particella isolata e rapido per un corpo macroscopico, con previsioni che gli esperimenti possono smentire.
+Nella descrizione di una misura proiettiva ideale, la riduzione dello stato consiste nel proiettare il vettore di stato sul sottospazio associato all’esito osservato e nel normalizzare il vettore ottenuto. Questa regola assegna lo stato da usare per prevedere i risultati di misure successive. Le teorie del collasso spontaneo attribuiscono invece la localizzazione a un processo fisico che può avvenire anche in assenza di misure. Nel modello proposto nel 1986 da Ghirardi, Rimini e Weber, la localizzazione è rara per una singola particella e diventa frequente per un corpo macroscopico.
 
 ```figura nome=trilemma momento=3
-Le teorie del collasso rinunciano all’evoluzione lineare.
+Nel modello del collasso spontaneo l’evoluzione di Schrödinger è interrotta da localizzazioni casuali. Fra le tre ipotesi della figura si modifica quindi quella che attribuisce validità universale all’evoluzione lineare.
 ```
 
 ## Numero complesso {#numero-complesso}
 rinvii: algebra/01-complessi#definizione | algebra/01-complessi#piano | algebra/01-complessi#esponenziale
 vedi: fase | ampiezza
 
-Espressione della forma $a + ib$, dove $a$ e $b$ sono numeri reali e $i^2 = -1$. Si rappresenta come una freccia nel piano, individuata dal modulo, che ne è la lunghezza, e dalla fase, l’angolo con l’asse reale. Nella moltiplicazione i moduli si moltiplicano e le fasi si sommano, sicché un fattore $e^{i\varphi}$ esprime una rotazione. Le ampiezze della teoria quantistica sono numeri di questo tipo.
+Un numero complesso si scrive nella forma $a + ib$, dove $a$ e $b$ sono numeri reali e l’unità immaginaria soddisfa la relazione $i^2 = -1$. Nel piano complesso le due coordinate individuano l’estremo di un vettore applicato nell’origine. La sua lunghezza è il modulo del numero e, se il numero è diverso da zero, l’angolo orientato rispetto al semiasse reale positivo ne determina la fase a meno di giri interi. Poiché nella moltiplicazione le fasi si sommano, moltiplicare per $e^{i\varphi}$ equivale a ruotare il vettore senza alterarne la lunghezza.
 
 ```figura nome=giro momento=2
-Moltiplicare per un numero complesso non nullo equivale a una rotazione seguita da un cambiamento di scala.
+La fase del primo fattore indica di quanto ruotare il secondo. Il vettore del prodotto forma così un angolo di 105° con il semiasse reale positivo.
 ```
 
 ## Spazio vettoriale {#spazio-vettoriale}
 rinvii: algebra/02-spazi-basi#definizione | algebra/02-spazi-basi#dimensione | algebra/06-funzioni#lista
 vedi: base | sovrapposizione | hilbert
 
-Insieme di oggetti che si possono sommare fra loro e moltiplicare per un numero, con le regole consuete del calcolo. Gli oggetti possono essere frecce, liste di numeri, polinomi, funzioni o stringhe di bit. La dimensione è il numero dei vettori di una base, uguale per tutte le basi. Gli stati di un sistema quantistico formano uno spazio vettoriale complesso, e la possibilità di sommarli è la sovrapposizione.
+In uno spazio vettoriale si possono sommare due vettori e moltiplicare un vettore per uno scalare appartenente a un campo fissato, per esempio quello dei numeri complessi. I vettori formano un gruppo commutativo rispetto alla somma. La moltiplicazione per scalari è compatibile con il prodotto nel campo, lascia invariato il vettore quando lo scalare è uno ed è distributiva rispetto a entrambe le somme. Una base permette di esprimere ogni vettore in un solo modo come combinazione lineare finita dei suoi elementi. Il numero degli elementi di una base è la dimensione dello spazio. Nella meccanica quantistica gli stati puri sono rappresentati da vettori unitari dello spazio, a meno di una fase globale.
 
 ```figura nome=dimensione momento=2
-Aggiungendo vettori linearmente indipendenti, lo spazio generato passa da una retta a un piano e infine all’intero spazio tridimensionale.
+I due vettori indipendenti generano un piano. Il vettore raffigurato si ottiene moltiplicando il primo per 0,8 e il secondo per 0,7 e sommando i risultati.
 ```
 
 ## Procedimento di Gram e Schmidt {#gram-schmidt}
 rinvii: algebra/03-proiezioni#ortonormali | algebra/03-proiezioni#proiezione
 vedi: base | prodotto-scalare
 
-Il procedimento di Gram–Schmidt trasforma una famiglia di vettori linearmente indipendenti in una base ortonormale del sottospazio che essi generano. A ciascun vettore si sottrae la proiezione sul sottospazio generato dai precedenti e si normalizza il residuo. In aritmetica finita, quando i vettori iniziali sono quasi allineati, l’ordine delle operazioni incide sulla perdita di ortogonalità dovuta agli errori di arrotondamento.
+Il procedimento di Gram e Schmidt costruisce, a partire da una famiglia finita di vettori linearmente indipendenti, una base ortonormale dello stesso sottospazio. Diviso il primo vettore per la sua norma, si sottrae a ciascun vettore successivo la proiezione sul sottospazio generato dai vettori già trattati. L’indipendenza lineare garantisce che il residuo abbia norma diversa da zero e si possa quindi normalizzare. Se la norma del residuo è molto piccola, gli errori di arrotondamento possono compromettere l’ortogonalità della base calcolata.
 
 ```figura nome=ortogonali momento=4
-I due vettori ottenuti per ortonormalizzazione sono perpendicolari e hanno entrambi norma unitaria.
+Sottraendo al secondo vettore la proiezione sulla direzione del primo si ottiene un vettore perpendicolare al primo. Nell’ultimo passaggio se ne porta la norma a uno.
 ```
 
 ## Determinante {#determinante}
 rinvii: algebra/05-applicazioni#determinante | algebra/07-autovalori#caratteristica
 vedi: autovettore | unitario
 
-Numero associato a una matrice quadrata, uguale al rapporto fra l’area, o il volume, dell’immagine di una figura e quella della figura stessa. È negativo se l’orientamento viene rovesciato, ed è zero quando la trasformazione riduce la dimensione e non si può invertire. Il determinante di un prodotto è il prodotto dei determinanti. Gli autovalori di $A$ sono i numeri per i quali $\det(A - \lambda I) = 0$.
+Il determinante di una matrice quadrata reale misura il fattore di variazione del volume orientato sotto l’azione della trasformazione lineare associata. Il suo valore assoluto dà il rapporto fra il volume dell’immagine di un parallelepipedo di volume positivo e il volume iniziale, mentre il segno indica se l’orientamento si conserva o si inverte. Per matrici quadrate reali o complesse il determinante si annulla esattamente quando la matrice non è invertibile. Perciò gli autovalori di $A$ sono le soluzioni dell’equazione $\det(A - \lambda I) = 0$.
 
 ```figura nome=determinante momento=1
-Scambiando le due colonne della matrice si inverte l’orientamento dell’immagine del quadrato e il determinante cambia segno.
+Le colonne della matrice individuano i lati del parallelogramma in cui si trasforma il quadrato unitario. Scambiandole, l’area rimane 1,5 e il determinante cambia segno.
 ```
 
 ## Commutatore {#commutatore}
 rinvii: algebra/05-applicazioni#commutatore | algebra/05-applicazioni#limite | algebra/08-esponenziale#prodotti
 vedi: indeterminazione | pauli | hamiltoniana
 
-Differenza $[A, B] = AB - BA$ fra i prodotti di due operatori nei due ordini. È nullo quando l’ordine è indifferente, e in tal caso i due operatori, se hermitiani, possiedono una base comune di autovettori. Per la posizione e la quantità di moto vale $i\hbar$, una relazione che nessuna coppia di matrici finite può soddisfare. Il suo valore medio determina il limite inferiore della relazione di indeterminazione.
+Il commutatore $[A, B] = AB - BA$ misura la differenza fra le due composizioni degli operatori A e B. In dimensione finita due operatori hermitiani hanno una base ortonormale comune di autovettori se e soltanto se il loro commutatore è nullo. Per la posizione e la quantità di moto lungo lo stesso asse, su un opportuno dominio comune, il commutatore è $i\hbar$ volte l’identità. Questa relazione è impossibile per matrici di dimensione finita, poiché la traccia di un commutatore è nulla e quella del secondo membro sarebbe diversa da zero.
 
 ```figura nome=specchi momento=2
-Due riflessioni eseguite nei due ordini conducono a posizioni diverse.
+I due assi di riflessione formano un angolo di 22,5°. Invertendo l’ordine delle riflessioni si ottengono due rotazioni di 45° in versi opposti.
 ```
 
 ## Spazio di Hilbert {#hilbert}
 rinvii: algebra/06-funzioni#convergenza | algebra/06-funzioni#lista
 vedi: spazio-vettoriale | prodotto-scalare | delta
 
-Spazio vettoriale dotato di prodotto scalare e completo, nel quale cioè ogni successione i cui termini si avvicinano indefinitamente fra loro ha un limite appartenente allo spazio. Le funzioni di quadrato integrabile ne sono l’esempio più importante, e gli stati di una particella su una retta vi appartengono. In dimensione finita la completezza è automatica, e la distinzione rispetto a uno spazio con prodotto scalare scompare.
+Uno spazio di Hilbert è uno spazio vettoriale con prodotto scalare, completo rispetto alla norma che ne deriva. La completezza richiede che ogni successione di Cauchy, ossia ogni successione i cui termini siano a due a due vicini quanto si vuole da un certo indice in poi, converga in norma a un elemento dello spazio. Per una particella sulla retta si usa lo spazio delle funzioni complesse di quadrato integrabile, identificando le funzioni che coincidono quasi ovunque. Le funzioni d’onda normalizzate hanno norma uno.
 
 ```figura nome=gradini momento=2
-Al crescere del numero degli intervalli, le colonne approssimano la densità di probabilità con una risoluzione crescente.
+L’area di ogni colonna dà la probabilità di trovare la particella nell’intervallo corrispondente. Dividendo tale probabilità per l’ampiezza dell’intervallo si ottiene l’altezza della colonna, che approssima la densità di probabilità.
 ```
 
 ## Delta di Dirac {#delta}
 rinvii: algebra/06-funzioni#generalizzati
 vedi: hilbert | autovettore
 
-Regola che associa a ogni funzione continua il suo valore in un punto. Si può immaginare come il limite di una successione di picchi sempre più alti e stretti con area 1, e nessuna funzione ordinaria raggiunge quel limite. Paul Dirac la introdusse per descrivere gli stati di posizione definita, e Laurent Schwartz le diede una collocazione rigorosa nella teoria delle distribuzioni.
+La delta di Dirac concentrata in un punto è la distribuzione che associa a ogni funzione di prova, liscia e a supporto compatto, il valore assunto in quel punto. Per approssimarla si possono usare picchi non negativi di area unitaria concentrati in intervalli sempre più stretti attorno al punto. A convergere è l’integrale del prodotto del picco per la funzione di prova, che tende al valore della funzione nel punto prescelto. In meccanica quantistica la delta rappresenta uno stato generalizzato di posizione definita, estraneo allo spazio delle funzioni di quadrato integrabile.
 
 ```figura nome=picco momento=2
-Al restringersi dei tre picchi di area unitaria, la media pesata della funzione tende al valore che essa assume nel punto centrale.
+Dimezzando la larghezza del picco e raddoppiandone l’altezza si conserva l’area unitaria. La media pesata della funzione vale in questo passaggio circa 0,54.
 ```
 
 ## Teorema spettrale {#spettrale}
 rinvii: algebra/07-autovalori#teorema | algebra/07-autovalori#decomposizione | algebra/07-autovalori#funzioni
 vedi: autovettore | osservabile | esponenziale
 
-Teorema secondo il quale ogni operatore hermitiano su uno spazio di dimensione finita possiede una base ortonormale di autovettori, con autovalori reali. L’operatore si scrive allora $A = \sum_k a_k P_k$, dove $P_k$ sono i proiettori sui sottospazi degli autovettori, e una funzione di $A$ si ottiene applicandola agli autovalori. La teoria della misura e quella dell’evoluzione ne dipendono; la forma generale, valida anche in dimensione infinita, è dovuta a John von Neumann.
+In uno spazio di Hilbert di dimensione finita, il teorema spettrale garantisce che ogni operatore hermitiano possiede una base ortonormale di autovettori e che i suoi autovalori sono reali. Nella decomposizione $A = \sum_k a_k P_k$, la somma è estesa agli autovalori distinti e gli operatori $P_k$ sono i proiettori ortogonali sui rispettivi autospazi. Per calcolare una funzione di $A$ si conserva ciascun proiettore e si sostituisce all’autovalore corrispondente il valore della funzione in quel punto.
 
 ```figura nome=invariante momento=2
-Il piano ortogonale all’autovettore individuato è invariante per l’azione della matrice simmetrica.
+Per la matrice simmetrica raffigurata il piano ortogonale al primo autovettore è invariante. L’immagine del vettore verde appartiene quindi allo stesso piano, nel quale si possono cercare gli altri due autovettori.
 ```
 
 ## Esponenziale di un operatore {#esponenziale}
 rinvii: algebra/08-esponenziale#serie | algebra/08-esponenziale#unitarie | algebra/08-esponenziale#rotazioni
 vedi: unitario | spettrale | trotter
 
-Operatore $e^A$ definito dalla somma delle potenze di $A$ divise per i rispettivi fattoriali. Se $H$ è hermitiano, $e^{-iHt/\hbar}$ è unitario, e descrive l’evoluzione di un sistema isolato con energia $H$; gli autovettori restano fermi e ciascuno acquista una fase proporzionale al proprio autovalore. Il teorema di Stone afferma il viceversa: ogni evoluzione unitaria e continua nel tempo ha questa forma.
+Per una matrice quadrata l’esponenziale $e^A$ è la somma della serie delle potenze di $A$ divise per i rispettivi fattoriali, a partire dall’identità. Se l’hamiltoniana $H$ è hermitiana e indipendente dal tempo, l’operatore unitario $e^{-iHt/\hbar}$ descrive l’evoluzione di un sistema isolato. Ogni autovettore di $H$ acquista un fattore di fase che dipende dall’energia e dal tempo trascorso. Più in generale, il teorema di Stone associa a ogni gruppo unitario a un parametro fortemente continuo un unico generatore autoaggiunto.
 
 ```figura nome=avvolgimento momento=2
-Ai tre valori dell’energia sulla retta corrispondono tre fattori di fase sulla circonferenza.
+I tre valori dell’energia determinano le velocità angolari delle tre frecce. A parità di tempo trascorso, la freccia associata all’energia maggiore ha percorso l’angolo maggiore, mentre tutte conservano la lunghezza iniziale.
 ```
 
 ## Formula di Trotter {#trotter}
 rinvii: algebra/08-esponenziale#prodotti | algebra/08-esponenziale#classico
 vedi: esponenziale | commutatore
 
-Espressione dell’esponenziale di una somma mediante passi alternati, $e^{A+B} = \lim_{n \to \infty}(e^{A/n}e^{B/n})^n$. Quando i due operatori non commutano il prodotto dei due esponenziali è diverso da quello della somma, e l’errore di $n$ passi diminuisce come $1/n$. Su di essa si fonda la simulazione quantistica di un sistema fisico: l’evoluzione complessiva viene ottenuta alternando evoluzioni semplici, ciascuna eseguibile con poche porte.
+Per due matrici quadrate dello stesso ordine, la formula di Trotter esprime l’esponenziale della somma come limite di prodotti alternati, $e^{A+B} = \lim_{n \to \infty}(e^{A/n}e^{B/n})^n$. Se le matrici commutano, l’uguaglianza vale già con un solo passo. Nel caso generale, per matrici fissate e un numero $n$ di passi, l’errore in norma è limitato superiormente da una costante moltiplicata per $1/n$. La formula permette di approssimare l’evoluzione di un sistema alternando quelle dovute ai singoli termini della sua hamiltoniana.
 
 ```figura nome=passi momento=3
-Aumentando il numero dei passi si confrontano approssimazioni successive della traiettoria dello stato sulla sfera.
+Con quattro passi, le rotazioni alternate intorno agli assi z e x danno una probabilità di leggere 0 pari a circa il 48,1%. La rotazione esatta dà il 50%.
 ```
 
 ## Decomposizione di Schmidt {#schmidt}
 rinvii: algebra/09-tensori#schmidt | algebra/09-tensori#pochi_termini
 vedi: tensore | entanglement | traccia-parziale
 
-Scrittura di uno stato di due sistemi come somma $\sum_k s_k\ket{u_k}\ket{w_k}$, nella quale i vettori di ciascun sistema sono ortonormali e i coefficienti positivi. Il numero dei termini si chiama rango di Schmidt: vale 1 se e soltanto se lo stato è un prodotto, e misura quanti numeri occorrano per rappresentarlo. Nessuna operazione unitaria eseguita separatamente sui due sistemi modifica i coefficienti.
+La decomposizione di Schmidt esprime uno stato puro di un sistema bipartito nella forma $\sum_k s_k\ket{u_k}\ket{w_k}$, in cui i vettori di ciascuna delle due famiglie sono ortonormali e i coefficienti sono reali e positivi. Per uno stato normalizzato, i quadrati dei coefficienti sommano a uno e coincidono con gli autovalori non nulli di ciascuna delle due matrici densità ridotte. Il numero di termini, detto rango di Schmidt, vale uno esattamente per gli stati prodotto. Le trasformazioni unitarie locali conservano i coefficienti di Schmidt.
 
 ```figura nome=schmidt momento=2
-Nelle basi ruotate di 31,7 gradi rimangono soltanto due coefficienti non nulli dello stato dei due qubit.
+A 15,9° le due ampiezze fuori diagonale valgono ancora circa 0,34. Quando entrambe le basi ruotano fino a 31,7° queste ampiezze si annullano e i moduli dei due elementi diagonali danno i coefficienti di Schmidt.
 ```
 
 ## Stato a prodotto di matrici {#prodotto-matrici}
 rinvii: algebra/09-tensori#pochi_termini | algebra/09-tensori#classico
 vedi: schmidt | gottesman-knill | vantaggio
 
-Rappresentazione di uno stato di molti qubit disposti in fila mediante una matrice per ciascun posto e per ciascun valore. Se il rango di Schmidt di ogni taglio non supera $\chi$, il numero dei dati cresce come $n\chi^2$ e non come $2^n$, e un calcolatore classico può seguire l’evoluzione. Gli stati con molto entanglement richiedono matrici di ordine esponenziale, e sfuggono a questo metodo.
+In uno stato a prodotto di matrici, a ogni sito di una catena di qubit si associano due matrici, una per ciascun valore del bit. Per ottenere l’ampiezza di una stringa si moltiplicano nell’ordine della catena le matrici che le sue cifre selezionano. Con estremi aperti, il primo fattore è un vettore riga e l’ultimo un vettore colonna, così che il prodotto è uno scalare. Per una catena di n qubit in cui il rango di Schmidt di ogni taglio è limitato da $\chi$, bastano al più due volte $n\chi^2$ parametri, a fronte delle $2^n$ ampiezze della rappresentazione esplicita.
 
 ```figura nome=catena momento=3
-A ogni suddivisione della catena di otto qubit è associato il corrispondente rango di Schmidt.
+I sette numeri fra gli otto qubit indicano i ranghi di Schmidt ai diversi tagli. Per i ranghi 2, 4, 4, 4, 4, 4, 2 le matrici contengono in tutto 168 elementi.
 ```
 
 ## Traccia parziale {#traccia-parziale}
 rinvii: algebra/10-densita#parte | algebra/10-densita#evoluzione
 vedi: misto | schmidt | decoerenza
 
-Operazione che dalla matrice densità di un sistema composto ricava quella di una sua parte. Si divide la matrice in blocchi, uno per ogni coppia di valori della parte che interessa, e si sostituisce ciascun blocco con la somma dei suoi elementi diagonali. Il risultato contiene tutte le previsioni sulle misure eseguite su quella parte soltanto. Se lo stato complessivo è entangled, la matrice ridotta descrive uno stato misto.
+La traccia parziale della matrice densità di un sistema composto permette di ricavare lo stato di uno dei sottosistemi. Per conservare il primo si raggruppano gli elementi della matrice in blocchi, uno per ciascuna coppia di indici del primo sistema, e si calcola la traccia di ogni blocco sommando gli elementi della sua diagonale. La matrice ridotta così ottenuta determina le probabilità di tutte le misure sul primo sistema. Se lo stato complessivo è puro, lo stato ridotto è misto se e soltanto se i due sistemi sono entangled.
 
 ```figura nome=traccia momento=2
-La suddivisione in blocchi della matrice densità dei due qubit facilita il calcolo della matrice ridotta del primo.
+I quattro blocchi corrispondono alle quattro coppie di indici del primo qubit. La traccia del blocco in alto a sinistra vale 2/3, quella di ciascuno degli altri tre vale 1/3.
 ```
 
 ## Gruppo {#gruppo}
 rinvii: algebra/11-gruppi#gruppi | algebra/11-gruppi#lagrange
 vedi: sottogruppo | carattere | periodo
 
-Insieme con un’operazione associativa, un elemento neutro e un inverso per ogni elemento. Ne sono esempi i resti modulo $N$ con la somma, quelli privi di divisori comuni con $N$ rispetto al prodotto, le rotazioni e gli operatori unitari. Il teorema di Lagrange afferma che il numero degli elementi di un sottogruppo divide quello del gruppo, perché le classi laterali lo ripartiscono in parti uguali.
+Un gruppo è un insieme con un’operazione interna associativa per la quale esiste un elemento neutro e ogni elemento ammette un inverso. I resti modulo $N$ formano un gruppo rispetto all’addizione. Per la moltiplicazione formano un gruppo i soli resti coprimi con $N$. Se il gruppo è finito, le classi laterali di un sottogruppo lo ripartiscono in insiemi che hanno tutti la stessa cardinalità del sottogruppo. Ne segue il teorema di Lagrange, secondo cui l’ordine del sottogruppo divide quello del gruppo.
 
 ```figura nome=orbita momento=3
-La moltiplicazione per 2 ripartisce i resti invertibili modulo 21 in cicli.
+Nella figura ogni freccia porta un resto invertibile modulo 21 al suo doppio, ridotto modulo 21. Le frecce che partono da 1 e dai suoi successori formano un ciclo.
 ```
 
 ## Carattere di un gruppo {#carattere}
 rinvii: algebra/11-gruppi#caratteri
 vedi: gruppo | fourier | sottogruppo
 
-Funzione che associa a ogni elemento di un gruppo commutativo un numero complesso di modulo 1, trasformando l’operazione del gruppo in una moltiplicazione. Per i resti modulo $N$ i caratteri sono le onde $e^{2\pi ikx/N}$, per le stringhe di bit i segni $(-1)^{k \cdot x}$. La trasformata di Fourier è il passaggio alla base dei caratteri, e porta la sovrapposizione di un sottogruppo nei caratteri che valgono 1 su di esso.
+Per un gruppo abeliano finito, un carattere è una funzione a valori complessi di modulo uno che trasforma l’operazione del gruppo nella moltiplicazione. Sul gruppo additivo dei resti modulo $N$, ogni carattere associa al resto x il numero $e^{2\pi ikx/N}$ per un valore fissato dell’indice k. Per le stringhe binarie della stessa lunghezza con l’addizione bit per bit modulo due, i caratteri si scrivono $(-1)^{k \cdot x}$, dove nell’esponente figura il prodotto scalare binario. Rispetto alla media uniforme sul gruppo, i caratteri formano una base ortonormale dello spazio delle funzioni complesse.
 
 ```figura nome=duale momento=3
-Alle ampiezze degli elementi del gruppo nella sovrapposizione iniziale corrisponde una distribuzione di probabilità sui caratteri dopo la trasformata.
+Nell’esempio con otto elementi, alla sovrapposizione uniforme dei quattro resti dispari corrispondono due soli esiti nella base dei caratteri. Gli indici 0 e 4 hanno entrambi probabilità 1/2.
 ```
 
 ## Teorema cinese dei resti {#teorema-cinese}
 rinvii: algebra/11-gruppi#cinese
 vedi: gruppo | rsa | shor
 
-Se $p$ e $q$ sono privi di divisori comuni, un numero compreso fra 0 e $pq - 1$ è determinato dai suoi resti per $p$ e per $q$, e ogni coppia di resti corrisponde a un numero. I calcoli modulo $pq$ si possono quindi eseguire separatamente sui due moduli, con numeri più piccoli. Il teorema rende veloce la decifrazione di RSA e spiega le quattro radici quadrate di 1 dalle quali l’algoritmo di Shor ricava i fattori.
+Siano $p$ e $q$ due interi maggiori di uno e primi fra loro. Il teorema cinese dei resti stabilisce che fra zero e $pq - 1$, estremi inclusi, esiste uno e un solo intero che ha due resti assegnati, il primo nella divisione per $p$ e il secondo nella divisione per $q$. La corrispondenza fra i resti modulo $pq$ e le coppie di resti rispetta sia l’addizione sia la moltiplicazione, eseguite su ciascuna componente con il rispettivo modulo.
 
 ```figura nome=quadro momento=2
-Le tre righe e le sette colonne della tabella individuano i ventuno resti modulo 21.
+Nella tabella la riga indica il resto modulo 3 e la colonna quello modulo 7. La casella della riga 2 e della colonna 4 contiene 11, che dà appunto i due resti indicati.
 ```
 
 ## Codice lineare {#codice-lineare}
 rinvii: algebra/12-bit#codici | algebra/12-bit#ortogonalita
 vedi: equazioni-binarie | correzione | steane
 
-Sottospazio dello spazio delle stringhe di $n$ bit, i cui elementi sono le parole ammesse. Si descrive con una matrice generatrice, le cui righe lo generano, oppure con una matrice di controllo $H$, le cui righe gli sono ortogonali: una stringa è una parola quando $Hx = 0$. La distanza è il minor numero di posizioni in cui due parole differiscono, e un codice con distanza $d$ corregge ogni errore su meno di $d/2$ bit.
+Un codice lineare binario di lunghezza $n$ è un sottospazio dello spazio delle stringhe di n bit, con le operazioni eseguite modulo due. Una matrice generatrice ha per righe i vettori di una base del codice, mentre le righe di una matrice di controllo $H$ generano lo spazio ortogonale al codice. Una stringa x, scritta come colonna, è quindi una parola del codice se e soltanto se $Hx = 0$. La distanza minima $d$ è il minor numero di posizioni in cui differiscono due parole distinte e consente di correggere ogni errore che interessi meno di $d/2$ posizioni.
 
 ```figura nome=intorni momento=2
-Nel codice a ripetizione di tre bit, una singola inversione produce una stringa a distanza unitaria dalla parola trasmessa.
+Le parole 000 e 111 del codice a ripetizione differiscono in tutte e tre le posizioni. Le stringhe 100, 010 e 001 distano una posizione da 000 e due da 111, per cui si decodificano tutte come 000.
 ```
 
 ## Hamiltoniana {#hamiltoniana}

@@ -1,6 +1,7 @@
 {
   "excludeMatches": {
     "gruppo": ["meccanica/02-onde", "meccanica/03-ottica", "meccanica/10-spin"],
+    "esponenziale": ["algebra/01-complessi"],
     "periodo": [
       "meccanica/01-stato",
       "meccanica/02-onde",
@@ -17,7 +18,7 @@
     "macchina-di-turing": ["macchin[ae] di Turing", "macchina universale"],
     "arresto": ["arresto"],
     "church-turing": ["tesi di Church–Turing", "tesi estesa"],
-    "linguaggio": ["linguaggi? formal[ei]", "gerarchia di Chomsky", "linguaggi regolari"],
+    "linguaggio": ["linguagg(?:io|i) formal[ei]", "gerarchia di Chomsky", "linguaggi regolari"],
     "automa": ["autom[ai]", "automi finiti"],
     "nondeterminismo": [
       "non determinis\\w+",
@@ -46,16 +47,22 @@
     ],
     "meccanica-statistica": ["meccanica statistica", "macrostat[oi]", "microstat[oi]", "teoria cinetica"],
     "corpo-nero": ["corpo nero"],
-    "quanto": ["quant[oi] di luce", "quanto", "quanti"],
+    "quanto": [
+      "quant[oi] di luce",
+      "quant[oi] di energia",
+      "un (?:solo |singolo )?quanto",
+      "mezzo quanto",
+      "quanti indipendenti"
+    ],
     "modello-bohr": ["atomo di Bohr", "modello di Bohr", "stati stazionari"],
     "corrispondenza": ["principio di corrispondenza", "limite classico"],
     "complementarita": ["complementarità", "complementari"],
-    "contestualita": ["contestuale", "dal contesto", "contesto"],
+    "contestualita": ["contestualità", "contestual[ei]", "contesto della misura", "contesto di misura"],
     "variabili-nascoste": ["variabili nascoste", "valori prestabiliti", "elemento della realtà"],
     "problema-misura": ["problema della misura"],
     "onda-pilota": ["de Broglie e Bohm", "teoria di Bohm"],
     "molti-mondi": ["Everett", "molti mondi"],
-    "collasso": ["riduzione dello stato", "collasso", "la riduzione"],
+    "collasso": ["riduzione dello stato", "riduzione del pacchetto", "collasso"],
     "numero-complesso": ["numer[oi] compless[oi]"],
     "spazio-vettoriale": ["spaz[io]+ vettorial[ei]"],
     "gram-schmidt": ["Gram e Schmidt", "Pedersen Gram"],
@@ -69,7 +76,15 @@
     "schmidt": ["decomposizione di Schmidt", "rango di Schmidt", "coefficienti di Schmidt"],
     "prodotto-matrici": ["stat[oi] a prodotto di matrici", "rango di Schmidt"],
     "traccia-parziale": ["traccia parziale", "matrice ridotta"],
-    "gruppo": ["grupp[oi]", "teorema di Lagrange", "class[ei] lateral[ei]"],
+    "gruppo": [
+      "grupp[oi] (?:commutativ[oi]|abelian[oi]|unitari[oi]|continui|finit[oi]|ciclic[oi])",
+      "gruppo a un parametro",
+      "gruppo delle stringhe",
+      "gruppo di Clifford",
+      "sottogrupp[oi]",
+      "teorema di Lagrange",
+      "class[ei] lateral[ei]"
+    ],
     "carattere": ["caratteri del gruppo", "i caratteri", "caratteri"],
     "teorema-cinese": ["teorema cinese"],
     "codice-lineare": ["codic[ei] linear[ei]", "matrice di controllo"],
