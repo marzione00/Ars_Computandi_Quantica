@@ -38,7 +38,7 @@ Le sigle O, A e M indicano rispettivamente le sezioni [Origini](../site/content/
 | 18 | 4.1–4.3 ed esempi del modulo 4 | Enunciazione delle ipotesi, denominazione delle risorse e rinvii ai fondamenti | Parziale |
 | 19 | 5.1–5.4 ed esempi del modulo 5 | Sintassi dei periodi che includono formule, antecedenti e rinvii fra sezioni | Parziale |
 | 20 | 6.1–6.3 ed esempi del modulo 6 | Lessico geometrico e corrispondenza fra testo e figure | Completata |
-| 21 | 7.1–7.5 ed esempi del modulo 7 | Soggetto delle operazioni, successione temporale e terminologia | Da fare |
+| 21 | 7.1–7.5 ed esempi del modulo 7 | Soggetto delle operazioni, successione temporale e terminologia | Parziale |
 | 22 | 8.1–8.4 ed esempi del modulo 8 | Uniformità linguistica, qualificazioni delle affermazioni e richiamo alla tesi di Church–Turing | Da fare |
 | 23 | Voci 1–49, da Macchina di Turing a Codice lineare | Autonomia delle definizioni e rapporto con le prime occorrenze nelle lezioni | Da fare |
 | 24 | Voci 50–101, da Hamiltoniana ad Algoritmo di Deutsch–Jozsa | Coerenza fra lessico fisico e matematico, didascalie e simboli | Da fare |
@@ -341,4 +341,21 @@ In Chromium si sono seguiti 44 rinvii per lingua. A 320, 360, 390 e 1366 pixel d
 
 Alle stesse due larghezze si sono eseguiti i sei programmi italiani e sei varianti. Per la formula di 6.3 la probabilità complessiva di successo passa da 27/32 a 15/32 se si omette il ripristino dell’ausiliario. Un calcolo separato ha confermato il valore di 3/128 dopo due iterazioni complete e il successo certo nell’esempio di amplificazione esatta. Sono state superate anche le prove senza rete.
 
-La tappa 21 comprende le lezioni 7.1–7.5 e gli [esempi del modulo 7](../site/content/it/examples/7.md). Si comincia da [La distribuzione quantistica delle chiavi](../site/content/it/lessons/7/01-bb84.md).
+### Tappa 21 · Comunicazione quantistica e correzione degli errori
+
+La rilettura comprende le lezioni 7.2–7.5 e i tre [esempi del modulo 7](../site/content/it/examples/7.md). In [7.1](../site/content/it/lessons/7/01-bb84.md) si sono rivisti l’introduzione, la dimostrazione del teorema di non clonazione, la trasmissione ideale e l’esercizio. Restano fuori dalla revisione la figura sui fotoni con la sua didascalia e la sezione sull’intercettazione, compresi l’esperimento e il secondo programma. La tappa rimane parziale.
+
+Si sono modificati 28 titoli, le didascalie di quattro figure, i commenti di dieci programmi e i testi dei cinque esercizi. L’ordine delle operazioni determina quali informazioni siano disponibili a ciascun partecipante nel momento in cui esegue una misura o sceglie una correzione.
+
+- Nella [codifica superdensa](../site/content/it/lessons/7/02-superdensa.md) la parità e il segno relativo identificano lo stato di Bell. Il calcolo della capacità per una coppia con entanglement parziale si riferisce alla media su molte trasmissioni. La lezione distingue i quattro messaggi del protocollo ideale dai tre che si riuscì a distinguere nell’esperimento del 1996.
+- Nel [teletrasporto](../site/content/it/lessons/7/03-teletrasporto.md) Bob completa il trasferimento quando applica le correzioni determinate dai due bit di Alice. La rotazione successiva permette di verificare nel simulatore uno stato di cui si conosce la preparazione. Si sono provati tutti e quattro gli esiti di Alice anche con un’ampiezza iniziale complessa.
+- In [7.4](../site/content/it/lessons/7/04-sindrome.md) le etichette della scheda Ampiezze consentono di seguire separatamente i tre qubit del dato e i due della sindrome. L’ultimo esempio ripete le due misure con un solo ausiliario. Omettendo il ripristino fra i controlli si legge 11 anziché 10.
+- In [7.5](../site/content/it/lessons/7/05-codici.md) il conteggio delle sindromi esplicita l’ipotesi di ortogonalità degli spazi di errore. Nel codice di Shor tre errori di fase in posizioni diverse di uno stesso blocco ammettono la medesima correzione. Per il codice di superficie a distanza sette si distinguono i 97 qubit della griglia dai quattro aggiunti nell’esperimento per riportare i sistemi nel sottospazio di calcolo.
+
+Il correttore controlla che nell’esercizio di 7.1 si usi una porta H per parte. In 7.4 verifica la codifica per un ingresso arbitrario con i due ausiliari a zero. In 7.5 ammette operazioni equivalenti sullo zero logico già preparato. Le [istruzioni per gli autori](scrivere-le-lezioni.md) descrivono i due nuovi criteri. I vincoli e le precisazioni tecniche sono stati riportati nell’edizione inglese, la cui revisione stilistica resta separata.
+
+Il confronto con la versione 1.9.12 conferma che il testo conserva le 77 espressioni in linea, le 12 formule isolate, i 31 identificatori di sezione, le fonti, le tabelle, le istruzioni eseguibili e i risultati attesi. Sono state superate 137 prove automatiche e le verifiche di integrità.
+
+In Chromium si sono seguiti 84 rinvii per lingua. Si sono esaminati in entrambe le lingue i 19 fotogrammi delle quattro figure riviste, gli esempi, i suggerimenti e le soluzioni a 320, 360, 390 e 1366 pixel di larghezza. A 360 e 1366 pixel si sono verificate le soluzioni e le varianti dei cinque esercizi e si sono eseguiti i dieci programmi italiani rivisti e cinque varianti. Sono state superate anche le prove senza rete.
+
+La tappa 22 riguarda le lezioni 8.1–8.4 e gli [esempi del modulo 8](../site/content/it/examples/8.md). Il confronto fra la conclusione di 8.4 e le lezioni introduttive riprende la formulazione della tesi di Church–Turing.

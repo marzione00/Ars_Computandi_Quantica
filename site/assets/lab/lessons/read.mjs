@@ -121,6 +121,8 @@ function readBlocks(source) {
         count: given.numero && Number(given.numero),
         depth: given.profondita && Number(given.profondita),
         after: given.dopo && Number(given.dopo),
+        input: given.ingresso,
+        compare: given.confronta,
         complement: given.complemento,
         target: given.bersaglio,
         controls: given.controlli?.split(' ') ?? [],

@@ -190,6 +190,35 @@ for (const language of ['it', 'en']) {
       assert.ok(!check(wrong, task).passed);
     }
   });
+  test(`${language}: una sola H per lato della barriera`, () => {
+    const task = exercise('7/01-bb84');
+    const doubled = task.solution.replaceAll('h q;', 'h q; h q;');
+    assert.ok(outcomes(compile(doubled)).table[0][1] > 1 - 1e-9);
+    assert.ok(!check(doubled, task).passed);
+    assert.ok(!check(task.solution.replace('barrier q;', ''), task).passed);
+    assert.ok(check(task.solution, task).passed);
+  });
+  test(`${language}: codifica di un qubit arbitrario con due ausiliari a zero`, () => {
+    const task = exercise('7/04-sindrome');
+    const prep = 'ry(1.1) q[2];';
+    const tailored = task.solution.replace(prep, prep + ' ry(-1.1) q[2]; z q[2]; ry(1.1) q[2];');
+    const state = src => outcomes(compile(src)).state;
+    assert.ok(state(tailored).overlap(state(task.solution)) > 1 - 1e-9);
+    assert.ok(!check(tailored, task).passed);
+    assert.ok(!check(task.solution.replace(prep, 'x q[1]; x q[1]; ' + prep), task).passed);
+    assert.ok(!check(task.solution.replace(prep, prep + ' reset q[2]; ' + prep), task).passed);
+    assert.ok(!check(task.solution + '\ns q[2];', task).passed);
+    assert.ok(check(task.start + '\ncx q[2],q[0]; cx q[0],q[1];', task).passed);
+    assert.ok(check(task.solution, task).passed);
+  });
+  test(`${language}: operazioni sullo stato logico già preparato`, () => {
+    const task = exercise('7/05-codici');
+    const early = task.start.replace('h q[0];', 'x q[3]; h q[0];');
+    assert.ok(!check(early, task).passed);
+    assert.ok(!check(task.solution + '\nz q[3];', task).passed);
+    assert.ok(check(task.start + '\nx q[3]; x q[4]; x q[5];', task).passed);
+    assert.ok(check(task.solution, task).passed);
+  });
   test(`${language}: codifica e correzioni equivalenti, senza sostituire il protocollo`, () => {
     const pair = exercise('7/02-superdensa');
     const transfer = exercise('7/03-teletrasporto');

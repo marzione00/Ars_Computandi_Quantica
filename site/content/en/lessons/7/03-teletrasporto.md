@@ -4,7 +4,7 @@ obiettivo: Transfer an unknown state by means of a Bell pair and two bits.
 simbolo: teletrasporto
 fonti: C. H. Bennett and others, Teleporting an Unknown Quantum State via Dual Classical and Einstein–Podolsky–Rosen Channels, 1993 | D. Bouwmeester and others, Experimental Quantum Teleportation, 1997 | D. Boschi and others, Experimental Realization of Teleporting an Unknown Pure Quantum State, 1998 | Mermin, §6.5 | Wilde, §6.2
 ---
-Suppose that Alice has a qubit in a state unknown to her, and must deliver it to Bob with only a classical channel at her disposal. If she measured it she would obtain one bit and destroy the amplitudes, while copying is impossible by the theorem proved in the first lesson of this module. In 1993 Charles Bennett, Gilles Brassard, Claude Crépeau, Richard Jozsa, Asher Peres and William Wootters proved that the transfer succeeds if the two share an entangled pair. The first experiments were carried out with photons in 1997, in Innsbruck by the group of Anton Zeilinger and in Rome by that of Francesco De Martini, and **teleportation** is today an ordinary operation in the architectures of quantum computers.
+A single measurement on a qubit cannot determine its unknown amplitudes. In 1993 Charles Bennett, Gilles Brassard, Claude Crépeau, Richard Jozsa, Asher Peres and William Wootters showed how Alice could transfer the state to Bob using a shared Bell pair and two classical bits. The first photonic demonstrations of **teleportation** were published by Anton Zeilinger’s group in Innsbruck in 1997 and Francesco De Martini’s group in Rome in 1998.
 
 ## The protocol {#protocollo}
 
@@ -18,7 +18,7 @@ The identity is verified by expanding the two sides. It shows that, if Alice mea
 The protocol in the case in which Alice’s measurement gives the outcome 10. The two bits travel over an ordinary channel.
 ```
 
-The measurement in the Bell basis is carried out as in dense coding, with a CNOT gate and a gate H followed by the reading of the two qubits. In the program the last part serves as a check: Bob applies to his own qubit the inverse of the preparation, and the outcome must be 0 in every case.
+Alice measures in the Bell basis by applying a CNOT and an H gate and reading out both qubits, as in dense coding. Teleportation is complete once Bob applies the corrections. The simulator then uses the known preparation to test the result. Its inverse must return Bob’s qubit to zero for all four outcomes of Alice’s measurement.
 
 ```esempio vista=spheres
 // Transfers the state of amplitudes 3/5 and 4/5 from the qubit m to the qubit b.
@@ -84,7 +84,7 @@ In quantum information theory the two rows of the table are inequalities between
 
 If the teleported qubit is in its turn entangled with another, the bond is transferred together with the state, and two qubits that have never interacted turn out to be entangled. This operation, called entanglement swapping, is at the basis of **quantum repeaters**, which should extend the distribution of keys and of entanglement beyond the distance allowed by the attenuation of the fibres.
 
-In computation protected from errors teleportation also makes it possible to apply difficult gates. An auxiliary state is prepared separately, it is checked and discarded when it is defective, and the effect of the gate is transferred to the data by means of a measurement and a correction. The T gates, necessary for universality, are realised in this way in most projects.
+In fault-tolerant computation, a related technique allows a circuit to apply a gate using an auxiliary state prepared separately. For example, a suitable resource called a magic state can supply a T gate through a joint operation, a measurement and a correction that depends on the outcome.
 
 ## The classical counterpart {#classico}
 
@@ -92,7 +92,7 @@ The classical analogue of teleportation is the Vernam cipher, in which Alice add
 
 ## Exercise: Corrections without measurements {#rinviata}
 
-Bob’s corrections can be commanded directly by Alice’s qubits, replacing the measurements with controlled gates. Complete the circuit so that `b` receives the state of `m`. Insert only the corrections on `b`, using `m` and `a` as controls. The check also covers input states other than the one shown.
+When all three qubits are available in the same circuit, the measurements can be deferred and Alice’s qubits can control the corrections directly. Complete the circuit so that `b` receives the state of `m`. Add only corrections on `b`, with `m` and `a` as controls. The checker also tests other input states.
 
 ```inizio
 qubit m;

@@ -5,7 +5,9 @@ simbolo: busta
 slide: 46
 fonti: C. H. Bennett, S. J. Wiesner, Communication via One- and Two-Particle Operators on Einstein–Podolsky–Rosen States, 1992 | K. Mattle and others, Dense Coding in Experimental Quantum Communication, 1996 | Mermin, §6.4 | Wilde, §§6.2, 11.4
 ---
-Holevo’s theorem, recalled in module 1, establishes that a qubit transmitted from a sender to a receiver communicates at most one bit. In 1992 Charles Bennett and Stephen Wiesner showed that the limit doubles when the two possess in advance a pair of entangled qubits. The result, called **dense coding** and realised with photons in 1996, led for the first time to entanglement being regarded as a resource, that is, as a quantity that can be accumulated, measured and consumed.
+As discussed in lesson 1.2, the Holevo bound limits the information a receiver can extract from a quantum system. If Alice sends one qubit and Bob holds no system correlated with it, he can recover at most one bit. If they already share a Bell pair, Bob can make a joint measurement on two qubits once Alice’s qubit arrives.
+
+In 1992 Charles Bennett and Stephen Wiesner showed that under these conditions Alice can send two bits by transmitting a single qubit. This protocol is known as **dense coding**. In a photonic experiment published in 1996, Klaus Mattle and colleagues distinguished three messages. The ideal measurement described here distinguishes four.
 
 ## Four orthogonal states {#quattro}
 
@@ -60,7 +62,7 @@ c[0] = measure b;
 11 1
 ```
 
-Before the arrival of `a` the qubit of Bob, considered separately, gives the two outcomes with equal probability whatever operation Alice has performed. The message lies in the correlation between the two qubits, and is inaccessible even to someone who intercepted `a` without possessing `b`.
+Each of the four Bell states gives the same reduced state for either qubit. A measurement of `a` or `b` alone in any basis yields two equally likely outcomes. Bob recovers the message by measuring the pair in the Bell basis.
 
 ## The balance of entropy {#entropia}
 
@@ -72,13 +74,13 @@ zero for a state of the surface and equal to 1 bit at the centre. For the Bell p
 
 $$S(A|B) = S(AB) - S(B)$$
 
-therefore equals $-1$. In classical theory it measures the uncertainty about $A$ that remains when $B$ is known, and it cannot be negative; a negative value indicates that the correlation exceeds those possible between classical systems.
+therefore equals $-1$ bit. Classical conditional entropy measures the uncertainty about $A$ that remains when $B$ is known. Its quantum counterpart can be negative, which certifies entanglement.
 
-With a generic pair the capacity of the protocol, that is, the maximum number of bits transmissible on average for every qubit sent, is
+Suppose Alice and Bob share many independent copies of the same pure two-qubit state. With unitary encoding and a noiseless channel, the maximum rate in bits per transmitted qubit in the limit of long messages is
 
 $$C = \log_2 2 - S(A|B) = 1 - S(A|B).$$
 
-It is 1 bit for a pair without entanglement, in agreement with Holevo’s theorem, and 2 bits for a Bell pair. The following program prepares an intermediate pair.
+For a pure product state the capacity is one bit per qubit, rising to two for a Bell pair. The following program prepares a partially entangled pair.
 
 ```esempio vista=bonds
 // Prepares a pair of weakly entangled qubits.
@@ -97,11 +99,11 @@ cx a, b;
 11 0.095492
 ```
 
-The panel **Bonds** indicates $S(A|B) \approx -0.45$, and (3) a capacity of about 1.45 bits.
+The two probabilities in the table are also the eigenvalues of each qubit’s reduced density matrix. The **Bonds** panel gives zero entropy for the pair and about 0.455 bits for each qubit. Substituting $S(A|B) \approx -0.45$ into (3) gives a rate of about 1.45 bits per transmitted qubit, averaged over many pairs.
 
 ## The classical counterpart {#classico}
 
-A pair of identical random bits, distributed in advance to Alice and to Bob, is the classical resource most similar to a Bell pair. It is very useful for secrecy, since it constitutes a key for the Vernam cipher, and wholly useless for capacity: a channel that carries one bit at a time goes on carrying one, whatever information the two have shared before knowing the message. Entanglement, by contrast, increases the capacity of the quantum channel, and performs at the same time the function of a key.
+Suppose Alice and Bob share a random bit before Alice chooses her message. For each value of that bit, a classical channel that transmits one bit still has only two distinguishable outputs. In dense coding, Bob holds one half of a Bell pair and receives the other. The four orthogonal states of the pair let him distinguish four messages in a single joint measurement.
 
 The doubling does not contradict the principles of information theory, since the qubits that reach Bob are two altogether. One of them can however be sent before the message exists, at a time when the channel is free, and the advantage consists in this.
 
