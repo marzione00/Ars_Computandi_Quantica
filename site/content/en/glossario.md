@@ -1196,173 +1196,173 @@ For two-bit XOR the oracle reverses the signs of 01 and 10. The final Hadamard g
 rinvii: 4/01-oracoli#interrogazioni | 4/01-oracoli#relativizzazione | 3/02-reversibile#forma
 vedi: ritorno | vantaggio | limite
 
-Device that returns the values of a function, of which the number of consultations is counted while its internal working is ignored. In the quantum case it is the unitary operator $U_f\ket{x}\ket{t} = \ket{x}\ket{t \oplus f(x)}$. Query complexity is the smallest number of consultations sufficient to solve a problem, and in this model separations between classical and quantum computing are proved that remain conjectures for computing time.
+An oracle gives access to a function without revealing how it is implemented. In the quantum model a query can be represented by the unitary operator $U_f\ket{x}\ket{t} = \ket{x}\ket{t \oplus f(x)}$, which preserves the input and adds the function value to the contents of the second register bit by bit modulo two. For a given computational model and error bound on each input, the query complexity is the minimum number of calls sufficient to solve the problem in the worst case.
 
 ```figura nome=oracolo momento=4
-The oracle queried with a superposition of the four inputs.
+With the second register initially at zero, the oracle writes 1 in that register only in the term with input 11.
 ```
 
 ## The class BQP {#bqp}
 rinvii: 4/01-oracoli#calcolabilita | 4/01-oracoli#fisica | 8/04-conclusione#vantaggi
 vedi: bpp | p-np | vantaggio
 
-Class of the problems that a quantum computer solves in polynomial time with an error probability not greater than 1/3. It contains BPP and is contained in PSPACE: every quantum computation can be simulated with little memory and much time. It is believed to include problems outside BPP, such as factoring, and not to contain the NP-complete problems; neither statement is proved.
+BQP is the class of decision problems for which a quantum algorithm gives the correct answer on every input with probability at least two thirds in time polynomial in the input length. The threshold is conventional because independent repetitions followed by a majority vote can reduce the error probability. BQP contains BPP because quantum computation can simulate classical probabilistic computation. Its inclusion in PSPACE follows from the existence of a classical simulation using polynomial space.
 
 ```figura nome=quantistiche momento=4
-The classes P, BPP, BQP and PSPACE, from the narrowest to the widest.
+The regions show that P is contained in BPP, BPP in BQP and BQP in PSPACE. For each inclusion it remains open whether the two classes coincide.
 ```
 
 ## Bernstein–Vazirani algorithm {#bernstein-vazirani}
 rinvii: 4/02-bernstein#circuito | 4/02-bernstein#problema | 4/02-bernstein#caso
 vedi: oracolo | hadamard | simon
 
-Algorithm that determines a string $s$ of $n$ bits hidden in a function $f(x) = s \cdot x$, querying it only once. A classical procedure needs $n$ queries, because each supplies at most one bit. The oracle writes in the signs of the amplitudes the inner product between $s$ and the input, and a second series of gates H concentrates the state on the label $s$.
+The Bernstein–Vazirani problem asks for a string $s$ of $n$ bits given an oracle for the function $f(x) = s \cdot x$, with the inner product taken modulo two. An exact classical algorithm requires $n$ queries, one for each bit when the standard basis vectors are used as inputs. In the quantum algorithm a single query changes the sign of each amplitude whose input has inner product one with $s$. The final Hadamard gates concentrate all the probability on outcome $s$.
 
 ```figura nome=segni momento=2
-The signs of the eight amplitudes after the oracle, for the string 101.
+For the string 101 the signs change on 001, 011, 100 and 110, the inputs whose first and last bits differ.
 ```
 
 ## Simon’s algorithm {#simon}
 rinvii: 4/03-simon#circuito | 4/03-simon#limite | 4/03-simon#significato
 vedi: equazioni-binarie | sottogruppo | shor
 
-Algorithm that finds the string $s$ of a function that takes the same value on $x$ and on $x \oplus s$, and different values in every other case. Each run supplies a string orthogonal to $s$, and a number of runs proportional to $n$ is sufficient; a classical procedure requires a number of queries of the order of $2^{n/2}$. It inspired Peter Shor’s algorithm for finding the period.
+In Simon’s problem a nonzero string $s$ determines the pairs of inputs on which a function takes the same value. For each input $x$ the only other input with that value is $x \oplus s$, where addition is bitwise modulo two. Each run of the quantum circuit returns a string orthogonal to $s$ under the binary inner product. To recover the unknown string with error probability at most one third, a number of queries proportional to the input length $n$ suffices. The worst-case query complexity for a probabilistic classical algorithm is of order $2^{n/2}$.
 
 ```figura nome=collisioni momento=4
-A classical procedure looks for two inputs with the same value, which reveal the string.
+The first three classical queries have returned distinct values. This already rules out any string that would pair two of the inputs examined so far.
 ```
 
 ## Binary equations {#equazioni-binarie}
 rinvii: 4/03-simon#equazioni | algebra/12-bit#eliminazione
 vedi: simon | lwe
 
-System of linear equations in which the coefficients and the unknowns are 0 or 1 and the sums are performed modulo 2. Each reading of Simon’s algorithm supplies one, of the form $s \cdot y = 0$, which halves the number of strings still possible when it is independent of the previous ones. With $n - 1$ independent equations a single non-zero string remains, which Gaussian elimination determines in polynomial time.
+In a system of linear equations over the binary field, coefficients and unknowns take values zero or one and arithmetic is modulo two. In Simon’s algorithm each measurement gives an equation $s \cdot y = 0$. If it is independent of the preceding equations, the number of solutions halves when the zero string is included. For strings of length n, $n - 1$ independent equations leave two solutions, only one of which is nonzero. Gaussian elimination finds it in polynomial time.
 
 ```figura nome=candidati momento=2
-Each reading excludes some of the strings still possible.
+The outcome 010 forces the middle bit to be zero. Of the seven nonzero strings only 001, 100 and 101 remain possible.
 ```
 
 ## Hidden subgroup problem {#sottogruppo}
 rinvii: 4/03-simon#significato | 5/02-periodo#classico
 vedi: simon | periodo | reticolo
 
-Formulation common to most quantum algorithms with an exponential advantage. A function defined on a group is constant on the cosets of an unknown subgroup and takes different values on different cosets; the subgroup is required. Simon’s problem, the search for the period and the discrete logarithm are particular cases of it, with commutative groups. For non-commutative groups no efficient general method is known, and the problems on lattices are connected with one of them.
+A function on a group is constant on each coset of a subgroup and takes distinct values on different cosets. The hidden subgroup problem asks which subgroup has this property, given oracle access to the function. In Simon’s problem the group consists of strings of a given length under bitwise addition modulo two. The subgroup consists of the zero string and the unknown string, so each coset contains two inputs.
 
 ```circuito
-// One run of Simon’s algorithm with s = 11.
+// Run the Simon circuit for the string 11.
 
-// The register of the input.
+// Register a holds the two input bits.
 qubit[2] a;
-// The register of the value.
+// Qubit b receives the function value.
 qubit b;
-// Keeps the reading.
+// The classical register c records the measurement of a.
 bit[2] c;
-// Creates the superposition of the inputs.
+// The H gates prepare all four inputs with equal amplitudes.
 h a;
-// First part of the function x1 XOR x0, equal for x and for x XOR 11.
+// The first CNOT adds the left bit to b.
 cx a[1], b;
-// Second part of the function.
+// The second adds the right bit to complete the parity calculation.
 cx a[0], b;
-// The transform of the group of strings.
+// The H gates make terms with the same value of b interfere.
 h a;
-// Gives 00 or 11, orthogonal to s.
+// The strings 00 and 11 each have probability 1/2.
 c = measure a;
 ---
-The common scheme: superposition, function, transform, reading.
+XOR is zero on 00 and 11 and one on 01 and 10. Measuring the input register after the last two H gates gives 00 and 11 with equal probabilities.
 ```
 
 ## Quantum advantage {#vantaggio}
 rinvii: 8/04-conclusione#vantaggi | 8/04-conclusione#esperimento | 4/01-oracoli#relativizzazione
 vedi: bqp | oracolo | limite
 
-Reduction of the cost that a quantum procedure offers with respect to every classical procedure, or to the best one known. It may be proved in a query model, as for Simon and for Grover, founded on the absence of efficient classical algorithms, as for Shor, or observed in an experiment. The three situations have different weight, and a statement about the advantage should always be accompanied by an indication of which one is meant.
+A quantum algorithm has an advantage over a classical procedure if it uses fewer resources for the same task and required success probability. The scope of the comparison depends on the resource and the classical procedures considered. In the query model a lower bound can apply to every classical algorithm with access to the same oracle. An experimental comparison of running times concerns the particular algorithms, machines and input sizes tested.
 
 ```figura nome=vantaggio momento=3
-The queries needed for Simon’s problem, up to constant factors.
+The curves show how query counts grow in Simon’s problem up to constant factors. At 12 bits the plotted values are 64 for classical computation and 12 for quantum computation.
 ```
 
 ## Discrete Fourier transform {#fourier}
 rinvii: 5/01-fourier#discreta | 5/01-fourier#quantistica | algebra/04-fourier#finita
 vedi: qft | periodo
 
-Transformation that breaks down a succession of $Q$ numbers into its periodic components. Each element of the result is a sum of the data, each multiplied by a complex number of modulus 1 whose phase advances regularly. A succession that repeats with period $r$ has as its transform a series of peaks at a distance $Q/r$. The fast algorithm of Cooley and Tukey computes it with a number of operations proportional to $Q \log Q$.
+The discrete Fourier transform expresses a sequence of $Q$ complex numbers as a combination of periodic oscillations. Each coefficient is a weighted sum of the data with phase factors whose arguments advance by a fixed step between consecutive positions. The convention determines the sign of the phases and the normalisation factor. If the sequence has period $r$ and contains an integer number of periods, only coefficients at multiples of $Q/r$ can be nonzero. For lengths that are powers of two the Cooley–Tukey algorithm takes on the order of $Q \log Q$ operations.
 
 ```figura nome=fasori momento=2
-The phases of the amplitudes advance by the same quantity from one label to the next.
+With eight positions and input index 1, the phase advances by 45° at each successive index. All eight amplitudes have the same magnitude.
 ```
 
 ## Quantum Fourier transform {#qft}
 rinvii: 5/01-fourier#quantistica | 5/01-fourier#frequenza | 5/01-fourier#classico
 vedi: fourier | stima-fase | porta-di-fase
 
-Unitary operator, abbreviated as QFT, that applies the discrete Fourier transform to the amplitudes of a register. On $n$ qubits it requires about $n^2/2$ gates, while the classical transform operates on all the $2^n$ numbers. The transformed amplitudes, however, remain inaccessible, and the QFT is useful when the state has a periodic structure, which a single readout makes it possible to recognise.
+The quantum Fourier transform, or QFT, is the unitary operator that applies the normalised discrete Fourier transform to the amplitudes of a register. On $n$ qubits its decomposition into Hadamard gates, controlled phase rotations and swaps takes approximately $n^2/2$ gates. The $2^n$ output amplitudes describe the state of the register. A measurement in the computational basis returns a single index with probability equal to the squared magnitude of the corresponding amplitude.
 
 ```circuito
-// The Fourier transform on three qubits.
+// Apply the quantum Fourier transform to 000.
 
-// The register contains three qubits.
+// Register q contains three qubits initially at zero.
 qubit[3] q;
-// Contribution of the most significant digit.
+// The first H acts on the most significant bit.
 h q[2];
-// Adds a quarter turn if the second digit is 1.
+// The middle bit controls a quarter turn.
 cp(pi/2) q[1], q[2];
-// Adds an eighth of a turn if the third digit is 1.
+// The least significant bit controls an eighth of a turn.
 cp(pi/4) q[0], q[2];
-// Repeats the procedure on the second qubit.
+// The second H acts on the middle bit.
 h q[1];
-// Adds the contribution of the last digit.
+// The least significant bit also controls this quarter turn.
 cp(pi/2) q[0], q[1];
-// Concludes with the last qubit.
+// The final H completes the uniform superposition.
 h q[0];
-// Puts the digits back in order.
+// The swap reverses the order of the three qubits.
 swap q[0], q[2];
 ---
-Three gates H, three controlled phases and a final exchange.
+For initial state 000 the three H gates produce eight equal amplitudes. The controlled phases have no effect on this input and the final swap reorders the qubits.
 ```
 
 ## Phase estimation {#stima-fase}
 rinvii: 5/01-fourier#frequenza | 5/02-periodo#schema | 6/03-amplificazione#stima
 vedi: qft | autovettore | shor
 
-Algorithm that determines the phase $\phi$ of the eigenvalue $e^{2\pi i\phi}$ of a unitary operator, given one of its eigenvectors. The powers of the operator, controlled by the qubits of a register, transfer the phase to it by means of phase kickback; the inverse Fourier transform converts it into a binary number. With $n$ qubits the reading is exact if $\phi$ is a multiple of $2^{-n}$, otherwise it supplies with high probability one of the nearest multiples.
+Given an eigenvector of a unitary operator, phase estimation determines the fraction of a turn $\phi$ in its eigenvalue $e^{2\pi i\phi}$. Controlled powers of the operator introduce relative phases in the control register proportional to the exponents. The inverse Fourier transform converts these phases into a distribution over computational basis indices. A register of $n$ qubits gives the exact fraction of a turn if $\phi$ is a multiple of $2^{-n}$. Otherwise the probability is concentrated on the indices representing the nearest fractions.
 
 ```circuito
-// Reads the phase of the gate T, an eighth of a turn.
+// Estimate the phase of T to three binary digits.
 
-// The register that will receive the three digits.
+// Register a holds the three control qubits.
 qubit[3] a;
-// The eigenvector of T with eigenvalue other than 1.
+// Qubit v will hold an eigenvector of T.
 qubit v;
-// Keeps the reading.
+// Classical register c stores the estimate.
 bit[3] c;
-// Prepares the eigenvector.
+// X prepares v in the state |1⟩.
 x v;
-// Creates the superposition of the powers.
+// Three H gates give all eight indices equal amplitudes.
 h a;
-// The power of weight 1.
+// Qubit 0 controls T.
 cp(pi/4) a[0], v;
-// The power of weight 2.
+// Qubit 1 controls the square of T.
 cp(pi/2) a[1], v;
-// The power of weight 4.
+// Qubit 2 controls the fourth power of T.
 cp(pi) a[2], v;
-// Begins the inverse transform, with the exchange.
+// Swapping the outer qubits starts the inverse transform.
 swap a[0], a[2];
-// Obtains the first digit.
+// The first H determines the digit on qubit 0.
 h a[0];
-// Subtracts its contribution from the second.
+// Subtract the contribution of qubit 0 from the phase of qubit 1.
 cp(-pi/2) a[0], a[1];
-// Obtains the second digit.
+// The second H determines the digit on qubit 1.
 h a[1];
-// Subtracts from the third the contribution of the first.
+// Subtract the contribution of qubit 0 from the phase of qubit 2.
 cp(-pi/4) a[0], a[2];
-// Subtracts that of the second.
+// Subtract the contribution of qubit 1 as well.
 cp(-pi/2) a[1], a[2];
-// Obtains the third digit.
+// The final H determines the digit on qubit 2.
 h a[2];
-// Reads 001, that is 1/8.
+// The outcome 001 represents one eighth of a turn.
 c = measure a;
 ---
-The estimation of the phase of the gate T: the outcome 001 corresponds to 1/8 of a turn.
+On the second basis state the T gate gives a phase shift of one eighth of a turn. Three control qubits yield 001 with certainty.
 ```
 
 ## Order of a number {#periodo}
@@ -1409,279 +1409,279 @@ The powers of the ciphertext 13 modulo 15: the message is met along the cycle.
 rinvii: 6/01-quattro#operazioni | 6/02-rotazione#piano | 6/02-rotazione#iterazioni
 vedi: diffusore | amplificazione | limite
 
-Algorithm that finds one of $M$ elements with a given property in a set of $N$, with a number of queries of the order of $\sqrt{N/M}$. Each iteration composes two reflections, the oracle and the diffuser, and turns the state by a fixed angle towards the solutions. Going beyond the optimal number of iterations the probability of success decreases. It was published by Lov Grover in 1996.
+Grover’s algorithm searches for one of $M$ elements satisfying a condition in a set of $N$ elements. When the number of solutions is known, a number of queries of order $\sqrt{N/M}$ suffices to find one with high probability. Starting from the uniform superposition, each iteration combines two reflections, one due to the oracle and the other to the diffuser. Their composition rotates the state through a fixed angle in the plane spanned by the uniform superpositions of solutions and of all other elements. The success probability begins to fall once it passes its first maximum.
 
 ```figura nome=rotazione momento=3
-The state turns in the plane generated by the solutions and by the other elements.
+With one solution among eight elements, the angle increases from 20.7° to 62.1° in the first iteration. It is measured from the direction of the uniform superposition of the other seven elements.
 ```
 
 ## Diffuser {#diffusore}
 rinvii: 6/01-quattro#operazioni | 6/01-quattro#diffusore
 vedi: grover | amplificazione
 
-Second operation of each iteration of Grover’s algorithm, which replaces every amplitude with its mirror image about the mean: $a_x \mapsto 2\bar{a} - a_x$. Since the oracle has made the amplitude of the solution negative, the reflection brings it to about three times the initial value when the elements are many. It is realised with gates H, a change of sign relating to the zero state and further gates H, and does not depend on the function queried.
+In Grover’s algorithm the diffuser reflects the state about the direction of the uniform superposition. In the computational basis it reflects each amplitude about the arithmetic mean of all the amplitudes according to $a_x \mapsto 2\bar{a} - a_x$. The mean is taken after the oracle acts. At the first iteration with a unique solution, the sign change introduced by the oracle causes the diffuser to increase the amplitude of the solution at the expense of the others.
 
 ```figura nome=media momento=3
-Every amplitude is reflected about the mean, indicated by the red line.
+The red line marks the mean. After reflection the solution has amplitude about 0.884 and probability 78.1%.
 ```
 
 ## Optimality of the search {#limite}
 rinvii: 6/02-rotazione#limite | 8/04-conclusione#vantaggi
 vedi: grover | oracolo | vantaggio
 
-Theorem according to which every quantum algorithm that looks for an element among $N$ by consulting a function without known structure requires a number of queries at least of the order of $\sqrt{N}$. It was proved by Charles Bennett, Ethan Bernstein, Gilles Brassard and Umesh Vazirani, before Grover’s algorithm was published. The quadratic advantage is therefore the greatest possible, and a general method able to solve the NP-complete problems quickly cannot be founded on search alone.
+In unstructured search the only information available comes from an oracle that reports whether an element satisfies a specified condition. With a unique solution among $N$ elements and a required success probability of at least two thirds on every instance, the worst-case number of queries has a lower bound of order $\sqrt{N}$ even for quantum algorithms. This bound, proved by Charles Bennett, Ethan Bernstein, Gilles Brassard and Umesh Vazirani, matches the cost of Grover’s algorithm up to constant factors.
 
 ```figura nome=tentativi momento=3
-The probability of success with one solution among 64 elements, for the two procedures.
+With one solution among 64 elements, the success probability of Grover’s algorithm reaches its first maximum of about 99.7% after six iterations.
 ```
 
 ## Amplitude amplification {#amplificazione}
 rinvii: 6/03-amplificazione#generale | 6/03-amplificazione#stima | 6/03-amplificazione#esatta
 vedi: grover | valore-atteso | stima-fase
 
-Generalisation of Grover’s algorithm to any procedure that succeeds with probability $p$: about $1/\sqrt{p}$ coherent repetitions are enough, in place of the $1/p$ needed on average when one starts afresh each time. The procedure must be free of measurements, so that its inverse can be performed. Combined with phase estimation it makes it possible to evaluate $p$ with an error inversely proportional to the number of runs.
+Amplitude amplification extends Grover’s method to a unitary circuit that prepares a state from which a measurement yields a solution with probability $p$. When the initial probability is small and known, on the order of $1/\sqrt{p}$ applications of the circuit and its inverse suffice to raise the success probability to a high value. Independent trials of preparation and measurement take an average of $1/p$ attempts until the first success. The saving comes from rotating the state towards the solution subspace through an angle per iteration determined by $p$.
 
 ```figura nome=amplifica momento=2
-At each iteration the angle increases by twice the initial one.
+The first iteration increases the angle from about 18.4° to 55.3°. The success probability rises from 10% to 67.6%.
 ```
 
 ## No-cloning theorem {#clonazione}
 rinvii: 7/01-bb84#clonazione | 3/02-reversibile#ausiliari
 vedi: prodotto-scalare | bb84 | teletrasporto
 
-Theorem according to which no operation can copy an unknown quantum state. A unitary transformation preserves inner products, while a copy would square them: the two conditions are compatible only for equal or orthogonal states. A CNOT therefore duplicates the values 0 and 1, and applied to a superposition produces an entangled state. On the theorem depends the security of quantum key distribution, while the correction of errors is made more difficult by it.
+The no-cloning theorem rules out a single physical operation that would always produce two perfect copies of any pure state supplied in one copy. For two distinct nonorthogonal states the magnitude of the inner product lies strictly between zero and one. A unitary operation preserves this magnitude, whereas for two copies of each state the magnitude would be squared. An operation tailored to a given orthonormal basis can copy its basis states.
 
 ```figura nome=copia momento=3
-The CNOT copies 0 and 1; from |+⟩ it obtains a Bell pair, different from two copies.
+With the target initially at zero, CNOT copies computational basis values. For control state |+⟩ the output pair has nonzero amplitudes only for 00 and 11.
 ```
 
 ## BB84 {#bb84}
 rinvii: 7/01-bb84#protocollo | 7/01-bb84#eve | 7/01-bb84#ipotesi
 vedi: clonazione | cifrario | prodotto-scalare
 
-Protocol of quantum key distribution, proposed by Charles Bennett and Gilles Brassard in 1984. Alice sends random bits encoded in two bases chosen at random, Bob measures them in bases that are also random, and the two keep the positions in which the bases coincide. Whoever intercepts and resends every qubit introduces errors in a quarter of the bits kept, which a comparison on a sample reveals. The ordinary channel must be authenticated.
+BB84, proposed by Charles Bennett and Gilles Brassard in 1984, distributes a key using a quantum channel and an authenticated classical channel. For each random bit Alice chooses one of two bases at random and sends the corresponding qubit to Bob. Bob independently chooses the basis for his measurement. By publicly comparing bases they retain only the bits at positions where their choices agree. The resulting sequence is the sifted key. If the estimated error rate permits, Alice and Bob reconcile the discrepancies and compress the resulting sequence to obtain the final key.
 
 ```figura nome=fotoni momento=3
-Eight transmissions: the bits with equal bases form the key.
+In the eight ideal transmissions shown, the bases agree at five positions. Alice and Bob have identical bits at these positions.
 ```
 
 ## Bell states {#stati-di-bell}
 rinvii: 7/02-superdensa#quattro | 2/05-tensore#criterio
 vedi: entanglement | superdensa | teletrasporto
 
-Four states of two qubits, orthogonal to each other and with maximal entanglement, which form a basis. One passes from one to another by acting on a single qubit with the gates X and Z: dense coding and teleportation are founded on this possibility. The first, $(\ket{00} + \ket{11})/\sqrt{2}$, is prepared with a gate H and a CNOT, and the same gates in reverse order make it possible to measure in which of the four a pair is.
+The four Bell states form an orthonormal basis for two qubits and all have maximal entanglement. Starting from 00, an H gate on the first qubit followed by a CNOT controlled by that qubit prepares $(\ket{00} + \ket{11})/\sqrt{2}$. Applying X or Z to the first qubit changes the parity of the two bits or the relative sign of the amplitudes respectively. These two properties distinguish the four states. Reversing the preparation circuit and measuring in the computational basis identifies the state.
 
 ```figura nome=quartetto momento=2
-The amplitudes of the four states: the positions and the signs of the two terms change.
+Z reverses the sign of the amplitude of 11. The new state is orthogonal to the original one even though the probabilities of reading 00 and 11 remain equal.
 ```
 
 ## Dense coding {#superdensa}
 rinvii: 7/02-superdensa#quattro | 7/02-superdensa#entropia
 vedi: stati-di-bell | teletrasporto
 
-Protocol by which Alice transmits two bits by sending a single qubit, provided that she shares a Bell pair with Bob in advance. Alice applies one of four operations to her own half and sends it; Bob measures the two qubits together and recognises which of the four Bell states he has received. In the absence of entanglement Holevo’s theorem limits to one bit the information obtainable from a qubit.
+Superdense coding, proposed by Charles Bennett and Stephen Wiesner in 1992, allows Alice to transmit two classical bits by sending a single qubit provided she already shares a Bell pair with Bob. Depending on the message, Alice chooses one of four operations on her qubit that map the pair to the four Bell basis states. Once Bob receives Alice’s qubit he has both members of the pair and can distinguish the four messages by a joint measurement. The cost of distributing the pair before the message is chosen is accounted for separately.
 
 ```figura nome=superdensa momento=3
-Alice acts on her own qubit and sends it; Bob reads two bits.
+For message 11 Alice applies X and Z to her qubit and sends it to Bob. His measurement also involves the qubit he held before transmission.
 ```
 
 ## Quantum teleportation {#teletrasporto}
 rinvii: 7/03-teletrasporto#protocollo | 7/03-teletrasporto#due_bit | 7/03-teletrasporto#applicazioni
 vedi: stati-di-bell | clonazione | scambio
 
-Protocol that transfers the unknown state of a qubit by means of a shared Bell pair and of two ordinary bits. Alice measures together the qubit and her own half of the pair, communicates the outcome, and Bob applies the corresponding correction. The original is destroyed, in agreement with the no-cloning theorem, and before the arrival of the two bits Bob can obtain nothing: the transfer does not exceed the speed of light.
+Quantum teleportation transfers the state of a qubit from Alice to Bob using a shared Bell pair and two classical bits. Alice measures the qubit to be transferred and her member of the pair in the Bell basis. Each of the four equally likely outcomes specifies the operation Bob must apply to reconstruct the state on his qubit. The original state is no longer available to Alice. Until Bob learns the outcome his state is maximally mixed, independent of the state being transferred.
 
 ```figura nome=teletrasporto momento=4
-The outcome of Alice’s measurement travels on an ordinary channel and indicates the correction.
+For outcome 10 the second amplitude of Bob’s qubit has changed sign. On receiving the two bits Bob applies Z and restores the original state.
 ```
 
 ## Entanglement swapping {#scambio}
 rinvii: 7/03-teletrasporto#applicazioni
 vedi: teletrasporto | bb84
 
-Teleportation applied to a qubit that is itself part of an entangled pair. At the end two qubits that have never interacted, whose respective partners have been measured together, turn out to be entangled. It is the operation on which quantum repeaters are based, intended to extend the distribution of entanglement beyond the distance allowed by the attenuation of optical fibres.
+Consider two independently prepared Bell pairs. A joint Bell basis measurement on one qubit from each pair leaves the other two, which have never interacted, in a Bell state determined by the outcome. Once the outcome is known, a local correction can produce the same Bell state in every case. Quantum repeaters use entanglement swapping to distribute entanglement between the outer ends of adjacent sections of a communication line.
 
 ```circuito
-// Ties together the outer qubits of two pairs, which never interact.
+// Prepare a Bell pair on the outer qubits by measuring the inner ones.
 
-// The register contains two pairs: 3 with 2, and 1 with 0.
+// The four qubits will form two pairs.
 qubit[4] q;
-// Keeps the joint measurement.
+// Register c stores the Bell measurement outcome.
 bit[2] c;
-// Prepares the first pair, first step.
+// H prepares qubit 3 in |+⟩.
 h q[3];
-// Completes the first pair.
+// The first CNOT prepares a Bell pair on qubits 3 and 2.
 cx q[3], q[2];
-// Prepares the second pair, first step.
+// H prepares qubit 1 in |+⟩.
 h q[1];
-// Completes the second pair.
+// The second CNOT prepares a Bell pair on qubits 1 and 0.
 cx q[1], q[0];
-// Compares the two inner qubits.
+// CNOT transfers the parity of the inner qubits to qubit 1.
 cx q[2], q[1];
-// Completes the measurement in the Bell basis.
+// H makes the relative sign measurable on qubit 2.
 h q[2];
-// Reads the two inner qubits.
+// Bits c[0] and c[1] record the parity and sign respectively.
 c[0:1] = measure q[1:2];
-// Corrects the value, if necessary.
+// For odd parity X flips qubit 0.
 if (c[0]) x q[0];
-// Corrects the sign, if necessary.
+// For a negative sign Z restores the positive sign.
 if (c[1]) z q[0];
 ---
-The measurement of the two inner qubits ties the outer ones together.
+Measuring qubits 2 and 1 gives four equally likely outcomes. The corrections on qubit 0 prepare qubits 3 and 0 in the same Bell state in all four cases.
 ```
 
 ## SWAP test {#swap-test}
 rinvii: 7/01-bb84#clonazione | 2/01-vettori#distinguibilita
 vedi: prodotto-scalare | ausiliario
 
-Circuit that estimates the similarity of two unknown states without reading them. An auxiliary qubit in a superposition controls the exchange of the two registers; after a gate H, the probability of reading 0 is $(1 + |\braket{\phi}{\psi}|^2)/2$. Equal states always give 0, orthogonal states 0 and 1 with equal frequency, but since a single run provides one bit the estimate requires many copies. A complete program is among the examples of module 4.
+The SWAP test estimates the squared magnitude of the inner product of two pure states. An auxiliary qubit prepared in a uniform superposition controls a swap of the two registers. After a Hadamard gate on the auxiliary qubit the probability of reading zero is $(1 + |\braket{\phi}{\psi}|^2)/2$. Identical states always give zero, whereas orthogonal states give equally likely outcomes. Estimating the magnitude of the inner product requires repeating the test on several identically prepared pairs of states.
 
 ```circuito
-// Compares the state |0⟩ with the state |+⟩.
+// Run the SWAP test on |0⟩ and |+⟩.
 
-// The auxiliary qubit that controls the exchange.
+// Auxiliary qubit e controls the swap.
 qubit e;
-// The first state, |0⟩.
+// Qubit a remains in |0⟩.
 qubit a;
-// The second state.
+// Qubit b will hold the second state.
 qubit b;
-// Keeps the outcome.
+// Bit c records the auxiliary measurement.
 bit c;
-// Prepares the second state, |+⟩.
+// H prepares b in |+⟩.
 h b;
-// Brings the auxiliary qubit into a superposition.
+// H makes the two control values equally likely.
 h e;
-// Exchanges the two states only in the term in which e is 1.
+// The swap of a and b acts only in the term with control one.
 cswap e, a, b;
-// Makes the two terms interfere.
+// H makes the contributions with and without a swap interfere.
 h e;
-// Gives 0 with probability 3/4.
+// The probability of recording zero is 3/4.
 c = measure e;
 ---
-The comparison between |0⟩ and |+⟩, whose inner product is 1/√2.
+For |0⟩ and |+⟩ the squared magnitude of the inner product is 1/2, so the probability of reading zero on the auxiliary qubit is 3/4.
 ```
 
 ## Quantum error correction {#correzione}
 rinvii: 7/04-sindrome#codice | 7/04-sindrome#continuo | 7/05-codici#errori
 vedi: sindrome | stabilizzatore | soglia
 
-Set of techniques that protect a state by distributing it over several physical qubits. Since the no-cloning theorem rules out copying it, it is encoded in an entangled state, and quantities are measured that identify the error without providing information about the data. The measurement moreover reduces a continuous error, such as a small rotation, to one case of a finite set. The first codes were found by Peter Shor and by Andrew Steane between 1995 and 1996.
+Quantum error correction protects information by encoding a logical qubit in a subspace of the state space of several physical qubits. Check measurements allow a correction to be chosen without revealing the amplitudes of the logical state. For instance, in the three-qubit code the parities of two pairs of qubits locate a single bit flip so that it can be corrected. Peter Shor in 1995 and Andrew Steane in 1996 proposed early codes capable of correcting an arbitrary error on one qubit.
 
 ```circuito
-// Encodes a qubit in the three-qubit code.
+// Encode one qubit to protect it against a single bit flip.
 
-// The data are in qubit 2.
+// Qubit 2 holds the data and the other two start at zero.
 qubit[3] q;
-// Assigns to the data a trial state, with unequal amplitudes.
+// The rotation prepares amplitudes √3/2 and 1/2 on qubit 2.
 ry(pi/3) q[2];
-// Extends the value to qubit 1.
+// The first CNOT transfers the amplitude of 100 to 110.
 cx q[2], q[1];
-// Extends the value to qubit 0.
+// The second transfers it to 111 while preserving the amplitude of 000.
 cx q[2], q[0];
 ---
-The encoding: the state α|0⟩ + β|1⟩ becomes α|000⟩ + β|111⟩.
+The initial rotation prepares amplitudes √3/2 and 1/2. The two CNOT gates assign them to 000 and 111 respectively, giving probabilities 3/4 and 1/4.
 ```
 
 ## Syndrome {#sindrome}
 rinvii: 7/04-sindrome#sindrome | 7/05-codici#controlli
 vedi: correzione | stabilizzatore | steane
 
-Set of the outcomes of the checks of a code, from which it is deduced which error has occurred. In the three-qubit code the checks are two parities, and the four possible values correspond to the absence of errors and to the three single inversions. The syndrome is independent of the protected data, which its measurement therefore leaves intact. A number of errors greater than the one foreseen leads to a wrong correction.
+The syndrome is the sequence of outcomes of the check measurements of a code. In the three-qubit code, assuming at most one bit flip, the parities of two pairs distinguish no error from each of the three possible single flips. These parities are independent of the amplitudes of the encoded state. The correspondence between syndromes and errors depends on the noise assumptions, since two flips can give the same syndrome as a single flip on the third qubit.
 
 ```figura nome=sindrome momento=3
-The inversion of a qubit changes the parities that include it.
+The middle qubit q1 belongs to both pairs. Flipping it changes both parities and gives syndrome 11.
 ```
 
 ## Stabilizer {#stabilizzatore}
 rinvii: 7/05-codici#controlli
 vedi: pauli | sindrome | gottesman-knill
 
-Product of Pauli matrices that leaves unchanged every state of a code, of which it constitutes a check. The stabilizers of the same code commute with each other and can be measured together; an error that anticommutes with one of them changes its sign, and is thus detected. The formalism, introduced by Daniel Gottesman, describes in a unified way almost all the known codes.
+A Pauli operator stabilizes a state if it leaves that state unchanged. In a stabilizer code the code space is the common +1 eigenspace of a set of commuting Pauli operators. Measuring them on an encoded state therefore gives +1 for each operator regardless of the logical data. A Pauli error that anticommutes with a check changes its outcome to −1. Together the outcomes form the syndrome.
 
 ```circuito
-// Measures the product Z ⊗ Z of two qubits with an auxiliary one.
+// Measure the stabilizer Z ⊗ Z of a Bell pair.
 
-// The two qubits of the code.
+// Register q contains the two data qubits.
 qubit[2] q;
-// Receives the parity.
+// Auxiliary qubit m starts at zero.
 qubit m;
-// Keeps the outcome.
+// Bit c records the parity.
 bit c;
-// Prepares a superposition.
+// H prepares qubit 1 in |+⟩.
 h q[1];
-// Ties the two qubits together: their parity is 0.
+// CNOT prepares a superposition of 00 and 11.
 cx q[1], q[0];
-// Adds the first value to m.
+// Add the value of qubit 1 to m modulo two.
 cx q[1], m;
-// Adds the second value to m.
+// The second addition leaves the parity of both qubits in m.
 cx q[0], m;
-// Gives 0 with certainty, and leaves the pair intact.
+// Measurement gives zero and preserves the Bell pair.
 c = measure m;
 ---
-The measurement of a stabilizer: the auxiliary qubit receives the parity without revealing the values.
+The terms 00 and 11 of the Bell pair both have parity zero. The auxiliary qubit always gives zero, corresponding to eigenvalue +1 of Z ⊗ Z.
 ```
 
 ## Steane code {#steane}
 rinvii: 7/05-codici#steane
 vedi: sindrome | correzione | superficie
 
-Code that protects a logical qubit with seven physical qubits and corrects any error on one of them. It is built starting from the classical Hamming code: three checks made of Z matrices locate the inversions, another three made of X matrices locate the changes of sign. The gates X, Z, H and CNOT are performed by applying them separately to each physical qubit, and a fault thus does not spread inside a block.
+The Steane code encodes one logical qubit in seven physical qubits and corrects an arbitrary error on one of them. The three parity checks of the classical Hamming code specify the sets of qubits on which three products of Z matrices and three products of X matrices are measured. The former detect bit flips and the latter phase flips. A logical CNOT between two blocks applies a CNOT to each pair of corresponding physical qubits.
 
 ```figura nome=steane momento=3
-The seven qubits and the three checks: each qubit belongs to a different combination of regions.
+Qubit 4 belongs to the regions of checks M2 and M0. An error that reverses both outcomes gives 101 when the checks are read in the order M2, M1, M0.
 ```
 
 ## Surface code {#superficie}
 rinvii: 7/05-codici#superficie
 vedi: soglia | stabilizzatore | correzione
 
-Code in which the qubits occupy a plane grid and each check concerns at most four of them, close to each other. It derives from the research of Alexei Kitaev, and its threshold, close to 1% of error per operation, is among the highest. With distance $d$ it corrects $(d-1)/2$ errors and occupies $2d^2 - 1$ physical qubits for each logical qubit, including those that serve for the measurements: 17 for distance 3, 97 for distance 7.
+In the surface code qubits occupy the vertices of a grid and the checks are local products of X or Z operators. In the rotated planar version each check involves four data qubits in the interior and two at the boundary. For odd distance $d$ and ideal syndrome measurements, the code corrects up to $(d-1)/2$ errors on distinct qubits. With one auxiliary qubit per check, a square grid needs a total of $2d^2 - 1$ physical qubits per logical qubit.
 
 ```figura nome=superficie momento=2
-The version of distance 3, with nine data qubits and eight checks.
+At distance three there are nine data qubits and eight measurement qubits. An X error on the central qubit changes the outcomes of the two neighbouring Z checks.
 ```
 
 ## Threshold and logical qubit {#soglia}
 rinvii: 7/05-codici#superficie | 1/03-realizzazione#classico
 vedi: superficie | correzione
 
-A logical qubit is a protected qubit, distributed over many physical qubits. The threshold is the value of the error per operation below which, by increasing the distance of the code, the logical error decreases exponentially; above it the error increases. In 2024 an experiment by Google showed with a surface code a reduction by more than a factor of 2 in passing from distance 5 to distance 7.
+A logical qubit is a unit of quantum information encoded in several physical qubits. For a given noise model and correction procedure, the threshold is the physical error rate below which increasing the code distance can reduce the logical error rate. In the surface code experiment reported by Google Quantum AI in 2024 the estimated reduction in logical error per cycle was a factor of 2.14 for each increase of two in code distance.
 
 ```figura nome=soglia momento=1
-The logical error, up to a constant factor, for four distances.
+In the model shown the physical error rate is two thirds of the threshold. Increasing the distance from 3 to 5, from 5 to 7 and from 7 to 9 reduces the logical error by a factor of 1.5 each time.
 ```
 
 ## Gottesman–Knill theorem {#gottesman-knill}
 rinvii: 3/01-leggere#classico
 vedi: stabilizzatore | universale | entanglement
 
-Theorem according to which a circuit composed only of gates H, S and CNOT, applied to a basis state and followed by measurements, can be simulated in polynomial time on a classical computer. These circuits produce strongly entangled states: entanglement is therefore insufficient, by itself, to ensure an advantage. To go beyond their limits at least one gate outside the set is needed, such as T.
+The Gottesman–Knill theorem states that a classical computer can simulate in polynomial time a circuit that starts in a computational basis state, applies Clifford gates generated by H, S and CNOT, and measures in the computational basis. The simulation tracks a set of generators of the stabilizer of the state. Since these circuits can entangle many qubits, the presence of entanglement alone does not guarantee a quantum advantage.
 
 ```circuito
-// Prepares an entangled state of three qubits with the gates H, S and CNOT alone.
+// Prepare an entangled state of three qubits using Clifford gates.
 
-// The register contains three qubits.
+// The register starts in 000.
 qubit[3] q;
-// Creates a superposition.
+// H prepares a superposition of 000 and 100.
 h q[2];
-// Turns its phase by 90°.
+// S multiplies the amplitude of 100 by i.
 s q[2];
-// Ties the second qubit to the first.
+// The first CNOT transfers this amplitude to 110.
 cx q[2], q[1];
-// Ties the third to the second.
+// The second transfers it to 111 and preserves the 90° phase shift.
 cx q[1], q[0];
 ---
-An entangled state that a classical computer describes with a few bits.
+S introduces a relative phase of 90° that both CNOT gates preserve. The only possible outcomes are 000 and 111, each with probability 1/2.
 ```
 
 ## Public-key cryptography {#pubblica}
 rinvii: 8/01-minaccia#famiglie | 0/05-informazione#computazionale
 vedi: rsa | unidirezionale | ml-kem
 
-Cryptography in which the key that encrypts is different from the one that decrypts and can be made known to everyone. It allows people who have never met to establish a common secret, and anyone to verify a digital signature. RSA, the exchange of Diffie and Hellman and elliptic curves can be traced back to the search for a period, and are therefore exposed to Shor’s algorithm.
+In public-key cryptography each holder has a pair of keys, one public and one private, whose use depends on the service required. To send a confidential message to Bob, Alice encrypts it with his public key. Bob decrypts it with the corresponding private key. If Alice wants to sign a document, she generates a signature with her private signing key and Bob verifies it with Alice’s public key.
 
 ```figura nome=chiavi momento=3
-Alice encrypts with Bob’s public key, Bob decrypts with the private one.
+Alice has obtained Bob’s public key and uses it to encrypt the message. Bob decrypts it with the private key that he keeps to himself.
 ```
 
 ## Symmetric cryptography {#simmetrica}
@@ -1698,20 +1698,20 @@ Grover’s algorithm halves the exponent of the number of trials.
 rinvii: 8/01-minaccia#standard | 8/01-minaccia#prima | 8/01-minaccia#distinzioni
 vedi: ml-kem | reticolo | bb84
 
-Cryptography performed on ordinary computers and founded on problems for which no efficient attack is known, even a quantum one. NIST approved its first three standards in August 2024. Mosca’s inequality indicates its urgency: if the duration required of the secret and the time of the migration together exceed the wait for the machine, part of the data intercepted today will be readable. It must be distinguished from quantum key distribution, which requires quantum devices.
+Post-quantum cryptography develops cryptographic systems that run on classical computers and are designed to protect communications even against adversaries with quantum computers. In August 2024 NIST published its first three standards, one for key encapsulation and two for digital signatures. To plan migration, Mosca’s criterion compares the estimated time available with the sum of two durations, the transition time and the period for which the data must remain confidential.
 
 ```figura nome=attesa momento=3
-The duration of the secret and of the migration compared with the time available.
+A six-year migration and a ten-year confidentiality requirement give a planning horizon of 16 years. In the example the estimated time available is 10 years.
 ```
 
 ## Lattice {#reticolo}
 rinvii: 8/02-reticoli#definizioni | 8/02-reticoli#vicino
 vedi: vettore-corto | lll | lwe
 
-Set of the combinations with integer coefficients of some independent vectors, which form a basis of it. The same lattice has infinitely many bases: with one of short and almost perpendicular vectors many problems are easily solved, with one of long and almost parallel vectors they become difficult. A public key may consist of a long basis, and the private one of a short basis of the same lattice.
+A lattice is the set of all integer linear combinations of a family of linearly independent vectors in a Euclidean space. These vectors form a basis of the lattice. In the plane two independent vectors determine a parallelogram whose translates by lattice vectors cover the plane without overlapping interiors. Different bases of the same lattice may give parallelograms of different shapes, all of the same area.
 
 ```figura nome=reticolo momento=2
-The two bases generate the same points.
+The two pairs of vectors have different lengths and angles. Their integer linear combinations give the same points in the plane.
 ```
 
 ## Shortest vector and closest point {#vettore-corto}
@@ -1748,8 +1748,8 @@ The encryption of a bit: small errors leave the result in the right zone.
 rinvii: 8/03-equazioni#mlkem | 8/01-minaccia#standard
 vedi: lwe | post-quantum | pubblica
 
-NIST standard, published as FIPS 203 in August 2024, for establishing a common key through an intercepted channel. It is founded on learning with errors, in the version in which the numbers are replaced by polynomials with 256 coefficients modulo 3329. Bob publishes a key, Alice obtains from it a ciphertext and a secret of 32 bytes, Bob reconstructs the same secret from the ciphertext. The identity of the parties must be ascertained with a signature, for example ML-DSA.
+ML-KEM is the key encapsulation mechanism specified by NIST in FIPS 203, published in August 2024. Bob makes his public encapsulation key available. With this key Alice generates a 32-byte shared secret and a ciphertext that she sends to Bob. Bob uses his private decapsulation key to recover the same secret from the ciphertext. Authenticating the public key allows Alice to verify that the key she uses belongs to Bob.
 
 ```figura nome=matrici momento=3
-The public key is formed by the matrix A and by the vector b; the secret and the error remain hidden.
+In the algebraic representation shown, A and b are public. The diagram shows the relation between the quantities, while the standard specifies the key format.
 ```

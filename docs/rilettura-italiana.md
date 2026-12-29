@@ -42,7 +42,7 @@ Le sigle O, A e M indicano rispettivamente le sezioni [Origini](../site/content/
 | 22 | 8.1–8.4 ed esempi del modulo 8 | Uniformità linguistica, qualificazioni delle affermazioni e richiamo alla tesi di Church–Turing | Parziale |
 | 23 | Voci 1–49, da Macchina di Turing a Codice lineare | Autonomia delle definizioni e rapporto con le prime occorrenze nelle lezioni | Completata |
 | 24 | Voci 50–101, da Hamiltoniana ad Algoritmo di Deutsch–Jozsa | Coerenza fra lessico fisico e matematico, didascalie e simboli | Completata |
-| 25 | Voci 102–141, da Oracolo e interrogazioni a ML-KEM | Terminologia, rinvii incrociati e leggibilità delle voci isolate | Da fare |
+| 25 | Voci 102–141, da Oracolo e interrogazioni a ML-KEM | Terminologia, rinvii incrociati e leggibilità delle voci isolate | Parziale |
 | 26 | Guida, pagina iniziale, laboratorio, glossario, bibliografia e crediti | Presentazioni, indice, metadati, testi alternativi e 77 note bibliografiche | Da fare |
 | 27 | Figure nelle cartelle `foundations`, `transition`, `algebra` e `concepts` | Lettura consecutiva dei fotogrammi e confronto con le didascalie | Da fare |
 | 28 | Tutte le altre cartelle di `site/assets/figures`, compresa `mechanics` | Variazioni fra fotogrammi, descrizioni accessibili, legende e unità | Da fare |
@@ -406,4 +406,19 @@ L’edizione inglese è stata allineata nelle stesse voci. Il confronto con la t
 
 In Chromium si sono controllate le 52 voci di ciascuna lingua a 320, 360, 390 e 1366 pixel di larghezza, i 155 fotogrammi delle figure e sei destinazioni dell’indice analitico. A 360 e 1366 pixel si sono provate anche la ricerca e l’apertura degli undici programmi nel laboratorio. Per ciascun programma si è confrontata la distribuzione degli esiti con quella prevista. Sono state superate 142 prove automatiche e le verifiche di integrità e di consultazione senza rete.
 
-La tappa 25 comprende le ultime 40 voci del [glossario](../site/content/it/glossario.md), dalla 102, «Oracolo e interrogazioni», alla 141, «ML-KEM». Si verificano la terminologia, i rinvii incrociati e la leggibilità delle definizioni consultate singolarmente.
+### Tappa 25 · Complessità, comunicazione e correzione degli errori
+
+Nell’ultima parte del [glossario](../site/content/it/glossario.md#oracolo) si sono riviste 32 definizioni con le didascalie di 24 figure e otto circuiti e i commenti ai programmi. La tappa rimane parziale. Le voci 112–115, 135 e 138–140 conservano la formulazione precedente, come i passi corrispondenti delle tappe 19 e 22. Le voci sulla crittografia a chiave pubblica, su BB84 e su ML-KEM descrivono le operazioni dei due interlocutori e il ruolo dell’autenticazione. La voce sul reticolo riguarda la definizione geometrica e l’area del parallelogramma fondamentale.
+
+- Nel problema di Simon un’equazione indipendente dalle precedenti dimezza il numero delle soluzioni se nel conteggio si comprende la stringa nulla. La figura mostra le sole stringhe ammissibili, che alla lettura 010 passano da sette a tre. Per la trasformata di Fourier quantistica si distingue il vettore delle ampiezze dall’unico indice che si ottiene misurando il registro.
+- La didascalia del diffusore distingue l’ampiezza della soluzione, circa 0,884, dalla probabilità di osservarla, pari al 78,1%. Nella voce sull’ottimalità della ricerca si precisano la probabilità di successo richiesta e il modello di accesso ai dati.
+- Nello scambio di entanglement i quattro esiti della misura sui qubit interni sono equiprobabili. Per controllare le correzioni sui qubit esterni, una nuova prova applica alla coppia finale l’inverso del circuito che prepara lo stato di Bell. In tutti e quattro i casi si legge 00.
+- Per la sindrome si esplicita l’ipotesi di una sola inversione nel codice a tre qubit. Nella voce sulla soglia si distingue il fattore di riduzione dell’errore logico usato nella figura da quello stimato nell’esperimento descritto in 7.5.
+
+L’indice della trasformata discreta di Fourier rinvia anche al calcolo del profilo della corda in M.2. Si sono distinti il codice di Steane dal contributo di Andrew Steane alla discussione dell’interpretazione di Everett e il teorema di Gottesman e Knill dai lavori di Knill con Laflamme ed Eastin.
+
+Le stesse 32 voci sono state riviste in inglese. In ciascuna lingua il confronto con la tappa 24 ha confermato l’identità dei titoli, degli identificatori, delle 42 espressioni matematiche, dei 73 rinvii espliciti alle lezioni, degli 89 collegamenti fra voci e delle istruzioni eseguibili. Le altre 109 voci dei due testi sorgente sono rimaste invariate.
+
+In Chromium si sono controllate le 32 voci per lingua a 320, 360, 390 e 1366 pixel di larghezza e i 100 fotogrammi delle figure. Si sono seguiti sei rinvii dell’indice in ciascuna lingua. Per tutti gli otto programmi si sono confrontati il testo aperto nel laboratorio e quello del glossario e si sono verificate le probabilità dei singoli esiti. Sono state superate 143 prove automatiche e le verifiche di integrità e di consultazione senza rete.
+
+La tappa 26 riguarda la guida, la pagina iniziale, il laboratorio, il glossario, la bibliografia e i crediti. Comprende le presentazioni, i metadati, i testi alternativi e le 77 note bibliografiche.

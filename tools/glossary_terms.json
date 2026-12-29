@@ -164,7 +164,11 @@
       "vantaggio dell’algoritmo",
       "natura del vantaggio"
     ],
-    "fourier": ["trasformata discreta", "trasformata di Fourier", "trasformata rapida"],
+    "fourier": [
+      "trasformata discreta di Fourier",
+      "trasformata di Fourier discreta",
+      "trasformata rapida di Fourier"
+    ],
     "qft": ["trasformata di Fourier quantistica", "trasformata quantistica", "QFT"],
     "stima-fase": ["stima della fase"],
     "periodo": ["period[oi]"],
@@ -180,7 +184,7 @@
     "stati-di-bell": ["stat[oi] di Bell", "coppi[ae] di Bell"],
     "superdensa": ["superdensa"],
     "teletrasporto": ["teletrasporto"],
-    "scambio": ["ripetitori quantistici", "scambio dell’entanglement"],
+    "scambio": ["ripetitori quantistici", "scambio dell’entanglement", "scambio di entanglement"],
     "swap-test": ["SWAP test", "test di scambio"],
     "correzione": [
       "correzione degli errori",
@@ -190,10 +194,10 @@
     ],
     "sindrome": ["sindrom[ei]"],
     "stabilizzatore": ["stabilizzator[ei]"],
-    "steane": ["codice di Steane", "Steane"],
+    "steane": ["codice di Steane", "codice a sette qubit di (?:Andrew )?Steane"],
     "superficie": ["codic[ei] di superficie"],
     "soglia": ["nozione di \\*\\*soglia", "qubit logic[oi]"],
-    "gottesman-knill": ["Gottesman e Emanuel Knill", "Emanuel Knill"],
+    "gottesman-knill": ["Gottesman ed? (?:Emanuel )?Knill", "Gottesman–Knill"],
     "pubblica": ["chiav[ei] pubblic[ah]e?"],
     "simmetrica": ["crittografia simmetrica", "cifrari simmetrici", "chiave simmetrica", "AES"],
     "post-quantum": ["post-quantum"],

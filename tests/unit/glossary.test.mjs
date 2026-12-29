@@ -99,6 +99,25 @@ test('le letture finali dopo la misura intermedia e il controllo invertito della
     check(reversed.replace('h a;', 'x a; h a;'), ['10']);
   }
 });
+test('lo scambio prepara la stessa coppia di Bell per tutti gli esiti della misura interna', () => {
+  for (const language of LANGUAGES) {
+    const { program } = entries[language].find(entry => entry.id === 'scambio');
+    // Undo the Bell preparation on the outer pair. Each inner outcome must leave 00.
+    const verify = `
+      bit[2] outer;
+      cx q[3], q[0];
+      h q[3];
+      outer[1] = measure q[3];
+      outer[0] = measure q[0];
+    `;
+    const { table } = outcomes(compile(program + verify));
+    assert.deepEqual(
+      table.map(([bits]) => bits),
+      ['0000', '0100', '1000', '1100'],
+    );
+    for (const [, p] of table) assert.ok(Math.abs(p - 0.25) < 1e-9);
+  }
+});
 test('i rinvii del glossario distinguono i termini tecnici dagli usi omonimi', () => {
   for (const language of LANGUAGES) {
     const references = (id, lesson) =>
@@ -113,6 +132,11 @@ test('i rinvii del glossario distinguono i termini tecnici dagli usi omonimi', (
       ['fermat', 'meccanica/03-ottica', 'algebra/11-gruppi'],
       ['misura', 'meccanica/09-postulati', 'fisica/04-corpo-nero'],
       ['born', 'fisica/06-matrici-onde', 'algebra/05-applicazioni'],
+      ['fourier', 'meccanica/02-onde', 'algebra/06-funzioni'],
+      ['fourier', 'meccanica/05-indeterminazione', '4/02-bernstein'],
+      ['steane', '0/05-informazione', 'fisica/09-interpretazioni'],
+      ['gottesman-knill', 'algebra/09-tensori', 'algebra/10-densita'],
+      ['gottesman-knill', 'algebra/12-bit', '7/05-codici'],
     ]) {
       assert.ok(references(id, yes), id);
       assert.ok(!references(id, no), id);
