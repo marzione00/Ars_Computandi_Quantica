@@ -153,6 +153,11 @@ def messages(page, base):
             ('qubit q; h q\nx q;', 'Manca «;» prima di «x»', 'Expected “;” before “x”'),
             ('qubit q; h q', 'termina prima di «;»', 'ends before “;”'),
             ('qubit q; gate g a { h q; } g q;', 'fra i parametri', 'not a parameter'),
+            (
+                'const a = 1; qubit q;',
+                'tipi ammessi (int, uint, float, angle)',
+                'supported types (int, uint, float, angle)',
+            ),
             ('qubit q; rx q;', 'un angolo e ne riceve 0', 'one angle and received 0'),
         ):
             page.fill('#editor', source)

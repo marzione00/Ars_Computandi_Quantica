@@ -11,8 +11,8 @@ export default {
   'Il punto e virgola indica la fine dell’istruzione.': 'A semicolon marks the end of the statement.',
   'Inserisci un nome.': 'Enter a name.',
   'L’espressione richiede un numero o un nome.': 'The expression requires a number or a name.',
-  'Dopo const indica il tipo della costante scegliendo fra int, float e angle.':
-    'After const, specify the type of the constant as int, float or angle.',
+  'Dopo const specifica uno dei tipi ammessi ({0}).':
+    'After const, specify one of the supported types ({0}).',
   'Un’istruzione non può cominciare con «{0}».': 'An instruction cannot begin with “{0}”.',
   'Il segno ! si usa soltanto nelle condizioni.': 'The sign ! is only used in conditions.',
   'Il laboratorio non riconosce la funzione {0}.': 'The laboratory does not recognise the function {0}.',

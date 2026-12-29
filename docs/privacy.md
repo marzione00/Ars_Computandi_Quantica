@@ -1,15 +1,20 @@
 # Informazioni tecniche sul trattamento dei dati
 
-Il sito è statico: non richiede account, non contiene un database remoto, non usa cookie e non misura le visite. I calcoli avvengono nel browser e nessun programma viene inviato altrove. GitHub Pages, che serve i file, può trattare indirizzi IP e registri delle richieste secondo le [proprie politiche](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+Il laboratorio esegue i programmi nel browser. Il sito è statico, non richiede un account e non usa cookie, banche dati remote o strumenti di analisi delle visite. Il servizio che distribuisce i file, [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection), registra per ragioni di sicurezza l’indirizzo IP di chi visita il sito. Il trattamento dei dati da parte di GitHub è descritto nella sua [informativa sulla privacy](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 
-| Dati conservati sul dispositivo | Posizione | Procedura di rimozione |
-|---|---|---|
-| la scelta del tema, `lab-tema` | localStorage | cancellando i dati del sito nel browser |
-| una copia dei file del sito, per l’uso senza rete | Cache Storage, con un nome che comincia per `computandi-quantica` | cancellando i dati del sito nel browser |
+## Dati sul dispositivo
 
-- **Programmi.** Restano nella pagina finché è aperta. Per conservarli si scarica il file o si copia il collegamento.
-- **Collegamenti.** «Copia collegamento» scrive il programma nell’indirizzo, dopo il segno `#`. Questa parte non viene inviata al server; chi riceve l’indirizzo la può leggere.
-- **Origine condivisa.** Le pagine pubblicate sotto lo stesso dominio `marzione00.github.io` condividono l’archivio del browser: la scelta del tema vale anche per Ars Programmandi.
-- **Collegamenti esterni.** Le slide e le pagine citate si aprono su altri siti, che seguono le proprie regole. Il sito non comunica loro la pagina di provenienza (`no-referrer`).
+| Dato | Posizione nel browser |
+|---|---|
+| Tema chiaro o scuro | Chiave `lab-tema` di `localStorage` |
+| File per la consultazione senza rete | Archivio di Cache Storage il cui nome inizia con `computandi-quantica` |
 
-Queste sono informazioni tecniche. L’informativa dell’università, se il sito viene usato in un corso, spetta al titolare del trattamento.
+Per rimuovere entrambi gli elementi, cancellare i dati del sito nelle impostazioni del browser. Le pagine che condividono la stessa origine, come *Ars Computandi Quantica* e *Ars Programmandi* su `https://marzione00.github.io`, hanno accesso allo stesso archivio. La scelta del tema vale per entrambi i siti.
+
+## Programmi e collegamenti
+
+Il programma che si sta modificando rimane nell’editor finché la pagina è aperta. Per conservarlo si può scaricare un file con **Scarica .qasm** oppure usare **Copia collegamento**. Il secondo comando inserisce il programma nel frammento dell’indirizzo, dopo il segno `#`. Il browser omette il frammento dalla richiesta HTTP, ma chi riceve il collegamento può leggere l’intero programma.
+
+Le slide e le opere citate possono rinviare a siti esterni, ciascuno con la propria informativa. La direttiva `no-referrer` impedisce al browser di comunicare a questi siti l’indirizzo della pagina di provenienza.
+
+Questa nota descrive il funzionamento del sito. Per l’impiego in un corso universitario, l’informativa di competenza dell’ateneo spetta al titolare del trattamento.

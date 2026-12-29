@@ -47,7 +47,7 @@ Le sigle O, A e M indicano rispettivamente le sezioni [Origini](../site/content/
 | 27 | Figure nelle cartelle `foundations`, `transition`, `algebra` e `concepts` | Lettura consecutiva dei fotogrammi e confronto con le didascalie | Parziale |
 | 28 | Tutte le altre cartelle di `site/assets/figures`, compresa `mechanics` | Variazioni fra fotogrammi, descrizioni accessibili, legende e unità | Parziale |
 | 29 | Testi dinamici del sito e del laboratorio, compresi i 19 esperimenti | Lessico delle azioni, parametri inseriti nelle frasi, messaggi di esito, errore e aiuto | Parziale |
-| 30 | README, documentazione in `docs` e altre istruzioni italiane del repository | Corrispondenza con i nomi dell’interfaccia, chiarezza delle istruzioni e integrità delle citazioni | Da fare |
+| 30 | README, documentazione in `docs` e altre istruzioni italiane del repository | Corrispondenza con i nomi dell’interfaccia, chiarezza delle istruzioni e integrità delle citazioni | In corso |
 | 31 | Rilettura trasversale e collaudo | Raccordi fra tutte le lezioni, indice dei titoli, terminologia comune e riscontro sul sito | Da fare |
 
 ## Verifica e registro
@@ -473,4 +473,17 @@ La rilettura ha riguardato i messaggi del compilatore e del correttore, i commen
 
 Il confronto con la versione 1.9.14 ha individuato 186 nuove voci nel dizionario inglese. Tutte le 1590 voci hanno una traduzione. In Chromium si sono aperti i 14 esperimenti in italiano e in inglese a 320, 360, 390 e 1366 pixel di larghezza. A 1366 pixel si sono provati anche i pulsanti e gli estremi dei cursori. Le nuove prove riguardano il numero di qubit e di operazioni, gli errori del programma, le fasi e il caso della matrice nulla. Si sono verificati i passi nelle cinque viste, la scelta dell’esito di misura, i due campioni della guida e la consultazione senza rete. Sono state superate 147 prove unitarie e le verifiche di stile e integrità.
 
-La tappa 30 riguarda il README e la documentazione italiana del repository. Si confronteranno le istruzioni con i comandi e i nomi dell’interfaccia attuale, conservando la formulazione delle citazioni e dei documenti storici.
+### Tappa 30 · Documentazione del progetto
+
+#### Prima parte · Consultazione, linguaggio e sviluppo
+
+Si sono riletti il [README](../README.md), la [nota sui dati](privacy.md), la [guida al linguaggio](laboratorio/linguaggio.md), la [struttura del progetto](struttura.md), la [guida allo sviluppo](sviluppo.md), la [procedura di pubblicazione](pubblicazione.md) e il [protocollo di collaudo manuale](collaudo/protocollo.md).
+
+- Il README distingue la distribuzione degli esiti, calcolata con **Esegui**, dalla singola sequenza che si segue con **Passo**. La nota sui dati spiega quale parte dell’indirizzo contiene il programma quando si usa **Copia collegamento**.
+- Nella guida al linguaggio si sono separati i parametri della porta U da quelli delle porte a un solo angolo. L’esempio con gli indici distingue l’intervallo da 0 a 2 dall’insieme dei soli estremi. La divisione nel simulatore avviene in virgola mobile anche quando gli operandi sono interi.
+- Il confronto fra la guida e il compilatore ha mostrato che il messaggio per una dichiarazione incompleta ometteva il tipo `uint`. In entrambe le lingue l’elenco deriva ora dall’insieme dei tipi accettati. Una prova compila una dichiarazione per ciascun tipo e controlla il messaggio restituito se il tipo manca.
+- La guida allo sviluppo precisa che la scelta di singole prove in Chromium lascia attivi i controlli unitari e d’integrità. Le istruzioni per la pubblicazione distinguono i cinque file aggiornati da `tools/version.mjs` dai due campi della versione da allineare in `package-lock.json`. Si è verificata la procedura su una copia temporanea, fino alla generazione dei crediti inglesi e al controllo delle impronte.
+
+Nei sette documenti si sono verificati 36 collegamenti interni, comprese le ancore, e i nomi dei comandi citati. La tabella dei dodici moduli e parti introduttive è rimasta invariata. Si sono confrontati i 28 nomi delle porte e dei loro sinonimi con il simulatore e si sono provate le forme della guida per registri, cicli, modificatori e misure. Sono state superate 148 prove unitarie, le verifiche di stile e integrità, il controllo dei messaggi in italiano e inglese e le prove senza rete.
+
+La tappa 30 prosegue con le istruzioni per la redazione delle lezioni, la guida di stile e la documentazione sui calcoli. Restano da esaminare le note sulle fonti, le pagine tecniche e i documenti di progetto. Per i registri storici, le citazioni e le licenze la verifica riguarda i riferimenti e la corrispondenza con gli originali.

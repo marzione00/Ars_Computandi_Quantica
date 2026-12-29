@@ -218,7 +218,7 @@ function parse(text) {
     if (word === 'const' || TYPES.has(word)) {
       r.take('const');
       if (!TYPES.has(r.next.text))
-        r.fail(it`Dopo const indica il tipo della costante scegliendo fra int, float e angle.`);
+        r.fail(it`Dopo const specifica uno dei tipi ammessi (${[...TYPES].join(', ')}).`);
       r.at++;
       if (r.take('[')) {
         expression();

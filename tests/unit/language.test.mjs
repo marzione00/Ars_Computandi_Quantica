@@ -109,3 +109,9 @@ test('la spiegazione di un passo distingue una fase globale da una fase relativa
   assert.match(last('h q; z q;'), /\|1⟩.+probabilità nella base di calcolo/);
   assert.match(last('x q;'), /numero di ampiezze non nulle rimane pari a 1/);
 });
+
+test('il messaggio di const elenca i tipi che il compilatore accetta', () => {
+  const types = ['int', 'uint', 'float', 'angle'];
+  for (const type of types) assert.deepEqual(names(`const ${type} a = 1; qubit q; rx(a) q;`), ['rx']);
+  refuse('const a = 1; qubit q;', 1, new RegExp(types.join(', ')));
+});

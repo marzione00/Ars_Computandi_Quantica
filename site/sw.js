@@ -62,7 +62,7 @@ self.addEventListener('fetch', event => {
 // sites of the same origin: a copy is served only if it is still the file of this release.
 // prettier-ignore
 const SUMS = {
-  'assets/circuit/compile.mjs': 'mLL1VEOfWEW3Ii1mg3YCvyPdyslo+x9PxD5inparDOQ=',
+  'assets/circuit/compile.mjs': 'pMsb3H7y/BbJLUCbHxPZ9Jq/J3ZhtFU9y/PHxbKFRtk=',
   'assets/circuit/drawing.mjs': 'UKWsnnVUCpAXJi71yrJV2ouko3+YRYNY6z+GQ40bcaw=',
   'assets/circuit/gates.mjs': 'J5elsDI9AWzNBMPkkxnKu+AgPSSpypAG7eio6CHDjHU=',
   'assets/circuit/lexer.mjs': 'ti/cflWHXLWY6Vqq6vUeTs6yaD05C/2nLzE4VYxq7Ys=',
@@ -81,7 +81,7 @@ const SUMS = {
   'assets/common/offline.mjs': 'qahw/tQb0o7j3kDj8xXetHTmlSfsiOb+3ysDQxVI+P8=',
   'assets/common/portal.mjs': 'IauB0DP8ViWzvf18y2DxCv7F4OrI9MQf/Bm+ntcNt18=',
   'assets/common/signature.css': 'uzXp3vlD1K7xhIdoVG53FwPTgDZ+7+zzlaVkLKBLkbA=',
-  'assets/common/texts-en.mjs': 'g5japGMsNT4RUTtRa+2fz/Ddf6xlfvahVTky1d7rgg4=',
+  'assets/common/texts-en.mjs': 'FgfTyEoCSoyyFO69ddlIGVJ1VpVtkfPcFdqQYxFZjlI=',
   'assets/common/theme-button.mjs': 'h/0+v+xLKrMiSu+puNlCN5MP8o4pWf4qrUieYpc4tB0=',
   'assets/common/theme-page.mjs': 'tDp/vFcWiFwBxtNg0E9ZQLo10rl2mYcZFk6RDPN1DAg=',
   'assets/common/theme.css': 'dlDitiTdLKYuXnTCfyKxxgIArBtY4m9ZGpGlTeNztwA=',
