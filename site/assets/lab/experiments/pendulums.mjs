@@ -77,7 +77,10 @@ export function mount(host) {
       figures([
         [it`Tempo trascorso`, number(now / 10, 0)],
         [it`Distanza fra i due stati`, number(apart[now], apart[now] < 0.01 ? 8 : 2)],
-        [it`Distanza maggiore di 1`, lost < 0 ? it`mai` : it`dal tempo ${number(lost / 10, 0)}`],
+        [
+          it`Primo istante con distanza superiore a 1`,
+          lost < 0 ? it`mai nell’intervallo simulato` : it`t ≈ ${number(lost / 10, 1)}`,
+        ],
       ]),
     );
   };
@@ -111,7 +114,7 @@ export function mount(host) {
     el(
       'p',
       {},
-      it`Due pendoli identici, soggetti allo stesso smorzamento e alla stessa forza periodica, partono da posizioni angolari leggermente diverse. Nel piano delle fasi l’ascissa indica l’angolo e l’ordinata la velocità angolare. Il secondo grafico riporta la distanza fra i due stati nel tempo su una scala logaritmica in cui ogni intervallo corrisponde a un fattore cento.`,
+      it`Due pendoli identici, soggetti allo stesso smorzamento e alla stessa forza periodica, partono da posizioni angolari leggermente diverse. Nel piano delle fasi l’ascissa indica l’angolo e l’ordinata la velocità angolare. Il secondo grafico mostra come varia nel tempo la distanza fra i due stati. Sulla scala logaritmica due linee orizzontali consecutive corrispondono a valori che differiscono di un fattore cento.`,
     ),
     svg(
       'svg',
@@ -187,7 +190,7 @@ export function mount(host) {
     el(
       'p',
       { class: 'aside' },
-      it`Con una forza debole l’attrito cancella la differenza iniziale, e i due moti finiscono per coincidere. Con ampiezza 1,2 la distanza cresce in media in modo esponenziale: rendere cento volte più precisa la conoscenza dello stato iniziale prolunga la previsione di un intervallo di tempo limitato.`,
+      it`Con una forza debole lo smorzamento attenua la differenza iniziale e i due moti tendono a coincidere. Per un’ampiezza di 1,2 si osservano intervalli in cui la distanza cresce approssimativamente in modo esponenziale. Confrontando i tempi del primo superamento della soglia si può stimare di quanto si prolunghi la previsione riducendo di un fattore cento la differenza iniziale.`,
     ),
   );
   begin();

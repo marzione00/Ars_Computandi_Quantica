@@ -1,4 +1,4 @@
-# 1.9.14 · Stato delle verifiche
+# 1.9.15 · Stato delle verifiche
 
 Verifica locale del 29 dicembre 2026 con Node.js 24.24, Python 3.12, Playwright 1.62 e Chromium 131 su Linux. Il rapporto documenta il collaudo del ramo di revisione prima della pubblicazione su GitHub Pages.
 
@@ -7,7 +7,7 @@ Verifica locale del 29 dicembre 2026 con Node.js 24.24, Python 3.12, Playwright 
 | Verifica | Esito e perimetro |
 |---|---|
 | Forma del codice | Prettier, ESLint e Ruff senza segnalazioni. |
-| Prove unitarie | 145 superate. Le prove riguardano linguaggio, porte, risultati esatti, esperimenti, figure, parte storica, Algebra e Meccanica, contenuti, glossario e indici, bibliografia, traduzioni, pagine, dipendenze fra moduli, robustezza. |
+| Prove unitarie | 149 superate. Le prove riguardano linguaggio, porte, risultati esatti, esperimenti, figure, parte storica, Algebra e Meccanica, contenuti, glossario e indici, bibliografia, traduzioni, pagine, dipendenze fra moduli, robustezza. |
 | Lezioni ed esempi | 103 programmi e 35 esercizi per ciascuna lingua. I risultati scritti nel testo coincidono con quelli calcolati; ogni soluzione è accettata, ogni testo di partenza e ogni risposta sbagliata sono respinti. In tre esempi i risultati sono troppi per essere scritti: viene controllata la sola esecuzione. |
 | Laboratorio | `tests/browser/laboratory.py`: tutte le lezioni aperte, tutti i programmi eseguiti dalla pagina, passi in cinque viste, editor, file, collegamenti, esercizi, 30 domande con risposta, 66 esercizi teorici con lo svolgimento, 19 esperimenti, larghezza di telefono. |
 | Figure | `tests/browser/figures.py`: 142 figure e 559 momenti per ciascuna lingua, disegnati per intero dentro la cornice; avvio, pausa e ripresa. |
@@ -18,6 +18,17 @@ Verifica locale del 29 dicembre 2026 con Node.js 24.24, Python 3.12, Playwright 
 | Uso senza rete | `tests/browser/offline.py`, su HTTPS locale: apertura senza rete dopo la prima visita, copie alterate sostituite, passaggio a una versione nuova. |
 | Sito pubblicato | Il controllo successivo alla pubblicazione comprende la pagina iniziale, una lezione per lingua e il numero della versione nei crediti. |
 | Integrità | SHA-256 di 394 file pubblicati e SRI di 98 risorse locali verificati. |
+
+## Testi del laboratorio e documentazione nella 1.9.15
+
+Nelle [tappe 29 e 30](../rilettura-italiana.md) si sono confrontati i messaggi con le operazioni eseguite dal laboratorio e gli esempi della documentazione con i risultati del simulatore.
+
+- Le nuove prove distinguono i parametri locali di una porta dai registri del programma e confrontano l’elenco dei tipi nel messaggio di errore con i tipi ammessi per le costanti. Un’altra prova distingue la variazione della fase globale da quella delle fasi relative.
+- Per i 14 esperimenti rivisti si sono controllate in entrambe le lingue le indicazioni sui parametri e sui risultati a 320, 360, 390 e 1366 pixel di larghezza. Il dizionario inglese contiene 1590 voci, tutte tradotte. I cinque esperimenti rimasti invariati sono elencati nel registro della tappa 29.
+- Nella prima prova di accessibilità, il nome accessibile dei pulsanti dell’esperimento sui codici di correzione separava l’indice del qubit dalla lettera dell’operatore. Ora il nome comincia con la stessa sequenza che si legge sul pulsante. Per i tre qubit del codice a ripetizione si è verificata in italiano e in inglese la corrispondenza per ciascuno degli operatori I, X, Y e Z.
+- Nella prima esecuzione della prova sul glossario, la figura «Quanto di energia» non è comparsa entro cinque secondi. Il controllo della singola voce è poi riuscito nelle due lingue entro il limite iniziale. Nella prova senza rete lo stesso limite si è rivelato insufficiente per la figura della sfera di Bloch. Nelle ripetizioni delle due prove si è portata a diciotto secondi l’attesa massima delle asserzioni di Playwright, senza modificare il caricamento delle figure.
+- Le istruzioni per la redazione delle lezioni sono state provate su una copia temporanea del sito. Il circuito di Bell ha dato probabilità del 50% per ciascuno degli esiti 00 e 11. Si sono aperti anche la risposta sul determinismo di Laplace, lo svolgimento del problema sul periodo dell’oscillatore e il terzo fotogramma della voce «Qubit». La prova è stata ripetuta senza rete a 320 e 360 pixel di larghezza.
+- Nei 18 documenti si sono verificati 85 collegamenti interni. Il confronto con la versione precedente ha confermato che le tabelle delle tre note sulle fonti sono rimaste identiche.
 
 ## Guida, bibliografia e figure nella 1.9.14
 

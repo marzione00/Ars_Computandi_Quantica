@@ -10,7 +10,7 @@ export function bonds({ after }, program) {
   const n = after.n;
   if (n > MOST)
     return {
-      node: el('p', { class: 'empty' }, it`Questa vista funziona fino a ${MOST} qubit.`),
+      node: el('p', { class: 'empty' }, it`Questa vista è disponibile per registri fino a ${MOST} qubit.`),
       update: still,
     };
   const single = program.qubits.map((_, wire) => entropy(after, [wire]));
@@ -30,7 +30,7 @@ export function bonds({ after }, program) {
       class: 'web',
       viewBox: `0 0 ${W} ${H}`,
       role: 'img',
-      'aria-label': it`Informazione condivisa fra le coppie di qubit`,
+      'aria-label': it`Informazione mutua fra coppie di qubit`,
     },
     pairs
       .filter(one => one.shared > 1e-3)
@@ -61,7 +61,7 @@ export function bonds({ after }, program) {
   const table = el(
     'table',
     { class: 'data' },
-    el('caption', {}, it`Entropia di ogni qubit preso da solo`),
+    el('caption', {}, it`Entropia dei singoli qubit`),
     el(
       'tbody',
       {},
@@ -104,7 +104,7 @@ export function bonds({ after }, program) {
       el(
         'p',
         { class: 'aside' },
-        it`Lo stato dell’intero registro è puro, e un qubit con entropia maggiore di zero è quindi entangled con i rimanenti. Il numero accanto a ciascuna linea è l’informazione condivisa dai due qubit, espressa in bit: per due variabili classiche di un bit essa vale al massimo 1, per una coppia di Bell vale 2.`,
+        it`Poiché lo stato dell’intero registro è puro, un qubit con entropia positiva è entangled con il resto del registro. Il numero accanto a ogni linea esprime in bit l’informazione mutua fra i due qubit collegati. Per due bit classici l’informazione mutua vale al massimo un bit, mentre per una coppia di Bell vale due bit.`,
       ),
     ),
     update: still,

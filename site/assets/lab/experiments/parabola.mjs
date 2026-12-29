@@ -56,8 +56,8 @@ export function mount(host) {
       figures([
         [it`Tempo`, number(angle / TURN, 2) + ' ' + it`periodi`],
         [it`Larghezza Δx`, number(deviation, 2), 'cool'],
-        [it`Prodotto`, number(deviation * speed, 2) + ' ħ'],
-        [it`Quanti in media`, number(mean(set), 2)],
+        [it`Prodotto Δx Δp`, number(deviation * speed, 2) + ' ħ'],
+        [it`Numero medio di quanti`, number(mean(set), 2)],
       ]),
     );
   };
@@ -107,7 +107,7 @@ export function mount(host) {
     el(
       'p',
       {},
-      it`Il primo diagramma mostra la densità di probabilità e la parabola; il punto segue la particella classica. Il secondo mostra la probabilità di trovare 0, 1, 2 e più quanti, fino a ${LEVELS - 1}. Le lunghezze sono misurate in unità di √(ħ/mω), le quantità di moto in unità di √(ħmω).`,
+      it`Il primo grafico sovrappone la densità di probabilità al profilo parabolico del potenziale. Il punto indica la posizione della particella classica. Il secondo grafico riporta la probabilità di trovare l’oscillatore in ciascun livello, da 0 a ${LEVELS - 1}. Le unità di lunghezza e di quantità di moto sono rispettivamente √(ħ/mω) e √(ħmω).`,
     ),
     svg(
       'svg',
@@ -131,7 +131,7 @@ export function mount(host) {
         class: 'plot',
         viewBox: `0 0 ${W} ${LOW}`,
         role: 'img',
-        'aria-label': it`La distribuzione del numero dei quanti`,
+        'aria-label': it`Distribuzione del numero di quanti`,
       },
       svg('path', { class: 'axis', d: `M0 ${LOW - 12}H${W}` }),
       bars,
@@ -151,7 +151,7 @@ export function mount(host) {
         change: change('away'),
       }),
       slider({
-        label: it`Larghezza, rispetto a quella naturale`,
+        label: it`Larghezza in unità della larghezza naturale`,
         min: 0.5,
         max: 2,
         step: 0.05,
@@ -163,7 +163,7 @@ export function mount(host) {
     el(
       'p',
       { class: 'aside' },
-      it`Durante il moto la distribuzione dei quanti resta identica, perché l’energia si conserva. Con la larghezza naturale lo stato è coerente, e la distribuzione è quella di Poisson. Con una larghezza diversa e spostamento nullo compaiono soltanto i numeri pari, poiché la funzione d’onda è simmetrica.`,
+      it`Il potenziale è indipendente dal tempo, perciò le probabilità di occupazione dei livelli restano costanti durante il moto. Se la larghezza iniziale coincide con quella dello stato fondamentale, il pacchetto è uno stato coerente e il numero di quanti segue la distribuzione di Poisson. Se la larghezza è diversa e lo spostamento iniziale è nullo, la simmetria della funzione d’onda esclude i livelli dispari.`,
     ),
   );
   begin();

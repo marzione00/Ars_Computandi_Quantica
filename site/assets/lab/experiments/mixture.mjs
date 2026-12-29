@@ -72,7 +72,7 @@ export function mount(host) {
     el(
       'p',
       {},
-      it`La misura dei due qubit nella base computazionale dà 00 con probabilità p e 11 con probabilità 1 − p. Se si misura il secondo qubit lungo la direzione scelta, i punti in ambra rappresentano gli stati del primo condizionati ai due esiti. Le aree sono proporzionali alle rispettive probabilità e il vettore blu rappresenta lo stato ridotto del primo qubit.`,
+      it`Misurando entrambi i qubit nella base di calcolo si ottiene 00 con probabilità p e 11 con probabilità 1 − p. Se si misura soltanto il secondo qubit lungo la direzione scelta, a ciascun esito possibile corrisponde uno stato del primo qubit. I dischi in ambra rappresentano questi stati e hanno area proporzionale alla probabilità dell’esito. Il vettore blu rappresenta lo stato ridotto del primo qubit.`,
     ),
     svg(
       'svg',
@@ -80,7 +80,7 @@ export function mount(host) {
         class: 'plot square',
         viewBox: `0 0 ${SIZE} ${SIZE}`,
         role: 'img',
-        'aria-label': it`Una sezione della sfera, con la freccia della matrice densità e la corda dei due esiti`,
+        'aria-label': it`Sezione della sfera di Bloch con il vettore dello stato ridotto e la corda che congiunge i due stati condizionati`,
       },
       svg('path', { class: 'axis', d: `M20 ${SIZE / 2}H${SIZE - 20}M${SIZE / 2} 20V${SIZE - 20}` }),
       svg('circle', { class: 'axis', cx: SIZE / 2, cy: SIZE / 2, r: R }),
@@ -97,13 +97,13 @@ export function mount(host) {
     el(
       'div',
       { class: 'sliders' },
-      control('angle', it`Direzione della misura sul secondo`, 180, 5, value => number(value, 0) + '°'),
+      control('angle', it`Direzione di misura sul secondo qubit`, 180, 5, value => number(value, 0) + '°'),
       control('p', it`Probabilità di 00`, 1, 0.05, value => number(value, 2), 0.5),
     ),
     el(
       'p',
       { class: 'aside' },
-      it`Cambiando la direzione della misura la corda ruota attorno alla punta della freccia, che resta immobile. Con p = 1 lo stato è un prodotto, e la misura sul secondo qubit è senza effetto sul primo.`,
+      it`Al variare della direzione di misura, la corda ruota attorno all’estremità del vettore blu. La media dei due vettori, ponderata con le probabilità degli esiti, resta invariata. Per p = 1 lo stato della coppia è un prodotto e la misura sul secondo qubit lascia il primo nello stato |0⟩.`,
     ),
   );
   draw();

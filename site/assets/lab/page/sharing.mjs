@@ -23,17 +23,20 @@ function download() {
 async function share() {
   const hash = encodeURIComponent(lab.editor.text);
   if (hash.length >= MAX_LINK) {
-    say(it`Il programma è troppo lungo per un collegamento: scarica il file.`, true);
+    say(
+      it`Il programma supera la lunghezza consentita per un collegamento. Puoi salvarlo scaricando il file.`,
+      true,
+    );
     return;
   }
   try {
     await navigator.clipboard.writeText(
       `${location.origin}${location.pathname}?${both('modulo', 'module')}=${module.id}#${hash}`,
     );
-    say(it`Collegamento copiato: apre questo programma.`);
+    say(it`Il collegamento copiato apre il programma nell’editor.`);
   } catch {
     location.hash = hash;
-    say(it`Il collegamento è nella barra degli indirizzi.`);
+    say(it`Puoi copiare il collegamento dalla barra degli indirizzi.`);
   }
 }
 export function connect() {

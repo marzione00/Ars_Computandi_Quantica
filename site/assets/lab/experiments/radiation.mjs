@@ -53,8 +53,8 @@ export function mount(host) {
     const ratio = name => LAWS[name](set.wave, set.heat) / LAWS.planck(set.wave, set.heat);
     numbers.replaceChildren(
       figures([
-        [it`Massimo dell’emissione`, number(peak(set.heat), 2) + ' µm'],
-        [it`Energia nella luce visibile`, percent(share(...VISIBLE, set.heat), 1)],
+        [it`Lunghezza d’onda del massimo`, number(peak(set.heat), 2) + ' µm'],
+        [it`Frazione di energia nel visibile`, percent(share(...VISIBLE, set.heat), 1)],
         [it`Wien rispetto a Planck`, percent(ratio('wien'), 1), 'cool'],
         [it`Equipartizione rispetto a Planck`, number(ratio('classical'), 2)],
       ]),
@@ -82,7 +82,7 @@ export function mount(host) {
     el(
       'p',
       {},
-      it`Le tre curve confrontano lo spettro di emissione del corpo nero previsto dalla legge di Planck con quelli ricavati dalla legge di Wien e dal principio classico di equipartizione. Al variare della temperatura la scala verticale si adatta in modo da mantenere il massimo della curva di Planck alla stessa altezza.`,
+      it`Le tre curve rappresentano lo spettro di emissione del corpo nero secondo la legge di Planck, la legge di Wien e il principio classico di equipartizione. Quando varia la temperatura, il grafico adegua la scala verticale per mantenere alla stessa altezza il massimo della curva di Planck.`,
     ),
     svg(
       'svg',
@@ -124,7 +124,7 @@ export function mount(host) {
     el(
       'p',
       { class: 'aside' },
-      it`La banda chiara indica la luce visibile. La curva dell’equipartizione cresce senza limite verso le lunghezze d’onda minori ed esce dal diagramma; alle maggiori si avvicina a quella di Planck, dalla quale invece la legge di Wien si allontana.`,
+      it`La fascia chiara delimita lo spettro visibile. Alle piccole lunghezze d’onda la previsione classica cresce senza limite e supera la scala del grafico. Alle grandi lunghezze d’onda la curva classica si avvicina a quella di Planck, mentre la curva di Wien se ne discosta.`,
     ),
   );
   draw();

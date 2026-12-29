@@ -1,8 +1,12 @@
-# Lay e la parte di Algebra
+# Il manuale di Lay nelle lezioni di Algebra
 
-D. C. Lay, S. R. Lay, J. J. McDonald, *Linear Algebra and Its Applications*, quinta edizione, Pearson, 2016. Le pagine sono quelle stampate. Il libro serve a controllare definizioni, dimostrazioni e ordine degli argomenti; testo, esempi, esercizi e figure delle lezioni sono originali, e il file non entra nella repository.
+D. C. Lay, S. R. Lay, J. J. McDonald, *Linear Algebra and Its Applications*, quinta edizione, Pearson, 2016.
 
-## Dalle lezioni al libro
+I riferimenti seguono la numerazione dell’edizione a stampa. Il manuale è stato utilizzato per verificare le definizioni, le dimostrazioni e la successione degli argomenti. I testi delle lezioni, gli esempi, gli esercizi e le figure sono originali. Il file del manuale è escluso dal repository.
+
+## Corrispondenza fra lezioni e paragrafi del manuale
+
+Le ultime due colonne distinguono i concetti per i quali si è consultato il manuale dalle integrazioni necessarie alla trattazione quantistica. Per esempio, in A.9 la decomposizione di Schmidt si ricava dalla decomposizione in valori singolari dopo aver introdotto il prodotto tensoriale.
 
 | Lezione | Paragrafi | Pagine | Concetti utilizzati | Argomenti integrativi |
 |---|---|---|---|---|
@@ -19,7 +23,7 @@ D. C. Lay, S. R. Lay, J. J. McDonald, *Linear Algebra and Its Applications*, qui
 | A11 Gruppi e aritmetica modulare | nessuno | | | intero argomento |
 | A12 Algebra lineare sui bit | 1.1, 1.2, 1.5; 4.2, 4.6 | 2–24, 43–50; 200–210, 232–241 | eliminazione, nucleo e rango, da ripetere con l’aritmetica modulo 2 | campo binario, codici |
 
-## Paragrafi utili fuori da Algebra
+## Riferimenti per le altre parti del volume
 
 | Paragrafo | Pagine | Dove |
 |---|---|---|
@@ -28,6 +32,6 @@ D. C. Lay, S. R. Lay, J. J. McDonald, *Linear Algebra and Its Applications*, qui
 | 4.9 Catene di Markov | 255–264 | modulo 0, macchine probabilistiche |
 | 5.8 Metodo delle potenze | 321–328 | modulo 5, confronto con la stima della fase |
 
-## Paragrafi senza impiego previsto
+## Limiti della consultazione
 
-1.6, 1.10, 2.6, 2.7, 6.5, 6.6 e il capitolo 8. I capitoli 9 e 10, l’ultimo dei quali tratta le catene di Markov, sono distribuiti soltanto in rete e mancano dal file.
+Il piano delle lezioni lascia fuori i paragrafi 1.6, 1.10, 2.6, 2.7, 6.5 e 6.6 e il capitolo 8. I capitoli 9 e 10, distribuiti soltanto in rete, sono assenti dalla copia consultata. Il richiamo alle catene di Markov nel modulo 0 si riferisce al paragrafo 4.9, presente nel volume. Il capitolo 10 è dedicato allo stesso argomento.

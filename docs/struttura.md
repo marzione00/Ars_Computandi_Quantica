@@ -1,107 +1,109 @@
 # Struttura del progetto
 
-```
-README.md               presentazione
-LICENSE, LICENSES/      testi delle licenze; REUSE.toml dice quale vale per ogni file
-CITATION.cff            dati per la citazione
-.github/                controlli automatici, pubblicazione, segnalazioni di sicurezza
-site/                   il sito: tutto ciò che viene pubblicato, e soltanto questo
-docs/                   documentazione
-tests/                  prove automatiche
-tools/                  comandi per controllare e aggiornare
-package.json, *.toml    strumenti di chi modifica il codice: il sito non ne dipende
-```
+Il sito è costituito dai file statici di `site/`. Una volta aggiornati gli indici e le impronte delle risorse, la cartella può essere pubblicata direttamente su un server HTTP. Il browser riceve i moduli JavaScript con gli stessi nomi e commenti che hanno nel repository. L’organizzazione riprende quella di [Ars Programmandi](https://github.com/marzione00/Ars_Programmandi).
 
-`site/` è una cartella di file statici: si può copiare su qualunque server senza costruire niente. Il codice che si legge nella repository è quello che arriva al browser, con gli stessi nomi e gli stessi commenti. L’impianto è quello di [Ars Programmandi](https://github.com/marzione00/Ars_Programmandi).
+| File o cartella | Funzione |
+|---|---|
+| `README.md` | Presentazione del volume e del laboratorio |
+| `LICENSE`, `LICENSES/`, `REUSE.toml` | Testi delle licenze e associazione fra file e licenze |
+| `CITATION.cff` | Dati bibliografici per la citazione |
+| `.github/` | Configurazione delle verifiche e della pubblicazione, istruzioni per le segnalazioni di sicurezza |
+| `site/` | File distribuiti da GitHub Pages |
+| `docs/` | Documentazione del progetto |
+| `tests/` | Prove automatiche |
+| `tools/` | Generazione degli indici, aggiornamento e verifica dei file |
+| `package.json`, `package-lock.json` | Comandi di sviluppo, dipendenze JavaScript e relative versioni |
 
-Come si modifica il progetto è spiegato in [Sviluppo](sviluppo.md).
+La [guida allo sviluppo](sviluppo.md) descrive i comandi da eseguire dopo una modifica.
 
 ## Il sito
 
-```
-site/*.html             le pagine: scelta del modulo (index), laboratorio (lab), glossario, bibliografia, licenza e crediti
-site/en/                le stesse pagine in inglese, scritte da uno strumento
-site/content/it/, en/   lessons/, una cartella per modulo; examples/, un file per modulo; la guida e il glossario
-site/assets/            il codice delle pagine
-site/sw.js              uso senza rete e impronte dei file conservati
-site/SHA256SUMS         impronte di tutti i file pubblicati
-```
+Le cinque pagine HTML nella cartella `site/` corrispondono alla pagina iniziale, al laboratorio, al glossario, alla bibliografia e ai crediti. Le pagine inglesi si trovano in `site/en/`. I testi delle lezioni, degli esempi, della guida e del glossario sono distribuiti fra `site/content/it/` e `site/content/en/`. In ciascuna lingua `lessons/` contiene una cartella per modulo ed `examples/` un file per modulo.
 
-Il codice è diviso in sei parti. Ognuna conosce soltanto quelle elencate dopo di lei, e una prova lo controlla (`tests/unit/modules.test.mjs`).
+Il file `site/SHA256SUMS` elenca le impronte delle risorse pubblicate. Il *service worker* `site/sw.js` gestisce la copia per la consultazione senza rete e contiene la tabella delle impronte da verificare prima di conservare i file.
 
-| Cartella di `site/assets/` | Contenuto | Può usare |
+Il codice di `site/assets/` è ripartito in sei gruppi. La terza colonna elenca le altre cartelle dalle quali ciascun gruppo può importare moduli. Una [prova automatica](../tests/unit/modules.test.mjs) controlla queste dipendenze.
+
+| Cartella | Responsabilità | Importazioni da altre cartelle |
 |---|---|---|
-| `lab/` | il laboratorio | `figures/`, `circuit/`, `common/` |
-| `glossary/` | glossario e indici | `figures/`, `circuit/`, `common/` |
-| `home/` | pagina di ingresso, stile delle pagine di solo testo | `figures/`, `circuit/`, `common/` |
-| `figures/` | le figure animate delle lezioni e del glossario | `common/` |
-| `circuit/` | linguaggio, simulatore, disegno del circuito | `common/` |
-| `common/` | ciò che serve a tutte le pagine | nient’altro |
+| `lab/` | Laboratorio e lezioni | `figures/`, `circuit/`, `common/` |
+| `glossary/` | Glossario e indici | `figures/`, `circuit/`, `common/` |
+| `home/` | Pagina iniziale e stile delle pagine di testo | `figures/`, `circuit/`, `common/` |
+| `figures/` | Figure animate delle lezioni e del glossario | `common/` |
+| `circuit/` | Compilatore, simulatore e rappresentazione del circuito | `common/` |
+| `common/` | Funzioni condivise dalle pagine | Nessuna |
 
 ### `common/`
 
-Lingue (`i18n.mjs`, `texts-en.mjs`), elementi della pagina (`dom.mjs`), numeri scritti nella lingua della pagina (`numbers.mjs`), testi delle lezioni (`markdown.mjs`, `math.mjs`), uso senza rete (`offline.mjs`), regola sui testi pericolosi (`guard.js`), regola sulle pagine che possono mostrare il laboratorio (`portal.mjs`), colori e caratteri (`theme.css`, `fonts.css`).
+I moduli `i18n.mjs` e `texts-en.mjs` gestiscono la lingua dell’interfaccia, mentre `numbers.mjs` adegua la rappresentazione dei numeri alle convenzioni della lingua scelta. La costruzione della pagina si avvale di `dom.mjs` per gli elementi, di `markdown.mjs` per i testi e di `math.mjs` per le formule. I fogli `theme.css` e `fonts.css` definiscono i colori e i caratteri.
+
+Il modulo `offline.mjs` registra il *service worker* e segnala lo stato della copia locale. Il file `guard.js` configura la politica Trusted Types nei browser che la supportano. Il modulo `portal.mjs` verifica in quali pagine sia ammessa l’apertura del laboratorio in una cornice.
 
 ### `circuit/`
 
-| File | Contenuto |
+| File | Funzione |
 |---|---|
-| `lexer.mjs` | dal testo alle parole; le stesse parole danno i colori all’editor |
-| `compile.mjs` | dalle parole all’elenco delle operazioni, con cicli, porte definite e modificatori già svolti |
-| `gates.mjs` | le porte: matrice, controlli, disegno, frase che le descrive |
-| `state.mjs` | lo stato: 2ⁿ ampiezze complesse, applicazione di una porta, proiezione |
-| `run.mjs` | risultati esatti, campione di misure, esecuzione registrata passo per passo |
-| `parts.mjs` | stato di una parte dei qubit, vettore di Bloch, entropia |
-| `drawing.mjs` | il disegno del circuito |
+| `lexer.mjs` | Analisi lessicale del programma e riconoscimento degli elementi da evidenziare nell’editor |
+| `compile.mjs` | Analisi sintattica ed espansione di cicli, porte definite nel programma e modificatori |
+| `gates.mjs` | Definizione delle porte, delle matrici, dei controlli, delle etichette e delle descrizioni |
+| `state.mjs` | Rappresentazione dello stato di n qubit con 2ⁿ ampiezze complesse, applicazione delle porte e proiezioni |
+| `run.mjs` | Calcolo delle probabilità, campionamento e registrazione di un’esecuzione |
+| `parts.mjs` | Calcolo degli stati ridotti, del vettore di Bloch e dell’entropia |
+| `drawing.mjs` | Disegno del circuito e descrizione testuale delle operazioni |
 
 ### `figures/`
 
-| Cartella o file | Contenuto |
+| Cartella o file | Funzione |
 |---|---|
-| `engine/space.mjs` | la proiezione isometrica, i cammini, i movimenti; nessun legame con la pagina |
-| `engine/scene.mjs` | la scena: solidi, linee, testi, targhette, cubi che trasportano un valore |
-| `engine/player.mjs` | la cornice: frase del momento, comandi, movimento |
-| `index.mjs` | i nomi con cui le lezioni richiamano le figure, ciascuna caricata quando serve |
-| `foundations/`, `phenomena/`, `mathematics/`, `circuits/`, `hidden/` | le figure dei moduli da 0 a 4, una per file |
-| `periods/`, `search/`, `protocols/`, `lattices/` | le figure dei moduli da 5 a 8 |
-| `transition/` | le figure della parte storica, raccolte per lezione |
-| `algebra/`, `mechanics/` | le figure delle parti Algebra e Meccanica, raccolte per argomento |
-| `concepts/` | le figure che compaiono soltanto nel glossario, raccolte per argomento |
+| `engine/space.mjs` | Calcolo delle proiezioni, delle traiettorie e dei movimenti |
+| `engine/scene.mjs` | Composizione della scena con solidi, linee, testi ed etichette |
+| `engine/player.mjs` | Comandi di riproduzione, animazione e testo di ciascun fotogramma |
+| `index.mjs` | Associazione fra i nomi usati nelle lezioni e le figure caricate al momento dell’apertura |
+| `foundations/`, `phenomena/`, `mathematics/`, `circuits/`, `hidden/` | Figure dei moduli da 0 a 4 |
+| `periods/`, `search/`, `protocols/`, `lattices/` | Figure dei moduli da 5 a 8 |
+| `transition/` | Figure della parte storica, raggruppate per lezione |
+| `algebra/`, `mechanics/` | Figure di Algebra e Meccanica, raggruppate per argomento |
+| `concepts/` | Figure proprie del glossario, raggruppate per argomento |
 
 ### `glossary/`
 
-| File | Contenuto |
-|---|---|
-| `read.mjs` | dal testo del glossario alle voci; ordine alfabetico, ricerca senza accenti |
-| `entry.mjs` | una voce: definizione, rinvii, figura o circuito, preparati quando chi legge si avvicina |
-| `glossary.mjs` | la pagina: tre elenchi, ricerca, moduli, lettere, indirizzi |
+Il modulo `read.mjs` ricava le voci dal testo del glossario e gestisce l’ordinamento alfabetico e la ricerca indipendente dagli accenti. Il modulo `entry.mjs` compone ciascuna voce con la definizione e i rinvii, caricando la figura o il circuito quando la voce si avvicina alla parte visibile della pagina. Il modulo `glossary.mjs` coordina il glossario, l’indice analitico e l’indice dei nomi, applica i filtri e aggiorna l’indirizzo.
 
 ### `lab/`
 
-```
-page/          la pagina: main.mjs collega editor, esecuzione, passi, schede, condivisione, guida
-lessons/       lettura delle lezioni, percorso, raccolta di esempi, commenti riga per riga, verifica degli esercizi
-views/         una vista per file: risultati, ampiezze, interferenza, sfere, matrice, legami
-experiments/   un esperimento per file, caricato quando si apre
-modules.mjs    i nove moduli e le tre parti introduttive, con le sezioni del menu: identificatori, nomi, simboli, slide
-```
+| Cartella o file | Funzione |
+|---|---|
+| `page/` | Avvio del laboratorio con `main.mjs`, editor, esecuzione dei programmi, selezione delle schede, condivisione e guida |
+| `lessons/` | Lettura delle lezioni, percorso, esempi, commenti alle istruzioni e correzione degli esercizi |
+| `views/` | Scheda dei risultati e cinque viste del singolo passo |
+| `experiments/` | Esperimenti interattivi, caricati all’apertura |
+| `modules.mjs` | Identificatori, titoli, simboli e riferimenti alle slide dei nove moduli e delle tre parti introduttive |
 
 ## Esecuzione di un programma
 
-1. `lab/page/run.mjs` passa il testo a `compile()`, che restituisce qubit, bit e operazioni oppure un errore con la riga e un suggerimento.
-2. `drawCircuit()` disegna le operazioni; premendone una si salta a quel punto.
-3. `outcomes()` calcola la probabilità esatta di ogni risultato. Una misura a metà programma divide il calcolo in due casi, ciascuno con il proprio stato.
-4. `record()` prepara una sola esecuzione, con lo stato prima e dopo ogni operazione. Quando i vettori richiederebbero più di 16 MiB, il motore conserva stati a intervalli regolari e ricostruisce il tratto richiesto con gli esiti e le decisioni già registrati. Le viste leggono gli stessi dati.
-5. `lab/page/story.mjs` scrive la frase del passo, confrontando i due stati.
+Il modulo `lab/page/run.mjs` passa il testo dell’editor a `compile()`. Se il programma contiene un errore, il compilatore indica la riga e, quando disponibile, suggerisce una correzione. Altrimenti restituisce i registri e le operazioni. A partire da questi dati il laboratorio prepara due descrizioni complementari dell’esecuzione.
+
+- **Singolo passo.** La funzione `record()` segue una sola sequenza di esiti. Quando conservare tutti i vettori di stato richiederebbe più di circa 16 MiB, il simulatore salva gli stati a intervalli regolari e ricostruisce i passi intermedi usando gli esiti e le decisioni già registrati. Le cinque viste e il commento di `lab/page/story.mjs` si riferiscono agli stessi stati prima e dopo l’operazione.
+- **Distribuzione dei risultati.** La funzione `outcomes()` calcola le probabilità degli esiti. Se una misura intermedia ammette due esiti, il calcolo prosegue su due rami, ciascuno con il proprio stato e la propria probabilità. La scheda **Risultati** confronta la distribuzione calcolata con le frequenze di un campione simulato.
+
+La funzione `drawCircuit()` rappresenta le operazioni del programma. Selezionando una porta nel circuito si raggiunge il passo corrispondente della sequenza registrata.
 
 ## Le due lingue
 
-La struttura di una pagina e il codice esistono una volta sola; in inglese cambiano i testi.
+Le edizioni italiana e inglese condividono il codice. Il trattamento delle traduzioni dipende dal tipo di risorsa.
 
 | Risorsa | Italiano | Inglese |
 |---|---|---|
-| Pagine | `site/*.html` | `site/en/*.html`, scritte da `tools/english_pages.mjs` con le traduzioni di `tools/english_pages.json` |
-| Testi del codice | nel codice, segnati con `` it`…` `` | `site/assets/common/texts-en.mjs` |
-| Lezioni, esempi, guida, glossario | `site/content/it/` | `site/content/en/`, con gli stessi nomi di file |
+| Pagine | `site/*.html` | `site/en/*.html`, generate da `tools/english_pages.mjs` con le traduzioni di `tools/english_pages.json` |
+| Testi dell’interfaccia | Modelli contrassegnati da `` it`…` `` nel codice | `site/assets/common/texts-en.mjs` |
+| Lezioni, esempi, guida e glossario | `site/content/it/` | `site/content/en/`, con gli stessi nomi di file |
 
-La scelta della lingua porta alla pagina corrispondente, con la stessa lezione. I parametri degli indirizzi si leggono in entrambe le lingue: `modulo` o `module`, `lezione` o `lesson`, `sezione` o `section`, `esperimento` o `experiment`.
+Il selettore della lingua apre la pagina corrispondente e conserva la lezione scelta. Il laboratorio accetta in entrambe le lingue i parametri dell’indirizzo.
+
+| Destinazione | Italiano | Inglese |
+|---|---|---|
+| Modulo | `modulo` | `module` |
+| Lezione | `lezione` | `lesson` |
+| Paragrafo | `paragrafo` | `part` |
+| Sezione | `sezione` | `section` |
+| Esperimento | `esperimento` | `experiment` |

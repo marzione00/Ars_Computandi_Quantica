@@ -57,7 +57,7 @@ export function amplitudes({ before, after }) {
     el(
       'p',
       { class: 'aside' },
-      it`Il raggio rappresenta il modulo dell’ampiezza, la freccia e il colore la fase, misurata in senso antiorario a partire da destra. La percentuale è il quadrato del modulo.`,
+      it`Il raggio del disco rappresenta il modulo dell’ampiezza. La freccia e il colore ne indicano la fase, misurata in senso antiorario a partire dalla semiretta orizzontale diretta verso destra. La percentuale esprime la probabilità, pari al quadrato del modulo.`,
     ),
   );
   const update = share => {

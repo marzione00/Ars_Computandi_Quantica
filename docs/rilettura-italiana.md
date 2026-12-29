@@ -46,8 +46,8 @@ Le sigle O, A e M indicano rispettivamente le sezioni [Origini](../site/content/
 | 26 | Guida, pagina iniziale, laboratorio, glossario, bibliografia e crediti | Presentazioni, indice, metadati, testi alternativi e 77 note bibliografiche | Parziale |
 | 27 | Figure nelle cartelle `foundations`, `transition`, `algebra` e `concepts` | Lettura consecutiva dei fotogrammi e confronto con le didascalie | Parziale |
 | 28 | Tutte le altre cartelle di `site/assets/figures`, compresa `mechanics` | Variazioni fra fotogrammi, descrizioni accessibili, legende e unità | Parziale |
-| 29 | Testi dinamici del sito e del laboratorio, compresi i 19 esperimenti | Lessico delle azioni, parametri inseriti nelle frasi, messaggi di esito, errore e aiuto | Da fare |
-| 30 | README, documentazione in `docs` e altre istruzioni italiane del repository | Corrispondenza con i nomi dell’interfaccia, chiarezza delle istruzioni e integrità delle citazioni | Da fare |
+| 29 | Testi dinamici del sito e del laboratorio, compresi i 19 esperimenti | Lessico delle azioni, parametri inseriti nelle frasi, messaggi di esito, errore e aiuto | Parziale |
+| 30 | README, documentazione in `docs` e altre istruzioni italiane del repository | Corrispondenza con i nomi dell’interfaccia, chiarezza delle istruzioni e integrità delle citazioni | Parziale |
 | 31 | Rilettura trasversale e collaudo | Raccordi fra tutte le lezioni, indice dei titoli, terminologia comune e riscontro sul sito | Da fare |
 
 ## Verifica e registro
@@ -461,4 +461,41 @@ Il confronto con la tappa 27 ha rilevato modifiche in ciascuna lingua ai testi d
 
 In Chromium si sono percorsi nei due sensi i 239 fotogrammi per lingua a 320, 360, 390 e 1366 pixel di larghezza. Si sono aperti lo svolgimento di M.9 e le quattro voci di glossario relative alle tre didascalie e all’effetto Zenone. Una nuova prova controlla i valori mostrati nella figura e nello svolgimento nelle due lingue. Sono state superate 145 prove unitarie e le verifiche di stile, integrità e consultazione senza rete.
 
-La tappa 29 riguarda i testi dinamici del sito e del laboratorio, compresi i 19 esperimenti. Si confronteranno le istruzioni con le azioni disponibili e si leggeranno i messaggi di esito, errore e aiuto dopo l’inserimento dei valori scelti nel laboratorio.
+### Tappa 29 · Messaggi del laboratorio e istruzioni degli esperimenti
+
+La rilettura ha riguardato i messaggi del compilatore e del correttore, i commenti dei singoli passi, le spiegazioni delle sei schede dei risultati e i testi di 14 esperimenti su 19. La tappa rimane parziale. Conservano la formulazione precedente gli esperimenti `congruenze`, `disturbo`, `bb84`, `reticolo` ed `equazioni`.
+
+- Se il corpo di una porta usa il nome di un qubit esterno, il [compilatore](../site/assets/circuit/compile.mjs) invita a controllare i parametri della porta. Il suggerimento di dichiarare un registro compare solo dove la dichiarazione può risolvere l’errore. Anche il correttore degli esercizi riporta il suggerimento insieme al numero di riga.
+- Nel [programma iniziale](../site/assets/lab/page/main.mjs) il commento della CNOT individua la componente sulla quale cambia il bersaglio. Le cinque istruzioni restano invariate nelle due lingue. Nella [descrizione del passo](../site/assets/lab/page/story.mjs) si distingue una fase globale, irrilevante per qualunque misura, da una variazione delle fasi relative che lascia invariate le probabilità nella base di calcolo.
+- Nell’esperimento sugli [autovettori](../site/assets/lab/experiments/eigenvectors.mjs), se la matrice annulla il vettore unitario scelto, l’autovalore è zero e l’angolo con l’immagine non è definito. Quando la matrice è un multiplo dell’identità, ogni vettore non nullo è un autovettore.
+- Per i [pendoli](../site/assets/lab/experiments/pendulums.mjs) l’indicatore identifica il primo istante campionato in cui la distanza supera 1. La distanza può scendere di nuovo sotto la soglia. Per lo [spin alla risonanza](../site/assets/lab/experiments/resonance.mjs) si è controllato nelle due lingue che la probabilità di trovare il sistema nel livello 1 sia del 100% dopo un impulso di durata π/Ω e dello 0% dopo un impulso di durata 2π/Ω.
+- Nella [ricostruzione dell’immagine](../site/assets/lab/experiments/ranks.mjs) la percentuale esprime la frazione della somma dei quadrati dei valori singolari conservata nell’approssimazione. Per una matrice di 32 righe e 32 colonne la rappresentazione richiede meno di 1024 numeri se si conservano meno di 16 termini.
+
+Il confronto con la versione 1.9.14 ha individuato 186 nuove voci nel dizionario inglese. Tutte le 1590 voci hanno una traduzione. In Chromium si sono aperti i 14 esperimenti in italiano e in inglese a 320, 360, 390 e 1366 pixel di larghezza. A 1366 pixel si sono provati anche i pulsanti e gli estremi dei cursori. Le nuove prove riguardano il numero di qubit e di operazioni, gli errori del programma, le fasi e il caso della matrice nulla. Si sono verificati i passi nelle cinque viste, la scelta dell’esito di misura, i due campioni della guida e la consultazione senza rete. Sono state superate 147 prove unitarie e le verifiche di stile e integrità.
+
+### Tappa 30 · Documentazione del progetto
+
+#### Prima parte · Consultazione, linguaggio e sviluppo
+
+Si sono riletti il [README](../README.md), la [nota sui dati](privacy.md), la [guida al linguaggio](laboratorio/linguaggio.md), la [struttura del progetto](struttura.md), la [guida allo sviluppo](sviluppo.md), la [procedura di pubblicazione](pubblicazione.md) e il [protocollo di collaudo manuale](collaudo/protocollo.md).
+
+- Il README distingue la distribuzione degli esiti, calcolata con **Esegui**, dalla singola sequenza che si segue con **Passo**. La nota sui dati spiega quale parte dell’indirizzo contiene il programma quando si usa **Copia collegamento**.
+- Nella guida al linguaggio si sono separati i parametri della porta U da quelli delle porte a un solo angolo. L’esempio con gli indici distingue l’intervallo da 0 a 2 dall’insieme dei soli estremi. La divisione nel simulatore avviene in virgola mobile anche quando gli operandi sono interi.
+- Il confronto fra la guida e il compilatore ha mostrato che il messaggio per una dichiarazione incompleta ometteva il tipo `uint`. In entrambe le lingue l’elenco deriva ora dall’insieme dei tipi accettati. Una prova compila una dichiarazione per ciascun tipo e controlla il messaggio restituito se il tipo manca.
+- La guida allo sviluppo precisa che la scelta di singole prove in Chromium lascia attivi i controlli unitari e d’integrità. Le istruzioni per la pubblicazione distinguono i cinque file aggiornati da `tools/version.mjs` dai due campi della versione da allineare in `package-lock.json`. Si è verificata la procedura su una copia temporanea, fino alla generazione dei crediti inglesi e al controllo delle impronte.
+
+Nei sette documenti si sono verificati 36 collegamenti interni, comprese le ancore, e i nomi dei comandi citati. La tabella dei dodici moduli e parti introduttive è rimasta invariata. Si sono confrontati i 28 nomi delle porte e dei loro sinonimi con il simulatore e si sono provate le forme della guida per registri, cicli, modificatori e misure. Sono state superate 148 prove unitarie, le verifiche di stile e integrità, il controllo dei messaggi in italiano e inglese e le prove senza rete.
+
+#### Seconda parte · Redazione delle lezioni, calcoli e fonti
+
+Con gli undici documenti di questa seconda parte la rilettura ha riguardato in tutto diciotto documenti. La tappa rimane parziale perché nella guida ai calcoli si è conservata la formulazione delle cinque voci già escluse dalla tappa 29, «Congruenze», «Sistemi disturbati», «BB84», «Reticolo» ed «Equazioni con errori».
+
+- La [guida di stile](stile.md) illustra il rapporto fra ipotesi e conclusione con un esempio in cui l’effetto della porta Z dipende dalla base di misura. Per la revisione dei titoli si considera la loro posizione nell’indice e per quella delle formule si rilegge l’intero periodo in cui compaiono.
+- Le [istruzioni di redazione](scrivere-le-lezioni.md) distinguono il criterio di equivalenza fra programmi dai vincoli imposti sul procedimento. Una [nuova prova](../tests/unit/lessons.test.mjs) confronta l’intestazione abbreviata con la lezione 3.3, verifica i risultati del circuito di Bell e legge la domanda su Laplace, il problema dell’oscillatore armonico e la voce «Qubit» con gli stessi strumenti del sito.
+- La [guida ai calcoli](laboratorio/calcoli.md) distingue la soglia numerica del simulatore da quella della vista **Ampiezze**. Nel controllo su otto qubit con 256 stati di base equiprobabili, la vista ha mostrato 128 stati e attribuito agli altri una probabilità complessiva del 50%. Nei due campioni di cento misure della guida si sono contate 47 e 51 occorrenze dell’esito 1.
+- Le note sui [manuali di Algebra e Meccanica](fonti/algebra-e-meccanica.md), sul [manuale di Lay](fonti/lay.md) e sulle [fonti storiche](fonti/storia.md) precisano per quali argomenti siano state consultate le opere e quali notizie abbiano ricevuto un riscontro puntuale. Il confronto con la versione precedente ha confermato che le 90 righe delle tabelle sono rimaste identiche. Si sono conservati i risultati delle verifiche documentarie già svolte.
+- La nota sui [componenti del sito](componenti-di-terzi.md) distingue gli adattamenti dai contributi originali. Nelle [protezioni del laboratorio](sicurezza/protezioni.md) e nel [modello delle minacce](sicurezza/minacce.md) si è precisato come il laboratorio apra un programma condiviso e quali attributi conservi nel comporre le formule. La [configurazione](sicurezza/configurazione.md) distingue le impostazioni accertate da quelle consigliate. La [politica di sicurezza](../.github/SECURITY.md) descrive le modalità di segnalazione e di verifica.
+
+In una copia temporanea del sito si sono aperti in Chromium i quattro esempi delle istruzioni di redazione a 1366, 390, 360 e 320 pixel di larghezza, ripetendo la prova senza rete alle ultime due larghezze. Si sono controllati gli esiti 00 e 11, entrambi con probabilità del 50%, la composizione delle formule e l’apertura della figura del qubit sul terzo fotogramma. Negli undici documenti sono stati verificati 49 collegamenti interni. La rigenerazione degli indici ha lasciato invariati i file del sito. Sono state superate 149 prove unitarie e le verifiche di stile e integrità.
+
+La tappa 31 riguarda i raccordi fra le lezioni, i titoli nell’indice e la coerenza dei termini anche a distanza di più moduli. Seguiranno il riscontro dell’inventario e il collaudo completo.

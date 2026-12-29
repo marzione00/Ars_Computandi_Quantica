@@ -37,7 +37,8 @@ class Reader {
   }
   /** Reads something that can contain another of its kind. */
   inside(read) {
-    if (++this.depth > MAX_DEPTH) this.fail(it`Troppe parentesi o troppi blocchi uno dentro l’altro.`);
+    if (++this.depth > MAX_DEPTH)
+      this.fail(it`L’annidamento delle espressioni o dei blocchi supera il limite del laboratorio.`);
     const found = read();
     this.depth--;
     return found;
@@ -55,17 +56,20 @@ class Reader {
   }
   need(text) {
     if (this.take(text)) return;
-    const found = this.next.kind === 'end' ? it`la fine del programma` : `«${this.next.text}»`;
+    const message =
+      this.next.kind === 'end'
+        ? it`Il programma termina prima di «${text}».`
+        : it`Manca «${text}» prima di «${this.next.text}».`;
     // A missing semicolon belongs to the line before.
     const line = text === ';' && this.at ? this.words[this.at - 1].line : this.next.line;
     throw new ProgramError(
-      it`Manca «${text}»: al suo posto c’è ${found}.`,
+      message,
       line,
-      text === ';' ? it`Ogni istruzione finisce con un punto e virgola.` : '',
+      text === ';' ? it`Il punto e virgola indica la fine dell’istruzione.` : '',
     );
   }
   name() {
-    if (this.next.kind !== 'name') this.fail(it`Qui serve un nome.`);
+    if (this.next.kind !== 'name') this.fail(it`Inserisci un nome.`);
     return this.words[this.at++].text;
   }
 }
@@ -110,7 +114,7 @@ function parse(text) {
       r.need(')');
       return inner;
     }
-    if (kind !== 'name') r.fail(it`Qui serve un numero o un nome.`);
+    if (kind !== 'name') r.fail(it`L’espressione richiede un numero o un nome.`);
     r.at++;
     if (r.take('(')) {
       const values = r.inside(() => list(expression, ')'));
@@ -213,7 +217,8 @@ function parse(text) {
     }
     if (word === 'const' || TYPES.has(word)) {
       r.take('const');
-      if (!TYPES.has(r.next.text)) r.fail(it`Dopo const serve un tipo: int, float o angle.`);
+      if (!TYPES.has(r.next.text))
+        r.fail(it`Dopo const specifica uno dei tipi ammessi (${[...TYPES].join(', ')}).`);
       r.at++;
       if (r.take('[')) {
         expression();
@@ -318,14 +323,14 @@ class Compiler {
     if ('not' in node) throw this.wrong(node, it`Il segno ! si usa soltanto nelle condizioni.`);
     if (node.call) {
       const run = FUNCTIONS[node.call];
-      if (!run) throw this.wrong(node, it`La funzione ${node.call} non esiste.`);
+      if (!run) throw this.wrong(node, it`Il laboratorio non riconosce la funzione ${node.call}.`);
       return run(...node.values.map(one => this.value(one, scope)));
     }
     if (node.name) {
       if (scope.has(node.name)) return scope.get(node.name);
       if (node.name === 'pi' || node.name === 'π') return Math.PI;
       if (node.name === 'tau') return 2 * Math.PI;
-      throw this.wrong(node, it`Il nome ${node.name} non ha un valore.`);
+      throw this.wrong(node, it`A ${node.name} non è stato assegnato alcun valore.`);
     }
     const a = this.value(node.left, scope);
     const b = this.value(node.right, scope);
@@ -348,14 +353,14 @@ class Compiler {
   whole(node, scope) {
     const value = this.value(node, scope);
     if (!Number.isInteger(value))
-      throw new ProgramError(it`Qui serve un numero intero: ${value} non lo è.`, this.line);
+      throw new ProgramError(it`Il valore ${value} non è un numero intero.`, this.line);
     return value;
   }
   range({ set, from, to, step }, scope) {
     if (set) return set.map(one => this.whole(one, scope));
     const [first, last] = [this.whole(from, scope), this.whole(to, scope)];
     const by = step ? this.whole(step, scope) : 1;
-    if (!by) throw new ProgramError(it`Il passo non può essere zero.`, this.line);
+    if (!by) throw new ProgramError(it`Il passo dell’intervallo deve essere diverso da zero.`, this.line);
     const out = [];
     for (let i = first; by > 0 ? i <= last : i >= last; i += by) {
       out.push(i);
@@ -365,21 +370,25 @@ class Compiler {
   }
   tooLong() {
     return new ProgramError(
-      it`Il programma supera ${MAX_OPS} operazioni.`,
+      it`Il programma supera il limite di ${MAX_OPS} operazioni.`,
       this.line,
-      it`Riduci le ripetizioni dei cicli.`,
+      it`Riduci il numero di iterazioni dei cicli.`,
     );
   }
   declare({ name, kind, size, line }, scope) {
-    if (this.byName.has(name) || GATES[name]) throw new ProgramError(it`Il nome ${name} è già usato.`, line);
+    if (this.byName.has(name) || GATES[name]) throw new ProgramError(it`Il nome ${name} è già in uso.`, line);
     const count = size ? this.whole(size, scope) : 1;
-    if (count < 1) throw new ProgramError(it`Un registro contiene almeno un elemento.`, line);
+    if (count < 1) throw new ProgramError(it`Un registro deve contenere almeno un elemento.`, line);
     const start = this.registers.filter(one => one.kind === kind).reduce((sum, one) => sum + one.size, 0);
     if (start + count > (kind === 'qubit' ? MAX_QUBITS : 32))
       throw new ProgramError(
-        kind === 'qubit' ? it`Il laboratorio simula al massimo ${MAX_QUBITS} qubit.` : it`Al massimo 32 bit.`,
+        kind === 'qubit'
+          ? it`Il laboratorio simula al massimo ${MAX_QUBITS} qubit.`
+          : it`Il laboratorio ammette al massimo 32 bit classici.`,
         line,
-        kind === 'qubit' ? it`Ogni qubit in più raddoppia il numero delle ampiezze da conservare.` : '',
+        kind === 'qubit'
+          ? it`Per ogni qubit aggiunto raddoppia il numero di ampiezze da conservare in memoria.`
+          : '',
       );
     const register = { name, kind, size: count, start, alone: !size };
     this.registers.push(register);
@@ -390,21 +399,29 @@ class Compiler {
     const { name, line } = operand;
     if (wires?.has(name)) {
       if (operand.index || operand.from || operand.set)
-        throw new ProgramError(it`${name} è un solo qubit: non ha indici.`, line);
+        throw new ProgramError(it`Il parametro ${name} indica un singolo qubit e si usa senza indice.`, line);
       return [wires.get(name)];
     }
     const register = this.byName.get(name);
-    if (!register || wires)
+    if (wires)
+      throw new ProgramError(
+        it`Il qubit ${name} non figura fra i parametri della porta.`,
+        line,
+        it`Nel corpo della porta usa i nomi dei qubit indicati dopo gate.`,
+      );
+    if (!register)
       throw new ProgramError(
         it`Il nome ${name} non è stato dichiarato.`,
         line,
-        kind === 'qubit' ? it`Per crearlo: qubit ${name};` : it`Per crearlo: bit ${name};`,
+        kind === 'qubit'
+          ? it`Puoi dichiarare un singolo qubit con l’istruzione qubit ${name};`
+          : it`Puoi dichiarare un singolo bit con l’istruzione bit ${name};`,
       );
     if (register.kind !== kind)
       throw new ProgramError(
         kind === 'qubit'
-          ? it`${name} contiene bit classici: qui serve un qubit.`
-          : it`${name} contiene qubit: qui serve un bit.`,
+          ? it`${name} contiene bit classici, mentre l’operazione richiede un qubit.`
+          : it`${name} contiene qubit, mentre l’operazione richiede un bit classico.`,
         line,
       );
     let indices;
@@ -414,7 +431,7 @@ class Compiler {
     return indices.map(i => {
       if (i < 0 || i >= register.size)
         throw new ProgramError(
-          it`${name}[${i}] non esiste.`,
+          it`L’indice in ${name}[${i}] è fuori dai limiti del registro.`,
           line,
           it`Gli indici di ${name} vanno da 0 a ${register.size - 1}.`,
         );
@@ -457,7 +474,7 @@ class Compiler {
       const wires = lists.map(one => one[one.length === 1 ? 0 : i]);
       if (new Set(wires).size !== wires.length)
         throw new ProgramError(
-          it`La stessa porta usa due volte lo stesso qubit.`,
+          it`Lo stesso qubit compare più volte fra gli argomenti della porta.`,
           node.line,
           it`Controllo e bersaglio devono essere qubit diversi.`,
         );
@@ -470,23 +487,30 @@ class Compiler {
     const defined = this.definitions.get(name);
     if (!defined && !GATES[name])
       throw new ProgramError(
-        it`La porta ${name} non esiste.`,
+        it`La porta ${name} non è definita.`,
         line,
-        it`L’elenco delle porte è nella Guida. Una porta nuova si definisce con gate.`,
+        it`Consulta l’elenco delle porte nella Guida oppure definisci la porta con gate.`,
       );
     const wantedWires = defined ? defined.wires.length : arity(GATES[name]);
     const wantedParams = defined ? defined.params.length : (GATES[name].params ?? 0);
     if (wires.length !== wantedWires)
       throw new ProgramError(
-        it`${name}: numero di qubit richiesto ${wantedWires}, scritto ${wires.length}.`,
+        wantedWires === 1
+          ? it`La porta ${name} richiede un solo qubit e ne riceve ${wires.length}.`
+          : it`La porta ${name} richiede ${wantedWires} qubit e ne riceve ${wires.length}.`,
         line,
       );
     if (params.length !== wantedParams)
       throw new ProgramError(
-        it`${name}: numero di angoli richiesto ${wantedParams}, scritto ${params.length}.`,
+        wantedParams === 0
+          ? it`La porta ${name} non ammette parametri angolari.`
+          : wantedParams === 1
+            ? it`La porta ${name} richiede un angolo e ne riceve ${params.length}.`
+            : it`La porta ${name} richiede ${wantedParams} angoli e ne riceve ${params.length}.`,
         line,
       );
-    if (!params.every(Number.isFinite)) throw new ProgramError(it`Un angolo non è un numero finito.`, line);
+    if (!params.every(Number.isFinite))
+      throw new ProgramError(it`Almeno uno degli angoli ha un valore non finito.`, line);
     if (defined) return this.expand(defined, params, outer, wires, inverse, context, line);
     const gate = GATES[name];
     const own = wires.slice(0, gate.controls ?? 0).map(wire => ({ wire, on: true }));
@@ -510,7 +534,11 @@ class Compiler {
     );
   }
   expand(defined, params, outer, wires, inverse, context, line) {
-    if ((context.depth ?? 0) > 12) throw new ProgramError(it`Una porta richiama sé stessa.`, line);
+    if ((context.depth ?? 0) > 12)
+      throw new ProgramError(
+        it`Le chiamate fra le porte definite nel programma superano il limite di annidamento.`,
+        line,
+      );
     const scope = new Map([...this.constants, ...defined.params.map((name, i) => [name, params[i]])]);
     const inner = {
       ...context,
@@ -544,7 +572,7 @@ class Compiler {
     const side = compared ? node.left : node;
     if (!side.name || !this.byName.has(side.name) || (node.sign && !compared))
       throw new ProgramError(
-        it`Una condizione confronta un bit o un registro classico con un numero: if (c == 1).`,
+        it`La condizione deve riferirsi a un bit o a un registro classico, come in if (c == 1).`,
         node.line ?? this.line,
       );
     const bits = this.places(side.index ? side : { name: side.name, line: side.line }, 'bit', scope);
@@ -554,7 +582,10 @@ class Compiler {
     for (const node of body) {
       this.line = context.line ?? node.line;
       if (context.wires && !['gate', 'barrier', 'for'].includes(node.do))
-        throw new ProgramError(it`Dentro gate possono stare soltanto altre porte.`, node.line);
+        throw new ProgramError(
+          it`Nella definizione di una porta sono ammessi soltanto richiami ad altre porte, barriere e cicli for.`,
+          node.line,
+        );
       const { line } = node;
       if (node.do === 'declare') {
         this.declare(node, scope);
@@ -571,7 +602,7 @@ class Compiler {
           this.run(node.body, new Map([...scope, [node.name, value]]), context);
       } else if (node.do === 'if') {
         if (context.condition)
-          throw new ProgramError(it`Una condizione dentro un’altra non è prevista.`, line);
+          throw new ProgramError(it`Il laboratorio non ammette condizioni annidate.`, line);
         // Both arms share an id, fresh on each expansion of a loop.
         const condition = { ...this.test(node.test, scope), block: this.ops.length };
         this.run(node.yes, scope, { ...context, condition });
@@ -588,7 +619,10 @@ class Compiler {
     const wires = this.places(source, 'qubit', scope);
     const bits = to ? this.places(to, 'bit', scope) : wires.map(() => null);
     if (bits.length !== wires.length)
-      throw new ProgramError(it`La misura legge ${wires.length} qubit e scrive ${bits.length} bit.`, line);
+      throw new ProgramError(
+        it`Nella misura il numero di qubit (${wires.length}) deve coincidere con il numero di bit di destinazione (${bits.length}).`,
+        line,
+      );
     wires.forEach((wire, i) => this.add({ kind: 'measure', wire, bit: bits[i] }, { ...context, line }));
   }
 }
@@ -620,7 +654,7 @@ export function compile(text) {
     throw new ProgramError(
       it`Il programma non dichiara nessun qubit.`,
       1,
-      it`Comincia con una riga come: qubit[2] q;`,
+      it`Per dichiarare un registro di due qubit puoi scrivere qubit[2] q;`,
     );
   // Resolve named inverses after expanding all user-defined gates, including double inversions.
   for (const op of ops)

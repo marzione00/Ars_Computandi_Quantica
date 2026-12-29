@@ -57,9 +57,9 @@ export function outcomes(program) {
     work += branches.length * 2 ** n;
     if (work > MAX_WORK || branches.length * 2 ** n > 2 ** 21)
       throw new ProgramError(
-        it`Le misure intermedie dividono il programma in troppi casi.`,
+        it`Il calcolo esatto delle probabilità supera le risorse disponibili per la simulazione.`,
         op.line,
-        it`Riduci i qubit misurati prima della fine.`,
+        it`Riduci il numero di qubit, di operazioni o di misure intermedie.`,
       );
     const next = [];
     for (const branch of branches) {
@@ -85,7 +85,10 @@ export function outcomes(program) {
     }
     branches = next;
     if (branches.length > MAX_BRANCHES)
-      throw new ProgramError(it`Le misure intermedie dividono il programma in troppi casi.`, op.line);
+      throw new ProgramError(
+        it`Le misure intermedie o le operazioni di reset generano più rami di quanti il laboratorio possa seguire.`,
+        op.line,
+      );
   }
   const last = ops.slice(end).filter(op => op.kind === 'measure');
   const measured = ops.some(op => op.kind === 'measure' && op.bit !== null);

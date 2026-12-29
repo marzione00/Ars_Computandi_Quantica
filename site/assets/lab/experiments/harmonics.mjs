@@ -74,7 +74,7 @@ export function mount(host) {
     const most = Math.max(...Array.from({ length: 1001 }, (_, i) => sum(set.shape, set.terms, i / 1000)));
     numbers.replaceChildren(
       figures([
-        [it`Quadrato medio dell’errore`, percent(left(set.shape, set.terms), 2)],
+        [it`Errore quadratico medio`, percent(left(set.shape, set.terms), 2)],
         [it`Ultimo coefficiente`, number(part(set.terms), 3)],
         [it`Massimo della somma`, number(most, 3)],
       ]),
@@ -84,7 +84,7 @@ export function mount(host) {
     el(
       'p',
       {},
-      it`Il primo diagramma mostra la forma da riprodurre, la somma delle prime sinusoidi e, in ambra, l’ultima aggiunta. Il secondo mostra i valori assoluti dei primi quaranta coefficienti; quelli già impiegati sono in ambra.`,
+      it`Il primo grafico confronta il profilo scelto con la somma parziale della serie di Fourier e mostra in ambra l’ultimo termine aggiunto. Nel secondo grafico, che riporta i valori assoluti dei primi quaranta coefficienti, lo stesso colore distingue quelli già inclusi nella somma.`,
     ),
     options(
       it`Forma`,
@@ -135,7 +135,7 @@ export function mount(host) {
     el(
       'p',
       { class: 'aside' },
-      it`I coefficienti della corda pizzicata, che è continua, diminuiscono come l’inverso del quadrato del numero d’ordine; quelli delle forme con un salto come l’inverso. L’impulso stretto è il caso estremo: i suoi coefficienti restano rilevanti fino in prossimità della ventesima armonica, in accordo con la disuguaglianza fra le larghezze.`,
+      it`Per la corda pizzicata i coefficienti non nulli decrescono come 1/n², dove n è l’ordine dell’armonica. Per la rampa e per il profilo costante decrescono come 1/n. Nel caso dell’impulso, largo un decimo dell’intervallo, contribuiscono alla somma molte armoniche dispari, mentre i coefficienti delle armoniche pari si annullano per simmetria.`,
     ),
   );
   draw();

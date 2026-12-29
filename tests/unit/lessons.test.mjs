@@ -8,6 +8,7 @@ import { compile } from '../../site/assets/circuit/compile.mjs';
 import { outcomes } from '../../site/assets/circuit/run.mjs';
 import { EXPERIMENTS } from '../../site/assets/lab/experiments/index.mjs';
 import { mathMarkup } from '../../site/assets/common/math.mjs';
+import { readGlossary } from '../../site/assets/glossary/read.mjs';
 import { check } from '../../site/assets/lab/lessons/check.mjs';
 import { readLesson } from '../../site/assets/lab/lessons/read.mjs';
 import { MODULES } from '../../site/assets/lab/modules.mjs';
@@ -55,6 +56,44 @@ for (const language of ['it', 'en'])
       }
     assert.ok(programs >= 52 && exercises >= 20, `${programs} programmi, ${exercises} esercizi`);
   });
+
+// Use the same parsers as the laboratory for the complete examples in the writing guide.
+test('gli esempi della guida di redazione si leggono come lezioni e voci del glossario', () => {
+  const guide = read('docs/scrivere-le-lezioni.md');
+  const header = /^```\n(---\n[^]*?\n---\n)```$/m.exec(guide)?.[1];
+  assert.ok(header, 'intestazione della lezione');
+  const samples = [...guide.matchAll(/^````\n([^]*?)\n````$/gm)].map(match => match[1]);
+  const lesson = readLesson(header + samples.filter(text => !text.includes('\nrinvii: ')).join('\n\n'));
+  const source = readLesson(read('content/it/lessons/3/03-deutsch.md'));
+  for (const field of ['titolo', 'obiettivo', 'simbolo', 'slide'])
+    assert.equal(lesson[field], source[field], field);
+  for (const work of lesson.fonti.split(' | ')) assert.ok(source.fonti.split(' | ').includes(work), work);
+
+  const example = lesson.blocks.find(block => block.kind === 'example');
+  assert.ok(example?.expected?.length && VIEWS.has(example.view));
+  const { table } = outcomes(compile(example.text));
+  assert.deepEqual(
+    table.map(([label]) => label),
+    example.expected.map(([label]) => label),
+  );
+  for (const [i, [, probability]] of table.entries())
+    assert.ok(Math.abs(probability - example.expected[i][1]) < 1e-10);
+  const questions = lesson.blocks.filter(block => block.kind === 'question');
+  for (const worked of [false, true]) {
+    const question = questions.find(block => block.worked === worked);
+    assert.ok(question?.blocks.length && question.answer.trim(), worked ? 'svolgimento' : 'risposta');
+  }
+
+  const glossary = samples.find(text => text.includes('\nrinvii: '));
+  assert.ok(glossary);
+  const [entry] = readGlossary(glossary);
+  const words = entry.text.split(/\s+/).length;
+  assert.ok(words >= 45 && words <= 125, entry.id);
+  const original = readGlossary(read('content/it/glossario.md')).find(one => one.id === entry.id);
+  for (const field of ['places', 'near', 'figure', 'moment'])
+    assert.deepEqual(entry[field], original[field], field);
+});
+
 test('ogni formula usa soltanto la notazione prevista', () => {
   for (const file of files('content/')) {
     const text = read(file).replace(/^```[^]*?^```$/gm, '');

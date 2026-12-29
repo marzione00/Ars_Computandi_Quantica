@@ -86,3 +86,32 @@ test('il nome della porta inversa concorda con la matrice e con il racconto', as
     }
   }
 });
+
+test('gli errori distinguono i parametri locali di una porta dai registri del programma', () => {
+  refuse('qubit q;\ngate g a { h q; }\ng q;', 2, /q non figura fra i parametri/);
+  refuse('qubit q;\ngate g a { h a[0]; }\ng q;', 2, /senza indice/);
+  refuse('qubit q;\nh b;', 2, /qubit b;/);
+  refuse('qubit q;\nc = measure q;', 2, /bit c;/);
+  refuse('qubit q;\nrx q;', 2, /un angolo e ne riceve 0/);
+  refuse('qubit q;\nh(pi) q;', 2, /non ammette parametri angolari/);
+  refuse('qubit q;\nU(pi) q;', 2, /3 angoli e ne riceve 1/);
+  refuse('qubit q;\ncx q;', 2, /2 qubit e ne riceve 1/);
+});
+
+test('la spiegazione di un passo distingue una fase globale da una fase relativa', async () => {
+  const { record } = await import('../../site/assets/circuit/run.mjs');
+  const { story } = await import('../../site/assets/lab/page/story.mjs');
+  const last = text => {
+    const program = compile('qubit q; ' + text);
+    return story(record(program).steps.at(-1), program);
+  };
+  assert.match(last('x q; z q;'), /fase globale/);
+  assert.match(last('h q; z q;'), /\|1⟩.+probabilità nella base di calcolo/);
+  assert.match(last('x q;'), /numero di ampiezze non nulle rimane pari a 1/);
+});
+
+test('il messaggio di const elenca i tipi che il compilatore accetta', () => {
+  const types = ['int', 'uint', 'float', 'angle'];
+  for (const type of types) assert.deepEqual(names(`const ${type} a = 1; qubit q; rx(a) q;`), ['rx']);
+  refuse('const a = 1; qubit q;', 1, new RegExp(types.join(', ')));
+});

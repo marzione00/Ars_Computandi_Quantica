@@ -73,7 +73,7 @@ export function mount(host) {
         [it`Riflessione`, number(back, 3)],
         [it`Densità massima`, number(Math.max(...values), 1)],
         set.energy < HEIGHT
-          ? [it`Distanza 1/κ`, number(1 / rate, 2) + ' nm']
+          ? [it`Lunghezza di decadimento 1/κ`, number(1 / rate, 2) + ' nm']
           : [it`Onda sulla barriera`, rate ? number((2 * Math.PI) / rate, 2) + ' nm' : '∞'],
       ]),
     );
@@ -101,7 +101,7 @@ export function mount(host) {
     el(
       'p',
       {},
-      it`Per un elettrone incidente da sinistra, il primo grafico confronta la densità di probabilità dello stato stazionario con il profilo della barriera di potenziale, alta un elettronvolt e indicata in ambra. Il secondo riporta il coefficiente di trasmissione per energie fino a due elettronvolt. Sulla scala logaritmica, a ogni intervallo verso il basso corrisponde una riduzione di un fattore cento.`,
+      it`Per un elettrone incidente da sinistra, il primo grafico sovrappone la densità di probabilità dello stato stazionario al profilo del potenziale, indicato in ambra. Ogni barriera è alta 1 eV. Il secondo grafico riporta il coefficiente di trasmissione per energie fino a 2 eV. Sulla scala logaritmica il valore si riduce di un fattore cento a ogni intervallo verso il basso.`,
     ),
     svg(
       'svg',
@@ -165,7 +165,7 @@ export function mount(host) {
     el(
       'p',
       { class: 'aside' },
-      it`Con due barriere, separate da un nanometro, la trasmissione ha massimi molto stretti per energie vicine ai livelli della buca compresa fra esse. Le onde che vi rimbalzano si sommano in fase, la densità all’interno diventa molto grande, e un elettrone che verrebbe quasi sempre respinto da ciascuna barriera le attraversa entrambe.`,
+      it`Quando le due barriere distano un nanometro, il coefficiente di trasmissione presenta picchi molto stretti in prossimità dei livelli della buca intermedia. A queste energie le onde riflesse più volte fra le barriere interferiscono costruttivamente. La densità nella buca aumenta e la probabilità di attraversare entrambe le barriere può avvicinarsi a uno anche quando la trasmissione attraverso una sola è molto bassa.`,
     ),
   );
   begin();

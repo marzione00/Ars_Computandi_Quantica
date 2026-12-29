@@ -50,7 +50,7 @@ export function mount(host) {
         [it`Tempo`, number(time, 0) + ' fs'],
         [it`Larghezza Δx`, number(spread, 2) + ' nm', 'cool'],
         [it`Larghezza Δp`, number(1 / (2 * set.width), 2) + ' ħ/nm'],
-        [it`Prodotto`, number(spread / (2 * set.width), 2) + ' ħ'],
+        [it`Prodotto Δx Δp`, number(spread / (2 * set.width), 2) + ' ħ'],
       ]),
     );
   };
@@ -98,7 +98,7 @@ export function mount(host) {
     el(
       'p',
       {},
-      it`Nel primo grafico, esteso su settanta nanometri, la curva blu rappresenta la densità di probabilità e quella tratteggiata la parte reale della funzione d’onda. La linea verticale segue la posizione della particella classica. Il secondo grafico riporta la distribuzione dei numeri d’onda fra −8 e 8 per nanometro.`,
+      it`Nel primo grafico, che si estende per 70 nm, la curva blu rappresenta la densità di probabilità e la linea tratteggiata la parte reale della funzione d’onda. La retta verticale indica la posizione della particella classica. Il secondo grafico mostra la distribuzione dei numeri d’onda fra −8 e 8 nm⁻¹.`,
     ),
     svg(
       'svg',
@@ -151,7 +151,7 @@ export function mount(host) {
     el(
       'p',
       { class: 'aside' },
-      it`Durante il moto la parte reale presenta oscillazioni più fitte davanti e più rade dietro: le componenti veloci hanno preceduto le altre. La distribuzione dei numeri d’onda resta identica, perché nessuna forza agisce sull’elettrone.`,
+      it`Durante la propagazione le componenti più veloci del pacchetto precedono le altre. Le oscillazioni della parte reale della funzione d’onda si fanno quindi più fitte nella regione anteriore e più rade in quella posteriore. In assenza di forze la distribuzione dei numeri d’onda resta invariata.`,
     ),
   );
   begin();

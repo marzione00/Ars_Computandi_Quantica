@@ -123,7 +123,7 @@ export function mount(host) {
     el(
       'p',
       {},
-      it`I singoli punti di arrivo delle particelle formano progressivamente la distribuzione prevista dalla teoria. Il contrasto delle frange diminuisce al crescere della distinguibilità degli stati del rivelatore che registra il passaggio attraverso le due fenditure.`,
+      it`Al crescere del numero di particelle rivelate, la distribuzione degli arrivi sullo schermo si avvicina al profilo teorico. Il contrasto delle frange dipende dalla sovrapposizione fra gli stati del rivelatore associati ai due cammini.`,
     ),
     canvas,
     svg(
@@ -163,7 +163,7 @@ export function mount(host) {
       'div',
       { class: 'sliders' },
       slider({
-        label: it`Il rivelatore distingue i cammini`,
+        label: it`Angolo fra gli stati del rivelatore`,
         min: 0,
         max: 90,
         step: 5,
@@ -175,13 +175,13 @@ export function mount(host) {
         },
       }),
       control('gap', it`Distanza fra le fenditure`, 40, 200, 10, 'µm'),
-      control('width', it`Larghezza di ciascuna`, 10, 40, 5, 'µm'),
+      control('width', it`Larghezza di ciascuna fenditura`, 10, 40, 5, 'µm'),
       control('wave', it`Lunghezza d’onda`, 400, 700, 10, 'nm'),
     ),
     el(
       'p',
       { class: 'aside' },
-      it`Il modello descrive un’onda piana osservata a grande distanza, su uno schermo a 1 metro. A 0° il rivelatore non distingue i cammini; a 90° i suoi due stati sono ortogonali, e il cammino è registrato per intero anche se nessuno legge il risultato.`,
+      it`Il modello assume che sulle fenditure incida un’onda piana e usa l’approssimazione di campo lontano per uno schermo posto a un metro. A 0° i due stati del rivelatore coincidono e i cammini sono indistinguibili. A 90° gli stati sono ortogonali e le frange scompaiono anche se nessuno consulta il rivelatore.`,
     ),
   );
   clear();

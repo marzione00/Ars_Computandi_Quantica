@@ -152,7 +152,7 @@ def frames(context, base):
             page = context.new_page()
             page.goto(other)
             frame = page.frame_locator('iframe')
-            expect(frame.locator('body')).to_have_text('Apri il laboratorio in una scheda propria.')
+            expect(frame.locator('body')).to_have_text('Apri il laboratorio in una scheda separata.')
             page.close()
     page = in_window(context, 'lab.html')
     expect(page.frame_locator('iframe').locator('html')).to_have_attribute(

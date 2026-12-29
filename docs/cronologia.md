@@ -2,6 +2,12 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 1.9.15
+
+Le [tappe 29 e 30 della rilettura italiana](rilettura-italiana.md) riguardano i messaggi del laboratorio, le sei schede dei risultati, i testi di 14 esperimenti e 18 documenti del progetto. Quando il programma contiene un errore, il correttore riporta insieme al numero di riga il suggerimento del compilatore. Nella lettura del circuito passo per passo si distingue l’effetto di una fase globale da quello di una variazione delle fasi relative.
+
+La guida ai calcoli spiega come si ricavano le probabilità degli esiti e secondo quali criteri la scheda **Ampiezze** seleziona gli stati da mostrare. Nelle istruzioni per la redazione delle lezioni si possono seguire per intero la preparazione di una coppia di Bell, la discussione sul determinismo di Laplace e il calcolo del periodo di un oscillatore armonico a partire dall’area della sua orbita.
+
 ## 1.9.14
 
 Le [tappe 26–28 della rilettura italiana](rilettura-italiana.md) riguardano la guida del laboratorio, le pagine del sito, 67 note bibliografiche e 159 figure. Nella guida due campioni di cento misure illustrano la differenza fra la probabilità di un esito e la frequenza osservata. Le descrizioni delle animazioni indicano come leggere i grafici e quali grandezze cambiano da un fotogramma al successivo.

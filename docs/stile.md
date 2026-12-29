@@ -1,55 +1,62 @@
 # Guida di stile
 
-Le lezioni compongono un libro online di livello universitario, accompagnato da un laboratorio. Questa guida fissa il registro, l’impianto e le convenzioni; il formato dei file è descritto in [Scrivere le lezioni](scrivere-le-lezioni.md). Il modulo 4 ne è il campione.
+Le lezioni di *Ars Computandi Quantica* formano un manuale universitario. Il laboratorio consente di riprodurre i calcoli e di esaminare le ipotesi da cui dipendono i risultati. Il modulo 4 offre un esempio dell’impianto adottato per le lezioni sugli algoritmi. Le [istruzioni di redazione](scrivere-le-lezioni.md) descrivono il formato dei file.
 
 ## Registro
 
-- La prosa è accademica e impersonale, con periodi articolati in subordinate e connettivi che rendono esplicito il rapporto di causa, condizione, concessione o conseguenza fra le proposizioni.
-- Ogni affermazione è dimostrata, calcolata in un caso esplicito oppure attribuita a una fonte. Quando una dimostrazione viene omessa, il testo lo dichiara e rinvia al luogo in cui si trova.
-- Un termine tecnico è definito prima di essere usato e conserva lo stesso nome in tutto il sito.
-- Sono escluse le figure retoriche prive di funzione argomentativa: personificazioni, chiuse sentenziose, domande retoriche, serie ternarie a effetto, analogie che non vengano sviluppate e delimitate.
-- Sono escluse le formule stereotipate, in particolare l’antitesi del tipo «non A, ma B» usata come ornamento, le frasi nominali, i periodi di poche parole posti in chiusura e i puntini di sospensione.
-- Una lezione dei moduli comprende di norma da 700 a 1400 parole, esclusi formule, programmi ed esercizi; nelle parti Origini, Algebra e Meccanica da 1500 a 2000. La media attesa è di circa trenta parole per periodo; la misura serve come segnale e la decisione spetta alla rilettura.
+Nella prosa accademica del volume si privilegia la forma impersonale. Quando si attribuiscono a un autore un risultato o un’interpretazione, il nome di chi li ha proposti permette di distinguere il contributo originale dalle ricostruzioni successive.
+
+Alla prima occorrenza di un termine tecnico si dà la definizione o si rinvia alla lezione che la contiene. Nelle lezioni successive si conserva il significato stabilito, anche a distanza di più capitoli. In particolare, la probabilità assegnata a un esito, la frequenza relativa osservata in un campione e il numero di occorrenze dell’esito designano tre grandezze distinte.
+
+Per ogni affermazione si precisa su quale argomento si fondi. Di un risultato generale si dà la dimostrazione oppure, se la si omette, si indica dove reperirla. Un esempio numerico illustra le conseguenze del risultato entro le ipotesi del caso esaminato. Quando la conclusione dipende dai dati di un esperimento, si riportano le condizioni in cui sono stati ottenuti e la fonte.
+
+Si evitano le domande retoriche, le personificazioni e le antitesi di maniera che lasciano implicito il nesso fra due affermazioni. Se due procedimenti differiscono nel costo, il confronto specifica quale risorsa si misura e come varia al crescere della dimensione dell’ingresso. Quando si ricorre a un’analogia, si esplicitano le corrispondenze fra i due modelli e il limite entro cui valgono. Si rinuncia alle enumerazioni costruite per il solo effetto ritmico, alle frasi nominali isolate, ai puntini di sospensione e alle chiuse sentenziose.
+
+Di norma una lezione dei moduli comprende da 700 a 1400 parole, escluse le formule, i programmi e gli esercizi. Nelle parti Origini, Algebra e Meccanica l’estensione indicativa è di 1500–2000 parole. Una media di circa trenta parole per periodo è un riferimento per la rilettura. La lunghezza del singolo periodo dipende dall’articolazione dell’argomento.
 
 ## Titoli e continuità del discorso
 
-Il titolo identifica il concetto, il risultato o l’esperimento che il lettore troverà nella sezione. Deve essere comprensibile anche nell’indice, dove manca il contesto del paragrafo precedente. Per esempio, «Controlli di parità nei codici di Hamming» indica il contenuto del confronto con l’informatica classica. Nelle consegne il titolo identifica l’argomento e il testo precisa quale calcolo, dimostrazione o discussione si richiede.
+Il titolo identifica il concetto, il risultato o l’esperimento trattato. Per valutarne la precisione lo si legge nell’indice, dove manca il contesto dei capoversi precedenti. «Controlli di parità nei codici di Hamming» permette di ritrovare sia il procedimento sia la famiglia di codici alla quale si applica. Anche il titolo di un esercizio ne indica l’argomento, mentre la consegna specifica quale calcolo, dimostrazione o discussione si richieda.
 
-L’introduzione presenta il problema che motiva la trattazione. Una data o una notizia biografica è pertinente quando chiarisce quali dati fossero disponibili, da quali ipotesi muovesse l’autore o perché fossero possibili interpretazioni diverse.
+All’inizio della lezione si richiama il risultato precedente da cui prende avvio il nuovo argomento. Nello sviluppo di ciascun capoverso conviene esplicitare il rapporto fra le premesse e la conclusione. Nel caso della porta Z, per esempio, la possibilità di osservarne l’effetto dipende dalla scelta della base di misura.
 
-Nella rilettura di un periodo si controlla a quale nome rimandi ciascun pronome e quale passaggio logico giustifichi il connettivo. Quando due frasi descrivono una condizione e la sua conseguenza, conviene esprimerne il legame nella sintassi. Se fra le due cambia l’ipotesi o interviene un nuovo risultato, il punto può rendere più evidente la distinzione. Per valutare la scorrevolezza di una dimostrazione si legge la frase per intero, includendo la formula che ne completa il senso.
+> La porta Z cambia il segno dell’ampiezza associata a $\ket{1}$. Poiché il modulo di ciascuna ampiezza rimane invariato, una misura nella base di calcolo dà le stesse probabilità di prima. Se però si applica H prima di misurare, le due componenti interferiscono e la variazione della fase relativa può modificare la distribuzione degli esiti.
+
+Quando cambia un’ipotesi o si passa dalla derivazione di un risultato alla sua interpretazione, un nuovo periodo aiuta a distinguere i due passaggi. Nella rilettura si controllano gli antecedenti dei pronomi e si verifica che ciascun connettivo esprima il rapporto logico effettivo fra le proposizioni. Una formula va letta insieme alle parole che la precedono e la seguono, così da controllare la reggenza del verbo e la punteggiatura dell’intera frase.
 
 ## Impianto di una lezione
 
-1. Il problema, la sua origine storica e il legame con le lezioni precedenti.
-2. Le definizioni e la notazione.
-3. Il costo o il limite dei procedimenti classici, con dimostrazione.
-4. La derivazione del procedimento quantistico, con equazioni numerate.
-5. Un caso calcolato per esteso e verificato con un programma.
-6. Il corrispettivo nell’informatica teorica classica.
-7. Il significato e i limiti del risultato, gli sviluppi successivi, gli esercizi.
+Nelle lezioni dedicate a un procedimento quantistico, l’esposizione segue di norma questo ordine.
 
-Le formule isolate sono numerate automaticamente, nell’ordine in cui compaiono; il testo le richiama con il numero fra parentesi.
+1. Si introduce il problema, se ne ricostruisce l’origine storica e si richiamano i risultati delle lezioni precedenti necessari per affrontarlo.
+2. Si definiscono gli oggetti del problema e si fissa la notazione.
+3. Si stabilisce il costo del procedimento classico e si dimostrano gli eventuali limiti inferiori.
+4. Si ricava il procedimento quantistico, rendendo esplicite le ipotesi di ogni passaggio.
+5. Si svolge per esteso un caso e si confrontano i valori ottenuti con i risultati del programma.
+6. Si riconduce il procedimento ai concetti dell’informatica teorica classica che consentono di interpretarlo.
+7. Si precisano la portata del risultato, i limiti e gli sviluppi successivi. Gli esercizi riprendono i passaggi sui quali si fonda la conclusione.
+
+Le formule isolate nel corpo della lezione ricevono automaticamente un numero progressivo, che si richiama nel testo fra parentesi. Le formule interne allo svolgimento di un esercizio teorico restano prive di numero.
 
 ## Storia
 
-- La storia espone la successione dei problemi e delle idee: quale questione fosse aperta, quale strumento la rese trattabile, quali conseguenze ne derivarono. Le notizie biografiche compaiono quando spiegano un passaggio.
-- Date, titoli e attribuzioni provengono dalla fonte primaria o da una testimonianza diretta, indicata fra le fonti della lezione. Le ricostruzioni posteriori sono presentate come tali.
-- Dove gli studiosi sono in disaccordo il testo espone le posizioni con i loro autori, e non ne adotta una senza dichiararlo.
-- Si distingue l’anno di presentazione da quello di pubblicazione, quando la differenza è rilevante per la priorità.
+La ricostruzione storica prende avvio dalla questione che i contemporanei ritenevano aperta. Per comprendere il significato di una proposta occorre stabilire quali dati fossero allora disponibili, quali strumenti consentissero di interpretarli e quali difficoltà rimanessero irrisolte. Una notizia biografica è pertinente quando spiega, per esempio, come un autore sia venuto a conoscenza di un risultato.
+
+Per le date, i titoli e le attribuzioni si rinvia alla fonte primaria o a una testimonianza diretta, distinguendo l’anno di presentazione da quello di pubblicazione quando la differenza incide sulla priorità. Le interpretazioni posteriori si attribuiscono ai rispettivi autori. Se gli studiosi dissentono, si espongono le ragioni delle diverse letture e si motiva l’eventuale preferenza per una di esse.
 
 ## Confronto con la teoria classica
 
-- Ogni procedimento quantistico è accompagnato dal miglior procedimento classico conosciuto e, quando esiste, dal limite inferiore dimostrato. I due termini del confronto usano lo stesso modello di costo.
-- Si dichiara sempre la natura del vantaggio: dimostrato in un modello a interrogazioni, fondato su un’ipotesi di complessità, oppure osservato in un caso particolare.
-- I concetti classici richiamati (macchina di Turing, circuito booleano, classe di complessità, riduzione, entropia di Shannon) rinviano alle lezioni che li definiscono.
+Il confronto fra un procedimento quantistico e il miglior procedimento classico conosciuto richiede che si risolva lo stesso problema, con le medesime condizioni di accesso ai dati e lo stesso criterio di riuscita. Il costo dei due procedimenti si esprime nella stessa unità. Per esempio, se si contano le interrogazioni a un oracolo, il tempo necessario alla sua realizzazione richiede una valutazione distinta.
+
+Il costo di un algoritmo fornisce un limite superiore al costo del problema. Un limite inferiore, quando è noto, riguarda tutti i procedimenti ammessi dal modello. La distinzione permette di precisare se il vantaggio sia dimostrato nel modello adottato, dipenda da un’ipotesi di complessità o sia stato osservato soltanto nei casi esaminati.
+
+Per i concetti classici richiamati nella discussione, fra cui la macchina di Turing, i circuiti booleani, le classi di complessità, le riduzioni e l’entropia di Shannon, si rinvia alle lezioni che li definiscono.
 
 ## Figure
 
-- Una figura mostra un meccanismo o una struttura che il testo ha già introdotto, e segue il punto in cui serve. La didascalia precisa come leggere le grandezze raffigurate e quali convenzioni regolano assi, colori e scale. Se l’animazione confronta più casi, indica quale parametro varia.
-- Ogni momento ha una frase compiuta, che si comprende anche senza guardare il disegno.
-- I valori mostrati sono calcolati, e le proporzioni sono quelle vere; quando sono convenzionali la didascalia lo dichiara.
-- Un colore ha lo stesso significato in tutta la figura, e nessuna informazione è affidata al solo colore.
+La figura segue il passo in cui si introduce la struttura o il fenomeno che rappresenta. La didascalia identifica le grandezze, specifica le unità di misura e spiega le convenzioni adottate per gli assi, i colori e le scale. Se l’animazione confronta più casi, occorre indicare quale parametro varia e quali condizioni rimangono fisse.
+
+Il testo di ciascun fotogramma formula un’osservazione comprensibile anche senza il disegno. I valori riportati derivano dal calcolo e il disegno ne rispetta le proporzioni. Se per ragioni di leggibilità una dimensione è convenzionale, la didascalia lo dichiara. Il significato dei colori rimane costante nell’intera figura e si accompagna a un altro elemento riconoscibile, come un’etichetta o un diverso tratteggio.
 
 ## Notazione
 
@@ -59,8 +66,8 @@ Le formule isolate sono numerate automaticamente, nell’ordine in cui compaiono
 | XOR e prodotto scalare modulo 2 | $x \oplus y$ e $x \cdot y$ |
 | Oracolo | $U_f \ket{x}\ket{t} = \ket{x}\ket{t \oplus f(x)}$ |
 | Registro d’ingresso e bersaglio | `a` e `b`, come i registri A e B delle slide |
-| Classi di complessità | carattere tondo: P, BPP, BQP, PSPACE |
+| Classi di complessità | P, BPP, BQP e PSPACE in carattere tondo |
 
 ## Commenti ai programmi
 
-Un commento è una frase compiuta, con verbo e punto finale, che dice quale effetto ha l’istruzione nel procedimento. Un commento non continua in quello seguente.
+Il commento iniziale indica lo scopo del programma. Sopra ogni istruzione si descrive con una frase compiuta l’effetto che essa produce in quel punto del calcolo. Nel [circuito che prepara una coppia di Bell](scrivere-le-lezioni.md#commenti-ai-programmi), per esempio, il commento della CNOT precisa in quale componente della sovrapposizione si inverte il bersaglio. Ogni commento termina con un punto e deve risultare comprensibile anche se letto isolatamente.
