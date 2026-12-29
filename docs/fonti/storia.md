@@ -1,6 +1,6 @@
-# Il controllo delle fonti storiche
+# Riscontri sulle fonti storiche
 
-Controllo del 26 dicembre 2026, per i moduli da 0 a 8 e per la parte «Origini». Di ogni opera sono stati confrontati titolo, primo autore e anno; il confronto riguarda l’esistenza della pubblicazione e i suoi dati, e nulla dice sulla lettura dell’opera.
+Il controllo del 26 dicembre 2026 ha riguardato i moduli da 0 a 8 e la parte «Origini». Per identificare ciascuna opera si sono confrontati il titolo, il nome del primo autore e l’anno. La presenza di un riscontro bibliografico documenta l’esistenza della pubblicazione. Per stabilire se una specifica affermazione trovi conferma nel testo occorre un riscontro distinto, registrato nell’ultima tabella quando disponibile.
 
 ## Voci bibliografiche dei moduli da 0 a 8
 
@@ -20,7 +20,9 @@ Controllo del 26 dicembre 2026, per i moduli da 0 a 8 e per la parte «Origini»
 | Voci della *Stanford Encyclopedia of Philosophy*, assenti dal registro | 3 |
 | Senza conferma | Loschmidt 1876; la *Stanford Encyclopedia* colloca la sua obiezione nel 1875 |
 
-## Notizie verificate una per una
+## Riscontri su singole affermazioni
+
+Per ciascuna notizia la tabella indica la lezione interessata e il materiale effettivamente consultato. Quando il controllo si è basato su una fonte indiretta o sul riassunto di un articolo, la colonna dedicata alla fonte ne precisa la natura.
 
 | Notizia | Dove si trova | Fonte |
 |---|---|---|
@@ -51,4 +53,4 @@ Controllo del 26 dicembre 2026, per i moduli da 0 a 8 e per la parte «Origini»
 | Zalka; Gidney ed Ekerå; Gidney 2025; Eastin e Knill; Google 2024; Barenco e altri, nove autori | moduli 3, 5, 6, 7 | riassunti degli autori in arXiv |
 | Ozawa; Busch, Lahti e Werner; Steane; Bravyi, Gosset e König; Pusey, Barrett e Rudolph | O.7–O.9 | riassunti degli autori in arXiv |
 
-Le altre notizie dei moduli sono state rilette e non hanno mostrato incongruenze con le date delle opere citate; per esse manca un riscontro puntuale su una fonte.
+Per le altre notizie dei moduli, dal confronto con le date delle opere citate non sono emerse incongruenze cronologiche. Resta da verificare il fondamento di ciascuna affermazione nel testo della fonte.

@@ -1,13 +1,15 @@
-# I libri di riferimento per Algebra e Meccanica
+# Manuali di riferimento per Algebra e Meccanica
 
-I libri servono a controllare definizioni, dimostrazioni, valori numerici e ordine degli argomenti. Testo, esempi, esercizi e figure delle lezioni sono originali, e i file dei libri non entrano nella repository. Le pagine sono quelle stampate.
+Le tabelle associano a ciascuna lezione i paragrafi dei manuali usati per controllare le definizioni, le dimostrazioni, i valori numerici e la successione degli argomenti. La numerazione delle pagine è quella delle edizioni a stampa. Le lezioni, gli esempi, gli esercizi e le figure sono originali. Il repository contiene i riferimenti bibliografici e rinvia ai volumi per la consultazione dei testi.
 
-- **Lay**: D. C. Lay, S. R. Lay, J. J. McDonald, *Linear Algebra and Its Applications*, 5ª ed., 2016. Il dettaglio è in [lay.md](lay.md).
+- **Lay**: D. C. Lay, S. R. Lay, J. J. McDonald, *Linear Algebra and Its Applications*, 5ª ed., 2016.
 - **Zee**: A. Zee, *Group Theory in a Nutshell for Physicists*, 2016.
 - **Halliday**: D. Halliday, R. Resnick, J. Walker, *Fundamentals of Physics*, 12ª ed. estesa.
 - **Mermin**, **Wilde**, **Haroche e Raimond**: già citati nella pagina dei crediti.
 
 ## Algebra
+
+I numeri nella colonna dedicata a Lay indicano i paragrafi del manuale. Il [prospetto analitico](lay.md) ne riporta anche le pagine e distingue gli argomenti trattati nel volume dalle integrazioni delle lezioni. Per esempio, nella lezione A.3 il passaggio dal prodotto scalare reale a quello complesso richiede di precisare quale dei due fattori venga coniugato.
 
 | Lezione | Lay | Zee | Altri |
 |---|---|---|---|
@@ -26,6 +28,8 @@ I libri servono a controllare definizioni, dimostrazioni, valori numerici e ordi
 
 ## Meccanica
 
+Per ogni argomento si distingue la trattazione di Halliday, Resnick e Walker dai contributi degli altri manuali. L’ultima colonna indica quali passaggi richiedono uno sviluppo ulteriore nella lezione.
+
 | Lezione | Halliday | Altri | Integrazioni necessarie |
 |---|---|---|---|
 | M1 Stato e hamiltoniana | 8.3, curve dell’energia potenziale, p. 196; 15.1–15.4, pp. 436–452 | Zee, III.3, pp. 176–181 | spazio delle fasi, equazioni di Hamilton, parentesi di Poisson |
@@ -39,13 +43,13 @@ I libri servono a controllare definizioni, dimostrazioni, valori numerici e ordi
 | M9 I postulati | | Haroche e Raimond, 2.1 | intera lezione |
 | M10 Lo spin | 11.9, giroscopio, p. 333; 28.7, 28.8, pp. 872–875; 40.2, 40.3, pp. 1300–1304 | Zee, IV.5 e IV.6, pp. 244–260; Haroche e Raimond, 3.3 | precessione quantistica, oscillazioni di Rabi |
 
-## Punti in cui i libri vanno usati con cautela
+## Convenzioni e limiti dei riferimenti
 
-- **Halliday, p. 1265**, presenta il principio di corrispondenza come accordo con la fisica classica per numeri quantici elevati. È la lettura dei manuali, che la lezione 5 di «Origini» distingue da quella di Bohr.
-- **Halliday, 38.7**, interpreta le incertezze come deviazioni standard e ne scrive il limite come $\hbar$. Con quella definizione il limite dimostrato è $\hbar/2$, ed è quello che le lezioni usano.
-- **Halliday, 38.9 e 39.3**, enuncia i risultati sulla barriera e sulla buca finita senza derivarli.
-- **Lay, p. 398**, omette la dimostrazione del teorema spettrale.
-- **Zee** dimostra al livello di rigore che ritiene accettabile per un fisico, come avverte la prefazione: nelle dimostrazioni i casi degeneri vanno completati.
+La formulazione del principio di corrispondenza in Halliday, p. 1265, esprime l’accordo con la fisica classica per numeri quantici elevati. La lezione O.5 distingue questa formulazione, comune nei manuali, dal significato che Bohr attribuiva al principio.
+
+Per interpretare il limite di indeterminazione è essenziale precisare come si misurano le dispersioni. Halliday, § 38.7, identifica le incertezze con le deviazioni standard e indica il limite come $\hbar$. Con le deviazioni standard di posizione e quantità di moto la disuguaglianza dimostrata nella lezione M.5 ha invece per limite inferiore $\hbar/2$.
+
+Per la barriera e la buca finita, i §§ 38.9 e 39.3 di Halliday enunciano i risultati senza ricavarli. Le lezioni M.6 e M.7 ne sviluppano la derivazione. Anche nel caso del teorema spettrale occorre integrare il riferimento a Lay, che a p. 398 omette la dimostrazione. Nella prefazione Zee precisa quale grado di rigore ritenga adeguato alla trattazione fisica. Per completare le dimostrazioni occorre esaminare separatamente i casi degeneri.
 
 ## Notizie corrette nella versione 1.9.4
 
@@ -54,6 +58,6 @@ I libri servono a controllare definizioni, dimostrazioni, valori numerici e ordi
 | L’operazione di 180 picosecondi fra due spin è la radice dello scambio | A9, secondo esercizio | J. R. Petta e altri, *Science* 309, 2005, introduzione |
 | Differenza fra le probabilità dei due livelli di un protone in 3 tesla a 300 kelvin: $1{,}0 \cdot 10^{-5}$ | M10 | calcolo, $\tanh(h\nu/2kT)$ |
 
-## Controllo indipendente
+## Confronto dei livelli energetici della buca finita
 
-La buca di 100 picometri e 450 elettronvolt di Halliday, 39.3, ha livelli di 27, 106, 233 e 393 elettronvolt. Le equazioni della lezione M7 danno 26,7, 105,8, 232,9 e 392,8.
+Per una buca larga 100 picometri e profonda 450 elettronvolt, Halliday, § 39.3, riporta quattro livelli di energia pari a 27, 106, 233 e 393 elettronvolt. Le equazioni della lezione M.7 danno, nello stesso ordine, 26,7, 105,8, 232,9 e 392,8 elettronvolt. Arrotondando questi ultimi valori all’elettronvolt si ottengono i quattro risultati del manuale.

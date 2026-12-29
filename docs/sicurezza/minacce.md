@@ -1,19 +1,23 @@
 # Modello delle minacce
 
-## Confini
+## Ambito della verifica
 
-Chi legge, il browser, GitHub Pages che serve file statici. Il progetto non ha server propri, autenticazione, archivio remoto o segreti. Va protetto ciò che il sito mostra ed esegue nel browser di chi studia; l’account GitHub dell’autore è il punto da cui dipende tutto il resto.
+GitHub Pages distribuisce i file statici del sito e il browser esegue i programmi del laboratorio. Il progetto non dispone di server propri, di un sistema di autenticazione o di un archivio remoto per i dati di chi studia. Il codice non contiene segreti.
+
+L’integrità delle pagine consultate e dei programmi eseguiti dipende sia dai controlli del browser sia dalla gestione dell’account GitHub con cui si pubblica il sito. La tabella distingue le [protezioni del laboratorio](protezioni.md) dalle condizioni che ne limitano l’efficacia.
 
 | Minaccia | Controlli | Rischi residui |
 |---|---|---|
-| Accesso all’account o alla repository | nessun segreto nel codice; flussi con permessi minimi e azioni fissate a un commit | protezione dell’account e regole sul ramo `main`: [Configurazione](configurazione.md) |
-| File alterati sul server o durante il trasporto | HTTPS, SRI per gli script e gli stili delle pagine, impronte in `sw.js` | chi può cambiare insieme pagina e impronte passa inosservato; i moduli importati da altri moduli sono coperti da `sw.js` e non da SRI |
-| Programma o collegamento ostile | il testo resta testo; Trusted Types; nessuna esecuzione automatica; limiti al calcolo | un programma al limite dei qubit può occupare il processore per qualche secondo |
-| Pagina che incornicia il sito | il laboratorio non si avvia; fa eccezione il sito personale di Marzio De Corato, che lo mostra in una propria finestra (`site/assets/common/portal.mjs`) | la pagina di ingresso e i crediti si vedono comunque: contengono soltanto collegamenti |
-| Altro sito della stessa origine | le copie si usano soltanto se l’impronta coincide | può cancellarle, cambiare il tema o registrare un proprio service worker su un percorso superiore: soltanto un dominio dedicato separa i siti |
-| Strumenti di sviluppo compromessi | `package-lock.json` con impronte, `npm ci --ignore-scripts` nei flussi, versioni esatte | aggiornamenti da valutare prima di accettarli |
-| Uso improprio degli esperimenti crittografici | avviso nelle lezioni e nella pagina dei crediti; numeri minuscoli | nessuno |
+| Accesso non autorizzato all’account o al repository | I flussi di lavoro dispongono dei soli permessi necessari e identificano ciascuna azione mediante il commit corrispondente. | La protezione dell’account e le regole per il ramo `main` dipendono dalla [configurazione di GitHub](configurazione.md). |
+| Alterazione dei file sul server o durante il trasferimento | Il sito usa HTTPS, le pagine dichiarano le impronte SRI degli script e dei fogli di stile e `sw.js` controlla le copie locali. | L’attendibilità del confronto dipende dall’integrità delle impronte pubblicate con le pagine. Per i moduli importati da altri moduli la verifica delle copie è affidata a `sw.js`. |
+| Programma o collegamento di provenienza incerta | Il compilatore interpreta il programma nel linguaggio del laboratorio. Il sito limita le risorse del calcolo e applica le regole di *Trusted Types* nei browser compatibili. | Con un numero di qubit prossimo al massimo consentito il calcolo può impegnare il processore per alcuni secondi. |
+| Incorporazione del sito in una pagina esterna | Il laboratorio si avvia in una cornice soltanto alle condizioni previste per il sito personale di Marzio De Corato. | La pagina di ingresso e i crediti, dai quali si accede ad altre pagine tramite collegamenti, rimangono visibili anche in una cornice. |
+| Interferenze fra siti della stessa origine | Il service worker verifica l’impronta delle copie prima di riutilizzarle. | Altri siti della stessa origine possono incidere sulla disponibilità delle copie, sulla scelta del tema e sull’ambito di azione dei service worker. Un dominio dedicato consentirebbe di separare i siti. |
+| Alterazione degli strumenti di sviluppo | Le versioni delle dipendenze sono fissate e `package-lock.json` ne riporta le impronte. I flussi eseguono `npm ci --ignore-scripts`. | Ogni aggiornamento delle dipendenze richiede una valutazione prima di essere accettato. |
+| Uso improprio degli esperimenti di crittografia | Le lezioni e i crediti spiegano la finalità didattica degli esempi, che impiegano valori numerici molto piccoli. | Chi utilizza gli esempi al di fuori del laboratorio potrebbe ritenerli adatti a proteggere dati reali. |
 
-Trusted Types agisce nei browser che lo comprendono; negli altri resta la politica di sicurezza, che vieta comunque script nel testo e codice costruito da stringhe.
+Nei browser privi di *Trusted Types* rimangono in vigore le altre direttive della *Content Security Policy*, comprese quelle che vietano gli script inseriti nel testo della pagina e l’esecuzione di codice costruito da stringhe.
 
-Le prove corrispondenti sono `tests/browser/attacks.py`, `tests/browser/offline.py`, `tests/unit/pages.test.mjs` e `tests/unit/robustness.test.mjs`. Nessuna prova dimostra l’assenza di difetti.
+## Prove
+
+Le prove in Chromium riguardano il [comportamento delle pagine](../../tests/browser/attacks.py) e la [consultazione senza rete](../../tests/browser/offline.py). Le prove unitarie verificano i [vincoli comuni alle pagine](../../tests/unit/pages.test.mjs) e la [gestione dei dati in ingresso](../../tests/unit/robustness.test.mjs). I risultati valgono per i casi esaminati e lasciano aperta la possibilità di difetti in condizioni diverse.

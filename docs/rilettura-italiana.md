@@ -47,7 +47,7 @@ Le sigle O, A e M indicano rispettivamente le sezioni [Origini](../site/content/
 | 27 | Figure nelle cartelle `foundations`, `transition`, `algebra` e `concepts` | Lettura consecutiva dei fotogrammi e confronto con le didascalie | Parziale |
 | 28 | Tutte le altre cartelle di `site/assets/figures`, compresa `mechanics` | Variazioni fra fotogrammi, descrizioni accessibili, legende e unità | Parziale |
 | 29 | Testi dinamici del sito e del laboratorio, compresi i 19 esperimenti | Lessico delle azioni, parametri inseriti nelle frasi, messaggi di esito, errore e aiuto | Parziale |
-| 30 | README, documentazione in `docs` e altre istruzioni italiane del repository | Corrispondenza con i nomi dell’interfaccia, chiarezza delle istruzioni e integrità delle citazioni | In corso |
+| 30 | README, documentazione in `docs` e altre istruzioni italiane del repository | Corrispondenza con i nomi dell’interfaccia, chiarezza delle istruzioni e integrità delle citazioni | Parziale |
 | 31 | Rilettura trasversale e collaudo | Raccordi fra tutte le lezioni, indice dei titoli, terminologia comune e riscontro sul sito | Da fare |
 
 ## Verifica e registro
@@ -486,4 +486,16 @@ Si sono riletti il [README](../README.md), la [nota sui dati](privacy.md), la [g
 
 Nei sette documenti si sono verificati 36 collegamenti interni, comprese le ancore, e i nomi dei comandi citati. La tabella dei dodici moduli e parti introduttive è rimasta invariata. Si sono confrontati i 28 nomi delle porte e dei loro sinonimi con il simulatore e si sono provate le forme della guida per registri, cicli, modificatori e misure. Sono state superate 148 prove unitarie, le verifiche di stile e integrità, il controllo dei messaggi in italiano e inglese e le prove senza rete.
 
-La tappa 30 prosegue con le istruzioni per la redazione delle lezioni, la guida di stile e la documentazione sui calcoli. Restano da esaminare le note sulle fonti, le pagine tecniche e i documenti di progetto. Per i registri storici, le citazioni e le licenze la verifica riguarda i riferimenti e la corrispondenza con gli originali.
+#### Seconda parte · Redazione delle lezioni, calcoli e fonti
+
+Con gli undici documenti di questa seconda parte la rilettura ha riguardato in tutto diciotto documenti. La tappa rimane parziale perché nella guida ai calcoli si è conservata la formulazione delle cinque voci già escluse dalla tappa 29, «Congruenze», «Sistemi disturbati», «BB84», «Reticolo» ed «Equazioni con errori».
+
+- La [guida di stile](stile.md) illustra il rapporto fra ipotesi e conclusione con un esempio in cui l’effetto della porta Z dipende dalla base di misura. Per la revisione dei titoli si considera la loro posizione nell’indice e per quella delle formule si rilegge l’intero periodo in cui compaiono.
+- Le [istruzioni di redazione](scrivere-le-lezioni.md) distinguono il criterio di equivalenza fra programmi dai vincoli imposti sul procedimento. Una [nuova prova](../tests/unit/lessons.test.mjs) confronta l’intestazione abbreviata con la lezione 3.3, verifica i risultati del circuito di Bell e legge la domanda su Laplace, il problema dell’oscillatore armonico e la voce «Qubit» con gli stessi strumenti del sito.
+- La [guida ai calcoli](laboratorio/calcoli.md) distingue la soglia numerica del simulatore da quella della vista **Ampiezze**. Nel controllo su otto qubit con 256 stati di base equiprobabili, la vista ha mostrato 128 stati e attribuito agli altri una probabilità complessiva del 50%. Nei due campioni di cento misure della guida si sono contate 47 e 51 occorrenze dell’esito 1.
+- Le note sui [manuali di Algebra e Meccanica](fonti/algebra-e-meccanica.md), sul [manuale di Lay](fonti/lay.md) e sulle [fonti storiche](fonti/storia.md) precisano per quali argomenti siano state consultate le opere e quali notizie abbiano ricevuto un riscontro puntuale. Il confronto con la versione precedente ha confermato che le 90 righe delle tabelle sono rimaste identiche. Si sono conservati i risultati delle verifiche documentarie già svolte.
+- La nota sui [componenti del sito](componenti-di-terzi.md) distingue gli adattamenti dai contributi originali. Nelle [protezioni del laboratorio](sicurezza/protezioni.md) e nel [modello delle minacce](sicurezza/minacce.md) si è precisato come il laboratorio apra un programma condiviso e quali attributi conservi nel comporre le formule. La [configurazione](sicurezza/configurazione.md) distingue le impostazioni accertate da quelle consigliate. La [politica di sicurezza](../.github/SECURITY.md) descrive le modalità di segnalazione e di verifica.
+
+In una copia temporanea del sito si sono aperti in Chromium i quattro esempi delle istruzioni di redazione a 1366, 390, 360 e 320 pixel di larghezza, ripetendo la prova senza rete alle ultime due larghezze. Si sono controllati gli esiti 00 e 11, entrambi con probabilità del 50%, la composizione delle formule e l’apertura della figura del qubit sul terzo fotogramma. Negli undici documenti sono stati verificati 49 collegamenti interni. La rigenerazione degli indici ha lasciato invariati i file del sito. Sono state superate 149 prove unitarie e le verifiche di stile e integrità.
+
+La tappa 31 riguarda i raccordi fra le lezioni, i titoli nell’indice e la coerenza dei termini anche a distanza di più moduli. Seguiranno il riscontro dell’inventario e il collaudo completo.
