@@ -8,7 +8,7 @@
   <meta name="author" content="Marzio De Corato, Danilo Bruschi">
   <meta name="theme-color" content="#090b0d">
   <meta name="color-scheme" content="dark light">
-  <meta name="description" content="The works to read beside each part of Ars Computandi Quantica, with the reason for reading them.">
+  <meta name="description" content="Annotated bibliography of Ars Computandi Quantica, with reading notes and links to the lessons that cite each work.">
   <title>Annotated bibliography · Ars Computandi Quantica</title>
   <link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
   <link rel="alternate" hreflang="it" href="../bibliografia.html">
@@ -61,7 +61,7 @@
   </header>
   <main class="page bibliography" id="testo">
     <h1>Annotated bibliography</h1>
-    <p class="lead">This bibliography selects the works that are worth reading in full, almost all of them cited in the lessons, and for each indicates the content and the reason for the choice. Within each part the works are arranged in the advised order of reading; the complete sources are found at the end of each lesson.</p>
+    <p class="lead">For each part of the book, the bibliography suggests a reading order and identifies topics to pursue in the selected works. The numbers beside a note link to the lessons that cite the work. Each lesson ends with a complete list of its sources.</p>
     <figure class="years">
       <nav aria-label="Parts of the bibliography">
         <a href="#generali"><span>General</span><svg class="strip" viewBox="0 0 540 26" aria-hidden="true"><path class="line" d="M0 13H540"/><path class="manuale" d="M406 9h8v8h-8z"/><path class="manuale" d="M430 3h8v8h-8z"/><path class="manuale" d="M434 15h8v8h-8z"/><path class="manuale" d="M474 9h8v8h-8z"/></svg></a>
@@ -79,18 +79,18 @@
         <a href="#parte-8"><span>Post-quantum</span><svg class="strip" viewBox="0 0 540 26" aria-hidden="true"><path class="line" d="M0 13H540"/><circle class="fonte" cx="394" cy="13" r="4"/><circle class="fonte" cx="430" cy="13" r="4"/><path class="manuale" d="M442 9h8v8h-8z"/><circle class="fonte" cx="486" cy="13" r="4"/><circle class="fonte" cx="506" cy="13" r="4"/><circle class="fonte" cx="514" cy="13" r="4"/></svg></a>
       </nav>
       <svg class="axis" viewBox="0 0 540 24" aria-hidden="true"><path d="M10 0v5"/><text x="10" y="19">1900</text><path d="M90 0v5"/><text x="90" y="19">1920</text><path d="M170 0v5"/><text x="170" y="19">1940</text><path d="M250 0v5"/><text x="250" y="19">1960</text><path d="M330 0v5"/><text x="330" y="19">1980</text><path d="M410 0v5"/><text x="410" y="19">2000</text><path d="M490 0v5"/><text x="490" y="19">2020</text></svg>
-      <figcaption>The works of each part by year of publication, from 1900 to 2030. The disc indicates a <span class="fonte">primary source</span>, the rhombus a <span class="studio">historical or philosophical study</span>, the square a <span class="manuale">textbook or survey</span>.</figcaption>
+      <figcaption>The position of each work on the scale from 1900 to 2030 indicates its year of publication. A disc represents a <span class="fonte">primary source</span>, a diamond a <span class="studio">historical or philosophical study</span> and a square a <span class="manuale">textbook or survey</span>.</figcaption>
     </figure>
-    <p class="note">The title leads to the page of the publisher or of the archive, where the text may be reserved for subscribers; the link to the free text appears when the authors have deposited a version accessible to everyone.</p>
+    <p class="note">The title links to the publisher or archive, where access to the full text may require a subscription. A second link leads to an open-access version when one is available.</p>
     <section class="works" id="generali">
       <h2>General works</h2>
-      <p class="about">Four treatises accompany the whole course and differ in their point of view: the first is addressed to computer scientists, the second covers the whole discipline, the other two examine information theory and the experiments in depth.</p>
+      <p class="about">Mermin introduces quantum computing for readers with a background in computer science. Nielsen and Chuang offer a broader survey, while Wilde develops information theory and Haroche and Raimond explore the physics of the experiments.</p>
       <ol>
         <li id="mermin-2007" data-year="2007" data-kind="manuale">
           <div><p class="year">2007</p><p class="kind">Textbook or survey</p></div>
           <div>
             <p class="work">N. D. Mermin, <a href="https://doi.org/10.1017/CBO9780511813870"><em>Quantum Computer Science: An Introduction</em></a>, Cambridge University Press, 2007.</p>
-            <p>It introduces quantum computing starting from classical bits, for readers who know linear algebra and no physics. The algorithms of Deutsch, Simon, Shor and Grover are derived in full, and the exposition is the closest to that of modules 3 to 7, which refer to it in almost every lesson.</p>
+            <p>Mermin starts with the classical bit and assumes a knowledge of linear algebra but no prior training in physics. His treatment of the algorithms of Deutsch, Simon, Shor and Grover closely parallels Modules 3 to 7, where almost every lesson refers to the book.</p>
             <p class="where">Lessons <a href="lab.html?module=3&amp;lesson=03-deutsch" title="The algorithms of Deutsch and of Deutsch–Jozsa">3.3</a>, <a href="lab.html?module=4&amp;lesson=03-simon" title="Simon’s algorithm">4.3</a>, <a href="lab.html?module=5&amp;lesson=02-periodo" title="Finding the period">5.2</a>, <a href="lab.html?module=6&amp;lesson=02-rotazione" title="Geometry and limits of quantum search">6.2</a></p>
           </div>
         </li>
@@ -98,14 +98,14 @@
           <div><p class="year">2000</p><p class="kind">Textbook or survey</p></div>
           <div>
             <p class="work">M. A. Nielsen, I. L. Chuang, <a href="https://doi.org/10.1017/CBO9780511976667"><em>Quantum Computation and Quantum Information</em></a>, Cambridge University Press, 2000; tenth anniversary edition 2010.</p>
-            <p>It is the reference textbook of the discipline and brings together computation, physical realisations, error correction and information theory. The treatment precedes the experimental developments of the last twenty years, while the theoretical parts remain valid. The lessons do not cite it, and reading it is advised after module 3 to those who want a second complete exposition.</p>
+            <p>Nielsen and Chuang cover algorithms, physical implementations, error correction and information theory in a single volume. The lessons do not cite it directly. After Module 3, readers can compare its theoretical treatment with Mermin’s, bearing in mind that the experimental chapters reflect the state of research at the time of the first edition.</p>
           </div>
         </li>
         <li id="wilde-2017" data-year="2017" data-kind="manuale">
           <div><p class="year">2017</p><p class="kind">Textbook or survey</p></div>
           <div>
             <p class="work">M. M. Wilde, <a href="https://doi.org/10.1017/9781316809976"><em>Quantum Information Theory</em></a>, 2nd ed., Cambridge University Press, 2017.</p>
-            <p>It carries out for the quantum case the programme that Shannon had carried out for the classical one: entropies, compression, capacity of channels. The first chapters take up states, measurements and density matrices with a notation close to that of the lessons; the later ones require familiarity with probability.</p>
+            <p>Wilde takes up Shannon’s questions about data compression and channel capacity in the quantum setting. The opening chapters introduce states, measurements and density matrices in notation close to that of the lessons. The discussion of entropies and coding theorems requires some familiarity with probability theory.</p>
             <p class="where">Lessons <a href="lab.html?module=0&amp;lesson=05-informazione" title="Information and secrecy">0.5</a>, <a href="lab.html?module=algebra&amp;lesson=09-tensori" title="The tensor product">A.9</a>, <a href="lab.html?module=algebra&amp;lesson=10-densita" title="Density matrices">A.10</a>, <a href="lab.html?module=7&amp;lesson=02-superdensa" title="Dense coding">7.2</a></p>
           </div>
         </li>
@@ -113,7 +113,7 @@
           <div><p class="year">2006</p><p class="kind">Textbook or survey</p></div>
           <div>
             <p class="work">S. Haroche, J.-M. Raimond, <a href="https://doi.org/10.1093/acprof:oso/9780198509141.001.0001"><em>Exploring the Quantum: Atoms, Cavities, and Photons</em></a>, Oxford University Press, 2006.</p>
-            <p>It expounds the mechanics of two-state systems through the experiments on single atoms and photons in cavities, carried out for the most part by the authors themselves. It is the main source of module 1 for measurement, entanglement with the environment and decoherence, and it presupposes a course in quantum mechanics.</p>
+            <p>Experiments on individual atoms and photons in cavities, many conducted by the authors themselves, form the basis of this study of two-state systems. Module 1 follows Haroche and Raimond in its discussion of measurement, entanglement with the environment and decoherence. The book assumes a course in quantum mechanics.</p>
             <p class="where">Lessons <a href="lab.html?module=1&amp;lesson=02-qubit" title="The qubit and the Bloch sphere">1.2</a>, <a href="lab.html?module=1&amp;lesson=03-realizzazione" title="The physical realisation of qubits">1.3</a>, <a href="lab.html?module=1&amp;lesson=04-ambiente" title="The environment and decoherence">1.4</a>, <a href="lab.html?module=meccanica&amp;lesson=09-postulati" title="The postulates">M.9</a></p>
           </div>
         </li>
@@ -122,13 +122,13 @@
     <section class="works" id="parte-0">
       <p class="eyebrow">Module 0</p>
       <h2><a href="lab.html?module=0">The classical foundations</a></h2>
-      <p class="about">The four sources define, in this order, computation, information, the physical cost of a logical operation and the difficulty of a problem. The textbook that closes the list gives their present-day systematic form.</p>
+      <p class="about">The readings move from Turing’s definition of computability to the measurement of information, the physical cost of erasing a bit and the complexity of decision problems. Arora and Barak develop complexity theory in the terminology used in the lessons.</p>
       <ol>
         <li id="turing-1936" data-year="1936" data-kind="fonte">
           <div><p class="year">1936</p><p class="kind">Primary source</p></div>
           <div>
             <p class="work">A. M. Turing, <a href="https://doi.org/10.1112/plms/s2-42.1.230"><em>On Computable Numbers, with an Application to the Entscheidungsproblem</em></a>, Proceedings of the London Mathematical Society, ser. 2, 42, 1936–1937, 230–265.</p>
-            <p>It defines the machine that bears the author’s name, constructs the universal one and deduces from it the undecidability of the problem posed by Hilbert. The first sections can be read without specific preparation; the ninth contains the argument with which Turing justifies the definition, by analysing the actions of a person who computes.</p>
+            <p>Turing defines the machine that bears his name, constructs a universal machine and proves Hilbert’s decision problem undecidable. Section 9 relates the formal model of the opening sections to calculation by hand by analysing the elementary operations performed by a human computer.</p>
             <p class="where">Lessons <a href="lab.html?module=0&amp;lesson=01-decisione" title="Computation as a mathematical problem">0.1</a>, <a href="lab.html?module=4&amp;lesson=01-oracoli" title="Oracles, queries and complexity">4.1</a>, <a href="lab.html?module=8&amp;lesson=04-conclusione" title="The Church–Turing thesis in the light of the course">8.4</a></p>
           </div>
         </li>
@@ -136,7 +136,7 @@
           <div><p class="year">1948</p><p class="kind">Primary source</p></div>
           <div>
             <p class="work">C. E. Shannon, <a href="https://doi.org/10.1002/j.1538-7305.1948.tb01338.x"><em>A Mathematical Theory of Communication</em></a>, Bell System Technical Journal 27, 1948, 379–423, 623–656.</p>
-            <p>It introduces entropy as a measure of information and proves the two theorems on compression and on transmission in the presence of noise. The first part, devoted to discrete sources, is enough to follow lesson 0.5 and the comparison with von Neumann’s entropy.</p>
+            <p>Starting from the entropy of a source, Shannon establishes limits on compression and reliable transmission over a noisy channel. The first part of the paper, on discrete sources, provides the background for the comparison with von Neumann entropy in Lesson 0.5.</p>
             <p class="where">Lesson <a href="lab.html?module=0&amp;lesson=05-informazione" title="Information and secrecy">0.5</a></p>
           </div>
         </li>
@@ -144,7 +144,7 @@
           <div><p class="year">1961</p><p class="kind">Primary source</p></div>
           <div>
             <p class="work">R. Landauer, <a href="https://doi.org/10.1147/rd.53.0183"><em>Irreversibility and Heat Generation in the Computing Process</em></a>, IBM Journal of Research and Development 5, 1961, 183–191.</p>
-            <p>It associates with the erasure of a bit a minimum quantity of heat, and thus connects logical irreversibility with thermodynamic irreversibility. It is the starting point of the studies on reversible computation, from which the form of quantum circuits descends.</p>
+            <p>In deriving the minimum heat dissipated by erasing a bit, Landauer relates the logical irreversibility of the operation to thermodynamic irreversibility. This distinction prompted the work on reversible computation that underlies the discussion of quantum circuits.</p>
             <p class="where">Lessons <a href="lab.html?module=0&amp;lesson=03-circuiti" title="Boolean circuits, energy and reversibility">0.3</a>, <a href="lab.html?module=fisica&amp;lesson=03-probabilita" title="Probability as ignorance">O.3</a>, <a href="lab.html?module=meccanica&amp;lesson=07-buca" title="The well and the energy levels">M.7</a></p>
           </div>
         </li>
@@ -152,7 +152,7 @@
           <div><p class="year">1971</p><p class="kind">Primary source</p></div>
           <div>
             <p class="work">S. A. Cook, <a href="https://doi.org/10.1145/800157.805047"><em>The Complexity of Theorem-Proving Procedures</em></a>, Proceedings of the Third Annual ACM Symposium on Theory of Computing, 1971, 151–158.</p>
-            <p>It proves that every problem verifiable in polynomial time reduces to the satisfiability of a formula. The eight pages are dense, and it is best to read them after lesson 0.4, which expounds their result with the terminology that later became customary.</p>
+            <p>Cook relates problems whose certificates can be checked in polynomial time to the satisfiability of propositional formulas. The terminology of the paper differs from the modern terminology used to state the theorem in Lesson 0.4.</p>
             <p class="where">Lessons <a href="lab.html?module=0&amp;lesson=04-complessita" title="The complexity of computation">0.4</a>, <a href="lab.html?module=6&amp;lesson=03-amplificazione" title="Amplitude amplification">6.3</a></p>
           </div>
         </li>
@@ -160,7 +160,7 @@
           <div><p class="year">2009</p><p class="kind">Textbook or survey</p></div>
           <div>
             <p class="work">S. Arora, B. Barak, <a href="https://doi.org/10.1017/CBO9780511804090"><em>Computational Complexity: A Modern Approach</em></a>, Cambridge University Press, 2009.</p>
-            <p>It treats thoroughly the classes recalled in the lessons, from probabilistic machines to oracles, and devotes a chapter to quantum computation. The lessons do not cite it; it serves those who want the proofs that module 0 only indicates.</p>
+            <p>Arora and Barak give the proofs referred to in the discussion of complexity classes in Module 0. Although the lessons do not cite the book directly, its chapters on probabilistic machines, oracles and quantum computation provide a common framework for comparing these models.</p>
           </div>
         </li>
       </ol>
@@ -168,13 +168,13 @@
     <section class="works" id="parte-fisica">
       <p class="eyebrow">Origins</p>
       <h2><a href="lab.html?module=fisica">From classical mechanics to quantum mechanics</a></h2>
-      <p class="about">The primary sources alternate with the studies that discuss their interpretation, because on several passages, beginning with the meaning of Planck’s quanta, historians do not agree.</p>
+      <p class="about">The meaning Planck attached to energy elements is one point on which historical accounts differ. The readings interleave physicists’ writings with historical studies to trace debates about the origins and interpretation of quantum theory.</p>
       <ol>
         <li id="einstein-1905" data-year="1905" data-kind="fonte">
           <div><p class="year">1905</p><p class="kind">Primary source</p></div>
           <div>
             <p class="work">A. Einstein, <a href="https://doi.org/10.1002/andp.19053220607"><em>Über einen die Erzeugung und Verwandlung des Lichtes betreffenden heuristischen Gesichtspunkt</em></a>, Annalen der Physik 17 (322), 1905, 132–148, in German.</p>
-            <p>It derives light quanta from the entropy of radiation in Wien’s limit, and only at the end applies the hypothesis to the photoelectric effect. Reading it corrects the widespread opinion that the article arose to explain that phenomenon.</p>
+            <p>Einstein bases his argument for light quanta on the behaviour of the entropy of radiation in the Wien limit. The photoelectric effect appears towards the end of the paper as one of the applications of this hypothesis.</p>
             <p class="where">Lesson <a href="lab.html?module=fisica&amp;lesson=05-quanti" title="Light quanta and atomic models">O.5</a></p>
           </div>
         </li>
@@ -182,7 +182,7 @@
           <div><p class="year">1978</p><p class="kind">Historical or philosophical study</p></div>
           <div>
             <p class="work">T. S. Kuhn, <em>Black-Body Theory and the Quantum Discontinuity, 1894–1912</em>, Oxford University Press, 1978.</p>
-            <p>It maintains that in 1900 Planck did not attribute a physical meaning to the division of energy, and places in 1906, with Einstein and Ehrenfest, the origin of the discontinuity. The thesis opened a discussion that is still alive, and the book should be read together with the study that follows.</p>
+            <p>In Kuhn’s account, Planck used the subdivision of energy as a computational device in 1900. Kuhn dates the physical interpretation of discontinuity to the work of Einstein and Ehrenfest in 1906. Darrigol’s study examines the objections to this reading.</p>
             <p class="where">Lesson <a href="lab.html?module=fisica&amp;lesson=04-corpo-nero" title="The black body and Planck’s constant">O.4</a></p>
           </div>
         </li>
@@ -190,7 +190,7 @@
           <div><p class="year">2001</p><p class="kind">Historical or philosophical study</p></div>
           <div>
             <p class="work">O. Darrigol, <a href="https://doi.org/10.1111/j.1600-0498.2000.cnt430304.x"><em>The Historians’ Disagreements over the Meaning of Planck’s Quantum</em></a>, Centaurus 43, 2001, 219–239.</p>
-            <p>It compares the readings that historians have given of Planck’s articles after Kuhn’s book, and distinguishes the points on which there is a consensus from the controversial ones. It is the shortest way to find one’s bearings in the question.</p>
+            <p>Darrigol compares interpretations of Planck’s writings published in the wake of Kuhn’s book. The comparison identifies the points still in dispute, particularly the meaning Planck attached to energy elements.</p>
             <p class="where">Lesson <a href="lab.html?module=fisica&amp;lesson=04-corpo-nero" title="The black body and Planck’s constant">O.4</a></p>
           </div>
         </li>
@@ -198,7 +198,7 @@
           <div><p class="year">1925</p><p class="kind">Primary source</p></div>
           <div>
             <p class="work">W. Heisenberg, <a href="https://doi.org/10.1007/BF01328377"><em>Über quantentheoretische Umdeutung kinematischer und mechanischer Beziehungen</em></a>, Zeitschrift für Physik 33, 1925, 879–893, in German.</p>
-            <p>It replaces the orbits of the electrons with tables of observable quantities, whose product depends on the order of the factors. The steps of the calculation are partly left implicit, and lesson O.6 supplies the context needed to follow them.</p>
+            <p>Heisenberg describes transitions between atomic states using arrays of observable quantities. His rule for multiplying two arrays explains why the order of the factors affects the result. Lesson O.6 supplies the context for the steps left implicit in the paper.</p>
             <p class="where">Lessons <a href="lab.html?module=fisica&amp;lesson=06-matrici-onde" title="Matrices and waves">O.6</a>, <a href="lab.html?module=meccanica&amp;lesson=08-oscillatore" title="The harmonic oscillator">M.8</a>, <a href="lab.html?module=2&amp;lesson=01-vettori" title="States and vectors">2.1</a></p>
           </div>
         </li>
@@ -206,7 +206,7 @@
           <div><p class="year">1926</p><p class="kind">Primary source</p></div>
           <div>
             <p class="work">E. Schrödinger, <a href="https://doi.org/10.1002/andp.19263840404"><em>Quantisierung als Eigenwertproblem</em></a>, Annalen der Physik 79 (384), 1926, 361–376, in German.</p>
-            <p>It is the first of the four communications on wave mechanics and reduces the levels of hydrogen to an eigenvalue problem. The second communication expounds the analogy with optics, taken up in lesson M.3.</p>
+            <p>In the first of four papers on wave mechanics, Schrödinger obtains the energy levels of hydrogen by solving an eigenvalue problem. The analogy with optics discussed in Lesson M.3 is developed in the second paper.</p>
             <p class="where">Lessons <a href="lab.html?module=fisica&amp;lesson=06-matrici-onde" title="Matrices and waves">O.6</a>, <a href="lab.html?module=meccanica&amp;lesson=07-buca" title="The well and the energy levels">M.7</a>, <a href="lab.html?module=2&amp;lesson=01-vettori" title="States and vectors">2.1</a></p>
           </div>
         </li>
@@ -214,7 +214,7 @@
           <div><p class="year">2009</p><p class="kind">Historical or philosophical study</p></div>
           <div>
             <p class="work">G. Bacciagaluppi, A. Valentini, <a href="https://doi.org/10.1017/CBO9781139194983"><em>Quantum Theory at the Crossroads: Reconsidering the 1927 Solvay Conference</em></a>, Cambridge University Press, 2009.</p>
-            <p>It contains the complete English translation of the proceedings of the 1927 Solvay conference and three essays on the interpretations presented there, by de Broglie, by Born and Heisenberg and by Schrödinger. The authors show that the conference closed without an agreement.</p>
+            <p>Bacciagaluppi and Valentini accompany their complete English translation of the 1927 Solvay proceedings with three essays on the views of de Broglie, Born and Heisenberg, and Schrödinger. The papers and discussions reveal the extent of the disagreement that remained over the interpretation of the theory.</p>
             <p class="where">Lesson <a href="lab.html?module=fisica&amp;lesson=07-indeterminazione" title="Uncertainty and complementarity">O.7</a> · <a href="https://arxiv.org/abs/quant-ph/0609184">Free text</a></p>
           </div>
         </li>
@@ -222,7 +222,7 @@
           <div><p class="year">2004</p><p class="kind">Historical or philosophical study</p></div>
           <div>
             <p class="work">D. Howard, <a href="https://doi.org/10.1086/425941"><em>Who Invented the “Copenhagen Interpretation”? A Study in Mythology</em></a>, Philosophy of Science 71, 2004, 669–682.</p>
-            <p>It distinguishes Bohr’s complementarity from the doctrine known as that of Copenhagen, which according to the author took shape in the mid-1950s, chiefly through Heisenberg. It is useful to those who find the two positions merged into one in the textbooks.</p>
+            <p>Howard distinguishes Bohr’s complementarity from what textbooks call the Copenhagen interpretation. In his account, the latter took shape in the mid-1950s, chiefly in Heisenberg’s writings.</p>
             <p class="where">Lesson <a href="lab.html?module=fisica&amp;lesson=07-indeterminazione" title="Uncertainty and complementarity">O.7</a></p>
           </div>
         </li>
@@ -230,7 +230,7 @@
           <div><p class="year">1964</p><p class="kind">Primary source</p></div>
           <div>
             <p class="work">J. S. Bell, <a href="https://doi.org/10.1103/PhysicsPhysiqueFizika.1.195"><em>On the Einstein Podolsky Rosen Paradox</em></a>, Physics Physique Fizika 1, 1964, 195–200.</p>
-            <p>It proves in six pages that no local hidden-variable theory reproduces all the predictions of quantum mechanics. The mathematics required is integral calculus alone, and the article can be read immediately after lesson O.8.</p>
+            <p>In six pages Bell derives a constraint on the correlations predicted by local hidden-variable theories and shows that some predictions of quantum mechanics violate it. After Lesson O.8, elementary integral calculus suffices to follow the proof.</p>
             <p class="where">Lessons <a href="lab.html?module=fisica&amp;lesson=08-realta" title="Completeness and reality">O.8</a>, <a href="lab.html?module=2&amp;lesson=05-tensore" title="Tensor product and entanglement">2.5</a></p>
           </div>
         </li>
@@ -238,7 +238,7 @@
           <div><p class="year">1995</p><p class="kind">Historical or philosophical study</p></div>
           <div>
             <p class="work">T. Maudlin, <a href="https://doi.org/10.1007/BF00763473"><em>Three Measurement Problems</em></a>, Topoi 14, 1995, 7–15.</p>
-            <p>It reduces the measurement problem to the incompatibility of three claims, on the completeness of the wave function, on the linearity of its evolution and on the determinateness of the outcomes. The interpretations are ordered according to the claim that each abandons, a criterion taken up in lesson O.9.</p>
+            <p>Maudlin states the measurement problem as an incompatibility between the completeness of the wave function, the linearity of its evolution and the definiteness of outcomes. Lesson O.9 follows him in classifying interpretations by which assumption each gives up.</p>
             <p class="where">Lesson <a href="lab.html?module=fisica&amp;lesson=09-interpretazioni" title="The interpretations compared">O.9</a></p>
           </div>
         </li>
@@ -247,13 +247,13 @@
     <section class="works" id="parte-algebra">
       <p class="eyebrow">Algebra</p>
       <h2><a href="lab.html?module=algebra">The algebra of quantum theory</a></h2>
-      <p class="about">The two textbooks cover the theory, the first for real linear algebra and the second for groups. The historical studies that follow show how concepts expounded together today arose from different problems.</p>
+      <p class="about">The textbooks on linear algebra and group theory are followed by Dirac’s note on notation and historical studies of matrices, eigenvalues and singular values. The last paper turns to the numerical problem of computing a matrix exponential.</p>
       <ol>
         <li id="lay-2016" data-year="2016" data-kind="manuale">
           <div><p class="year">2016</p><p class="kind">Textbook or survey</p></div>
           <div>
             <p class="work">D. C. Lay, S. R. Lay, J. J. McDonald, <em>Linear Algebra and Its Applications</em>, 5th ed., Pearson, 2016.</p>
-            <p>An introductory textbook of linear algebra with real scalars, rich in applications and exercises. It accompanies well the lessons from A.2 to A.7; the complex case, the tensor product and unitary operators are missing or barely mentioned.</p>
+            <p>The applications and exercises on real linear algebra complement Lessons A.2 to A.7. The transition to complex scalars, tensor products and unitary operators calls for material beyond the scope of this textbook.</p>
             <p class="where">Lessons <a href="lab.html?module=algebra&amp;lesson=02-spazi-basi" title="Vector spaces and bases">A.2</a>, <a href="lab.html?module=algebra&amp;lesson=03-proiezioni" title="Inner product and projections">A.3</a>, <a href="lab.html?module=algebra&amp;lesson=07-autovalori" title="Eigenvalues and the spectral theorem">A.7</a></p>
           </div>
         </li>
@@ -261,7 +261,7 @@
           <div><p class="year">2016</p><p class="kind">Textbook or survey</p></div>
           <div>
             <p class="work">A. Zee, <em>Group Theory in a Nutshell for Physicists</em>, Princeton University Press, 2016.</p>
-            <p>It expounds groups, representations and generators in the author’s conversational style and with a rigour that the preface declares commensurate with the needs of physicists. The pages on rotations and spinors complete lessons A.8 and M.10.</p>
+            <p>Zee introduces groups, their representations and generators through applications to physics. The discussion of rotations and spinors brings together the transformations studied in Lesson A.8 and the spin of Lesson M.10.</p>
             <p class="where">Lessons <a href="lab.html?module=algebra&amp;lesson=08-esponenziale" title="Unitary operators and the exponential">A.8</a>, <a href="lab.html?module=algebra&amp;lesson=11-gruppi" title="Groups and modular arithmetic">A.11</a>, <a href="lab.html?module=meccanica&amp;lesson=10-spin" title="Spin">M.10</a></p>
           </div>
         </li>
@@ -269,7 +269,7 @@
           <div><p class="year">1939</p><p class="kind">Primary source</p></div>
           <div>
             <p class="work">P. A. M. Dirac, <a href="https://doi.org/10.1017/S0305004100021162"><em>A New Notation for Quantum Mechanics</em></a>, Mathematical Proceedings of the Cambridge Philosophical Society 35, 1939, 416–418.</p>
-            <p>In three pages it introduces bras and kets, which the lessons use everywhere, and shows their convenience in calculation.</p>
+            <p>In the three pages that introduce the notation used throughout the lessons, Dirac distinguishes ket vectors from bras in the dual space and illustrates their use in calculating inner products.</p>
             <p class="where">Lessons <a href="lab.html?module=algebra&amp;lesson=02-spazi-basi" title="Vector spaces and bases">A.2</a>, <a href="lab.html?module=2&amp;lesson=01-vettori" title="States and vectors">2.1</a></p>
           </div>
         </li>
@@ -277,7 +277,7 @@
           <div><p class="year">1995</p><p class="kind">Historical or philosophical study</p></div>
           <div>
             <p class="work">J.-L. Dorier, <a href="https://doi.org/10.1006/hmat.1995.1024"><em>A General Outline of the Genesis of Vector Space Theory</em></a>, Historia Mathematica 22, 1995, 227–261.</p>
-            <p>It reconstructs the formation of the elementary concepts of the theory of vector spaces, analyses the works that contributed to it and follows their mutual influences. It is the reading indicated for the historical part of lesson A.2.</p>
+            <p>As background to the historical discussion in Lesson A.2, Dorier traces the connections between the authors and works that shaped the basic concepts of vector space theory.</p>
             <p class="where">Lesson <a href="lab.html?module=algebra&amp;lesson=02-spazi-basi" title="Vector spaces and bases">A.2</a></p>
           </div>
         </li>
@@ -285,7 +285,7 @@
           <div><p class="year">2008</p><p class="kind">Historical or philosophical study</p></div>
           <div>
             <p class="work">N. J. Higham, <a href="https://eprints.maths.manchester.ac.uk/923/"><em>Cayley, Sylvester, and Early Matrix Theory</em></a>, Linear Algebra and its Applications 428, 2008, 39–43.</p>
-            <p>Written as a review of two biographies, it summarises in five pages the origin of the term matrix, due to Sylvester, and of the algebra of matrices, expounded by Cayley in 1858.</p>
+            <p>In a five-page review of two biographies, Higham traces the history of the term “matrix”, coined by Sylvester, and of the matrix algebra set out by Cayley in 1858.</p>
             <p class="where">Lesson <a href="lab.html?module=algebra&amp;lesson=05-applicazioni" title="Linear maps and commutators">A.5</a></p>
           </div>
         </li>
@@ -293,7 +293,7 @@
           <div><p class="year">1975</p><p class="kind">Historical or philosophical study</p></div>
           <div>
             <p class="work">T. Hawkins, <a href="https://doi.org/10.1016/0315-0860(75)90032-4"><em>Cauchy and the Spectral Theory of Matrices</em></a>, Historia Mathematica 2, 1975, 1–29.</p>
-            <p>It traces the theory of eigenvalues back to the problems of celestial mechanics studied by Lagrange and Laplace, and shows that Cauchy’s results precede by two decades the very notion of matrix.</p>
+            <p>Hawkins traces eigenvalue theory back to the problems of celestial mechanics studied by Lagrange and Laplace. His account places Cauchy’s results some twenty years before the introduction of the concept of a matrix.</p>
             <p class="where">Lesson <a href="lab.html?module=algebra&amp;lesson=07-autovalori" title="Eigenvalues and the spectral theorem">A.7</a></p>
           </div>
         </li>
@@ -301,7 +301,7 @@
           <div><p class="year">1993</p><p class="kind">Historical or philosophical study</p></div>
           <div>
             <p class="work">G. W. Stewart, <a href="https://doi.org/10.1137/1035134"><em>On the Early History of the Singular Value Decomposition</em></a>, SIAM Review 35, 1993, 551–566.</p>
-            <p>It follows the singular value decomposition through the works of Beltrami, Jordan, Sylvester, Schmidt and Weyl. It thus explains why the canonical form of the states of two systems, in lesson A.9, bears the name of Schmidt.</p>
+            <p>Stewart traces the development of the singular value decomposition from Beltrami and Jordan to Sylvester, Schmidt and Weyl. Schmidt’s contribution accounts for the name given in Lesson A.9 to the canonical form of pure states of a bipartite system.</p>
             <p class="where">Lesson <a href="lab.html?module=algebra&amp;lesson=09-tensori" title="The tensor product">A.9</a></p>
           </div>
         </li>
@@ -309,7 +309,7 @@
           <div><p class="year">2003</p><p class="kind">Textbook or survey</p></div>
           <div>
             <p class="work">C. Moler, C. Van Loan, <a href="https://doi.org/10.1137/S00361445024180"><em>Nineteen Dubious Ways to Compute the Exponential of a Matrix, Twenty-Five Years Later</em></a>, SIAM Review 45, 2003, 3–49.</p>
-            <p>It surveys the numerical methods for the exponential of a matrix and discusses their stability. It is addressed to those who intend to program the time evolution treated in lesson A.8.</p>
+            <p>Implementing the time evolution of Lesson A.8 requires a choice of method for computing a matrix exponential. Moler and Van Loan compare numerical methods and examine their stability.</p>
             <p class="where">Lesson <a href="lab.html?module=algebra&amp;lesson=08-esponenziale" title="Unitary operators and the exponential">A.8</a></p>
           </div>
         </li>
@@ -318,13 +318,13 @@
     <section class="works" id="parte-meccanica">
       <p class="eyebrow">Mechanics</p>
       <h2><a href="lab.html?module=meccanica">From waves to energy levels</a></h2>
-      <p class="about">The textbook of general physics supplies the prerequisites; the other works concern a single passage of this part and are to be read beside the corresponding lesson.</p>
+      <p class="about">The general physics chapters on oscillations and waves prepare the reader for the Schrödinger equation. Papers on wave packets and tunnelling complement the derivations in the lessons with numerical methods and the history of the experimental observations.</p>
       <ol>
         <li id="halliday-2022" data-year="2022" data-kind="manuale">
           <div><p class="year">2022</p><p class="kind">Textbook or survey</p></div>
           <div>
             <p class="work">D. Halliday, R. Resnick, J. Walker, <em>Fundamentals of Physics</em>, 12th ed., extended, Wiley, 2022.</p>
-            <p>A university textbook of general physics. The chapters on oscillations and waves prepare lessons M.1 and M.2, the final ones introduce the potential well and barrier by stating the results, which lessons M.6 and M.7 derive.</p>
+            <p>The chapters on oscillations and waves supply the classical mechanics needed in Lessons M.1 and M.2. The closing chapters state the results for the potential barrier and well that Lessons M.6 and M.7 derive.</p>
             <p class="where">Lessons <a href="lab.html?module=meccanica&amp;lesson=01-stato" title="State and Hamiltonian">M.1</a>, <a href="lab.html?module=meccanica&amp;lesson=02-onde" title="Waves and modes">M.2</a>, <a href="lab.html?module=meccanica&amp;lesson=06-barriera" title="Step and barrier">M.6</a>, <a href="lab.html?module=meccanica&amp;lesson=07-buca" title="The well and the energy levels">M.7</a></p>
           </div>
         </li>
@@ -332,7 +332,7 @@
           <div><p class="year">1930</p><p class="kind">Primary source</p></div>
           <div>
             <p class="work">P. A. M. Dirac, <em>The Principles of Quantum Mechanics</em>, Oxford University Press, 1930.</p>
-            <p>It founds the theory on states and observables, without starting from waves or from matrices, and contains the algebraic solution of the oscillator, followed in lesson M.8. The fourth edition, of 1958, is the one commonly available.</p>
+            <p>Dirac takes states and observables as the starting point for the wave and matrix representations of the theory. Lesson M.8 follows his algebraic solution of the harmonic oscillator. The fourth edition appeared in 1958.</p>
             <p class="where">Lessons <a href="lab.html?module=meccanica&amp;lesson=08-oscillatore" title="The harmonic oscillator">M.8</a>, <a href="lab.html?module=meccanica&amp;lesson=09-postulati" title="The postulates">M.9</a>, <a href="lab.html?module=2&amp;lesson=01-vettori" title="States and vectors">2.1</a></p>
           </div>
         </li>
@@ -340,7 +340,7 @@
           <div><p class="year">2009</p><p class="kind">Historical or philosophical study</p></div>
           <div>
             <p class="work">C. Joas, C. Lehner, <a href="https://doi.org/10.1016/j.shpsb.2009.06.007"><em>The Classical Roots of Wave Mechanics: Schrödinger’s Transformations of the Optical-Mechanical Analogy</em></a>, Studies in History and Philosophy of Modern Physics 40, 2009, 338–351.</p>
-            <p>It reconstructs from Schrödinger’s notebooks the role of Hamilton’s analogy between optics and mechanics, and maintains that he understood its full scope while drafting the second communication.</p>
+            <p>On the evidence of Schrödinger’s notebooks, Joas and Lehner argue that he grasped the full significance of Hamilton’s analogy between optics and mechanics while writing his second paper on wave mechanics.</p>
             <p class="where">Lesson <a href="lab.html?module=meccanica&amp;lesson=03-ottica" title="Optics and mechanics">M.3</a></p>
           </div>
         </li>
@@ -348,7 +348,7 @@
           <div><p class="year">1948</p><p class="kind">Primary source</p></div>
           <div>
             <p class="work">R. P. Feynman, <a href="https://doi.org/10.1103/RevModPhys.20.367"><em>Space-Time Approach to Non-Relativistic Quantum Mechanics</em></a>, Reviews of Modern Physics 20, 1948, 367–387.</p>
-            <p>It formulates quantum mechanics as a sum of the amplitudes of all paths, from which the classical path emerges by interference. It is the same rule with which module 1 treats the paths of a circuit.</p>
+            <p>In Feynman’s formulation the transition amplitude is the sum of contributions from all paths. Their interference accounts for the emergence of the classical path in the appropriate limit. Module 1 applies the same addition rule to paths through a circuit.</p>
             <p class="where">Lesson <a href="lab.html?module=meccanica&amp;lesson=03-ottica" title="Optics and mechanics">M.3</a></p>
           </div>
         </li>
@@ -356,7 +356,7 @@
           <div><p class="year">2002</p><p class="kind">Historical or philosophical study</p></div>
           <div>
             <p class="work">E. Merzbacher, <a href="https://doi.org/10.1063/1.1510281"><em>The Early History of Quantum Tunneling</em></a>, Physics Today 55 (8), 2002, 44–49.</p>
-            <p>It recounts how the crossing of a barrier was recognised, in the 1920s, in molecular spectra, in the emission of electrons from metals and in alpha decay. It is a short reading with few calculations.</p>
+            <p>Merzbacher traces how, in the 1920s, physicists came to recognise tunnelling as a common feature of molecular spectra, electron emission from metals and alpha decay.</p>
             <p class="where">Lessons <a href="lab.html?module=meccanica&amp;lesson=06-barriera" title="Step and barrier">M.6</a>, <a href="lab.html?module=meccanica&amp;lesson=07-buca" title="The well and the energy levels">M.7</a></p>
           </div>
         </li>
@@ -364,7 +364,7 @@
           <div><p class="year">1967</p><p class="kind">Primary source</p></div>
           <div>
             <p class="work">A. Goldberg, H. M. Schey, J. L. Schwartz, <a href="https://doi.org/10.1119/1.1973991"><em>Computer-Generated Motion Pictures of One-Dimensional Quantum-Mechanical Transmission and Reflection Phenomena</em></a>, American Journal of Physics 35, 1967, 177–186.</p>
-            <p>It describes the numerical method and the frames with which educational films of a wave packet against a barrier or a well were made. Lesson M.4 takes up its method and connects it with the conservation of probability.</p>
+            <p>To make teaching films of a wave packet encountering a barrier or a well, the authors calculate its evolution at regular intervals. Lesson M.4 examines their numerical method and how it conserves probability.</p>
             <p class="where">Lesson <a href="lab.html?module=meccanica&amp;lesson=04-schroedinger" title="Schrödinger’s equation">M.4</a></p>
           </div>
         </li>
@@ -372,7 +372,7 @@
           <div><p class="year">1957</p><p class="kind">Primary source</p></div>
           <div>
             <p class="work">A. M. Gleason, <a href="https://doi.org/10.1512/iumj.1957.6.56050"><em>Measures on the Closed Subspaces of a Hilbert Space</em></a>, Journal of Mathematics and Mechanics 6, 1957, 885–893.</p>
-            <p>It proves that in a space of dimension at least three the Born rule is the only consistent way of assigning probabilities to subspaces. The statement is enough for lesson M.9; the proof is demanding.</p>
+            <p>For a Hilbert space of dimension at least three, Gleason proves that a normalised probability assignment that is countably additive on mutually orthogonal subspaces has the form prescribed by the Born rule. Lesson M.9 uses only the statement of the theorem.</p>
             <p class="where">Lesson <a href="lab.html?module=meccanica&amp;lesson=09-postulati" title="The postulates">M.9</a></p>
           </div>
         </li>
@@ -380,7 +380,7 @@
           <div><p class="year">1957</p><p class="kind">Primary source</p></div>
           <div>
             <p class="work">R. P. Feynman, F. L. Vernon, R. W. Hellwarth, <a href="https://doi.org/10.1063/1.1722572"><em>Geometrical Representation of the Schrödinger Equation for Solving Maser Problems</em></a>, Journal of Applied Physics 28, 1957, 49–52.</p>
-            <p>It shows that every two-state system behaves like a spin in a magnetic field, and describes its evolution by the rotation of a vector. The use of the Bloch sphere for any qubit rests on it.</p>
+            <p>Feynman, Vernon and Hellwarth describe the evolution of a two-state system by the rotation of a vector, drawing on the analogy with a spin in a magnetic field. This equivalence underlies the Bloch sphere representation of a qubit.</p>
             <p class="where">Lessons <a href="lab.html?module=meccanica&amp;lesson=10-spin" title="Spin">M.10</a>, <a href="lab.html?module=1&amp;lesson=02-qubit" title="The qubit and the Bloch sphere">1.2</a></p>
           </div>
         </li>
@@ -389,13 +389,13 @@
     <section class="works" id="parte-1">
       <p class="eyebrow">Module 1</p>
       <h2><a href="lab.html?module=1">From phenomena to the qubit</a></h2>
-      <p class="about">The first two works concern the behaviour of a single electron and the definition of the qubit; the following ones, the conditions under which a physical system can perform its function and the way in which the environment disturbs it.</p>
+      <p class="about">Interference fringes formed by individual electrons and the definition of a qubit introduce two themes of the module. The papers on devices and decoherence examine how a system can retain its quantum properties while interacting with its environment.</p>
       <ol>
         <li id="merli-1976" data-year="1976" data-kind="fonte">
           <div><p class="year">1976</p><p class="kind">Primary source</p></div>
           <div>
             <p class="work">P. G. Merli, G. F. Missiroli, G. Pozzi, <a href="https://doi.org/10.1119/1.10184"><em>On the Statistical Aspect of Electron Interference Phenomena</em></a>, American Journal of Physics 44, 1976, 306–307.</p>
-            <p>In two pages, accompanied by the photographs, it documents the formation of an interference pattern from electrons that arrive one at a time. The experiment, carried out in Bologna, is the one reproduced in the first lesson of the module.</p>
+            <p>In photographs of the Bologna experiment by Merli, Missiroli and Pozzi, the marks left by individual electrons accumulate to form interference fringes. Lesson 1.1 discusses the biprism experiment alongside a simulation of the double slit.</p>
             <p class="where">Lesson <a href="lab.html?module=1&amp;lesson=01-cammini" title="From quanta to probability amplitudes">1.1</a></p>
           </div>
         </li>
@@ -403,7 +403,7 @@
           <div><p class="year">1995</p><p class="kind">Primary source</p></div>
           <div>
             <p class="work">B. Schumacher, <a href="https://doi.org/10.1103/PhysRevA.51.2738"><em>Quantum Coding</em></a>, Physical Review A 51, 1995, 2738–2747.</p>
-            <p>It introduces the term qubit and proves that von Neumann’s entropy measures the number of qubits needed to record the signals of a quantum source. It requires the notions of lesson A.10.</p>
+            <p>Schumacher introduces the term “qubit” and relates quantum source coding to von Neumann entropy. For long sequences of independent signals from the same source, the entropy determines the minimum rate in qubits per signal required for reconstruction with arbitrarily high fidelity. Lesson A.10 introduces the density matrix.</p>
             <p class="where">Lessons <a href="lab.html?module=1&amp;lesson=02-qubit" title="The qubit and the Bloch sphere">1.2</a>, <a href="lab.html?module=algebra&amp;lesson=10-densita" title="Density matrices">A.10</a></p>
           </div>
         </li>
@@ -411,7 +411,7 @@
           <div><p class="year">2000</p><p class="kind">Textbook or survey</p></div>
           <div>
             <p class="work">D. P. DiVincenzo, <a href="https://doi.org/10.1002/1521-3978(200009)48:9/11%3C771::AID-PROP771%3E3.0.CO;2-E"><em>The Physical Implementation of Quantum Computation</em></a>, Fortschritte der Physik 48, 2000, 771–783.</p>
-            <p>It states the five requirements that a device must satisfy in order to perform a quantum computation, to which it adds two for communication, and compares them with the proposed technologies. The list is still the criterion by which devices are assessed.</p>
+            <p>DiVincenzo identifies five physical requirements for quantum computation and two further requirements for communication. The paper compares the proposed technologies of the time against each criterion.</p>
             <p class="where">Lesson <a href="lab.html?module=1&amp;lesson=03-realizzazione" title="The physical realisation of qubits">1.3</a> · <a href="https://arxiv.org/abs/quant-ph/0002077">Free text</a></p>
           </div>
         </li>
@@ -419,7 +419,7 @@
           <div><p class="year">1996</p><p class="kind">Primary source</p></div>
           <div>
             <p class="work">M. Brune and others, <a href="https://doi.org/10.1103/PhysRevLett.77.4887"><em>Observing the Progressive Decoherence of the “Meter” in a Quantum Measurement</em></a>, Physical Review Letters 77, 1996, 4887–4890.</p>
-            <p>It reports the observation of decoherence as it unfolds, on a field of a few photons that acts as a measuring apparatus for an atom.</p>
+            <p>In the experiment by Brune and colleagues, a field of a few photons acts as a measuring apparatus for an atom. By varying the observation time, the authors follow the loss of coherence in the field.</p>
             <p class="where">Lesson <a href="lab.html?module=1&amp;lesson=04-ambiente" title="The environment and decoherence">1.4</a></p>
           </div>
         </li>
@@ -427,7 +427,7 @@
           <div><p class="year">1991</p><p class="kind">Textbook or survey</p></div>
           <div>
             <p class="work">W. H. Zurek, <a href="https://doi.org/10.1063/1.881293"><em>Decoherence and the Transition from Quantum to Classical</em></a>, Physics Today 44 (10), 1991, 36–44.</p>
-            <p>It explains with few calculations why the interaction with the environment selects the states that appear classical. It is an accessible survey, written by one of the authors of the theory.</p>
+            <p>Zurek examines how interaction with the environment selects states that remain stable and thus enter into the classical description of the system.</p>
             <p class="where">Lesson <a href="lab.html?module=fisica&amp;lesson=10-ritorno" title="From the classical limit to the quantum resource">O.10</a></p>
           </div>
         </li>
@@ -436,13 +436,13 @@
     <section class="works" id="parte-2">
       <p class="eyebrow">Module 2</p>
       <h2><a href="lab.html?module=2">The mathematical tools</a></h2>
-      <p class="about">The first work fixes the mathematical structure of the theory; each of the others concerns a concept of the module, from the measurement of a spin to the correlations between distant systems.</p>
+      <p class="about">Von Neumann’s formalism supplies the language for discussing measurement and the uncertainty relation. Comparing the argument of Einstein, Podolsky and Rosen with the experiment by Aspect and colleagues also requires Bell’s theorem, discussed in the section on the origins of quantum mechanics.</p>
       <ol>
         <li id="neumann-1932" data-year="1932" data-kind="fonte">
           <div><p class="year">1932</p><p class="kind">Primary source</p></div>
           <div>
             <p class="work">J. von Neumann, <a href="https://doi.org/10.1007/978-3-642-61409-5"><em>Mathematische Grundlagen der Quantenmechanik</em></a>, Springer, 1932, in German; English translation Mathematical Foundations of Quantum Mechanics, Princeton University Press, 1955.</p>
-            <p>It identifies states with the vectors of a Hilbert space and observables with self-adjoint operators, and treats measurement as a process distinct from evolution. The chapters on measurement can be read after lessons A.7 and M.9.</p>
+            <p>In von Neumann’s formalism, vectors in a Hilbert space represent pure states and self-adjoint operators represent observables. The chapters on measurement, which can be read after Lessons A.7 and M.9, distinguish the change of state associated with an outcome from unitary evolution.</p>
             <p class="where">Lessons <a href="lab.html?module=2&amp;lesson=01-vettori" title="States and vectors">2.1</a>, <a href="lab.html?module=2&amp;lesson=03-osservabili" title="Eigenvalues and observables">2.3</a>, <a href="lab.html?module=algebra&amp;lesson=06-funzioni" title="Spaces of functions">A.6</a>, <a href="lab.html?module=meccanica&amp;lesson=09-postulati" title="The postulates">M.9</a></p>
           </div>
         </li>
@@ -450,7 +450,7 @@
           <div><p class="year">1922</p><p class="kind">Primary source</p></div>
           <div>
             <p class="work">W. Gerlach, O. Stern, <a href="https://doi.org/10.1007/BF01326983"><em>Der experimentelle Nachweis der Richtungsquantelung im Magnetfeld</em></a>, Zeitschrift für Physik 9, 1922, 349–352, in German.</p>
-            <p>It presents the splitting in two of a beam of silver atoms, which precedes by three years the notion of spin. The authors interpreted it with the theory then available, that of quantised orbits.</p>
+            <p>Three years before the introduction of spin, Gerlach and Stern observed a beam of silver atoms split into two components. Their paper interprets the splitting in terms of the quantised orbits of the theory then in use.</p>
             <p class="where">Lesson <a href="lab.html?module=2&amp;lesson=03-osservabili" title="Eigenvalues and observables">2.3</a></p>
           </div>
         </li>
@@ -458,7 +458,7 @@
           <div><p class="year">1929</p><p class="kind">Primary source</p></div>
           <div>
             <p class="work">H. P. Robertson, <a href="https://doi.org/10.1103/PhysRev.34.163"><em>The Uncertainty Principle</em></a>, Physical Review 34, 1929, 163–164.</p>
-            <p>It proves in less than two pages the inequality valid for any two observables, in the form used by the lessons. The calculation is within the reach of those who have read lesson A.3.</p>
+            <p>Robertson derives a lower bound on the product of the standard deviations of two observables in terms of the expectation value of their commutator. The proof takes less than two pages and uses the tools introduced in Lesson A.3.</p>
             <p class="where">Lessons <a href="lab.html?module=2&amp;lesson=04-misura" title="Measurements and expected values">2.4</a>, <a href="lab.html?module=meccanica&amp;lesson=05-indeterminazione" title="The free particle and uncertainty">M.5</a>, <a href="lab.html?module=fisica&amp;lesson=07-indeterminazione" title="Uncertainty and complementarity">O.7</a></p>
           </div>
         </li>
@@ -466,7 +466,7 @@
           <div><p class="year">1935</p><p class="kind">Primary source</p></div>
           <div>
             <p class="work">A. Einstein, B. Podolsky, N. Rosen, <a href="https://doi.org/10.1103/PhysRev.47.777"><em>Can Quantum-Mechanical Description of Physical Reality Be Considered Complete?</em></a>, Physical Review 47, 1935, 777–780.</p>
-            <p>It deduces from the correlations between two separated systems that the theory would be incomplete. It should be read together with Bell’s article, which turned its premises into a verifiable inequality.</p>
+            <p>Einstein, Podolsky and Rosen use correlations between two separate systems to argue that the quantum description is incomplete. A comparison with Bell’s paper clarifies which constraints on correlations can be tested experimentally.</p>
             <p class="where">Lessons <a href="lab.html?module=2&amp;lesson=05-tensore" title="Tensor product and entanglement">2.5</a>, <a href="lab.html?module=fisica&amp;lesson=08-realta" title="Completeness and reality">O.8</a></p>
           </div>
         </li>
@@ -474,7 +474,7 @@
           <div><p class="year">1982</p><p class="kind">Primary source</p></div>
           <div>
             <p class="work">A. Aspect, J. Dalibard, G. Roger, <a href="https://doi.org/10.1103/PhysRevLett.49.1804"><em>Experimental Test of Bell’s Inequalities Using Time-Varying Analyzers</em></a>, Physical Review Letters 49, 1982, 1804–1807.</p>
-            <p>It measures the correlations of pairs of photons while changing the orientation of the analysers during the flight, and finds a violation of the inequality in agreement with quantum mechanics.</p>
+            <p>In the experiment by Aspect, Dalibard and Roger, the choice between two analyser settings changes while the photons are in flight. The observed correlations violate a Bell inequality by the amount predicted by quantum mechanics.</p>
             <p class="where">Lesson <a href="lab.html?module=2&amp;lesson=05-tensore" title="Tensor product and entanglement">2.5</a></p>
           </div>
         </li>
@@ -483,13 +483,13 @@
     <section class="works" id="parte-3">
       <p class="eyebrow">Module 3</p>
       <h2><a href="lab.html?module=3">From the qubit to the program</a></h2>
-      <p class="about">The order is that in which the circuit model took shape: reversibility, the universal machine, the choice of gates, the first algorithms and their present form.</p>
+      <p class="about">Bennett’s reversible construction and Deutsch’s universal machine precede the study of the gates needed to implement a circuit. The last two papers document how the formulation of the early quantum algorithms evolved.</p>
       <ol>
         <li id="bennett-1973" data-year="1973" data-kind="fonte">
           <div><p class="year">1973</p><p class="kind">Primary source</p></div>
           <div>
             <p class="work">C. H. Bennett, <a href="https://doi.org/10.1147/rd.176.0525"><em>Logical Reversibility of Computation</em></a>, IBM Journal of Research and Development 17, 1973, 525–532.</p>
-            <p>It proves that every computation can be performed reversibly by computing, copying the result and retracing the steps backwards. The same procedure frees the auxiliary registers in quantum circuits.</p>
+            <p>In Bennett’s construction, once the result of a classical computation has been copied, the operations are reversed to restore the working registers. Quantum circuits use the same technique to restore auxiliary registers.</p>
             <p class="where">Lessons <a href="lab.html?module=3&amp;lesson=02-reversibile" title="Reversible computation in quantum circuits">3.2</a>, <a href="lab.html?module=0&amp;lesson=03-circuiti" title="Boolean circuits, energy and reversibility">0.3</a></p>
           </div>
         </li>
@@ -497,7 +497,7 @@
           <div><p class="year">1985</p><p class="kind">Primary source</p></div>
           <div>
             <p class="work">D. Deutsch, <a href="https://doi.org/10.1098/rspa.1985.0070"><em>Quantum Theory, the Church–Turing Principle and the Universal Quantum Computer</em></a>, Proceedings of the Royal Society A 400, 1985, 97–117.</p>
-            <p>It reformulates the Church–Turing thesis as a physical principle and defines a universal quantum machine. In it appears the first problem in which interference reduces the number of queries.</p>
+            <p>Deutsch gives a physical formulation of the Church–Turing thesis and defines a universal quantum machine. The problem that bears his name appears here as an example of how interference can reduce the number of queries.</p>
             <p class="where">Lessons <a href="lab.html?module=3&amp;lesson=03-deutsch" title="The algorithms of Deutsch and of Deutsch–Jozsa">3.3</a>, <a href="lab.html?module=4&amp;lesson=01-oracoli" title="Oracles, queries and complexity">4.1</a>, <a href="lab.html?module=8&amp;lesson=04-conclusione" title="The Church–Turing thesis in the light of the course">8.4</a>, <a href="lab.html?module=fisica&amp;lesson=10-ritorno" title="From the classical limit to the quantum resource">O.10</a></p>
           </div>
         </li>
@@ -505,7 +505,7 @@
           <div><p class="year">1995</p><p class="kind">Primary source</p></div>
           <div>
             <p class="work">A. Barenco and others, <a href="https://doi.org/10.1103/PhysRevA.52.3457"><em>Elementary Gates for Quantum Computation</em></a>, Physical Review A 52, 1995, 3457–3467.</p>
-            <p>It proves that the gates on one qubit and the CNOT gate are enough to compose every unitary transformation, and counts how many are needed. It is the reference for the decompositions used in the laboratory.</p>
+            <p>Barenco and colleagues show that any unitary operation on a register of qubits can be decomposed into single-qubit gates and CNOTs. Their gate counts help assess the cost of the decompositions used in the laboratory.</p>
             <p class="where">Lesson <a href="lab.html?module=3&amp;lesson=01-leggere" title="The circuit model">3.1</a> · <a href="https://arxiv.org/abs/quant-ph/9503016">Free text</a></p>
           </div>
         </li>
@@ -513,7 +513,7 @@
           <div><p class="year">1992</p><p class="kind">Primary source</p></div>
           <div>
             <p class="work">D. Deutsch, R. Jozsa, <a href="https://doi.org/10.1098/rspa.1992.0167"><em>Rapid Solution of Problems by Quantum Computation</em></a>, Proceedings of the Royal Society A 439, 1992, 553–558.</p>
-            <p>It presents the first problem with an exponential separation from error-free classical algorithms. Lesson 3.3 specifies its limit: if a small error is admitted, the advantage reduces to a constant factor.</p>
+            <p>In the Deutsch–Jozsa problem, the gap in query counts grows exponentially when the answer must always be correct. Lesson 3.3 shows how the gap falls to a constant factor when the classical algorithm is allowed a fixed, small probability of error.</p>
             <p class="where">Lesson <a href="lab.html?module=3&amp;lesson=03-deutsch" title="The algorithms of Deutsch and of Deutsch–Jozsa">3.3</a></p>
           </div>
         </li>
@@ -521,7 +521,7 @@
           <div><p class="year">1998</p><p class="kind">Textbook or survey</p></div>
           <div>
             <p class="work">R. Cleve, A. Ekert, C. Macchiavello, M. Mosca, <a href="https://doi.org/10.1098/rspa.1998.0164"><em>Quantum Algorithms Revisited</em></a>, Proceedings of the Royal Society A 454, 1998, 339–354.</p>
-            <p>It brings the known algorithms back to a single scheme, the interference between paths and the estimation of a phase, and gives Deutsch’s algorithm the form with a single query that is customary today.</p>
+            <p>Cleve and colleagues reinterpret several quantum algorithms in terms of path interference and phase estimation. Their paper gives the single-query formulation of Deutsch’s algorithm used in the lessons.</p>
             <p class="where">Lesson <a href="lab.html?module=3&amp;lesson=03-deutsch" title="The algorithms of Deutsch and of Deutsch–Jozsa">3.3</a> · <a href="https://arxiv.org/abs/quant-ph/9708016">Free text</a></p>
           </div>
         </li>
@@ -530,13 +530,13 @@
     <section class="works" id="parte-4">
       <p class="eyebrow">Module 4</p>
       <h2><a href="lab.html?module=4">Information hidden in a function</a></h2>
-      <p class="about">The two sources on the algorithms of the module appeared in the same issue of a journal. The other works clarify what a comparison based on an oracle proves and where the procedures have found use.</p>
+      <p class="about">The result of Baker, Gill and Solovay sets limits on comparisons between complexity classes in the presence of an oracle. The papers by Bernstein and Vazirani and by Simon appeared in the same journal issue and invite a direct comparison of the query costs of their respective problems.</p>
       <ol>
         <li id="baker-1975" data-year="1975" data-kind="fonte">
           <div><p class="year">1975</p><p class="kind">Primary source</p></div>
           <div>
             <p class="work">T. Baker, J. Gill, R. Solovay, <a href="https://doi.org/10.1137/0204037"><em>Relativizations of the P =? NP Question</em></a>, SIAM Journal on Computing 4, 1975, 431–442.</p>
-            <p>It constructs an oracle relative to which the two classes coincide and one relative to which they differ. From this follows the caution with which lesson 4.1 assesses every advantage proved in the query model.</p>
+            <p>Baker, Gill and Solovay construct two oracles, one relative to which P and NP coincide and another relative to which they differ. Lesson 4.1 uses this result to explain what can be inferred from a comparison in the oracle model.</p>
             <p class="where">Lesson <a href="lab.html?module=4&amp;lesson=01-oracoli" title="Oracles, queries and complexity">4.1</a></p>
           </div>
         </li>
@@ -544,7 +544,7 @@
           <div><p class="year">1997</p><p class="kind">Primary source</p></div>
           <div>
             <p class="work">E. Bernstein, U. Vazirani, <a href="https://doi.org/10.1137/S0097539796300921"><em>Quantum Complexity Theory</em></a>, SIAM Journal on Computing 26, 1997, 1411–1473.</p>
-            <p>It defines the class BQP, proves the existence of an efficient universal machine and presents the hidden string problem. The introduction and the part on the problem are enough for a first reading.</p>
+            <p>Bernstein and Vazirani define BQP and establish the existence of an efficient universal quantum machine. The introduction and the section on the hidden string problem provide a starting point for Module 4.</p>
             <p class="where">Lessons <a href="lab.html?module=4&amp;lesson=01-oracoli" title="Oracles, queries and complexity">4.1</a>, <a href="lab.html?module=4&amp;lesson=02-bernstein" title="The Bernstein–Vazirani algorithm">4.2</a>, <a href="lab.html?module=algebra&amp;lesson=01-complessi" title="Complex numbers">A.1</a></p>
           </div>
         </li>
@@ -560,7 +560,7 @@
           <div><p class="year">1997</p><p class="kind">Primary source</p></div>
           <div>
             <p class="work">D. R. Simon, <a href="https://doi.org/10.1137/S0097539796298637"><em>On the Power of Quantum Computation</em></a>, SIAM Journal on Computing 26, 1997, 1474–1483.</p>
-            <p>It proves the first exponential separation valid also against classical algorithms that admit errors. The ten pages are clearly written and contain the scheme that Shor adapted to factoring.</p>
+            <p>In Simon’s problem the exponential gap in query counts persists even for randomised classical algorithms with bounded error. This assumption distinguishes the comparison from the one made in Module 3 for the Deutsch–Jozsa problem.</p>
             <p class="where">Lesson <a href="lab.html?module=4&amp;lesson=03-simon" title="Simon’s algorithm">4.3</a></p>
           </div>
         </li>
@@ -599,7 +599,7 @@
           <div><p class="year">1985</p><p class="kind">Historical or philosophical study</p></div>
           <div>
             <p class="work">M. T. Heideman, D. H. Johnson, C. S. Burrus, <a href="https://doi.org/10.1007/BF00348431"><em>Gauss and the History of the Fast Fourier Transform</em></a>, Archive for History of Exact Sciences 34, 1985, 265–277.</p>
-            <p>It recognises in a posthumous writing by Gauss, probably composed in 1805, the procedure that Cooley and Tukey published in 1965, and follows its intermediate rediscoveries.</p>
+            <p>In a posthumously published manuscript by Gauss, tentatively dated to 1805, the authors identify the procedure described by Cooley and Tukey in 1965. They trace its rediscoveries over the intervening century and a half.</p>
             <p class="where">Lesson <a href="lab.html?module=5&amp;lesson=01-fourier" title="The quantum Fourier transform">5.1</a></p>
           </div>
         </li>
@@ -632,13 +632,13 @@
     <section class="works" id="parte-6">
       <p class="eyebrow">Module 6</p>
       <h2><a href="lab.html?module=6">Quantum search</a></h2>
-      <p class="about">The algorithm and the proof that it cannot be improved should be read together: the second establishes the meaning of the first.</p>
+      <p class="about">To establish in what sense Grover’s search is optimal, we compare its query count with a lower bound that applies to any search procedure in the same model.</p>
       <ol>
         <li id="grover-1997" data-year="1997" data-kind="fonte">
           <div><p class="year">1997</p><p class="kind">Primary source</p></div>
           <div>
             <p class="work">L. K. Grover, <a href="https://doi.org/10.1103/PhysRevLett.79.325"><em>Quantum Mechanics Helps in Searching for a Needle in a Haystack</em></a>, Physical Review Letters 79, 1997, 325–328.</p>
-            <p>It expounds the algorithm in a more concise form than the communication of 1996. The four pages correspond to lesson 6.1.</p>
+            <p>In this four-page paper Grover gives a more concise account of the search algorithm than in his 1996 conference paper. Lesson 6.1 follows this presentation.</p>
             <p class="where">Lesson <a href="lab.html?module=6&amp;lesson=01-quattro" title="Search without structure">6.1</a></p>
           </div>
         </li>
@@ -646,7 +646,7 @@
           <div><p class="year">1998</p><p class="kind">Primary source</p></div>
           <div>
             <p class="work">M. Boyer, G. Brassard, P. Høyer, A. Tapp, <a href="https://doi.org/10.1002/(SICI)1521-3978(199806)46:4/5%3C493::AID-PROP493%3E3.0.CO;2-P"><em>Tight Bounds on Quantum Searching</em></a>, Fortschritte der Physik 46, 1998, 493–505.</p>
-            <p>It derives the probability of success after any number of iterations, treats the case of several solutions and that in which their number is unknown. It is the source of the geometrical interpretation of lesson 6.2.</p>
+            <p>Boyer and colleagues derive the success probability as a function of the iteration count, including the case of multiple solutions. The geometric interpretation used in Lesson 6.2 explains why the choice of iteration count must change when the number of solutions is unknown.</p>
             <p class="where">Lesson <a href="lab.html?module=6&amp;lesson=02-rotazione" title="Geometry and limits of quantum search">6.2</a> · <a href="https://arxiv.org/abs/quant-ph/9605034">Free text</a></p>
           </div>
         </li>
@@ -654,7 +654,7 @@
           <div><p class="year">1997</p><p class="kind">Primary source</p></div>
           <div>
             <p class="work">C. H. Bennett, E. Bernstein, G. Brassard, U. Vazirani, <a href="https://doi.org/10.1137/S0097539796300933"><em>Strengths and Weaknesses of Quantum Computing</em></a>, SIAM Journal on Computing 26, 1997, 1510–1523.</p>
-            <p>It proves that a search without structure requires a number of queries proportional at least to the square root of the possibilities. It follows that this route does not solve NP-complete problems in polynomial time.</p>
+            <p>For unstructured search, Bennett and colleagues show that the query count grows at least as the square root of the number of candidates. When the number of candidates is exponential in the input length, the lower bound is still exponential in that length.</p>
             <p class="where">Lesson <a href="lab.html?module=6&amp;lesson=02-rotazione" title="Geometry and limits of quantum search">6.2</a></p>
           </div>
         </li>
@@ -662,7 +662,7 @@
           <div><p class="year">1999</p><p class="kind">Primary source</p></div>
           <div>
             <p class="work">C. Zalka, <a href="https://doi.org/10.1103/PhysRevA.60.2746"><em>Grover’s Quantum Searching Algorithm Is Optimal</em></a>, Physical Review A 60, 1999, 2746–2751.</p>
-            <p>It refines the previous bound until it coincides with the number of queries of the algorithm, and shows that the search gains little from working in parallel.</p>
+            <p>Zalka sharpens the lower bound to match the number of queries Grover’s algorithm needs for a given success probability. He also examines how much search time can be saved by making queries in parallel.</p>
             <p class="where">Lesson <a href="lab.html?module=6&amp;lesson=02-rotazione" title="Geometry and limits of quantum search">6.2</a> · <a href="https://arxiv.org/abs/quant-ph/9711070">Free text</a></p>
           </div>
         </li>
@@ -670,7 +670,7 @@
           <div><p class="year">2002</p><p class="kind">Primary source</p></div>
           <div>
             <p class="work">G. Brassard, P. Høyer, M. Mosca, A. Tapp, <a href="https://doi.org/10.1090/conm/305/05215"><em>Quantum Amplitude Amplification and Estimation</em></a>, Contemporary Mathematics 305, American Mathematical Society, 2002, 53–74.</p>
-            <p>It extends the procedure to any algorithm that has a probability of success, and combines it with phase estimation in order to count the solutions. It is the reference of lesson 6.3.</p>
+            <p>Amplitude amplification extends Grover’s search to a starting state prepared by an algorithm with a given success probability. Combining the procedure with phase estimation yields the method for estimating the number of solutions discussed in Lesson 6.3.</p>
             <p class="where">Lesson <a href="lab.html?module=6&amp;lesson=03-amplificazione" title="Amplitude amplification">6.3</a> · <a href="https://arxiv.org/abs/quant-ph/0005055">Free text</a></p>
           </div>
         </li>
@@ -679,13 +679,13 @@
     <section class="works" id="parte-7">
       <p class="eyebrow">Module 7</p>
       <h2><a href="lab.html?module=7">Communicating and protecting</a></h2>
-      <p class="about">The first three works concern quantum cryptography, the fourth teleportation, the last two error correction.</p>
+      <p class="about">Brassard’s account introduces the papers by Wiesner and by Bennett and Brassard on quantum communication. The paper on teleportation is followed by the construction of the nine-qubit code and a treatment of quantum codes in the stabiliser formalism.</p>
       <ol>
         <li id="brassard-2005" data-year="2005" data-kind="studio">
           <div><p class="year">2005</p><p class="kind">Historical or philosophical study</p></div>
           <div>
             <p class="work">G. Brassard, <a href="https://doi.org/10.1109/ITWTPI.2005.1543949"><em>Brief History of Quantum Cryptography: A Personal Perspective</em></a>, IEEE Information Theory Workshop on Theory and Practice in Information-Theoretic Security, 2005, 19–23.</p>
-            <p>It recounts the years between Wiesner’s ideas and the first experiments, from the point of view of one of the protagonists. It is the reading with which to begin.</p>
+            <p>Brassard gives a first-hand account of the developments that led from Wiesner’s proposals to the first experiments in quantum cryptography. His account provides the historical context for the next two papers.</p>
             <p class="where">Lesson <a href="lab.html?module=7&amp;lesson=01-bb84" title="Quantum key distribution">7.1</a> · <a href="https://arxiv.org/abs/quant-ph/0604072">Free text</a></p>
           </div>
         </li>
@@ -693,7 +693,7 @@
           <div><p class="year">1983</p><p class="kind">Primary source</p></div>
           <div>
             <p class="work">S. Wiesner, <a href="https://doi.org/10.1145/1008908.1008920"><em>Conjugate Coding</em></a>, ACM SIGACT News 15 (1), 1983, 78–88.</p>
-            <p>Written at the end of the 1960s and published with great delay, it proposes to record information in incompatible bases, and obtains from this a money impossible to forge and the transmission of two messages of which only one can be read.</p>
+            <p>In a paper conceived in the late 1960s and published in 1983, Wiesner proposes encoding information in incompatible bases. His examples include verifying a banknote and choosing which of two messages to read.</p>
             <p class="where">Lessons <a href="lab.html?module=7&amp;lesson=01-bb84" title="Quantum key distribution">7.1</a>, <a href="lab.html?module=fisica&amp;lesson=10-ritorno" title="From the classical limit to the quantum resource">O.10</a></p>
           </div>
         </li>
@@ -701,7 +701,7 @@
           <div><p class="year">1984</p><p class="kind">Primary source</p></div>
           <div>
             <p class="work">C. H. Bennett, G. Brassard, <a href="https://doi.org/10.1016/j.tcs.2014.05.025"><em>Quantum Cryptography: Public Key Distribution and Coin Tossing</em></a>, International Conference on Computers, Systems and Signal Processing, Bangalore, 1984; reprinted in Theoretical Computer Science 560, 2014, 7–11.</p>
-            <p>It contains the BB84 protocol in its original form, illustrated with a table. The same article proposes coin tossing at a distance and points out its weakness, due to entanglement.</p>
+            <p>Bennett and Brassard’s table illustrates the sequence of operations performed by the two participants in the original formulation of BB84. The second part of the paper also considers coin tossing at a distance.</p>
             <p class="where">Lesson <a href="lab.html?module=7&amp;lesson=01-bb84" title="Quantum key distribution">7.1</a></p>
           </div>
         </li>
@@ -709,7 +709,7 @@
           <div><p class="year">1993</p><p class="kind">Primary source</p></div>
           <div>
             <p class="work">C. H. Bennett and others, <a href="https://doi.org/10.1103/PhysRevLett.70.1895"><em>Teleporting an Unknown Quantum State via Dual Classical and Einstein-Podolsky-Rosen Channels</em></a>, Physical Review Letters 70, 1993, 1895–1899.</p>
-            <p>It describes the teleportation protocol and discusses its compatibility with the impossibility of copying and of communicating faster than light. Lesson 7.3 repeats its calculation with the gates of a circuit.</p>
+            <p>In introducing quantum teleportation, Bennett and colleagues explain how the protocol respects both the no-cloning theorem and the relativistic limit on the speed of communication. Lesson 7.3 recasts their calculation in circuit notation.</p>
             <p class="where">Lesson <a href="lab.html?module=7&amp;lesson=03-teletrasporto" title="Quantum teleportation">7.3</a></p>
           </div>
         </li>
@@ -717,7 +717,7 @@
           <div><p class="year">1995</p><p class="kind">Primary source</p></div>
           <div>
             <p class="work">P. W. Shor, <a href="https://doi.org/10.1103/PhysRevA.52.R2493"><em>Scheme for Reducing Decoherence in Quantum Computer Memory</em></a>, Physical Review A 52, 1995, R2493–R2496.</p>
-            <p>It constructs the nine-qubit code and shows that an arbitrary error can be corrected without knowing the protected state. It consists of four pages, which take up the repetition code of lesson 7.4 and lead to that of lesson 7.5.</p>
+            <p>Shor’s nine-qubit code corrects an arbitrary error on any one qubit without requiring knowledge of the encoded state. The four-page paper connects the repetition code of Lesson 7.4 with the construction studied in Lesson 7.5.</p>
             <p class="where">Lessons <a href="lab.html?module=7&amp;lesson=04-sindrome" title="Error correction">7.4</a>, <a href="lab.html?module=7&amp;lesson=05-codici" title="Codes for arbitrary errors">7.5</a></p>
           </div>
         </li>
@@ -725,7 +725,7 @@
           <div><p class="year">1997</p><p class="kind">Textbook or survey</p></div>
           <div>
             <p class="work">D. Gottesman, <a href="https://arxiv.org/abs/quant-ph/9705052"><em>Stabilizer Codes and Quantum Error Correction</em></a>, doctoral thesis, California Institute of Technology, 1997.</p>
-            <p>It brings the known codes together in the stabiliser formalism, which describes a state by means of the operators that leave it unchanged. The first chapters serve as an introduction to the subject.</p>
+            <p>Gottesman describes a code space in terms of operators that leave every vector in it unchanged. The opening chapters introduce the stabiliser formalism as a common setting for comparing quantum codes.</p>
             <p class="where">Lesson <a href="lab.html?module=7&amp;lesson=05-codici" title="Codes for arbitrary errors">7.5</a></p>
           </div>
         </li>
@@ -734,7 +734,7 @@
     <section class="works" id="parte-8">
       <p class="eyebrow">Module 8</p>
       <h2><a href="lab.html?module=8">Resisting a quantum computer</a></h2>
-      <p class="about">The subject is evolving rapidly: the survey of 2009 and the articles on lattices precede the works of November 2026 discussed in lesson 8.2, which should be taken into account while reading.</p>
+      <p class="about">The 2009 survey and early papers on lattices are followed by FIPS 203 and NIST’s report on the transition to post-quantum standards. The last paper concerns the experimental comparison between quantum sampling and classical simulation discussed in Lesson 8.4.</p>
       <ol>
         <li id="micciancio-2009" data-year="2009" data-kind="manuale">
           <div><p class="year">2009</p><p class="kind">Textbook or survey</p></div>
@@ -764,7 +764,7 @@
           <div><p class="year">2024</p><p class="kind">Primary source</p></div>
           <div>
             <p class="work">NIST, <a href="https://doi.org/10.6028/NIST.FIPS.203"><em>FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard</em></a>, National Institute of Standards and Technology, 2024.</p>
-            <p>It is the standard that defines ML-KEM, with algorithms, parameters and key sizes. The introduction and the general description can be read without difficulty after lesson 8.3.</p>
+            <p>FIPS 203 specifies the ML-KEM key-encapsulation mechanism. After Lesson 8.3, readers can compare the general description of the mechanism with the tables of key sizes for each parameter set.</p>
             <p class="where">Lessons <a href="lab.html?module=8&amp;lesson=01-minaccia" title="The effects of quantum computing on cryptography">8.1</a>, <a href="lab.html?module=8&amp;lesson=03-equazioni" title="Equations with errors">8.3</a></p>
           </div>
         </li>
@@ -772,7 +772,7 @@
           <div><p class="year">2026</p><p class="kind">Primary source</p></div>
           <div>
             <p class="work">NIST, <a href="https://doi.org/10.6028/NIST.IR.8547"><em>IR 8547: Transition to Post-Quantum Cryptography Standards</em></a>, National Institute of Standards and Technology, 2026.</p>
-            <p>It indicates which algorithms are to be abandoned and according to what timetable. In December 2026 the institute announced earlier dates, not yet published: before referring to it, the version in force should be checked.</p>
+            <p>The October 2026 report sets out NIST’s timetable for the transition to post-quantum standards. In its statement of 3 December 2026, the institute announced plans to bring the deadlines forward without specifying new dates in that statement.</p>
             <p class="where">Lesson <a href="lab.html?module=8&amp;lesson=01-minaccia" title="The effects of quantum computing on cryptography">8.1</a></p>
           </div>
         </li>
@@ -780,7 +780,7 @@
           <div><p class="year">2019</p><p class="kind">Primary source</p></div>
           <div>
             <p class="work">F. Arute and others, <a href="https://doi.org/10.1038/s41586-019-1666-5"><em>Quantum Supremacy Using a Programmable Superconducting Processor</em></a>, Nature 574, 2019, 505–510.</p>
-            <p>It reports a sampling performed with 53 qubits in a time that the authors judged unattainable for a classical computer. Lesson 8.4 recalls that better classical algorithms later reduced the gap, which subsequent experiments restored.</p>
+            <p>Arute and colleagues compare the sampling time measured on a 53-qubit processor with an estimate of the time required for classical simulation. Lesson 8.4 traces how advances in classical algorithms and subsequent experiments changed the comparison.</p>
             <p class="where">Lesson <a href="lab.html?module=8&amp;lesson=04-conclusione" title="The Church–Turing thesis in the light of the course">8.4</a></p>
           </div>
         </li>

@@ -2376,45 +2376,45 @@ export default {
   Fondamenti: 'Foundations',
   'Teoria classica della computazione': 'The classical foundations',
   'Macchine, linguaggi, complessità, informazione.': 'Machines, languages, complexity, information.',
-  'Il modello di Turing delimita la classe dei problemi decidibili. Lo studio dei circuiti e della complessità consente di valutare il costo del calcolo, mentre la teoria di Shannon quantifica l’informazione trasmessa.':
-    'The classical theory of computation, from which the quantum one moves: the Turing machine and its limits, circuits and the cost of irreversibility, complexity classes, entropy and secrecy.',
+  'Il modello di Turing delimita la classe dei problemi decidibili. Per ciascun algoritmo che risolve uno di questi problemi si possono stimare il tempo e la memoria necessari in funzione della lunghezza dell’ingresso. Il modulo affronta inoltre il costo fisico della cancellazione di un bit e la misura dell’informazione proposta da Shannon.':
+    'The Turing model characterises the class of decidable problems. For each algorithm that solves such a problem we can estimate the time and space it requires as a function of input length. The module also examines the physical cost of erasing a bit and Shannon’s measure of information.',
   Origini: 'Origins',
   'Origini della meccanica quantistica': 'From classical mechanics to quantum mechanics',
   'Stato, campo, probabilità, quanti, interpretazioni.':
     'State, field, probability, quanta, interpretations.',
-  'Le controversie sulla natura della luce e sull’equilibrio termico della radiazione chiariscono l’origine dell’ipotesi dei quanti. Le fonti storiche documentano la formazione della teoria e il dibattito sulla sua interpretazione.':
-    'How classical physics arrived at quantum physics, from 1687 to 1985: the problems, the experiments and the hypotheses of every passage, and the epistemological questions that it raised, some of which remain open.',
+  'Nello studio della radiazione in equilibrio termico, Planck introdusse gli elementi di energia. Le fonti dell’epoca documentano il dibattito sulla natura della luce e sulle diverse interpretazioni della teoria quantistica.':
+    'Planck introduced energy elements in his study of radiation in thermal equilibrium. Contemporary sources trace the debate over the nature of light and the competing interpretations of quantum theory.',
   Algebra: 'Algebra',
   'Algebra lineare e teoria dei gruppi': 'The algebra of quantum theory',
   'Numeri complessi, operatori, prodotto tensoriale, gruppi.':
     'Complex numbers, operators, tensor product, groups.',
-  'Gli spazi vettoriali complessi forniscono il linguaggio per descrivere gli stati quantistici. Le dimostrazioni del teorema spettrale e della decomposizione di Schmidt ne illustrano le applicazioni alle misure e ai sistemi composti.':
-    'The mathematics of the book, with the proofs and the history of the ideas: complex numbers, vector spaces, Fourier analysis, the spectral theorem, the tensor product, density matrices, groups and linear algebra on bits.',
+  'Negli spazi vettoriali complessi il teorema spettrale lega i possibili esiti di una misura agli autovalori di un operatore. Per un sistema composto da due parti, la decomposizione di Schmidt stabilisce quando lo stato puro del sistema si possa scrivere come prodotto di due stati.':
+    'In a complex vector space, the spectral theorem relates the possible outcomes of a measurement to the eigenvalues of an operator. For a system with two parts, the Schmidt decomposition tells us when a pure state of the whole system can be written as a product of two states.',
   Meccanica: 'Mechanics',
   'Dinamica e quantizzazione dei sistemi fisici': 'From waves to energy levels',
   'Equazione di Schrödinger, barriere, livelli, spin.': 'Schrödinger’s equation, barriers, levels, spin.',
-  'Il confronto fra le onde classiche e le soluzioni dell’equazione di Schrödinger chiarisce l’origine dei livelli discreti di energia. Lo studio dello spin introduce il modello fisico di un qubit.':
-    'From classical waves to the postulates of quantum mechanics. The course covers the Hamiltonian, Schrödinger’s equation, uncertainty, tunnelling, the oscillator and spin, leading to the two-state systems that realise a qubit.',
+  'Le condizioni al contorno selezionano i modi di vibrazione di una corda e, nell’equazione di Schrödinger per una buca di potenziale, determinano i livelli di energia degli stati legati. Le due componenti dello stato di spin di un elettrone forniscono un primo esempio fisico di qubit.':
+    'Boundary conditions select the modes of a vibrating string and, in the Schrödinger equation for a potential well, determine the energies of the bound states. The two components of an electron’s spin state provide a first physical example of a qubit.',
   Fenomeni: 'Phenomena',
   'Il qubit e i fenomeni di interferenza': 'From phenomena to the qubit',
   'Onde, cammini e ambiente.': 'Waves, paths and environment.',
-  'In un interferometro a due cammini la probabilità di ciascun esito dipende dalla fase relativa delle ampiezze. Il modello permette di studiare gli effetti dell’interazione di un qubit con l’ambiente.':
-    'The interference between two paths, the definition of qubit, the effect of the environment on superpositions and the devices with which a qubit is realised.',
+  'Quando i due cammini di un interferometro si ricongiungono, le probabilità di rivelazione dipendono dalla fase relativa delle ampiezze. Se l’ambiente conserva informazioni sul cammino percorso, il contrasto delle frange si attenua.':
+    'When the paths of an interferometer meet again, the detection probabilities depend on the relative phase of the amplitudes. If the environment retains information about the path taken, the interference fringes lose contrast.',
   Matematica: 'Mathematics',
   'Stati, operatori e misure': 'The mathematical tools',
   'Vettori, matrici, prodotto tensoriale.': 'Vectors, matrices, tensor product.',
-  'La rappresentazione matriciale delle porte permette di calcolare le probabilità di misura e di confrontarle con i risultati simulati. Il prodotto tensoriale estende la descrizione ai sistemi di più qubit.':
-    'The tools of linear algebra necessary for the rest of the course, each verified with a program: vectors, unitary matrices, eigenvalues, observables and the tensor product.',
+  'Moltiplicando le matrici delle porte nell’ordine prescritto dal circuito si ricavano le ampiezze finali. Le probabilità che se ne deducono si possono confrontare con le frequenze osservate in una serie di misure simulate, anche su registri di più qubit.':
+    'The ordered product of the gate matrices determines the final amplitudes. We can compare the resulting probabilities with the frequencies observed in repeated simulated measurements, including measurements on multi-qubit registers.',
   Circuiti: 'Circuits',
   'Circuiti quantistici e calcolo reversibile': 'From the qubit to the program',
   'Circuiti, reversibilità, Deutsch–Jozsa.': 'Circuits, reversibility, Deutsch–Jozsa.',
-  'Per valutare una funzione su una sovrapposizione di ingressi occorre realizzarla con porte reversibili. Gli algoritmi di Deutsch e di Deutsch–Jozsa mostrano come ricavarne una proprietà con una sola interrogazione.':
-    'The reading and writing of a circuit, the reversibility required of every quantum computation and the first problem solved with a single query.',
+  'Una rete di porte reversibili può valutare una funzione su una sovrapposizione di ingressi. Negli algoritmi di Deutsch e di Deutsch–Jozsa una sola interrogazione basta a distinguere, fra le funzioni ammesse, quelle costanti da quelle bilanciate.':
+    'A network of reversible gates can evaluate a function on a superposition of inputs. In the Deutsch and Deutsch–Jozsa algorithms, a single query distinguishes constant functions from balanced ones under the promise that the function belongs to one of these two classes.',
   'Stringhe nascoste': 'Hidden strings',
   'Complessità degli algoritmi a oracolo': 'Information hidden in a function',
   'Bernstein–Vazirani e Simon.': 'Bernstein–Vazirani and Simon.',
-  'Il numero di interrogazioni a un oracolo fornisce un criterio per confrontare algoritmi classici e quantistici. I problemi di Bernstein e Vazirani e di Simon illustrano due forme di vantaggio quantistico.':
-    'The notion of oracle and two problems in which a function depends on an unknown string: the first requires a single query, the second a system of equations.',
+  'Nei problemi di Bernstein e Vazirani e di Simon il confronto fra algoritmi classici e quantistici si fonda sul numero di interrogazioni rivolte allo stesso oracolo. Nei due casi il divario cresce in modo diverso con la lunghezza dell’ingresso.':
+    'In the Bernstein–Vazirani and Simon problems, we compare classical and quantum algorithms by counting queries to the same oracle. The gap grows at different rates with the input length in the two problems.',
   'Fourier e Shor': 'Fourier and Shor',
   'Trasformata di Fourier e algoritmo di Shor': 'From periodicity to Shor',
   'Trasformata di Fourier, periodo, frazioni continue, RSA.':
@@ -2423,17 +2423,17 @@ export default {
     'The circuit of the Fourier transform, the search for a period, the continued fractions that derive it from the reading and the decryption of an RSA message, with numbers small enough to follow every step.',
   'La ricerca quantistica': 'Quantum search',
   'Ricerca e amplificazione di ampiezza.': 'Search and amplitude amplification.',
-  'L’interpretazione geometrica dell’algoritmo di Grover permette di determinare il numero di iterazioni che massimizza la probabilità di successo e di estendere il procedimento ad altri algoritmi.':
-    'A search that employs a number of queries proportional to the square root of the possibilities, its geometric interpretation, the proof that the advantage is the greatest possible and the extension to any algorithm.',
+  'Ogni iterazione dell’algoritmo di Grover ruota il vettore di stato in un piano. L’angolo di rotazione determina dopo quante iterazioni convenga misurare il registro. La stessa costruzione geometrica si applica all’amplificazione della probabilità di successo di altri algoritmi.':
+    'Each iteration of Grover’s algorithm rotates the state vector in a plane. The angle of rotation determines how many iterations to perform before measuring the register. The same geometry applies to amplifying the success probability of other algorithms.',
   Protocolli: 'Protocols',
   'Comunicazione quantistica e correzione degli errori': 'Communicating and protecting',
   'BB84, codifica superdensa, teletrasporto, codici.': 'BB84, superdense coding, teleportation, codes.',
-  'I protocolli di comunicazione mostrano il ruolo delle misure e dell’entanglement nella trasmissione dell’informazione. I codici quantistici permettono di rilevare e correggere errori senza misurare direttamente lo stato protetto.':
-    'The distribution of keys and the impossibility of copying, dense coding and teleportation, the codes that protect quantum information from errors.',
+  'Nel teletrasporto quantistico il destinatario sceglie la correzione da applicare al proprio qubit in base a due bit ricevuti dal mittente. Nei codici quantistici la misura della sindrome fornisce l’informazione necessaria per la correzione senza rivelare lo stato protetto.':
+    'In quantum teleportation, the recipient uses two bits from the sender to choose a correction for the receiving qubit. In a quantum code, a syndrome measurement supplies the information needed to correct errors without revealing the encoded state.',
   'Crittografia post-quantistica': 'Resisting a quantum computer',
   'Cifrari esposti, reticoli, equazioni con errori.': 'Exposed ciphers, lattices, equations with errors.',
-  'La transizione agli standard post-quantistici richiede di distinguere gli impieghi dei diversi sistemi crittografici. Il modulo introduce le costruzioni basate sui reticoli e riprende la discussione sulla tesi di Church–Turing.':
-    'The effects of quantum algorithms on the ciphers in use, the problems on lattices, on which the new standards are founded, and a concluding assessment of the Church–Turing thesis.',
+  'La transizione agli standard post-quantistici richiede di distinguere lo scambio delle chiavi dalla firma digitale. Il modulo introduce le costruzioni basate sui reticoli e riprende la tesi di Church–Turing alla luce del confronto fra simulazione classica e calcolo quantistico.':
+    'The transition to post-quantum standards calls for a distinction between key establishment and digital signatures. The module introduces lattice-based constructions and revisits the Church–Turing thesis in the light of the comparison between classical simulation and quantum computation.',
   Premesse: 'Premises',
   Teoria: 'Theory',
   'Calcolo quantistico': 'Quantum computing',

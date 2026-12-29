@@ -10,9 +10,17 @@ VIEWS = ['amplitudes', 'interference', 'spheres', 'matrix', 'bonds']
 
 
 def entry(page, base):
-    page.goto(base)
-    expect(page.locator('.choices > li')).to_have_count(12)
-    expect(page.locator('.choices figure > svg')).to_have_count(12)
+    for path in ('en/', ''):
+        page.goto(base + path)
+        choices = page.locator('.choices')
+        expect(page.locator('.choices > li')).to_have_count(12)
+        expect(choices.locator('figure > svg')).to_have_count(12)
+        # Circuit diagrams describe their operations. Each of the four other plots names its figure.
+        named = re.compile(r'\S')
+        expect(choices.get_by_role('img', name=named)).to_have_count(8)
+        plots = choices.get_by_role('figure', name=named)
+        expect(plots).to_have_count(4)
+        assert len(set(plots.evaluate_all('nodes => nodes.map(n => n.ariaLabel)'))) == 4, path
     expect(page.locator('.part')).to_have_text(['Premesse', 'Teoria', 'Calcolo quantistico'])
     page.click('.choices a[href$="modulo=3"]')
     expect(page.locator('#title')).to_have_text('Circuiti quantistici e calcolo reversibile')
@@ -110,6 +118,28 @@ def editor(page, base):
     page.locator('#panel-guide .gates button').first.click()
     assert typed.input_value().strip()
     report('guida: le porte entrano nel programma')
+
+
+def guide_samples(page, base):
+    """Run the program printed in each guide and reproduce its two samples from the initial seed."""
+    for path in ('lab.html?modulo=3&sezione=guida', 'en/lab.html?module=3&section=guida'):
+        ready(page, base + path)
+        guide = page.locator('#panel-guide .guide')
+        example = guide.locator('p code', has_text='measure q;')
+        expect(example).to_be_visible()
+        page.locator('textarea').fill(example.inner_text())
+        page.click('#run')
+        results = page.locator('#panel-results')
+        results.locator('select').select_option('100')
+        rows = results.locator('tbody tr')
+        expect(rows.locator('th')).to_have_text(['0', '1'])
+        expect(rows.locator('td:first-of-type')).to_have_text(['50%', '50%'])
+        for index, count in enumerate(('47', '51')):
+            if index:
+                results.locator('button').click()
+            expect(rows.last.locator('td:last-child')).to_have_text(count)
+            expect(guide).to_contain_text(count)
+    report('guida: il programma in entrambe le lingue riproduce i due campioni di 100 misure')
 
 
 def regressions(page, base):
@@ -324,6 +354,7 @@ def main():
                 examples,
                 steps,
                 editor,
+                guide_samples,
                 regressions,
                 reading,
                 exercises,
