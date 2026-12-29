@@ -155,6 +155,41 @@ for (const language of ['it', 'en']) {
     assert.ok(!prepare('h q; swap q[0], q[1];'));
     assert.ok(!prepare('gate pair a,b { h a; h b; cx a,b; } pair q[0],q[1];'));
   });
+  test(`${language}: gli oracoli di fase devono agire correttamente anche su ingressi diversi da quello uniforme`, () => {
+    for (const [file, register, high] of [
+      ['6/01-quattro', 'q', 1],
+      ['6/03-amplificazione', 'a', 2],
+    ]) {
+      const task = exercise(file);
+      const insert = gates => task.start.replace(`h ${register};`, `h ${register}; ${gates}`);
+      const low = `${register}[0]`;
+      const oracle = `negctrl @ z ${low}, ${register}[${high}];`;
+      assert.ok(check(insert(oracle), task).passed);
+      assert.ok(check(insert(`x ${low}; z ${low}; x ${low}; z ${low}; ${oracle}`), task).passed);
+      const wrong = insert(`x ${low}; ${oracle}`);
+      assert.deepEqual(outcomes(compile(wrong)).table, outcomes(compile(task.solution)).table);
+      assert.ok(!check(wrong, task).passed);
+      assert.ok(!check(insert(`reset ${low}; ${oracle}`), task).passed);
+    }
+  });
+  test(`${language}: il diffusore conserva le fasi relative tra le due soluzioni`, () => {
+    const task = exercise('6/02-rotazione');
+    const insert = gates => task.start.replace('c = measure q;', gates + ' c = measure q;');
+    const diffuser = 'h q; x q; h q[0]; ccx q[2], q[1], q[0]; h q[0]; x q; h q;';
+    assert.ok(check(insert(diffuser), task).passed);
+    for (const wrong of [
+      insert(diffuser + ' z q[2];'),
+      'qubit[3] q; bit[3] c; h q[2]; x q[0]; c = measure q;',
+    ]) {
+      const table = outcomes(compile(wrong)).table;
+      assert.deepEqual(
+        table.map(([label]) => label),
+        ['001', '101'],
+      );
+      assert.ok(table.every(([, p]) => Math.abs(p - 0.5) < 1e-9));
+      assert.ok(!check(wrong, task).passed);
+    }
+  });
   test(`${language}: codifica e correzioni equivalenti, senza sostituire il protocollo`, () => {
     const pair = exercise('7/02-superdensa');
     const transfer = exercise('7/03-teletrasporto');

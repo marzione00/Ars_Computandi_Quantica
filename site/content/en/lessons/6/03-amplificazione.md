@@ -12,11 +12,11 @@ Let $W$ be a circuit without measurements that transforms $\ket{0 \ldots 0}$ int
 
 $$\ket{\psi} = \sqrt{1 - p}\,\ket{A} + \sqrt{p}\,\ket{B},$$
 
-identical to (1) of the previous lesson with $\sin\theta = \sqrt{p}$. The reflection about $\ket{A}$ is obtained as before from the oracle; the one about $\ket{\psi}$ is realised by applying the inverse of $W$, which brings $\ket{\psi}$ back to $\ket{0 \ldots 0}$, then the change of sign relating to this state, and again $W$:
+where $\sin\theta = \sqrt{p}$, as in (1) of lesson 6.2. The oracle reflects about the line through $\ket{A}$ in this plane. To reflect about $\ket{\psi}$, first apply the inverse of $W$, which maps $\ket{\psi}$ to $\ket{0 \ldots 0}$. Keep the all-zero component fixed and negate its orthogonal complement. Applying $W$ again gives
 
 $$2\ket{\psi}\bra{\psi} - I = W\left(2\ket{0}\bra{0} - I\right)W^{-1}.$$
 
-When $W$ is composed of gates H alone, Grover’s diffuser is found again. After $k$ iterations the probability of success is $\sin^2((2k+1)\theta)$, and to bring it close to 1 about $\pi/(4\sqrt{p})$ of them are needed.
+When $W$ applies one H gate to each qubit, (2) is Grover’s diffuser. After $k$ iterations the success probability is $\sin^2((2k+1)\theta)$. For a small initial probability, the first peak occurs after about $\pi/(4\sqrt{p})$ iterations.
 
 ## A Boolean formula {#formula}
 
@@ -24,7 +24,7 @@ Take again the formula of module 0, $(x_2 \vee x_1) \wedge \neg x_0$, satisfied 
 
 $$P_1 = p\,(3 - 4p)^2 = \frac{3}{8} \cdot \left(\frac{3}{2}\right)^2 = \frac{27}{32} \approx 0.844.$$
 
-The program shows how a classical check becomes an oracle: the value of the disjunction is computed on an auxiliary qubit, used to change the sign and then erased by repeating the same operations in the opposite order, because otherwise the auxiliary would remain entangled with the register and the diffuser would have no effect.
+The circuit computes the disjunction in an auxiliary qubit, uses it to control a phase and then reverses the computation. Unless the auxiliary qubit is restored, assignments with different disjunction values remain associated with orthogonal states of that qubit. Their contributions cannot interfere with one another. Omitting the inverse disjunction reduces the success probability to 15/32.
 
 ```esempio vista=results
 // Looks for an assignment that satisfies the formula (x2 OR x1) AND NOT x0.
@@ -82,29 +82,29 @@ c = measure a;
 111 1/32
 ```
 
-The three assignments that satisfy the formula, 010, 100 and 110, each have probability 9/32. A second iteration would take the angle beyond 180° and would make the probability decrease, because $\theta$ is already large: amplification is useful when the solutions are rare.
+The three satisfying assignments, 010, 100 and 110, each have probability 9/32. Since $\theta$ is about 37.8°, a second iteration would take the angle to about 188.8° and reduce the success probability to 3/128.
 
 ## Certain success {#esatta}
 
-If $p$ is known, the last step can be corrected so that the final angle is exactly 90°, by suitably decreasing the initial probability or by replacing the changes of sign with smaller phases, and the algorithm becomes exact. In this way Brassard and Høyer made Simon’s algorithm deterministic, and the same technique applies to every quantum algorithm whose probability of success is known.
+If $p$ is known and positive, one can reduce the initial success probability so that an odd multiple of the new angle is exactly 90°, or adjust the phases in the final iteration. Brassard and Høyer used exact amplification for Simon’s problem in 1997. The general construction appears in Theorem 4 of the 2002 paper by Brassard, Høyer, Mosca and Tapp.
 
 ## The estimation of the amplitude {#stima}
 
-The iteration is a rotation by $2\theta$, and its eigenvalues are $e^{\pm 2 i \theta}$. The phase estimation of module 5, applied to this operator, thus gives $\theta$ and with it $p = \sin^2\theta$. With $T$ applications of the iteration the error on the estimate of $p$ is of the order of
+In the plane of (1) the iteration is a rotation by $2\theta$ with eigenvalues $e^{\pm 2 i \theta}$. Either eigenphase gives the same angle $\theta$ in the first quadrant and hence the same probability $p = \sin^2\theta$. In phase estimation a controlled iteration is required, so the global sign of the diffuser in 6.1 becomes a relative phase and must be taken into account. For a fixed probability strictly between zero and one and a sufficiently large number $T$ of applications, the leading term in the absolute error bound for $p$ is proportional to
 
 $$\frac{\sqrt{p\,(1-p)}}{T},$$
 
-while with $T$ independent samples it would be $\sqrt{p(1-p)/T}$. To obtain one more decimal digit ten times as many operations are enough, instead of a hundred. When the probability sought is the fraction $M/N$ of the solutions the procedure counts them, and this application is known as quantum counting; in general it speeds up quadratically any Monte Carlo method whose sampling can be carried out reversibly.
+whereas the standard deviation of the frequency in $T$ independent trials is $\sqrt{p(1-p)/T}$. Theorem 12 of the 2002 paper guarantees a bound with probability at least 0.81 that includes an additional term inversely proportional to the square of the number of applications. This term can matter near zero and one. For a uniform initial distribution, the success probability is $M/N$. Multiplying its estimate by the number of elements gives an estimate of the number of solutions, a procedure known as quantum counting.
 
 ## The classical counterpart {#classico}
 
 The classical amplification of probability, introduced in module 0, consists in repetition: if an algorithm succeeds with probability $p$ and success can be recognised, $1/p$ runs are needed on average, against the $1/\sqrt{p}$ of the quantum version. The classical runs, however, are independent, and can be interrupted and distributed among several machines, while the quantum iterations must follow one another in the same coherent state, so that the depth of the circuit grows in proportion to their number.
 
-The gain is limited, but the method applies under very general conditions. The classical algorithms for satisfiability, which explore a tree of choices excluding the useless branches in advance, or which start from a random assignment and correct it in small steps, have a probability of success per single run far greater than $2^{-n}$, and amplification, applied to those same algorithms, halves its exponent. From the practical point of view the slowness of the gates protected from errors must however be taken into account: an advantage that is only quadratic is absorbed by the difference in speed between the two kinds of computer, unless the problem is large enough to require a very long computing time.
+A uniform guess for a formula with n variables and exactly one satisfying assignment succeeds with probability $2^{-n}$. A Monte Carlo method that uses the clauses may assign greater probability to the solution. A comparison of running times must include the cost of reversible preparation, its inverse and the test for success.
 
 ## Exercise: Another formula {#altra_formula}
 
-Write the oracle for the formula $x_2 \wedge \neg x_0$, satisfied by two assignments out of eight. With $p = 1/4$ a single iteration is sufficient to obtain certain success.
+Insert the phase oracle for $x_2 \wedge \neg x_0$ without changing the preparation, diffuser or measurement. Identify the two satisfying assignments and check that, starting with $p = 1/4$, each is obtained with probability 1/2 after one iteration.
 
 ```inizio
 qubit[3] a;
@@ -146,6 +146,9 @@ ctrl(2) @ z a[2], a[1], a[0];
 x a;
 h a;
 c = measure a;
+```
+```regola dopo=3
+Keep the preparation, diffuser and measurement unchanged. Only the amplitudes of 100 and 110 should change sign.
 ```
 ```suggerimento
 For this formula no ancilla is needed: a gate `cz` between two gates X is sufficient.

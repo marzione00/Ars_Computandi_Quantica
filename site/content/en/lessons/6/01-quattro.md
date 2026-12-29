@@ -9,9 +9,11 @@ The algorithms of Simon and of Shor owe their effectiveness to a regularity of t
 
 ## The problem and its classical cost {#problema}
 
-Let $f$ be a function that associates a bit with each of $N$ elements, and let the **solutions** be the elements on which it is 1. Suppose that there is a single solution and that the function is accessible only through an oracle. A classical procedure examines the elements one after another, and since every negative answer excludes only the element queried, after $k$ queries the probability of having met the solution is $k/N$; on average $(N+1)/2$ of them are needed, and no classical strategy can reduce their number.
+An oracle evaluates a Boolean function $f$ on a set of $N$ elements. The **solutions** are the elements on which the function returns one. Suppose there is just one solution, equally likely to be in any position. Each negative answer leaves all untested elements equally likely, so the probability of a positive answer after $k$ distinct queries is $k/N$. The mean number of queries up to and including the positive answer is $(N+1)/2$.
 
-The title of the original article refers to the search of a database, but the comparison must be understood with caution. The oracle is a circuit capable of recognising a solution when it is presented with one, for example of verifying whether a key correctly decrypts a message or whether an assignment satisfies a formula. For a list of data without rules the circuit would have to contain the list itself, and its construction would have a cost proportional to $N$, sufficient to cancel the benefit.
+If the task is to identify the solution, the last element need not be tested once all others have been ruled out. For four elements, the four possible costs are 1, 2, 3 and 3 queries, with a mean of 9/4.
+
+The word “database” in the title of Grover’s paper deserves some care. A circuit can test an assignment directly from a Boolean formula, as in lesson 6.3. If all we have is a table of $N$ values, reading the entire table to build the oracle already takes work proportional to its length. The query model excludes this setup cost.
 
 ## The two operations {#operazioni}
 
@@ -25,7 +27,7 @@ The second, the **diffuser**, does not depend on $f$ and transforms every amplit
 
 $$a_x \mapsto 2\bar{a} - a_x.$$
 
-The oracle makes the amplitude of the solution negative and leaves the mean slightly lower than the remaining amplitudes. The reflection that follows brings the latter back almost to their previous value and transfers to the solution about twice the mean, increasing its modulus.
+Equation (2) reverses the deviation of each amplitude from the mean and preserves the mean itself. With eight elements the first query changes the sign of one amplitude, bringing the mean down to about 0.265. Reflection takes the amplitude of the solution from about −0.354 to 0.884, giving a success probability of 25/32.
 
 ```figura nome=media
 Two iterations of the algorithm on eight elements, with solution 101. The columns pointing downwards represent negative amplitudes, the red line the mean.
@@ -37,7 +39,7 @@ With $N = 4$ the calculation is completed in a single iteration. The initial amp
 
 $$\bar{a} = \frac{1}{4}\left(3 \cdot \frac{1}{2} - \frac{1}{2}\right) = \frac{1}{4}.$$
 
-By (2) the three ordinary amplitudes become $2 \cdot 1/4 - 1/2 = 0$, and that of the solution $2 \cdot 1/4 + 1/2 = 1$. The measurement gives the solution with certainty after a single query, while a classical procedure requires up to three.
+By (2) the three unmarked amplitudes become $2 \cdot 1/4 - 1/2 = 0$ and the amplitude of the solution becomes $2 \cdot 1/4 + 1/2 = 1$. A single query therefore gives the solution with certainty, whereas a classical search can require three queries. In the Amplitudes view the arrow for 11 points left just before measurement. The next section explains the sign difference.
 
 ```esempio vista=amplitudes
 // Finds the solution 11 among four elements with a single query.
@@ -111,11 +113,13 @@ c = measure q;
 
 ## The classical counterpart {#classico}
 
-Exhaustive search is the most general procedure in computer science, and the term of comparison for all the others. A probabilistic algorithm that draws elements at random has at each step a probability of success $1/N$, and after $k$ steps a probability close to $k/N$, which grows linearly with the number of attempts. Grover’s algorithm increases at every step, by an almost constant quantity, the **amplitude** of the solution, which after $k$ steps is of the order of $2k/\sqrt{N}$; the probability, which is its square, grows as $4k^2/N$. The quadratic advantage therefore derives from Born’s rule, because what grows in proportion to the number of steps is the amplitude, of which the probability is the square.
+In a classical search without replacement each new query adds $1/N$ to the probability of having received a positive answer. After $k$ queries this probability is exactly $k/N$. A final guess among the untested elements gives one more chance of success.
+
+In the early iterations the mean changes very little, so the **amplitude** of the solution increases by about twice the initial amplitude per iteration. After $k$ iterations the amplitude is approximately $2k/\sqrt{N}$ and the probability is approximately $4k^2/N$, provided the accumulated increment dominates the initial amplitude and the iteration count is still small compared with the square root of the number of elements.
 
 ## Exercise: The oracle for 10 {#casella_10}
 
-Write the oracle that changes the sign of the amplitude of 10.
+Insert a phase oracle that reverses the sign of the amplitude of 10 alone. Leave the preparation, diffuser and measurement unchanged.
 
 ```inizio
 qubit[2] q;
@@ -157,6 +161,9 @@ cz q[1], q[0];
 x q;
 h q;
 c = measure q;
+```
+```regola dopo=2
+Keep the preparation, diffuser and measurement unchanged. The oracle must reverse the sign of the amplitude of 10 alone.
 ```
 ```suggerimento
 The gate `cz` acts on the state 11 alone: 10 must be transformed into 11, the gate applied, and the transformation undone.

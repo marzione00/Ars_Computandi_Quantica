@@ -37,7 +37,7 @@ Le sigle O, A e M indicano rispettivamente le sezioni [Origini](../site/content/
 | 17 | 3.1–3.3 ed esempi del modulo 3 | Ordine delle operazioni nel disegno, nella prosa e nei commenti | Completata |
 | 18 | 4.1–4.3 ed esempi del modulo 4 | Enunciazione delle ipotesi, denominazione delle risorse e rinvii ai fondamenti | Parziale |
 | 19 | 5.1–5.4 ed esempi del modulo 5 | Sintassi dei periodi che includono formule, antecedenti e rinvii fra sezioni | Parziale |
-| 20 | 6.1–6.3 ed esempi del modulo 6 | Lessico geometrico e corrispondenza fra testo e figure | Da fare |
+| 20 | 6.1–6.3 ed esempi del modulo 6 | Lessico geometrico e corrispondenza fra testo e figure | Completata |
 | 21 | 7.1–7.5 ed esempi del modulo 7 | Soggetto delle operazioni, successione temporale e terminologia | Da fare |
 | 22 | 8.1–8.4 ed esempi del modulo 8 | Uniformità linguistica, qualificazioni delle affermazioni e richiamo alla tesi di Church–Turing | Da fare |
 | 23 | Voci 1–49, da Macchina di Turing a Codice lineare | Autonomia delle definizioni e rapporto con le prime occorrenze nelle lezioni | Da fare |
@@ -324,4 +324,21 @@ Nei passi italiani rivisti sono rimasti invariati rispetto alla tappa 18 le 48 e
 
 In Chromium si sono seguiti 19 rinvii per lingua. A 320, 360, 390 e 1366 pixel di larghezza si sono controllati gli otto fotogrammi delle due figure, il suggerimento e la soluzione in entrambe le lingue. A 360 e 1366 pixel il laboratorio ha respinto il programma iniziale e le due varianti errate, accettando sia la soluzione proposta sia le due rotazioni di un quarto di giro attorno all’asse y. Alle stesse larghezze si sono eseguiti i tre programmi italiani e la variante a tre qubit. Sono state superate anche le prove senza rete.
 
-La tappa 20 comprende le lezioni 6.1–6.3 e gli [esempi del modulo 6](../site/content/it/examples/6.md). Si comincia da [La ricerca senza struttura](../site/content/it/lessons/6/01-quattro.md).
+### Tappa 20 · Geometria della ricerca e amplificazione di ampiezza
+
+Si sono rilette le tre lezioni del modulo 6 e i due esempi della raccolta. La revisione comprende i quattro obiettivi, i 19 titoli di sezione, le tre didascalie, i commenti dei sei programmi e i tre esercizi.
+
+- In [La ricerca senza struttura](../site/content/it/lessons/6/01-quattro.md) si distingue il costo di ottenere una risposta positiva da quello di individuare la soluzione quando è garantito che sia unica. Per quattro elementi si può risparmiare l’ultima interrogazione. L’esempio della formula booleana di 6.3 precisa quali operazioni rientrano nel costo dell’oracolo. La riflessione rispetto alla media dà ampiezza +1 alla soluzione, mentre il circuito del diffusore introduce un segno globale e nella scheda *Ampiezze* la freccia punta verso sinistra.
+- In [Geometria e limiti della ricerca quantistica](../site/content/it/lessons/6/02-rotazione.md) si segue l’angolo orientato durante ciascuna riflessione. L’arrotondamento si applica al numero di iterazioni che corrisponde al primo massimo della curva continua. Il limite sulla probabilità di errore ammette l’uguaglianza. Nel confronto su 64 elementi si calcola il contributo della scelta finale fra gli elementi ancora inesplorati. Nella dimostrazione del limite inferiore si tiene conto dei registri di lavoro e dell’interrogazione aggiuntiva che permette di verificare un candidato.
+- In [L’amplificazione di ampiezza](../site/content/it/lessons/6/03-amplificazione.md) si riprende la formula di 0.4 e si chiarisce quali contributi interferiscano dopo il ripristino del qubit ausiliario. Per l’amplificazione esatta si calcola la probabilità iniziale con un ulteriore qubit indipendente. Si distingue la fase globale del diffusore dalla fase relativa che compare quando si controlla l’iterazione. Il rinvio al teorema 12 precisa il regime in cui la (4) descrive il termine principale del limite sull’errore di stima.
+- Negli [esempi del modulo 6](../site/content/it/examples/6.md) si confrontano gli scarti dall’asse verticale prima e dopo la terza iterazione su sedici elementi. Nell’esempio a un qubit si distinguono la rotazione di 60° sulla sfera di Bloch e l’angolo di 30° nel piano delle ampiezze.
+
+Il controllo dei tre esercizi accettava programmi che preparavano direttamente gli esiti attesi. Adesso si confronta la trasformazione della parte inserita su tutti gli ingressi, ammettendo una fase globale e conservando le istruzioni già presenti. Le [istruzioni per gli autori](scrivere-le-lezioni.md) descrivono questa forma del vincolo. Nell’edizione inglese si sono aggiornati i tre esercizi e i passi interessati dalle precisazioni sul costo, sulle riflessioni e sulle probabilità. La revisione stilistica dell’intero testo inglese resta separata.
+
+Rispetto alla tappa 19 sono invariati le 117 espressioni in linea, le 13 formule isolate, i 19 identificatori di sezione, le fonti, la tabella, le istruzioni eseguibili e i risultati attesi. Sono state superate 131 prove automatiche e le verifiche di integrità.
+
+In Chromium si sono seguiti 44 rinvii per lingua. A 320, 360, 390 e 1366 pixel di larghezza si sono controllati i 14 fotogrammi delle tre figure, il testo degli esempi e l’apertura di suggerimenti e soluzioni in entrambe le lingue. A 360 e 1366 pixel si sono verificate le soluzioni e le varianti dei tre esercizi, comprese quelle che danno le probabilità richieste alterando le fasi relative o sostituendo il circuito assegnato.
+
+Alle stesse due larghezze si sono eseguiti i sei programmi italiani e sei varianti. Per la formula di 6.3 la probabilità complessiva di successo passa da 27/32 a 15/32 se si omette il ripristino dell’ausiliario. Un calcolo separato ha confermato il valore di 3/128 dopo due iterazioni complete e il successo certo nell’esempio di amplificazione esatta. Sono state superate anche le prove senza rete.
+
+La tappa 21 comprende le lezioni 7.1–7.5 e gli [esempi del modulo 7](../site/content/it/examples/7.md). Si comincia da [La distribuzione quantistica delle chiavi](../site/content/it/lessons/7/01-bb84.md).

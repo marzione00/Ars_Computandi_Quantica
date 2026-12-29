@@ -106,7 +106,6 @@ function sameOperation(a, b) {
 
 function completion(mine, right, start, rule) {
   const { after, controls } = rule;
-  const target = start.qubits.indexOf(rule.target);
   const fixed = start.ops.filter(op => op.kind !== 'barrier');
   const end = fixed.length - after;
   const cut = program => {
@@ -123,14 +122,17 @@ function completion(mine, right, start, rule) {
   if (!given || !wanted) return false;
   const block = { ...mine, ops: given };
   if (!allowed(block, rule)) return false;
-  // A Boolean oracle and its complement differ by a single X on the output.
-  // Compare the entire block, including relative phases across different inputs.
-  if (rule.complement !== undefined) {
-    const wire = start.qubits.indexOf(rule.complement);
-    if (wire < 0 || given.some(op => op.condition)) return false;
+  // Compare the full transformation, including relative phases across inputs.
+  if (rule.target === undefined || rule.complement !== undefined) {
+    if (given.some(op => op.condition)) return false;
     const reference = { ...right, ops: wanted };
+    if (rule.complement === undefined) return transformation(block, reference).passed;
+    // A Boolean oracle and its complement differ by a single X on the output.
+    const wire = start.qubits.indexOf(rule.complement);
+    if (wire < 0) return false;
     return transformation(block, reference).passed || transformation(block, reference, wire).passed;
   }
+  const target = start.qubits.indexOf(rule.target);
   if (
     given.some(
       op =>
