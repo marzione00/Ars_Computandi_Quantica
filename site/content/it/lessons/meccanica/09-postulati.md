@@ -1,5 +1,5 @@
 ---
-titolo: I postulati
+titolo: I postulati della meccanica quantistica e la misura
 obiettivo: Formulare i postulati per i sistemi di dimensione finita, precisare le ipotesi della regola di Born e ricavare le probabilità di una sequenza di misure.
 simbolo: misura
 fonti: M. Born, Zur Quantenmechanik der Stoßvorgänge, 1926 | P. A. M. Dirac, The Principles of Quantum Mechanics, 1930 | J. von Neumann, Mathematische Grundlagen der Quantenmechanik, 1932 | M. A. Naimark, Spectral Functions of a Symmetric Operator, 1940 | G. Lüders, Über die Zustandsänderung durch den Meßprozeß, 1951 | A. M. Gleason, Measures on the Closed Subspaces of a Hilbert Space, 1957 | B. Misra, E. C. G. Sudarshan, The Zeno’s Paradox in Quantum Theory, 1977 | I. D. Ivanovic, How to Differentiate between Non-Orthogonal States, 1987 | W. M. Itano, D. J. Heinzen, J. J. Bollinger, D. J. Wineland, Quantum Zeno Effect, 1990 | D. S. Abrams, S. Lloyd, Nonlinear Quantum Mechanics Implies Polynomial-Time Solution for NP-Complete and #P Problems, 1998 | S. Aaronson, Is Quantum Mechanics an Island in Theoryspace?, 2004 | S. Aaronson, Quantum Computing, Postselection, and Probabilistic Polynomial-Time, 2005 | Haroche, Raimond, §2.1
@@ -8,7 +8,7 @@ Nello studio della doppia buca e dell’oscillatore armonico si è passati dall�
 
 Nei trattati del 1930 e del 1932, Paul Dirac e John von Neumann diedero forma assiomatica alle regole emerse dallo studio dei singoli sistemi fisici. I sei enunciati che seguono si riferiscono agli spazi di dimensione finita e alle misure proiettive ideali. Per lo stato successivo alla misura si adotta la prescrizione proposta nel 1951 da Gerhart Lüders.
 
-## I postulati della meccanica quantistica {#enunciati}
+## I sei postulati per i sistemi di dimensione finita {#enunciati}
 
 **1. Stati.** A ogni sistema si associa uno spazio vettoriale complesso con prodotto scalare. Uno stato puro è rappresentato da un vettore $\ket{\psi}$ di norma unitaria, definito a meno di un fattore di fase comune a tutte le componenti.
 
@@ -28,7 +28,7 @@ $$\ket{\psi_k} = \frac{P_k\ket{\psi}}{\sqrt{p_k}}.$$
 
 **5. Evoluzione.** Fra due misure il vettore di stato di un sistema isolato soddisfa l’equazione di Schrödinger $i\hbar\,d\ket{\psi}/dt = H\ket{\psi}$. Poiché l’hamiltoniana è hermitiana, l’operatore che trasforma lo stato iniziale nello stato a un istante successivo è unitario.
 
-**6. Sistemi composti.** Lo spazio degli stati di un sistema composto è il prodotto tensoriale degli spazi dei sottosistemi, secondo la costruzione della lezione 9 di Algebra.
+**6. Sistemi composti.** Lo spazio degli stati di un sistema composto è il prodotto tensoriale degli spazi dei sottosistemi, secondo la costruzione della lezione A.9.
 
 Il confronto con la meccanica classica si riferisce a un sistema del quale sia assegnato lo stato iniziale e a misure ideali delle sue grandezze fisiche.
 
@@ -98,7 +98,7 @@ A ogni proiettore $P$ si assegni un numero non negativo $f(P)$ in modo che, per 
 
 **Teorema di Gleason.** Se la dimensione dello spazio è almeno tre, ogni assegnazione che soddisfi queste condizioni si scrive $f(P) = \sum_j w_j\bra{\psi_j}P\ket{\psi_j}$, dove i vettori sono ortonormali e i pesi $w_j$ sono positivi e hanno somma uno.
 
-La somma con pesi $w_j$ si ottiene applicando la regola di Born alla decomposizione spettrale della matrice di densità studiata nella lezione 10 di Algebra. Per uno stato puro la matrice ha rango uno e rimane un solo termine, come nella (2).
+La somma con pesi $w_j$ si ottiene applicando la regola di Born alla decomposizione spettrale della matrice di densità studiata nella lezione A.10. Per uno stato puro la matrice ha rango uno e rimane un solo termine, come nella (2).
 
 La figura illustra il caso reale in dimensione tre. Per il teorema di Pitagora i quadrati delle proiezioni di un vettore unitario sugli assi di una qualunque terna ortonormale hanno somma uno. La stessa proprietà vale per ogni media ponderata di tali assegnazioni con pesi non negativi di somma uno. Gleason dimostrò che ogni assegnazione compatibile con tutte le terne si ottiene in questo modo. Per la dimostrazione si rinvia al lavoro del 1957.
 
@@ -110,7 +110,7 @@ In dimensione due, a ogni proiettore di rango uno corrisponde un solo proiettore
 
 ## Misure ripetute ed effetto Zenone {#zenone}
 
-Si consideri un sistema a due livelli sul quale agisce un impulso risonante di ampiezza costante. In assenza di misure, l’impulso trasferisce il sistema da $\ket{0}$ a $\ket{1}$ nel tempo $T$. Come si ricaverà nella lezione 10, la probabilità di trovarlo in $\ket{0}$ all’istante $t$ è $\cos^2(\pi t/2T)$.
+Si consideri un sistema a due livelli sul quale agisce un impulso risonante di ampiezza costante. In assenza di misure, l’impulso trasferisce il sistema da $\ket{0}$ a $\ket{1}$ nel tempo $T$. Come si ricaverà nella lezione M.10, la probabilità di trovarlo in $\ket{0}$ all’istante $t$ è $\cos^2(\pi t/2T)$.
 
 Si eseguano $n$ misure a intervalli uguali, l’ultima all’istante $T$. Se tutte le misure precedenti hanno dato zero, il sistema inizia l’intervallo successivo nello stato $\ket{0}$ e la probabilità condizionata di ottenere ancora zero è $\cos^2(\pi/2n)$. Moltiplicando le probabilità condizionate si ottiene la probabilità che l’intera sequenza sia costituita da zeri,
 
@@ -161,7 +161,7 @@ $$P = \frac{\sin^2\theta}{1 + \cos\theta} = 1 - \cos\theta = 1 - |\braket{\phi_0
 
 Il risultato, ottenuto fra il 1987 e il 1988 da Ivanovic, Dieks e Peres, dà per gli stati $\ket{0}$ e $\ket{+}$ una probabilità di successo pari a $1 - 1/\sqrt{2}$, circa 0,293.
 
-Con una misura proiettiva in una base che contiene il primo stato, soltanto l’esito ortogonale a tale stato identifica con certezza il secondo. La probabilità complessiva di successo scende a $\frac{1}{2}\sin^2\theta$, pari a 0,25 nell’esempio. Se invece si richiede una risposta a ogni prova e si ammette la possibilità di errore, la misura ottima della lezione 10 di Algebra identifica correttamente lo stato con probabilità $\frac{1}{2}(1 + \sin\theta)$, circa 0,854. In quest’ultimo caso tutte le risposte rimanenti sono errate, mentre nei primi due casi sono inconcludenti.
+Con una misura proiettiva in una base che contiene il primo stato, soltanto l’esito ortogonale a tale stato identifica con certezza il secondo. La probabilità complessiva di successo scende a $\frac{1}{2}\sin^2\theta$, pari a 0,25 nell’esempio. Se invece si richiede una risposta a ogni prova e si ammette la possibilità di errore, la misura ottima della lezione A.10 identifica correttamente lo stato con probabilità $\frac{1}{2}(1 + \sin\theta)$, circa 0,854. In quest’ultimo caso tutte le risposte rimanenti sono errate, mentre nei primi due casi sono inconcludenti.
 ```
 
 ## Problema: Probabilità congiunta degli esiti e popolazione finale {#sorvegliare}
@@ -177,7 +177,7 @@ $$p_0 = \frac{1}{2}\left(1 + \cos^n\frac{\pi}{n}\right).$$
 
 Per $n = 1$ la probabilità è zero, per $n = 2$ è pari a 1/2 e per $n = 16$ vale circa 0,8666, contro 0,8569 per la sequenza di soli zeri. Al crescere di $n$ entrambe le probabilità tendono a uno. La loro differenza è dovuta alle sequenze in cui avvengono almeno due transizioni, necessarie per lasciare il livello iniziale e farvi ritorno.
 
-La somma delle probabilità presuppone che le misure intermedie abbiano lasciato in un altro sistema registrazioni fisicamente distinguibili. Per il meccanismo di decoerenza descritto nella lezione 10 di Algebra, l’interferenza fra le diverse sequenze viene meno anche quando nessuno consulta quelle registrazioni.
+La somma delle probabilità presuppone che le misure intermedie abbiano lasciato in un altro sistema registrazioni fisicamente distinguibili. Per il meccanismo di decoerenza descritto nella lezione A.10, l’interferenza fra le diverse sequenze viene meno anche quando nessuno consulta quelle registrazioni.
 ```
 
 ## Problema: Isometrie del piano per la norma di ordine quattro {#altra_somma}

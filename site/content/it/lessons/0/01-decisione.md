@@ -4,7 +4,7 @@ obiettivo: Definire la nozione di procedimento effettivo e dimostrare l’indeci
 simbolo: nastro
 fonti: D. Hilbert, W. Ackermann, Grundzüge der theoretischen Logik, 1928 | K. Gödel, Über formal unentscheidbare Sätze, 1931 | J. B. Rosser, Extensions of Some Theorems of Gödel and Church, 1936 | A. Church, An Unsolvable Problem of Elementary Number Theory, 1936 | A. Church, A Note on the Entscheidungsproblem, 1936 | A. M. Turing, On Computable Numbers, 1936
 ---
-Per dimostrare che un problema è decidibile basta esibire un algoritmo che, per ogni ingresso ammesso, termini e dia la risposta corretta. Per dimostrare che è indecidibile occorre un argomento che valga per ogni possibile algoritmo, compresi quelli che ancora non si conoscono. La difficoltà consiste allora nel dare alla nozione intuitiva di procedimento effettivo una definizione matematica che ne conservi tutta la generalità.
+Per stabilire che un problema è decidibile basta esibire un algoritmo che termini su ogni ingresso ammesso e dia la risposta corretta. Una dimostrazione di indecidibilità deve invece escludere che un qualunque algoritmo possa soddisfare queste condizioni. Occorre dunque una definizione matematica che comprenda tutti i procedimenti che si possono eseguire seguendo istruzioni precise, passo dopo passo.
 
 ## Il problema della decisione {#decisione}
 

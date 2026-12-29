@@ -4,7 +4,7 @@ obiettivo: Definire lo stato di un sistema classico e distinguere l’unicità d
 simbolo: moto
 fonti: I. Newton, Philosophiae Naturalis Principia Mathematica, 1687 | J.-L. Lagrange, Méchanique analitique, 1788 | P.-S. Laplace, Essai philosophique sur les probabilités, 1814 | W. R. Hamilton, On a General Method in Dynamics, 1834 | H. Poincaré, Science et méthode, 1908 | K. R. Popper, The Open Universe, 1982 | J. Earman, A Primer on Determinism, 1986 | J. D. Norton, Causation as Folk Science, 2003 | C. Hoefer, Causal Determinism, Stanford Encyclopedia of Philosophy
 ---
-Nel corso di un’oscillazione il pendolo passa due volte per la verticale, una volta in ciascun verso. Per prevedere da quale parte risalirà e fino a quale altezza occorre conoscerne, oltre alla posizione, anche la velocità. Dalla legge del moto dipende la scelta dei dati necessari a determinare la traiettoria, mentre la precisione con cui li si misura può limitare la durata di una previsione attendibile.
+Nel corso di un’oscillazione il pendolo passa due volte per la verticale. Per prevedere da quale parte risalirà e fino a quale altezza occorre conoscere, all’istante del passaggio, il verso e il valore della velocità. In generale è la legge del moto a indicare quali dati iniziali determinino la traiettoria. Dalla precisione con cui li si misura dipende anche per quanto tempo la previsione rimanga attendibile.
 
 ## Le equazioni di Newton e le condizioni iniziali {#leggi}
 
@@ -24,7 +24,7 @@ $$\frac{dq}{dt} = \frac{\partial H}{\partial p}, \quad \frac{dp}{dt} = -\frac{\p
 
 A differenza della (1), ciascuna delle due equazioni è del primo ordine. Assegnata la coppia $(q, p)$, le derivate parziali dell’hamiltoniana determinano le variazioni istantanee di entrambe le grandezze.
 
-Hamilton giunse a questa formulazione studiando l’analogia fra la traiettoria di un corpo e il percorso di un raggio di luce. La lezione 3 di Meccanica ricostruisce l’argomento che Erwin Schrödinger riprese nel 1926. Nella teoria quantistica il ruolo della funzione $H$ è assunto dall’operatore hamiltoniano, dal quale dipende anche l’evoluzione dei qubit.
+Hamilton giunse a questa formulazione studiando l’analogia fra la traiettoria di un corpo e il percorso di un raggio di luce. La lezione M.3 ricostruisce l’argomento che Erwin Schrödinger riprese nel 1926. Nella teoria quantistica il ruolo della funzione $H$ è assunto dall’operatore hamiltoniano, dal quale dipende anche l’evoluzione dei qubit.
 
 ## Lo spazio delle fasi {#fasi}
 
@@ -40,7 +40,7 @@ Due traiettorie distinte del pendolo non possono intersecarsi nel piano delle fa
 
 Per applicare il teorema a una macchina che dissipa energia per attrito occorre includere nella descrizione hamiltoniana anche i gradi di libertà delle molecole che assorbono l’energia dissipata.
 
-Nella meccanica classica una grandezza osservabile, come l’energia o il momento angolare, è una funzione di $q$ e $p$. A ogni punto dello spazio delle fasi corrisponde quindi un valore determinato della grandezza, anche prima che si esegua la misura. La lezione 8 di Origini esaminerà in quali termini si possa attribuire la stessa proprietà alle osservabili quantistiche.
+Nella meccanica classica una grandezza osservabile, come l’energia o il momento angolare, è una funzione di $q$ e $p$. A ogni punto dello spazio delle fasi corrisponde quindi un valore determinato della grandezza, anche prima che si esegua la misura. La lezione O.8 esaminerà in quali termini si possa attribuire la stessa proprietà alle osservabili quantistiche.
 
 ## Determinismo, prevedibilità e causalità {#determinismo}
 
@@ -107,7 +107,7 @@ Nella macchina di Turing descritta nel modulo 0 i dati necessari per proseguire 
 
 Il confronto fra due configurazioni iniziali distinte permette di precisare la differenza fra determinismo e reversibilità. Una macchina deterministica che sovrascriva un simbolo può far coincidere due configurazioni che differivano soltanto per quel simbolo. Il moto hamiltoniano conserva invece la distinzione fra gli stati, come avviene per le macchine reversibili studiate da Rolf Landauer e Charles Bennett e per le porte dei circuiti quantistici.
 
-Anche quando la configurazione iniziale è nota esattamente, resta un limite alla possibilità di prevedere l’esito di un calcolo. Come si è visto nella lezione 0.1 a proposito del lavoro di Alan Turing del 1936, nessun algoritmo decide per ogni macchina e ogni ingresso se il calcolo avrà termine. Nel caso del pendolo caotico, misure più precise possono prolungare la validità della previsione. Per il problema dell’arresto si dispone già di una descrizione esatta dei dati e la difficoltà riguarda l’esistenza di un procedimento generale di decisione.
+Nel caso del pendolo caotico, una misura più precisa delle condizioni iniziali può prolungare l’intervallo in cui la previsione rimane attendibile. Il problema dell’arresto discusso nella lezione 0.1 presenta una difficoltà di natura diversa. Anche se si conoscono esattamente le istruzioni della macchina e la sua configurazione iniziale, il teorema di Alan Turing del 1936 esclude che un unico algoritmo possa decidere per ogni macchina e ogni ingresso se il calcolo avrà termine.
 
 ## Domanda: Il determinismo di Laplace {#laplace}
 
@@ -130,7 +130,7 @@ Si considerino due moti nei quali, a un dato istante, il corpo abbia la stessa p
 
 La scia prodotta dal moto precedente è ancora presente nel fluido all’istante considerato. Descrivendo insieme il corpo e il fluido, si possono includere fra i dati iniziali i valori della velocità e della pressione del fluido in ogni punto. La dipendenza apparente dalla storia del moto deriva in questo caso dalla scelta di descrivere soltanto il corpo.
 
-Una distinzione analoga interviene quando si studia un qubit a contatto con l’ambiente. L’equazione di Schrödinger si applica al sistema isolato che comprende entrambi, mentre l’evoluzione del solo qubit può dipendere dalle interazioni già avvenute con l’ambiente. La questione della completezza della teoria quantistica, discussa nella lezione 8, riguarda invece la descrizione che la teoria fornisce del sistema nel suo insieme.
+Una distinzione analoga interviene quando si studia un qubit a contatto con l’ambiente. L’equazione di Schrödinger si applica al sistema isolato che comprende entrambi, mentre l’evoluzione del solo qubit può dipendere dalle interazioni già avvenute con l’ambiente. La questione della completezza della teoria quantistica, discussa nella lezione O.8, riguarda invece la descrizione che la teoria fornisce del sistema nel suo insieme.
 ```
 
 ## Domanda: Le ipotesi fisiche del modello di Norton {#obiezione}

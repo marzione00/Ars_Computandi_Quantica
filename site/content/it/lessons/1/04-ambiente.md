@@ -5,7 +5,7 @@ simbolo: ambiente
 slide: 281
 fonti: H. D. Zeh, On the Interpretation of Measurement in Quantum Theory, 1970 | W. H. Zurek, Environment-Induced Superselection Rules, 1982 | M. Brune e altri, Observing the Progressive Decoherence of the “Meter” in a Quantum Measurement, 1996 | Haroche, Raimond, §§2.5, 4.1, 7.5
 ---
-Nell’esperimento delle due fenditure della lezione 1 il contrasto delle frange diminuisce quando il rivelatore riesce a distinguere i cammini. Anche una molecola che urta la particella in volo può conservare, nello stato successivo all’urto, informazioni sul percorso. Per descrivere l’interferenza che si osserva sullo schermo occorre allora tener conto delle correlazioni fra la particella e l’ambiente.
+Nell’esperimento delle due fenditure della lezione 1.1, il contrasto delle frange si riduce quando un rivelatore registra il passaggio della particella per una delle fenditure. Anche una molecola che urta la particella in volo può conservare, nello stato successivo all’urto, informazioni sul cammino. L’interferenza osservabile sullo schermo dipende quindi dalle correlazioni che si stabiliscono fra la particella e l’ambiente, anche in assenza di uno strumento di misura lungo i due percorsi.
 
 Nel 1970 Heinz-Dieter Zeh studiò il ruolo di queste correlazioni nella perdita di interferenza fra stati macroscopicamente distinti di uno strumento di misura. Il suo lavoro e le ricerche di Wojciech Zurek a partire dal 1981 contribuirono allo sviluppo della teoria della **decoerenza**. Nel 1996 il gruppo di Serge Haroche seguì sperimentalmente la progressiva perdita di coerenza di una sovrapposizione di due stati del campo elettromagnetico in una cavità.
 
@@ -13,7 +13,7 @@ Nel calcolo quantistico la perdita di contrasto rende meno distinguibili le dist
 
 ## Registrazione del cammino in un qubit ausiliario {#registro}
 
-Si consideri l’interferometro della lezione 1 senza sfasamento fra i due cammini. Fra i divisori di fascio si accoppi il qubit di cammino a un secondo qubit, `e`, che rappresenta l’ambiente e si trova inizialmente nello stato zero. La porta CNOT, indicata nel programma con `cx`, inverte il qubit ambientale soltanto nella componente associata al cammino 1. Lo stato della coppia si trasforma quindi secondo la relazione
+Si consideri l’interferometro della lezione 1.1 senza sfasamento fra i due cammini. Fra i divisori di fascio si accoppi il qubit di cammino a un secondo qubit, `e`, che rappresenta l’ambiente e si trova inizialmente nello stato zero. La porta CNOT, indicata nel programma con `cx`, inverte il qubit ambientale soltanto nella componente associata al cammino 1. Lo stato della coppia si trasforma quindi secondo la relazione
 
 $$\frac{\ket{0} + \ket{1}}{\sqrt{2}}\ket{0} \mapsto \frac{\ket{0}\ket{0} + \ket{1}\ket{1}}{\sqrt{2}}.$$
 

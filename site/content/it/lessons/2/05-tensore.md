@@ -5,7 +5,7 @@ simbolo: legami
 slide: 449
 fonti: A. Einstein, B. Podolsky, N. Rosen, Can Quantum-Mechanical Description of Physical Reality Be Considered Complete?, 1935 | E. Schrödinger, Discussion of Probability Relations between Separated Systems, 1935 | J. S. Bell, On the Einstein Podolsky Rosen Paradox, 1964 | A. Aspect, J. Dalibard, G. Roger, Experimental Test of Bell’s Inequalities Using Time-Varying Analyzers, 1982 | Mermin, §1.5 | Haroche, Raimond, §2.4 | Wilde, §3.6
 ---
-Nella lezione 2.4 la probabilità di ciascuna coppia di esiti si otteneva moltiplicando le due probabilità individuali, poiché i qubit erano stati preparati indipendentemente. Se i due qubit hanno interagito, può invece accadere che ciascun esito sia di per sé imprevedibile e che, noto il primo, si possa prevedere il secondo con certezza.
+Nel circuito della lezione 2.4 si misurava Z su un qubit e X su un altro. Poiché i due qubit erano stati preparati indipendentemente, la probabilità di ciascuna coppia di esiti era il prodotto delle probabilità individuali. Se i qubit hanno interagito, può invece accadere che ciascun esito sia di per sé imprevedibile e che, noto il primo, si possa prevedere il secondo con certezza.
 
 Nel 1935 Einstein, Podolsky e Rosen considerarono due sistemi ormai lontani fra loro. Scegliendo quale grandezza misurare sul primo, si poteva prevedere con certezza il valore dell’una o dell’altra di due grandezze incompatibili del secondo. Per il criterio di realtà proposto dagli autori, a una grandezza di cui si possa prevedere il valore con certezza senza perturbare il sistema corrisponde un elemento di realtà fisica. In virtù dell’ipotesi di località, la scelta a distanza non perturbava il secondo sistema e gli autori potevano applicare il criterio a entrambe le grandezze. Poiché la teoria quantistica non assegnava loro valori simultaneamente definiti, gli autori ne conclusero che la descrizione era incompleta. Nel discutere il loro argomento, Schrödinger introdusse il termine *Verschränkung*, da lui tradotto in inglese con **entanglement**, per gli stati puri del sistema composto che non si possono scrivere come prodotti.
 
@@ -40,7 +40,7 @@ s b;
 11 16/50
 ```
 
-## Rango della matrice delle ampiezze e separabilità {#criterio}
+## Criterio di separabilità per uno stato puro di due qubit {#criterio}
 
 Si dispongano le ampiezze in una matrice $\psi_{ij}$, nella quale $i$ indica la cifra di sinistra e $j$ quella di destra. Se lo stato è un prodotto, per la (1) gli elementi sono della forma $a_i b_j$ e per il determinante si ottiene
 

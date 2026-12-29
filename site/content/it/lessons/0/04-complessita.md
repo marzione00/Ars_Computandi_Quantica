@@ -4,7 +4,7 @@ obiettivo: Confrontare il costo della ricerca di una soluzione con quello della 
 simbolo: crescita
 fonti: J. Hartmanis, R. E. Stearns, On the Computational Complexity of Algorithms, 1965 | J. Edmonds, Paths, Trees, and Flowers, 1965 | S. A. Cook, The Complexity of Theorem-Proving Procedures, 1971 | R. M. Karp, Reducibility Among Combinatorial Problems, 1972 | J. Gill, Computational Complexity of Probabilistic Turing Machines, 1977
 ---
-Nel circuito per la parità il numero di porte cresce linearmente con la lunghezza dell’ingresso, poiché ogni cifra aggiunta alla parola richiede una sola porta in più. Per studiare la complessità di un algoritmo eseguito da una macchina di Turing si procede in modo analogo, esprimendo il numero dei passi in funzione della lunghezza dell’ingresso.
+Il circuito per la parità impiega una porta XOR per ogni cifra della parola da esaminare. Il numero di porte cresce dunque linearmente con la lunghezza della parola. Anche per un algoritmo eseguito da una macchina di Turing si esprime il costo del calcolo in funzione della lunghezza dell’ingresso, contando in questo caso i passi che la macchina compie prima di arrestarsi.
 
 In una lettera del 1956 a John von Neumann, Kurt Gödel considerò il tempo necessario per stabilire se una formula ammetta una dimostrazione di lunghezza non superiore a un limite assegnato. Per ogni limite fissato le sequenze di simboli da esaminare sono in numero finito, ma la possibilità di affidare a una macchina questa parte del lavoro del matematico dipende da quanto rapidamente cresca il tempo di ricerca quando si aumenta il limite. La lettera rimase sconosciuta per decenni e la teoria della complessità computazionale si sviluppò per via indipendente negli anni Sessanta.
 

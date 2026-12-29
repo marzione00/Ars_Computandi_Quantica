@@ -4,7 +4,7 @@ obiettivo: Quantificare l’informazione di una sorgente e distinguere i requisi
 simbolo: chiave
 fonti: C. E. Shannon, A Mathematical Theory of Communication, 1948 | C. E. Shannon, Communication Theory of Secrecy Systems, 1949 | W. Diffie, M. E. Hellman, New Directions in Cryptography, 1976 | Wilde, §§2.1, 2.2, 10.1
 ---
-La regola di maggioranza permette di ridurre sia la probabilità di errore di un algoritmo sia quella di ricevere un messaggio alterato dal rumore. Se si inviano tre copie di ogni bit, il destinatario può ricostruirne il valore anche quando il canale ne altera una. A parità di durata di ciascun invio, la trasmissione del messaggio richiede però un tempo triplo.
+Nella lezione 0.4 si è visto che la probabilità di errore di un algoritmo probabilistico si può ridurre ripetendo il calcolo con scelte casuali indipendenti e adottando la risposta di maggioranza. Lo stesso criterio si applica alla trasmissione di un bit su un canale rumoroso. Se si inviano tre copie del bit, la maggioranza restituisce il valore iniziale anche quando il canale ne altera una. A parità di durata di ciascun invio, il tempo necessario a trasmettere il messaggio si triplica.
 
 Il rapporto fra quantità di informazione, velocità di trasmissione e probabilità di errore fu uno dei problemi che Claude Shannon affrontò nel 1948 nella sua teoria matematica della comunicazione. Nel suo modello la sorgente sceglie un messaggio fra più alternative, a ciascuna delle quali è assegnata una probabilità. Dalla distribuzione di queste probabilità si ricava una misura dell’informazione fornita dalla sorgente, indipendente dal significato dei messaggi.
 
@@ -22,7 +22,7 @@ Ogni lancio della moneta produce uno dei due simboli, testa o croce. L’altezza
 
 Il primo teorema di Shannon stabilisce in quale misura sia possibile comprimere i dati prodotti da una sorgente. Per codificare senza perdita un blocco di $N$ simboli indipendenti con la stessa distribuzione occorrono in media almeno $N H(X)$ bit. All’aumentare della lunghezza dei blocchi si possono scegliere codici per i quali il numero medio di bit per simbolo si avvicina quanto si vuole all’entropia della sorgente.
 
-L’analogo dell’entropia di Shannon per gli stati quantistici era stato introdotto da John von Neumann nel 1927. La lezione 10 di Algebra ne presenta la definizione e i moduli 2 e 7 ne illustrano le applicazioni.
+L’analogo dell’entropia di Shannon per gli stati quantistici era stato introdotto da John von Neumann nel 1927. La lezione A.10 ne presenta la definizione e i moduli 2 e 7 ne illustrano le applicazioni.
 
 ## Il codice a ripetizione e la capacità del canale {#canale}
 

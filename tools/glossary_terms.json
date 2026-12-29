@@ -122,7 +122,13 @@
     "superconduttori": ["superconduttor[ei]", "Josephson"],
     "ioni": ["ioni", "ione"],
     "ket": ["ket", "bra", "vettori? riga"],
-    "base": ["bas[ei] ortonormal[ei]", "base computazionale", "cambiamento di base", "base di Hadamard"],
+    "base": [
+      "bas[ei] ortonormal[ei]",
+      "base computazionale",
+      "base di calcolo",
+      "cambiamento di base",
+      "base di Hadamard"
+    ],
     "born": ["regola di Born", "interpretazione di Born"],
     "prodotto-scalare": ["prodott[oi] scalar[ei]"],
     "unitario": [
@@ -245,9 +251,9 @@
       "forms": ["autenticat[oi]", "autenticazione"]
     },
     {
-      "it": "Base computazionale",
+      "it": "Base di calcolo (base computazionale)",
       "en": "Computational basis",
-      "forms": ["base computazionale"]
+      "forms": ["base computazionale", "base di calcolo"]
     },
     {
       "it": "Bit casuale",

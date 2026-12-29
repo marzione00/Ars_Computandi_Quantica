@@ -19,7 +19,7 @@ Le due ampiezze iniziali sono ora associate alle stringhe 000 e 111. Se entrambe
 
 ## Misura della sindrome mediante due controlli di parità {#sindrome}
 
-La lettura diretta di uno qualsiasi dei tre qubit permetterebbe di distinguere i due termini della (1) e distruggerebbe la loro coerenza. Per individuare una singola inversione è sufficiente stabilire se le cifre adiacenti coincidano. Numerando le cifre da destra a partire da zero, si considerino le due **parità**
+Come nella registrazione del cammino discussa nella lezione 1.4, la coerenza fra i due termini della (1) andrebbe perduta se lo strumento li distinguesse. Una misura di uno qualsiasi dei tre qubit nella base di calcolo fornirebbe proprio questa informazione. Per individuare una singola inversione è sufficiente stabilire se le cifre adiacenti coincidano. Numerando le cifre da destra a partire da zero, si considerino le due **parità**
 
 $$s_{21} = x_2 \oplus x_1, \quad s_{10} = x_1 \oplus x_0$$
 

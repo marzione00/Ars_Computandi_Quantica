@@ -6,7 +6,7 @@ fonti: G. E. Uhlenbeck, S. Goudsmit, Ersetzung der Hypothese vom unmechanischen 
 ---
 Nel 1925 l’interpretazione degli spettri atomici richiedeva che a ogni elettrone si assegnasse, oltre ai numeri quantici del moto orbitale, un numero quantico con due soli valori possibili. Ralph Kronig propose di ricondurre questa duplicità a una rotazione dell’elettrone su sé stesso, ma rinunciò a pubblicare l’ipotesi dopo averne discusso con Wolfgang Pauli. Nell’ottobre dello stesso anno George Uhlenbeck e Samuel Goudsmit attribuirono all’elettrone un momento angolare intrinseco, con proiezioni di modulo $\hbar/2$, e un momento magnetico a esso proporzionale.
 
-Il calcolo dell’interazione fra il momento magnetico e il moto orbitale dava per la separazione delle righe spettrali un valore doppio di quello osservato. Nel 1926 Llewellyn Thomas ricondusse la discrepanza a un effetto relativistico. L’anno seguente Pauli formulò la teoria dello *spin* in termini di operatori che agiscono su uno spazio di dimensione due. La dinamica dello spin in un campo magnetico offre così un modello per studiare il controllo di altri sistemi a due livelli, fra i quali il transmon della lezione 8.
+Il calcolo dell’interazione fra il momento magnetico e il moto orbitale dava per la separazione delle righe spettrali un valore doppio di quello osservato. Nel 1926 Llewellyn Thomas ricondusse la discrepanza a un effetto relativistico. L’anno seguente Pauli formulò la teoria dello *spin* in termini di operatori che agiscono su uno spazio di dimensione due. La dinamica dello spin in un campo magnetico offre così un modello per studiare il controllo di altri sistemi a due livelli, fra i quali il transmon della lezione M.8.
 
 ## Precessione di Larmor di un dipolo magnetico {#giroscopio}
 
@@ -18,11 +18,11 @@ Poiché la derivata è perpendicolare sia a $\mathbf{s}$ sia a $\mathbf{B}$, si 
 
 ## Spettro delle componenti del momento angolare {#due_valori}
 
-Nella teoria quantistica le componenti del momento angolare sono i generatori delle rotazioni attorno ai tre assi coordinati. La dipendenza di una rotazione composta dall’ordine delle rotazioni elementari, studiata nella lezione 8 di Algebra, si esprime nelle relazioni di commutazione fra i generatori. Per la regola di Dirac si ritrovano le parentesi di Poisson della lezione 1 moltiplicate per $i\hbar$,
+Nella teoria quantistica le componenti del momento angolare sono i generatori delle rotazioni attorno ai tre assi coordinati. La dipendenza di una rotazione composta dall’ordine delle rotazioni elementari, studiata nella lezione A.8, si esprime nelle relazioni di commutazione fra i generatori. Per la regola di Dirac si ritrovano le parentesi di Poisson della lezione M.1 moltiplicate per $i\hbar$,
 
 $$[S_x, S_y] = i\hbar S_z, \quad [S_y, S_z] = i\hbar S_x, \quad [S_z, S_x] = i\hbar S_y.$$
 
-Fissato il valore del momento angolare totale, lo spettro di una componente si estende da $-j\hbar$ a $j\hbar$ a intervalli di $\hbar$, con $2j$ intero non negativo. Il primo problema ricava questa quantizzazione dalle (2) con un metodo analogo a quello della lezione 8. Per il momento angolare orbitale $j$ assume soltanto valori interi, mentre per lo spin sono ammessi anche valori semiinteri. L’elettrone, il protone e il neutrone hanno tutti $j = 1/2$. Nella base degli autovettori della terza componente, con un’opportuna scelta delle fasi, gli operatori sono le matrici di Pauli moltiplicate per $\hbar/2$,
+Fissato il valore del momento angolare totale, lo spettro di una componente si estende da $-j\hbar$ a $j\hbar$ a intervalli di $\hbar$, con $2j$ intero non negativo. Il primo problema ricava questa quantizzazione dalle (2) con un metodo analogo a quello della lezione M.8. Per il momento angolare orbitale $j$ assume soltanto valori interi, mentre per lo spin sono ammessi anche valori semiinteri. L’elettrone, il protone e il neutrone hanno tutti $j = 1/2$. Nella base degli autovettori della terza componente, con un’opportuna scelta delle fasi, gli operatori sono le matrici di Pauli moltiplicate per $\hbar/2$,
 
 $$S_x = \frac{\hbar}{2}X, \quad S_y = \frac{\hbar}{2}Y, \quad S_z = \frac{\hbar}{2}Z.$$
 
@@ -46,7 +46,7 @@ Nel 1946 i gruppi di Felix Bloch e di Edward Purcell osservarono indipendentemen
 
 ## Periodicità dello spinore e interferometria neutronica {#due_giri}
 
-Quando $\omega_0t = 2\pi$, il vettore dei valori medi ha compiuto un giro e dalla (4) si ottiene $U = -I$. Il vettore a due componenti che rappresenta lo stato, detto *spinore*, cambia quindi segno e torna al valore iniziale dopo due giri. Per il primo postulato della lezione 9 il cambiamento di segno lascia invariato lo stato fisico di uno spin isolato. Si può però misurare la fase relativa fra due cammini lungo uno solo dei quali lo spin ha compiuto la rotazione.
+Quando $\omega_0t = 2\pi$, il vettore dei valori medi ha compiuto un giro e dalla (4) si ottiene $U = -I$. Il vettore a due componenti che rappresenta lo stato, detto *spinore*, cambia quindi segno e torna al valore iniziale dopo due giri. Per il primo postulato della lezione M.9 il cambiamento di segno lascia invariato lo stato fisico di uno spin isolato. Si può però misurare la fase relativa fra due cammini lungo uno solo dei quali lo spin ha compiuto la rotazione.
 
 Nel 1975 i gruppi di Helmut Rauch e di Samuel Werner realizzarono questo confronto mediante un interferometro a cristallo di silicio. Un fascio di neutroni veniva separato in due fasci coerenti, dei quali uno solo attraversava il campo magnetico prima della ricombinazione. Si consideri, per un interferometro ideale con uguali ampiezze lungo i due cammini, l’uscita che in assenza di campo riceve l’intero fascio. Normalizzata al suo valore massimo, l’intensità a questa uscita è
 
@@ -72,7 +72,7 @@ Nel riferimento rotante la componente longitudinale è proporzionale allo scarto
 
 $$P_1(t) = \frac{\Omega^2}{\Omega^2 + \delta^2}\,\sin^2\frac{\sqrt{\Omega^2 + \delta^2}\;t}{2}.$$
 
-La (8) ha la stessa forma della probabilità di trasferimento fra le due buche asimmetriche della lezione 7. Alla risonanza, per $\delta = 0$, l’asse di rotazione giace nel piano trasversale e il trasferimento è completo dopo un tempo $\pi/\Omega$. Quando $\delta = 3\Omega$, l’inclinazione dell’asse limita a un decimo la probabilità massima di transizione.
+La (8) ha la stessa forma della probabilità di trasferimento fra le due buche asimmetriche della lezione M.7. Alla risonanza, per $\delta = 0$, l’asse di rotazione giace nel piano trasversale e il trasferimento è completo dopo un tempo $\pi/\Omega$. Quando $\delta = 3\Omega$, l’inclinazione dell’asse limita a un decimo la probabilità massima di transizione.
 
 ```figura nome=spirale
 Nel riferimento del laboratorio la traiettoria dello spin combina la precessione attorno al campo statico e la rotazione indotta dal campo trasversale. Nella figura la pulsazione di Larmor è dieci volte quella di Rabi.
@@ -96,8 +96,8 @@ Il termine proporzionale all’identità introduce una fase comune alle due ampi
 | Sistema | $\ket{0}$ e $\ket{1}$ | Componente lungo $z$ | Componente lungo $x$ |
 |---|---|---|---|
 | Spin | proiezione positiva e negativa | campo statico | campo trasversale nel riferimento rotante |
-| Doppia buca, lezione 7 | stati localizzati a sinistra e a destra | dislivello fra i fondi | accoppiamento per effetto tunnel |
-| Transmon, lezione 8 | stato fondamentale e primo stato eccitato | separazione fra i livelli | impulso a microonde |
+| Doppia buca, lezione M.7 | stati localizzati a sinistra e a destra | dislivello fra i fondi | accoppiamento per effetto tunnel |
+| Transmon, lezione M.8 | stato fondamentale e primo stato eccitato | separazione fra i livelli | impulso a microonde |
 | Interferometro, modulo 1 | primo e secondo cammino | differenza di cammino ottico | specchio semiriflettente |
 
 Per misurare lo scarto fra la frequenza di una sorgente e quella di una transizione, Norman Ramsey propose nel 1949 di separare due brevi interazioni con la sorgente mediante un intervallo di evoluzione libera. Il primo impulso ruota di un quarto di giro il vettore di Bloch, portandolo sul piano equatoriale. Durante l’intervallo $T$ lo spin accumula rispetto alla sorgente uno sfasamento $\delta T$, al quale corrisponde nel riferimento rotante una rotazione di segno opposto. Un secondo impulso, con la stessa fase del primo in questo riferimento, converte lo sfasamento nella probabilità $P_1 = \cos^2(\delta T/2)$. Il programma simula il caso $\delta T = 2\pi/3$.

@@ -4,7 +4,7 @@ obiettivo: Risolvere l’equazione di Schrödinger per una particella su due sit
 simbolo: campo
 fonti: E. Schrödinger, Quantisierung als Eigenwertproblem, Vierte Mitteilung, 1926 | M. Born, Quantenmechanik der Stoßvorgänge, 1926 | E. Madelung, Quantentheorie in hydrodynamischer Form, 1927 | P. Ehrenfest, Bemerkung über die angenäherte Gültigkeit der klassischen Mechanik innerhalb der Quantenmechanik, 1927 | L. Mandelstam, I. Tamm, The Uncertainty Relation between Energy and Time in Non-relativistic Quantum Mechanics, 1945 | J. Crank, P. Nicolson, A Practical Method for Numerical Evaluation of Solutions of Partial Differential Equations of the Heat-Conduction Type, 1947 | D. Bohm, A Suggested Interpretation of the Quantum Theory in Terms of “Hidden” Variables, 1952 | A. Goldberg, H. M. Schey, J. L. Schwartz, Computer-Generated Motion Pictures of One-Dimensional Quantum-Mechanical Transmission and Reflection Phenomena, 1967 | F. Bloch, Heisenberg and the Early Days of Quantum Mechanics, 1976 | C. Zalka, Simulating Quantum Systems on a Quantum Computer, 1998 | N. Margolus, L. B. Levitin, The Maximum Speed of Dynamical Evolution, 1998 | Halliday, Resnick, Walker, §§38.5, 38.6 | Haroche, Raimond, §2.1
 ---
-Le relazioni di de Broglie permettono di risalire dalla quantità di moto e dall’energia di una particella libera alla lunghezza d’onda e alla frequenza dell’onda associata. Se la particella è soggetta a una forza, per prevedere come si deformi un profilo d’onda assegnato all’istante iniziale occorre una legge di evoluzione.
+Le relazioni di de Broglie, introdotte nella lezione M.3, associano alla quantità di moto e all’energia di una particella libera la lunghezza d’onda e la frequenza di un’onda piana. Se la particella è soggetta a una forza, per prevedere come evolva un profilo d’onda assegnato all’istante iniziale occorre un’equazione che tenga conto del potenziale.
 
 Alla fine del 1925 Felix Bloch, allora studente a Zurigo, assistette a un seminario in cui Erwin Schrödinger esponeva la tesi di de Broglie. Secondo la testimonianza che Bloch pubblicò nel 1976, fu Peter Debye a osservare in quell’occasione che una teoria ondulatoria della materia richiedeva un’equazione d’onda. La versione dipendente dal tempo dell’equazione di Schrödinger apparve nella quarta comunicazione sulla meccanica ondulatoria, datata giugno 1926.
 
@@ -34,7 +34,7 @@ Lungo l’asse della posizione, l’altezza della curva rappresenta la parte rea
 
 ## Operatore hamiltoniano e moto fra due siti {#generale}
 
-Nella funzione di Hamilton $p^2/2m + V(x)$ si sostituisca alla quantità di moto l’operatore $P = -i\hbar\,d/dx$ introdotto nella lezione 6 di Algebra. L’operatore $H$ così ottenuto, detto **hamiltoniana**, agisce sulla funzione d’onda come prescrive il secondo membro della (3). Nella notazione di Dirac l’equazione di Schrödinger assume la forma
+Nella funzione di Hamilton $p^2/2m + V(x)$ si sostituisca alla quantità di moto l’operatore $P = -i\hbar\,d/dx$ introdotto nella lezione A.6. L’operatore $H$ così ottenuto, detto **hamiltoniana**, agisce sulla funzione d’onda come prescrive il secondo membro della (3). Nella notazione di Dirac l’equazione di Schrödinger assume la forma
 
 $$i\hbar\,\frac{d}{dt}\ket{\psi} = H\ket{\psi},$$
 
@@ -69,7 +69,7 @@ Nel modello a due siti l’identità trigonometrica fra i quadrati del seno e de
 
 $$\frac{d}{dt}\braket{\psi}{\psi} = \frac{1}{i\hbar}\left(\bra{\psi}H\ket{\psi} - \bra{\psi}H^\dagger\ket{\psi}\right) = 0,$$
 
-poiché $H$ coincide con il proprio aggiunto. La stessa proprietà che garantisce la realtà dello spettro dell’energia assicura la conservazione della norma per ogni stato iniziale. In dimensione finita se ne deduce direttamente l’unitarietà dell’evoluzione, come nella lezione 3 di Algebra.
+poiché $H$ coincide con il proprio aggiunto. La stessa proprietà che garantisce la realtà dello spettro dell’energia assicura la conservazione della norma per ogni stato iniziale. In dimensione finita se ne deduce direttamente l’unitarietà dell’evoluzione, come nella lezione A.3.
 
 Per una particella sulla retta si può seguire anche la variazione della probabilità di trovarla in un dato intervallo. Nella derivata temporale della densità $\rho = |\psi|^2$ i due contributi del potenziale $V$ si elidono perché $V$ è reale. Raccogliendo i termini cinetici in una derivata spaziale si ottiene l’equazione di continuità
 
@@ -121,7 +121,7 @@ $$\frac{\partial S}{\partial t} + \frac{1}{2m}\left(\frac{\partial S}{\partial x
 
 Dove il modulo varia poco sulla scala della lunghezza d’onda locale, l’ultimo termine della (13) può risultare trascurabile rispetto a quello cinetico. In questa approssimazione $S$ soddisfa l’equazione di Hamilton–Jacobi per l’azione. A energia fissata, separando la dipendenza lineare dal tempo si ritrova come parte spaziale la funzione caratteristica di Hamilton introdotta nella lezione precedente. In prossimità di un nodo l’approssimazione richiede particolare cautela, poiché nel nodo stesso la fase è indefinita.
 
-Erwin Madelung presentò nel 1927 le equazioni (8) e (13) nella forma delle equazioni del moto di un fluido. Nell’interpretazione proposta da David Bohm nel 1952, discussa nella lezione 9 di Origini, l’ultimo termine della (13) ha il significato di un potenziale che contribuisce a determinare la traiettoria della particella.
+Erwin Madelung presentò nel 1927 le equazioni (8) e (13) nella forma delle equazioni del moto di un fluido. Nell’interpretazione proposta da David Bohm nel 1952, discussa nella lezione O.9, l’ultimo termine della (13) ha il significato di un potenziale che contribuisce a determinare la traiettoria della particella.
 
 ## Metodo di Crank–Nicolson e separazione dei termini dell’hamiltoniana {#classico}
 
@@ -190,5 +190,5 @@ I due risultati possibili di una misura dell’energia sono equiprobabili e dist
 
 Nel 1945 Leonid Mandel’štam e Igor Tamm dimostrarono che, a parità di $\Delta E$, il tempo così calcolato è il minimo possibile per raggiungere uno stato ortogonale. Nel limite dimostrato da Norman Margolus e Lev Levitin nel 1998, al denominatore compare invece l’energia media misurata rispetto all’energia fondamentale. Se il più basso dei due livelli occupati è il fondamentale, tale differenza coincide con lo scarto quadratico medio e lo stato raggiunge entrambi i limiti.
 
-Per un elettrone nella buca larga un nanometro studiata nella lezione 7, la separazione fra i primi due livelli è circa 1,13 elettronvolt e $t$ vale 1,8 femtosecondi. Indicando con E l’energia media rispetto al fondamentale, dal limite di Margolus e Levitin si ricava un massimo di $2E/\pi\hbar$ transizioni al secondo fra stati successivi ortogonali, circa $6 \cdot 10^{33}$ per un joule. Per applicare questa stima a un calcolatore occorre specificare quali operazioni conducano effettivamente a stati ortogonali.
+Per un elettrone nella buca larga un nanometro studiata nella lezione M.7, la separazione fra i primi due livelli è circa 1,13 elettronvolt e $t$ vale 1,8 femtosecondi. Indicando con E l’energia media rispetto al fondamentale, dal limite di Margolus e Levitin si ricava un massimo di $2E/\pi\hbar$ transizioni al secondo fra stati successivi ortogonali, circa $6 \cdot 10^{33}$ per un joule. Per applicare questa stima a un calcolatore occorre specificare quali operazioni conducano effettivamente a stati ortogonali.
 ```

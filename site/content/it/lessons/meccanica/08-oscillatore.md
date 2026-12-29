@@ -16,7 +16,7 @@ Sostituendo alla posizione e alla quantità di moto i rispettivi operatori $X$ e
 
 $$H = \frac{P^2}{2m} + \frac{m\omega^2X^2}{2}.$$
 
-Nella lezione 1 le due variabili classiche erano state riunite in un numero complesso che descriveva una rotazione uniforme. Dividendo la combinazione corrispondente per $\sqrt{\hbar}$ si ottengono l’operatore adimensionale $a$ e il suo aggiunto
+Nella lezione M.1 le due variabili classiche erano state riunite in un numero complesso che descriveva una rotazione uniforme. Dividendo la combinazione corrispondente per $\sqrt{\hbar}$ si ottengono l’operatore adimensionale $a$ e il suo aggiunto
 
 $$a = \sqrt{\frac{m\omega}{2\hbar}}\,X + \frac{i}{\sqrt{2m\omega\hbar}}\,P, \quad a^\dagger = \sqrt{\frac{m\omega}{2\hbar}}\,X - \frac{i}{\sqrt{2m\omega\hbar}}\,P.$$
 
@@ -34,7 +34,7 @@ Finché il vettore risultante è diverso da zero, ogni applicazione di $a$ abbas
 
 $$E_n = \hbar\omega\left(n + \frac{1}{2}\right), \quad n = 0, 1, 2, \ldots$$
 
-L’operatore $a$, detto di **annichilazione** o di **distruzione**, sottrae un quanto di energia a ogni stato eccitato, mentre l’operatore di **creazione** $a^\dagger$ ne aggiunge uno. L’autovalore dell’**operatore numero** $N$ indica il numero di quanti di energia al di sopra del livello fondamentale. Come si è visto nella lezione 5 di Algebra, in dimensione finita la traccia di un commutatore è nulla, mentre quella dell’identità coincide con la dimensione dello spazio. La prima delle (3) richiede dunque uno spazio di dimensione infinita.
+L’operatore $a$, detto di **annichilazione** o di **distruzione**, sottrae un quanto di energia a ogni stato eccitato, mentre l’operatore di **creazione** $a^\dagger$ ne aggiunge uno. L’autovalore dell’**operatore numero** $N$ indica il numero di quanti di energia al di sopra del livello fondamentale. Come si è visto nella lezione A.5, in dimensione finita la traccia di un commutatore è nulla, mentre quella dell’identità coincide con la dimensione dello spazio. La prima delle (3) richiede dunque uno spazio di dimensione infinita.
 
 ## Funzioni d’onda degli stati stazionari {#funzioni}
 
@@ -42,7 +42,7 @@ Nella rappresentazione delle posizioni la condizione $a\ket{0} = 0$ si traduce i
 
 $$\varphi_0' = -\frac{m\omega}{\hbar}\,x\varphi_0, \quad \varphi_0(x) = \left(\frac{m\omega}{\pi\hbar}\right)^{1/4}e^{-m\omega x^2/2\hbar}.$$
 
-Nello stato fondamentale lo scarto della posizione vale $\sqrt{\hbar/2m\omega}$ e il suo prodotto con lo scarto della quantità di moto raggiunge il limite inferiore $\hbar/2$ ricavato nella lezione 5. Ogni applicazione di $a^\dagger$ a un autostato combina la moltiplicazione per la posizione con la derivazione rispetto a essa. Il risultato è il prodotto della stessa gaussiana per un polinomio di grado superiore di un’unità. A meno della normalizzazione e del cambiamento di scala della variabile, questi polinomi sono quelli di Hermite.
+Nello stato fondamentale lo scarto della posizione vale $\sqrt{\hbar/2m\omega}$ e il suo prodotto con lo scarto della quantità di moto raggiunge il limite inferiore $\hbar/2$ ricavato nella lezione M.5. Ogni applicazione di $a^\dagger$ a un autostato combina la moltiplicazione per la posizione con la derivazione rispetto a essa. Il risultato è il prodotto della stessa gaussiana per un polinomio di grado superiore di un’unità. A meno della normalizzazione e del cambiamento di scala della variabile, questi polinomi sono quelli di Hermite.
 
 L’unicità di $\varphi_0$ implica quella di ciascuno stato eccitato, a meno di una fase. Infatti, da ogni autovettore di un dato livello si raggiunge lo stato fondamentale con lo stesso numero di applicazioni dell’operatore di annichilazione, e la (4) permette di invertire ciascun passaggio.
 
@@ -129,7 +129,7 @@ A sinistra l’impulso risonante popola più livelli dell’oscillatore armonico
 
 ## Simulazione di sistemi di oscillatori accoppiati {#classico}
 
-Per le perline della lezione 7 di Algebra le equazioni del moto si scrivono nella forma $\ddot{\mathbf{u}} = -\omega_0^2K\mathbf{u}$. La matrice $K$ si fattorizza nel prodotto $BB^{T}$, dove la matrice di incidenza $B$ ha una riga per ciascuna massa mobile e una colonna per ciascun tratto di filo. Ai due estremi di un tratto si assegnano i coefficienti 1 e $-1$, omettendo la riga dell’eventuale estremo fisso. Con le variabili $\mathbf{v} = \dot{\mathbf{u}}$ e $\mathbf{y} = \omega_0B^{T}\mathbf{u}$, che rappresentano rispettivamente le velocità e gli allungamenti moltiplicati per la pulsazione di riferimento, si ottiene il sistema del primo ordine
+Per le perline della lezione A.7 le equazioni del moto si scrivono nella forma $\ddot{\mathbf{u}} = -\omega_0^2K\mathbf{u}$. La matrice $K$ si fattorizza nel prodotto $BB^{T}$, dove la matrice di incidenza $B$ ha una riga per ciascuna massa mobile e una colonna per ciascun tratto di filo. Ai due estremi di un tratto si assegnano i coefficienti 1 e $-1$, omettendo la riga dell’eventuale estremo fisso. Con le variabili $\mathbf{v} = \dot{\mathbf{u}}$ e $\mathbf{y} = \omega_0B^{T}\mathbf{u}$, che rappresentano rispettivamente le velocità e gli allungamenti moltiplicati per la pulsazione di riferimento, si ottiene il sistema del primo ordine
 
 $$i\,\frac{d}{dt}\pmatrix{\mathbf{v} \\ i\mathbf{y}} = -\omega_0\pmatrix{0 & B \\ B^{T} & 0}\pmatrix{\mathbf{v} \\ i\mathbf{y}}.$$
 

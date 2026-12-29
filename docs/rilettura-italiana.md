@@ -48,7 +48,7 @@ Le sigle O, A e M indicano rispettivamente le sezioni [Origini](../site/content/
 | 28 | Tutte le altre cartelle di `site/assets/figures`, compresa `mechanics` | Variazioni fra fotogrammi, descrizioni accessibili, legende e unità | Parziale |
 | 29 | Testi dinamici del sito e del laboratorio, compresi i 19 esperimenti | Lessico delle azioni, parametri inseriti nelle frasi, messaggi di esito, errore e aiuto | Parziale |
 | 30 | README, documentazione in `docs` e altre istruzioni italiane del repository | Corrispondenza con i nomi dell’interfaccia, chiarezza delle istruzioni e integrità delle citazioni | Parziale |
-| 31 | Rilettura trasversale e collaudo | Raccordi fra tutte le lezioni, indice dei titoli, terminologia comune e riscontro sul sito | Da fare |
+| 31 | Rilettura trasversale e collaudo | Raccordi fra tutte le lezioni, indice dei titoli, terminologia comune e riscontro sul sito | In corso |
 
 ## Verifica e registro
 
@@ -498,4 +498,19 @@ Con gli undici documenti di questa seconda parte la rilettura ha riguardato in t
 
 In una copia temporanea del sito si sono aperti in Chromium i quattro esempi delle istruzioni di redazione a 1366, 390, 360 e 320 pixel di larghezza, ripetendo la prova senza rete alle ultime due larghezze. Si sono controllati gli esiti 00 e 11, entrambi con probabilità del 50%, la composizione delle formule e l’apertura della figura del qubit sul terzo fotogramma. Negli undici documenti sono stati verificati 49 collegamenti interni. La rigenerazione degli indici ha lasciato invariati i file del sito. Sono state superate 149 prove unitarie e le verifiche di stile e integrità.
 
-La tappa 31 riguarda i raccordi fra le lezioni, i titoli nell’indice e la coerenza dei termini anche a distanza di più moduli. Seguiranno il riscontro dell’inventario e il collaudo completo.
+### Tappa 31 · Raccordi, titoli e terminologia
+
+#### Prima parte · Dalle lezioni agli indici
+
+Il confronto fra la conclusione di una lezione e l’apertura della successiva ha riguardato i passaggi in cui cambia il modello fisico, si introduce un nuovo significato di un termine o si richiama un risultato a distanza di più moduli. Gli interventi riguardano 50 lezioni, di cui 34 con modifiche al primo capoverso. I passi già esclusi dalla rilettura nelle tappe 10, 18, 19, 21 e 22 conservano la formulazione precedente.
+
+- Nelle lezioni 0.2–0.4 lo stato dell’automa per la parità si riduce a un bit. Il circuito che ne riproduce il calcolo impiega una porta XOR per ogni cifra letta. Lo stesso esempio introduce la dipendenza del costo del calcolo dalla lunghezza della parola.
+- In [O.1](../site/content/it/lessons/fisica/01-stato.md) lo stato del pendolo comprende l’angolo e la velocità angolare. In [M.1](../site/content/it/lessons/meccanica/01-stato.md) il segno della quantità di moto distingue i due passaggi di una particella per la stessa posizione. In [1.2](../site/content/it/lessons/1/02-qubit.md) il confronto fra la misura del cammino e la misura all’uscita dell’interferometro mostra perché le sole probabilità dei cammini non bastino a specificare lo stato del qubit.
+- La somma delle oscillazioni in [A.1](../site/content/it/lessons/algebra/01-complessi.md) precede il calcolo delle probabilità di arrivo in [1.1](../site/content/it/lessons/1/01-cammini.md). In [2.1](../site/content/it/lessons/2/01-vettori.md) le ampiezze associate alle due misure sono le coordinate dello stesso vettore in basi diverse. La lezione 7.4 riprende la perdita di coerenza discussa in 1.4 per spiegare la scelta dei controlli di parità.
+- La conclusione in 8.4 riprende la simulazione di una macchina mediante un’altra, discussa nella lezione 0.1. Il numero di ampiezze necessarie per rappresentare esplicitamente lo stato di un registro consente di riproporre la questione del costo, distinta in 4.1 da quella della calcolabilità.
+
+Si sono rivisti sette titoli di lezione e tre di sezione. Il titolo sulla separabilità in 2.5 specifica che il criterio riguarda due qubit, mentre in A.9 se ne dà la formulazione generale. Nei passaggi rivisti i rinvii numerici riportano anche la sigla della parte o il numero del modulo, secondo la convenzione dell’indice. Una nuova prova controlla che a ogni rinvio in questa forma corrisponda una lezione. Nella bibliografia si sono aggiornate 15 etichette, conservando tutti i 261 indirizzi. L’indice analitico riunisce «base di calcolo» e «base computazionale» nella stessa voce. Una prova verifica in entrambe le lingue i rinvii alla definizione in 1.2 e al confronto fra le due basi in 2.1.
+
+Il confronto con la versione 1.9.15 ha confermato che nelle 50 lezioni sono rimasti invariati i 383 identificatori, le 454 formule isolate, le espressioni in linea, le fonti, le istruzioni dei programmi e gli esiti attesi. In Chromium si sono aperte le 50 lezioni a 320 pixel e quelle con il titolo modificato anche a 360, 390 e 1366 pixel. In A.3 la formula della proiezione eccedeva la larghezza della colonna. Sui telefoni il capoverso che contiene una formula troppo lunga si può ora scorrere indipendentemente dal resto della lezione. Si sono provate entrambe le ricerche nell’indice e si è controllato il paragrafo raggiunto in ciascun caso. Sono state superate 151 prove unitarie e le verifiche di stile e integrità.
+
+L’inventario comprende 68 lezioni con 74 programmi, 35 esercizi di programmazione, 30 domande e 66 problemi, 12 raccolte con altri 29 programmi e 141 voci di glossario. Il registro conserva l’indicazione delle undici tappe parziali. Resta il collaudo integrale delle modifiche della tappa 31 prima della pubblicazione.

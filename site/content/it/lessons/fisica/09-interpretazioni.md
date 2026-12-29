@@ -1,5 +1,5 @@
 ---
-titolo: Le interpretazioni a confronto
+titolo: Il problema della misura nelle interpretazioni della meccanica quantistica
 obiettivo: Ricavare dalla linearità dell’evoluzione il problema della misura e confrontare le spiegazioni proposte per l’esito registrato dall’apparato.
 simbolo: bivio
 fonti: E. Schrödinger, Die gegenwärtige Situation in der Quantenmechanik, 1935 | D. Bohm, A Suggested Interpretation of the Quantum Theory in Terms of “Hidden” Variables, 1952 | H. Everett, “Relative State” Formulation of Quantum Mechanics, 1957 | E. P. Wigner, Remarks on the Mind-Body Question, 1961 | G. C. Ghirardi, A. Rimini, T. Weber, Unified Dynamics for Microscopic and Macroscopic Systems, 1986 | T. Maudlin, Three Measurement Problems, 1995 | C. Rovelli, Relational Quantum Mechanics, 1996 | D. Deutsch, The Fabric of Reality, 1997 | C. M. Caves, C. A. Fuchs, R. Schack, Quantum Probabilities as Bayesian Probabilities, 2002 | A. M. Steane, A Quantum Computer Only Needs One Universe, 2003 | M. F. Pusey, J. Barrett, T. Rudolph, On the Reality of the Quantum State, 2012 | D. Frauchiger, R. Renner, Quantum Theory Cannot Consistently Describe the Use of Itself, 2018
@@ -10,7 +10,7 @@ Nel programma della lezione precedente, tre qubit ausiliari registrano le parit�
 
 Nella formulazione di von Neumann lo stato di un sistema isolato evolve secondo l’equazione di Schrödinger. Per una misura ideale la regola di Born assegna una probabilità a ciascun esito e il postulato di riduzione specifica lo stato da attribuire al sistema una volta noto il risultato. La distinzione fra i due processi lascia aperta la questione di quali interazioni fisiche giustifichino il ricorso al postulato di riduzione.
 
-Si consideri un apparecchio $A$ predisposto per la lettura di un qubit nella base computazionale. Quando il qubit si trova in uno degli stati della base, l’interazione lascia inalterato quello stato e ne registra il valore, trasformando $\ket{0}\ket{A}$ in $\ket{0}\ket{A_0}$ e $\ket{1}\ket{A}$ in $\ket{1}\ket{A_1}$. Se il sistema composto è isolato, dalla linearità dell’equazione di Schrödinger segue che
+Si consideri un apparecchio $A$ predisposto per la lettura di un qubit nella base di calcolo. Quando il qubit si trova in uno degli stati della base, l’interazione lascia inalterato quello stato e ne registra il valore, trasformando $\ket{0}\ket{A}$ in $\ket{0}\ket{A_0}$ e $\ket{1}\ket{A}$ in $\ket{1}\ket{A_1}$. Se il sistema composto è isolato, dalla linearità dell’equazione di Schrödinger segue che
 
 $$(\alpha\ket{0} + \beta\ket{1})\ket{A} \to \alpha\ket{0}\ket{A_0} + \beta\ket{1}\ket{A_1}.$$
 
@@ -96,7 +96,7 @@ qubit a;
 bit c;
 // La porta H prepara q nello stato più.
 h q;
-// La prima CNOT correla i valori di q e di a nella base computazionale.
+// La prima CNOT correla i valori di q e di a nella base di calcolo.
 cx q, a;
 // La seconda CNOT riporta la memoria a zero e ripristina lo stato più di q.
 cx q, a;
@@ -109,7 +109,7 @@ c = measure q;
 0 1
 ```
 
-Se fra le due CNOT si misurasse la memoria nella base computazionale e si trascurasse l’esito, la seconda CNOT riporterebbe ancora la memoria a zero. Il qubit in esame si troverebbe però, con uguale probabilità, in uno dei due stati della base. Dopo la porta H la lettura darebbe quindi 0 e 1 con probabilità uguali. Il confronto riguarda la coerenza di due qubit e lascia aperta la questione posta da Wigner, che all’epoca attribuiva alla coscienza dell’amico un ruolo nella riduzione dello stato.
+Se fra le due CNOT si misurasse la memoria nella base di calcolo e si trascurasse l’esito, la seconda CNOT riporterebbe ancora la memoria a zero. Il qubit in esame si troverebbe però, con uguale probabilità, in uno dei due stati della base. Dopo la porta H la lettura darebbe quindi 0 e 1 con probabilità uguali. Il confronto riguarda la coerenza di due qubit e lascia aperta la questione posta da Wigner, che all’epoca attribuiva alla coscienza dell’amico un ruolo nella riduzione dello stato.
 
 Nel 2018 Daniela Frauchiger e Renato Renner studiarono un esperimento ideale con due laboratori. Nel loro protocollo si arriva a conclusioni incompatibili se ciascun agente applica la teoria quantistica anche ai laboratori altrui per formulare previsioni certe, fa proprie le conclusioni certe degli altri agenti e attribuisce un unico valore a ciascun esito in esame. Una delle ipotesi più discusse riguarda le condizioni in cui un agente può adottare la previsione di un altro, pur descrivendone quantisticamente il laboratorio.
 
@@ -126,9 +126,9 @@ Il numero dei coefficienti, da solo, non consente di stabilire quanti processi f
 Un manuale afferma che «un qubit è contemporaneamente 0 e 1, e la misura lo costringe a scegliere». Si individuino le ipotesi implicite nella frase e si riformuli il passo in termini di previsioni sperimentali.
 
 ```risposta
-I numeri 0 e 1 designano qui i due esiti possibili di una misura nella base computazionale. Attribuirli simultaneamente al qubit equivale a trattare i termini di una sovrapposizione come valori posseduti prima della misura. Anche nella descrizione di Everett l’unicità del valore si riferisce a una registrazione in un ramo. Il verbo «scegliere» suggerisce inoltre un processo fisico di selezione che la sola regola delle probabilità lascia indeterminato.
+I numeri 0 e 1 designano qui i due esiti possibili di una misura nella base di calcolo. Attribuirli simultaneamente al qubit equivale a trattare i termini di una sovrapposizione come valori posseduti prima della misura. Anche nella descrizione di Everett l’unicità del valore si riferisce a una registrazione in un ramo. Il verbo «scegliere» suggerisce inoltre un processo fisico di selezione che la sola regola delle probabilità lascia indeterminato.
 
-Per formulare la previsione basta specificare la preparazione e la misura. Se un qubit è preparato in uno stato puro, combinazione lineare di $\ket{0}$ e $\ket{1}$, una misura nella base computazionale dà 0 o 1 con probabilità pari ai quadrati dei moduli dei rispettivi coefficienti.
+Per formulare la previsione basta specificare la preparazione e la misura. Se un qubit è preparato in uno stato puro, combinazione lineare di $\ket{0}$ e $\ket{1}$, una misura nella base di calcolo dà 0 o 1 con probabilità pari ai quadrati dei moduli dei rispettivi coefficienti.
 ```
 
 ## Domanda: Criteri di scelta fra interpretazioni empiricamente equivalenti {#identiche}
@@ -148,7 +148,7 @@ Sul piano storico, l’interesse di Bell per la teoria di Bohm lo indusse a stud
 Si supponga che le due indicazioni dello strumento nella (1) lascino tracce quasi perfettamente distinguibili nell’ambiente. Si stabilisca che cosa si possa dedurre sull’esito di una singola prova dalle misure sul qubit e sullo strumento.
 
 ```risposta
-Quando si trascurano i gradi di libertà dell’ambiente, il qubit e lo strumento si descrivono mediante la matrice densità ridotta, definita nella lezione 10 di Algebra. I termini responsabili dell’interferenza sono proporzionali al prodotto scalare fra gli stati dell’ambiente associati alle due indicazioni. Se le tracce sono quasi perfettamente distinguibili, questo prodotto è prossimo a zero.
+Quando si trascurano i gradi di libertà dell’ambiente, il qubit e lo strumento si descrivono mediante la matrice densità ridotta, definita nella lezione A.10. I termini responsabili dell’interferenza sono proporzionali al prodotto scalare fra gli stati dell’ambiente associati alle due indicazioni. Se le tracce sono quasi perfettamente distinguibili, questo prodotto è prossimo a zero.
 
 Le statistiche delle misure sul qubit e sullo strumento sono allora molto vicine a quelle di una miscela in cui ciascuna prova ha già un esito definito, ignoto a chi osserva. Nel caso limite di tracce ortogonali l’accordo è esatto.
 

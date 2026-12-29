@@ -5,13 +5,13 @@ simbolo: sfera
 slide: 169
 fonti: F. Bloch, Nuclear Induction, 1946 | R. P. Feynman, F. L. Vernon, R. W. Hellwarth, Geometrical Representation of the Schrödinger Equation for Solving Maser Problems, 1957 | A. S. Holevo, Bounds for the Quantity of Information Transmitted by a Quantum Communication Channel, 1973 | B. Schumacher, Quantum Coding, 1995 | Mermin, §§1.5, 1.8 | Haroche, Raimond, §§2.1, 3.3
 ---
-Fra i divisori dell’interferometro della lezione precedente, i due cammini sono equiprobabili sia per uno sfasamento nullo sia per uno sfasamento di 180°. Nel primo caso la particella raggiunge con certezza l’uscita 0, nel secondo l’uscita 1. Per prevedere l’esito della ricombinazione occorre dunque conoscere anche la fase relativa delle due ampiezze.
+Nell’interferometro della lezione 1.1 una misura fra i due divisori di fascio rivelerebbe la particella con uguale probabilità su ciascun cammino, sia con uno sfasamento nullo sia con uno sfasamento di 180°. Lasciando invece che i due fasci si ricombinino senza misurare il cammino, si ottiene con certezza l’uscita 0 nel primo caso e l’uscita 1 nel secondo. Per prevedere l’esito di questa misura occorre dunque conoscere anche la fase relativa delle due ampiezze.
 
 I due cammini, due polarizzazioni ortogonali di un fotone o due livelli di energia di un atomo possono rappresentare gli stati di base di un **qubit**, l’unità elementare dell’informazione quantistica. Il termine nacque in una conversazione fra Benjamin Schumacher e William Wootters. Nel lavoro inviato a *Physical Review A* nel 1993 e pubblicato nel 1995, Schumacher espresse in qubit il limite di compressione di una sorgente quantistica, stabilendo così l’analogo del teorema di Shannon sulla codifica di sorgente.
 
 ## Stato puro e misura nella base di calcolo {#ampiezze}
 
-Nello spazio vettoriale complesso di dimensione due che descrive il qubit si fissa una base ortonormale, detta *base di calcolo*. Rispetto a questa base ogni stato puro si scrive nella forma
+Fissati i due stati che rappresentano le cifre 0 e 1, i vettori ortonormali corrispondenti formano la *base di calcolo* dello spazio vettoriale complesso di dimensione due associato al qubit. Rispetto a questa base ogni stato puro si scrive nella forma
 
 $$\ket{\psi} = \alpha\ket{0} + \beta\ket{1}, \quad |\alpha|^2 + |\beta|^2 = 1,$$
 
@@ -60,7 +60,7 @@ Per effetto della prima porta H, il vettore di Bloch si sposta dal polo nord all
 
 ## Distinzione di due stati equatoriali mediante la porta H {#equatore}
 
-Tutti gli stati rappresentati sull’equatore danno zero e uno con uguale probabilità nella base di calcolo. Fra questi, gli stati $\ket{+} = (\ket{0} + \ket{1})/\sqrt{2}$ e $\ket{-} = (\ket{0} - \ket{1})/\sqrt{2}$ hanno fasi relative che differiscono di 180° e occupano due punti diametralmente opposti. Per distinguerli si applica la porta H prima della misura. Dalle relazioni della lezione 1 si ricava infatti
+Tutti gli stati rappresentati sull’equatore danno zero e uno con uguale probabilità nella base di calcolo. Fra questi, gli stati $\ket{+} = (\ket{0} + \ket{1})/\sqrt{2}$ e $\ket{-} = (\ket{0} - \ket{1})/\sqrt{2}$ hanno fasi relative che differiscono di 180° e occupano due punti diametralmente opposti. Per distinguerli si applica la porta H prima della misura. Dalle relazioni della lezione 1.1 si ricava infatti
 
 $$H\ket{+} = \ket{0}, \quad H\ket{-} = \ket{1}.$$
 
@@ -98,7 +98,7 @@ Nella stringa 01 lo zero identifica lo stato + e l’uno lo stato −. Applicare
 
 La distribuzione di un bit classico è determinata dalle probabilità $p$ e $1 - p$ dei valori zero e uno. Al variare della prima probabilità fra zero e uno si percorre il segmento che congiunge i due esiti certi. Nella sfera di Bloch questo segmento corrisponde al diametro verticale, i cui punti rappresentano miscele dei due stati della base di calcolo.
 
-Più in generale, il vettore di Bloch di una miscela di stati puri è la media dei rispettivi vettori, ponderata con le probabilità di preparazione. I punti interni alla sfera rappresentano stati misti, che si incontrano anche nella descrizione di un qubit appartenente a un sistema più ampio, come si vedrà nella lezione 4.
+Più in generale, il vettore di Bloch di una miscela di stati puri è la media dei rispettivi vettori, ponderata con le probabilità di preparazione. I punti interni alla sfera rappresentano stati misti, che si incontrano anche nella descrizione di un qubit appartenente a un sistema più ampio, come si vedrà nella lezione 1.4.
 
 La precisione con cui si può specificare un angolo come $\varphi$ va distinta dalla quantità di informazione che una misura permette di ricavare sul messaggio codificato. Si supponga che un mittente scelga, in funzione del messaggio, lo stato di $n$ qubit e che il destinatario disponga soltanto dei qubit ricevuti. Per il teorema di Alexander Holevo del 1973, l’informazione mutua fra il messaggio e l’esito di qualunque misura, anche collettiva, è al più di $n$ bit. Nella tomografia la precisione della stima aumenta con il numero di preparazioni indipendenti, sulle quali si eseguono le misure.
 

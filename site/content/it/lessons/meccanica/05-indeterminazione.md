@@ -4,9 +4,9 @@ obiettivo: Calcolare la larghezza di un pacchetto gaussiano libero, dimostrare l
 simbolo: crescita
 fonti: E. H. Kennard, Zur Quantenmechanik einfacher Bewegungstypen, 1927 | C. G. Darwin, Free Motion in the Wave Mechanics, 1927 | H. P. Robertson, The Uncertainty Principle, 1929 | E. Wigner, On the Quantum Correction for Thermodynamic Equilibrium, 1932 | R. L. Hudson, When is the Wigner Quasi-Probability Density Non-Negative?, 1974 | H. Maassen, J. B. M. Uffink, Generalized Entropic Uncertainty Relations, 1988 | D. L. Donoho, P. B. Stark, Uncertainty Principles and Signal Recovery, 1989 | S. D. Bartlett, B. C. Sanders, S. L. Braunstein, K. Nemoto, Efficient Classical Simulation of Continuous Variable Quantum Information Processes, 2002 | O. Nairz, M. Arndt, A. Zeilinger, Experimental Verification of the Heisenberg Uncertainty Principle for Fullerene Molecules, 2002 | Halliday, Resnick, Walker, §38.7 | Haroche, Raimond, §2.1
 ---
-Due pacchetti d’onda liberi, preparati con la stessa posizione media e la stessa quantità di moto media, hanno centri che si muovono insieme per il teorema di Ehrenfest. I risultati delle misure di posizione possono tuttavia concentrarsi attorno al centro comune in regioni di estensione assai diversa. Per prevedere come varia questa estensione occorre risalire alla distribuzione iniziale delle quantità di moto e alle fasi delle singole componenti.
+Per il teorema di Ehrenfest della lezione M.4, due pacchetti d’onda liberi con la stessa posizione media iniziale e la stessa quantità di moto media hanno centri che si muovono insieme. Attorno al centro comune, tuttavia, le misure di posizione possono dare risultati più o meno dispersi. L’evoluzione di questa dispersione dipende dalla distribuzione iniziale delle quantità di moto e dalle fasi delle singole componenti.
 
-Nel 1927 Earle Kennard studiò l’evoluzione di un pacchetto gaussiano nello stesso lavoro in cui dimostrò la relazione di indeterminazione fra posizione e quantità di moto, discussa nella lezione 7 di Origini. Per il moto libero Charles Galton Darwin giunse nello stesso anno alla medesima legge di allargamento. Quando la fase iniziale è lineare nella posizione, a una localizzazione iniziale più precisa corrisponde una maggiore dispersione delle velocità, che a tempi lunghi determina un allargamento più rapido.
+Nel 1927 Earle Kennard studiò l’evoluzione di un pacchetto gaussiano nello stesso lavoro in cui dimostrò la relazione di indeterminazione fra posizione e quantità di moto, discussa nella lezione O.7. Per il moto libero Charles Galton Darwin giunse nello stesso anno alla medesima legge di allargamento. Quando la fase iniziale è lineare nella posizione, a una localizzazione iniziale più precisa corrisponde una maggiore dispersione delle velocità, che a tempi lunghi determina un allargamento più rapido.
 
 ## Evoluzione di un pacchetto gaussiano libero {#libera}
 
@@ -20,7 +20,7 @@ Per seguire la deformazione di una gaussiana inizialmente centrata nell’origin
 
 $$\psi(x, 0) = \frac{1}{(2\pi\sigma^2)^{1/4}}\,e^{-x^2/4\sigma^2}\,e^{ip_0x/\hbar}.$$
 
-Come si è visto nella lezione 4 di Algebra, anche la densità di probabilità della quantità di moto è gaussiana, con media $p_0$ e scarto quadratico medio $\Delta p = \hbar/2\sigma$. Inserendo la trasformata della (2) nella (1) e completando il quadrato in $p$ nell’esponente, si trova per la posizione la densità
+Come si è visto nella lezione A.4, anche la densità di probabilità della quantità di moto è gaussiana, con media $p_0$ e scarto quadratico medio $\Delta p = \hbar/2\sigma$. Inserendo la trasformata della (2) nella (1) e completando il quadrato in $p$ nell’esponente, si trova per la posizione la densità
 
 $$|\psi(x, t)|^2 = \frac{1}{\sqrt{2\pi}\,\Delta x(t)}\,e^{-(x - p_0t/m)^2/2\Delta x(t)^2}, \quad \Delta x(t) = \sqrt{\sigma^2 + \left(\frac{\hbar t}{2m\sigma}\right)^2}.$$
 
@@ -171,7 +171,7 @@ Le medie di $P^2$ e di $X^2$ si ottengono sommando alle rispettive varianze $\De
 
 $$\langle H\rangle \geq \frac{\Delta p^2}{2m} + \frac{m\omega^2\Delta x^2}{2} \geq \omega\,\Delta x\,\Delta p \geq \frac{\hbar\omega}{2}.$$
 
-La seconda disuguaglianza segue da $a^2 + b^2 \geq 2ab$ e l’ultima dalla (7). Per avere uguaglianza in tutti i passaggi devono annullarsi le medie della posizione e della quantità di moto e devono coincidere i contributi cinetico e potenziale. La gaussiana reale centrata nell’origine con $\Delta x^2 = \hbar/2m\omega$ soddisfa queste condizioni e realizza l’uguaglianza nella (7). Nella lezione 8 si ritroverà questo stato risolvendo l’equazione dell’oscillatore.
+La seconda disuguaglianza segue da $a^2 + b^2 \geq 2ab$ e l’ultima dalla (7). Per avere uguaglianza in tutti i passaggi devono annullarsi le medie della posizione e della quantità di moto e devono coincidere i contributi cinetico e potenziale. La gaussiana reale centrata nell’origine con $\Delta x^2 = \hbar/2m\omega$ soddisfa queste condizioni e realizza l’uguaglianza nella (7). Nella lezione M.8 si ritroverà questo stato risolvendo l’equazione dell’oscillatore.
 
 Indicata con $r$ la distanza caratteristica dell’elettrone dal nucleo di idrogeno, si sommi all’energia potenziale coulombiana la stima dell’energia cinetica ricavata dall’ipotesi sulla quantità di moto. Ne risulta l’espressione
 
@@ -205,5 +205,5 @@ da cui, dividendo per $M$ e passando ai quadrati, segue $N_f\,N_{\hat{f}} \geq N
 
 Per la successione indicata nel problema, i multipli di $r$ fra gli indici sono $N/r$. Il coefficiente $\hat{f}_y$ è proporzionale alla somma degli esponenziali $e^{-2\pi i ryj/N}$ con $j$ compreso fra zero e $N/r - 1$. Si tratta di una progressione geometrica la cui ragione è una radice $N/r$-esima dell’unità. La somma si annulla salvo quando la ragione vale uno, ossia quando $y$ è multiplo di $N/r$. Fra gli indici a partire da zero, i multipli di $N/r$ inferiori a $N$ sono $r$. Il prodotto delle cardinalità dei due supporti vale dunque $(N/r) \cdot r = N$.
 
-La distanza fra due indici consecutivi del supporto della trasformata è $N/r$. Una traslazione circolare della successione modifica soltanto le fasi dei coefficienti di Fourier, come si è visto nella lezione 4 di Algebra. Anche per la successione traslata le cardinalità dei due supporti rimangono quindi $N/r$ e $r$.
+La distanza fra due indici consecutivi del supporto della trasformata è $N/r$. Una traslazione circolare della successione modifica soltanto le fasi dei coefficienti di Fourier, come si è visto nella lezione A.4. Anche per la successione traslata le cardinalità dei due supporti rimangono quindi $N/r$ e $r$.
 ```

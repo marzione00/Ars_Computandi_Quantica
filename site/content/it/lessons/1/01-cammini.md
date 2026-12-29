@@ -5,7 +5,7 @@ simbolo: fenditure
 slide: 96
 fonti: M. Planck, Zur Theorie des Gesetzes der Energieverteilung im Normalspectrum, 1900 | M. Born, Zur Quantenmechanik der Stoßvorgänge, 1926 | C. Davisson, L. H. Germer, Diffraction of Electrons by a Crystal of Nickel, 1927 | P. G. Merli, G. F. Missiroli, G. Pozzi, On the Statistical Aspect of Electron Interference Phenomena, 1976 | Mermin, §1.6 | Haroche, Raimond, §2.2
 ---
-Quando si inviano elettroni uno alla volta verso due fenditure, ogni arrivo lascia sullo schermo una traccia localizzata. Solo dopo molte rivelazioni si riconosce nella distribuzione dei punti la successione di massimi e minimi caratteristica dell’interferenza. Per prevedere la frequenza degli arrivi in una data regione dello schermo occorre conoscere, oltre al contributo di ciascuna fenditura, la relazione di fase fra le due onde che vi giungono.
+Quando si inviano elettroni uno alla volta verso due fenditure, ogni arrivo lascia sullo schermo una traccia localizzata. Dopo molte rivelazioni, nella distribuzione delle tracce si riconoscono i massimi e i minimi della figura di interferenza. Come per le onde luminose della lezione A.1, la posizione dei massimi dipende dalla differenza di fase fra i due contributi. Per gli elettroni la grandezza da calcolare è la probabilità che una singola particella raggiunga una data regione dello schermo.
 
 ## Dai quanti di energia all’interpretazione di Born {#storia}
 
@@ -119,7 +119,7 @@ Dopo il primo divisore la distribuzione è $(1/2, 1/2)$ e il secondo la lascia i
 
 Nell’interferometro senza sfasamento, invece, due applicazioni successive di H riportano la particella con certezza all’uscita corrispondente all’ingresso, poiché i contributi all’altra uscita si cancellano. Negli algoritmi quantistici la scelta delle fasi permette di ridurre in modo analogo la probabilità di determinati esiti a favore di altri.
 
-Se un rivelatore registra il cammino, ai due percorsi corrispondono stati finali distinti del rivelatore. La lezione 4 esamina come il grado di distinguibilità di questi stati influisca sul contrasto delle frange.
+Il calcolo presuppone che i due cammini possano interferire. Se al passaggio della particella un rivelatore cambia stato in modo diverso a seconda del cammino, il contrasto delle frange dipende da quanto siano distinguibili i due stati finali del rivelatore. La lezione 1.4 ricava questa dipendenza.
 
 ## Esercizio: Regolazione della fase per una probabilità assegnata {#tre_su_quattro}
 

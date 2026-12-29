@@ -6,11 +6,11 @@ fonti: E. Schrödinger, Quantisierung als Eigenwertproblem, 1926 | F. Hund, Zur 
 ---
 Nella prima memoria del 1926 Erwin Schrödinger paragonò la comparsa di numeri interi nello spettro dell’atomo alla successione dei modi di vibrazione di una corda. Per la corda fissata agli estremi e per la particella confinata fra due pareti impenetrabili, le funzioni che descrivono i modi spaziali soddisfano la stessa equazione con le stesse condizioni al contorno. Dalla diversa dipendenza dal tempo si ricavano due leggi distinte per le frequenze della corda e per le energie della particella.
 
-In una buca di profondità finita la funzione d’onda penetra nella regione esterna come nel gradino della lezione precedente. Se si accostano due buche, le code delle autofunzioni si sovrappongono nella barriera che le separa. Dalla differenza fra le due energie più basse si può allora ricavare l’accoppiamento fra i due siti introdotto nella lezione 4.
+In una buca di profondità finita la funzione d’onda penetra nella regione esterna come nel gradino della lezione precedente. Se si accostano due buche, le code delle autofunzioni si sovrappongono nella barriera che le separa. Dalla differenza fra le due energie più basse si può allora ricavare l’accoppiamento fra i due siti introdotto nella lezione M.4.
 
 ## Condizioni agli estremi e frequenze proprie della corda {#corda}
 
-Per una corda tesa di lunghezza $L$ con gli estremi fissi, lo spostamento trasversale $u(x, t)$ soddisfa l’equazione delle onde della lezione 2,
+Per una corda tesa di lunghezza $L$ con gli estremi fissi, lo spostamento trasversale $u(x, t)$ soddisfa l’equazione delle onde della lezione M.2,
 
 $$\frac{\partial^2 u}{\partial t^2} = v^2\,\frac{\partial^2 u}{\partial x^2}, \quad u(0, t) = u(L, t) = 0,$$
 
@@ -40,7 +40,7 @@ Le frequenze della corda crescono come $n$ e le energie della particella come $n
 I valori sono espressi in unità della frequenza fondamentale per la corda e dell’energia fondamentale per la particella. Al quarto modo la colonna verde raggiunge quattro volte il valore iniziale e quella blu sedici volte.
 ```
 
-Anche la relazione di indeterminazione della lezione 5 esclude che l’energia cinetica media sia nulla, poiché una quantità di moto sempre uguale a zero sarebbe incompatibile con il confinamento in un intervallo di larghezza $L$.
+Anche la relazione di indeterminazione della lezione M.5 esclude che l’energia cinetica media sia nulla, poiché una quantità di moto sempre uguale a zero sarebbe incompatibile con il confinamento in un intervallo di larghezza $L$.
 
 Per un elettrone fra pareti distanti un nanometro, $E_1$ vale 0,376 elettronvolt e alla transizione dal secondo livello al primo corrisponde un fotone infrarosso di energia 1,13 elettronvolt e lunghezza d’onda 1,1 micrometri. Per un granello di un microgrammo che si muove a un millimetro al secondo fra pareti distanti un millimetro, dalla (5) si ricava un indice $n$ dell’ordine di $3 \cdot 10^{18}$. La separazione relativa fra livelli consecutivi, circa $2/n$, è allora così piccola che lo spettro appare continuo.
 
@@ -56,7 +56,7 @@ e, fissati a zero i valori agli estremi, per le incognite interne si ottiene
 
 $$\frac{\hbar^2}{2ma^2}\,K\boldsymbol{\varphi} = E\boldsymbol{\varphi},$$
 
-dove $K$ è la matrice della catena di perline della lezione 7 di Algebra, con 2 sulla diagonale principale e $-1$ sulle due adiacenti. Gli autovettori sono le sinusoidi campionate negli $N$ punti interni e gli autovalori della matrice valgono $4\sin^2(n\pi/(2(N+1)))$. Dal confronto con la (5) risulta che, posto $\theta = n\pi/(2(N+1))$, il rapporto fra energia approssimata ed energia esatta è $(\sin\theta/\theta)^2$.
+dove $K$ è la matrice della catena di perline della lezione A.7, con 2 sulla diagonale principale e $-1$ sulle due adiacenti. Gli autovettori sono le sinusoidi campionate negli $N$ punti interni e gli autovalori della matrice valgono $4\sin^2(n\pi/(2(N+1)))$. Dal confronto con la (5) risulta che, posto $\theta = n\pi/(2(N+1))$, il rapporto fra energia approssimata ed energia esatta è $(\sin\theta/\theta)^2$.
 
 | Punti interni | Primo livello | Secondo livello | Terzo livello |
 |---|---|---|---|
@@ -124,17 +124,17 @@ Lo stato inferiore, $\ket{+}$, è pari rispetto al centro della barriera, mentre
 | 1,5 nm | 0,186 meV | 11,1 ps |
 | 2,0 nm | 0,0186 meV | 111 ps |
 
-Un aumento di mezzo nanometro nello spessore della barriera riduce la separazione dei livelli di un fattore prossimo a dieci, come prevede la dipendenza esponenziale della lezione 6. Il fattore $e^{\kappa b}$ vale infatti circa dieci per uno spessore aggiuntivo $b$ di mezzo nanometro e per la costante di attenuazione della buca isolata.
+Un aumento di mezzo nanometro nello spessore della barriera riduce la separazione dei livelli di un fattore prossimo a dieci, come prevede la dipendenza esponenziale della lezione M.6. Il fattore $e^{\kappa b}$ vale infatti circa dieci per uno spessore aggiuntivo $b$ di mezzo nanometro e per la costante di attenuazione della buca isolata.
 
 Finché la popolazione dei livelli superiori è trascurabile, bastano i due autostati inferiori per descrivere il moto. Scegliendo il segno dell’autofunzione dispari in modo che le due autofunzioni si rinforzino a sinistra, si ottengono le combinazioni ortonormali
 
 $$\ket{s} = \frac{\ket{+} + \ket{-}}{\sqrt{2}}, \quad \ket{d} = \frac{\ket{+} - \ket{-}}{\sqrt{2}},$$
 
-localizzate prevalentemente a sinistra e a destra, rispettivamente. Nella base che identifica questi vettori con $\ket{0}$ e $\ket{1}$, gli autostati dell’energia corrispondono alle combinazioni $\ket{+}$ e $\ket{-}$ della lezione 2 di Algebra. Indicando con $E_0$ la media delle due energie, si ottiene l’hamiltoniana
+localizzate prevalentemente a sinistra e a destra, rispettivamente. Nella base che identifica questi vettori con $\ket{0}$ e $\ket{1}$, gli autostati dell’energia corrispondono alle combinazioni $\ket{+}$ e $\ket{-}$ della lezione A.2. Indicando con $E_0$ la media delle due energie, si ottiene l’hamiltoniana
 
 $$H = \pmatrix{E_0 & -\Delta/2 \\ -\Delta/2 & E_0} = E_0 I - \frac{\Delta}{2}X,$$
 
-dove $X$ scambia i due vettori di base. Per confronto con la (5) della lezione 4, il parametro di accoppiamento è metà della separazione dei livelli. Dopo un tempo $t$ le componenti dello stato iniziale $\ket{s}$ hanno accumulato una differenza di fase pari a $\Delta t/\hbar$. Proiettando lo stato evoluto sul vettore localizzato a destra si ottiene la probabilità
+dove $X$ scambia i due vettori di base. Per confronto con la (5) della lezione M.4, il parametro di accoppiamento è metà della separazione dei livelli. Dopo un tempo $t$ le componenti dello stato iniziale $\ket{s}$ hanno accumulato una differenza di fase pari a $\Delta t/\hbar$. Proiettando lo stato evoluto sul vettore localizzato a destra si ottiene la probabilità
 
 $$P_d(t) = \left|\frac{1 - e^{-i\Delta t/\hbar}}{2}\right|^2 = \sin^2\frac{\Delta t}{2\hbar}.$$
 
@@ -253,5 +253,5 @@ $$P_d(t) = \frac{\Delta^2}{\varepsilon^2 + \Delta^2}\,\sin^2\frac{\Omega t}{2\hb
 
 il cui massimo è $\Delta^2/(\varepsilon^2 + \Delta^2)$. Per $\varepsilon = 0$ si ritrova la (14), mentre per $\varepsilon = \Delta$ il massimo si riduce a $1/2$. Quando $\varepsilon = 10\Delta$ la probabilità di passaggio non supera $1/101$, ossia poco meno dell’1%.
 
-Per una barriera spessa un nanometro, con $\Delta$ pari a 1,86 millielettronvolt, una differenza di energia di 18,6 millielettronvolt mantiene la probabilità di passaggio sotto l’1%. Azzerando la differenza per un intervallo $h/(2\Delta)$ si ottiene il trasferimento completo fra i due stati localizzati. Su questo principio si basa il controllo mediante impulsi di tensione nell’esperimento di Hayashi e collaboratori. Nella lezione 10, per uno spin in un campo magnetico rotante, lo scarto dalla frequenza di risonanza avrà un ruolo analogo a quello dell’asimmetria fra le buche.
+Per una barriera spessa un nanometro, con $\Delta$ pari a 1,86 millielettronvolt, una differenza di energia di 18,6 millielettronvolt mantiene la probabilità di passaggio sotto l’1%. Azzerando la differenza per un intervallo $h/(2\Delta)$ si ottiene il trasferimento completo fra i due stati localizzati. Su questo principio si basa il controllo mediante impulsi di tensione nell’esperimento di Hayashi e collaboratori. Nella lezione M.10, per uno spin in un campo magnetico rotante, lo scarto dalla frequenza di risonanza avrà un ruolo analogo a quello dell’asimmetria fra le buche.
 ```

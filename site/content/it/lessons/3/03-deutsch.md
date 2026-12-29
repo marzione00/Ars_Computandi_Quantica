@@ -5,7 +5,7 @@ simbolo: oracolo
 slide: 94
 fonti: D. Deutsch, Quantum Theory, the Church–Turing Principle and the Universal Quantum Computer, 1985 | D. Deutsch, R. Jozsa, Rapid Solution of Problems by Quantum Computation, 1992 | R. Cleve, A. Ekert, C. Macchiavello, M. Mosca, Quantum Algorithms Revisited, 1998 | Mermin, §2.2
 ---
-Nella lezione 3.2, misurando i registri dopo il calcolo di una funzione, si otteneva il valore della funzione per un solo ingresso. Per stabilire se una funzione di un bit sia costante occorre invece confrontare i valori che essa assume su entrambi gli ingressi. Nel 1985 David Deutsch mostrò come ricavare questa informazione con una sola interrogazione e una probabilità di risposta conclusiva pari a 1/2.
+Misurando i registri del circuito della lezione 3.2 dopo il calcolo di una funzione, si ottiene il valore della funzione per un solo ingresso. Per stabilire se una funzione di un bit sia costante occorre conoscere la relazione fra i valori che essa assume sui due ingressi. Nel 1985 David Deutsch mostrò come ricavare questa informazione con una sola interrogazione e una probabilità di risposta conclusiva pari a 1/2.
 
 La versione pubblicata nel 1998 da Richard Cleve, Artur Ekert, Chiara Macchiavello e Michele Mosca dà una risposta certa. Il circuito riproduce il principio dell’interferometro della lezione 1.1. Ai due cammini corrispondono i due ingressi della funzione e lo sfasamento relativo determina quale delle due uscite si osserva.
 

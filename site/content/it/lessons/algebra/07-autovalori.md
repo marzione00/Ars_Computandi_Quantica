@@ -4,11 +4,11 @@ obiettivo: Dimostrare il teorema spettrale per le matrici hermitiane e ricavare 
 simbolo: matrice
 fonti: A.-L. Cauchy, Sur l’équation à l’aide de laquelle on détermine les inégalités séculaires des mouvements des planètes, 1829 | C. G. J. Jacobi, Über ein leichtes Verfahren die in der Theorie der Säcularstörungen vorkommenden Gleichungen numerisch aufzulösen, 1846 | C. Hermite, Remarque sur un théorème de M. Cauchy, 1855 | D. Hilbert, Grundzüge einer allgemeinen Theorie der linearen Integralgleichungen, 1904 | J. von Neumann, Allgemeine Eigenwerttheorie Hermitescher Funktionaloperatoren, 1930 | J. G. F. Francis, The QR Transformation, 1961 | T. Hawkins, Cauchy and the Spectral Theory of Matrices, 1975 | G. H. Golub, H. A. van der Vorst, Eigenvalue Computation in the 20th Century, 2000 | G. Golub, F. Uhlig, The QR Algorithm: 50 Years Later, 2009 | Lay, §§5.1–5.3, 5.8, 7.1 | Zee, pp. 20–27, §III.2
 ---
-Nello studio delle perturbazioni che l’attrazione reciproca fra i pianeti produce sulle loro orbite, i matematici del Settecento cercarono variabili nelle quali le equazioni linearizzate del moto si potessero risolvere separatamente. La determinazione delle frequenze di oscillazione conduceva a un’equazione algebrica detta *secolare* perché le variazioni in esame diventano apprezzabili nell’arco di secoli.
+Nel Settecento lo studio delle perturbazioni che i pianeti esercitano l’uno sull’orbita dell’altro pose un problema di scelta delle coordinate. Si cercavano variabili in cui le equazioni linearizzate del moto si potessero risolvere separatamente. Per determinare le frequenze delle oscillazioni si giungeva a un’equazione algebrica detta *secolare*, poiché le variazioni in esame diventano apprezzabili nell’arco di secoli.
 
 Nel 1829 Augustin-Louis Cauchy dimostrò che le radici dell’equazione secolare di una matrice reale simmetrica sono tutte reali. Charles Hermite estese nel 1855 il risultato alle matrici complesse che portano il suo nome. L’uso del termine tedesco *Eigenwert*, da cui l’italiano *autovalore*, risale ai lavori di David Hilbert sulle equazioni integrali del 1904. Fra il 1927 e il 1930 John von Neumann sviluppò la teoria spettrale degli operatori autoaggiunti, anche illimitati, che intervengono nella meccanica quantistica.
 
-Per un registro finito di qubit basta il teorema spettrale per le matrici. Il problema delle oscillazioni di tre masse ne illustra il significato fisico e introduce la matrice che nella lezione 7 di Meccanica descrive, su una griglia di tre punti interni, una particella confinata fra due pareti.
+Per un registro finito di qubit basta il teorema spettrale per le matrici. Il problema delle oscillazioni di tre masse ne illustra il significato fisico e introduce la matrice che nella lezione M.7 descrive, su una griglia di tre punti interni, una particella confinata fra due pareti.
 
 ## Modi normali di tre masse accoppiate {#perle}
 
@@ -56,7 +56,7 @@ Una matrice di ordine $n$ con altrettanti autovalori distinti ammette dunque una
 
 ## Realtà degli autovalori e ortogonalità degli autospazi {#hermitiane}
 
-Una matrice hermitiana coincide con la propria aggiunta, $A^\dagger = A$. Questa condizione, soddisfatta in particolare dalle matrici simmetriche reali come $K$, garantisce l’esistenza di una base ortonormale di autovettori anche in presenza di radici multiple. Per la definizione di aggiunta della lezione 5, $\bra{\phi}A\ket{\psi}$ è allora il complesso coniugato di $\bra{\psi}A\ket{\phi}$ per qualunque coppia di vettori.
+Una matrice hermitiana coincide con la propria aggiunta, $A^\dagger = A$. Questa condizione, soddisfatta in particolare dalle matrici simmetriche reali come $K$, garantisce l’esistenza di una base ortonormale di autovettori anche in presenza di radici multiple. Per la definizione di aggiunta della lezione A.5, $\bra{\phi}A\ket{\psi}$ è allora il complesso coniugato di $\bra{\psi}A\ket{\phi}$ per qualunque coppia di vettori.
 
 Se $A\ket{v} = \lambda\ket{v}$ e l’autovettore è normalizzato, si ha $\lambda = \bra{v}A\ket{v}$. Poiché questo elemento di matrice coincide con il proprio coniugato, l’autovalore è reale.
 
@@ -139,7 +139,7 @@ Se si sposta soltanto la prima perlina e si sceglie tale spostamento come unità
 
 $$u_{1,3} = \frac{\cos\omega_1 t + \cos\omega_3 t}{4} \pm \frac{\cos\omega_2 t}{2}, \quad u_2 = \frac{\cos\omega_1 t - \cos\omega_3 t}{2\sqrt{2}},$$
 
-dove il segno superiore si riferisce alla prima perlina e quello inferiore alla terza. Poiché tutti e tre i modi hanno ampiezza non nulla, il ritorno alla configurazione iniziale richiederebbe che ciascuno avesse compiuto un numero intero di oscillazioni. Il rapporto $\omega_2/\omega_1$ sarebbe allora razionale, mentre vale $\sqrt{2 + \sqrt{2}}$. Nella lezione 8 la (12), applicata all’esponenziale, darà l’evoluzione di un sistema quantistico con hamiltoniana indipendente dal tempo.
+dove il segno superiore si riferisce alla prima perlina e quello inferiore alla terza. Poiché tutti e tre i modi hanno ampiezza non nulla, il ritorno alla configurazione iniziale richiederebbe che ciascuno avesse compiuto un numero intero di oscillazioni. Il rapporto $\omega_2/\omega_1$ sarebbe allora razionale, mentre vale $\sqrt{2 + \sqrt{2}}$. Nella lezione A.8 la (12), applicata all’esponenziale, darà l’evoluzione di un sistema quantistico con hamiltoniana indipendente dal tempo.
 
 ## Modi normali di una catena con estremi fissi {#molte}
 

@@ -40,7 +40,7 @@ dove $V$ è unitaria e le due liste sono state portate alla stessa lunghezza agg
 
 Per la necessità si dispongano in colonna i vettori di ciascuna lista moltiplicati per la radice del rispettivo peso. Il prodotto di ciascuna delle due matrici così ottenute per la propria aggiunta è la stessa matrice densità. Le due famiglie di righe hanno quindi gli stessi prodotti scalari. La corrispondenza fra righe omologhe definisce un’isometria fra i sottospazi che esse generano, estendibile a una trasformazione unitaria completando due basi ortonormali. Scritta per colonne, questa relazione dà la (3).
 
-Per un qubit le diverse decomposizioni si possono rappresentare nella sfera di Bloch. Sviluppando una matrice hermitiana di traccia uno nella base dell’identità e delle tre matrici di Pauli e applicando la formula (6) della lezione 8 si ottiene
+Per un qubit le diverse decomposizioni si possono rappresentare nella sfera di Bloch. Sviluppando una matrice hermitiana di traccia uno nella base dell’identità e delle tre matrici di Pauli e applicando la formula (6) della lezione A.8 si ottiene
 
 $$\rho = \frac{1}{2}\left(I + \mathbf{r} \cdot \boldsymbol{\sigma}\right), \quad \lambda = \frac{1 \pm |\mathbf{r}|}{2},$$
 
@@ -54,7 +54,7 @@ Il vettore azzurro ha lunghezza 1/2. Il diametro che lo contiene individua la mi
 
 ## Traccia parziale e stato di un sottosistema {#parte}
 
-Sia $\ket{\Psi} = \sum_{jk} C_{jk}\ket{jk}$ lo stato puro di un sistema composto, scritto nella base delle coppie della lezione 9. A un’osservabile $A$ del primo sottosistema corrisponde sul sistema composto il suo prodotto tensoriale con l’identità del secondo. Nel calcolo del valore medio, per l’ortonormalità della seconda base, contribuiscono soltanto i termini con lo stesso secondo indice. La somma su tale indice dà
+Sia $\ket{\Psi} = \sum_{jk} C_{jk}\ket{jk}$ lo stato puro di un sistema composto, scritto nella base delle coppie della lezione A.9. A un’osservabile $A$ del primo sottosistema corrisponde sul sistema composto il suo prodotto tensoriale con l’identità del secondo. Nel calcolo del valore medio, per l’ortonormalità della seconda base, contribuiscono soltanto i termini con lo stesso secondo indice. La somma su tale indice dà
 
 $$\bra{\Psi}(A \otimes I)\ket{\Psi} = \text{Tr}(\rho_AA), \quad \rho_A = CC^\dagger.$$
 
@@ -63,7 +63,7 @@ La **matrice densità ridotta** $\rho_A$ è hermitiana e positiva semidefinita p
 La stessa somma sull’indice del secondo sistema si può eseguire direttamente sulla matrice densità complessiva, anche quando lo stato è misto. Se nella base delle coppie il secondo indice varia più rapidamente del primo, basta sostituire ogni blocco con la sua traccia. L’operazione prende il nome di **traccia parziale** sul secondo sistema.
 
 ```figura nome=traccia
-Per lo stato con tre ampiezze uguali della (8) della lezione 9, la traccia del blocco in alto a sinistra vale 2/3 e quella di ciascuno degli altri tre blocchi vale 1/3. I quattro numeri sono gli elementi della matrice densità del primo qubit.
+Per lo stato con tre ampiezze uguali della (8) della lezione A.9, la traccia del blocco in alto a sinistra vale 2/3 e quella di ciascuno degli altri tre blocchi vale 1/3. I quattro numeri sono gli elementi della matrice densità del primo qubit.
 ```
 
 Nella dimostrazione del teorema di Schmidt si è diagonalizzata proprio la matrice $CC^\dagger$. I suoi autovalori non nulli sono i quadrati $s_k^2$ dei coefficienti di Schmidt. Scambiando le due parti si ritrovano gli stessi autovalori non nulli con le stesse molteplicità, mentre il numero degli autovalori nulli può differire se gli spazi hanno dimensioni diverse.
@@ -150,11 +150,11 @@ Quando gli stati sono diagonali in una stessa base, le loro diagonali definiscon
 | Entropia di Shannon | Entropia di von Neumann |
 | Entropia condizionata non negativa | Entropia condizionata anche negativa |
 
-Per le misure generali della lezione 9 di Meccanica, la trasformazione della terza riga si ottiene sommando i contributi di tutti gli esiti. Quando gli operatori soddisfano la relazione di completezza usata nel secondo problema, la trasformazione conserva la traccia. La stessa forma descrive anche l’effetto del rumore.
+Per le misure generali della lezione M.9, la trasformazione della terza riga si ottiene sommando i contributi di tutti gli esiti. Quando gli operatori soddisfano la relazione di completezza usata nel secondo problema, la trasformazione conserva la traccia. La stessa forma descrive anche l’effetto del rumore.
 
 Nel 1998 Dorit Aharonov, Alexei Kitaev e Noam Nisan dimostrarono l’equivalenza, a meno di un costo polinomiale, fra i circuiti con stati misti e operazioni locali di questa forma e quelli unitari con misura finale. Per riprodurre le probabilità di uscita si introducono qubit ausiliari in uno stato puro fissato e si omette di misurarli al termine del calcolo.
 
-Nello stesso anno Emanuel Knill e Raymond Laflamme studiarono un modello in cui soltanto un qubit è inizialmente puro e il resto del registro è nello stato massimamente misto. In alcuni problemi con accesso a un oracolo questa restrizione comporta una perdita di potenza di calcolo. Il modello permette tuttavia di stimare la traccia di una matrice unitaria di ordine $2^n$, divisa per $2^n$, quando la trasformazione è assegnata mediante un circuito efficiente. Per una precisione additiva fissata il numero delle ripetizioni richieste è indipendente dalla dimensione della matrice. Per circuiti arbitrari non si conosce un algoritmo classico efficiente che offra la stessa garanzia. Il modello permette così di esaminare il ruolo della purezza iniziale nello studio delle condizioni per un vantaggio quantistico, ripreso nella lezione 10 di Meccanica.
+Nello stesso anno Emanuel Knill e Raymond Laflamme studiarono un modello in cui soltanto un qubit è inizialmente puro e il resto del registro è nello stato massimamente misto. In alcuni problemi con accesso a un oracolo questa restrizione comporta una perdita di potenza di calcolo. Il modello permette tuttavia di stimare la traccia di una matrice unitaria di ordine $2^n$, divisa per $2^n$, quando la trasformazione è assegnata mediante un circuito efficiente. Per una precisione additiva fissata il numero delle ripetizioni richieste è indipendente dalla dimensione della matrice. Per circuiti arbitrari non si conosce un algoritmo classico efficiente che offra la stessa garanzia. La relazione fra purezza dello stato iniziale e possibilità di ottenere un vantaggio quantistico si ripresenta nella lezione M.10, a proposito degli esperimenti con gli spin nucleari.
 
 ## Problema: Peso massimo di uno stato puro in una miscela {#due_preparazioni}
 
@@ -205,7 +205,7 @@ $$p = \frac{1}{2}\left(1 + \frac{|\mathbf{r}_0 - \mathbf{r}_1|}{2}\right).$$
 
 Questa espressione è il caso a un qubit del limite di Helstrom. Se i due vettori di Bloch sono distinti, la misura ottima ha l’asse parallelo alla loro differenza.
 
-Per $\ket{0}$ e $\ket{+}$ i due vettori di Bloch sono perpendicolari, quindi la loro distanza vale $\sqrt{2}$ e si ottiene, arrotondando, $p = 0{,}854$. L’angolo fra i vettori di stato nello spazio di Hilbert è invece di 45°, come nella formulazione del problema della lezione 9 di Meccanica. Quando le matrici densità coincidono, la distanza si annulla e la probabilità massima di successo scende a 1/2.
+Per $\ket{0}$ e $\ket{+}$ i due vettori di Bloch sono perpendicolari, quindi la loro distanza vale $\sqrt{2}$ e si ottiene, arrotondando, $p = 0{,}854$. L’angolo fra i vettori di stato nello spazio di Hilbert è invece di 45°, come nella formulazione del problema della lezione M.9. Quando le matrici densità coincidono, la distanza si annulla e la probabilità massima di successo scende a 1/2.
 
 Per i due stati nucleari con $|\mathbf{r}| = 10^{-5}$ i vettori distano $2 \cdot 10^{-5}$ e la probabilità massima è $p = 0{,}500005$. Per un campione di nuclei indipendenti preparati nello stesso stato, il valore medio della somma delle componenti di spin lungo l’asse di polarizzazione cresce in proporzione al numero dei nuclei, mentre la deviazione standard cresce con la sua radice quadrata. Con $10^{18}$ nuclei il modulo del valore medio supera quindi la deviazione standard di circa diecimila volte.
 ```

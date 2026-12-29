@@ -4,7 +4,7 @@ obiettivo: Calcolare il valore atteso e la varianza di un’osservabile e valuta
 simbolo: misura
 fonti: M. Born, Zur Quantenmechanik der Stoßvorgänge, 1926 | W. Heisenberg, Über den anschaulichen Inhalt der quantentheoretischen Kinematik und Mechanik, 1927 | H. P. Robertson, The Uncertainty Principle, 1929 | N. Metropolis, S. Ulam, The Monte Carlo Method, 1949 | Haroche, Raimond, §2.1
 ---
-Per lo stato della lezione 2.1, la lettura nella base di calcolo dà zero con probabilità 9/25 e uno con probabilità 16/25. Se a ciascun bit si associa il corrispondente autovalore di Z, rispettivamente +1 e −1, la media prevista è −7/25. Per stimare questa quantità occorre ripetere la preparazione prima di ogni misura. Una seconda lettura immediata dello stesso qubit confermerebbe il risultato della prima, come si è visto nella lezione precedente.
+Per lo stato della lezione 2.1, la lettura nella base di calcolo dà zero con probabilità 9/25 e uno con probabilità 16/25. Ai due esiti corrispondono rispettivamente gli autovalori +1 e −1 di Z, per cui la media prevista è −7/25. Come si è visto nella lezione 2.3, una seconda misura immediata di Z sullo stesso qubit confermerebbe il primo risultato. Per stimare la media occorre quindi ripetere la preparazione prima di ogni misura.
 
 ## Valore atteso di un’osservabile e coordinate di Bloch {#atteso}
 
