@@ -1,10 +1,12 @@
 ---
 titolo: The effects of quantum computing on cryptography
-obiettivo: Distinguish the ciphers that are broken from those that are weakened and establish when to replace them.
+obiettivo: Distinguish the roles of encryption and digital signatures and relate the migration schedule to the time for which data must remain confidential.
 simbolo: orologio
 fonti: W. Diffie, M. E. Hellman, New Directions in Cryptography, 1976 | M. Mosca, Cybersecurity in an Era with Quantum Computers, 2018 | NIST, FIPS 203, 204 and 205, 2024 | NIST, IR 8547, Transition to Post-Quantum Cryptography Standards, 2026 | NIST, Statement on Implications of Recent Research on Cryptographic Security, 3 December 2026
 ---
-The security of digital communications has rested, since the end of the seventies, on mathematical problems that are presumed to be difficult. Shor’s algorithm showed that some of them are easy for a quantum computer, and the matter left the theoretical sphere in 2016, when NIST, the United States standards body, opened a public competition for their replacements. Before examining the new constructions it is necessary to establish with precision what is broken, to what extent and with what urgency.
+Medical records may need to remain confidential for decades after the system used to transmit them has been replaced. Planning a change of cryptographic system therefore requires estimates both of the protection period for each record and of the time needed to update the software and devices that handle it.
+
+In 2016 the US National Institute of Standards and Technology (NIST) began a public selection process for algorithms intended to protect communications in the presence of quantum computers. Identifying which parts of a system the new standards cover requires distinguishing the roles that keys play in a communication protocol.
 
 ## Public keys and secret keys {#famiglie}
 
@@ -52,43 +54,49 @@ c = measure k;
 
 Even for 128-bit keys the danger is remote, since the attack would require about $2^{64}$ **consecutive** iterations, each of which comprises two complete executions of AES on error-protected qubits, and by Zalka’s theorem presented in module 6 the division among many machines is of little effect; NIST indeed considers symmetric keys of at least 128 bits adequate.
 
-## The time available {#prima}
+## Confidentiality periods and migration time {#prima}
 
-A machine capable of running Shor’s algorithm on real keys does not exist, and nobody is able to predict with confidence when it will be built. A message intercepted today can however be stored and decrypted later, and the threat therefore concerns the present as well. The condition was expressed by Michele Mosca as an inequality. Let $x$ be the number of years for which a piece of data must remain secret, $y$ the time needed to replace the systems, $z$ the time remaining until the machine is built: some of the data will be exposed when
+Some applications continue to use an existing system until migration is complete. Consider the last record transmitted by such an application. Its confidentiality period begins on the date of transmission, possibly years after migration began.
+
+Michele Mosca expressed this relation in terms of three intervals. Let $x$ be the required confidentiality period, $y$ the time needed to complete migration and $z$ the estimated time before the existing system ceases to provide adequate protection. With all three intervals measured in years, the last records will still require protection beyond that date if
 
 $$x + y > z.$$
 
 ```figura nome=attesa
-Mosca’s inequality with sample values. In red the years during which a secret that is still valid can be read.
+The upper bar shows the migration period followed by the confidentiality period for the last record. In the second case the two periods add up to sixteen years, while the lower bar allows fifteen. The red segment marks the one-year difference.
 ```
 
-The value of $z$ is uncertain, while $x$ and $y$ often amount to many years: the replacement of an algorithm in an extensive infrastructure has taken in the past from ten to twenty. Digital signatures are subject to a risk of another kind, because a signature forged in the future does not alter the verifications already made; they must however be replaced before the machine exists, and well in advance in the devices that will remain in service for a long time.
+The estimate of $z$ depends on forecasts of technological progress. The value of $x$ depends on the nature of the data and the applicable confidentiality requirements. Estimating $y$ requires an inventory of the systems to be updated, including applications that rely on external services.
 
-## The standards {#standard}
+For digital signatures, the service life of the devices that verify them also matters. A device that accepts only signed updates must support the new signature format before the manufacturer stops using the old one.
 
-**Post-quantum cryptography** runs on ordinary computers and is founded on problems for which no efficient attack is known, not even a quantum one. At the end of eight years of public evaluation NIST approved, on 13 August 2024, the first three standards.
+## NIST standards for key establishment and digital signatures {#standard}
 
-| Standard | Algorithm | Function | Mathematical problem |
+**Post-quantum cryptography** runs on conventional computers. On 13 August 2024 NIST published the first three standards to emerge from the selection process it began in 2016. The first specifies a method for establishing a shared key. The other two specify how to generate and verify digital signatures.
+
+| Standard | Algorithm | Function | Mathematical basis |
 |---|---|---|---|
-| FIPS 203 | ML-KEM | establishing a key | lattices |
-| FIPS 204 | ML-DSA | signing | lattices |
-| FIPS 205 | SLH-DSA | signing | hash functions |
+| FIPS 203 | ML-KEM | key encapsulation | lattices |
+| FIPS 204 | ML-DSA | digital signatures | lattices |
+| FIPS 205 | SLH-DSA | digital signatures | hash functions |
 
-Two more are in preparation: a second signature founded on lattices, derived from Falcon, and HQC, a method for establishing keys selected in March 2025 and based on correcting codes, intended to replace ML-KEM should lattices prove vulnerable.
+Selection for standardisation precedes publication of the standard. NIST also selected Falcon for digital signatures. In March 2025 it selected HQC, based on error-correcting codes, as an alternative to ML-KEM for key establishment.
 
-The report IR 8547, in the final version of October 2026, deprecates the use of RSA and of elliptic curves after 2030 and disallows it, within the scope of the NIST standards, after 2035. In December 2026 the same institute announced a tighter timeline, whose dates have not yet been published.
+In its October 2026 report IR 8547, NIST identified two stages for the public-key schemes covered by the transition, including RSA and the elliptic-curve schemes listed in the report. The schedule calls for deprecation after 2030 and disallowance under NIST standards and guidelines after 2035. The statement of 3 December 2026 urges organisations to prioritise critical systems and announces a revision of the schedule without specifying new dates.
 
-## Three distinct notions {#distinzioni}
+## Physical resources for quantum computation and key distribution {#distinzioni}
 
-| Notion | Meaning | Requires quantum devices |
+| Field | Operation | Physical resources |
 |---|---|---|
-| quantum computing | a model of computation, and the cause of the threat | yes |
-| quantum key distribution | a protocol that transmits qubits, such as BB84 | yes |
-| post-quantum cryptography | mathematics executed on ordinary computers | no |
+| quantum computing | run a quantum circuit | qubits, gates and measurement equipment |
+| quantum key distribution | establish a key, as in BB84 | a quantum channel and an authenticated classical channel |
+| post-quantum cryptography | establish a key or sign a document | classical computers and channels |
 
-## The classical counterpart {#classico}
+## Reductions and assumptions in security proofs {#classico}
 
-Modern cryptography deduces the security of a cipher from an assumption, by means of a reduction: it is proved that whoever broke the cipher would be able to solve a problem believed to be hard. With respect to the theory of NP-completeness, from which the method derives, the differences are two: the hardness must hold for almost all the instances generated at random, rather than in the worst case alone, and the underlying problem has never been proved hard, since a proof would imply that P is different from NP. Confidence derives from prolonged examination by many scholars, and is by its nature provisional. For this reason the standards are founded on different families of problems, and many systems combine a new method and a traditional one, so that security remains as long as at least one of the two holds.
+In lesson 0.4 a reduction transferred a result from one decision problem to another. A security proof by reduction establishes the conditions under which an assumption about the underlying problem guarantees a property of the protocol. The statement specifies how the keys are generated, what information is available to the participants and with what probability the property must hold.
+
+Consider the assurance provided by a digital signature. The recipient verifies the signature using a given public key. To attribute the document to the sender, the recipient also needs a reliable binding between the key and the claimed identity. A certificate can attest to that binding.
 
 ## Exercise: Another key {#chiave_01}
 

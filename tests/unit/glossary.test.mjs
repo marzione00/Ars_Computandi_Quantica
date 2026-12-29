@@ -77,6 +77,22 @@ test('gli indici sono quelli ricavati dalle lezioni', () => {
   }
   assert.ok(read('index.html').includes(`${entries.it.length} voci, ciascuna con una figura`));
 });
+test('il certificato di una soluzione è distinto dal certificato digitale', () => {
+  for (const language of LANGUAGES) {
+    const title = language === 'it' ? 'Certificato di una soluzione' : 'Certificate of a solution';
+    const { places } = made[language].subjects.find(subject => subject.title === title);
+    assert.ok(places.some(([lesson, section]) => lesson === '0/04-complessita' && section === 'np'));
+    assert.ok(!places.some(([lesson]) => ['8/01-minaccia', '8/03-equazioni'].includes(lesson)));
+  }
+});
+test('la locuzione «a parità di» non è un rinvio alla parità dei bit', () => {
+  for (const language of LANGUAGES) {
+    const title = language === 'it' ? 'Parità' : 'Parity';
+    const { places } = made[language].subjects.find(subject => subject.title === title);
+    assert.ok(places.some(([lesson]) => lesson === '7/04-sindrome'));
+    assert.ok(!places.some(([lesson]) => lesson === '8/04-conclusione'));
+  }
+});
 test('il determinismo fisico è distinto dagli algoritmi deterministici', () => {
   for (const language of LANGUAGES) {
     const places = made[language].terms.find(term => term.id === 'caos').places;

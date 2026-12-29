@@ -39,7 +39,7 @@ Le sigle O, A e M indicano rispettivamente le sezioni [Origini](../site/content/
 | 19 | 5.1–5.4 ed esempi del modulo 5 | Sintassi dei periodi che includono formule, antecedenti e rinvii fra sezioni | Parziale |
 | 20 | 6.1–6.3 ed esempi del modulo 6 | Lessico geometrico e corrispondenza fra testo e figure | Completata |
 | 21 | 7.1–7.5 ed esempi del modulo 7 | Soggetto delle operazioni, successione temporale e terminologia | Parziale |
-| 22 | 8.1–8.4 ed esempi del modulo 8 | Uniformità linguistica, qualificazioni delle affermazioni e richiamo alla tesi di Church–Turing | Da fare |
+| 22 | 8.1–8.4 ed esempi del modulo 8 | Uniformità linguistica, qualificazioni delle affermazioni e richiamo alla tesi di Church–Turing | Parziale |
 | 23 | Voci 1–49, da Macchina di Turing a Codice lineare | Autonomia delle definizioni e rapporto con le prime occorrenze nelle lezioni | Da fare |
 | 24 | Voci 50–101, da Hamiltoniana ad Algoritmo di Deutsch–Jozsa | Coerenza fra lessico fisico e matematico, didascalie e simboli | Da fare |
 | 25 | Voci 102–141, da Oracolo e interrogazioni a ML-KEM | Terminologia, rinvii incrociati e leggibilità delle voci isolate | Da fare |
@@ -358,4 +358,22 @@ Il confronto con la versione 1.9.12 conferma che il testo conserva le 77 espress
 
 In Chromium si sono seguiti 84 rinvii per lingua. Si sono esaminati in entrambe le lingue i 19 fotogrammi delle quattro figure riviste, gli esempi, i suggerimenti e le soluzioni a 320, 360, 390 e 1366 pixel di larghezza. A 360 e 1366 pixel si sono verificate le soluzioni e le varianti dei cinque esercizi e si sono eseguiti i dieci programmi italiani rivisti e cinque varianti. Sono state superate anche le prove senza rete.
 
-La tappa 22 riguarda le lezioni 8.1–8.4 e gli [esempi del modulo 8](../site/content/it/examples/8.md). Il confronto fra la conclusione di 8.4 e le lezioni introduttive riprende la formulazione della tesi di Church–Turing.
+### Tappa 22 · Calcolabilità, costo della simulazione e confronto sperimentale
+
+Si sono rivisti nove titoli di sezione, due obiettivi, due didascalie, tre tabelle e i commenti del programma e dell’esercizio di 8.4. La tappa rimane parziale. In 8.1 la prima sezione e l’esercizio conservano il testo precedente, come l’intera lezione 8.2 e la raccolta di esempi. In 8.3 la revisione riguarda i due passi che accompagnano la tabella di ML-KEM. In 8.4 la riga della tabella relativa a Shor è rimasta invariata.
+
+- Nella [lezione 8.1](../site/content/it/lessons/8/01-minaccia.md#prima) il periodo di riservatezza dell’ultimo documento trasmesso con il sistema precedente decorre dalla fine della migrazione. La didascalia permette di leggere sulla figura l’anno di differenza fra i due intervalli del secondo caso. Per gli standard del NIST si distinguono la selezione degli algoritmi e la pubblicazione delle specifiche. Si riportano le scadenze di migrazione del rapporto IR 8547 precisando che il comunicato del 3 dicembre 2026 ne annuncia la revisione senza fissare nuove date.
+- Nel [commento alla tabella di 8.3](../site/content/it/lessons/8/03-equazioni.md#mlkem) si calcola il volume dei dati trasmessi con ML-KEM-768 a seconda che la chiave pubblica accompagni lo scambio o sia già disponibile in forma autenticata. Il calcolo distingue la dimensione del cifrato da quella del segreto condiviso.
+- La [lezione 8.4](../site/content/it/lessons/8/04-conclusione.md) riprende la nozione di procedimento effettivo di 0.1 e l’intervallo fra le soglie di accettazione di 4.1. Si esplicita l’ipotesi di realizzabilità fisica che permette di dedurre dall’enunciato della tesi estesa una conseguenza per BPP e BQP. Nell’esperimento del 2019 si distingue il tempo misurato su Sycamore dalla stima relativa ai metodi classici considerati allora.
+
+Nell’indice analitico la voce «Certificato di una soluzione» rinviava anche ai certificati digitali di 8.1 e 8.3, mentre la locuzione «a parità di» generava un rinvio improprio alla parità dei bit. Due prove controllano in entrambe le lingue che gli indici escludano queste occorrenze e conservino i rinvii pertinenti di 0.4 e 7.4.
+
+Il controllo dell’esempio di 8.4 ha confrontato le sedici probabilità del simulatore con quelle ricavate sommando i contributi di fase. Gli esiti 0000 e 1000 hanno la stessa probabilità, circa il 15,36% ciascuno. Omettendo lo strato finale di porte H si ottiene il 6,25% per ciascun esito.
+
+Per l’esercizio finale si sono enumerate le 27 648 sequenze di una H e tre CNOT su quattro qubit, distinguendo l’ordine delle istruzioni anche per porte su coppie disgiunte. Fra le sequenze che preparano lo stato richiesto, il correttore ha accettato tutte le 48 di profondità tre ed escluso le 96 di profondità quattro. Nessuna sequenza di profondità inferiore a tre prepara lo stato GHZ.
+
+Nelle tre lezioni modificate il confronto con la tappa 21 conferma che le 44 espressioni in linea, le cinque formule isolate, i 17 identificatori di sezione, le fonti, le istruzioni eseguibili e i risultati attesi coincidono in ciascuna lingua con quelli della versione precedente. L’edizione inglese recepisce le precisazioni sui passaggi rivisti.
+
+Sono state superate 139 prove automatiche, le verifiche di integrità e le prove senza rete. In Chromium si sono seguiti per ciascuna lingua 55 rinvii alle parti riviste del modulo 8 e tre rinvii alle lezioni 0.4 e 7.4. A 320, 360, 390 e 1366 pixel di larghezza si sono controllati gli undici fotogrammi delle due figure, la lettura delle tabelle e l’apertura del suggerimento e della soluzione. A 360 e 1366 pixel si sono eseguiti il programma di campionamento e la variante senza le ultime quattro H, verificando anche le variazioni dei conteggi su cento ripetizioni e il giudizio del correttore sui circuiti proposti per l’esercizio.
+
+La tappa 23 comprende le prime 49 voci del [glossario](../site/content/it/glossario.md), da «Macchina di Turing» a «Codice lineare». Si confrontano le definizioni con le prime occorrenze dei termini nelle lezioni e si verifica che ciascuna voce sia comprensibile anche se letta separatamente.

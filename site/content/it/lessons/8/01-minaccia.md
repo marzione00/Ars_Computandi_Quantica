@@ -1,10 +1,12 @@
 ---
 titolo: Gli effetti del calcolo quantistico sulla crittografia
-obiettivo: Distinguere i cifrari compromessi da quelli indeboliti e stabilire quando sostituirli.
+obiettivo: Distinguere le funzioni della cifratura e della firma digitale e valutare i tempi di migrazione in rapporto alla durata della riservatezza dei dati.
 simbolo: orologio
 fonti: W. Diffie, M. E. Hellman, New Directions in Cryptography, 1976 | M. Mosca, Cybersecurity in an Era with Quantum Computers, 2018 | NIST, FIPS 203, 204 e 205, 2024 | NIST, IR 8547, Transition to Post-Quantum Cryptography Standards, 2026 | NIST, Statement on Implications of Recent Research on Cryptographic Security, 3 dicembre 2026
 ---
-La sicurezza delle comunicazioni digitali poggia, dalla fine degli anni Settanta, su problemi matematici che si presumono difficili. L’algoritmo di Shor ha mostrato che alcuni di essi sono facili per un calcolatore quantistico, e la questione è uscita dall’ambito teorico nel 2016, quando il NIST, l’ente statunitense per gli standard, aprì un concorso pubblico per i loro sostituti. La pianificazione della migrazione richiede una valutazione distinta per ciascun impiego, in funzione della durata prevista della protezione dei dati e dei tempi di sostituzione dei sistemi.
+Un archivio sanitario può contenere informazioni che devono restare riservate per decenni, anche quando il sistema usato per trasmetterle è già stato sostituito. Chi progetta il servizio deve quindi tenere conto sia della durata della protezione richiesta per ciascun documento sia del tempo necessario per aggiornare i programmi e i dispositivi che lo trattano.
+
+Nel 2016 il National Institute of Standards and Technology (NIST) degli Stati Uniti avviò una selezione pubblica di algoritmi destinati a proteggere le comunicazioni anche in presenza di calcolatori quantistici. Per individuare le parti di un sistema a cui si applicano i nuovi standard conviene distinguere le funzioni che le chiavi svolgono nelle diverse fasi della comunicazione.
 
 ## Chiavi pubbliche e chiavi segrete {#famiglie}
 
@@ -52,43 +54,49 @@ c = measure k;
 
 Anche per le chiavi di 128 bit il pericolo è remoto, giacché l’attacco richiederebbe circa $2^{64}$ iterazioni **consecutive**, ciascuna delle quali comprende due esecuzioni complete di AES su qubit protetti dagli errori, e per il teorema di Zalka esposto nel modulo 6 la suddivisione fra molte macchine è poco efficace; il NIST considera infatti adeguate le chiavi simmetriche di almeno 128 bit.
 
-## Tempi di conservazione dei dati e migrazione {#prima}
+## Durata della riservatezza e tempi di migrazione {#prima}
 
-Una macchina capace di eseguire l’algoritmo di Shor su chiavi reali non esiste, e nessuno è in grado di prevedere con sicurezza quando verrà costruita. Un messaggio intercettato oggi può però essere conservato e decifrato in seguito, e la minaccia riguarda quindi anche il presente. La condizione è stata espressa da Michele Mosca con una disuguaglianza. Sia $x$ il numero degli anni per i quali un dato deve rimanere segreto, $y$ il tempo necessario a sostituire i sistemi, $z$ quello che manca alla costruzione della macchina: una parte dei dati verrà esposta quando
+Durante la sostituzione di un sistema crittografico, alcune applicazioni continuano a usare il sistema precedente fino al termine della migrazione. Si consideri l’ultimo documento trasmesso da una di queste applicazioni. Il periodo per cui deve rimanere riservato decorre dalla data di trasmissione, che può essere di parecchi anni successiva all’inizio dei lavori.
+
+Michele Mosca ha espresso questa relazione fra le scadenze indicando con $x$ la durata richiesta della riservatezza, con $y$ il tempo necessario a completare la migrazione e con $z$ il tempo che si stima di avere a disposizione prima che il sistema in uso perda efficacia. Misurando i tre intervalli in anni, la protezione richiesta per gli ultimi documenti si estende oltre la scadenza prevista quando
 
 $$x + y > z.$$
 
 ```figura nome=attesa
-Nell’esempio della disuguaglianza di Mosca, il segmento rosso indica gli anni in cui dati ancora riservati potrebbero diventare leggibili.
+Nella fascia superiore, al tempo della migrazione segue il periodo di riservatezza dell’ultimo documento. Nel secondo caso il tratto rosso indica di quanto i sedici anni complessivi eccedono i quindici disponibili nella fascia inferiore.
 ```
 
-Il valore di $z$ è incerto, mentre $x$ e $y$ ammontano spesso a molti anni: la sostituzione di un algoritmo in un’infrastruttura estesa ne ha richiesti in passato da dieci a venti. Le firme digitali sono soggette a un rischio di altra natura, perché una firma falsificata in futuro non altera le verifiche già compiute; esse vanno però sostituite prima che la macchina esista, e con anticipo nei dispositivi che resteranno a lungo in servizio.
+La stima di $z$ dipende da previsioni sullo sviluppo dei dispositivi. Per valutare $x$ occorre conoscere la natura dei dati e gli obblighi di conservazione della riservatezza, mentre la stima di $y$ richiede un inventario dei sistemi da aggiornare, comprese le applicazioni che dipendono da servizi esterni.
 
-## Gli standard {#standard}
+Per le firme digitali conta anche la durata di esercizio dei dispositivi che le verificano. Un apparecchio che accetta soltanto aggiornamenti firmati deve poter riconoscere il nuovo formato di firma prima che il produttore cessi di usare quello precedente.
 
-La **crittografia post-quantum** si esegue su calcolatori ordinari e si fonda su problemi per i quali non si conosce un attacco efficiente, neppure quantistico. Al termine di otto anni di valutazioni pubbliche il NIST ha approvato, il 13 agosto 2024, i primi tre standard.
+## Standard del NIST per lo scambio di chiavi e la firma digitale {#standard}
 
-| Standard | Algoritmo | Funzione | Problema matematico |
+La **crittografia post-quantum** comprende metodi che si eseguono su calcolatori ordinari e sono progettati per conservare le proprie garanzie di sicurezza anche in presenza di calcolatori quantistici. Dei primi tre standard pubblicati dal NIST il 13 agosto 2024, uno specifica come due interlocutori possano stabilire una chiave condivisa e gli altri due descrivono come generare e verificare una firma digitale.
+
+| Standard | Algoritmo | Funzione | Base matematica |
 |---|---|---|---|
-| FIPS 203 | ML-KEM | stabilire una chiave | reticoli |
-| FIPS 204 | ML-DSA | firmare | reticoli |
-| FIPS 205 | SLH-DSA | firmare | funzioni hash |
+| FIPS 203 | ML-KEM | incapsulamento di una chiave | reticoli |
+| FIPS 204 | ML-DSA | firma digitale | reticoli |
+| FIPS 205 | SLH-DSA | firma digitale | funzioni hash |
 
-Ne sono in preparazione altri due: una seconda firma fondata sui reticoli, derivata da Falcon, e HQC, un metodo per stabilire chiavi scelto nel marzo 2025 e basato sui codici di correzione, destinato a sostituire ML-KEM qualora i reticoli si rivelassero vulnerabili.
+Fra la selezione di un algoritmo e la pubblicazione dello standard che ne specifica l’uso possono trascorrere diversi anni. Il NIST ha selezionato anche Falcon per le firme digitali e, nel marzo 2025, HQC per stabilire una chiave condivisa. Quest’ultimo metodo si basa sui codici di correzione degli errori e offre un’alternativa a ML-KEM.
 
-Il rapporto IR 8547, nella versione definitiva dell’ottobre 2026, sconsiglia l’uso di RSA e delle curve ellittiche dopo il 2030 e lo vieta, nell’ambito degli standard del NIST, dopo il 2035. Nel dicembre 2026 lo stesso istituto ha annunciato un calendario più serrato, le cui date non sono ancora state pubblicate.
+Nel rapporto IR 8547 dell’ottobre 2026 il NIST distingue due fasi della migrazione. Per gli schemi a chiave pubblica interessati, fra cui RSA e quelli a curve ellittiche elencati nel rapporto, il calendario prevede che l’uso sia sconsigliato dopo il 2030 ed escluso dagli standard e dalle linee guida dell’istituto dopo il 2035. Il comunicato del 3 dicembre 2026 invita a dare priorità ai sistemi critici e annuncia una revisione delle scadenze, senza indicare nuove date.
 
-## Ambiti della crittografia classica, quantistica e post-quantistica {#distinzioni}
+## Risorse fisiche del calcolo quantistico e dei protocolli crittografici {#distinzioni}
 
-| Nozione | Significato | Richiede dispositivi quantistici |
+| Ambito | Operazione | Risorsa fisica |
 |---|---|---|
-| calcolo quantistico | un modello di calcolo, e la causa della minaccia | sì |
-| distribuzione quantistica delle chiavi | un protocollo che trasmette qubit, come BB84 | sì |
-| crittografia post-quantum | matematica eseguita su calcolatori ordinari | no |
+| calcolo quantistico | eseguire un circuito quantistico | qubit, porte e apparati di misura |
+| distribuzione quantistica delle chiavi | stabilire una chiave, come in BB84 | canale quantistico e canale classico autenticato |
+| crittografia post-quantum | stabilire una chiave o firmare un documento | calcolatori e canali classici |
 
-## Il ruolo delle riduzioni nelle dimostrazioni di sicurezza {#classico}
+## Riduzioni e ipotesi nelle dimostrazioni di sicurezza {#classico}
 
-La crittografia moderna deduce la sicurezza di un cifrario da un’ipotesi, mediante una riduzione: si dimostra che chi violasse il cifrario saprebbe risolvere un problema ritenuto difficile. Rispetto alla teoria dell’NP-completezza, dalla quale il metodo proviene, le differenze sono due: la difficoltà deve sussistere per quasi tutti gli esempi generati a caso, anziché nel solo caso peggiore, e il problema di partenza non è mai stato dimostrato difficile, poiché una dimostrazione implicherebbe che P è diversa da NP. La fiducia deriva dall’esame prolungato da parte di molti studiosi, ed è per sua natura provvisoria. Per questa ragione gli standard si fondano su famiglie diverse di problemi, e molti sistemi combinano un metodo nuovo e uno tradizionale, in modo che la sicurezza rimanga finché almeno uno dei due resiste.
+Nella lezione 0.4 una riduzione permetteva di trasferire un risultato da un problema di decisione a un altro. In una dimostrazione di sicurezza per riduzione si stabilisce a quali condizioni un’ipotesi sul problema di partenza garantisca una proprietà del protocollo. L’enunciato precisa come si generano le chiavi, quali informazioni sono disponibili ai partecipanti e con quale probabilità deve valere la proprietà richiesta.
+
+Il caso delle firme digitali illustra la necessità di delimitare la garanzia offerta dal protocollo. Quando verifica la firma di un documento, il destinatario usa una determinata chiave pubblica. Per attribuire il documento al mittente occorre inoltre che una fonte attendibile attesti il legame fra quella chiave e l’identità dichiarata, per esempio mediante un certificato digitale.
 
 ## Esercizio: Un’altra chiave {#chiave_01}
 

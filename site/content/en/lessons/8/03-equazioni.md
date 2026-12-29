@@ -76,7 +76,9 @@ The attack is inapplicable to ciphers, because whoever wants to break them has n
 
 The previous scheme transmits one bit at a time with very extensive keys. In 2010 Vadim Lyubashevsky, Chris Peikert and Regev replaced the numbers with polynomials, considered modulo $X^{n} + 1$; a single multiplication between polynomials, carried out quickly with a discrete Fourier transform, is equivalent to $n$ equations. The standard **ML-KEM** adopts polynomials with 256 coefficients modulo 3329, organised in small matrices, and varies their dimensions according to the level of security. This structure is the cause both of the efficiency and of the attention paid to the attacks described in the previous lesson.
 
-The task of ML-KEM is the **encapsulation** of a key. Bob publishes a key; Alice derives from it a ciphertext and a secret of 32 bytes; from the ciphertext Bob reconstructs the same secret, which the two then employ in a symmetric cipher. A further transformation protects against anyone who sent ciphertexts built on purpose to observe the reactions of the receiver.
+FIPS 203 specifies ML-KEM as a **key-encapsulation** mechanism. Bob generates a key pair and publishes the encapsulation key. Alice uses that key to obtain a 32-byte shared secret and a ciphertext, which she sends to Bob. Bob uses his private decapsulation key to recover the same secret from the ciphertext.
+
+The table shows the sizes of the two objects that may travel over the public channel. The shared secret has the same length for all three parameter sets and stays with the two parties.
 
 | Version | Dimension of the lattice | Public key | Ciphertext |
 |---|---|---|---|
@@ -84,7 +86,9 @@ The task of ML-KEM is the **encapsulation** of a key. Bob publishes a key; Alice
 | ML-KEM-768 | 768 | 1184 bytes | 1088 bytes |
 | ML-KEM-1024 | 1024 | 1568 bytes | 1568 bytes |
 
-A public key on an elliptic curve in common use occupies 32 bytes. The cost of the replacement therefore lies in the sizes, while the computing times are comparable or lower. ML-KEM establishes a key without ascertaining the identity of the other party, for which a signature such as ML-DSA is needed, and secrecy must therefore be guaranteed separately from authenticity, as was seen in connection with BB84.
+The volume of data exchanged with ML-KEM-768 depends on how Alice obtains Bob’s public key. If Bob sends it as part of the session, the key and ciphertext together occupy 2272 bytes. If Alice already holds an authenticated copy, she need only send the 1088-byte ciphertext for encapsulation. Other protocol data must be counted separately in both cases.
+
+Authenticating the public key is a separate requirement. To establish whom she shares the secret with, Alice must verify that the encapsulation key belongs to Bob. A certificate signed by an authority Alice trusts can attest to that binding.
 
 ## The classical counterpart {#classico}
 

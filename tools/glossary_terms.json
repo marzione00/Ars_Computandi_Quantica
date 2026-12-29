@@ -258,7 +258,7 @@
     {
       "it": "Certificato di una soluzione",
       "en": "Certificate of a solution",
-      "forms": ["certificat[oi]"]
+      "forms": ["certificat[oi](?! digital[ei])"]
     },
     {
       "it": "Circuito classico",
@@ -553,7 +553,7 @@
     {
       "it": "Parità",
       "en": "Parity",
-      "forms": ["parità"]
+      "forms": ["(?<!\\b[Aa] )[Pp]arità"]
     },
     {
       "it": "Polarizzazione della luce",
