@@ -2,6 +2,12 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 1.9.12
+
+Le [tappe 17–20 della rilettura italiana](rilettura-italiana.md) riguardano i circuiti reversibili, gli algoritmi a oracolo, la trasformata di Fourier e la ricerca quantistica. I programmi e le figure permettono di seguire il ripristino dei qubit ausiliari, confrontare la stima di una fase su tre e quattro qubit e riconoscere il segno globale del diffusore. Il registro indica quali parti dei moduli 4 e 5 conservano la formulazione precedente.
+
+Negli esercizi interessati il laboratorio distingue le trasformazioni che producono le stesse probabilità di misura ma differiscono nelle fasi relative. Il conteggio delle porte avviene dopo l’espansione dei cicli e delle istruzioni sui registri. Si sono aggiornati i controlli, gli indici e i rinvii nelle due lingue.
+
 ## 1.9.11
 
 Le [tappe 11–16 della rilettura italiana](rilettura-italiana.md) comprendono le dieci lezioni di Meccanica, le quattro di Fenomeni, le cinque di Matematica e le rispettive raccolte di esempi. Dall’interferometro alla misura di due qubit si segue il passaggio dalle ampiezze alle probabilità, distinguendo le misure successive sullo stesso sistema dalle prove su sistemi preparati indipendentemente.

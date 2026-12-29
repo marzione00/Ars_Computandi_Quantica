@@ -1,13 +1,13 @@
-# 1.9.11 · Stato delle verifiche
+# 1.9.12 · Stato delle verifiche
 
-Verifica locale del 28 dicembre 2026 con Node.js 24.24, Python 3.12, Playwright 1.62 e Chromium 158 su Linux. Il rapporto documenta il collaudo del ramo di revisione prima della pubblicazione su GitHub Pages.
+Verifica locale del 29 dicembre 2026 con Node.js 24.24, Python 3.12, Playwright 1.62 e Chromium 131 su Linux. Il rapporto documenta il collaudo del ramo di revisione prima della pubblicazione su GitHub Pages.
 
 ## Verifiche
 
 | Verifica | Esito e perimetro |
 |---|---|
 | Forma del codice | Prettier, ESLint e Ruff senza segnalazioni. |
-| Prove unitarie | 116 superate: linguaggio, porte, risultati esatti, esperimenti, figure, parte storica, Algebra e Meccanica, contenuti, glossario e indici, bibliografia, traduzioni, pagine, dipendenze fra moduli, robustezza. |
+| Prove unitarie | 131 superate. Le prove riguardano linguaggio, porte, risultati esatti, esperimenti, figure, parte storica, Algebra e Meccanica, contenuti, glossario e indici, bibliografia, traduzioni, pagine, dipendenze fra moduli, robustezza. |
 | Lezioni ed esempi | 103 programmi e 35 esercizi per ciascuna lingua. I risultati scritti nel testo coincidono con quelli calcolati; ogni soluzione è accettata, ogni testo di partenza e ogni risposta sbagliata sono respinti. In tre esempi i risultati sono troppi per essere scritti: viene controllata la sola esecuzione. |
 | Laboratorio | `tests/browser/laboratory.py`: tutte le lezioni aperte, tutti i programmi eseguiti dalla pagina, passi in cinque viste, editor, file, collegamenti, esercizi, 30 domande con risposta, 66 esercizi teorici con lo svolgimento, 19 esperimenti, larghezza di telefono. |
 | Figure | `tests/browser/figures.py`: 142 figure e 559 momenti per ciascuna lingua, disegnati per intero dentro la cornice; avvio, pausa e ripresa. |
@@ -18,6 +18,14 @@ Verifica locale del 28 dicembre 2026 con Node.js 24.24, Python 3.12, Playwright 
 | Uso senza rete | `tests/browser/offline.py`, su HTTPS locale: apertura senza rete dopo la prima visita, copie alterate sostituite, passaggio a una versione nuova. |
 | Sito pubblicato | Il controllo successivo alla pubblicazione comprende la pagina iniziale, una lezione per lingua e il numero della versione nei crediti. |
 | Integrità | SHA-256 di 394 file pubblicati e SRI di 98 risorse locali verificati. |
+
+## Circuiti, oracoli, trasformata di Fourier e ricerca nella 1.9.12
+
+Nelle [tappe 17–20 della rilettura italiana](../rilettura-italiana.md) si sono rivisti 64 titoli di sezione e i commenti di 24 programmi. La rilettura dei moduli 3 e 6 è completa. Il registro delle tappe 18 e 19 indica i passi dei moduli 4 e 5 rimasti invariati e i limiti dell’allineamento della prosa inglese.
+
+Il confronto con la 1.9.11 nei passi rivisti conferma che le 388 espressioni in linea, le 46 formule isolate e i 65 identificatori di sezione conservano il testo e l’ordine originari. Le prove degli esercizi distinguono il conteggio delle porte da quello delle istruzioni sul registro. Quando la consegna richiede una trasformazione, il laboratorio verifica anche le fasi relative tra ingressi diversi. Le prove nelle due lingue comprendono soluzioni equivalenti e programmi che riproducono le probabilità richieste senza eseguire le operazioni assegnate.
+
+Si sono eseguite le sette serie di prove in Chromium, ripartite fra quattro processi. I controlli specifici delle singole tappe, compresi quelli sulle figure a 320, 360, 390 e 1366 pixel di larghezza, sono descritti nel registro. Dopo la conclusione delle prove Playwright ha segnalato, alla chiusura di alcuni processi, che una connessione era ancora in fase di inizializzazione. I processi di controllo sono terminati con codice zero.
 
 ## Meccanica, Fenomeni e Matematica nella 1.9.11
 
