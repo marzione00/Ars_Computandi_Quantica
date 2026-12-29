@@ -1,4 +1,4 @@
-# 1.9.12 · Stato delle verifiche
+# 1.9.13 · Stato delle verifiche
 
 Verifica locale del 29 dicembre 2026 con Node.js 24.24, Python 3.12, Playwright 1.62 e Chromium 131 su Linux. Il rapporto documenta il collaudo del ramo di revisione prima della pubblicazione su GitHub Pages.
 
@@ -7,7 +7,7 @@ Verifica locale del 29 dicembre 2026 con Node.js 24.24, Python 3.12, Playwright 
 | Verifica | Esito e perimetro |
 |---|---|
 | Forma del codice | Prettier, ESLint e Ruff senza segnalazioni. |
-| Prove unitarie | 131 superate. Le prove riguardano linguaggio, porte, risultati esatti, esperimenti, figure, parte storica, Algebra e Meccanica, contenuti, glossario e indici, bibliografia, traduzioni, pagine, dipendenze fra moduli, robustezza. |
+| Prove unitarie | 143 superate. Le prove riguardano linguaggio, porte, risultati esatti, esperimenti, figure, parte storica, Algebra e Meccanica, contenuti, glossario e indici, bibliografia, traduzioni, pagine, dipendenze fra moduli, robustezza. |
 | Lezioni ed esempi | 103 programmi e 35 esercizi per ciascuna lingua. I risultati scritti nel testo coincidono con quelli calcolati; ogni soluzione è accettata, ogni testo di partenza e ogni risposta sbagliata sono respinti. In tre esempi i risultati sono troppi per essere scritti: viene controllata la sola esecuzione. |
 | Laboratorio | `tests/browser/laboratory.py`: tutte le lezioni aperte, tutti i programmi eseguiti dalla pagina, passi in cinque viste, editor, file, collegamenti, esercizi, 30 domande con risposta, 66 esercizi teorici con lo svolgimento, 19 esperimenti, larghezza di telefono. |
 | Figure | `tests/browser/figures.py`: 142 figure e 559 momenti per ciascuna lingua, disegnati per intero dentro la cornice; avvio, pausa e ripresa. |
@@ -18,6 +18,14 @@ Verifica locale del 29 dicembre 2026 con Node.js 24.24, Python 3.12, Playwright 
 | Uso senza rete | `tests/browser/offline.py`, su HTTPS locale: apertura senza rete dopo la prima visita, copie alterate sostituite, passaggio a una versione nuova. |
 | Sito pubblicato | Il controllo successivo alla pubblicazione comprende la pagina iniziale, una lezione per lingua e il numero della versione nei crediti. |
 | Integrità | SHA-256 di 394 file pubblicati e SRI di 98 risorse locali verificati. |
+
+## Comunicazione quantistica, modelli di calcolo e glossario nella 1.9.13
+
+Le [tappe 21–25 della rilettura italiana](../rilettura-italiana.md) comprendono 37 titoli di sezione dei moduli 7 e 8 e 133 voci del glossario su 141. Il registro precisa quali parti delle tappe 21, 22 e 25 conservano il testo precedente.
+
+Nel laboratorio si sono verificate le correzioni del teletrasporto quantistico per ciascuno dei quattro esiti della misura e la codifica di uno stato arbitrario. Per lo scambio di entanglement si è controllato lo stato dei due qubit esterni dopo la correzione, anche in questo caso per tutti e quattro gli esiti.
+
+Per ciascuna lingua le voci riviste comprendono 113 figure e 20 circuiti. Il confronto con i testi precedenti ha confermato che le 189 espressioni matematiche, i 301 rinvii espliciti alle lezioni, i 353 collegamenti fra voci e le istruzioni eseguibili sono rimasti invariati.
 
 ## Circuiti, oracoli, trasformata di Fourier e ricerca nella 1.9.12
 
