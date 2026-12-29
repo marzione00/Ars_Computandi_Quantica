@@ -12,7 +12,8 @@
     "modello-bohr": ["meccanica/08-oscillatore"],
     "profondita": ["meccanica/03-ottica", "meccanica/07-buca"],
     "fenditure": ["meccanica/05-indeterminazione"],
-    "rabi": ["meccanica/07-buca"]
+    "rabi": ["meccanica/07-buca"],
+    "misura": ["fisica/04-corpo-nero"]
   },
   "entries": {
     "macchina-di-turing": ["macchin[ae] di Turing", "macchina universale"],
@@ -90,9 +91,13 @@
     "codice-lineare": ["codic[ei] linear[ei]", "matrice di controllo"],
     "hamiltoniana": ["hamiltonian[ae]", "funzione di Hamilton"],
     "liouville": ["Liouville"],
-    "modo": ["mod[io] stazionari[oi]?", "modi", "modi normali"],
+    "modo": [
+      "mod[io] stazionari[oi]?",
+      "mod[io] normal[ei]",
+      "mod[io] (?:del campo|di vibrazione|di oscillazione|della corda|della cavità)"
+    ],
     "velocita-gruppo": ["velocità di gruppo"],
-    "fermat": ["Fermat"],
+    "fermat": ["principio di Fermat"],
     "schroedinger": ["equazione di Schrödinger"],
     "corrente": ["corrente di probabilità"],
     "stato-stazionario": ["stat[oi] stazionari[oi]?", "livell[oi] di energia"],
@@ -118,7 +123,7 @@
     "ioni": ["ioni", "ione"],
     "ket": ["ket", "bra", "vettori? riga"],
     "base": ["bas[ei] ortonormal[ei]", "base computazionale", "cambiamento di base", "base di Hadamard"],
-    "born": ["regola di Born", "Born"],
+    "born": ["regola di Born", "interpretazione di Born"],
     "prodotto-scalare": ["prodott[oi] scalar[ei]"],
     "unitario": [
       "operator[ei] unitario?",

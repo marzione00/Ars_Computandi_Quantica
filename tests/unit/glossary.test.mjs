@@ -78,6 +78,27 @@ test('calcolo reversibile: la seconda Toffoli ripristina il bersaglio anche con 
     assert.deepEqual(table(prepared), [['110', 1]]);
   }
 });
+test('le letture finali dopo la misura intermedia e il controllo invertito della CNOT', () => {
+  for (const language of LANGUAGES) {
+    const source = id => statements(entries[language].find(entry => entry.id === id).program);
+    const check = (program, labels) => {
+      const { table } = outcomes(compile(program));
+      assert.deepEqual(
+        table.map(([label]) => label),
+        labels,
+      );
+      for (const [, p] of table) assert.ok(Math.abs(p - 1 / labels.length) < 1e-9);
+    };
+    const pair = source('sovrapposizione');
+    check(pair, ['0', '1']);
+    // The three bits are the intermediate reading, q and m, in that order.
+    check(pair + '\nbit[2] r; r[1] = measure q; r[0] = measure m;', ['000', '001', '100', '101']);
+    const reversed = source('cnot');
+    check(reversed, ['00']);
+    check(reversed.replace('h a;', 'x b; h a;'), ['11']);
+    check(reversed.replace('h a;', 'x a; h a;'), ['10']);
+  }
+});
 test('i rinvii del glossario distinguono i termini tecnici dagli usi omonimi', () => {
   for (const language of LANGUAGES) {
     const references = (id, lesson) =>
@@ -88,10 +109,18 @@ test('i rinvii del glossario distinguono i termini tecnici dagli usi omonimi', (
       ['collasso', 'fisica/07-indeterminazione', '0/04-complessita'],
       ['esponenziale', 'algebra/08-esponenziale', 'algebra/01-complessi'],
       ['gruppo', 'algebra/11-gruppi', '7/05-codici'],
+      ['modo', '1/03-realizzazione', 'fisica/05-quanti'],
+      ['fermat', 'meccanica/03-ottica', 'algebra/11-gruppi'],
+      ['misura', 'meccanica/09-postulati', 'fisica/04-corpo-nero'],
+      ['born', 'fisica/06-matrici-onde', 'algebra/05-applicazioni'],
     ]) {
       assert.ok(references(id, yes), id);
       assert.ok(!references(id, no), id);
     }
+    const born = made[language].terms.find(term => term.id === 'born');
+    assert.ok(
+      born.places.some(([lesson, part]) => lesson === 'fisica/07-indeterminazione' && part === 'classico'),
+    );
   }
 });
 test('gli indici sono quelli ricavati dalle lezioni', () => {

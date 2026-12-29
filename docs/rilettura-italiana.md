@@ -41,7 +41,7 @@ Le sigle O, A e M indicano rispettivamente le sezioni [Origini](../site/content/
 | 21 | 7.1–7.5 ed esempi del modulo 7 | Soggetto delle operazioni, successione temporale e terminologia | Parziale |
 | 22 | 8.1–8.4 ed esempi del modulo 8 | Uniformità linguistica, qualificazioni delle affermazioni e richiamo alla tesi di Church–Turing | Parziale |
 | 23 | Voci 1–49, da Macchina di Turing a Codice lineare | Autonomia delle definizioni e rapporto con le prime occorrenze nelle lezioni | Completata |
-| 24 | Voci 50–101, da Hamiltoniana ad Algoritmo di Deutsch–Jozsa | Coerenza fra lessico fisico e matematico, didascalie e simboli | Da fare |
+| 24 | Voci 50–101, da Hamiltoniana ad Algoritmo di Deutsch–Jozsa | Coerenza fra lessico fisico e matematico, didascalie e simboli | Completata |
 | 25 | Voci 102–141, da Oracolo e interrogazioni a ML-KEM | Terminologia, rinvii incrociati e leggibilità delle voci isolate | Da fare |
 | 26 | Guida, pagina iniziale, laboratorio, glossario, bibliografia e crediti | Presentazioni, indice, metadati, testi alternativi e 77 note bibliografiche | Da fare |
 | 27 | Figure nelle cartelle `foundations`, `transition`, `algebra` e `concepts` | Lettura consecutiva dei fotogrammi e confronto con le didascalie | Da fare |
@@ -391,4 +391,19 @@ L’edizione inglese è stata allineata nelle stesse 49 voci. Per ciascuna lingu
 
 In Chromium si sono controllate le 49 voci italiane e le corrispondenti inglesi a 320, 360, 390 e 1366 pixel di larghezza. Si sono confrontati i collegamenti con le rispettive destinazioni e verificati i 185 fotogrammi delle 48 figure per lingua. A 360 e 1366 pixel si sono provate anche la ricerca e l’apertura del circuito nel laboratorio. Per ciascuna lingua si sono seguiti sei rinvii dell’indice alle lezioni. Sono state superate 141 prove automatiche e le verifiche di integrità e di consultazione senza rete.
 
-La tappa 24 comprende le voci 50–101 del [glossario](../site/content/it/glossario.md), da «Hamiltoniana» ad «Algoritmo di Deutsch–Jozsa». Si controllano in particolare il significato dei simboli e la coerenza fra le definizioni fisiche e quelle matematiche.
+### Tappa 24 · Dall’hamiltoniana all’algoritmo di Deutsch–Jozsa
+
+Si sono rilette le 52 voci da [Hamiltoniana](../site/content/it/glossario.md#hamiltoniana) ad [Algoritmo di Deutsch–Jozsa](../site/content/it/glossario.md#deutsch-jozsa), comprese le didascalie delle 41 figure e degli undici circuiti e i commenti ai programmi. Le definizioni precisano le ipotesi delle formule e le condizioni in cui si osservano i fenomeni descritti.
+
+- Nel principio di Fermat si confrontano i 9,729 nanosecondi del tragitto rettilineo con i 9,674 del percorso di tempo minimo. Nella voce sulla corrente di probabilità si esplicita la convenzione di segno che consente di calcolare la variazione della probabilità in un intervallo.
+- Nella figura sull’effetto Zenone il 25% è la probabilità di ottenere zero sia a metà sia al termine dell’impulso. Le voci sulla misura e sulle osservabili descrivono la proiezione sull’autospazio associato all’esito anche quando la sua dimensione è maggiore di uno.
+- Per l’entanglement si distingue il criterio di fattorizzazione di uno stato puro da quello di separabilità di uno stato misto. Nella figura sull’entropia di von Neumann si ricavano dal vettore di Bloch di lunghezza 0,6 gli autovalori 0,8 e 0,2, cui corrisponde un’entropia di circa 0,72 bit.
+- Nel programma sulla sovrapposizione il bit registrato contiene la misura intermedia. Con due letture finali aggiuntive si verifica su quale qubit le due porte H ripristinino lo stato iniziale. Per la CNOT fra quattro H si prepara anche l’ingresso 01, che dà 11 e permette di riconoscere lo scambio dei ruoli di controllo e bersaglio. Una prova automatica verifica entrambe le varianti nelle due lingue.
+
+Nell’indice analitico si sono distinti il principio di Fermat dal teorema aritmetico e la regola di Born dal contributo di Born alla meccanica delle matrici. Si sono corretti anche i rinvii dai modi normali all’espressione «i modi in cui» e dalla misura quantistica alle misure dello spettro del corpo nero.
+
+L’edizione inglese è stata allineata nelle stesse voci. Il confronto con la tappa 23 ha confermato per ciascuna lingua l’identità dei titoli, degli identificatori, delle 77 espressioni matematiche, dei 132 rinvii espliciti alle lezioni, dei 139 collegamenti fra voci e delle istruzioni eseguibili. Le voci 1–49 e 102–141 dei due testi sorgente sono rimaste invariate.
+
+In Chromium si sono controllate le 52 voci di ciascuna lingua a 320, 360, 390 e 1366 pixel di larghezza, i 155 fotogrammi delle figure e sei destinazioni dell’indice analitico. A 360 e 1366 pixel si sono provate anche la ricerca e l’apertura degli undici programmi nel laboratorio. Per ciascun programma si è confrontata la distribuzione degli esiti con quella prevista. Sono state superate 142 prove automatiche e le verifiche di integrità e di consultazione senza rete.
+
+La tappa 25 comprende le ultime 40 voci del [glossario](../site/content/it/glossario.md), dalla 102, «Oracolo e interrogazioni», alla 141, «ML-KEM». Si verificano la terminologia, i rinvii incrociati e la leggibilità delle definizioni consultate singolarmente.
