@@ -2,6 +2,12 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 1.9.13
+
+Le [tappe 21–25 della rilettura italiana](rilettura-italiana.md) riguardano la comunicazione quantistica, la correzione degli errori, il confronto fra modelli di calcolo e il glossario. Nei programmi di teletrasporto e di misura della sindrome si può seguire il passaggio dai risultati delle misure alle operazioni sui qubit. Il laboratorio controlla la codifica anche per un ingresso arbitrario e ammette operazioni equivalenti sullo zero logico già preparato.
+
+Nel glossario si sono riviste in entrambe le lingue 133 voci su 141. Le didascalie descrivono lo stato della figura all’apertura o indicano in quale passaggio osservare il risultato. L’indice distingue, fra gli altri, il principio di Fermat dal teorema aritmetico e il codice di Steane dagli scritti dello stesso autore sull’interpretazione della meccanica quantistica. Il registro delle tappe 21, 22 e 25 elenca i passi rimasti invariati.
+
 ## 1.9.12
 
 Le [tappe 17–20 della rilettura italiana](rilettura-italiana.md) riguardano i circuiti reversibili, gli algoritmi a oracolo, la trasformata di Fourier e la ricerca quantistica. I programmi e le figure permettono di seguire il ripristino dei qubit ausiliari, confrontare la stima di una fase su tre e quattro qubit e riconoscere il segno globale del diffusore. Il registro indica quali parti dei moduli 4 e 5 conservano la formulazione precedente.

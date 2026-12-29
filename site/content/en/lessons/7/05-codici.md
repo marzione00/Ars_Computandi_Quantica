@@ -9,7 +9,9 @@ The three-qubit code corrects a single kind of error. Between 1995 and 1997 a ra
 
 ## A basis for the errors {#errori}
 
-Every operator on a qubit is a combination of the identity matrix and of the three Pauli matrices. An arbitrary alteration of a qubit, including the interaction with an environment, is therefore a superposition of four cases: no error, a flip X, a change of sign Z, or both, $Y = iXZ$. If a code assigns different syndromes to the cases that require different corrections, the measurement of the syndrome selects one of them, as was seen for the rotations. A code that corrects X, Y and Z on each qubit consequently corrects **any** error that concerns a single qubit.
+Every operator on a qubit is a linear combination of the identity and the three Pauli matrices. In particular, each operator describing the effect of an interaction with the environment can be expanded in this basis. The four terms correspond to no error, a bit flip X, a phase flip Z and their combination $Y = iXZ$.
+
+Errors with the same effect on the encoded state up to a global phase can share a syndrome. A code that corrects the set of single-qubit Pauli errors corrects **any** error confined to one qubit.
 
 ## The checks {#controlli}
 
@@ -89,7 +91,9 @@ From the symmetry of the code it follows that the X, Z, H and CNOT gates on the 
 
 ## Shor’s code and degeneracy {#shor}
 
-The nine-qubit code combines the two repetition codes: three blocks of three qubits, within which the parities locate the flips, while the comparison of the signs of the blocks locates the changes of sign. An error Z on one qubit of a block has on the state the same effect as an error Z on another qubit of the same block. The two syndromes coincide, and so does the correction: codes of this kind are called **degenerate**, and have no equivalent among the classical ones.
+Shor’s nine-qubit code combines the two repetition codes. Parity checks within each block of three qubits locate a single bit flip. Two further checks compare the relative signs of the superpositions in the three blocks to locate a phase flip.
+
+A Z error on any one qubit of a block has the same effect on the encoded state as a Z error on either of the other two. They have the same syndrome and the same correction works in all three cases. A **degenerate code** admits distinct correctable errors that act identically on the code space up to an overall phase.
 
 | Physical qubits | Checks | Errors corrected |
 |---|---|---|
@@ -100,17 +104,21 @@ The nine-qubit code combines the two repetition codes: three blocks of three qub
 
 ## From the codes to the devices {#superficie}
 
-The codes in the table require checks between distant qubits, a difficulty that does not arise in the **surface code**, derived from the research of Alexei Kitaev, in which the qubits are arranged on a grid and each check involves at most four neighbouring ones; the threshold is close to 1% of error per operation, much higher than in the previous codes. Its cost is considerable: for a distance $d$, which makes it possible to correct $(d-1)/2$ errors, a logical qubit occupies $2d^2 - 1$ physical qubits.
+The **surface code**, based on Alexei Kitaev’s work, arranges data qubits on a grid. Each check involves at most four neighbouring data qubits. For a rotated square patch of odd distance $d$, the code corrects up to $(d-1)/2$ errors under ideal syndrome measurement. Counting both data and measurement qubits gives $2d^2 - 1$ physical qubits per logical qubit.
 
-In 2024 the research group of Google showed on a superconducting processor that, going from distance 5 to distance 7, the logical error is reduced by a factor greater than 2, down to about 0.14% per cycle of correction. The experiment, carried out with a single logical qubit kept in memory, demonstrates operation below the threshold; computation on a large number of logical qubits, with errors of a millionth or less, is the goal still to be reached.
+At distance seven the grid contains 49 data qubits and 48 measurement qubits. In the experiment on superconducting qubits reported by Google Quantum AI in 2024, four additional qubits helped return systems that had leaked into higher energy levels to the computational subspace, bringing the total to 101.
+
+The group measured a logical error probability of about 0.143% per cycle at distance seven. The estimated suppression factor was 2.14 for each increase of two in code distance. These results concern the storage of a single logical qubit over repeated cycles.
 
 ## The classical counterpart {#classico}
 
-The memory of an ordinary computer is protected by a code that adds eight bits to every group of sixty-four, and its processors generally do without one, since a transistor fails with extremely small probability. A quantum device makes today about one error in every thousand operations, and correction must accompany every instant of the computation, occupying almost all the qubits and a considerable classical computing power to interpret the syndromes. The difference explains why the estimates of the resources needed by Shor’s algorithm, presented in module 5, are expressed in hundreds of thousands or millions of physical qubits, against a few thousand logical qubits.
+In static memory, the transistors in a cell maintain one of two states representing a binary digit. To correct an accidental bit flip, a memory can protect a 64-bit word with eight check bits. Seven Hamming check bits give 128 possible syndromes, enough to locate a single error in the 71-bit word and to indicate the absence of an error. An eighth bit checks the overall parity, allowing the decoder to distinguish a double error from a single one.
 
-## Exercise: The value 1 encoded {#uno_logico}
+A quantum memory must also detect phase errors and repeat its checks without measuring the data directly. A classical decoder interprets the syndromes collected over successive cycles.
 
-Transform the encoded state of $\ket{0}$ into that of $\ket{1}$, adding gates only at the end of the circuit.
+## Exercise: From logical zero to logical one in the Steane code {#uno_logico}
+
+Transform logical $\ket{0}$ into logical $\ket{1}$ in the Steane code. Keep the preparation unchanged and add gates only at the end of the circuit. Check both the eight words in the superposition and the relative phases of their amplitudes.
 
 ```inizio
 qubit[7] q;
@@ -167,6 +175,9 @@ cx q[0], q[4];
 cx q[0], q[5];
 cx q[0], q[6];
 x q[3];
+```
+```regola dopo=14 confronta=stato
+Keep the circuit that prepares logical zero and add gates after the last CNOT.
 ```
 ```suggerimento
 The words that represent 1 are the complements of those that represent 0.

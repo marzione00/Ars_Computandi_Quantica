@@ -13,7 +13,7 @@ A classical repetition code represents 0 with 000 and 1 with 111. Its quantum ve
 
 $$\alpha\ket{0} + \beta\ket{1} \mapsto \alpha\ket{000} + \beta\ket{111}.$$
 
-The state thus obtained is different from three copies of the original, which would be a product with eight terms. The amplitudes are distributed over an entangled state, and the transformation, realised by two CNOT gates, is compatible with the no-cloning theorem.
+Two CNOT gates implement this map. The two amplitudes belong to the joint state of the register. If both are nonzero, three independent copies would have eight nonzero amplitudes, whereas the encoded state has only two. The encoding is consistent with the no-cloning theorem.
 
 ## The syndrome {#sindrome}
 
@@ -31,7 +31,7 @@ are 0 both in 000 and in 111: by measuring them one obtains the same outcome in 
 | X on `q[2]` | 10 | X on `q[2]` |
 
 ```figura nome=sindrome
-The two parities of the code for each single error and for a double error.
+The two parity checks distinguish the three single flips. A double flip gives the same syndrome as a single flip on the remaining qubit.
 ```
 
 The measurement thus identifies the error without providing any information about the data. In the following program the state $(3\ket{0} + 4i\ket{1})/5$ is encoded, the central qubit inverted, and the parities are written on two auxiliary qubits before being read.
@@ -80,7 +80,7 @@ if (c == 2) x q[2];
 11 1
 ```
 
-In the panel **Amplitudes** the two discs move from one pair of labels to another and keep their own size, 3/5 and 4/5, for the whole duration of the correction.
+In the **Amplitudes** panel, the first three digits label the data qubits and the last two label the ancillas. Correction changes 01011 and 10111 into 00011 and 11111, preserving the magnitudes 3/5 and 4/5 and the quarter turn between the two arrows. The ancillas still hold the syndrome.
 
 ## The discretisation of errors {#continuo}
 
@@ -123,11 +123,11 @@ if (c == 3) x q[1];
 
 ## The limits of the code {#limiti}
 
-If each qubit is flipped with probability $p$, the datum is altered when the errors are at least two. The probability is
+Suppose the checks and corrections are ideal and each qubit flips independently with probability $p$. A logical error occurs if two or three qubits flip, with probability
 
 $$3p^2(1-p) + p^3,$$
 
-the same as for the classical repetition code, lower than $p$ when $p < 1/2$. The code is however ineffective against changes of sign: an error Z on any qubit transforms $\alpha\ket{000} + \beta\ket{111}$ into $\alpha\ket{000} - \beta\ket{111}$, without modifying the parities. By applying a gate H to every qubit one obtains a code with opposite properties, which corrects the changes of sign and ignores the flips; the combination of the two is Shor’s code, described in the next lesson. The experiment makes it possible to try the various cases.
+as in the classical repetition code. This probability is lower than $p$ when $p < 1/2$ and the flip probability is positive. A Z error on any one qubit changes $\alpha\ket{000} + \beta\ket{111}$ into $\alpha\ket{000} - \beta\ket{111}$ while preserving both parities, so the checks cannot detect it. Applying H to each physical qubit gives a code that protects against phase flips. Shor’s code, described in the next lesson, combines the two encodings. The experiment illustrates how the syndromes depend on the type of error.
 
 ```esperimento nome=codici
 ```
@@ -138,9 +138,9 @@ The idea of locating an error by means of parity checks belongs to Richard Hammi
 
 The notion of **threshold** is also common to the two theories: von Neumann had shown that sufficiently reliable components allow reliable computations of arbitrary length, and between 1996 and 1998 several authors proved the corresponding result for quantum computation, taking account of the errors that occur during the correction itself. If the probability of error of every operation is lower than a critical value, by enlarging the code that of the whole computation can be reduced as much as one wishes.
 
-## Exercise: The encoding {#codifica}
+## Exercise: Encoding an arbitrary qubit {#codifica}
 
-Write the gates that transform $\alpha\ket{000} + \beta\ket{100}$ into $\alpha\ket{000} + \beta\ket{111}$.
+Complete the circuit so that it maps $\alpha\ket{000} + \beta\ket{100}$ to $\alpha\ket{000} + \beta\ket{111}$ for any choice of input amplitudes. Keep the initial rotation and use the two remaining qubits, which start at zero, to encode the data.
 
 ```inizio
 qubit[3] q;
@@ -161,6 +161,9 @@ ry(1.1) q[2];
 ry(1.1) q[1];
 ry(1.1) q[0];
 ```
+```regola dopo=1 ingresso="q[2]"
+Keep the initial rotation. The circuit must encode any state of q[2] with q[1] and q[0] initially set to zero.
+```
 ```suggerimento
-Three qubits prepared independently would have eight terms; the state required has two.
+Track the basis vectors 000 and 100 separately. The first must remain unchanged and the second must become 111, with their relative phase preserved.
 ```

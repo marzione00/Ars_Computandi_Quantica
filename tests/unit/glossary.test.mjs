@@ -65,6 +65,88 @@ test('i circuiti delle voci danno i risultati descritti', () => {
   }
   assert.deepEqual(exact, {});
 });
+test('calcolo reversibile: la seconda Toffoli ripristina il bersaglio anche con i controlli a uno', () => {
+  for (const language of LANGUAGES) {
+    const { program } = entries[language].find(entry => entry.id === 'reversibile');
+    const original = statements(program).trim();
+    const first = original.indexOf('ccx');
+    assert.ok(first > 0);
+    const prepared = original.slice(0, first) + 'x a; x b;\n' + original.slice(first);
+    const table = text => outcomes(compile(text)).table;
+    assert.deepEqual(table(original), [['000', 1]]);
+    assert.deepEqual(table(prepared.slice(0, prepared.lastIndexOf('ccx'))), [['111', 1]]);
+    assert.deepEqual(table(prepared), [['110', 1]]);
+  }
+});
+test('le letture finali dopo la misura intermedia e il controllo invertito della CNOT', () => {
+  for (const language of LANGUAGES) {
+    const source = id => statements(entries[language].find(entry => entry.id === id).program);
+    const check = (program, labels) => {
+      const { table } = outcomes(compile(program));
+      assert.deepEqual(
+        table.map(([label]) => label),
+        labels,
+      );
+      for (const [, p] of table) assert.ok(Math.abs(p - 1 / labels.length) < 1e-9);
+    };
+    const pair = source('sovrapposizione');
+    check(pair, ['0', '1']);
+    // The three bits are the intermediate reading, q and m, in that order.
+    check(pair + '\nbit[2] r; r[1] = measure q; r[0] = measure m;', ['000', '001', '100', '101']);
+    const reversed = source('cnot');
+    check(reversed, ['00']);
+    check(reversed.replace('h a;', 'x b; h a;'), ['11']);
+    check(reversed.replace('h a;', 'x a; h a;'), ['10']);
+  }
+});
+test('lo scambio prepara la stessa coppia di Bell per tutti gli esiti della misura interna', () => {
+  for (const language of LANGUAGES) {
+    const { program } = entries[language].find(entry => entry.id === 'scambio');
+    // Undo the Bell preparation on the outer pair. Each inner outcome must leave 00.
+    const verify = `
+      bit[2] outer;
+      cx q[3], q[0];
+      h q[3];
+      outer[1] = measure q[3];
+      outer[0] = measure q[0];
+    `;
+    const { table } = outcomes(compile(program + verify));
+    assert.deepEqual(
+      table.map(([bits]) => bits),
+      ['0000', '0100', '1000', '1100'],
+    );
+    for (const [, p] of table) assert.ok(Math.abs(p - 0.25) < 1e-9);
+  }
+});
+test('i rinvii del glossario distinguono i termini tecnici dagli usi omonimi', () => {
+  for (const language of LANGUAGES) {
+    const references = (id, lesson) =>
+      made[language].terms.find(term => term.id === id).places.some(([name]) => name === lesson);
+    for (const [id, yes, no] of [
+      ['quanto', 'fisica/04-corpo-nero', '0/05-informazione'],
+      ['contestualita', 'meccanica/09-postulati', '0/02-automi'],
+      ['collasso', 'fisica/07-indeterminazione', '0/04-complessita'],
+      ['esponenziale', 'algebra/08-esponenziale', 'algebra/01-complessi'],
+      ['gruppo', 'algebra/11-gruppi', '7/05-codici'],
+      ['modo', '1/03-realizzazione', 'fisica/05-quanti'],
+      ['fermat', 'meccanica/03-ottica', 'algebra/11-gruppi'],
+      ['misura', 'meccanica/09-postulati', 'fisica/04-corpo-nero'],
+      ['born', 'fisica/06-matrici-onde', 'algebra/05-applicazioni'],
+      ['fourier', 'meccanica/02-onde', 'algebra/06-funzioni'],
+      ['fourier', 'meccanica/05-indeterminazione', '4/02-bernstein'],
+      ['steane', '0/05-informazione', 'fisica/09-interpretazioni'],
+      ['gottesman-knill', 'algebra/09-tensori', 'algebra/10-densita'],
+      ['gottesman-knill', 'algebra/12-bit', '7/05-codici'],
+    ]) {
+      assert.ok(references(id, yes), id);
+      assert.ok(!references(id, no), id);
+    }
+    const born = made[language].terms.find(term => term.id === 'born');
+    assert.ok(
+      born.places.some(([lesson, part]) => lesson === 'fisica/07-indeterminazione' && part === 'classico'),
+    );
+  }
+});
 test('gli indici sono quelli ricavati dalle lezioni', () => {
   for (const language of LANGUAGES) {
     assert.equal(
@@ -76,6 +158,22 @@ test('gli indici sono quelli ricavati dalle lezioni', () => {
     for (const { title, places } of [...terms, ...subjects, ...people]) assert.ok(places.length, title);
   }
   assert.ok(read('index.html').includes(`${entries.it.length} voci, ciascuna con una figura`));
+});
+test('il certificato di una soluzione è distinto dal certificato digitale', () => {
+  for (const language of LANGUAGES) {
+    const title = language === 'it' ? 'Certificato di una soluzione' : 'Certificate of a solution';
+    const { places } = made[language].subjects.find(subject => subject.title === title);
+    assert.ok(places.some(([lesson, section]) => lesson === '0/04-complessita' && section === 'np'));
+    assert.ok(!places.some(([lesson]) => ['8/01-minaccia', '8/03-equazioni'].includes(lesson)));
+  }
+});
+test('la locuzione «a parità di» non è un rinvio alla parità dei bit', () => {
+  for (const language of LANGUAGES) {
+    const title = language === 'it' ? 'Parità' : 'Parity';
+    const { places } = made[language].subjects.find(subject => subject.title === title);
+    assert.ok(places.some(([lesson]) => lesson === '7/04-sindrome'));
+    assert.ok(!places.some(([lesson]) => lesson === '8/04-conclusione'));
+  }
 });
 test('il determinismo fisico è distinto dagli algoritmi deterministici', () => {
   for (const language of LANGUAGES) {

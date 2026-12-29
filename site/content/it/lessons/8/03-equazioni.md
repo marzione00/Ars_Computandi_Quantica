@@ -76,7 +76,9 @@ L’attacco è inapplicabile ai cifrari, perché chi li vuole violare dispone di
 
 Lo schema precedente trasmette un bit alla volta con chiavi molto estese. Nel 2010 Vadim Lyubashevsky, Chris Peikert e Regev sostituirono ai numeri i polinomi, considerati modulo $X^{n} + 1$; una sola moltiplicazione fra polinomi, eseguita rapidamente con una trasformata di Fourier discreta, equivale a $n$ equazioni. Lo standard **ML-KEM** adotta polinomi con 256 coefficienti modulo 3329, organizzati in piccole matrici, e ne varia le dimensioni secondo il livello di sicurezza. Questa struttura è la causa sia dell’efficienza sia dell’attenzione rivolta agli attacchi descritti nella lezione precedente.
 
-Il compito di ML-KEM è l’**incapsulamento** di una chiave. Bob pubblica una chiave; Alice ne ricava un cifrato e un segreto di 32 byte; dal cifrato Bob ricostruisce il medesimo segreto, che i due impiegano poi in un cifrario simmetrico. Un’ulteriore trasformazione protegge da chi inviasse cifrati costruiti ad arte per osservare le reazioni del destinatario.
+Nello standard FIPS 203 la funzione di ML-KEM è l’**incapsulamento** di una chiave. Bob genera una coppia di chiavi e rende pubblica quella di incapsulamento. Alice usa questa chiave per ottenere due valori, un segreto condiviso di 32 byte e un cifrato che invia a Bob. Per ricavare lo stesso segreto dal cifrato, Bob usa la chiave privata di decapsulamento.
+
+La tabella riporta le dimensioni dei due oggetti che possono transitare sul canale pubblico. Il segreto ha la stessa lunghezza per tutti e tre gli insiemi di parametri e rimane presso i due interlocutori.
 
 | Versione | Dimensione del reticolo | Chiave pubblica | Cifrato |
 |---|---|---|---|
@@ -84,7 +86,9 @@ Il compito di ML-KEM è l’**incapsulamento** di una chiave. Bob pubblica una c
 | ML-KEM-768 | 768 | 1184 byte | 1088 byte |
 | ML-KEM-1024 | 1024 | 1568 byte | 1568 byte |
 
-Una chiave pubblica su una curva ellittica di uso comune occupa 32 byte. Il costo della sostituzione risiede quindi nelle dimensioni, mentre i tempi di calcolo sono paragonabili o inferiori. ML-KEM stabilisce una chiave senza accertare l’identità dell’interlocutore, per la quale occorre una firma come ML-DSA, e la segretezza va perciò garantita separatamente dall’autenticità, come si era visto a proposito di BB84.
+Per stimare il volume dei dati scambiati con ML-KEM-768 si deve tener conto di come Alice ottiene la chiave pubblica di Bob. Se la riceve insieme ai dati della sessione, la chiave e il cifrato occupano in tutto 2272 byte. Se ne possiede già una copia autenticata, per l’incapsulamento le basta trasmettere i 1088 byte del cifrato. In entrambi i casi vanno conteggiati a parte gli altri dati del protocollo.
+
+L’autenticazione della chiave pubblica è un requisito distinto. Per stabilire con chi condivide il segreto, Alice deve poter verificare che la chiave di incapsulamento appartenga a Bob. Un certificato digitale firmato da un’autorità di cui Alice si fida può attestare questa corrispondenza.
 
 ## Apprendimento di funzioni lineari in presenza di rumore {#classico}
 

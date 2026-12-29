@@ -1,6 +1,7 @@
 {
   "excludeMatches": {
     "gruppo": ["meccanica/02-onde", "meccanica/03-ottica", "meccanica/10-spin"],
+    "esponenziale": ["algebra/01-complessi"],
     "periodo": [
       "meccanica/01-stato",
       "meccanica/02-onde",
@@ -11,13 +12,14 @@
     "modello-bohr": ["meccanica/08-oscillatore"],
     "profondita": ["meccanica/03-ottica", "meccanica/07-buca"],
     "fenditure": ["meccanica/05-indeterminazione"],
-    "rabi": ["meccanica/07-buca"]
+    "rabi": ["meccanica/07-buca"],
+    "misura": ["fisica/04-corpo-nero"]
   },
   "entries": {
     "macchina-di-turing": ["macchin[ae] di Turing", "macchina universale"],
     "arresto": ["arresto"],
     "church-turing": ["tesi di Church–Turing", "tesi estesa"],
-    "linguaggio": ["linguaggi? formal[ei]", "gerarchia di Chomsky", "linguaggi regolari"],
+    "linguaggio": ["linguagg(?:io|i) formal[ei]", "gerarchia di Chomsky", "linguaggi regolari"],
     "automa": ["autom[ai]", "automi finiti"],
     "nondeterminismo": [
       "non determinis\\w+",
@@ -46,16 +48,22 @@
     ],
     "meccanica-statistica": ["meccanica statistica", "macrostat[oi]", "microstat[oi]", "teoria cinetica"],
     "corpo-nero": ["corpo nero"],
-    "quanto": ["quant[oi] di luce", "quanto", "quanti"],
+    "quanto": [
+      "quant[oi] di luce",
+      "quant[oi] di energia",
+      "un (?:solo |singolo )?quanto",
+      "mezzo quanto",
+      "quanti indipendenti"
+    ],
     "modello-bohr": ["atomo di Bohr", "modello di Bohr", "stati stazionari"],
     "corrispondenza": ["principio di corrispondenza", "limite classico"],
     "complementarita": ["complementarità", "complementari"],
-    "contestualita": ["contestuale", "dal contesto", "contesto"],
+    "contestualita": ["contestualità", "contestual[ei]", "contesto della misura", "contesto di misura"],
     "variabili-nascoste": ["variabili nascoste", "valori prestabiliti", "elemento della realtà"],
     "problema-misura": ["problema della misura"],
     "onda-pilota": ["de Broglie e Bohm", "teoria di Bohm"],
     "molti-mondi": ["Everett", "molti mondi"],
-    "collasso": ["riduzione dello stato", "collasso", "la riduzione"],
+    "collasso": ["riduzione dello stato", "riduzione del pacchetto", "collasso"],
     "numero-complesso": ["numer[oi] compless[oi]"],
     "spazio-vettoriale": ["spaz[io]+ vettorial[ei]"],
     "gram-schmidt": ["Gram e Schmidt", "Pedersen Gram"],
@@ -69,15 +77,27 @@
     "schmidt": ["decomposizione di Schmidt", "rango di Schmidt", "coefficienti di Schmidt"],
     "prodotto-matrici": ["stat[oi] a prodotto di matrici", "rango di Schmidt"],
     "traccia-parziale": ["traccia parziale", "matrice ridotta"],
-    "gruppo": ["grupp[oi]", "teorema di Lagrange", "class[ei] lateral[ei]"],
+    "gruppo": [
+      "grupp[oi] (?:commutativ[oi]|abelian[oi]|unitari[oi]|continui|finit[oi]|ciclic[oi])",
+      "gruppo a un parametro",
+      "gruppo delle stringhe",
+      "gruppo di Clifford",
+      "sottogrupp[oi]",
+      "teorema di Lagrange",
+      "class[ei] lateral[ei]"
+    ],
     "carattere": ["caratteri del gruppo", "i caratteri", "caratteri"],
     "teorema-cinese": ["teorema cinese"],
     "codice-lineare": ["codic[ei] linear[ei]", "matrice di controllo"],
     "hamiltoniana": ["hamiltonian[ae]", "funzione di Hamilton"],
     "liouville": ["Liouville"],
-    "modo": ["mod[io] stazionari[oi]?", "modi", "modi normali"],
+    "modo": [
+      "mod[io] stazionari[oi]?",
+      "mod[io] normal[ei]",
+      "mod[io] (?:del campo|di vibrazione|di oscillazione|della corda|della cavità)"
+    ],
     "velocita-gruppo": ["velocità di gruppo"],
-    "fermat": ["Fermat"],
+    "fermat": ["principio di Fermat"],
     "schroedinger": ["equazione di Schrödinger"],
     "corrente": ["corrente di probabilità"],
     "stato-stazionario": ["stat[oi] stazionari[oi]?", "livell[oi] di energia"],
@@ -103,7 +123,7 @@
     "ioni": ["ioni", "ione"],
     "ket": ["ket", "bra", "vettori? riga"],
     "base": ["bas[ei] ortonormal[ei]", "base computazionale", "cambiamento di base", "base di Hadamard"],
-    "born": ["regola di Born", "Born"],
+    "born": ["regola di Born", "interpretazione di Born"],
     "prodotto-scalare": ["prodott[oi] scalar[ei]"],
     "unitario": [
       "operator[ei] unitario?",
@@ -144,7 +164,11 @@
       "vantaggio dell’algoritmo",
       "natura del vantaggio"
     ],
-    "fourier": ["trasformata discreta", "trasformata di Fourier", "trasformata rapida"],
+    "fourier": [
+      "trasformata discreta di Fourier",
+      "trasformata di Fourier discreta",
+      "trasformata rapida di Fourier"
+    ],
     "qft": ["trasformata di Fourier quantistica", "trasformata quantistica", "QFT"],
     "stima-fase": ["stima della fase"],
     "periodo": ["period[oi]"],
@@ -160,7 +184,7 @@
     "stati-di-bell": ["stat[oi] di Bell", "coppi[ae] di Bell"],
     "superdensa": ["superdensa"],
     "teletrasporto": ["teletrasporto"],
-    "scambio": ["ripetitori quantistici", "scambio dell’entanglement"],
+    "scambio": ["ripetitori quantistici", "scambio dell’entanglement", "scambio di entanglement"],
     "swap-test": ["SWAP test", "test di scambio"],
     "correzione": [
       "correzione degli errori",
@@ -170,10 +194,10 @@
     ],
     "sindrome": ["sindrom[ei]"],
     "stabilizzatore": ["stabilizzator[ei]"],
-    "steane": ["codice di Steane", "Steane"],
+    "steane": ["codice di Steane", "codice a sette qubit di (?:Andrew )?Steane"],
     "superficie": ["codic[ei] di superficie"],
     "soglia": ["nozione di \\*\\*soglia", "qubit logic[oi]"],
-    "gottesman-knill": ["Gottesman e Emanuel Knill", "Emanuel Knill"],
+    "gottesman-knill": ["Gottesman ed? (?:Emanuel )?Knill", "Gottesman–Knill"],
     "pubblica": ["chiav[ei] pubblic[ah]e?"],
     "simmetrica": ["crittografia simmetrica", "cifrari simmetrici", "chiave simmetrica", "AES"],
     "post-quantum": ["post-quantum"],
@@ -258,7 +282,7 @@
     {
       "it": "Certificato di una soluzione",
       "en": "Certificate of a solution",
-      "forms": ["certificat[oi]"]
+      "forms": ["certificat[oi](?! digital[ei])"]
     },
     {
       "it": "Circuito classico",
@@ -553,7 +577,7 @@
     {
       "it": "Parità",
       "en": "Parity",
-      "forms": ["parità"]
+      "forms": ["(?<!\\b[Aa] )[Pp]arità"]
     },
     {
       "it": "Polarizzazione della luce",

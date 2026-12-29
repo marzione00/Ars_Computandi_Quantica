@@ -29,7 +29,7 @@ export function check(text, exercise) {
     return no(it`Le dichiarazioni dei qubit e dei bit devono rimanere quelle del testo di partenza.`);
   for (const rule of exercise.rules) {
     if (rule.after === undefined && !allowed(mine, rule)) return no(rule.message);
-    if (rule.after !== undefined && !completion(mine, right, compile(exercise.start), rule))
+    if (rule.after !== undefined && !completion(mine, right, compile(exercise.start), rule, exercise.compare))
       return no(rule.message);
   }
   if (exercise.compare === 'trasformazione') return transformation(mine, right);
@@ -104,7 +104,7 @@ function sameOperation(a, b) {
   );
 }
 
-function completion(mine, right, start, rule) {
+function completion(mine, right, start, rule, compare) {
   const { after, controls } = rule;
   const fixed = start.ops.filter(op => op.kind !== 'barrier');
   const end = fixed.length - after;
@@ -122,6 +122,13 @@ function completion(mine, right, start, rule) {
   if (!given || !wanted) return false;
   const block = { ...mine, ops: given };
   if (!allowed(block, rule)) return false;
+  if (rule.input !== undefined || rule.compare === 'stato') {
+    if (given.some(op => op.kind !== 'gate' || op.condition)) return false;
+    // The final state of the complete circuit is checked in check() after all rules.
+    if (rule.compare === 'stato') return compare === 'stato';
+    const wire = start.qubits.indexOf(rule.input);
+    return wire >= 0 && sameOnQubit(given, wanted, start.qubits.length, wire, false);
+  }
   // Compare the full transformation, including relative phases across inputs.
   if (rule.target === undefined || rule.complement !== undefined) {
     if (given.some(op => op.condition)) return false;
@@ -145,11 +152,16 @@ function completion(mine, right, start, rule) {
   )
     return false;
 
-  // With the controls fixed, compare the action on |0>, |1> and |+>. The last
-  // probe checks relative phase. A phase common to one control branch is harmless.
-  const n = start.qubits.length;
-  const mask = 1 << (n - 1 - target);
-  for (let i = 0; i < 2 ** n; i++) {
+  return sameOnQubit(given, wanted, start.qubits.length, target, true);
+}
+
+// |0> and |1> check the basis vectors, |+> checks their relative phase.
+// For an encoder the other wires start at zero. For controlled corrections
+// each fixed assignment of the other wires may have its own overall phase.
+function sameOnQubit(given, wanted, n, wire, allAssignments) {
+  const mask = 1 << (n - 1 - wire);
+  const limit = allAssignments ? 2 ** n : 1;
+  for (let i = 0; i < limit; i++) {
     if (i & mask) continue;
     for (const [zero, one] of [
       [1, 0],

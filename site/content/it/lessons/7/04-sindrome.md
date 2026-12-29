@@ -1,27 +1,31 @@
 ---
 titolo: La correzione degli errori
-obiettivo: Individuare e correggere un’inversione senza leggere il dato protetto.
+obiettivo: Ricavare la sindrome di un’inversione dalle parità di tre qubit e calcolare la probabilità di errore del dato codificato.
 simbolo: scudo
 slide: 57
 fonti: R. W. Hamming, Error Detecting and Error Correcting Codes, 1950 | A. Peres, Reversible Logic and Quantum Computers, 1985 | P. W. Shor, Scheme for Reducing Decoherence in Quantum Computer Memory, 1995 | Mermin, §5.2
 ---
-Nei primi anni Novanta la sensibilità degli stati quantistici all’interazione con l’ambiente poneva un problema per l’esecuzione di calcoli prolungati. Le tecniche classiche di ridondanza presuppongono che si possano copiare i dati e confrontarne le copie. Nel caso di uno stato quantistico ignoto la copia è impossibile e una misura diretta può alterare l’informazione da proteggere. Nel 1995 Peter Shor mostrò come correggere anche errori che variano con continuità. Il principio della correzione si può illustrare con un codice più semplice, già considerato da Asher Peres dieci anni prima.
+Per correggere un errore in una memoria classica si può registrare tre volte ciascun bit e, in caso di disaccordo, scegliere il valore che compare almeno due volte. Applicato a un qubit in uno stato ignoto, questo procedimento richiederebbe di copiarlo e di leggere le copie, due operazioni incompatibili con la conservazione di una sovrapposizione arbitraria.
 
-## Il codice a tre qubit {#codice}
+Nel 1995 Peter Shor mostrò come proteggere uno stato quantistico anche da alterazioni che variano con continuità. Per distinguere l’informazione necessaria alla correzione da quella contenuta nel dato conviene esaminare anzitutto il codice a tre qubit, già considerato da Asher Peres nel 1985.
 
-Un codice classico a ripetizione rappresenta 0 con 000 e 1 con 111. La sua versione quantistica applica la stessa regola ai termini di una sovrapposizione:
+## Codifica di una sovrapposizione su tre qubit {#codice}
+
+Si preparino due qubit nello stato zero e si usi il qubit da proteggere come controllo di due CNOT, assegnando a ciascuna un diverso bersaglio fra i due qubit appena preparati. Sui vettori della base di calcolo il circuito realizza la codifica classica a ripetizione, che associa 000 a zero e 111 a uno. Per linearità, su una sovrapposizione si ha
 
 $$\alpha\ket{0} + \beta\ket{1} \mapsto \alpha\ket{000} + \beta\ket{111}.$$
 
-Lo stato così ottenuto è diverso da tre copie dell’originale, che sarebbero un prodotto con otto termini. Le ampiezze vengono distribuite su uno stato entangled, e la trasformazione, realizzata da due porte CNOT, è compatibile con il teorema di impossibilità della copia.
+Le due ampiezze iniziali sono ora associate alle stringhe 000 e 111. Se entrambe sono diverse da zero, lo stato della (1) è entangled, mentre il prodotto di tre copie dello stato di partenza avrebbe otto termini non nulli. La codifica è dunque compatibile con il teorema di non clonazione della lezione 7.1.
 
-## La sindrome {#sindrome}
+## Misura della sindrome mediante due controlli di parità {#sindrome}
 
-Per individuare un errore è sufficiente confrontare i qubit fra loro. Le due **parità**
+La lettura diretta di uno qualsiasi dei tre qubit permetterebbe di distinguere i due termini della (1) e distruggerebbe la loro coerenza. Per individuare una singola inversione è sufficiente stabilire se le cifre adiacenti coincidano. Numerando le cifre da destra a partire da zero, si considerino le due **parità**
 
 $$s_{21} = x_2 \oplus x_1, \quad s_{10} = x_1 \oplus x_0$$
 
-valgono 0 sia in 000 sia in 111: misurandole si ottiene lo stesso esito nei due termini, e la sovrapposizione rimane intatta. Se un qubit viene invertito, le parità che lo contengono cambiano allo stesso modo in entrambi i termini, e la coppia dei loro valori, detta **sindrome**, lo identifica.
+che valgono entrambe zero sia per 000 sia per 111. Se si inverte la cifra centrale, le stringhe diventano 010 e 101. In entrambe ogni cifra esterna differisce da quella centrale, per cui la misura delle due parità dà 11 senza distinguere i termini della sovrapposizione.
+
+La coppia ordinata dei risultati è detta **sindrome**. Nell’ipotesi che si sia verificata al più un’inversione, a ciascun valore della sindrome corrisponde una sola delle situazioni elencate nella tabella.
 
 | Errore | Sindrome $s_{21}\,s_{10}$ | Correzione |
 |---|---|---|
@@ -31,89 +35,91 @@ valgono 0 sia in 000 sia in 111: misurandole si ottiene lo stesso esito nei due 
 | X su `q[2]` | 10 | X su `q[2]` |
 
 ```figura nome=sindrome
-Le coppie di parità associate ai singoli errori permettono di riconoscere l’ambiguità che si presenta in caso di errore doppio.
+Da sinistra a destra i dischi rappresentano i qubit 2, 1 e 0. I due riquadri mostrano le parità delle coppie adiacenti nello stesso ordine della tabella. Nell’ultimo caso le inversioni di 0 e 1 danno la sindrome 10, identica a quella di una sola inversione sul qubit 2.
 ```
 
-La misura individua dunque l’errore senza fornire alcuna informazione sul dato. Nel programma seguente lo stato $(3\ket{0} + 4i\ket{1})/5$ viene codificato, il qubit centrale invertito, e le parità sono scritte su due qubit ausiliari prima di essere lette.
+Nel programma il qubit `q[2]` viene preparato nello stato $(3\ket{0} + 4i\ket{1})/5$. Dopo la codifica, una porta X su `q[1]` inverte la cifra centrale. Le quattro CNOT successive calcolano le parità su due qubit ausiliari, che si possono misurare senza distinguere i due termini della sovrapposizione.
 
 ```esempio vista=amplitudes
-// Protegge uno stato con il codice a tre qubit e corregge un’inversione del qubit centrale.
+// Il circuito corregge un’inversione di q[1] conservando la fase relativa del dato.
 
-// Il registro contiene i tre qubit su cui viene distribuito il dato.
+// Il registro q comprende il qubit da proteggere e i due qubit destinati alla codifica.
 qubit[3] q;
-// I due ausiliari ricevono le parità.
+// I due qubit di a ricevono le parità delle cifre adiacenti.
 qubit[2] a;
-// Due bit conservano la sindrome.
+// Il registro c conserva la sindrome nell’ordine c[1], c[0].
 bit[2] c;
-// Assegna al dato le ampiezze 3/5 e 4/5.
+// La rotazione assegna alle ampiezze di q[2] i valori 3/5 e 4/5.
 ry(2 * arccos(0.6)) q[2];
-// Moltiplica per i la seconda ampiezza.
+// La porta S moltiplica per i la seconda ampiezza.
 s q[2];
-// Comincia la codifica, estendendo il valore al secondo qubit.
+// La prima CNOT associa i valori di q[1] a quelli di q[2].
 cx q[2], q[1];
-// Completa la codifica, estendendo il valore al terzo qubit.
+// La seconda CNOT completa la sovrapposizione di 000 e 111.
 cx q[2], q[0];
-// La codifica è conclusa.
+// La prima barriera delimita la codifica.
 barrier q;
-// L’errore inverte il qubit centrale; si può modificare questa istruzione per provarne altri.
+// La porta X trasforma 000 in 010 e 111 in 101.
 x q[1];
-// Comincia la ricerca dell’errore.
+// Dopo la seconda barriera si calcola la sindrome.
 barrier q;
-// Somma il valore di q[2] alla prima parità.
+// La prima CNOT somma il valore di q[2] ad a[1] modulo due.
 cx q[2], a[1];
-// Completa la prima parità con il valore di q[1].
+// Il contributo di q[1] completa la parità della coppia di sinistra.
 cx q[1], a[1];
-// Somma il valore di q[1] alla seconda parità.
+// La seconda parità si calcola in a[0] a partire da q[1].
 cx q[1], a[0];
-// Completa la seconda parità con il valore di q[0].
+// Il contributo di q[0] completa la parità della coppia di destra.
 cx q[0], a[0];
-// Legge la sindrome, e lascia intatte le ampiezze del dato.
+// La misura dei due ausiliari dà 11 per entrambi i termini.
 c = measure a;
-// La sindrome 01 indica un’inversione di q[0].
+// Se la sindrome è 01, la correzione agisce sul qubit di destra.
 if (c == 1) x q[0];
-// La sindrome 11 indica un’inversione di q[1].
+// Nel caso simulato la sindrome 11 richiede una X sul qubit centrale.
 if (c == 3) x q[1];
-// La sindrome 10 indica un’inversione di q[2].
+// Se la sindrome è 10, la correzione agisce sul qubit di sinistra.
 if (c == 2) x q[2];
 ```
 ```uscita
 11 1
 ```
 
-Nella scheda **Ampiezze** i due dischi si spostano da una coppia di etichette all’altra e conservano la propria dimensione, 3/5 e 4/5, per tutta la durata della correzione.
+Nella scheda **Ampiezze** le prime tre cifre di ogni etichetta si riferiscono al registro `q` e le ultime due agli ausiliari. Prima della misura i due termini sono 01011 e 10111. La correzione cambia le etichette in 00011 e 11111, conservando i moduli 3/5 e 4/5 e lo sfasamento di un quarto di giro fra le due frecce. Gli ausiliari conservano la sindrome anche quando il dato è già stato corretto.
 
-## La discretizzazione degli errori {#continuo}
+## Sindromi di una rotazione attorno all’asse x {#continuo}
 
-Un errore reale è raramente un’inversione completa: più spesso il qubit subisce una piccola rotazione, $\cos(\epsilon/2)\,I - i \sin(\epsilon/2)\,X$. Lo stato è allora una sovrapposizione di quello corretto e di quello con un’inversione, che hanno sindromi diverse, e la misura della sindrome seleziona uno dei due. Con probabilità $\cos^2(\epsilon/2)$ l’errore scompare, con probabilità $\sin^2(\epsilon/2)$ diventa un’inversione completa, che il codice corregge. La misura, il cui disturbo sembrava rendere impossibile la correzione, permette dunque di ricondurre un insieme continuo di errori a un insieme finito.
+Si sostituisca all’inversione del qubit centrale una rotazione attorno all’asse x, descritta dall’operatore $\cos(\epsilon/2)\,I - i \sin(\epsilon/2)\,X$. Per linearità, lo stato risultante è una sovrapposizione di due componenti, l’una nel sottospazio del codice e l’altra in quello che si ottiene invertendo il qubit centrale.
+
+Poiché alle due componenti corrispondono sindromi diverse, la misura dà 00 con probabilità $\cos^2(\epsilon/2)$ e 11 con probabilità $\sin^2(\epsilon/2)$. Nel primo caso il dato è già nello stato codificato, nel secondo una X sul qubit centrale lo ripristina a meno di una fase globale. L’angolo può variare con continuità, mentre per scegliere la correzione bastano i due possibili esiti della misura.
 
 ```esempio vista=amplitudes
-// Mostra che la misura della sindrome trasforma una piccola rotazione in un errore completo oppure la elimina.
+// Il circuito misura la sindrome dopo una rotazione di 36° del qubit centrale.
 
-// Il registro contiene i tre qubit su cui viene distribuito il dato.
+// Il dato viene codificato sui tre qubit di q.
 qubit[3] q;
-// I due ausiliari ricevono le parità.
+// Gli ausiliari di a registrano le due parità.
 qubit[2] a;
-// Due bit conservano la sindrome.
+// I due bit di c conservano gli esiti delle misure sugli ausiliari.
 bit[2] c;
-// Prepara il dato nello stato più.
+// La porta H prepara lo stato più su q[2].
 h q[2];
-// Comincia la codifica.
+// La prima CNOT lega q[1] a q[2].
 cx q[2], q[1];
-// Completa la codifica.
+// La seconda CNOT completa la codifica dello stato più.
 cx q[2], q[0];
-// L’errore ruota il qubit centrale di 36 gradi.
+// La rotazione attorno all’asse x ha angolo pari a 36°.
 rx(pi/5) q[1];
-// Somma il valore di q[2] alla prima parità.
+// Il calcolo della prima parità comincia dal qubit di sinistra.
 cx q[2], a[1];
-// Completa la prima parità con il valore di q[1].
+// Il qubit a[1] riceve la parità di q[2] e q[1].
 cx q[1], a[1];
-// Somma il valore di q[1] alla seconda parità.
+// Il calcolo della seconda parità comincia dal qubit centrale.
 cx q[1], a[0];
-// Completa la seconda parità con il valore di q[0].
+// Il qubit a[0] riceve la parità di q[1] e q[0].
 cx q[0], a[0];
-// Legge la sindrome: l’errore scompare con probabilità 0,905, altrimenti diventa un’inversione.
+// La misura dà 00 con probabilità circa 0,905 e 11 con probabilità circa 0,095.
 c = measure a;
-// Corregge l’inversione, se si è verificata.
+// La correzione è necessaria soltanto per la sindrome 11.
 if (c == 3) x q[1];
 ```
 ```uscita
@@ -121,37 +127,41 @@ if (c == 3) x q[1];
 11 0.095492
 ```
 
-## I limiti del codice {#limiti}
+## Errori multipli e cambiamenti di fase non rilevati {#limiti}
 
-Se ciascun qubit si inverte con probabilità $p$, il dato risulta alterato quando gli errori sono almeno due. La probabilità è
+Si supponga che ciascun qubit si inverta indipendentemente dagli altri con la stessa probabilità $p$ e che la codifica e il recupero siano ideali. Se si invertono due qubit, la correzione inverte il terzo, come nell’ultimo caso della figura. Se si invertono tutti e tre, la sindrome è 00 e il circuito non interviene. La probabilità di un’inversione logica è quindi
 
 $$3p^2(1-p) + p^3,$$
 
-la stessa del codice classico a ripetizione, inferiore a $p$ quando $p < 1/2$. Il codice è però inefficace contro i cambi di segno: un errore Z su un qubit qualsiasi trasforma $\alpha\ket{000} + \beta\ket{111}$ in $\alpha\ket{000} - \beta\ket{111}$, senza modificare le parità. Applicando a ogni qubit una porta H si ottiene un codice con proprietà opposte, che corregge i cambi di segno e ignora le inversioni; la combinazione dei due è il codice di Shor, descritto nella prossima lezione. L’esperimento permette di provare i diversi casi.
+dove il primo termine comprende le tre coppie possibili e il secondo corrisponde all’inversione di tutti i qubit. Per probabilità positive il risultato è inferiore a $p$ quando $p < 1/2$, come nel codice classico a ripetizione.
+
+Un solo errore Z su un qubit qualsiasi trasforma $\alpha\ket{000} + \beta\ket{111}$ in $\alpha\ket{000} - \beta\ket{111}$ senza modificare le parità. Si può proteggere il dato da questo tipo di errore cambiando base con una porta H su ciascun qubit, come nel secondo esempio della raccolta. La lezione 7.5 mostra come il codice di Shor combini le due forme di protezione.
 
 ```esperimento nome=codici
 ```
 
-## Controlli di parità nei codici di Hamming {#classico}
+## Sindrome di Hamming e soglia di errore nel calcolo {#classico}
 
-L’idea di localizzare un errore mediante controlli di parità è di Richard Hamming, che la introdusse nel 1950, spinto dagli arresti del calcolatore a relè dei Bell Laboratories. Nei suoi codici la sindrome è il numero d’ordine del bit errato, scritto in base due. La lettura della sindrome in luogo del dato, che nel caso classico è soltanto conveniente, nel caso quantistico è necessaria, perché la lettura del dato lo distruggerebbe.
+Nei codici descritti da Richard Hamming nel 1950 si possono numerare le posizioni in modo che la sindrome di un errore singolo coincida con il numero della posizione scritto in base due. A tale scopo il primo controllo comprende le posizioni che hanno uno nella prima cifra binaria, il secondo quelle che hanno uno nella seconda cifra e così via. Nel codice quantistico la scelta di controlli comuni alle due parole della (1) permette inoltre di conservare la sovrapposizione durante la misura.
 
-Anche la nozione di **soglia** è comune alle due teorie: von Neumann aveva mostrato che componenti sufficientemente affidabili permettono calcoli affidabili di lunghezza arbitraria, e fra il 1996 e il 1998 più autori dimostrarono il risultato corrispondente per il calcolo quantistico, tenendo conto degli errori che si verificano durante la correzione stessa. Se la probabilità di errore di ogni operazione è inferiore a un valore critico, ampliando il codice si può ridurre quanto si vuole quella del calcolo complessivo.
+Il calcolo della probabilità nella (3) presuppone che le operazioni di recupero siano esenti da errori. Se anche queste operazioni possono guastarsi, occorre considerare come un guasto si propaghi nel circuito. Come nel problema classico studiato da John von Neumann, si cerca una **soglia** al di sotto della quale sia possibile rendere affidabile un calcolo arbitrariamente lungo.
 
-## Esercizio: Codifica di un qubit nel codice a tre qubit {#codifica}
+I teoremi di soglia per il calcolo quantistico, dimostrati a partire dalla seconda metà degli anni Novanta, richiedono ipotesi precise sul rumore e sulle correlazioni fra guasti. Se tali ipotesi valgono e il tasso di errore è inferiore alla soglia, si può ridurre la probabilità di fallimento di un calcolo assegnato aumentando le risorse destinate alla protezione.
 
-Si scrivano le porte che trasformano $\alpha\ket{000} + \beta\ket{100}$ in $\alpha\ket{000} + \beta\ket{111}$.
+## Esercizio: Codifica di uno stato arbitrario mediante due CNOT {#codifica}
+
+Si completi la preparazione con un circuito che trasformi $\alpha\ket{000} + \beta\ket{100}$ in $\alpha\ket{000} + \beta\ket{111}$ per ogni scelta delle ampiezze iniziali. Si mantenga la rotazione già presente nel programma e si usino gli altri due qubit, inizialmente a zero, per codificare il dato.
 
 ```inizio
 qubit[3] q;
 ry(1.1) q[2];
-// La codifica.
+// Si inseriscano le porte che realizzano la codifica.
 
 ```
 ```soluzione confronta=stato
 qubit[3] q;
 ry(1.1) q[2];
-// Il valore di q[2] comanda l’inversione degli altri due qubit.
+// Il qubit q[2] controlla le due CNOT con bersagli distinti.
 cx q[2], q[1];
 cx q[2], q[0];
 ```
@@ -161,6 +171,9 @@ ry(1.1) q[2];
 ry(1.1) q[1];
 ry(1.1) q[0];
 ```
+```regola dopo=1 ingresso="q[2]"
+Si conservi la rotazione iniziale. Il circuito deve codificare qualunque stato di q[2] con q[1] e q[0] inizialmente a zero.
+```
 ```suggerimento
-Tre qubit preparati indipendentemente avrebbero otto termini; lo stato richiesto ne ha due.
+Si consideri separatamente l’azione delle porte su 000 e 100. Il primo vettore deve restare invariato e il secondo deve diventare 111, senza introdurre uno sfasamento fra i due.
 ```

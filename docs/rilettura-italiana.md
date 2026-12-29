@@ -38,11 +38,11 @@ Le sigle O, A e M indicano rispettivamente le sezioni [Origini](../site/content/
 | 18 | 4.1–4.3 ed esempi del modulo 4 | Enunciazione delle ipotesi, denominazione delle risorse e rinvii ai fondamenti | Parziale |
 | 19 | 5.1–5.4 ed esempi del modulo 5 | Sintassi dei periodi che includono formule, antecedenti e rinvii fra sezioni | Parziale |
 | 20 | 6.1–6.3 ed esempi del modulo 6 | Lessico geometrico e corrispondenza fra testo e figure | Completata |
-| 21 | 7.1–7.5 ed esempi del modulo 7 | Soggetto delle operazioni, successione temporale e terminologia | Da fare |
-| 22 | 8.1–8.4 ed esempi del modulo 8 | Uniformità linguistica, qualificazioni delle affermazioni e richiamo alla tesi di Church–Turing | Da fare |
-| 23 | Voci 1–49, da Macchina di Turing a Codice lineare | Autonomia delle definizioni e rapporto con le prime occorrenze nelle lezioni | Da fare |
-| 24 | Voci 50–101, da Hamiltoniana ad Algoritmo di Deutsch–Jozsa | Coerenza fra lessico fisico e matematico, didascalie e simboli | Da fare |
-| 25 | Voci 102–141, da Oracolo e interrogazioni a ML-KEM | Terminologia, rinvii incrociati e leggibilità delle voci isolate | Da fare |
+| 21 | 7.1–7.5 ed esempi del modulo 7 | Soggetto delle operazioni, successione temporale e terminologia | Parziale |
+| 22 | 8.1–8.4 ed esempi del modulo 8 | Uniformità linguistica, qualificazioni delle affermazioni e richiamo alla tesi di Church–Turing | Parziale |
+| 23 | Voci 1–49, da Macchina di Turing a Codice lineare | Autonomia delle definizioni e rapporto con le prime occorrenze nelle lezioni | Completata |
+| 24 | Voci 50–101, da Hamiltoniana ad Algoritmo di Deutsch–Jozsa | Coerenza fra lessico fisico e matematico, didascalie e simboli | Completata |
+| 25 | Voci 102–141, da Oracolo e interrogazioni a ML-KEM | Terminologia, rinvii incrociati e leggibilità delle voci isolate | Parziale |
 | 26 | Guida, pagina iniziale, laboratorio, glossario, bibliografia e crediti | Presentazioni, indice, metadati, testi alternativi e 77 note bibliografiche | Da fare |
 | 27 | Figure nelle cartelle `foundations`, `transition`, `algebra` e `concepts` | Lettura consecutiva dei fotogrammi e confronto con le didascalie | Da fare |
 | 28 | Tutte le altre cartelle di `site/assets/figures`, compresa `mechanics` | Variazioni fra fotogrammi, descrizioni accessibili, legende e unità | Da fare |
@@ -341,4 +341,84 @@ In Chromium si sono seguiti 44 rinvii per lingua. A 320, 360, 390 e 1366 pixel d
 
 Alle stesse due larghezze si sono eseguiti i sei programmi italiani e sei varianti. Per la formula di 6.3 la probabilità complessiva di successo passa da 27/32 a 15/32 se si omette il ripristino dell’ausiliario. Un calcolo separato ha confermato il valore di 3/128 dopo due iterazioni complete e il successo certo nell’esempio di amplificazione esatta. Sono state superate anche le prove senza rete.
 
-La tappa 21 comprende le lezioni 7.1–7.5 e gli [esempi del modulo 7](../site/content/it/examples/7.md). Si comincia da [La distribuzione quantistica delle chiavi](../site/content/it/lessons/7/01-bb84.md).
+### Tappa 21 · Comunicazione quantistica e correzione degli errori
+
+La rilettura comprende le lezioni 7.2–7.5 e i tre [esempi del modulo 7](../site/content/it/examples/7.md). In [7.1](../site/content/it/lessons/7/01-bb84.md) si sono rivisti l’introduzione, la dimostrazione del teorema di non clonazione, la trasmissione ideale e l’esercizio. Restano fuori dalla revisione la figura sui fotoni con la sua didascalia e la sezione sull’intercettazione, compresi l’esperimento e il secondo programma. La tappa rimane parziale.
+
+Si sono modificati 28 titoli, le didascalie di quattro figure, i commenti di dieci programmi e i testi dei cinque esercizi. L’ordine delle operazioni determina quali informazioni siano disponibili a ciascun partecipante nel momento in cui esegue una misura o sceglie una correzione.
+
+- Nella [codifica superdensa](../site/content/it/lessons/7/02-superdensa.md) la parità e il segno relativo identificano lo stato di Bell. Il calcolo della capacità per una coppia con entanglement parziale si riferisce alla media su molte trasmissioni. La lezione distingue i quattro messaggi del protocollo ideale dai tre che si riuscì a distinguere nell’esperimento del 1996.
+- Nel [teletrasporto](../site/content/it/lessons/7/03-teletrasporto.md) Bob completa il trasferimento quando applica le correzioni determinate dai due bit di Alice. La rotazione successiva permette di verificare nel simulatore uno stato di cui si conosce la preparazione. Si sono provati tutti e quattro gli esiti di Alice anche con un’ampiezza iniziale complessa.
+- In [7.4](../site/content/it/lessons/7/04-sindrome.md) le etichette della scheda Ampiezze consentono di seguire separatamente i tre qubit del dato e i due della sindrome. L’ultimo esempio ripete le due misure con un solo ausiliario. Omettendo il ripristino fra i controlli si legge 11 anziché 10.
+- In [7.5](../site/content/it/lessons/7/05-codici.md) il conteggio delle sindromi esplicita l’ipotesi di ortogonalità degli spazi di errore. Nel codice di Shor tre errori di fase in posizioni diverse di uno stesso blocco ammettono la medesima correzione. Per il codice di superficie a distanza sette si distinguono i 97 qubit della griglia dai quattro aggiunti nell’esperimento per riportare i sistemi nel sottospazio di calcolo.
+
+Il correttore controlla che nell’esercizio di 7.1 si usi una porta H per parte. In 7.4 verifica la codifica per un ingresso arbitrario con i due ausiliari a zero. In 7.5 ammette operazioni equivalenti sullo zero logico già preparato. Le [istruzioni per gli autori](scrivere-le-lezioni.md) descrivono i due nuovi criteri. I vincoli e le precisazioni tecniche sono stati riportati nell’edizione inglese, la cui revisione stilistica resta separata.
+
+Il confronto con la versione 1.9.12 conferma che il testo conserva le 77 espressioni in linea, le 12 formule isolate, i 31 identificatori di sezione, le fonti, le tabelle, le istruzioni eseguibili e i risultati attesi. Sono state superate 137 prove automatiche e le verifiche di integrità.
+
+In Chromium si sono seguiti 84 rinvii per lingua. Si sono esaminati in entrambe le lingue i 19 fotogrammi delle quattro figure riviste, gli esempi, i suggerimenti e le soluzioni a 320, 360, 390 e 1366 pixel di larghezza. A 360 e 1366 pixel si sono verificate le soluzioni e le varianti dei cinque esercizi e si sono eseguiti i dieci programmi italiani rivisti e cinque varianti. Sono state superate anche le prove senza rete.
+
+### Tappa 22 · Calcolabilità, costo della simulazione e confronto sperimentale
+
+Si sono rivisti nove titoli di sezione, due obiettivi, due didascalie, tre tabelle e i commenti del programma e dell’esercizio di 8.4. La tappa rimane parziale. In 8.1 la prima sezione e l’esercizio conservano il testo precedente, come l’intera lezione 8.2 e la raccolta di esempi. In 8.3 la revisione riguarda i due passi che accompagnano la tabella di ML-KEM. In 8.4 la riga della tabella relativa a Shor è rimasta invariata.
+
+- Nella [lezione 8.1](../site/content/it/lessons/8/01-minaccia.md#prima) il periodo di riservatezza dell’ultimo documento trasmesso con il sistema precedente decorre dalla fine della migrazione. La didascalia permette di leggere sulla figura l’anno di differenza fra i due intervalli del secondo caso. Per gli standard del NIST si distinguono la selezione degli algoritmi e la pubblicazione delle specifiche. Si riportano le scadenze di migrazione del rapporto IR 8547 precisando che il comunicato del 3 dicembre 2026 ne annuncia la revisione senza fissare nuove date.
+- Nel [commento alla tabella di 8.3](../site/content/it/lessons/8/03-equazioni.md#mlkem) si calcola il volume dei dati trasmessi con ML-KEM-768 a seconda che la chiave pubblica accompagni lo scambio o sia già disponibile in forma autenticata. Il calcolo distingue la dimensione del cifrato da quella del segreto condiviso.
+- La [lezione 8.4](../site/content/it/lessons/8/04-conclusione.md) riprende la nozione di procedimento effettivo di 0.1 e l’intervallo fra le soglie di accettazione di 4.1. Si esplicita l’ipotesi di realizzabilità fisica che permette di dedurre dall’enunciato della tesi estesa una conseguenza per BPP e BQP. Nell’esperimento del 2019 si distingue il tempo misurato su Sycamore dalla stima relativa ai metodi classici considerati allora.
+
+Nell’indice analitico la voce «Certificato di una soluzione» rinviava anche ai certificati digitali di 8.1 e 8.3, mentre la locuzione «a parità di» generava un rinvio improprio alla parità dei bit. Due prove controllano in entrambe le lingue che gli indici escludano queste occorrenze e conservino i rinvii pertinenti di 0.4 e 7.4.
+
+Il controllo dell’esempio di 8.4 ha confrontato le sedici probabilità del simulatore con quelle ricavate sommando i contributi di fase. Gli esiti 0000 e 1000 hanno la stessa probabilità, circa il 15,36% ciascuno. Omettendo lo strato finale di porte H si ottiene il 6,25% per ciascun esito.
+
+Per l’esercizio finale si sono enumerate le 27 648 sequenze di una H e tre CNOT su quattro qubit, distinguendo l’ordine delle istruzioni anche per porte su coppie disgiunte. Fra le sequenze che preparano lo stato richiesto, il correttore ha accettato tutte le 48 di profondità tre ed escluso le 96 di profondità quattro. Nessuna sequenza di profondità inferiore a tre prepara lo stato GHZ.
+
+Nelle tre lezioni modificate il confronto con la tappa 21 conferma che le 44 espressioni in linea, le cinque formule isolate, i 17 identificatori di sezione, le fonti, le istruzioni eseguibili e i risultati attesi coincidono in ciascuna lingua con quelli della versione precedente. L’edizione inglese recepisce le precisazioni sui passaggi rivisti.
+
+Sono state superate 139 prove automatiche, le verifiche di integrità e le prove senza rete. In Chromium si sono seguiti per ciascuna lingua 55 rinvii alle parti riviste del modulo 8 e tre rinvii alle lezioni 0.4 e 7.4. A 320, 360, 390 e 1366 pixel di larghezza si sono controllati gli undici fotogrammi delle due figure, la lettura delle tabelle e l’apertura del suggerimento e della soluzione. A 360 e 1366 pixel si sono eseguiti il programma di campionamento e la variante senza le ultime quattro H, verificando anche le variazioni dei conteggi su cento ripetizioni e il giudizio del correttore sui circuiti proposti per l’esercizio.
+
+### Tappa 23 · Le prime 49 voci del glossario
+
+Si sono rilette le definizioni e le didascalie da [Macchina di Turing](../site/content/it/glossario.md#macchina-di-turing) a [Codice lineare](../site/content/it/glossario.md#codice-lineare), confrontandole con le lezioni che introducono i termini. Ogni definizione precisa il modello o le ipotesi che servono a interpretare l’enunciato. Le didascalie accompagnano la lettura del fotogramma iniziale o indicano il passaggio in cui si osserva il risultato descritto.
+
+- La voce sulla tesi di Church–Turing distingue il procedimento effettivo della lezione 0.1 dalla simulazione in tempo polinomiale discussa in 4.1 e 8.4. Nelle voci su P, NP e BPP si specificano il ruolo del certificato e la probabilità di errore a ingresso fissato. Per la maggioranza su 41 prove indipendenti si è ricalcolata la probabilità di almeno 21 errori, pari a circa l’1,4% quando la singola prova ha probabilità di errore 1/3.
+- Nella voce sul principio di Landauer si esplicita l’ipotesi di equiprobabilità dei due valori iniziali. Nel circuito del calcolo reversibile entrambi i controlli partono da zero, per cui il bersaglio rimane invariato. La didascalia propone di preparare i controlli a uno per osservare la successione 110, 111, 110. Una prova automatica verifica il programma originale e la variante in entrambe le lingue.
+- Nelle voci di fisica si distingue l’energia cinetica massima degli elettroni emessi dall’energia del fotone incidente. Per la misura si confrontano le ipotesi di completezza, linearità e unicità dell’esito con le formulazioni di de Broglie e Bohm, di Everett e delle teorie del collasso spontaneo.
+- La voce sul determinante distingue il rapporto fra i volumi dal segno che determina l’orientamento. La didascalia di Gram e Schmidt separa la sottrazione della proiezione dalla normalizzazione del residuo. Nella decomposizione di Schmidt si passa dalla rotazione di 15,9° visibile all’apertura a quella di 31,7° che annulla le ampiezze fuori diagonale. Nella voce sul prodotto di matrici si sono contati 168 elementi per i sette ranghi della catena di otto qubit.
+
+L’indice analitico distingueva solo in parte gli usi tecnici di «quanto», «contesto», «riduzione», «esponenziale» e «gruppo». Si sono corretti, fra gli altri, il rinvio dalla contestualità quantistica ai linguaggi liberi dal contesto e quello dalla riduzione dello stato alla riduzione fra problemi di decisione. Una nuova prova controlla per ciascuna voce un riferimento pertinente e uno da escludere.
+
+L’edizione inglese è stata allineata nelle stesse 49 voci. Per ciascuna lingua il confronto con la tappa 22 ha confermato l’identità dei titoli, degli identificatori, delle 70 espressioni matematiche, dei 96 rinvii alle lezioni, dei 125 collegamenti ad altre voci e delle istruzioni eseguibili. Dalla voce 50 in poi i due testi sorgente sono rimasti invariati.
+
+In Chromium si sono controllate le 49 voci italiane e le corrispondenti inglesi a 320, 360, 390 e 1366 pixel di larghezza. Si sono confrontati i collegamenti con le rispettive destinazioni e verificati i 185 fotogrammi delle 48 figure per lingua. A 360 e 1366 pixel si sono provate anche la ricerca e l’apertura del circuito nel laboratorio. Per ciascuna lingua si sono seguiti sei rinvii dell’indice alle lezioni. Sono state superate 141 prove automatiche e le verifiche di integrità e di consultazione senza rete.
+
+### Tappa 24 · Dall’hamiltoniana all’algoritmo di Deutsch–Jozsa
+
+Si sono rilette le 52 voci da [Hamiltoniana](../site/content/it/glossario.md#hamiltoniana) ad [Algoritmo di Deutsch–Jozsa](../site/content/it/glossario.md#deutsch-jozsa), comprese le didascalie delle 41 figure e degli undici circuiti e i commenti ai programmi. Le definizioni precisano le ipotesi delle formule e le condizioni in cui si osservano i fenomeni descritti.
+
+- Nel principio di Fermat si confrontano i 9,729 nanosecondi del tragitto rettilineo con i 9,674 del percorso di tempo minimo. Nella voce sulla corrente di probabilità si esplicita la convenzione di segno che consente di calcolare la variazione della probabilità in un intervallo.
+- Nella figura sull’effetto Zenone il 25% è la probabilità di ottenere zero sia a metà sia al termine dell’impulso. Le voci sulla misura e sulle osservabili descrivono la proiezione sull’autospazio associato all’esito anche quando la sua dimensione è maggiore di uno.
+- Per l’entanglement si distingue il criterio di fattorizzazione di uno stato puro da quello di separabilità di uno stato misto. Nella figura sull’entropia di von Neumann si ricavano dal vettore di Bloch di lunghezza 0,6 gli autovalori 0,8 e 0,2, cui corrisponde un’entropia di circa 0,72 bit.
+- Nel programma sulla sovrapposizione il bit registrato contiene la misura intermedia. Con due letture finali aggiuntive si verifica su quale qubit le due porte H ripristinino lo stato iniziale. Per la CNOT fra quattro H si prepara anche l’ingresso 01, che dà 11 e permette di riconoscere lo scambio dei ruoli di controllo e bersaglio. Una prova automatica verifica entrambe le varianti nelle due lingue.
+
+Nell’indice analitico si sono distinti il principio di Fermat dal teorema aritmetico e la regola di Born dal contributo di Born alla meccanica delle matrici. Si sono corretti anche i rinvii dai modi normali all’espressione «i modi in cui» e dalla misura quantistica alle misure dello spettro del corpo nero.
+
+L’edizione inglese è stata allineata nelle stesse voci. Il confronto con la tappa 23 ha confermato per ciascuna lingua l’identità dei titoli, degli identificatori, delle 77 espressioni matematiche, dei 132 rinvii espliciti alle lezioni, dei 139 collegamenti fra voci e delle istruzioni eseguibili. Le voci 1–49 e 102–141 dei due testi sorgente sono rimaste invariate.
+
+In Chromium si sono controllate le 52 voci di ciascuna lingua a 320, 360, 390 e 1366 pixel di larghezza, i 155 fotogrammi delle figure e sei destinazioni dell’indice analitico. A 360 e 1366 pixel si sono provate anche la ricerca e l’apertura degli undici programmi nel laboratorio. Per ciascun programma si è confrontata la distribuzione degli esiti con quella prevista. Sono state superate 142 prove automatiche e le verifiche di integrità e di consultazione senza rete.
+
+### Tappa 25 · Complessità, comunicazione e correzione degli errori
+
+Nell’ultima parte del [glossario](../site/content/it/glossario.md#oracolo) si sono riviste 32 definizioni con le didascalie di 24 figure e otto circuiti e i commenti ai programmi. La tappa rimane parziale. Le voci 112–115, 135 e 138–140 conservano la formulazione precedente, come i passi corrispondenti delle tappe 19 e 22. Le voci sulla crittografia a chiave pubblica, su BB84 e su ML-KEM descrivono le operazioni dei due interlocutori e il ruolo dell’autenticazione. La voce sul reticolo riguarda la definizione geometrica e l’area del parallelogramma fondamentale.
+
+- Nel problema di Simon un’equazione indipendente dalle precedenti dimezza il numero delle soluzioni se nel conteggio si comprende la stringa nulla. La figura mostra le sole stringhe ammissibili, che alla lettura 010 passano da sette a tre. Per la trasformata di Fourier quantistica si distingue il vettore delle ampiezze dall’unico indice che si ottiene misurando il registro.
+- La didascalia del diffusore distingue l’ampiezza della soluzione, circa 0,884, dalla probabilità di osservarla, pari al 78,1%. Nella voce sull’ottimalità della ricerca si precisano la probabilità di successo richiesta e il modello di accesso ai dati.
+- Nello scambio di entanglement i quattro esiti della misura sui qubit interni sono equiprobabili. Per controllare le correzioni sui qubit esterni, una nuova prova applica alla coppia finale l’inverso del circuito che prepara lo stato di Bell. In tutti e quattro i casi si legge 00.
+- Per la sindrome si esplicita l’ipotesi di una sola inversione nel codice a tre qubit. Nella voce sulla soglia si distingue il fattore di riduzione dell’errore logico usato nella figura da quello stimato nell’esperimento descritto in 7.5.
+
+L’indice della trasformata discreta di Fourier rinvia anche al calcolo del profilo della corda in M.2. Si sono distinti il codice di Steane dal contributo di Andrew Steane alla discussione dell’interpretazione di Everett e il teorema di Gottesman e Knill dai lavori di Knill con Laflamme ed Eastin.
+
+Le stesse 32 voci sono state riviste in inglese. In ciascuna lingua il confronto con la tappa 24 ha confermato l’identità dei titoli, degli identificatori, delle 42 espressioni matematiche, dei 73 rinvii espliciti alle lezioni, degli 89 collegamenti fra voci e delle istruzioni eseguibili. Le altre 109 voci dei due testi sorgente sono rimaste invariate.
+
+In Chromium si sono controllate le 32 voci per lingua a 320, 360, 390 e 1366 pixel di larghezza e i 100 fotogrammi delle figure. Si sono seguiti sei rinvii dell’indice in ciascuna lingua. Per tutti gli otto programmi si sono confrontati il testo aperto nel laboratorio e quello del glossario e si sono verificate le probabilità dei singoli esiti. Sono state superate 143 prove automatiche e le verifiche di integrità e di consultazione senza rete.
+
+La tappa 26 riguarda la guida, la pagina iniziale, il laboratorio, il glossario, la bibliografia e i crediti. Comprende le presentazioni, i metadati, i testi alternativi e le 77 note bibliografiche.
