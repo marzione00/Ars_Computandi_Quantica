@@ -13,7 +13,9 @@ const SHOWN = [0, 1, 2, 4, 8]; // how many have met the qubit at each moment
 export const contrast = meetings => OVERLAP ** meetings;
 
 export function figure() {
-  const scene = new Scene(it`Un qubit circondato da particelle che ne registrano in parte lo stato`);
+  const scene = new Scene(
+    it`Riduzione del contrasto d’interferenza di un qubit durante otto interazioni successive con l’ambiente`,
+  );
   scene.board([420, 300]);
   const centre = [150, 150, 24];
   const around = Array.from({ length: COUNT }, (_, i) => {
@@ -31,13 +33,13 @@ export function figure() {
   scene.plate(around[5], [70, -60], it`Ambiente`, 'amber');
   scene.room([360, 150, TALL + 30]);
   const steps = [
-    it`Il qubit è in una sovrapposizione, e le particelle circostanti non hanno ancora interagito con esso. Un’interferenza avrebbe il massimo contrasto.`,
+    it`Prima dell’interazione con l’ambiente il qubit si trova in una sovrapposizione coerente. L’altezza iniziale della colonna corrisponde al massimo contrasto delle frange.`,
     ...SHOWN.slice(1).map(n =>
       n === 1
-        ? it`La prima particella assume due stati leggermente diversi secondo il valore del qubit. La loro sovrapposizione è ${percent(OVERLAP, 0)}, e il contrasto si riduce nella stessa misura.`
+        ? it`Alle due componenti del qubit si associano due stati della prima particella. Il modulo del loro prodotto scalare dà la frazione di contrasto che si conserva, pari al ${percent(OVERLAP, 0)}.`
         : n < COUNT
-          ? it`Dopo ${n} incontri il contrasto è il prodotto delle singole sovrapposizioni, ${percent(contrast(n), 0)}.`
-          : it`Dopo ${n} incontri rimane il ${percent(contrast(n), 0)}. La diminuzione è esponenziale nel numero delle particelle, e in un corpo macroscopico esse sono innumerevoli.`,
+          ? it`Dopo ${n} incontri indipendenti rimane circa il ${percent(contrast(n), 0)} del contrasto iniziale. Ogni nuova particella riduce il contrasto a tre quarti del valore precedente.`
+          : it`Dopo ${n} interazioni il contrasto è circa il ${percent(contrast(n), 0)} di quello iniziale. La diminuzione è esponenziale perché a ogni incontro si applica lo stesso fattore di riduzione.`,
     ),
   ];
   function show(k, t) {

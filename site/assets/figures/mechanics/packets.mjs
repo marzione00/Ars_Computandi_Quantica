@@ -13,7 +13,9 @@ const bell = (x, middle, width) =>
 const STARTS = [1, 3];
 const SPEED = 2;
 export function widening() {
-  const scene = new Scene(it`Due pacchetti che si muovono con la stessa velocità e si allargano`);
+  const scene = new Scene(
+    it`Dispersione di due pacchetti gaussiani liberi con uguale velocità media e diverse larghezze iniziali`,
+  );
   const { at, points, title } = wall(scene, {
     from: -9,
     to: 42,
@@ -35,10 +37,10 @@ export function widening() {
   const times = [0, 3, 6, 12];
   const say = time => STARTS.map(start => number(spread(start, time), 1));
   const steps = [
-    it`I due pacchetti hanno larghezze ${say(0)[0]} e ${say(0)[1]}, in unità nelle quali ħ e la massa valgono 1, e la stessa velocità media.`,
-    it`Il più stretto contiene velocità più diverse fra loro, e si allarga rapidamente: la sua larghezza è ${say(3)[0]}, quella dell’altro è ancora ${say(3)[1]}.`,
-    it`Al tempo 6 le larghezze sono uguali, ${say(6)[0]}.`,
-    it`In seguito il pacchetto che era più stretto è il più largo: ${say(12)[0]} contro ${say(12)[1]}. I centri hanno percorso la stessa distanza.`,
+    it`I centri dei pacchetti si muovono alla stessa velocità. Nelle unità in cui ħ e la massa valgono uno, gli scarti quadratici medi della posizione sono inizialmente ${say(0)[0]} e ${say(0)[1]}.`,
+    it`Il pacchetto inizialmente più stretto ha una dispersione maggiore delle velocità. Al tempo 3 la sua larghezza è già circa ${say(3)[0]}, mentre quella dell’altro è ancora prossima a ${say(3)[1]}.`,
+    it`Al tempo 6 la larghezza di entrambi i pacchetti è circa ${say(6)[0]}. Poiché anche i centri coincidono, le due densità gaussiane si sovrappongono esattamente.`,
+    it`Al tempo 12 il pacchetto inizialmente più stretto ha una larghezza di circa ${say(12)[0]}, maggiore di quella dell’altro, pari a circa ${say(12)[1]}. I centri continuano a coincidere.`,
   ];
   function show(k, t) {
     const time = between(times, k, t);
@@ -58,7 +60,7 @@ export const cloud = time =>
     return [CLOUD.width * Math.cos(angle) + p * time, p];
   });
 export function region() {
-  const scene = new Scene(it`La regione del piano delle fasi occupata da un pacchetto libero`);
+  const scene = new Scene(it`Evoluzione dell’ellisse di un pacchetto gaussiano libero nel piano delle fasi`);
   const [ux, up] = [52, 88];
   scene.board([480, 270]);
   const at = ([x, p]) => [70 + ux * x, 222 - up * p, 0];
@@ -71,9 +73,9 @@ export function region() {
   const times = [0, 1.5, 4];
   const told = times.map(time => number(area(cloud(time)), 2));
   const steps = [
-    it`All’inizio posizione e quantità di moto sono indipendenti. La regione è un’ellisse con area ${told[0]}, in unità di ħ.`,
-    it`Gli stati con quantità di moto maggiore avanzano di più, e la regione si inclina. L’altezza è costante, la larghezza cresce.`,
-    it`L’ellisse è lunga e sottile, con area ${told[2]}. Chi trova la particella più avanti sa che la sua quantità di moto è maggiore: le due grandezze sono diventate correlate.`,
+    it`Gli assi dell’ellisse iniziale sono paralleli agli assi delle coordinate perché posizione e quantità di moto sono incorrelate. L’area dell’ellisse è circa ${told[0]} ħ.`,
+    it`A una quantità di moto maggiore corrisponde uno spostamento maggiore. L’ellisse si inclina e la dispersione delle posizioni cresce, mentre quella delle quantità di moto rimane costante.`,
+    it`L’ellisse allungata racchiude ancora un’area di circa ${told[2]} ħ. La sua inclinazione indica una correlazione positiva fra posizione e quantità di moto.`,
   ];
   function show(k, t) {
     const time = between(times, k, t);
@@ -94,7 +96,7 @@ export function behind(width, sine) {
   return Math.abs(angle) < 1e-9 ? 1 : (Math.sin(angle) / angle) ** 2;
 }
 export function slit() {
-  const scene = new Scene(it`L’onda diffratta da una fenditura di tre larghezze`);
+  const scene = new Scene(it`Intensità relativa di diffrazione per tre larghezze della fenditura`);
   const [wide, wallAt, screen] = [460, 40, 240];
   scene.board([wide, 280]);
   const middle = wide / 2;
@@ -104,15 +106,15 @@ export function slit() {
   const curve = scene.wire([at(0)], 'curve blue');
   const edges = [-1, 1].map(() => scene.wire([at(0)], 'track dashed'));
   scene.plate([wide, wallAt + 6, 20], [20, -30], it`Fenditura`);
-  scene.plate(at(1), [30, 30], it`Direzione`, 'blue');
+  scene.plate(at(1), [30, 30], it`sin θ`, 'blue');
   scene.room(at(0, 1.1));
   const unit = 9; // the drawing of one wavelength
   const steps = SLITS.map((width, i) => {
     const angle = number((Math.asin(1 / width) * 360) / TURN, 0);
     return [
-      it`Con una fenditura larga 8 lunghezze d’onda il primo zero si trova a ${angle}°, e quasi tutta l’intensità è concentrata in avanti.`,
-      it`Dimezzando la larghezza il massimo centrale si allarga, fino a ${angle}°.`,
-      it`Con 2 lunghezze d’onda il primo zero è a ${angle}°. Localizzare meglio la particella ha reso più incerta la sua quantità di moto trasversale.`,
+      it`Per una fenditura larga otto lunghezze d’onda il primo minimo cade a circa ${angle}° dall’asse. I due minimi simmetrici delimitano il massimo centrale.`,
+      it`Riducendo la larghezza della fenditura a quattro lunghezze d’onda, il primo minimo si sposta a circa ${angle}° dall’asse su ciascun lato del massimo centrale.`,
+      it`Quando la fenditura è larga due lunghezze d’onda, il primo minimo si trova a ${angle}°. Alla maggiore localizzazione trasversale corrisponde una distribuzione più ampia delle direzioni di propagazione.`,
     ][i];
   });
   function show(k, t) {

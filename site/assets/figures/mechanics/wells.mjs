@@ -7,7 +7,9 @@ import { bound } from './bound.mjs';
 
 const DEPTHS = [2, 1, 0.25];
 export function walls() {
-  const scene = new Scene(it`L’onda di un elettrone in una buca di profondità decrescente, e il suo livello`);
+  const scene = new Scene(
+    it`Energia e funzione d’onda dello stato fondamentale di un elettrone in una buca di profondità variabile`,
+  );
   const { at, points, marks, title } = wall(scene, {
     from: -1.4,
     to: 1.4,
@@ -26,15 +28,15 @@ export function walls() {
     [210, 20, 220],
     [
       ['', it`Potenziale`],
-      ['blue', it`Onda`],
+      ['blue', it`Autofunzione`],
     ],
   );
   scene.room(at(0, 2.7));
   const told = states.map(({ energy }) => number(energy, 3));
   const steps = [
-    it`Pareti di 2 elettronvolt: l’onda oltrepassa di poco i bordi della buca, e il livello, tratteggiato, è a ${told[0]} elettronvolt.`,
-    it`Pareti di 1 elettronvolt: le code si allungano, l’onda è meno curva e l’energia scende a ${told[1]} elettronvolt.`,
-    it`Pareti di un quarto di elettronvolt: la probabilità di trovare l’elettrone fuori della buca supera un quinto, e il livello, a ${told[2]} elettronvolt, esiste ancora.`,
+    it`Per una buca profonda 2 eV, la linea tratteggiata indica l’energia fondamentale di circa ${told[0]} eV rispetto al fondo. La funzione d’onda si estende oltre entrambe le pareti.`,
+    it`Quando la profondità scende a 1 eV le code esterne dell’autofunzione si allungano e l’energia fondamentale si riduce a circa ${told[1]} eV.`,
+    it`Anche a una profondità di 0,25 eV rimane uno stato legato, di energia circa ${told[2]} eV. La probabilità di trovare l’elettrone oltre le pareti supera un quinto.`,
   ];
   function show(k, t) {
     const depth = between(DEPTHS, k, t);
@@ -51,7 +53,9 @@ const PAIR = { depth: 1, barrier: 0.5 };
 export const moved = (even, odd, x, phase) =>
   (even.wave(x) ** 2 + odd.wave(x) ** 2) / 2 - even.wave(x) * odd.wave(x) * Math.cos(phase);
 export function pair() {
-  const scene = new Scene(it`I due stati inferiori di una doppia buca e il passaggio dall’una all’altra`);
+  const scene = new Scene(
+    it`Autofunzioni pari e dispari in una doppia buca e trasferimento di probabilità fra le due metà`,
+  );
   const reach = 2;
   const { at, points, title } = wall(scene, {
     from: -reach,
@@ -95,15 +99,15 @@ export function pair() {
     [
       ['blue', it`Stato pari`],
       ['teal', it`Stato dispari`],
-      ['amber', it`Densità della somma`],
+      ['amber', it`Densità di probabilità`],
     ],
   );
   scene.room(at(0, 1.6));
   const steps = [
-    it`Lo stato pari occupa le due buche con lo stesso segno, e non si annulla nella barriera. La sua energia è ${number(even.energy, 3)} elettronvolt.`,
-    it`Lo stato dispari cambia segno al centro. L’energia è ${number(odd.energy, 3)} elettronvolt, di poco superiore: la distanza è ${number(1000 * (odd.energy - even.energy), 1)} millielettronvolt.`,
-    it`Sommando i due stati le onde si annullano a destra e si rinforzano a sinistra: la particella è nella prima buca.`,
-    it`Le due fasi avanzano a velocità diverse. Quando differiscono di mezzo giro la somma è diventata una differenza, e la particella è nella seconda buca, senza che la sua energia abbia mai raggiunto l’altezza della barriera.`,
+    it`Nello stato fondamentale l’autofunzione è pari e conserva lo stesso segno nelle due buche e nella barriera. L’energia è circa ${number(even.energy, 3)} eV.`,
+    it`L’autofunzione dispari cambia segno al centro della barriera. L’energia di questo stato è circa ${number(odd.energy, 3)} eV e supera quella dello stato pari di circa ${number(1000 * (odd.energy - even.energy), 1)} meV.`,
+    it`Nella sovrapposizione iniziale le due autofunzioni interferiscono costruttivamente a sinistra e quasi si annullano a destra. Nella metà destra resta una probabilità di circa lo 0,38%.`,
+    it`Poiché le energie sono diverse, la fase relativa varia nel tempo. Quando è cambiata di π, la probabilità di trovare l’elettrone nella metà destra è salita a circa il 99,62%.`,
   ];
   function show(k, t) {
     waves[0].fade(k < 2 ? 1 : k === 2 ? 1 - 0.75 * t : 0.25);

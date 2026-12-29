@@ -24,7 +24,9 @@ export const CONTENTS = [
 ];
 
 export function figure() {
-  const scene = new Scene(it`Un calcolo reversibile che riporta a zero i qubit ausiliari`);
+  const scene = new Scene(
+    it`Calcolo reversibile di una funzione e ripristino degli ausiliari mediante il circuito inverso`,
+  );
   scene.board([580, 220]);
   for (const { name, y } of ROWS) {
     scene.engrave([56, y + 26, 0], name, { size: 16 });
@@ -40,10 +42,10 @@ export function figure() {
   const packets = ROWS.map(() => scene.packet('blue'));
   scene.room([120, 30, 60]);
   const steps = [
-    it`L’ingresso contiene x; i qubit ausiliari e quello del risultato valgono 0.`,
-    it`Il blocco C calcola f(x) e lascia negli ausiliari, insieme al risultato, tutti i valori intermedi, indicati con g(x).`,
-    it`Una porta CNOT somma il risultato al registro di destinazione. Gli ausiliari sono ancora correlati con l’ingresso, e impedirebbero l’interferenza.`,
-    it`Le porte inverse di C, eseguite nell’ordine opposto, riportano gli ausiliari a 0. Rimangono l’ingresso e il risultato.`,
+    it`Il primo registro contiene l’ingresso x. Il registro ausiliario e quello destinato al risultato sono inizialmente a zero.`,
+    it`Il blocco C scrive nel registro ausiliario i dati g(x), che comprendono i risultati intermedi e il valore f(x) da trasferire al terzo registro.`,
+    it`La CNOT somma f(x) modulo due al contenuto del terzo registro. Poiché il registro era inizialmente a zero, ora contiene f(x), mentre gli ausiliari conservano g(x).`,
+    it`Il blocco C† ripercorre il circuito C a ritroso applicando l’inversa di ogni porta. Il registro ausiliario torna a zero, mentre il primo e il terzo registro conservano x e f(x).`,
   ];
   const colours = { x: 'blue', 0: '', 'g(x)': 'red', 'f(x)': 'green' };
   function show(k, t) {

@@ -9,13 +9,15 @@ import { wall } from '../transition/plot.mjs';
 
 export const STATE = [0.64, -0.48, 0.6];
 export function subspace() {
-  const scene = new Scene(it`Un vettore proiettato su un piano e su una retta perpendicolare`);
+  const scene = new Scene(
+    it`Proiezione del vettore di stato sui due autospazi di un’osservabile, un piano e la retta a esso perpendicolare`,
+  );
   const r = 170;
   const at = v => v.map(value => value * r);
   scene.board([240, 240], 48, [-40, -180]);
   scene.wire([at([0, 0, 0]), at([0, 0, 1.15])], 'curve');
-  scene.plate(at([0, 0, 1.15]), [-30, -10], it`Secondo valore`, 'amber');
-  scene.plate([200, 20, 0], [30, 20], it`Primo valore`, 'teal');
+  scene.plate(at([0, 0, 1.15]), [-30, -10], it`Secondo autovalore`, 'amber');
+  scene.plate([200, 20, 0], [30, 20], it`Primo autovalore`, 'teal');
   const ghost = scene.arrow([0, 0, 0], at(STATE), 'arrow bold');
   const drop = scene.wire([at(STATE), at(STATE)], 'track dashed');
   const vector = scene.arrow([0, 0, 0], at(STATE), 'arrow blue bold');
@@ -27,10 +29,10 @@ export function subspace() {
     return [v, v.map(value => value / size)];
   });
   const steps = [
-    it`Lo stato ha componenti 0,64, −0,48 e 0,60. La grandezza vale lo stesso su tutto il piano, e ha un altro valore sulla retta verticale.`,
-    it`Se la misura dà il primo valore, con probabilità ${number(flat, 2)}, lo stato si proietta sul piano e poi riprende lunghezza 1. Le due componenti nel piano conservano il loro rapporto, e la sovrapposizione rimane.`,
-    it`Se dà il secondo, con probabilità ${number(1 - flat, 2)}, lo stato diventa verticale.`,
-    it`Nella versione di von Neumann il primo valore ridurrebbe lo stato a un solo asse del piano, per esempio questo. Il rapporto fra le due componenti andrebbe perduto senza che il risultato lo richieda.`,
+    it`Il vettore di stato ha componenti 0,64, −0,48 e 0,60. Al primo autovalore dell’osservabile corrisponde l’intero piano, al secondo la retta verticale.`,
+    it`Il primo esito ha probabilità ${number(flat, 2)}, pari alla somma dei quadrati delle prime due componenti. La proiezione di Lüders sul piano, una volta normalizzata, conserva il rapporto fra queste componenti.`,
+    it`Il quadrato della terza componente dà la probabilità del secondo esito, pari a ${number(1 - flat, 2)}. In questo caso il vettore di stato dopo la misura è il versore verticale.`,
+    it`Una misura più fine distingue anche due direzioni ortogonali nel piano. Se si ottiene la direzione indicata, resta una sola delle due componenti che la misura precedente conservava insieme.`,
   ];
   function show(k, t) {
     const [near, far] = ends[k];
@@ -60,7 +62,7 @@ export const squares = axes =>
   axes.map(axis => axis.reduce((sum, value, i) => sum + value * FIXED[i], 0) ** 2);
 export function axes() {
   const scene = new Scene(
-    it`Un vettore fisso, tre assi perpendicolari che ruotano e i quadrati delle proiezioni`,
+    it`Probabilità di tre esiti al ruotare di una base ortonormale rispetto a un vettore di stato fisso`,
   );
   const r = 120;
   const colours = ['blue', 'teal', 'green'];
@@ -79,10 +81,10 @@ export function axes() {
   );
   const told = [0, 1, 2, 3].map(k => squares(triad(k)).map(value => number(value, 2)));
   const steps = [
-    it`I quadrati delle tre proiezioni sono ${told[0][0]}, ${told[0][1]} e ${told[0][2]}, e la loro somma è 1.`,
-    it`La terna è ruotata, e le probabilità sono diventate ${told[1][0]}, ${told[1][1]} e ${told[1][2]}. La somma è ancora 1.`,
-    it`Per una terza terna si trova ${told[2][0]}, ${told[2][1]} e ${told[2][2]}. Ogni asse appartiene a infinite terne, e in tutte riceve la stessa probabilità.`,
-    it`Con ${told[3][0]}, ${told[3][1]} e ${told[3][2]} la somma è di nuovo 1. Il teorema esclude che un’altra regola abbia questa proprietà per tutte le terne.`,
+    it`Le barre indicano i quadrati delle proiezioni del vettore di stato sui tre assi. Le probabilità dei tre esiti, arrotondate ai centesimi, sono ${told[0][0]}, ${told[0][1]} e ${told[0][2]}.`,
+    it`Dopo la rotazione della base si leggono ${told[1][0]}, ${told[1][1]} e ${told[1][2]}. Il primo asse è quasi perpendicolare al vettore di stato e la probabilità corrispondente, circa 0,0025, si arrotonda a zero.`,
+    it`Nella terza base le probabilità sono ${told[2][0]}, ${told[2][1]} e ${told[2][2]}. Se si tiene fisso un asse e si ruotano gli altri due, la proiezione sul primo rimane invariata.`,
+    it`La quarta terna dà ${told[3][0]}, ${told[3][1]} e ${told[3][2]}. Per il teorema di Gleason, se la probabilità di ciascun asse è indipendente dalla terna e la somma vale uno per ogni terna, le probabilità seguono la regola di Born.`,
   ];
   function show(k, t) {
     const [from, to] = [triad(Math.max(0, k - 1)), triad(k)];
@@ -107,7 +109,7 @@ export function perpendicular(list) {
   return made;
 }
 
-/** The probability of never having left, at a share of the time that a passage takes, with n measurements in it. */
+/** Joint probability of zero at each earlier scheduled measurement and at the indicated time. */
 export function stayed(share, count) {
   const done = Math.min(count - 1, Math.floor(share * count + 1e-9));
   const kept = Math.cos(Math.PI / (2 * count)) ** 2;
@@ -116,11 +118,11 @@ export function stayed(share, count) {
 const WATCHES = [1, 2, 4, 16];
 export function watched() {
   const scene = new Scene(
-    it`La probabilità di restare nello stato iniziale con un numero crescente di misure`,
+    it`Effetto Zenone su un sistema a due livelli. Probabilità di ottenere solo zeri con una, due, quattro e sedici misure`,
   );
   const { at, points, marks, title } = wall(scene, { to: 1, wide: 440, tall: 170, depth: 130 });
   marks([0, 0.5, 1], x => number(x, 1));
-  title(it`Tempo, rispetto alla durata del passaggio`);
+  title(it`Tempo in unità di T`);
   scene.wire([at(0, 1), at(1, 1)], 'track dashed');
   const lines = WATCHES.map(count =>
     scene.wire(
@@ -129,12 +131,12 @@ export function watched() {
     ),
   );
   scene.room(at(0, 1.1));
-  const told = WATCHES.map(count => percent(stayed(1, count), 0));
+  const told = WATCHES.map(count => percent(stayed(1, count), 1));
   const steps = [
-    it`Con la sola misura finale la probabilità scende a zero: il passaggio si compie.`,
-    it`Una misura a metà del tempo riporta il sistema all’inizio, e la probabilità finale è ${told[1]}.`,
-    it`Con quattro misure è ${told[2]}. Dopo ciascuna la discesa ricomincia lentamente, perché per tempi brevi dipende dal quadrato del tempo.`,
-    it`Con sedici misure la probabilità finale è ${told[3]}.`,
+    it`In assenza di misure intermedie l’impulso trasferisce il sistema da |0⟩ a |1⟩ nel tempo T. La probabilità di leggere zero all’istante T è quindi nulla.`,
+    it`A metà dell’impulso si legge zero con probabilità 1/2. Poiché in tal caso la probabilità di leggere zero alla fine è ancora 1/2, la sequenza 00 ha probabilità 1/4, ossia il ${told[1]}.`,
+    it`Con quattro misure equidistanti la probabilità di ottenere quattro zeri sale a circa il ${told[2]}. Dopo ogni esito zero la probabilità di transizione cresce inizialmente con il quadrato del tempo trascorso.`,
+    it`Con sedici misure la probabilità di ottenere sempre zero è circa l’${told[3]}. Se si considera soltanto l’ultima misura, si includono anche i ritorni a |0⟩ e la probabilità sale a circa l’86,7%.`,
   ];
   function show(k, t) {
     lines.forEach((one, i) => one.fade(i === k ? 1 : i < k ? 0.35 : 0).reveal(i === k ? t : 1));

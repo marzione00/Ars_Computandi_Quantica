@@ -12,7 +12,9 @@ const TURN = 2 * Math.PI;
 const UP = [0, 0, 1];
 const LEANING = [Math.sqrt(3) / 2, 0, 0.5];
 export function precession() {
-  const scene = new Scene(it`Uno spin che descrive un cono attorno a un campo verticale`);
+  const scene = new Scene(
+    it`Precessione del vettore dei valori medi dello spin intorno a un campo magnetico verticale`,
+  );
   const { at, path, hand } = globe(scene);
   scene.wire([at([0, 0, -1.3]), at([0, 0, 1.3])], 'curve green');
   scene.plate(at([0, 0, 1.3]), [40, -8], it`Campo`, 'green');
@@ -23,10 +25,10 @@ export function precession() {
   const turns = [0, 0.25, 0.5, 1];
   const along = turns.map(share => percent((1 + LEANING[0] * Math.cos(TURN * share)) / 2, 0));
   const steps = [
-    it`Lo spin forma con il campo un angolo di 60 gradi. Una misura lungo il campo lo trova verso l’alto con probabilità 75%, una lungo x con probabilità ${along[0]}.`,
-    it`Dopo un quarto di giro la probabilità lungo il campo è la stessa, quella lungo x è scesa a ${along[1]}.`,
-    it`Dopo mezzo giro lo spin è inclinato dalla parte opposta, e la probabilità lungo x è ${along[2]}.`,
-    it`Dopo un giro i valori medi sono tornati quelli iniziali. L’ampiezza ha cambiato segno, e la figura non può mostrarlo.`,
+    it`Il vettore dei valori medi dello spin forma un angolo di 60° con il campo. La probabilità di ottenere +ħ/2, pari al 75% lungo il campo, sale a circa il ${along[0]} lungo x.`,
+    it`Dopo un quarto di giro il vettore è perpendicolare all’asse x. La probabilità di ottenere +ħ/2 lungo x scende al ${along[1]}, mentre lungo il campo rimane del 75%.`,
+    it`Dopo mezzo giro la componente lungo x ha cambiato segno. Per una misura lungo questo asse la probabilità di ottenere +ħ/2 è ora circa il ${along[2]}.`,
+    it`Dopo un giro il vettore dei valori medi torna nella posizione iniziale. Il cambio di segno dello spinore si può rilevare per interferenza con un fascio di riferimento.`,
   ];
   function show(k, t) {
     const angle = TURN * between(turns, k, t);
@@ -43,7 +45,9 @@ export function precession() {
 /** The intensity after the two halves of the beam are joined, when one of them has turned by an angle. */
 export const joined = angle => (1 + Math.cos(angle / 2)) / 2;
 export function twice() {
-  const scene = new Scene(it`L’intensità di un interferometro per neutroni durante due giri dello spin`);
+  const scene = new Scene(
+    it`Intensità all’uscita di un interferometro per neutroni al variare dell’angolo di rotazione dello spin in un ramo`,
+  );
   const { at, points, marks, title } = wall(scene, {
     to: 720,
     wide: 400,
@@ -61,10 +65,10 @@ export function twice() {
   scene.room(at(0, 1.15));
   const angles = [0, 180, 360, 720];
   const steps = [
-    it`Senza campo le due metà del fascio sono in fase, e l’intensità è massima.`,
-    it`Dopo mezzo giro lo spin ha la direzione opposta. L’intensità è la metà.`,
-    it`Dopo un giro lo spin punta di nuovo nella direzione iniziale, e tuttavia le due metà si cancellano: l’ampiezza ha cambiato segno.`,
-    it`Dopo un secondo giro anche l’ampiezza è quella iniziale, e l’intensità torna al massimo.`,
+    it`In assenza di campo i due fasci si ricombinano in fase e l’intensità all’uscita considerata è massima.`,
+    it`Dopo una rotazione di 180° in un ramo, il termine d’interferenza, proporzionale al coseno della metà dell’angolo, si annulla. L’intensità si riduce alla metà del massimo.`,
+    it`A 360° la direzione dello spin è di nuovo quella iniziale, ma lo spinore ha cambiato segno rispetto al ramo di riferimento. L’interferenza distruttiva annulla l’intensità a questa uscita.`,
+    it`A 720° anche lo spinore ha ripreso il valore iniziale. I due contributi sono di nuovo in fase e l’intensità torna al massimo.`,
   ];
   function show(k, t) {
     const angle = between(angles, k, t);
@@ -96,16 +100,18 @@ const RUNS = [
   [3, 0, Math.PI / Math.sqrt(10)],
 ];
 export function spiral() {
-  const scene = new Scene(it`Il percorso di uno spin fra i due poli della sfera durante un segnale`);
+  const scene = new Scene(
+    it`Traiettorie del vettore di Bloch durante un impulso in risonanza e per due scarti dalla risonanza`,
+  );
   const { path, hand } = globe(scene, { names: ['x', 'y', '0'] });
   const trail = path('amber');
   const arrow = hand('blue');
   const steps = [
-    it`Lo spin è nel livello inferiore, al polo superiore della sfera. Il campo principale, da solo, lo lascerebbe fermo.`,
-    it`Un campo debole che ruota alla frequenza giusta lo allontana dal polo un poco a ogni giro. Dopo il tempo π/2Ω è sull’orizzonte.`,
-    it`Continuando il segnale, dopo il tempo π/Ω lo spin è rovesciato.`,
-    it`Se le due frequenze differiscono di una quantità pari a Ω, lo spin arriva a metà strada e poi torna indietro.`,
-    it`Con una differenza di 3Ω si scosta appena, e la probabilità di trovarlo rovesciato non supera ${percent(passage(Math.PI / Math.sqrt(10), 3), 0)}.`,
+    it`Il polo nord della sfera rappresenta il livello di energia inferiore. In presenza del solo campo statico, uno spin preparato in questo stato vi rimane.`,
+    it`In risonanza il campo trasversale ruota alla pulsazione di Larmor. Dopo un tempo π/(2Ω), dove Ω è la pulsazione di Rabi, il vettore raggiunge l’equatore della sfera.`,
+    it`Se l’impulso risonante dura π/Ω, il vettore arriva al polo sud. La probabilità di trovare il sistema nel livello superiore è allora pari a uno.`,
+    it`Per uno scarto dalla risonanza pari a Ω, il vettore raggiunge al più l’equatore. La probabilità di transizione ha quindi un massimo del 50%.`,
+    it`Con uno scarto di 3Ω il vettore rimane vicino al polo nord. Anche scegliendo la durata più favorevole dell’impulso, la probabilità di transizione non supera il ${percent(passage(Math.PI / Math.sqrt(10), 3), 0)}.`,
   ];
   function show(k, t) {
     const [detuning, from, to] = RUNS[k];

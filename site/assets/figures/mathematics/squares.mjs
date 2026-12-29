@@ -11,7 +11,7 @@ const ANGLES = [0, 45, 53.130102, 90, 30]; // degrees between the state and |0�
 
 export function figure() {
   const scene = new Scene(
-    it`Uno stato nel piano delle ampiezze, con i quadrati costruiti sulle due proiezioni`,
+    it`Probabilità di misura come aree dei quadrati costruiti sulle componenti reali del vettore di stato`,
   );
   scene.board([400, 400]);
   const [ox, oy] = ORIGIN;
@@ -31,10 +31,20 @@ export function figure() {
   scene.engrave(at(1.38, 0), '|0⟩', { size: 22 });
   scene.engrave(at(0, 1.38), '|1⟩', { size: 22 });
   const texts = [0, 1].map(() => scene.engrave([0, 0, 0], '', { size: 24, name: 'bright' }));
-  const steps = ANGLES.map(degrees => {
+  const steps = ANGLES.map((degrees, k) => {
     const angle = (degrees * Math.PI) / 180;
     const [a, b] = [Math.cos(angle), Math.sin(angle)];
-    return it`Ampiezze ${number(a, 3)} e ${number(b, 3)}. Le aree dei quadrati, ${number(a * a, 3)} e ${number(b * b, 3)}, sono le probabilità dei due esiti, e la loro somma è uguale a 1 per il teorema di Pitagora.`;
+    const p = number(a * a, 3);
+    const q = number(b * b, 3);
+    if (k === 0)
+      return it`Nello stato |0⟩ il vettore coincide con il primo asse. Il quadrato su questo asse ha area ${p}, mentre la proiezione sull’altro asse è nulla.`;
+    if (k === 1)
+      return it`A 45° le due proiezioni hanno entrambe lunghezza 1/√2. Le aree dei quadrati sono uguali e ciascun esito ha probabilità ${p}.`;
+    if (k === 2)
+      return it`Le ampiezze ${number(a, 3)} e ${number(b, 3)} sono le proiezioni del vettore sui due assi. Le aree dei quadrati corrispondenti danno le probabilità di leggere 0 e 1, rispettivamente ${number(a * a, 3)} e ${number(b * b, 3)}.`;
+    if (k === 3)
+      return it`Quando il vettore coincide con il secondo asse, il quadrato sul primo scompare. La probabilità di leggere 1 è ora ${q}.`;
+    return it`A 30° le aree dei due quadrati sono ${p} e ${q}. Per il teorema di Pitagora la loro somma è il quadrato della lunghezza del vettore di stato, che vale sempre uno.`;
   });
   function show(k, t) {
     const angle = (mix(ANGLES[Math.max(0, k - 1)], ANGLES[k], t) * Math.PI) / 180;

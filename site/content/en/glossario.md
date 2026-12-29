@@ -558,7 +558,7 @@ vedi: hamiltoniana | stato-stazionario | esponenziale
 The equation published by Erwin Schrödinger in 1926, $i\hbar\,d\ket{\psi}/dt = H\ket{\psi}$, describes the evolution of an isolated quantum system with Hamiltonian $H$. Since the equation is first order in time, specifying the Hamiltonian and the state at one instant determines the subsequent evolution. Linearity allows solutions to be superposed, and the self-adjointness of $H$ ensures that the norm and hence the total probability are conserved. For a particle on a line the equation can be written in terms of its wave function.
 
 ```figura nome=elica momento=2
-Reversing the momentum reverses the handedness of the helix. The real part of the wave function and the probability density remain unchanged.
+Reversing the momentum reverses the winding of the helix. The distance from the axis stays the same, so the probability density is unchanged.
 ```
 
 ## Probability current {#corrente}
@@ -628,7 +628,7 @@ vedi: born | contestualita
 Assign a probability to each projector independently of the measurement in which it occurs, and require the probabilities to sum to one for every complete projective measurement. In 1957 Andrew Gleason proved that in a finite-dimensional Hilbert space of dimension at least three, every such assignment follows from Born’s rule applied to a unique density operator. For a single qubit the same conditions admit other assignments.
 
 ```figura nome=terna momento=2
-Rotating the orthonormal frame changes the projections of the state vector. Their squared lengths are now 0, 0.22 and 0.78 and still sum to one.
+After rotation the probabilities rounded to two decimal places are 0, 0.22 and 0.78. The first axis is nearly perpendicular to the state vector and the squared projection onto it is about 0.0025.
 ```
 
 ## Quantum Zeno effect {#zenone}
@@ -966,7 +966,7 @@ vedi: tensore | stati-di-bell | disuguaglianza
 In 1935 Erwin Schrödinger introduced the German term *Verschränkung*, which he translated into English as *entanglement*. A pure state of two systems is entangled if its state vector cannot be written as a tensor product of two vectors, one for each system. Each system considered separately is then in a mixed state. More generally, a mixed state is entangled if it admits no decomposition into a statistical mixture of product states. Correlations between measurements on the two systems can violate a Bell inequality without allowing the observers to send signals to one another.
 
 ```figura nome=coppia momento=3
-The CNOT transfers the amplitude of 10 to 11 and leaves that of 00 unchanged. Readings of the two qubits in the resulting Bell pair always agree.
+The CNOT transfers the amplitude of 10 to 11 and leaves that of 00 unchanged. In the resulting Bell state the two computational basis readings always agree.
 ```
 
 ## Bell’s inequality {#disuguaglianza}

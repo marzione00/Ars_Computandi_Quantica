@@ -17,7 +17,9 @@ const level = i => GAP * (PLATES.length - i);
 export const photons = (frequency, temperature) => 1 / (Math.exp((0.0479924 * frequency) / temperature) - 1);
 
 export function figure() {
-  const scene = new Scene(it`I piani di un refrigeratore a diluizione, con il processore appeso all’ultimo`);
+  const scene = new Scene(
+    it`Percorso di un impulso a microonde attraverso gli stadi di un refrigeratore a diluizione fino al processore`,
+  );
   // From below, because every plate hides a part of what hangs under it.
   const chip = scene.box([-26, -26, 26], [52, 52, 10]);
   scene.engrave([0, 6, 36], 'QPU', { size: 18, name: 'bright' });
@@ -54,12 +56,12 @@ export function figure() {
   const pulse = scene.packet('blue');
   scene.room([0, 0, level(0) + 110]);
   const steps = [
-    it`L’impulso a microonde che comanda una porta parte dall’elettronica a temperatura ambiente e scende lungo un cavo.`,
-    it`Il primo piano, a circa 50 kelvin, intercetta la maggior parte del calore che proviene dall’esterno.`,
-    it`Il secondo è alla temperatura dell’elio liquido, 4 kelvin. Il cavo contiene attenuatori che riducono, insieme al segnale, il rumore termico che lo accompagna.`,
-    it`Sotto 1 kelvin il freddo è prodotto facendo passare l’elio-3 da una fase liquida ricca a una diluita in elio-4.`,
-    it`A 100 millikelvin il segnale viene attenuato un’altra volta.`,
-    it`Il processore si trova a circa 15 millikelvin. A 5 gigahertz, la frequenza tipica di un qubit superconduttore, il numero medio di fotoni termici è inferiore a uno su un milione, e il qubit rimane nello stato fondamentale finché un impulso non lo modifica.`,
+    it`L’elettronica di controllo genera a temperatura ambiente l’impulso a microonde che realizza una porta sul qubit. Il cavo lo conduce agli stadi più freddi del refrigeratore.`,
+    it`Il primo stadio, a circa 50 K, intercetta gran parte del calore proveniente dall’esterno e limita il carico termico sugli stadi successivi.`,
+    it`Allo stadio di 4 K l’attenuatore lungo il cavo riduce sia l’ampiezza dell’impulso sia il rumore termico proveniente dagli stadi più caldi.`,
+    it`A temperature inferiori a 1 K il refrigeratore sfrutta il calore assorbito dall’elio-3 nel passaggio dalla fase concentrata alla fase diluita in elio-4.`,
+    it`Allo stadio di 100 mK un’ulteriore attenuazione riduce il rumore termico che raggiunge il processore attraverso il cavo.`,
+    it`Il processore è collegato allo stadio a circa 15 mK. All’equilibrio termico, in un modo a 5 GHz, il numero medio di fotoni è inferiore a un milionesimo. L’eccitazione termica del qubit è quindi poco probabile.`,
   ];
   const stop = k => (k ? level(k - 1) + 14 : level(0) + 60);
   function show(k, t) {

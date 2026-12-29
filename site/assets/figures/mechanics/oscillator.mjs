@@ -13,7 +13,7 @@ export function functions(x, count) {
   return list;
 }
 export function levels() {
-  const scene = new Scene(it`La parabola dell’oscillatore con i primi quattro livelli e le loro onde`);
+  const scene = new Scene(it`Potenziale armonico, primi quattro livelli di energia e relative autofunzioni`);
   const reach = 3.9;
   const { at, points, curve, title } = wall(scene, {
     from: -reach,
@@ -36,10 +36,10 @@ export function levels() {
   const moving = scene.wire([at(0)], 'curve blue');
   scene.room(at(0, 4.6));
   const steps = [
-    it`Il livello inferiore ha energia ħω/2, e la sua onda è una gaussiana priva di nodi.`,
-    it`L’operatore di creazione aggiunge un quanto: l’energia è 3ħω/2, e l’onda ha un nodo al centro.`,
-    it`Un secondo quanto porta l’energia a 5ħω/2 e i nodi a due.`,
-    it`Al livello 3 i nodi sono tre. Le distanze fra i livelli sono uguali, e ogni onda oltrepassa di poco i punti in cui la particella classica si arresta.`,
+    it`Lo stato fondamentale ha energia ħω/2. La sua funzione d’onda è una gaussiana priva di nodi, centrata nel minimo del potenziale.`,
+    it`Applicando l’operatore di creazione allo stato fondamentale si ottiene il primo stato eccitato, di energia 3ħω/2. La funzione d’onda si annulla al centro.`,
+    it`Nel secondo stato eccitato, di energia 5ħω/2, la funzione d’onda presenta due nodi simmetrici rispetto al centro.`,
+    it`Al livello n = 3 si contano tre nodi. In tutti e quattro i livelli la funzione d’onda si estende oltre i punti di inversione del moto classico, indicati dagli estremi dei segmenti tratteggiati.`,
   ];
   function show(k, t) {
     // From a level to the next the wave turns, in the plane of the two functions, from one to the other.
@@ -72,7 +72,9 @@ export const breathing = (width, angle) => Math.hypot(width * Math.cos(angle), M
 const bell = (x, middle, width) =>
   Math.exp(-((x - middle) ** 2) / (2 * width ** 2)) / (width * Math.sqrt(TURN));
 export function swing() {
-  const scene = new Scene(it`Due pacchetti che oscillano nella stessa parabola`);
+  const scene = new Scene(
+    it`Confronto fra le larghezze di uno stato coerente e di un pacchetto gaussiano inizialmente compresso`,
+  );
   const reach = 5.6;
   const { at, points, curve, title } = wall(scene, {
     from: -reach,
@@ -90,17 +92,17 @@ export function swing() {
     [360, 10, 214],
     [
       ['blue', it`Stato coerente`],
-      ['amber', it`Pacchetto più stretto`],
+      ['amber', it`Stato compresso`],
     ],
   );
   scene.room(at(-3, 1.2));
   const angles = [0, TURN / 4, TURN / 2, TURN];
   const ratio = breathing(widths[1], TURN / 4) / widths[1];
   const steps = [
-    it`I due pacchetti sono fermi a sinistra, alla stessa distanza dal centro.`,
-    it`Dopo un quarto di periodo passano per il centro. Lo stato coerente ha conservato la propria forma, l’altro è diventato ${number(ratio, 0)} volte più largo.`,
-    it`Dopo mezzo periodo sono dalla parte opposta, e il secondo è tornato alla larghezza iniziale: si restringe e si allarga due volte in ogni oscillazione.`,
-    it`Dopo un periodo tutto è come all’inizio, qualunque sia la forma del pacchetto, perché i livelli sono equidistanti.`,
+    it`I centri dei due pacchetti partono da fermi nella stessa posizione. La larghezza iniziale del pacchetto color ambra è metà di quella dello stato coerente, in blu.`,
+    it`Dopo un quarto di periodo i due centri attraversano la posizione di equilibrio. La larghezza dello stato coerente è invariata, mentre quella dell’altro pacchetto è ${number(ratio, 0)} volte il suo valore iniziale.`,
+    it`Dopo mezzo periodo i centri raggiungono il punto di inversione opposto. Il pacchetto in ambra ha già riacquistato la larghezza iniziale, che si ripete due volte per periodo.`,
+    it`Al termine del periodo le due densità riprendono il profilo iniziale. Poiché i livelli sono equidistanti, tutte le fasi relative tornano ai valori di partenza per qualunque pacchetto.`,
   ];
   function show(k, t) {
     const angle = between(angles, k, t);
@@ -125,7 +127,9 @@ export function filled(angle, count) {
   return [equal, pair];
 }
 export function climb() {
-  const scene = new Scene(it`I livelli occupati durante un segnale, in due circuiti`);
+  const scene = new Scene(
+    it`Popolazioni dei livelli durante un impulso risonante in un oscillatore armonico e in un sistema a due livelli`,
+  );
   const [count, gap, side] = [8, 34, 24];
   const [long, deep] = [count * gap + 22, 92];
   const [shift, tall] = [long + 26, 150];
@@ -139,16 +143,16 @@ export function climb() {
     return row;
   });
   scene.plate([90, deep, 0], [-30, 46], it`Livelli equidistanti`, 'blue');
-  scene.plate([shift + 90, deep, 0], [-30, 46], it`Livelli diversi`, 'amber');
+  scene.plate([shift + 90, deep, 0], [-30, 46], it`Due livelli`, 'amber');
   scene.room([28, 30, tall], [shift + 28, 30, tall]);
   const angles = [0, TURN / 4, TURN / 2, TURN];
   const told = angles.map(angle => filled(angle, count));
   const beyond = 1 - told[3][0].reduce((sum, p) => sum + p, 0);
   const steps = [
-    it`All’inizio i due circuiti sono al livello 0.`,
-    it`Il segnale trasferisce la probabilità verso l’alto. Nel primo circuito il livello 2 contiene già il ${percent(told[1][0][2], 0)}.`,
-    it`A destra tutta la probabilità è al livello 1: il segnale ha invertito il qubit. A sinistra i livelli occupati sono molti, e il livello 1 contiene il ${percent(told[2][0][1], 0)}.`,
-    it`Prolungando il segnale, il circuito di destra torna al livello 0. In quello di sinistra l’energia continua ad aumentare, e il ${percent(beyond, 0)} della probabilità si trova oltre il livello 7.`,
+    it`Entrambi i sistemi sono inizialmente nello stato fondamentale. L’altezza di ciascuna colonna indica la probabilità di occupare il livello corrispondente.`,
+    it`Con un impulso di area π/2 i due livelli a destra sono equiprobabili. Nell’oscillatore armonico è già popolato anche il livello 2, con probabilità di circa il ${percent(told[1][0][2], 0)}.`,
+    it`Con un impulso di area π il sistema a destra passa al livello 1 con certezza. Nell’oscillatore la probabilità di occupare lo stesso livello è circa il ${percent(told[2][0][1], 0)}, perché l’impulso eccita più transizioni.`,
+    it`Quando l’area dell’impulso raggiunge 2π, il sistema a destra torna al livello 0. Nell’oscillatore circa il ${percent(beyond, 0)} della probabilità complessiva si distribuisce fra i livelli superiori al 7, fuori dal grafico.`,
   ];
   function show(k, t) {
     filled(between(angles, k, t), count).forEach((row, i) =>

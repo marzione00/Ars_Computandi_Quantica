@@ -12,7 +12,9 @@ export const quantum = k => success(k, theta(1, N));
 export const classical = opened => (opened + 1) / N;
 
 export function figure() {
-  const scene = new Scene(it`La probabilità di successo in funzione del numero delle interrogazioni`);
+  const scene = new Scene(
+    it`Probabilità di trovare una soluzione fra 64 elementi con l’algoritmo di Grover e con la ricerca classica`,
+  );
   scene.board([80 + 40 * LAST, 170]);
   // The classical row is in front.
   const row = (y, colour, of) =>
@@ -27,10 +29,10 @@ export function figure() {
   scene.plate([24, 35, 10], [-20, -90], it`Algoritmo di Grover`, 'blue');
   scene.plate([24 + 40 * LAST + 30, 100, 10], [40, 70], it`Ricerca classica`, 'amber');
   const steps = [
-    it`Prima di ogni interrogazione la probabilità di indovinare la casella è 1/64.`,
-    it`Dopo tre interrogazioni l’algoritmo di Grover ha probabilità di successo ${percent(quantum(3), 0)}; una ricerca classica che apra tre caselle e scelga poi a caso fra le altre, ${percent(classical(3), 0)}.`,
-    it`Il massimo si raggiunge dopo sei iterazioni, con ${percent(quantum(6), 1)}. Il numero è vicino a (π/4)·√64 ≈ 6,3.`,
-    it`Proseguendo la probabilità diminuisce, e dopo dodici iterazioni è quasi nulla. La ricerca classica migliora invece a ogni tentativo, e raggiunge la certezza dopo 63.`,
+    it`Prima di interrogare l’oracolo, una scelta uniforme fra le 64 caselle ha probabilità di successo 1/64.`,
+    it`Dopo tre interrogazioni la probabilità di successo è circa il ${percent(quantum(3), 0)} per l’algoritmo di Grover e il ${percent(classical(3), 0)} per la ricerca classica, che include una scelta finale fra le caselle ancora chiuse.`,
+    it`Al termine della sesta iterazione di Grover la probabilità di successo raggiunge il primo massimo, circa il ${percent(quantum(6), 1)}. La stima (π/4)√64 dà circa 6,3 iterazioni.`,
+    it`Alla dodicesima iterazione di Grover la probabilità di successo è prossima a zero. La ricerca classica guadagna invece 1/64 a ogni interrogazione e dopo dodici interrogazioni raggiunge 13/64.`,
   ];
   const seen = [0, 3, 6, 12];
   function show(k, t) {

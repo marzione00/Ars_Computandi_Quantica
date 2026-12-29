@@ -11,7 +11,9 @@ export const compatible = readings =>
   Array.from({ length: 7 }, (_, i) => i + 1).filter(s => readings.every(y => !odd(s & y)));
 
 export function figure() {
-  const scene = new Scene(it`Le sette stringhe possibili e quelle escluse da ciascuna lettura`);
+  const scene = new Scene(
+    it`Stringhe di tre bit compatibili con le letture successive nel problema di Simon`,
+  );
   scene.board([470, 130]);
   const columns = Array.from({ length: 7 }, (_, i) => {
     const corner = [30 + 60 * i, 34, 0];
@@ -23,13 +25,13 @@ export function figure() {
   });
   scene.plate([40, 34, 60], [-20, -60], it`Stringhe s ancora possibili`, 'blue');
   const steps = [
-    it`Prima delle letture sono possibili sette stringhe, tutte tranne quella nulla.`,
+    it`Per ipotesi s è una stringa di tre bit diversa da 000. Prima delle misure sono quindi ammissibili sette stringhe.`,
     ...READINGS.map((y, i) => {
       const left = compatible(READINGS.slice(0, i + 1));
-      const text = it`La lettura y = ${label(y)} impone s · y = 0: restano ${left.map(label).join(', ')}.`;
+      const text = it`Con la lettura y = ${label(y)} l’equazione s · y = 0 modulo due impone che la cifra centrale di s sia zero. Restano le tre stringhe ${left.map(label).join(', ')}.`;
       return left.length > 1
         ? text
-        : it`La lettura y = ${label(y)} impone s · y = 0: resta soltanto ${label(left[0])}, che è la stringa cercata.`;
+        : it`La seconda lettura y = ${label(y)} richiede che s contenga un numero pari di cifre uguali a 1. Fra le tre stringhe rimaste, soltanto ${label(left[0])} soddisfa anche questa condizione.`;
     }),
   ];
   function show(k, t) {

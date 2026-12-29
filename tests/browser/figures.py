@@ -81,6 +81,26 @@ def captions(page, base):
     report('didascalie: date della cronologia e determinanti nelle due lingue')
 
 
+def zeno(page, base):
+    """The curve counts all-zero sequences. The worked problem also gives the final population."""
+    for path, separator in [
+        ('lab.html?modulo=meccanica&lezione=09-postulati', ','),
+        ('en/lab.html?module=meccanica&lesson=09-postulati', '.'),
+    ]:
+        ready(page, base + path)
+        figure = page.locator('.figure').filter(has=page.locator('figcaption', has_text='16'))
+        for value in ('25%', f'53{separator}1%', f'85{separator}7%'):
+            figure.locator('.tools button').nth(2).click()
+            expect(figure.locator('.moment')).to_contain_text(value)
+        expect(figure.locator('.moment')).to_contain_text(f'86{separator}7%')
+        problem = page.locator('.question').filter(has_text=f'0{separator}99')
+        problem.locator('button').click()
+        answer = problem.locator('[role=status]')
+        for value in ('246', f'0{separator}990020', f'0{separator}8666', f'0{separator}8569'):
+            expect(answer).to_contain_text(value)
+    report('Zenone, probabilità congiunta e popolazione finale nelle due lingue')
+
+
 def moving(page, base):
     """The animation goes on by itself, stops when asked and never leaves a moment half drawn."""
     ready(page, base + 'lab.html?modulo=0&lezione=01-decisione')
@@ -104,6 +124,7 @@ def main():
         with chromium(reduced_motion='reduce') as context:
             page = watched(context, base)
             captions(page, base)
+            zeno(page, base)
             every(page, base, 'it')
             every(page, base, 'en')
             assert not page.wrong, page.wrong

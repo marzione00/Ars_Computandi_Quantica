@@ -45,7 +45,7 @@ Le sigle O, A e M indicano rispettivamente le sezioni [Origini](../site/content/
 | 25 | Voci 102–141, da Oracolo e interrogazioni a ML-KEM | Terminologia, rinvii incrociati e leggibilità delle voci isolate | Parziale |
 | 26 | Guida, pagina iniziale, laboratorio, glossario, bibliografia e crediti | Presentazioni, indice, metadati, testi alternativi e 77 note bibliografiche | Parziale |
 | 27 | Figure nelle cartelle `foundations`, `transition`, `algebra` e `concepts` | Lettura consecutiva dei fotogrammi e confronto con le didascalie | Parziale |
-| 28 | Tutte le altre cartelle di `site/assets/figures`, compresa `mechanics` | Variazioni fra fotogrammi, descrizioni accessibili, legende e unità | Da fare |
+| 28 | Tutte le altre cartelle di `site/assets/figures`, compresa `mechanics` | Variazioni fra fotogrammi, descrizioni accessibili, legende e unità | Parziale |
 | 29 | Testi dinamici del sito e del laboratorio, compresi i 19 esperimenti | Lessico delle azioni, parametri inseriti nelle frasi, messaggi di esito, errore e aiuto | Da fare |
 | 30 | README, documentazione in `docs` e altre istruzioni italiane del repository | Corrispondenza con i nomi dell’interfaccia, chiarezza delle istruzioni e integrità delle citazioni | Da fare |
 | 31 | Rilettura trasversale e collaudo | Raccordi fra tutte le lezioni, indice dei titoli, terminologia comune e riscontro sul sito | Da fare |
@@ -447,4 +447,18 @@ Il confronto con la tappa 26, eseguito separatamente nelle due lingue, ha rileva
 
 In Chromium si sono percorsi nei due sensi i 365 fotogrammi per lingua a 320, 360, 390 e 1366 pixel di larghezza. Si sono verificati anche l’avanzamento automatico, la pausa e l’uso senza rete. Una nuova prova confronta le date e i determinanti delle didascalie con quelli delle animazioni in italiano e in inglese. Sono state superate 144 prove unitarie e le verifiche di stile e integrità.
 
-La tappa 28 riguarda le altre cartelle di `site/assets/figures`, a partire da `mechanics`. Per l’effetto Zenone in M.9 si riprenderà la distinzione fra la probabilità della sequenza di soli zeri e quella di un singolo esito.
+### Tappa 28 · Figure di Meccanica e dei moduli da 1 a 8
+
+Si sono riletti in successione i fotogrammi delle 33 figure di Meccanica e di 26 figure dei moduli successivi. La tappa rimane parziale. Delle 65 figure assegnate, conservano il testo precedente `pettine`, `quoziente`, `ciclo`, `fotoni`, `reticolo` e `quadrante`. I cinque comandi comuni per la riproduzione delle animazioni rimangono invariati.
+
+- Nella [corda pizzicata](../site/assets/figures/mechanics/waves.mjs) i quattro profili mostrano il moto degli spigoli e la riflessione al vincolo di sinistra. Per la [diffrazione](../site/assets/figures/mechanics/packets.mjs) si misura la distanza angolare del primo minimo dall’asse, che è metà della larghezza angolare del massimo centrale.
+- Nella [doppia buca](../site/assets/figures/mechanics/wells.mjs) l’interferenza fra le autofunzioni pari e dispari riduce la probabilità nella metà destra a circa lo 0,38%. Dopo una variazione di π della fase relativa, la probabilità sale a circa il 99,62%. Si è verificato ciascun valore integrando la densità sul semiasse positivo.
+- Per l’[effetto Zenone](../site/assets/figures/mechanics/postulates.mjs) si è ripresa la distinzione introdotta nella tappa 14. Con sedici misure, la probabilità di ottenere sempre zero è circa l’85,7%. Se si contano tutte le sequenze che terminano in zero, si ottiene circa l’86,7%. Anche lo [svolgimento inglese di M.9](../site/content/en/lessons/meccanica/09-postulati.md#sorvegliare) distingue ora il minimo esatto di 246 misure dalla stima di 247 al primo ordine.
+- Nei [prodotti con la matrice di Hadamard](../site/assets/figures/mathematics/product.mjs) le ampiezze opposte sono espresse entrambe in forma esatta. Nel grafico delle [medie campionarie](../site/assets/figures/mathematics/averages.mjs) la media esce dalla fascia di un errore standard dopo cento misure e vi rientra al campione di mille. Il passaggio da cento a diecimila misure riduce l’errore standard da 0,096 a 0,0096.
+- I commenti dei circuiti specificano quali registri si modificano a ogni operazione. Nel teletrasporto si distingue lo stato che Bob attribuisce al proprio qubit prima di ricevere i due bit da quello condizionato all’esito 10. Nel codice a ripetizione si precisa quando la sindrome individua il qubit da correggere.
+
+Il confronto con la tappa 27 ha rilevato modifiche in ciascuna lingua ai testi di 239 fotogrammi, alle descrizioni accessibili di 59 figure e alle scritte nei disegni di 14 figure. Nel glossario le sole righe modificate sono le didascalie delle voci sull’equazione di Schrödinger, sul teorema di Gleason e sull’entanglement. Per la terna di assi si chiarisce che lo zero mostrato dopo la prima rotazione è l’arrotondamento ai centesimi di una probabilità di circa 0,0025.
+
+In Chromium si sono percorsi nei due sensi i 239 fotogrammi per lingua a 320, 360, 390 e 1366 pixel di larghezza. Si sono aperti lo svolgimento di M.9 e le quattro voci di glossario relative alle tre didascalie e all’effetto Zenone. Una nuova prova controlla i valori mostrati nella figura e nello svolgimento nelle due lingue. Sono state superate 145 prove unitarie e le verifiche di stile, integrità e consultazione senza rete.
+
+La tappa 29 riguarda i testi dinamici del sito e del laboratorio, compresi i 19 esperimenti. Si confronteranno le istruzioni con le azioni disponibili e si leggeranno i messaggi di esito, errore e aiuto dopo l’inserimento dei valori scelti nel laboratorio.

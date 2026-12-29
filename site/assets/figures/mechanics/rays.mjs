@@ -19,7 +19,7 @@ export const quickest = (() => {
   return (a + b) / 2;
 })();
 export function crossing() {
-  const scene = new Scene(it`Tre percorsi della luce dall’aria all’acqua`);
+  const scene = new Scene(it`Confronto fra i tempi di percorrenza di tre raggi luminosi dall’aria all’acqua`);
   const unit = 170;
   const [long, half] = [1.9 * unit, 1.15 * unit];
   scene.box([0, 0, -8], [long, half, 8], 'board');
@@ -36,9 +36,9 @@ export function crossing() {
   scene.plate(end, [20, 40], it`Osservatore, nell’acqua`);
   const told = tries.map(x => number(delay(x), 3));
   const steps = [
-    it`Un percorso che entra subito nell’acqua richiede ${told[0]} nanosecondi.`,
-    it`Il segmento rettilineo, che è il percorso più breve, ne richiede ${told[1]}.`,
-    it`Il tempo minimo, ${told[2]} nanosecondi, si ha attraversando la superficie a ${number(quickest, 2)} metri dalla verticale della sorgente.`,
+    it`Nel primo caso la luce entra in acqua a 0,20 m dalla verticale della sorgente. Poiché gran parte del tragitto si svolge in acqua, il tempo di percorrenza è di ${told[0]} nanosecondi.`,
+    it`Il segmento che unisce direttamente la sorgente all’osservatore attraversa la superficie a 0,75 m dalla verticale. La distanza è minima e il tempo di percorrenza scende a ${told[1]} nanosecondi.`,
+    it`Il tempo minimo di ${told[2]} nanosecondi si ottiene attraversando la superficie a ${number(quickest, 2)} m dalla verticale della sorgente. Il tratto in acqua si accorcia a vantaggio di quello in aria, dove la luce è più veloce.`,
   ];
   function show(k, t) {
     way.draw([start, at(between(tries, k, t), 0), end]);
@@ -49,7 +49,7 @@ export function crossing() {
 
 const TILT = Math.PI / 4;
 export function fronts() {
-  const scene = new Scene(it`I fronti di un’onda che si rifrange`);
+  const scene = new Scene(it`Inclinazione e distanza dei fronti d’onda al passaggio dall’aria all’acqua`);
   const [long, half, gap] = [420, 170, 44];
   scene.box([0, 0, -8], [long, half, 8], 'board');
   scene.box([0, half, -8], [long, half, 8], 'blue');
@@ -89,9 +89,9 @@ export function fronts() {
     ],
   );
   const steps = [
-    it`Nell’aria i fronti avanzano inclinati di 45° rispetto alla superficie.`,
-    it`Nell’acqua l’onda è più lenta e i fronti sono più vicini. Sulla superficie le due serie devono coincidere, e l’inclinazione scende a ${number((inner * 180) / Math.PI, 0)}°.`,
-    it`I raggi, perpendicolari ai fronti, cambiano direzione secondo la legge della rifrazione.`,
+    it`Nell’aria i fronti d’onda formano un angolo di 45° con la superficie dell’acqua. La direzione di propagazione è perpendicolare ai fronti.`,
+    it`In acqua la velocità si riduce a tre quarti di quella in aria. Perché i fronti si raccordino sulla superficie, la loro distanza si riduce nella stessa proporzione e l’inclinazione scende a circa ${number((inner * 180) / Math.PI, 0)}°.`,
+    it`Tracciando le perpendicolari ai fronti si ottengono i raggi incidente e rifratto. In acqua il raggio si avvicina alla normale alla superficie, secondo la legge di Snell.`,
   ];
   function show(k, t) {
     const moved = ((k + t) * 2) % 1;
@@ -125,7 +125,9 @@ export function chain(list) {
   return points;
 }
 export function ways() {
-  const scene = new Scene(it`Le ampiezze di molti percorsi, disposte una di seguito all’altra`);
+  const scene = new Scene(
+    it`Somma vettoriale delle ampiezze associate a 121 percorsi fra la sorgente e l’osservatore`,
+  );
   scene.board([460, 300]);
   const points = chain(phases);
   const end = points.at(-1);
@@ -151,9 +153,9 @@ export function ways() {
   const part = Math.hypot(points[last][0] - points[first][0], points[last][1] - points[first][1]);
   const whole = Math.hypot(...end);
   const steps = [
-    it`I percorsi lontani da quello di tempo minimo hanno fasi che variano rapidamente. Le loro frecce si avvolgono in una spirale e avanzano di poco.`,
-    it`I ${number(near.length, 0)} percorsi che differiscono dal minimo per meno di mezza oscillazione hanno direzioni simili, e la loro somma è lunga ${number(part, 1)}.`,
-    it`Gli altri percorsi formano una seconda spirale. La somma di tutte le ${number(WAYS, 0)} frecce è lunga ${number(whole, 1)}.`,
+    it`Lontano dal percorso di tempo minimo, la fase varia rapidamente fra un percorso e il successivo. Disponendo i vettori uno di seguito all’altro si ottiene una spirale, con una risultante piccola.`,
+    it`Per i ${number(near.length, 0)} percorsi evidenziati in ambra lo scarto di fase rispetto al percorso di tempo minimo è inferiore a mezzo giro. Il modulo della somma di questi vettori unitari è circa ${number(part, 1)}.`,
+    it`I contributi rimanenti formano una seconda spirale. Sommando tutti i ${number(WAYS, 0)} vettori si ottiene una risultante di modulo circa ${number(whole, 1)}, inferiore a quello del solo tratto in ambra.`,
   ];
   function show(k, t) {
     before.reveal(k ? 1 : t);
@@ -191,7 +193,7 @@ export function arrivals([sx, sy] = [0, 7]) {
   return { time, from };
 }
 export function grid() {
-  const scene = new Scene(it`I tempi di arrivo a partire da una casella di una griglia`);
+  const scene = new Scene(it`Tempi minimi di arrivo su una griglia con due velocità di propagazione`);
   const size = 34;
   scene.board([COLUMNS * size + 8, ROWS * size + 8], size);
   const { time, from } = arrivals();
@@ -210,10 +212,10 @@ export function grid() {
   scene.plate([4 + 11.5 * size, 4 + size / 2, 60], [30, -40], it`Arrivo`, 'amber');
   const limits = [5, 12, most, most];
   const steps = [
-    it`Il fronte avanza a partire dalla casella iniziale. L’altezza di ogni colonna è il tempo di arrivo, e finora è inferiore a ${number(limits[0], 0)}.`,
-    it`Nella zona lenta, a destra, le altezze crescono più rapidamente. Il fronte vi avanza di una casella mentre altrove ne percorre tre.`,
-    it`Tutte le caselle sono state raggiunte. La più lontana richiede un tempo di ${number(most, 1)}.`,
-    it`Risalendo dalla casella di arrivo si trova il percorso minimo: più lungo nella zona veloce, quasi diritto in quella lenta.`,
+    it`Le colonne colorate indicano le caselle raggiunte entro ${number(limits[0], 0)} unità di tempo. La loro altezza cresce con il tempo necessario per raggiungerle dalla partenza.`,
+    it`A destra la velocità si riduce a un terzo. A parità di distanza fra le caselle, il tempo necessario per passare dall’una all’altra triplica.`,
+    it`L’ultima casella viene raggiunta dopo circa ${number(most, 1)} unità di tempo. A ciascuna colonna corrisponde il più breve dei tempi di percorrenza fino alla casella di base.`,
+    it`A partire dall’arrivo si ripercorrono in ordine inverso i passi del tragitto più rapido. Nel tratto a velocità minore la direzione è più vicina alla normale al confine fra le due regioni.`,
   ];
   function show(k, t) {
     const limit = mix(k ? limits[k - 1] : 0, limits[k], t);

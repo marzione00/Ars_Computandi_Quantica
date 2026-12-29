@@ -15,7 +15,9 @@ const CASES = [
 export const exposed = ({ x, y, z }) => Math.max(0, x + y - z);
 
 export function figure() {
-  const scene = new Scene(it`La durata del segreto e della migrazione a confronto con il tempo disponibile`);
+  const scene = new Scene(
+    it`Durata della migrazione e periodo di riservatezza dell’ultimo documento a confronto con il tempo disponibile`,
+  );
   scene.board([20 + YEAR * 20, 190], YEAR);
   const bar = (y, colour) => scene.column([10, y, 0], [1, 1], colour);
   const [migration, secret, danger, machine] = [
@@ -27,17 +29,19 @@ export function figure() {
   for (let n = 0; n <= 20; n += 5)
     scene.engrave([10 + YEAR * n, 176, 0], String(n), { size: 17, name: 'quiet' });
   scene.plate([10 + YEAR * 2, 24, 26], [-10, -80], it`Migrazione, y`, 'teal');
-  scene.plate([10 + YEAR * 9, 24, 26], [30, -100], it`Durata del segreto, x`, 'blue');
-  scene.plate([10 + YEAR * 3, 144, 13], [-90, 60], it`Attesa della macchina, z`, 'amber');
+  scene.plate([10 + YEAR * 9, 24, 26], [30, -100], it`Riservatezza, x`, 'blue');
+  scene.plate([10 + YEAR * 3, 144, 13], [-90, 60], it`Tempo disponibile, z`, 'amber');
   scene.plate([10 + YEAR * 16, 176, 0], [-10, 60], it`Anni`);
   const steps = CASES.map(one => {
     const { x, y, z } = one;
     const late = exposed(one);
     if (y === 0)
-      return it`Se la migrazione è già avvenuta, con x = ${x} e z = ${z} il segreto dura quanto serve. Ridurre y è l’unico intervento che dipenda da chi custodisce i dati.`;
+      return it`Se la migrazione è già conclusa, il periodo di riservatezza di ${x} anni coincide con i ${z} anni disponibili. Le due fasce terminano nello stesso punto.`;
+    if (late === 1)
+      return it`Ai ${x} anni di riservatezza dell’ultimo documento si aggiungono i ${y} anni di migrazione. Occorrono quindi sedici anni, uno in più dei ${z} disponibili, come indica il tratto rosso.`;
     return late
-      ? it`Con x = ${x}, y = ${y} e z = ${z} la somma supera l’attesa: gli ultimi messaggi cifrati con il vecchio sistema restano esposti per ${late} anni.`
-      : it`Con x = ${x}, y = ${y} e z = ${z} anni anche l’ultimo messaggio cifrato con il vecchio sistema perde valore prima che la macchina esista.`;
+      ? it`Se la riservatezza richiesta dura ${x} anni e la migrazione ne richiede ${y}, la durata complessiva supera i ${z} anni disponibili. Il tratto rosso indica i ${late} anni in eccesso.`
+      : it`Il periodo di riservatezza di ${x} anni per l’ultimo documento decorre dalla fine dei ${y} anni di migrazione. Dei ${z} anni disponibili restano quindi quattro anni di margine.`;
   });
   function show(k, t) {
     const [before, now] = [CASES[Math.max(0, k - 1)], CASES[k]];

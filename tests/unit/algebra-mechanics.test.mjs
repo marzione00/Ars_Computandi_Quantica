@@ -137,8 +137,8 @@ test('buca finita e doppia buca: energie, code e passaggio', () => {
   for (const phase of [0, Math.PI])
     near(
       integral(x => moved(even, odd, x, phase), 0, 8),
-      phase ? 0.9966 : 0.0034,
-      2e-3,
+      phase ? 0.996248 : 0.003752,
+      1e-6,
     );
   // The experiment, on a line of points, agrees with the conditions at the walls.
   const found = solve({ barrier: 0.5, tilt: 0 });
@@ -453,6 +453,17 @@ test('rotazioni: composizione, passi alternati e limite del commutatore', () => 
   };
   near(series(-20) * 1e9, 6.1, 0.1);
   near(series(-20 / 64) ** 64 / Math.exp(-20), 1, 1e-13);
+});
+test('Effetto Zenone e probabilità congiunta di una sequenza di zeri', () => {
+  // At 3T/4 the curve for two measurements counts a zero at T/2 and one at 3T/4.
+  near(stayed(0.75, 2), 0.5 * Math.cos(Math.PI / 8) ** 2);
+  const finalZero = n => (1 + Math.cos(Math.PI / n) ** n) / 2;
+  near(stayed(1, 2), 0.25);
+  near(finalZero(2), 0.5);
+  near(stayed(1, 16), 0.856877, 1e-6);
+  near(finalZero(16), 0.866567, 1e-6);
+  for (let n = 1; n <= 245; n++) assert.ok(stayed(1, n) <= 0.99);
+  assert.ok(stayed(1, 246) > 0.99);
 });
 test('postulati e spin: terne, misure ripetute, risonanza', () => {
   for (const k of [0, 1, 2, 3])

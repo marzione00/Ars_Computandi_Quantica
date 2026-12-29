@@ -15,7 +15,9 @@ export const shares = directions =>
   directions.map((direction, i) => (i && directions[i - 1] === direction ? 1 : 1 / 2));
 
 export function figure() {
-  const scene = new Scene(it`Una successione di magneti che dividono un fascio di particelle`);
+  const scene = new Scene(
+    it`Selezione dei fasci in misure successive delle componenti dello spin lungo z e lungo x`,
+  );
   scene.board([600, 200]);
   scene.wire(
     [
@@ -56,10 +58,10 @@ export function figure() {
   scene.plate([20, Y, HIGH], [-10, -80], it`Fascio`, 'blue');
   scene.room([xOf(2) + 200, Y, HIGH + 40]);
   const steps = [
-    it`Il primo magnete divide il fascio in due parti uguali secondo la componente z. Quella inferiore viene fermata.`,
-    it`Un secondo magnete con la stessa orientazione devia verso l’alto tutte le particelle: la misura ripetuta conferma il risultato della prima.`,
-    it`Un magnete orientato secondo x divide di nuovo il fascio a metà, perché lo stato di componente z definita è una sovrapposizione dei due stati di componente x.`,
-    it`Un terzo magnete, orientato ancora secondo z, trova entrambi i risultati con uguale frequenza: la misura della componente x ha cancellato quanto si sapeva della componente z.`,
+    it`Il primo magnete separa gli atomi secondo la componente dello spin lungo z. Dei due fasci di uguale intensità si lascia proseguire soltanto quello superiore.`,
+    it`Un secondo magnete orientato lungo z devia verso l’alto tutti gli atomi del fascio selezionato. La ripetizione della misura nella stessa base conferma il primo esito.`,
+    it`Con il secondo magnete orientato lungo x si ottengono due fasci di uguale intensità. Lo stato selezionato lungo z ha infatti ampiezze di uguale modulo nella base di x.`,
+    it`Al terzo magnete arriva soltanto il ramo superiore della misura lungo x. Per gli atomi così preparati i due esiti della nuova misura lungo z sono equiprobabili.`,
   ];
   function show(k, t) {
     const setup = SETUPS[k];

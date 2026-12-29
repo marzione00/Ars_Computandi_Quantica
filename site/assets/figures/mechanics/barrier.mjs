@@ -11,7 +11,7 @@ const TALL = 1.7; // one electronvolt, on the scale of the density
 export const before = height => scatter(1, [[0, 0.01, height]], height);
 export function step() {
   const scene = new Scene(
-    it`La densità di probabilità di un elettrone davanti a un gradino di quattro altezze`,
+    it`Densità di probabilità di un elettrone di energia 1 eV per quattro altezze del gradino di potenziale`,
   );
   const [from, to] = [-3, 1.8];
   const { at, points, marks, title } = wall(scene, { from, to, top: 4, wide: 450, tall: 160, depth: 130 });
@@ -30,10 +30,10 @@ export function step() {
   scene.room(at(from, 4));
   const told = STEPS.map(height => before(height).back);
   const steps = [
-    it`Senza gradino la densità è uniforme. La linea tratteggiata indica l’energia dell’elettrone.`,
-    it`Gradino di mezzo elettronvolt: l’onda riflessa, il ${percent(told[1])}, interferisce con quella incidente. Oltre il gradino l’elettrone è più lento e la densità è maggiore.`,
-    it`Gradino di 0,9 elettronvolt: la riflessione è il ${percent(told[2])}, e l’ondulazione più profonda.`,
-    it`Gradino di 1,25 elettronvolt: la riflessione è totale e la densità si annulla in punti equidistanti. Nella regione vietata resta una coda che si dimezza ogni ${number(Math.log(2) / (2 * 5.1231673 * 0.5), 2)} nanometri.`,
+    it`In assenza del gradino l’onda si propaga senza riflessione e la densità di probabilità è uniforme. La linea tratteggiata indica l’energia dell’elettrone, pari a 1 eV.`,
+    it`Per un gradino di 0,5 eV la probabilità di riflessione è circa il ${percent(told[1])}. Le oscillazioni della densità a sinistra dell’origine sono dovute all’interferenza fra l’onda incidente e quella riflessa.`,
+    it`Alzando il gradino a 0,9 eV, la probabilità di riflessione sale a circa il ${percent(told[2])}. A sinistra aumenta la differenza fra i massimi e i minimi della densità.`,
+    it`Con un gradino di 1,25 eV la riflessione è totale. A sinistra si formano nodi equidistanti, mentre a destra la densità decresce esponenzialmente e si dimezza ogni ${number(Math.log(2) / (2 * 5.1231673 * 0.5), 2)} nm circa.`,
   ];
   function show(k, t) {
     const height = between(STEPS, k, t);
@@ -47,7 +47,9 @@ export function step() {
 
 const MOMENTS = [0, 13, 19, 40]; // femtoseconds
 export function collision() {
-  const scene = new Scene(it`Un pacchetto d’onda che incontra una barriera e si divide in due`);
+  const scene = new Scene(
+    it`Riflessione e trasmissione di un pacchetto elettronico attraverso una barriera di potenziale`,
+  );
   const reach = 15;
   const { at, marks, title } = wall(scene, {
     from: -reach,
@@ -73,10 +75,10 @@ export function collision() {
   scene.room(at(0, Math.max(...list.flat())));
   const over = list.at(-1).reduce((sum, v, i) => sum + (places[i] > 0 ? v : 0), 0) * COLLISION.step;
   const steps = [
-    it`Il pacchetto è largo 1,5 nanometri e si muove verso destra. L’energia media è la metà dell’altezza della barriera.`,
-    it`Dopo ${MOMENTS[1]} femtosecondi la parte anteriore raggiunge la barriera, e l’onda riflessa comincia a interferire con quella incidente.`,
-    it`Dopo ${MOMENTS[2]} femtosecondi il centro è sulla barriera. A sinistra le frange distano circa mezza lunghezza d’onda, a destra l’onda trasmessa ne è priva.`,
-    it`Dopo ${MOMENTS[3]} femtosecondi vi sono due pacchetti, uno per ciascun verso. La probabilità di trovare l’elettrone oltre la barriera è ${percent(over, 0)}.`,
+    it`Il pacchetto di larghezza iniziale 1,5 nm si muove verso la barriera alta 1 eV. L’energia media dell’elettrone è prossima a 0,5 eV.`,
+    it`A ${MOMENTS[1]} femtosecondi la parte anteriore del pacchetto ha raggiunto la barriera. A sinistra compaiono le prime frange dovute all’interferenza fra l’onda riflessa e quella incidente.`,
+    it`A ${MOMENTS[2]} femtosecondi la distanza fra le frange a sinistra è circa metà della lunghezza d’onda incidente. A destra si distingue il pacchetto trasmesso.`,
+    it`Dopo ${MOMENTS[3]} femtosecondi i due pacchetti sono separati. L’area sotto il profilo di destra dà la probabilità di trovare l’elettrone oltre la barriera, circa il ${percent(over, 0)}.`,
   ];
   const seen = places.map((x, i) => i).filter(i => Math.abs(places[i]) <= reach && i % 2 === 0);
   function show(k, t) {
@@ -110,7 +112,9 @@ export function followed(x, wanted) {
 }
 const DISTANCES = [0.7, 0.6, 0.5];
 export function tip() {
-  const scene = new Scene(it`Una punta che si avvicina a una fila di atomi e poi la percorre`);
+  const scene = new Scene(
+    it`Corrente di tunnel in funzione della distanza dalla superficie e scansione di una fila di atomi a corrente costante`,
+  );
   const unit = 175;
   const at = (x, z) => [50 + unit * x, 60, unit * (z + ATOM.radius)];
   scene.board([560, 120]);
@@ -129,10 +133,10 @@ export function tip() {
   const kept = current(from, DISTANCES[2] + ATOM.radius);
   const rise = followed(ALONE[0], kept) - followed(from, kept);
   const steps = [
-    it`La punta si trova a ${number(DISTANCES[0], 1)} nanometri dalla superficie. La corrente è debole, e serve da unità di misura.`,
-    it`A ${number(DISTANCES[1], 1)} nanometri la corrente è ${number(ratio[1], 1)} volte maggiore.`,
-    it`A ${number(DISTANCES[2], 1)} nanometri è ${number(ratio[2], 0)} volte quella iniziale. Il fattore è di poco inferiore a 8,8 per ogni decimo di nanometro, perché contribuiscono anche gli atomi vicini, più distanti dalla punta.`,
-    it`La punta si sposta lungo la fila, e un regolatore ne cambia l’altezza in modo da tenere costante la corrente. L’atomo isolato la solleva di ${number(rise, 2)} nanometri, e la linea disegna il profilo della superficie.`,
+    it`La corrente di tunnel misurata con la punta a ${number(DISTANCES[0], 1)} nm dalla superficie serve da riferimento per confrontare le tre distanze.`,
+    it`A una distanza di ${number(DISTANCES[1], 1)} nm dalla superficie, la corrente vale circa ${number(ratio[1], 1)} volte quella di riferimento.`,
+    it`A ${number(DISTANCES[2], 1)} nm la corrente raggiunge circa ${number(ratio[2], 0)} volte il valore iniziale. Il contributo degli atomi vicini attenua leggermente la variazione prevista per un atomo isolato.`,
+    it`Durante la scansione il regolatore varia la quota della punta per mantenere costante la corrente. In corrispondenza dell’atomo in rilievo la punta si alza di circa ${number(rise, 2)} nm.`,
   ];
   function show(k, t) {
     const x = k === 3 ? from + (to - from) * t : from;

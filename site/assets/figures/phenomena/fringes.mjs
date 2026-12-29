@@ -26,7 +26,9 @@ export function arrivals(count) {
 }
 
 export function figure() {
-  const scene = new Scene(it`Uno schermo dietro due fenditure, con i punti di arrivo delle particelle`);
+  const scene = new Scene(
+    it`Distribuzione degli arrivi di singole particelle sullo schermo posto oltre due fenditure`,
+  );
   scene.board([SCREEN + 40, WIDTH + 20]);
   // The screen stands at the back, seen from the front; the wall is in front of it and lets it be seen.
   const at = (u, z) => [20, 10 + (WIDTH * (u + 1)) / 2, z];
@@ -49,10 +51,10 @@ export function figure() {
   scene.plate([SCREEN + 8, middle + 60, 40], [40, 60], it`Due fenditure`, 'amber');
   scene.room([SCREEN + 90, middle, 40]);
   const steps = [
-    it`Una sorgente molto debole invia una particella per volta verso una parete con due fenditure. Lo schermo registra il punto in cui ciascuna arriva.`,
-    it`Dopo ${COUNTS[1]} arrivi i punti sembrano disposti a caso. Ogni particella lascia una traccia localizzata e indivisa.`,
-    it`Dopo ${COUNTS[2]} arrivi alcune zone risultano più popolate di altre.`,
-    it`Dopo ${whole(COUNTS[3])} arrivi si riconoscono le frange. La curva è la distribuzione prevista: descrive l’insieme degli arrivi, e il punto in cui cadrà la prossima particella rimane imprevedibile.`,
+    it`La sorgente emette una particella per volta verso la parete con le due fenditure. Ogni rivelazione sullo schermo è rappresentata da un punto.`,
+    it`Le prime ${COUNTS[1]} rivelazioni individuano altrettante posizioni sullo schermo. Il numero di punti è ancora troppo piccolo per riconoscere la distribuzione degli arrivi.`,
+    it`Dopo ${COUNTS[2]} arrivi si cominciano a distinguere sullo schermo fasce in cui i punti si addensano, separate da zone con poche rivelazioni.`,
+    it`Con ${whole(COUNTS[3])} arrivi le frange sono visibili. Le zone più dense coincidono con i massimi della distribuzione di probabilità da cui la simulazione estrae le posizioni.`,
   ];
   function show(k, t) {
     const count = Math.round(mix(COUNTS[Math.max(0, k - 1)], COUNTS[k], t));
