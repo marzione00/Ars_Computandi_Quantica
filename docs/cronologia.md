@@ -2,6 +2,14 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 1.9.21
+
+La [tappa 43 della rilettura italiana](rilettura-italiana.md#tappa-43--seconda-lettura-del-modulo-8) riguarda alcuni paragrafi delle lezioni 8.1 e 8.3 e la lezione conclusiva del modulo 8. Il registro precisa quali parti conservano la formulazione precedente.
+
+Per stimare la durata della protezione dei dati, la lezione 8.1 prende in esame un documento trasmesso al termine della migrazione. Nella lezione 8.3 il calcolo dei byte trasmessi con ML-KEM tiene conto della possibilità che il destinatario disponga già di una copia autenticata della chiave pubblica.
+
+La lezione 8.4 riprende la tesi di Church–Turing e mostra con quale precisione sia sufficiente approssimare la probabilità di accettazione per decidere un problema di BQP. Nell’esperimento su Sycamore si distingue il tempo misurato sul processore dalla stima del tempo richiesto per la simulazione classica. Il programma del laboratorio permette di confrontare i conteggi di due esiti equiprobabili in campioni successivi.
+
 ## 1.9.20
 
 Le [tappe 41 e 42 della rilettura italiana](rilettura-italiana.md#tappa-41--seconda-lettura-di-grover) riguardano le otto lezioni e i cinque esempi dei moduli Grover e Protocolli. In 7.1 restano invariati la figura sui fotoni con la didascalia e la sezione sull’intercettazione, inclusi il secondo programma e l’esperimento.

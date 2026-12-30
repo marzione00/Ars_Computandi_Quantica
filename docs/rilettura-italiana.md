@@ -728,3 +728,5 @@ Per l’[esercizio sullo stato GHZ](../site/content/it/lessons/8/04-conclusione.
 Rispetto alla versione 1.9.20 restano invariati i 17 identificatori di sezione, le 44 espressioni matematiche in linea, le cinque formule isolate, le tabelle, le fonti nelle intestazioni, i programmi e i risultati attesi. Gli indici analitici italiano e inglese conservano le stesse destinazioni.
 
 Sono state superate 152 prove unitarie e le verifiche di stile e integrità. In Chromium, a 320 e 1366 pixel di larghezza, si sono verificati i collegamenti a nove sezioni, le quattro tabelle, gli undici fotogrammi delle due figure, il programma di campionamento e la variante senza le ultime quattro porte H. Per l’esercizio si sono controllati il suggerimento e la soluzione. Il correttore ha accettato anche una seconda disposizione delle porte e respinto il programma iniziale, le due risposte errate della lezione e una variante di profondità quattro.
+
+La tappa 43 è inclusa nella [versione 1.9.21](cronologia.md#1921).
