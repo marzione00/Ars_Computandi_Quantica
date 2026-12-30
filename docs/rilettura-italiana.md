@@ -818,3 +818,5 @@ Nell’[interpolazione di Lagrange](../site/assets/figures/algebra/bases.mjs) si
 Nei 44 moduli modificati si sono riscritti 233 testi, alcuni dei quali ricorrono con valori diversi in più fotogrammi. Il confronto con la tappa 48 rileva modifiche in 96 figure, nelle spiegazioni di 240 fotogrammi e in nove descrizioni accessibili. Restano invariati i calcoli, le scritte nei disegni e le 1.590 traduzioni inglesi.
 
 In Chromium si sono percorsi nei due sensi i 365 fotogrammi delle 100 figure, in italiano e in inglese, a 320, 360, 390 e 1366 pixel di larghezza. Si sono controllati anche i comandi di riproduzione, le date della cronologia di Origini e i determinanti indicati nella lezione A.5. Sono riuscite le 152 prove unitarie e le verifiche di stile e integrità.
+
+Le tappe 47, 48 e 49 sono raccolte nella [versione 1.9.23](cronologia.md#1923).

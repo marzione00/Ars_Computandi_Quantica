@@ -3,7 +3,7 @@
 //
 // A new release arrives with a new number: the browser downloads it beside the old one, which goes on serving the open
 // pages, and uses it when they have all been closed.
-const VERSION = '1.9.22';
+const VERSION = '1.9.23';
 const PREFIX = `computandi-quantica ${new URL(self.registration.scope).pathname} `;
 const NAME = PREFIX + VERSION;
 const SCOPE = self.registration.scope;
@@ -444,9 +444,9 @@ const SUMS = {
   'content/it/lessons/meccanica/09-postulati.md': 'xRzyfrS5yg2XG6UBMF8XLzjO+z/SHBcJHPTQG6fFjqU=',
   'content/it/lessons/meccanica/10-spin.md': 'Z+QpIye3RjoH/SkYRb1uMZeOY9jkX5xxNEPmXXCT1z0=',
   'content/it/lessons/meccanica/indice.json': 'tXbPS3ywbbSfrfE4N0mY7B7hfNxHz2natSvGOS1Qu/I=',
-  'crediti.html': '7DFdNBBIBvFOvPoBy62Ny536oTtL99Ik+JDJUPYFhQY=',
+  'crediti.html': 'U/k0MGn/m44mK0777u3RuJ48wCndsHfDXpI3FpbucFM=',
   'en/bibliography.html': 'RkTK5eYMY1+G3ZOsMDq9rjrbQ9AICl5R0Z0GZu1G16g=',
-  'en/credits.html': 'viw6cX/Cn8fL7n5sacM0uKYH/ZrSiVgK4nDJ8Y9Px/Q=',
+  'en/credits.html': 'hA9TeoTYuYtK1xNAf5oN16nbHO5gYjxOJOskfC/4jLs=',
   'en/glossary.html': 'cBMZCX0kHi+7M8kEBWb6imeAguVFsNCXWEDeGhmhg/A=',
   'en/index.html': 'Nl0+g6aQPHRRtfpRQ81ySYA2Ax8zlb80xi/byp+C4G0=',
   'en/lab.html': '8wB3Gj47jJpLFoRibf2sIkF5fF8ZrVzidWVBq2t3388=',
