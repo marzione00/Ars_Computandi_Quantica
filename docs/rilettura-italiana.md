@@ -55,6 +55,7 @@ Le sigle O, A e M indicano rispettivamente le sezioni [Origini](../site/content/
 | 35 | Seconda lettura di Meccanica | Ipotesi delle dimostrazioni, passaggio dai modelli classici a quelli quantistici e interpretazione dei risultati nelle lezioni M.1–M.10 e nei tre esempi | Completata |
 | 36 | Seconda lettura di Fenomeni | Fase relativa, basi di misura e contrasto delle frange nelle lezioni 1.1–1.4 e nei due esempi | Completata |
 | 37 | Seconda lettura di Matematica | Basi di misura, unitarietà, osservabili, dispersione degli esiti e correlazioni nelle lezioni 2.1–2.5 e nei due esempi | Completata |
+| 38 | Seconda lettura di Circuiti | Ordine delle porte, ripristino degli ausiliari e numero di interrogazioni nelle lezioni 3.1–3.3 e nei tre esempi | Completata |
 
 ## Verifica e registro
 
@@ -622,3 +623,17 @@ In [2.5](../site/content/it/lessons/2/05-tensore.md) si ricostruiscono i due fat
 Nel primo esempio si è aggiunta una porta H su ciascun qubit dopo le quattro rotazioni. Si sono ottenute soltanto le stringhe 00 e 10, entrambe con probabilità 1/2. La stessa distribuzione compare nel secondo esempio, in cui si misura X su un qubit di una coppia di Bell e su un qubit indipendente nello stato più. Preparando entrambi i qubit misurati nello stato più, si è ottenuto 00 con certezza.
 
 Rispetto alla versione 1.9.18 restano invariati i 30 identificatori, le 154 espressioni matematiche in linea, le 24 formule isolate, la tabella, le fonti, i programmi e i risultati attesi. Gli indici analitici italiano e inglese conservano le stesse destinazioni. Sono state superate 152 prove unitarie e le verifiche di stile e integrità. In Chromium, a 320 e 1366 pixel di larghezza, si sono controllati i 22 fotogrammi delle cinque figure, gli undici programmi, i cinque suggerimenti e i cinque esercizi. Il correttore ha accettato le soluzioni e respinto i programmi iniziali e le sei risposte errate.
+
+### Tappa 38 · Seconda lettura di Circuiti
+
+La seconda lettura ha interessato le tre lezioni e i [tre esempi di Circuiti](../site/content/it/examples/3.md), comprese le didascalie, i commenti ai programmi e le soluzioni degli esercizi. Fra gli 87 passi modificati figurano dodici titoli di sezioni o di esempi.
+
+In [3.1](../site/content/it/lessons/3/01-leggere.md) si confrontano i due ordini in cui si possono applicare H e CNOT a partire dallo stato 00. Se si applica prima H al controllo, si prepara una coppia di Bell e si leggono 00 e 11 con uguale probabilità. Se si applica prima la CNOT, il bersaglio rimane nello stato zero e si leggono 00 e 10, ancora con uguale probabilità.
+
+In [3.2](../site/content/it/lessons/3/02-reversibile.md) si segue il qubit ausiliario durante il calcolo di una congiunzione. Al termine del circuito l’entropia nulla indica che il qubit è separato dal resto del registro. Per verificare che sia tornato allo stato zero si legge la quarta cifra di ciascuna delle otto righe della tabella.
+
+In [3.3](../site/content/it/lessons/3/03-deutsch.md) si ricava l’ampiezza della stringa nulla dalla prima riga della matrice di Hadamard. Nell’esempio a tre bit di Deutsch–Jozsa si spiega come passare dalle otto righe della scheda Ampiezze ai quattro possibili esiti della misura. Le righe 1000 e 1001, per esempio, differiscono soltanto per il valore del bersaglio. Ciascuna contribuisce per 1/8 alla probabilità di leggere 100, che vale dunque 1/4.
+
+Per gli esempi si sono verificati l’informazione mutua di ciascuna coppia di qubit dello stato GHZ, i quattro risultati del semisommatore e tutti i 64 elementi della matrice ottenuta scomponendo la porta di Toffoli.
+
+Rispetto alla tappa 37 restano invariati i 20 identificatori, le 57 espressioni matematiche in linea, le 11 formule isolate, la tabella, le fonti, i programmi e i risultati attesi. Gli indici analitici italiano e inglese conservano le stesse destinazioni. Sono state superate 152 prove unitarie e le verifiche di stile e integrità. In Chromium, a 320 e 1366 pixel di larghezza, si sono controllati i 12 fotogrammi delle tre figure, i nove programmi, i cinque suggerimenti e i tre esercizi. Il correttore ha accettato le soluzioni e respinto i programmi iniziali e le quattro risposte errate.
