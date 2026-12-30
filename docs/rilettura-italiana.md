@@ -57,6 +57,7 @@ Le sigle O, A e M indicano rispettivamente le sezioni [Origini](../site/content/
 | 37 | Seconda lettura di Matematica | Basi di misura, unitarietà, osservabili, dispersione degli esiti e correlazioni nelle lezioni 2.1–2.5 e nei due esempi | Completata |
 | 38 | Seconda lettura di Circuiti | Ordine delle porte, ripristino degli ausiliari e numero di interrogazioni nelle lezioni 3.1–3.3 e nei tre esempi | Completata |
 | 39 | Seconda lettura di Stringhe nascoste | Costo delle interrogazioni, segni delle ampiezze e rango del sistema nelle lezioni 4.1–4.3 e nei due esempi | Parziale |
+| 40 | Seconda lettura della trasformata di Fourier e della stima della fase | Lezione 5.1, sezione di 5.3 sull’algoritmo di Euclide e primo esempio del modulo 5 | Parziale |
 
 ## Verifica e registro
 
@@ -654,3 +655,17 @@ Nel primo esempio si è sostituito l’indice 1 con 0 nel ciclo delle CNOT, otte
 Rispetto alla tappa 38 restano invariati i 19 identificatori, le 166 espressioni matematiche in linea, le 17 formule isolate, le tabelle, le fonti, i programmi e i risultati attesi. Gli indici analitici italiano e inglese conservano le stesse destinazioni. Sono state superate 152 prove unitarie e le verifiche di stile e integrità.
 
 In Chromium, a 320 e 1366 pixel di larghezza, si sono controllati i 23 fotogrammi delle cinque figure, i sei programmi, i quattro suggerimenti e i tre esercizi. Il correttore ha accettato le tre soluzioni e respinto i programmi iniziali e le quattro risposte errate. Si sono provate anche due varianti per ciascuno degli esercizi di 4.2 e 4.3. In entrambi i casi il correttore ha accettato la soluzione equivalente e respinto quella che riproduceva la distribuzione degli esiti senza rispettare i vincoli sull’oracolo.
+
+### Tappa 40 · Seconda lettura della trasformata di Fourier e della stima della fase
+
+Si sono rivisti 43 passi, fra cui sette titoli, negli stessi testi della tappa 19. La revisione del modulo rimane parziale. Le lezioni 5.2 e 5.4, le altre sezioni di 5.3 e il secondo esempio conservano la formulazione precedente.
+
+In [5.1](../site/content/it/lessons/5/01-fourier.md) si riprende la convenzione di segno di A.4 e si spiega perché, nella trasformata rapida, il calcolo dei contributi degli indici pari e dispari serva per due coefficienti. Per il circuito a due qubit si sono confrontate con la (2) le quattro colonne della matrice. Con ingresso 01 le quattro ampiezze hanno modulo 1/2 e fasi di 0°, 90°, 180° e 270°. La lezione si conclude con l’onda di A.6 da cui prende avvio. Nel calcolo dell’ampiezza di 011 gli otto contributi valgono ciascuno 1/8 e la lettura è certa.
+
+Nel [primo esempio](../site/content/it/examples/5.md#fase_intermedia) si confrontano le stime di una fase di 0,3 giri con tre e quattro qubit. Per uno scarto massimo di un sedicesimo di giro, con tre qubit è ammissibile la sola lettura 010, di probabilità circa 0,578. Con quattro qubit sono ammissibili 0101 e 0100. La probabilità di leggere il punto più vicino è circa 0,876 e quella di rientrare nella tolleranza è circa 0,931. Si sono confrontate le distribuzioni del laboratorio con quelle ricavate dalla somma delle ampiezze.
+
+Nella [sezione di 5.3 sull’algoritmo di Euclide](../site/content/it/lessons/5/03-frazioni.md#euclide) si distingue la parte intera di 11/16, pari a zero, dai quozienti 1, 2 e 5 delle tre divisioni. Si sono controllati i resti, il numero di quadrati di ciascun lato nella figura e i quattro convergenti 0/1, 1/1, 2/3 e 11/16.
+
+Nei passi rivisti restano invariati rispetto alla tappa 39 i sette identificatori, le 48 espressioni matematiche in linea, le cinque formule isolate, le fonti, i programmi e i risultati attesi. Gli indici analitici italiano e inglese conservano le stesse destinazioni.
+
+Sono state superate 152 prove unitarie e le verifiche di stile e integrità. In Chromium, a 320 e 1366 pixel di larghezza, si sono controllati gli otto fotogrammi delle due figure, le direzioni delle quattro frecce nella scheda Ampiezze, i tre programmi e la variante a tre qubit. Nell’esercizio di 5.1 il correttore ha accettato sia le due H sia le due rotazioni di un quarto di giro attorno all’asse y. Ha respinto il programma iniziale, la risposta con una sola H, quella con uno scambio superfluo e quella con le rotazioni attorno all’asse x, che producono le stesse probabilità con fasi diverse.

@@ -102,21 +102,21 @@ c = measure a;
 
 I tre massimi corrispondono a 0, 5 e 11, gli interi più vicini a 0, 5,33 e 10,67.
 
-## Quozienti dell’algoritmo di Euclide e frazioni continue {#euclide}
+## Sviluppo in frazione continua mediante l’algoritmo di Euclide {#euclide}
 
-Per sviluppare 11/16 in **frazione continua** si separano a ogni divisione la parte intera e la parte frazionaria del quoziente. Il rapporto 16/11 vale uno più 5/11. Poiché il reciproco di 5/11 vale due più 1/5, si ottiene
+Il primo termine dello sviluppo di 11/16 in **frazione continua** è la parte intera del rapporto, ossia zero. Per trovare il termine successivo si prende il reciproco della parte frazionaria e se ne separa di nuovo la parte intera. Poiché 16/11 vale uno più 5/11 e il reciproco di 5/11 vale due più 1/5, si ottiene
 
 $$\frac{11}{16} = \frac{1}{1 + \frac{5}{11}} = \frac{1}{1 + \frac{1}{2 + \frac{1}{5}}}.$$
 
-I quozienti interi 1, 2 e 5 sono quelli dell’algoritmo di Euclide per il massimo comune divisore di 16 e 11. La prima divisione lascia resto 5, la seconda resto 1 e la terza, esatta, conclude il calcolo.
+I termini che seguono lo zero iniziale sono i quozienti dell’algoritmo di Euclide per il massimo comune divisore di 16 e 11. La divisione di 16 per 11 dà quoziente 1 e resto 5. Dividendo poi 11 per 5 si ottengono quoziente 2 e resto 1, per cui l’ultima divisione, di 5 per 1, è esatta e dà il quoziente 5.
 
-La parte intera di 11/16 è zero. Fermandosi a questo primo termine e poi includendo un quoziente alla volta si ottengono i **convergenti** 0/1, 1/1, 2/3 e 11/16. Per esempio, con i soli quozienti 1 e 2 si prende il reciproco di uno più un mezzo, cioè 2/3.
+Troncando lo sviluppo dopo ciascun termine, a partire dallo zero iniziale, si ottengono i **convergenti** 0/1, 1/1, 2/3 e 11/16. Per esempio, se ci si ferma al quoziente 2, il denominatore della frazione esterna vale uno più un mezzo e il suo reciproco è 2/3.
 
 ```figura nome=quoziente
-Dal rettangolo di lati 16 e 11 si ritaglia un quadrato di lato 11. Nel rettangolo rimasto, di lati 11 e 5, entrano due quadrati di lato 5. La striscia residua si divide in cinque quadrati di lato 1. I tre quozienti indicano quanti quadrati si ritagliano a ciascun passo.
+Il quoziente di ogni divisione indica quanti quadrati si possono ritagliare lungo il lato maggiore del rettangolo usando come unità il lato minore. Dal rettangolo di lati 16 e 11 si ritaglia un quadrato di lato 11. Nel rettangolo che rimane, di lati 11 e 5, entrano due quadrati di lato 5 e la striscia residua contiene cinque quadrati di lato 1.
 ```
 
-Se $p_j/q_j$ è il convergente di indice j e $c_j$ il corrispondente termine dello sviluppo, il numeratore e il denominatore soddisfano le relazioni
+A partire da 0/1 e 1/1 si può ricavare ciascun convergente dai due precedenti. Indicando con $p_j/q_j$ il convergente di indice j e con $c_j$ il termine corrispondente dello sviluppo, si ottengono per il numeratore e il denominatore le relazioni di ricorrenza
 
 $$p_j = c_j\, p_{j-1} + p_{j-2}, \quad q_j = c_j\, q_{j-1} + q_{j-2}.$$
 

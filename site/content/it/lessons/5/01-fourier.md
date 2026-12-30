@@ -5,43 +5,47 @@ simbolo: onda
 slide: 192
 fonti: J. W. Cooley, J. W. Tukey, An Algorithm for the Machine Calculation of Complex Fourier Series, 1965 | M. T. Heideman, D. H. Johnson, C. S. Burrus, Gauss and the History of the Fast Fourier Transform, 1985 | D. Coppersmith, An Approximate Fourier Transform Useful in Quantum Factoring, 1994 | A. Yu. Kitaev, Quantum Measurements and the Abelian Stabilizer Problem, 1995 | Mermin, §3.5
 ---
-Nella lezione A.6 si è preparata su otto punti della griglia un’onda la cui fase avanza di tre ottavi di giro da un punto al successivo. Una misura della posizione darebbe ciascuno degli otto indici con la stessa probabilità, mentre dopo la trasformata inversa si legge con certezza 011, la scrittura binaria di tre. Per spiegare la differenza fra le due misure occorre stabilire come le fasi relative delle ampiezze determinino le probabilità di lettura.
+Nell’esempio di A.6 si è preparata su una griglia di otto punti un’onda la cui fase aumenta di tre ottavi di giro da un punto al successivo. Poiché le ampiezze hanno tutte lo stesso modulo, una misura della posizione dà ciascun indice con probabilità 1/8. Se prima della misura si applica la trasformata inversa, si legge invece con certezza 011. Le tre cifre esprimono in forma binaria il numero di giri compiuti dalla fase lungo un periodo della griglia.
 
-Nel trattato sulla propagazione del calore del 1822, Joseph Fourier rappresentò la distribuzione della temperatura mediante una serie di funzioni trigonometriche. Per una successione finita di dati, alle armoniche della serie corrispondono le onde discrete di A.4. La **trasformata di Fourier** permette di passare dai valori della successione ai coefficienti dello sviluppo in queste onde e, invertendo la trasformazione, di ricostruire i dati iniziali.
+Nel trattato del 1822 sulla propagazione del calore, Joseph Fourier espresse la distribuzione della temperatura mediante una serie trigonometrica. Per una successione finita di dati, alle armoniche della serie corrispondono le onde discrete studiate in A.4. La **trasformata di Fourier** permette di ricavare dai campioni i coefficienti dello sviluppo in queste onde e, invertendo la trasformazione, di ricostruire la successione iniziale.
 
-## Convenzione di segno e calcolo della trasformata discreta {#discreta}
+## Segno dell’esponente e trasformata rapida di Fourier {#discreta}
 
-Per una successione di $Q$ numeri complessi $a_0, \ldots, a_{Q-1}$ si adotta in questo modulo la convenzione
+In questo modulo si definisce la trasformata discreta di una successione di $Q$ numeri complessi $a_0, \ldots, a_{Q-1}$ mediante la formula
 
 $$\hat{a}_y = \frac{1}{\sqrt{Q}} \sum_{x=0}^{Q-1} a_x\, e^{2\pi i\, x y / Q}.$$
 
-Nella (5) di A.4 l’esponente ha segno negativo perché il calcolo dei coefficienti richiede il prodotto scalare con ciascun vettore della base di Fourier. Poiché il fattore di normalizzazione è lo stesso nelle due formule, il cambiamento di segno nella (1) dà la trasformazione inversa a quella di A.4.
+Nella (5) di A.4 ciascun coefficiente è il prodotto scalare di un vettore della base di Fourier con la successione assegnata. Poiché nel prodotto scalare si coniugano le componenti del primo vettore, l’esponente ha segno negativo. Nella (1) si è scelto il segno positivo, mantenendo lo stesso fattore di normalizzazione. La trasformata diretta di questo modulo coincide quindi con l’inversa di quella di A.4.
 
-Il calcolo diretto della (1) richiede $Q$ prodotti per ciascuno dei $Q$ valori di $y$, quindi un numero di operazioni aritmetiche dell’ordine di $Q^2$. Se la lunghezza della successione è una potenza di due, conviene separare i termini di indice pari da quelli di indice dispari, poiché ciascuna delle due somme si riconduce a una trasformata di lunghezza dimezzata. Dato che ciascun risultato parziale serve per due diversi indici di uscita, ripetendo la suddivisione fino a ottenere successioni di un solo termine si riduce il numero di operazioni all’ordine di $Q \log_2 Q$.
+Il calcolo diretto della (1) richiede $Q$ prodotti per ciascuno dei $Q$ valori di $y$, quindi un numero di operazioni aritmetiche dell’ordine di $Q^2$. Se la lunghezza della successione è una potenza di due, conviene separare i termini di indice pari da quelli di indice dispari.
 
-James Cooley e John Tukey pubblicarono nel 1965 l’algoritmo della **trasformata rapida**. Heideman, Johnson e Burrus riconobbero un procedimento analogo in uno scritto postumo di Carl Friedrich Gauss sul calcolo delle orbite degli asteroidi, databile intorno al 1805.
+Si aumenti l’indice di uscita di metà della lunghezza della successione. Nella (1) la fase del termine di indice 1 aumenta di mezzo giro, quella del termine di indice 2 di un giro, quella del termine di indice 3 di un giro e mezzo e così via. I termini di indice pari rimangono dunque invariati, mentre quelli di indice dispari cambiano segno.
 
-## Fasi dei singoli qubit e ordine delle cifre nel circuito {#quantistica}
+Per ottenere i due coefficienti basta quindi aggiungere il contributo dei termini dispari a quello dei termini pari nel primo caso e sottrarlo nel secondo. Il calcolo dei due contributi si riconduce a due trasformate di lunghezza dimezzata. Ripetendo la suddivisione fino a successioni di un solo termine, si riduce il numero di operazioni all’ordine di $Q \log_2 Q$.
 
-La **trasformata di Fourier quantistica**, abbreviata in QFT, applica la (1) alle ampiezze di un registro di $n$ qubit, per il quale $Q = 2^n$. Se l’ingresso è un vettore della base di calcolo, nella somma sopravvive un solo termine e si ottiene
+James Cooley e John Tukey pubblicarono nel 1965 questo algoritmo, noto come **trasformata rapida** di Fourier. In uno scritto postumo di Carl Friedrich Gauss dedicato al calcolo delle orbite degli asteroidi e databile intorno al 1805, Heideman, Johnson e Burrus riconobbero un procedimento analogo.
+
+## Fasi dei singoli qubit e ordine delle porte nel circuito {#quantistica}
+
+La **trasformata di Fourier quantistica**, abbreviata in QFT, applica la (1) alle ampiezze di un registro di $n$ qubit, per il quale $Q = 2^n$. Se il registro è in uno stato della base di calcolo, una sola ampiezza d’ingresso è diversa da zero. Per ciascun indice di uscita la somma nella (1) si riduce quindi a un termine e si ottiene
 
 $$\ket{x} \mapsto \frac{1}{\sqrt{Q}} \sum_{y=0}^{Q-1} e^{2\pi i\, x y / Q} \ket{y},$$
 
-dove $x$ indica l’ingresso e $y$ l’indice di ciascuna ampiezza in uscita. Poiché gli esponenziali hanno modulo uno, tutti gli esiti sono equiprobabili, qualunque sia l’ingresso. L’ingresso determina lo sfasamento fra termini consecutivi. Se si include il passaggio dall’ultimo indice al primo, la fase compie in tutto $x$ giri.
+dove $x$ è l’indice dello stato iniziale e $y$ quello di ciascun termine della sovrapposizione finale. Poiché gli esponenziali hanno tutti modulo uno, gli esiti di una misura nella base di calcolo sono equiprobabili. L’indice iniziale determina lo sfasamento fra termini consecutivi. Se si include il passaggio dall’ultimo termine al primo, la fase compie in tutto $x$ giri.
 
 ```figura nome=fasori
-Le otto frecce rappresentano le ampiezze in ordine di indice, da 0 a 7. La fase si misura in senso antiorario a partire dalla direzione della prima freccia. Per gli ingressi 0, 1, 2 e 3 lo sfasamento fra frecce consecutive vale rispettivamente 0°, 45°, 90° e 135°.
+Le otto frecce di uguale lunghezza rappresentano le ampiezze in ordine di indice, da 0 a 7. Gli angoli si misurano in senso antiorario a partire dalla prima freccia. Per gli ingressi 0, 1, 2 e 3 lo sfasamento fra frecce consecutive è rispettivamente di 0°, 45°, 90° e 135°.
 ```
 
-Scrivendo l’indice di uscita nella forma $y = \sum_k y_k 2^k$ si ottiene nell’esponente della (2) una somma, per cui il termine esponenziale si scompone in un prodotto di fattori, uno per ciascuna cifra di $y$. Sommando separatamente sui due valori di ciascuna cifra si ottiene, per un ingresso della base di calcolo, il prodotto tensoriale di $n$ stati
+Scrivendo l’indice di uscita in cifre binarie, $y = \sum_k y_k 2^k$, si ottiene nell’esponente della (2) una somma. Il fattore esponenziale si scompone perciò in un prodotto, con un fattore per ogni cifra di $y$. Quando la cifra è zero il fattore vale uno, mentre quando è uno la fase dipende dal peso binario della cifra. Sommando separatamente sui due valori di ogni cifra si può dunque scrivere lo stato della (2) come prodotto tensoriale di $n$ stati di un qubit,
 
 $$\frac{1}{\sqrt{Q}} \bigotimes_{k} \left( \ket{0} + e^{2\pi i\, x 2^k / 2^n} \ket{1} \right).$$
 
-Nel fattore di indice $k$ contano soltanto le ultime $n - k$ cifre di $x$, perché ciascuna delle precedenti aggiunge alla fase un numero intero di giri. Per $k = n - 1$ la fase dipende dalla sola cifra $x_0$ e vale zero oppure $\pi$. I due stati corrispondenti sono lo stato più e lo stato meno, che si ottengono applicando H al qubit di ingresso che contiene $x_0$.
+Nel fattore di indice $k$ la fase dipende soltanto dalle ultime $n - k$ cifre di $x$, perché ciascuna cifra precedente, se vale uno, aggiunge un numero intero di giri. Per $k = n - 1$ conta la sola cifra $x_0$. A seconda che essa valga zero o uno, la fase relativa è zero oppure $\pi$. I due stati corrispondenti, più e meno, si ottengono applicando la porta H al qubit che contiene $x_0$.
 
-Nel fattore successivo la penultima cifra determina il segno introdotto dalla porta H, mentre l’ultima controlla una rotazione che aggiunge $\pi/2$ alla fase relativa quando la cifra vale uno. Per il fattore che dipende da tre cifre occorrono due porte di **fase controllata**, una per la rotazione di un quarto di giro e l’altra per quella di $\pi/4$ radianti. Poiché il circuito produce i fattori della (3) in ordine inverso rispetto alle cifre di uscita, per disporli nell’ordine convenuto occorre scambiare i qubit a due a due.
+Nel fattore successivo la penultima cifra determina il segno introdotto dalla porta H, mentre l’ultima, se vale uno, aggiunge $\pi/2$ alla fase. Per il fattore che dipende dalle ultime tre cifre occorrono, dopo H, due porte di **fase controllata**. La penultima cifra controlla una rotazione di un quarto di giro e l’ultima una rotazione di $\pi/4$ radianti.
 
-Nel programma a due qubit la porta H agisce dapprima sul qubit di sinistra. Quello di destra conserva così il valore d’ingresso finché non ha svolto la funzione di controllo.
+Nel programma a due qubit si prepara per primo il fattore che dipende da entrambe le cifre. La prima H agisce sul qubit di sinistra, così che quello di destra conservi il valore iniziale quando controlla la rotazione. Dopo la rotazione si applica H anche a destra e si scambiano i due fattori per disporli nell’ordine della (3).
 
 ```esempio vista=amplitudes
 // Il circuito trasforma l’ingresso 01 nella seconda colonna della matrice di Fourier.
@@ -66,19 +70,25 @@ swap q[1], q[0];
 11 1/4
 ```
 
-Per $x = 1$ la (2) prevede uno sfasamento di un quarto di giro fra indici consecutivi. Nella scheda **Ampiezze** le frecce associate a 00, 01, 10 e 11 formano infatti angoli di 0°, 90°, 180° e 270°. La lunghezza comune corrisponde a un modulo di 1/2, da cui si ricavano le quattro probabilità di 1/4 riportate in tabella.
+Per $x = 1$ la (2) prevede uno sfasamento di un quarto di giro fra termini consecutivi. Nella scheda **Ampiezze**, dopo lo scambio, le frecce di 00, 01, 10 e 11 formano infatti angoli di 0°, 90°, 180° e 270°. Elevando al quadrato il modulo comune di 1/2 si ritrova la probabilità di 1/4 assegnata in tabella a ciascun esito.
 
-Nel circuito su $n$ qubit ogni linea riceve una porta H e ogni coppia di linee partecipa a una delle $n(n-1)/2$ porte di fase controllata. Per completare il conteggio occorre aggiungere uno scambio per ogni coppia di cifre simmetriche rispetto al centro del registro. Nel 1994 Don Coppersmith studiò una versione approssimata della trasformata in cui si omettono le rotazioni di angolo minore. Fissata la tolleranza sull’errore, il numero di porte può così scendere all’ordine di $n \log n$.
+Nel circuito a $n$ qubit si comincia dal fattore che dipende da tutte le cifre. A ciascuna linea si applica una porta H e a ogni coppia di linee una delle $n(n-1)/2$ porte di fase controllata. I fattori si trovano così in ordine inverso rispetto alla (3). Per disporli in ordine di peso decrescente si scambiano a due a due i qubit equidistanti dal centro del registro.
 
-## Stima della fase mediante la trasformata inversa {#frequenza}
+Nel 1994 Don Coppersmith studiò una versione approssimata della trasformata in cui si omettono le rotazioni di angolo minore. Fissata la tolleranza sull’errore, il numero di porte si può così ridurre all’ordine di $n \log n$.
 
-Si consideri uno stato in cui tutte le ampiezze abbiano lo stesso modulo e quella di indice y abbia fase $2\pi\phi y$ rispetto a quella di indice zero. Poiché un giro intero lascia invariata l’ampiezza, l’incremento di fase fra indici consecutivi si può esprimere in giri con un numero compreso fra zero incluso e uno escluso. Se $\phi = m/2^n$ con $m$ intero, lo stato coincide con quello che si ottiene dalla (2) per $x = m$. La trasformata inversa restituisce allora $\ket{m}$ e dalla lettura delle cifre binarie si ricava esattamente $\phi$.
+## Stima della fase e risoluzione della griglia {#frequenza}
 
-Nel 1995 Alexei Kitaev studiò il problema della **stima della fase** di un autovalore di un operatore unitario. Si supponga di poter preparare un autovettore corrispondente all’autovalore $e^{2\pi i \phi}$. Applicare l’operatore all’autovettore produce soltanto una fase globale, che non influisce sulle probabilità di misura. Se però l’operazione è controllata da un qubit nello stato più, soltanto il termine in cui il controllo vale uno acquista quella fase. La fase diventa quindi osservabile per interferenza sul qubit di controllo, come nel ritorno di fase della lezione 3.1.
+Si consideri uno stato in cui tutte le ampiezze abbiano lo stesso modulo e quella di indice y abbia fase $2\pi\phi y$ rispetto a quella di indice zero. Poiché un giro intero lascia invariata l’ampiezza, l’incremento di fase fra indici consecutivi si può esprimere in giri con un numero compreso fra zero incluso e uno escluso.
 
-Con più qubit di controllo si può assegnare a ciascuno una potenza dell’operatore il cui esponente è il peso binario della cifra. Nel termine di indice tre, per esempio, agiscono l’operatore e il suo quadrato, per cui lo sfasamento rispetto al termine di indice zero è triplo. Si ottiene così la successione di fasi a cui si applica la trasformata inversa per stimare $\phi$.
+Se $\phi = m/2^n$ con $m$ intero, lo stato coincide con quello che si ottiene ponendo $x = m$ nella (2). La trasformata inversa restituisce dunque $\ket{m}$ e per ricavare $\phi$ basta dividere l’intero letto sul registro per il numero dei punti della griglia.
 
-Per riprodurre l’onda di A.6 il programma impone direttamente con le porte di fase un incremento di tre ottavi di giro. Si può così verificare che la misura restituisce il numeratore della frazione senza dover preparare un autovettore in un secondo registro.
+Nel 1995 Alexei Kitaev studiò il problema della **stima della fase** di un autovalore di un operatore unitario. Si supponga di poter preparare un autovettore corrispondente all’autovalore $e^{2\pi i \phi}$. Applicando l’operatore all’autovettore si introduce una fase globale, che lascia invariate le probabilità di misura.
+
+Se un qubit nello stato più controlla l’operazione, soltanto il termine in cui il controllo vale uno acquista la fase dell’autovalore. Lo sfasamento fra i due termini diventa osservabile per interferenza sul qubit di controllo, come nel ritorno di fase studiato in 3.1.
+
+Con più qubit di controllo si associa a ciascuna cifra una potenza dell’operatore il cui esponente è il peso binario della cifra. L’indice tre, per esempio, ha due cifre non nulle, di peso uno e due. Nel termine corrispondente agiscono quindi l’operatore e il suo quadrato, per cui lo sfasamento rispetto al termine di indice zero è triplo. Si ottiene così la successione di fasi a cui si applica la trasformata inversa per stimare $\phi$.
+
+Nel programma seguente le porte di fase preparano direttamente l’onda di A.6, con un incremento di tre ottavi di giro fra punti consecutivi. Si può così esaminare l’azione della trasformata inversa senza dover preparare un autovettore in un secondo registro. L’istruzione `inv @ qft3` applica le inverse delle porte della trasformata diretta a partire dall’ultima.
 
 ```esempio vista=interference
 // La trasformata inversa identifica l’onda che compie tre giri su otto punti.
@@ -120,23 +130,23 @@ c = measure q;
 011 1
 ```
 
-Se $\phi$ non è un multiplo di $2^{-n}$, la trasformata inversa distribuisce la probabilità fra più esiti. La distanza fra le fasi si misura sulla circonferenza, dove un giro equivale a zero giri. Per il punto della griglia più vicino alla fase vera, la probabilità di lettura è almeno $4/\pi^2 \approx 0{,}405$. Se la fase cade a metà fra due punti consecutivi, il limite vale per ciascuno di essi. La dimostrazione si trova nell’appendice C del lavoro di Cleve, Ekert, Macchiavello e Mosca citato nella lezione 3.3.
+Se $\phi$ non è un multiplo di $2^{-n}$, la trasformata inversa assegna probabilità non nulla a più esiti. Per stabilire quale punto della griglia sia il più vicino si misura la distanza sulla circonferenza, dove un giro equivale a zero giri. La probabilità di leggere il punto più vicino è almeno $4/\pi^2 \approx 0{,}405$. Se la fase è equidistante da due punti consecutivi, il limite vale per ciascuno di essi. La dimostrazione si trova nell’appendice C del lavoro di Cleve, Ekert, Macchiavello e Mosca citato in 3.3.
 
-Se nell’istruzione di fase del programma si sostituisce 3/8 con 0.3, le due letture più probabili sono 010 e 011, che corrispondono a 2/8 e 3/8 di giro. Le rispettive probabilità, circa 0,578 e 0,259, si possono confrontare con quelle ottenute su quattro qubit nel primo esempio della raccolta.
+Se nell’istruzione `p` si sostituisce `3/8` con `0.3`, la fase di 0,3 giri cade fra 2/8 e 3/8 di giro. Il primo valore dista dalla fase assegnata 0,05 giri, il secondo 0,075. Alle due letture corrispondenti, 010 e 011, spettano le probabilità più alte, rispettivamente circa 0,578 e 0,259.
 
-Benché ogni qubit aggiunto dimezzi il passo della griglia, la probabilità di leggere il singolo punto più vicino può anche diminuire. Se si fissa invece una tolleranza angolare e si sommano le probabilità di tutte le letture che vi rientrano, la somma tende a uno al crescere del numero di qubit.
+Aggiungendo un qubit si dimezza il passo della griglia, ma la probabilità di leggere il singolo punto più vicino può anche diminuire. Se si fissa una tolleranza angolare positiva e si sommano le probabilità degli esiti che vi rientrano, la somma tende a uno al crescere del numero di qubit. Nel primo esempio della raccolta si confrontano i due criteri ripetendo la stima di 0,3 giri con quattro qubit.
 
-## Costo della trasformata e accesso ai coefficienti di Fourier {#classico}
+## Costo della trasformata rapida e del circuito quantistico {#classico}
 
-Il circuito esatto impiega un numero di porte dell’ordine di $n^2$, mentre la trasformata rapida richiede un numero di operazioni aritmetiche dell’ordine di $n 2^n$. Per interpretare il confronto occorre precisare quali dati siano disponibili all’ingresso e quali debbano essere restituiti.
+Il circuito esatto richiede un numero di porte dell’ordine di $n^2$, mentre la trasformata rapida richiede un numero di operazioni aritmetiche dell’ordine di $n 2^n$. Per confrontare i due costi occorre precisare in quale forma siano disponibili i dati e quale risultato si voglia ottenere.
 
-La trasformata rapida calcola tutti i $2^n$ coefficienti a partire dalla successione dei campioni. Il circuito quantistico agisce su uno stato già preparato e una misura restituisce un solo indice, con probabilità pari al quadrato del modulo del coefficiente corrispondente. Se si parte da una tabella di $2^n$ valori arbitrari, anche la preparazione dello stato richiede in generale un numero di porte esponenziale nel numero di qubit.
+La trasformata rapida calcola tutti i $2^n$ coefficienti di Fourier a partire dalla successione dei campioni. Il circuito trasforma le ampiezze di uno stato già preparato e una misura restituisce un solo indice, con probabilità pari al quadrato del modulo del coefficiente corrispondente. Se si parte da una tabella di $2^n$ valori arbitrari, anche la preparazione dello stato richiede in generale un numero di porte esponenziale nel numero di qubit.
 
-Nell’esempio di A.6 l’onda si prepara invece con una porta H e una rotazione di fase per qubit. Poiché si cerca l’indice dell’onda e tutta la probabilità è concentrata su 011, una sola misura dopo la trasformata inversa fornisce il dato richiesto.
+Per preparare l’onda di A.6 bastano invece una porta H e una rotazione di fase su ciascun qubit. Nel calcolo dell’ampiezza di 011, la trasformata inversa compensa esattamente le fasi introdotte durante la preparazione. Poiché ciascuno degli otto contributi vale 1/8, la loro somma è uno e una sola misura restituisce con certezza l’indice dell’onda.
 
-## Esercizio: Preparazione della trasformata dello stato 00 {#qft_zero}
+## Esercizio: Numero minimo di porte per la trasformata dello stato 00 {#qft_zero}
 
-Si prepari la trasformata di Fourier di $\ket{00}$ con il minor numero possibile di porte. Le quattro ampiezze devono avere lo stesso modulo e la stessa fase. Se un’unica istruzione applica la stessa porta a ciascun qubit, si contano due porte.
+Si prepari la trasformata di Fourier di $\ket{00}$ con il minor numero possibile di porte. Le quattro ampiezze devono coincidere sia in modulo sia in fase. Una sola istruzione che applichi la stessa porta a entrambi i qubit del registro conta come due porte.
 
 ```inizio
 qubit[2] q;
@@ -153,8 +163,8 @@ qubit[2] q;
 h q[1];
 ```
 ```regola numero=2
-Si contino le porte dopo l’espansione delle istruzioni sul registro. Per preparare le quattro ampiezze uguali bastano due porte.
+Si contino le porte dopo aver espanso le istruzioni sul registro. Per ottenere lo stato richiesto sono sufficienti due porte.
 ```
 ```suggerimento
-Nel circuito a due qubit si consideri il valore del controllo al momento della fase controllata. Si stabilisca poi se lo scambio finale modifica il prodotto di due stati uguali.
+Si riprenda il circuito a due qubit con ingresso 00. Si determini il valore del controllo nel momento in cui agisce la porta di fase e si esamini l’effetto dello scambio finale su due qubit preparati nello stesso stato.
 ```
