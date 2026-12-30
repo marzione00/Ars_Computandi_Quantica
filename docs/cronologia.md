@@ -2,6 +2,14 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 1.9.24
+
+Le [tappe 50 e 51 della rilettura italiana](rilettura-italiana.md#tappa-50--seconda-lettura-delle-animazioni-di-meccanica-e-dei-moduli-da-1-a-8) riguardano le animazioni di Meccanica e dei moduli successivi, i messaggi del laboratorio e le istruzioni di 14 esperimenti. Il registro elenca le figure e gli esperimenti che conservano la formulazione precedente.
+
+Nelle 57 figure modificate cambiano le spiegazioni di 194 fotogrammi e nove descrizioni accessibili. Per l’effetto Zenone si distingue la probabilità di ottenere 0 in tutte le misure da quella di ottenere 0 nell’ultima. Nella figura sul teletrasporto si precisa di quali informazioni disponga Bob prima di ricevere i due bit di Alice.
+
+Nel laboratorio il compilatore indica quali operandi controllare quando uno stesso qubit compare due volte fra gli argomenti di una porta. Il correttore spiega in quali circostanze una misura o un ripristino impediscano il confronto fra gli stati finali. La scheda **Ampiezze** riporta la probabilità complessiva degli stati che non compaiono nella figura.
+
 ## 1.9.23
 
 Le [tappe 47, 48 e 49 della rilettura italiana](rilettura-italiana.md#tappa-47--seconda-lettura-della-guida-e-delle-pagine-introduttive) riguardano la guida del laboratorio, le pagine introduttive, le note bibliografiche e le animazioni di Fondamenti, Origini, Algebra e glossario. Il registro indica le parti che conservano la formulazione precedente.
