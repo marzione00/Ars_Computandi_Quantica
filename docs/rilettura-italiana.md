@@ -777,3 +777,5 @@ Si sono eseguiti gli otto programmi e sei varianti. Per lo scambio di entangleme
 Nelle 32 voci restano invariati i titoli, gli identificatori, le 42 espressioni matematiche, i 73 rinvii alle lezioni, gli 89 collegamenti fra voci e gli otto programmi. In Chromium si sono verificati i 100 fotogrammi delle figure. Le prove a 320, 360, 390 e 1366 pixel di larghezza hanno riguardato la disposizione del testo, le formule, le didascalie e le destinazioni dei collegamenti.
 
 Sono state superate le 152 prove unitarie e le verifiche di stile e integrità.
+
+Le tappe 44, 45 e 46 sono raccolte nella [versione 1.9.22](cronologia.md#1922).

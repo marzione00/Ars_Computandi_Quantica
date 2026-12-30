@@ -2,6 +2,14 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 1.9.22
+
+Le [tappe 44, 45 e 46 della rilettura italiana](rilettura-italiana.md#tappa-44--seconda-lettura-del-glossario-dai-fondamenti-classici-allalgebra) riguardano 132 definizioni del glossario e le didascalie delle rispettive figure e dei circuiti. Le altre nove voci conservano la formulazione precedente. Restano invariati i titoli, le formule, i programmi e i rinvii nelle due direzioni fra glossario e lezioni.
+
+Per il problema dell’arresto si precisa perché nella dimostrazione compaiano due copie della descrizione di una macchina. Nella voce sul principio di Fermat si confrontano i tempi di percorrenza lungo due cammini fra gli stessi punti. Nelle voci dedicate alla misura si specifica in quale base si leggono le probabilità indicate nelle figure.
+
+Le didascalie dei circuiti illustrano anche alcune varianti che si possono eseguire nel laboratorio. Per individuare il qubit di controllo di una CNOT si provano ingressi diversi da 00. Nello scambio di entanglement si segue l’effetto delle correzioni sui due qubit esterni per ciascun esito della misura sui due qubit interni.
+
 ## 1.9.21
 
 La [tappa 43 della rilettura italiana](rilettura-italiana.md#tappa-43--seconda-lettura-del-modulo-8) riguarda alcuni paragrafi delle lezioni 8.1 e 8.3 e la lezione conclusiva del modulo 8. Il registro precisa quali parti conservano la formulazione precedente.
