@@ -38,7 +38,7 @@ const TRIALS = [
 
 export function figure() {
   const scene = new Scene(
-    it`Probabilità di rivelazione alle due uscite di un interferometro al variare della fase relativa e con un cammino chiuso`,
+    it`Probabilità di rivelazione alle uscite di un interferometro al variare della fase relativa e alla chiusura di uno dei due cammini`,
   );
   scene.board([500, 290]);
   scene.wire([START, PATHS[0][0]]);
@@ -70,10 +70,10 @@ export function figure() {
 
   const steps = [
     it`Il primo divisore prepara una sovrapposizione dei due cammini. Al secondo divisore le ampiezze si ricombinano e determinano le probabilità di rivelazione alle due uscite.`,
-    it`A parità di cammino ottico, le ampiezze che contribuiscono all’uscita 1 sono opposte e si annullano. Tutte le particelle raggiungono l’uscita 0.`,
-    it`Uno sfasamento di 90° fra i due cammini annulla il termine d’interferenza. Ciascun rivelatore registra in media metà delle particelle incidenti.`,
+    it`A parità di cammino ottico le due ampiezze all’uscita 1 si cancellano perché hanno lo stesso modulo e segno opposto. Tutte le particelle raggiungono quindi l’uscita 0.`,
+    it`Uno sfasamento di 90° fra i due cammini annulla il termine d’interferenza, per cui ciascun rivelatore registra in media metà delle particelle incidenti.`,
     it`Con uno sfasamento di 180° l’interferenza diventa distruttiva all’uscita 0 e costruttiva all’uscita 1, dove si registrano tutte le particelle.`,
-    it`Chiudendo un cammino si assorbe metà del fascio incidente. Il secondo divisore ripartisce in parti uguali il fascio rimanente, perciò ciascun rivelatore riceve un quarto delle particelle iniziali.`,
+    it`Quando si chiude un cammino, metà del fascio incidente viene assorbita. Il secondo divisore ripartisce a metà il fascio residuo e a ciascuna uscita giunge quindi un quarto delle particelle incidenti.`,
   ];
   function show(k, t) {
     const { phase, exit, closed } = TRIALS[k];

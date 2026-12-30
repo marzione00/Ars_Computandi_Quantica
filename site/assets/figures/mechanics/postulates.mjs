@@ -29,10 +29,10 @@ export function subspace() {
     return [v, v.map(value => value / size)];
   });
   const steps = [
-    it`Il vettore di stato ha componenti 0,64, −0,48 e 0,60. Al primo autovalore dell’osservabile corrisponde l’intero piano, al secondo la retta verticale.`,
-    it`Il primo esito ha probabilità ${number(flat, 2)}, pari alla somma dei quadrati delle prime due componenti. La proiezione di Lüders sul piano, una volta normalizzata, conserva il rapporto fra queste componenti.`,
-    it`Il quadrato della terza componente dà la probabilità del secondo esito, pari a ${number(1 - flat, 2)}. In questo caso il vettore di stato dopo la misura è il versore verticale.`,
-    it`Una misura più fine distingue anche due direzioni ortogonali nel piano. Se si ottiene la direzione indicata, resta una sola delle due componenti che la misura precedente conservava insieme.`,
+    it`Al primo autovalore è associato il piano orizzontale, al secondo la retta verticale. Nella base della figura il vettore di stato ha componenti 0,64, −0,48 e 0,60.`,
+    it`Sommando i quadrati delle prime due componenti si ottiene la probabilità del primo esito, pari a ${number(flat, 2)}. Nella misura di Lüders la proiezione sul piano e la successiva normalizzazione conservano il rapporto fra le due componenti.`,
+    it`Al secondo esito corrisponde la probabilità ${number(1 - flat, 2)}, pari al quadrato della terza componente. La proiezione sulla retta verticale, una volta normalizzata, dà il versore di quella retta.`,
+    it`Una misura più fine distingue anche due direzioni ortogonali nel piano. La proiezione sull’asse indicato elimina la componente lungo l’altro asse, che la misura di Lüders conservava.`,
   ];
   function show(k, t) {
     const [near, far] = ends[k];
@@ -81,9 +81,9 @@ export function axes() {
   );
   const told = [0, 1, 2, 3].map(k => squares(triad(k)).map(value => number(value, 2)));
   const steps = [
-    it`Le barre indicano i quadrati delle proiezioni del vettore di stato sui tre assi. Le probabilità dei tre esiti, arrotondate ai centesimi, sono ${told[0][0]}, ${told[0][1]} e ${told[0][2]}.`,
-    it`Dopo la rotazione della base si leggono ${told[1][0]}, ${told[1][1]} e ${told[1][2]}. Il primo asse è quasi perpendicolare al vettore di stato e la probabilità corrispondente, circa 0,0025, si arrotonda a zero.`,
-    it`Nella terza base le probabilità sono ${told[2][0]}, ${told[2][1]} e ${told[2][2]}. Se si tiene fisso un asse e si ruotano gli altri due, la proiezione sul primo rimane invariata.`,
+    it`Le barre indicano i quadrati delle lunghezze delle proiezioni del vettore di stato sui tre assi. Le probabilità così ottenute valgono, ai centesimi, ${told[0][0]}, ${told[0][1]} e ${told[0][2]}.`,
+    it`Dopo la rotazione le barre indicano ${told[1][0]}, ${told[1][1]} e ${told[1][2]}. Poiché il primo asse è quasi perpendicolare al vettore di stato, la probabilità del primo esito è circa 0,0025 e si arrotonda a zero.`,
+    it`Nella terza base si ottengono le probabilità ${told[2][0]}, ${told[2][1]} e ${told[2][2]}. Se due assi ruotano attorno al terzo, la proiezione su quest’ultimo resta invariata e con essa la probabilità corrispondente.`,
     it`La quarta terna dà ${told[3][0]}, ${told[3][1]} e ${told[3][2]}. Per il teorema di Gleason, se la probabilità di ciascun asse è indipendente dalla terna e la somma vale uno per ogni terna, le probabilità seguono la regola di Born.`,
   ];
   function show(k, t) {
@@ -118,7 +118,7 @@ export function stayed(share, count) {
 const WATCHES = [1, 2, 4, 16];
 export function watched() {
   const scene = new Scene(
-    it`Effetto Zenone su un sistema a due livelli. Probabilità di ottenere solo zeri con una, due, quattro e sedici misure`,
+    it`Effetto Zenone in un sistema a due livelli e probabilità di ottenere solo zeri con una, due, quattro e sedici misure`,
   );
   const { at, points, marks, title } = wall(scene, { to: 1, wide: 440, tall: 170, depth: 130 });
   marks([0, 0.5, 1], x => number(x, 1));
@@ -133,10 +133,10 @@ export function watched() {
   scene.room(at(0, 1.1));
   const told = WATCHES.map(count => percent(stayed(1, count), 1));
   const steps = [
-    it`In assenza di misure intermedie l’impulso trasferisce il sistema da |0⟩ a |1⟩ nel tempo T. La probabilità di leggere zero all’istante T è quindi nulla.`,
-    it`A metà dell’impulso si legge zero con probabilità 1/2. Poiché in tal caso la probabilità di leggere zero alla fine è ancora 1/2, la sequenza 00 ha probabilità 1/4, ossia il ${told[1]}.`,
-    it`Con quattro misure equidistanti la probabilità di ottenere quattro zeri sale a circa il ${told[2]}. Dopo ogni esito zero la probabilità di transizione cresce inizialmente con il quadrato del tempo trascorso.`,
-    it`Con sedici misure la probabilità di ottenere sempre zero è circa l’${told[3]}. Se si considera soltanto l’ultima misura, si includono anche i ritorni a |0⟩ e la probabilità sale a circa l’86,7%.`,
+    it`In assenza di misure intermedie l’impulso trasferisce il sistema da |0⟩ a |1⟩ nel tempo T, per cui la probabilità di leggere zero all’istante T è nulla.`,
+    it`A metà dell’impulso si ottiene zero con probabilità 1/2. Se si è ottenuto zero, la probabilità di leggerlo di nuovo alla fine è 1/2, per cui la sequenza 00 ha probabilità 1/4, ossia il ${told[1]}.`,
+    it`Con quattro misure a intervalli uguali la probabilità di ottenere sempre zero sale a circa il ${told[2]}. Dopo ciascuno zero il sistema riparte da |0⟩ e la probabilità di transizione cresce inizialmente come il quadrato del tempo.`,
+    it`Con sedici misure la probabilità di ottenere sempre zero è circa l’${told[3]}. Quella di leggere zero all’ultima misura è maggiore, circa l’86,7%, perché comprende anche i ritorni a |0⟩ dopo un esito 1.`,
   ];
   function show(k, t) {
     lines.forEach((one, i) => one.fade(i === k ? 1 : i < k ? 0.35 : 0).reveal(i === k ? t : 1));

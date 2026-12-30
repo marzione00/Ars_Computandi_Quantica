@@ -40,9 +40,9 @@ export function helix() {
     { turns: 8, width: 0.13, middle: 0.55 },
   ];
   const steps = [
-    it`Per un’onda piana la fase varia linearmente con la posizione. La curva descrive un’elica di raggio costante, il cui quadrato dà la densità di probabilità.`,
-    it`Invertendo la quantità di moto si inverte il senso di avvolgimento dell’elica. La densità di probabilità rimane invariata perché dipende soltanto dal modulo della funzione d’onda.`,
-    it`Nel pacchetto gaussiano il raggio dell’elica diminuisce allontanandosi dal centro. La curva in ambra mostra come varia il quadrato di questo raggio con la posizione.`,
+    it`Per un’onda piana la fase varia linearmente con la posizione e il modulo rimane costante. L’elica ha quindi raggio costante e il quadrato del raggio dà la densità di probabilità.`,
+    it`Se la quantità di moto cambia segno, l’elica si avvolge in senso opposto conservando lo stesso raggio. Rimane quindi invariata anche la densità di probabilità.`,
+    it`Nel pacchetto gaussiano il raggio dell’elica si riduce con la distanza dal centro. Il suo quadrato, tracciato in ambra in funzione della posizione, dà il profilo della densità di probabilità.`,
   ];
   function show(k, t) {
     const [a, b] = [states[Math.max(0, k - 1)], states[k]];
@@ -102,9 +102,9 @@ export function current() {
   const shares = [0, 0.25, 0.5, 0.75];
   const steps = [
     it`All’istante iniziale la densità è maggiore nella metà sinistra della buca. La corrente di probabilità si annulla in ogni punto perché la funzione d’onda è reale.`,
-    it`Dopo un quarto di periodo la corrente verso destra raggiunge il massimo al centro della buca. Alle pareti la corrente rimane nulla per tutta la durata del moto.`,
-    it`Dopo mezzo periodo la densità è l’immagine speculare del profilo iniziale, con il massimo nella metà destra. In questo istante la corrente si annulla di nuovo in tutta la buca.`,
-    it`A tre quarti del periodo la densità ha lo stesso profilo che aveva dopo un quarto di periodo, mentre la corrente ha verso opposto e la probabilità nella metà sinistra cresce.`,
+    it`Dopo un quarto di periodo la corrente di probabilità è diretta verso destra e raggiunge il massimo al centro della buca. Sulle pareti impenetrabili resta nulla durante tutto il moto.`,
+    it`Dopo mezzo periodo la corrente si annulla di nuovo in tutta la buca. Il profilo della densità è il riflesso di quello iniziale rispetto al centro, con il massimo nella metà destra.`,
+    it`A tre quarti del periodo la densità ha di nuovo il profilo osservato dopo un quarto di periodo. La corrente è ora diretta verso sinistra e cresce la probabilità di trovare la particella in quella metà della buca.`,
   ];
   function show(k, t) {
     const share = between(shares, k, t);
@@ -154,10 +154,10 @@ export function fall() {
   const times = [0, 4 / 3, 3, 5];
   const told = times.map(time => number(falling(time).width, 1));
   const steps = [
-    it`La velocità iniziale del centro è diretta verso sinistra e la forza verso destra. Nelle unità in cui ħ e la massa valgono uno, la larghezza iniziale del pacchetto è ${told[0]}.`,
-    it`Nel punto di inversione la velocità del centro si annulla insieme a quella della particella classica. Il pacchetto continua intanto ad allargarsi.`,
-    it`Dopo l’inversione del moto il centro accelera verso destra insieme alla particella classica. La larghezza del pacchetto è ora circa ${told[2]}.`,
-    it`La forza uniforme modifica il moto del centro senza alterare la dispersione del pacchetto. La larghezza di circa ${told[3]} coincide con quella che si avrebbe nel moto libero allo stesso istante.`,
+    it`Il centro del pacchetto si muove inizialmente verso sinistra, in verso opposto alla forza applicata. Nelle unità in cui ħ e la massa valgono uno, la larghezza iniziale è ${told[0]}.`,
+    it`Nel punto di inversione si annullano insieme la velocità della particella classica e quella del centro del pacchetto. La larghezza del pacchetto continua a crescere.`,
+    it`Dopo l’inversione del moto il centro del pacchetto e la particella classica procedono verso destra con la stessa accelerazione. La larghezza del pacchetto è salita a circa ${told[2]}.`,
+    it`La forza uniforme modifica la traiettoria del centro e lascia invariata la legge di dispersione del pacchetto. La larghezza, circa ${told[3]}, è quella che si avrebbe allo stesso istante nel moto libero.`,
   ];
   function show(k, t) {
     const { middle, width } = falling(between(times, k, t));

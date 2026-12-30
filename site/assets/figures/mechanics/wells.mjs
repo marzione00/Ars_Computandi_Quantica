@@ -34,9 +34,9 @@ export function walls() {
   scene.room(at(0, 2.7));
   const told = states.map(({ energy }) => number(energy, 3));
   const steps = [
-    it`Per una buca profonda 2 eV, la linea tratteggiata indica l’energia fondamentale di circa ${told[0]} eV rispetto al fondo. La funzione d’onda si estende oltre entrambe le pareti.`,
+    it`Per una buca profonda 2 eV la linea tratteggiata indica l’energia dello stato fondamentale, circa ${told[0]} eV rispetto al fondo. Ai due lati della buca si distinguono le code della funzione d’onda.`,
     it`Quando la profondità scende a 1 eV le code esterne dell’autofunzione si allungano e l’energia fondamentale si riduce a circa ${told[1]} eV.`,
-    it`Anche a una profondità di 0,25 eV rimane uno stato legato, di energia circa ${told[2]} eV. La probabilità di trovare l’elettrone oltre le pareti supera un quinto.`,
+    it`Alla profondità di 0,25 eV la buca ammette ancora uno stato legato, di energia circa ${told[2]} eV rispetto al fondo. La probabilità di trovare l’elettrone fuori dalla buca supera il 20%.`,
   ];
   function show(k, t) {
     const depth = between(DEPTHS, k, t);
@@ -104,10 +104,10 @@ export function pair() {
   );
   scene.room(at(0, 1.6));
   const steps = [
-    it`Nello stato fondamentale l’autofunzione è pari e conserva lo stesso segno nelle due buche e nella barriera. L’energia è circa ${number(even.energy, 3)} eV.`,
-    it`L’autofunzione dispari cambia segno al centro della barriera. L’energia di questo stato è circa ${number(odd.energy, 3)} eV e supera quella dello stato pari di circa ${number(1000 * (odd.energy - even.energy), 1)} meV.`,
-    it`Nella sovrapposizione iniziale le due autofunzioni interferiscono costruttivamente a sinistra e quasi si annullano a destra. Nella metà destra resta una probabilità di circa lo 0,38%.`,
-    it`Poiché le energie sono diverse, la fase relativa varia nel tempo. Quando è cambiata di π, la probabilità di trovare l’elettrone nella metà destra è salita a circa il 99,62%.`,
+    it`Nello stato fondamentale, di energia circa ${number(even.energy, 3)} eV, l’autofunzione è pari e mantiene lo stesso segno nelle due buche e nella barriera che le separa.`,
+    it`L’autofunzione dispari cambia segno al centro della barriera. L’energia del primo stato eccitato, circa ${number(odd.energy, 3)} eV, supera di circa ${number(1000 * (odd.energy - even.energy), 1)} meV quella dello stato fondamentale.`,
+    it`Nella sovrapposizione iniziale l’interferenza è costruttiva a sinistra. A destra le due autofunzioni quasi si cancellano e la probabilità di trovare l’elettrone è circa lo 0,38%.`,
+    it`La differenza fra le energie dei due stati fa variare la fase relativa. Dopo una variazione di π l’interferenza è costruttiva a destra e la probabilità in questa metà sale a circa il 99,62%.`,
   ];
   function show(k, t) {
     waves[0].fade(k < 2 ? 1 : k === 2 ? 1 - 0.75 * t : 0.25);

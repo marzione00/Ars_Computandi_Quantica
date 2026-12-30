@@ -36,9 +36,9 @@ export function crossing() {
   scene.plate(end, [20, 40], it`Osservatore, nell’acqua`);
   const told = tries.map(x => number(delay(x), 3));
   const steps = [
-    it`Nel primo caso la luce entra in acqua a 0,20 m dalla verticale della sorgente. Poiché gran parte del tragitto si svolge in acqua, il tempo di percorrenza è di ${told[0]} nanosecondi.`,
-    it`Il segmento che unisce direttamente la sorgente all’osservatore attraversa la superficie a 0,75 m dalla verticale. La distanza è minima e il tempo di percorrenza scende a ${told[1]} nanosecondi.`,
-    it`Il tempo minimo di ${told[2]} nanosecondi si ottiene attraversando la superficie a ${number(quickest, 2)} m dalla verticale della sorgente. Il tratto in acqua si accorcia a vantaggio di quello in aria, dove la luce è più veloce.`,
+    it`Se la luce entra in acqua a 0,20 m dalla verticale della sorgente, gran parte del tragitto si svolge in acqua e il tempo di percorrenza è di ${told[0]} nanosecondi.`,
+    it`Il percorso più breve è il segmento che unisce la sorgente all’osservatore e attraversa la superficie a 0,75 m dalla verticale della sorgente. Il tempo di percorrenza scende a ${told[1]} nanosecondi.`,
+    it`Il tempo di percorrenza è minimo, ${told[2]} nanosecondi, quando il raggio entra in acqua a ${number(quickest, 2)} m dalla verticale della sorgente. Il tempo risparmiato in acqua supera quello richiesto dal tratto aggiuntivo in aria.`,
   ];
   function show(k, t) {
     way.draw([start, at(between(tries, k, t), 0), end]);
@@ -90,8 +90,8 @@ export function fronts() {
   );
   const steps = [
     it`Nell’aria i fronti d’onda formano un angolo di 45° con la superficie dell’acqua. La direzione di propagazione è perpendicolare ai fronti.`,
-    it`In acqua la velocità si riduce a tre quarti di quella in aria. Perché i fronti si raccordino sulla superficie, la loro distanza si riduce nella stessa proporzione e l’inclinazione scende a circa ${number((inner * 180) / Math.PI, 0)}°.`,
-    it`Tracciando le perpendicolari ai fronti si ottengono i raggi incidente e rifratto. In acqua il raggio si avvicina alla normale alla superficie, secondo la legge di Snell.`,
+    it`In acqua la velocità di propagazione e la distanza fra i fronti si riducono a tre quarti dei valori in aria. Per raccordarsi lungo la superficie, i fronti in acqua formano con essa un angolo di circa ${number((inner * 180) / Math.PI, 0)}°.`,
+    it`Le perpendicolari ai fronti individuano il raggio incidente e quello rifratto. Il raggio rifratto forma con la normale alla superficie un angolo minore di quello d’incidenza, in accordo con la legge di Snell.`,
   ];
   function show(k, t) {
     const moved = ((k + t) * 2) % 1;
@@ -153,9 +153,9 @@ export function ways() {
   const part = Math.hypot(points[last][0] - points[first][0], points[last][1] - points[first][1]);
   const whole = Math.hypot(...end);
   const steps = [
-    it`Lontano dal percorso di tempo minimo, la fase varia rapidamente fra un percorso e il successivo. Disponendo i vettori uno di seguito all’altro si ottiene una spirale, con una risultante piccola.`,
-    it`Per i ${number(near.length, 0)} percorsi evidenziati in ambra lo scarto di fase rispetto al percorso di tempo minimo è inferiore a mezzo giro. Il modulo della somma di questi vettori unitari è circa ${number(part, 1)}.`,
-    it`I contributi rimanenti formano una seconda spirale. Sommando tutti i ${number(WAYS, 0)} vettori si ottiene una risultante di modulo circa ${number(whole, 1)}, inferiore a quello del solo tratto in ambra.`,
+    it`Lontano dal minimo del tempo di percorrenza, la fase varia rapidamente fra percorsi consecutivi. I vettori disposti in successione formano una spirale e la loro somma ha modulo piccolo.`,
+    it`Per i ${number(near.length, 0)} percorsi evidenziati in ambra la fase differisce da quella del percorso di tempo minimo per meno di mezzo giro. La somma dei corrispondenti vettori unitari ha modulo circa ${number(part, 1)}.`,
+    it`Con i contributi rimanenti si forma una seconda spirale. La somma dei ${number(WAYS, 0)} vettori ha modulo circa ${number(whole, 1)}, inferiore a quello della somma parziale rappresentata in ambra.`,
   ];
   function show(k, t) {
     before.reveal(k ? 1 : t);
@@ -212,10 +212,10 @@ export function grid() {
   scene.plate([4 + 11.5 * size, 4 + size / 2, 60], [30, -40], it`Arrivo`, 'amber');
   const limits = [5, 12, most, most];
   const steps = [
-    it`Le colonne colorate indicano le caselle raggiunte entro ${number(limits[0], 0)} unità di tempo. La loro altezza cresce con il tempo necessario per raggiungerle dalla partenza.`,
-    it`A destra la velocità si riduce a un terzo. A parità di distanza fra le caselle, il tempo necessario per passare dall’una all’altra triplica.`,
-    it`L’ultima casella viene raggiunta dopo circa ${number(most, 1)} unità di tempo. A ciascuna colonna corrisponde il più breve dei tempi di percorrenza fino alla casella di base.`,
-    it`A partire dall’arrivo si ripercorrono in ordine inverso i passi del tragitto più rapido. Nel tratto a velocità minore la direzione è più vicina alla normale al confine fra le due regioni.`,
+    it`Su ciascuna casella raggiunta entro ${number(limits[0], 0)} unità di tempo si innalza una colonna la cui altezza indica il tempo minimo per arrivarvi dalla partenza.`,
+    it`Nella regione di destra la velocità è un terzo di quella nella regione di sinistra. Per percorrere la stessa distanza fra due caselle occorre quindi il triplo del tempo.`,
+    it`Dopo circa ${number(most, 1)} unità di tempo si raggiunge l’ultima casella. Le altezze delle colonne permettono ora di confrontare i tempi minimi di arrivo su tutta la griglia.`,
+    it`Seguendo a ritroso il tragitto più rapido a partire dall’arrivo, si osserva che nel tratto a velocità minore la direzione del moto è più vicina alla normale al confine fra le due regioni.`,
   ];
   function show(k, t) {
     const limit = mix(k ? limits[k - 1] : 0, limits[k], t);

@@ -25,10 +25,10 @@ export function precession() {
   const turns = [0, 0.25, 0.5, 1];
   const along = turns.map(share => percent((1 + LEANING[0] * Math.cos(TURN * share)) / 2, 0));
   const steps = [
-    it`Il vettore dei valori medi dello spin forma un angolo di 60° con il campo. La probabilità di ottenere +ħ/2, pari al 75% lungo il campo, sale a circa il ${along[0]} lungo x.`,
-    it`Dopo un quarto di giro il vettore è perpendicolare all’asse x. La probabilità di ottenere +ħ/2 lungo x scende al ${along[1]}, mentre lungo il campo rimane del 75%.`,
-    it`Dopo mezzo giro la componente lungo x ha cambiato segno. Per una misura lungo questo asse la probabilità di ottenere +ħ/2 è ora circa il ${along[2]}.`,
-    it`Dopo un giro il vettore dei valori medi torna nella posizione iniziale. Il cambio di segno dello spinore si può rilevare per interferenza con un fascio di riferimento.`,
+    it`Il vettore dei valori medi dello spin forma un angolo di 60° con il campo. La probabilità di ottenere +ħ/2 è del 75% per una misura lungo il campo e di circa il ${along[0]} per una misura lungo x.`,
+    it`Dopo un quarto di giro il vettore è perpendicolare all’asse x e la probabilità di ottenere +ħ/2 lungo x scende al ${along[1]}. Lungo il campo resta del 75% perché l’angolo con il campo è invariato.`,
+    it`Dopo mezzo giro la componente lungo x ha segno opposto a quello iniziale e la probabilità di ottenere +ħ/2 lungo questo asse è scesa a circa il ${along[2]}.`,
+    it`Dopo un giro completo il vettore dei valori medi torna nella posizione iniziale. Il cambio di segno dello spinore si manifesta nell’interferenza con un fascio di riferimento.`,
   ];
   function show(k, t) {
     const angle = TURN * between(turns, k, t);
@@ -66,9 +66,9 @@ export function twice() {
   const angles = [0, 180, 360, 720];
   const steps = [
     it`In assenza di campo i due fasci si ricombinano in fase e l’intensità all’uscita considerata è massima.`,
-    it`Dopo una rotazione di 180° in un ramo, il termine d’interferenza, proporzionale al coseno della metà dell’angolo, si annulla. L’intensità si riduce alla metà del massimo.`,
-    it`A 360° la direzione dello spin è di nuovo quella iniziale, ma lo spinore ha cambiato segno rispetto al ramo di riferimento. L’interferenza distruttiva annulla l’intensità a questa uscita.`,
-    it`A 720° anche lo spinore ha ripreso il valore iniziale. I due contributi sono di nuovo in fase e l’intensità torna al massimo.`,
+    it`Il termine d’interferenza è proporzionale al coseno di metà dell’angolo di rotazione. Per una rotazione di 180° in un ramo il termine si annulla e l’intensità si riduce alla metà del massimo.`,
+    it`A 360° lo spin ha di nuovo la direzione iniziale. Il cambio di segno dello spinore rispetto al ramo di riferimento produce un’interferenza distruttiva che annulla l’intensità a questa uscita.`,
+    it`Dopo una rotazione di 720° anche lo spinore riacquista il valore iniziale e i due fasci si ricombinano in fase, riportando l’intensità al massimo.`,
   ];
   function show(k, t) {
     const angle = between(angles, k, t);
@@ -101,17 +101,17 @@ const RUNS = [
 ];
 export function spiral() {
   const scene = new Scene(
-    it`Traiettorie del vettore di Bloch durante un impulso in risonanza e per due scarti dalla risonanza`,
+    it`Traiettorie del vettore di Bloch in risonanza e per due valori dello scarto dalla pulsazione di Larmor`,
   );
   const { path, hand } = globe(scene, { names: ['x', 'y', '0'] });
   const trail = path('amber');
   const arrow = hand('blue');
   const steps = [
-    it`Il polo nord della sfera rappresenta il livello di energia inferiore. In presenza del solo campo statico, uno spin preparato in questo stato vi rimane.`,
+    it`Uno spin preparato nel livello di energia inferiore, rappresentato dal polo nord della sfera, rimane in questo stato finché agisce il solo campo statico.`,
     it`In risonanza il campo trasversale ruota alla pulsazione di Larmor. Dopo un tempo π/(2Ω), dove Ω è la pulsazione di Rabi, il vettore raggiunge l’equatore della sfera.`,
-    it`Se l’impulso risonante dura π/Ω, il vettore arriva al polo sud. La probabilità di trovare il sistema nel livello superiore è allora pari a uno.`,
-    it`Per uno scarto dalla risonanza pari a Ω, il vettore raggiunge al più l’equatore. La probabilità di transizione ha quindi un massimo del 50%.`,
-    it`Con uno scarto di 3Ω il vettore rimane vicino al polo nord. Anche scegliendo la durata più favorevole dell’impulso, la probabilità di transizione non supera il ${percent(passage(Math.PI / Math.sqrt(10), 3), 0)}.`,
+    it`Se l’impulso risonante dura π/Ω, il vettore raggiunge il polo sud e una misura dell’energia dà con certezza il valore del livello superiore.`,
+    it`Quando la pulsazione del campo si discosta di Ω da quella di risonanza, il vettore raggiunge al più l’equatore e la probabilità di transizione non supera il 50%.`,
+    it`Per uno scarto di 3Ω il vettore resta vicino al polo nord e la probabilità di transizione non supera il ${percent(passage(Math.PI / Math.sqrt(10), 3), 0)}, qualunque sia la durata dell’impulso.`,
   ];
   function show(k, t) {
     const [detuning, from, to] = RUNS[k];

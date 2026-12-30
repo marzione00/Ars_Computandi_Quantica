@@ -41,11 +41,11 @@ export function figure() {
   scene.room([26 + 60 * SOLUTION, 34, TALL], [60 + 60 * SOLUTION, 68, -TALL * 0.75], [570, 34, 0]);
   const chance = k => percent(states[k][SOLUTION] ** 2, 1);
   const steps = [
-    it`Nella sovrapposizione uniforme ogni ampiezza vale 1/√8, circa ${number(start[0], 3)}. La linea rossa che rappresenta la media passa per la sommità delle otto colonne.`,
-    it`L’oracolo cambia il segno della sola ampiezza associata alla soluzione 101. La media delle otto ampiezze scende a circa ${number(mean(states[1]), 3)}.`,
-    it`Il diffusore riflette le otto ampiezze rispetto alla media. L’ampiezza di 101 sale a circa ${number(states[2][SOLUTION], 3)} e il suo quadrato dà una probabilità di successo del ${chance(2)}.`,
-    it`La seconda applicazione dell’oracolo rende negativa l’ampiezza di 101. Poiché questa ha ora modulo maggiore, la media si abbassa fin quasi a zero.`,
-    it`Dopo la seconda riflessione le sette ampiezze delle altre stringhe sono negative. La probabilità di leggere 101 sale al ${chance(4)} e diminuirebbe alla successiva iterazione.`,
+    it`Nella sovrapposizione uniforme le otto ampiezze valgono tutte 1/√8, circa ${number(start[0], 3)}. La linea rossa della media coincide quindi con il bordo superiore delle otto colonne.`,
+    it`Invertendo il segno della sola ampiezza associata alla soluzione 101, l’oracolo fa scendere la media delle otto ampiezze a circa ${number(mean(states[1]), 3)}.`,
+    it`Il diffusore riflette le ampiezze rispetto alla media e porta quella di 101 a circa ${number(states[2][SOLUTION], 3)}. Il quadrato di questo valore dà la probabilità di successo, pari al ${chance(2)}.`,
+    it`Alla seconda applicazione dell’oracolo l’ampiezza di 101 diventa negativa e compensa quasi per intero la somma delle altre sette ampiezze. La media è quindi prossima a zero.`,
+    it`Dopo la seconda riflessione rispetto alla media le sette ampiezze diverse da quella di 101 sono negative. La probabilità di leggere 101 raggiunge il ${chance(4)} e diminuirebbe alla successiva iterazione.`,
   ];
   function show(k, t) {
     const [before, now] = [states[Math.max(0, k - 1)], states[k]];

@@ -33,13 +33,13 @@ export function figure() {
   scene.plate(around[5], [70, -60], it`Ambiente`, 'amber');
   scene.room([360, 150, TALL + 30]);
   const steps = [
-    it`Prima dell’interazione con l’ambiente il qubit si trova in una sovrapposizione coerente. L’altezza iniziale della colonna corrisponde al massimo contrasto delle frange.`,
+    it`Prima dell’interazione con l’ambiente il qubit si trova in una sovrapposizione coerente che dà il massimo contrasto delle frange, indicato dall’altezza iniziale della colonna.`,
     ...SHOWN.slice(1).map(n =>
       n === 1
-        ? it`Alle due componenti del qubit si associano due stati della prima particella. Il modulo del loro prodotto scalare dà la frazione di contrasto che si conserva, pari al ${percent(OVERLAP, 0)}.`
+        ? it`A ciascuna componente della sovrapposizione si associa uno stato della prima particella. Il modulo del prodotto scalare fra i due stati della particella dà la frazione di contrasto residuo, pari al ${percent(OVERLAP, 0)}.`
         : n < COUNT
-          ? it`Dopo ${n} incontri indipendenti rimane circa il ${percent(contrast(n), 0)} del contrasto iniziale. Ogni nuova particella riduce il contrasto a tre quarti del valore precedente.`
-          : it`Dopo ${n} interazioni il contrasto è circa il ${percent(contrast(n), 0)} di quello iniziale. La diminuzione è esponenziale perché a ogni incontro si applica lo stesso fattore di riduzione.`,
+          ? it`Dopo ${n} incontri indipendenti rimane circa il ${percent(contrast(n), 0)} del contrasto iniziale, poiché a ogni incontro il contrasto si riduce a tre quarti del valore precedente.`
+          : it`Dopo ${n} interazioni il contrasto è sceso a circa il ${percent(contrast(n), 0)} del valore iniziale. La diminuzione è esponenziale nel numero di incontri perché il fattore di riduzione è sempre lo stesso.`,
     ),
   ];
   function show(k, t) {

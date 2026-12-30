@@ -46,11 +46,11 @@ export function figure() {
     ],
   );
   const steps = [
-    it`Le prime tre porte H preparano una sovrapposizione uniforme delle otto stringhe. In questa fase ciascuna stringa ha probabilità 1/8.`,
+    it`Le prime tre porte H preparano una sovrapposizione uniforme delle otto stringhe. Una misura a questo punto del circuito darebbe ciascuna stringa con probabilità 1/8.`,
     it`Per s = 101 il prodotto s · x vale 1 modulo due quando la prima e l’ultima cifra di x sono diverse. L’oracolo cambia il segno delle quattro ampiezze corrispondenti e ne conserva il modulo.`,
-    it`La porta H sul qubit di sinistra combina a due a due le ampiezze delle stringhe che differiscono per la prima cifra. Si annullano quelle delle quattro stringhe che iniziano per 0.`,
-    it`Applicando H al qubit centrale si annullano anche le ampiezze delle stringhe con la seconda cifra uguale a 1. Restano soltanto i contributi di 100 e 101.`,
-    it`La porta H sul qubit di destra combina le due ampiezze opposte. Quella di 100 si annulla e quella di 101 diventa uno, perciò la misura restituisce 101 con certezza.`,
+    it`La porta H sul qubit di sinistra combina le ampiezze delle stringhe che differiscono soltanto nella prima cifra. In ciascuna coppia si annulla l’ampiezza della stringa che comincia per 0.`,
+    it`La porta H sul qubit centrale annulla le ampiezze delle stringhe che hanno 1 in seconda posizione. Rimangono quindi le sole ampiezze di 100 e 101.`,
+    it`La porta H sul qubit di destra combina le due ampiezze di segno opposto, annullando quella di 100 e portando a uno quella di 101. La misura restituisce quindi 101 con certezza.`,
   ];
   function show(k, t) {
     const [now, before] = [states[k], states[Math.max(0, k - 1)]];

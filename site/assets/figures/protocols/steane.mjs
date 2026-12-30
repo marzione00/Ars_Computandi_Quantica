@@ -60,15 +60,15 @@ export function figure() {
   );
   const steps = ERRORS.map(qubit => {
     if (qubit === null)
-      return it`Ogni regione comprende quattro qubit. In assenza di errori le tre parità, lette nell’ordine M2, M1, M0, danno la sindrome 000.`;
+      return it`Ciascuna delle tre regioni comprende quattro qubit sui quali si misura la parità. In assenza di errori gli esiti, letti nell’ordine M2, M1, M0, danno la sindrome 000.`;
     const found = syndrome(qubit);
     const count = found.filter(Boolean).length;
     const digits = found.join('');
     if (count === 3)
-      return it`Il qubit ${qubit} al centro appartiene a tutte e tre le regioni. Una sua inversione modifica i tre esiti e produce la sindrome ${digits}.`;
+      return it`Poiché il qubit ${qubit} al centro della figura appartiene a tutte e tre le regioni, la sua inversione modifica i tre esiti e produce la sindrome ${digits}.`;
     return count === 2
-      ? it`Il qubit ${qubit} appartiene a due regioni. La sua inversione dà la sindrome ${digits}, in cui le due cifre uguali a uno identificano i controlli interessati.`
-      : it`Il qubit ${qubit} al vertice inferiore sinistro appartiene alla sola regione M0. Se si inverte questo qubit, la sindrome è ${digits}.`;
+      ? it`Il qubit ${qubit} si trova nell’intersezione di due regioni. Nella sindrome ${digits} prodotta dalla sua inversione, le posizioni dei due 1 identificano i controlli corrispondenti.`
+      : it`Il qubit ${qubit}, al vertice inferiore sinistro, appartiene alla sola regione M0. La sua inversione modifica soltanto l’ultima cifra della sindrome, che diventa ${digits}.`;
   });
   function show(k, t) {
     const found = ERRORS[k] === null ? [0, 0, 0] : syndrome(ERRORS[k]);

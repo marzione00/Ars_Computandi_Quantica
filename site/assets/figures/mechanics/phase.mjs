@@ -71,9 +71,9 @@ export function landscape() {
     period(motion([reach(LEVELS[2]), 0], push, 14)),
   ];
   const steps = [
-    it`La sfera segue la particella che oscilla intorno al minimo di destra. Nel piano delle fasi le coordinate del cubo ne indicano la posizione e la quantità di moto.`,
-    it`Alla stessa energia, inferiore alla sommità della barriera, la particella può oscillare anche intorno al minimo di sinistra. Le due orbite sono separate dalla regione classicamente inaccessibile.`,
-    it`Quando l’energia supera il valore del potenziale alla sommità della barriera, l’orbita racchiude entrambi i minimi. La particella rallenta in prossimità dell’origine e passa da una buca all’altra.`,
+    it`La sfera rappresenta la particella che oscilla attorno al minimo di destra. Le coordinate del cubo nel piano delle fasi ne indicano in ogni istante la posizione e la quantità di moto.`,
+    it`Alla stessa energia è possibile anche un’oscillazione attorno al minimo di sinistra. Poiché l’energia è inferiore al massimo del potenziale fra le due buche, le due orbite sono separate da una regione classicamente inaccessibile.`,
+    it`Quando l’energia supera il massimo del potenziale fra le due buche, la particella passa dall’una all’altra rallentando presso l’origine. L’orbita racchiude ora entrambi i punti di equilibrio stabile.`,
   ];
   function show(k, t) {
     const path = paths[k];
@@ -104,9 +104,9 @@ export function turning() {
   const turns = [0, 0.125, 0.25, 1];
   const steps = [
     it`I due oscillatori partono da fermi a distanze diverse dalla posizione di equilibrio. Nelle coordinate scelte l’energia di ciascuno è proporzionale al quadrato del raggio della sua orbita.`,
-    it`In un ottavo di periodo i due vettori ruotano di 45° in senso orario. Le loro proiezioni sull’asse orizzontale danno gli spostamenti dall’equilibrio.`,
-    it`Dopo un quarto di periodo entrambi gli oscillatori attraversano la posizione di equilibrio. I vettori giacciono sull’asse verticale perché la posizione è nulla e il modulo della quantità di moto è massimo.`,
-    it`I due vettori completano un giro nello stesso tempo. Per l’oscillatore armonico il periodo è indipendente dall’ampiezza, perciò l’intero piano delle fasi ruota rigidamente.`,
+    it`In un ottavo di periodo i due vettori ruotano di 45° in senso orario e le loro proiezioni sull’asse orizzontale indicano di quanto ciascun oscillatore si discosta dall’equilibrio.`,
+    it`Dopo un quarto di periodo entrambi gli oscillatori attraversano la posizione di equilibrio. I vettori giacciono sull’asse della quantità di moto, che in quell’istante è massima in modulo.`,
+    it`Il periodo dell’oscillatore armonico è indipendente dall’ampiezza. I due vettori completano quindi un giro nello stesso tempo e, nelle coordinate scelte, l’intero piano delle fasi ruota rigidamente.`,
   ];
   function show(k, t) {
     const angle = -TURN * between(turns, k, t);
@@ -140,9 +140,7 @@ export function carried(time) {
   return BLOB.map(start => motion(start, swing, time, 0.02).at(-1));
 }
 export function region() {
-  const scene = new Scene(
-    it`Deformazione a parità di area di una regione del piano delle fasi di un pendolo`,
-  );
+  const scene = new Scene(it`Deformazione di una regione del piano delle fasi del pendolo a parità di area`);
   scene.board([480, 300]);
   const at = ([angle, momentum]) => [240 + angle * 66, 150 - momentum * 52, 0];
   scene.wire([at([-3.4, 0]), at([3.4, 0])], 'axis');
@@ -168,9 +166,9 @@ export function region() {
   const told = TIMES.map(time => number(area(frame(time)), 2));
   const steps = [
     it`Ogni punto dell’ellisse rappresenta uno stato iniziale del pendolo, individuato dall’angolo e dal momento coniugato. L’area racchiusa dal contorno è ${told[0]}.`,
-    it`Le oscillazioni di maggiore ampiezza hanno un periodo più lungo. La regione comincia perciò ad allungarsi, conservando un’area di ${told[1]}.`,
-    it`I punti del bordo interno, che descrivono oscillazioni di minore ampiezza, sopravanzano quelli del bordo esterno. L’area racchiusa è ancora ${told[2]}.`,
-    it`L’ellisse iniziale si è allungata fino a formare una fascia ricurva. La sua area è ancora ${told[3]}, come prevede il teorema di Liouville.`,
+    it`Il periodo cresce con l’ampiezza delle oscillazioni, per cui l’ellisse comincia ad allungarsi pur conservando un’area pari a ${told[1]}.`,
+    it`Sul bordo interno, dove le oscillazioni hanno ampiezza minore, i punti avanzano più rapidamente che sul bordo esterno. L’area racchiusa dal contorno rimane pari a ${told[2]}.`,
+    it`L’ellisse iniziale si è deformata in una fascia ricurva di area ancora pari a ${told[3]}, come prevede il teorema di Liouville.`,
   ];
   function show(k, t) {
     shape.draw(frame(mix(TIMES[Math.max(0, k - 1)], TIMES[k], t)).map(at));

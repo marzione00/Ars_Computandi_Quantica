@@ -37,10 +37,10 @@ export function widening() {
   const times = [0, 3, 6, 12];
   const say = time => STARTS.map(start => number(spread(start, time), 1));
   const steps = [
-    it`I centri dei pacchetti si muovono alla stessa velocità. Nelle unità in cui ħ e la massa valgono uno, gli scarti quadratici medi della posizione sono inizialmente ${say(0)[0]} e ${say(0)[1]}.`,
-    it`Il pacchetto inizialmente più stretto ha una dispersione maggiore delle velocità. Al tempo 3 la sua larghezza è già circa ${say(3)[0]}, mentre quella dell’altro è ancora prossima a ${say(3)[1]}.`,
-    it`Al tempo 6 la larghezza di entrambi i pacchetti è circa ${say(6)[0]}. Poiché anche i centri coincidono, le due densità gaussiane si sovrappongono esattamente.`,
-    it`Al tempo 12 il pacchetto inizialmente più stretto ha una larghezza di circa ${say(12)[0]}, maggiore di quella dell’altro, pari a circa ${say(12)[1]}. I centri continuano a coincidere.`,
+    it`I due pacchetti hanno la stessa velocità media e si distinguono per la dispersione iniziale delle posizioni. Nelle unità in cui ħ e la massa valgono uno, i rispettivi scarti quadratici medi sono ${say(0)[0]} e ${say(0)[1]}.`,
+    it`Il pacchetto inizialmente più stretto si allarga più rapidamente dell’altro per la maggiore dispersione delle velocità. Al tempo 3 la sua larghezza è circa ${say(3)[0]} e quella dell’altro è ancora prossima a ${say(3)[1]}.`,
+    it`Al tempo 6 i due pacchetti hanno la stessa larghezza, circa ${say(6)[0]}. Poiché hanno anche lo stesso centro, le densità gaussiane coincidono in ogni punto.`,
+    it`Al tempo 12 la larghezza del pacchetto inizialmente più stretto è circa ${say(12)[0]} e supera quella dell’altro, pari a circa ${say(12)[1]}. I centri dei due pacchetti continuano a coincidere.`,
   ];
   function show(k, t) {
     const time = between(times, k, t);
@@ -74,7 +74,7 @@ export function region() {
   const told = times.map(time => number(area(cloud(time)), 2));
   const steps = [
     it`Gli assi dell’ellisse iniziale sono paralleli agli assi delle coordinate perché posizione e quantità di moto sono incorrelate. L’area dell’ellisse è circa ${told[0]} ħ.`,
-    it`A una quantità di moto maggiore corrisponde uno spostamento maggiore. L’ellisse si inclina e la dispersione delle posizioni cresce, mentre quella delle quantità di moto rimane costante.`,
+    it`A parità di tempo trascorso, lo spostamento cresce con la quantità di moto. L’ellisse si inclina e si allarga lungo l’asse delle posizioni, mentre la dispersione delle quantità di moto rimane costante.`,
     it`L’ellisse allungata racchiude ancora un’area di circa ${told[2]} ħ. La sua inclinazione indica una correlazione positiva fra posizione e quantità di moto.`,
   ];
   function show(k, t) {
@@ -96,7 +96,9 @@ export function behind(width, sine) {
   return Math.abs(angle) < 1e-9 ? 1 : (Math.sin(angle) / angle) ** 2;
 }
 export function slit() {
-  const scene = new Scene(it`Intensità relativa di diffrazione per tre larghezze della fenditura`);
+  const scene = new Scene(
+    it`Profilo dell’intensità relativa della luce diffratta per tre larghezze della fenditura`,
+  );
   const [wide, wallAt, screen] = [460, 40, 240];
   scene.board([wide, 280]);
   const middle = wide / 2;
@@ -112,9 +114,9 @@ export function slit() {
   const steps = SLITS.map((width, i) => {
     const angle = number((Math.asin(1 / width) * 360) / TURN, 0);
     return [
-      it`Per una fenditura larga otto lunghezze d’onda il primo minimo cade a circa ${angle}° dall’asse. I due minimi simmetrici delimitano il massimo centrale.`,
-      it`Riducendo la larghezza della fenditura a quattro lunghezze d’onda, il primo minimo si sposta a circa ${angle}° dall’asse su ciascun lato del massimo centrale.`,
-      it`Quando la fenditura è larga due lunghezze d’onda, il primo minimo si trova a ${angle}°. Alla maggiore localizzazione trasversale corrisponde una distribuzione più ampia delle direzioni di propagazione.`,
+      it`Se la fenditura è larga otto lunghezze d’onda, i primi due minimi si trovano a circa ${angle}° dall’asse, uno per lato. La loro distanza angolare misura la larghezza del massimo centrale.`,
+      it`Con una fenditura larga quattro lunghezze d’onda, il massimo centrale si estende su ciascun lato dell’asse fino al primo minimo, a circa ${angle}°.`,
+      it`Con una fenditura larga due lunghezze d’onda il primo minimo dista ${angle}° dall’asse. Al restringersi della fenditura aumenta dunque la dispersione delle direzioni di propagazione.`,
     ][i];
   });
   function show(k, t) {

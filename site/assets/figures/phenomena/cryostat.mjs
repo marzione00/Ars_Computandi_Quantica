@@ -56,12 +56,12 @@ export function figure() {
   const pulse = scene.packet('blue');
   scene.room([0, 0, level(0) + 110]);
   const steps = [
-    it`L’elettronica di controllo genera a temperatura ambiente l’impulso a microonde che realizza una porta sul qubit. Il cavo lo conduce agli stadi più freddi del refrigeratore.`,
+    it`A temperatura ambiente l’elettronica di controllo genera l’impulso a microonde con cui si realizza una porta sul qubit. L’impulso percorre il cavo verso gli stadi più freddi del refrigeratore.`,
     it`Il primo stadio, a circa 50 K, intercetta gran parte del calore proveniente dall’esterno e limita il carico termico sugli stadi successivi.`,
-    it`Allo stadio di 4 K l’attenuatore lungo il cavo riduce sia l’ampiezza dell’impulso sia il rumore termico proveniente dagli stadi più caldi.`,
-    it`A temperature inferiori a 1 K il refrigeratore sfrutta il calore assorbito dall’elio-3 nel passaggio dalla fase concentrata alla fase diluita in elio-4.`,
+    it`A 4 K l’attenuatore inserito lungo il cavo riduce l’ampiezza dell’impulso e il rumore termico proveniente dagli stadi più caldi.`,
+    it`Al di sotto di 1 K il raffreddamento si deve al calore che l’elio-3 assorbe passando dalla fase concentrata a quella diluita in elio-4.`,
     it`Allo stadio di 100 mK un’ulteriore attenuazione riduce il rumore termico che raggiunge il processore attraverso il cavo.`,
-    it`Il processore è collegato allo stadio a circa 15 mK. All’equilibrio termico, in un modo a 5 GHz, il numero medio di fotoni è inferiore a un milionesimo. L’eccitazione termica del qubit è quindi poco probabile.`,
+    it`Il processore è collegato allo stadio a circa 15 mK. A questa temperatura il numero medio di fotoni in un modo a 5 GHz all’equilibrio è inferiore a un milionesimo e l’eccitazione termica del qubit è poco probabile.`,
   ];
   const stop = k => (k ? level(k - 1) + 14 : level(0) + 60);
   function show(k, t) {

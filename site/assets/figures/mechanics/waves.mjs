@@ -20,8 +20,8 @@ export function reflection() {
   const steps = [
     it`L’impulso si propaga verso sinistra, dove un vincolo mantiene l’estremo della corda nella posizione di equilibrio.`,
     it`Finché è lontano dal vincolo, l’impulso conserva il profilo iniziale perché tutte le sue componenti si propagano alla stessa velocità.`,
-    it`Quando il centro dell’impulso raggiunge il vincolo, i profili dell’onda incidente e di quella riflessa sono opposti. In quell’istante lo spostamento si annulla lungo tutta la corda.`,
-    it`L’impulso riflesso si propaga verso destra con la stessa larghezza e la stessa ampiezza dell’impulso incidente, ma lo spostamento ha segno opposto.`,
+    it`Nell’istante in cui il centro dell’impulso raggiunge il vincolo, i profili dell’onda incidente e di quella riflessa sono opposti e lo spostamento si annulla lungo tutta la corda.`,
+    it`L’impulso riflesso si propaga verso destra conservando la larghezza e l’ampiezza dell’impulso incidente. La riflessione all’estremo fisso inverte il segno dello spostamento.`,
   ];
   function show(k, t) {
     const time = between(times, k, t);
@@ -53,10 +53,10 @@ export function string() {
   scene.room(...lift([at(1 / 3, 1.1), at(2 / 3, -1.05)]));
   const times = [0, 0.2, 0.5, 1];
   const steps = [
-    it`Si solleva la corda a un terzo della distanza fra i due estremi fissi e la si lascia libera con velocità iniziale nulla. Il tratteggio indica il profilo iniziale.`,
-    it`Dal vertice iniziale si allontanano due spigoli con velocità v. Il tratto di corda compreso fra gli spigoli si sposta mantenendosi rettilineo.`,
+    it`Il tratteggio indica il profilo iniziale della corda, sollevata a un terzo della distanza fra i due estremi fissi e lasciata libera con velocità nulla.`,
+    it`Dal vertice del profilo iniziale si propagano in versi opposti due spigoli con velocità di modulo v. Il tratto di corda fra i due spigoli rimane rettilineo durante il moto.`,
     it`Dopo un quarto di periodo della fondamentale, lo spigolo diretto a sinistra ha già raggiunto il vincolo e si è riflesso, mentre l’altro si avvicina all’estremo destro.`,
-    it`Dopo mezzo periodo il vertice si trova a due terzi della lunghezza, sotto la posizione di equilibrio. Nella seconda metà del periodo i profili si susseguono in ordine inverso.`,
+    it`Dopo mezzo periodo il vertice si trova sotto la posizione di equilibrio, a due terzi della lunghezza della corda a partire dall’estremo sinistro. Nella seconda metà del periodo si ritrovano gli stessi profili in ordine inverso.`,
   ];
   function show(k, t) {
     start.fade(k ? 0.8 : 0);
@@ -95,8 +95,8 @@ export function packet() {
   const start = -4 * Math.PI; // two crests behind the middle
   const times = [0, 20, 55];
   const steps = [
-    it`L’inviluppo è centrato nell’origine. La sfera individua una cresta dell’onda centrale a due lunghezze d’onda di distanza, a sinistra del centro del pacchetto.`,
-    it`In acqua profonda la velocità di fase delle onde di gravità è doppia della velocità di gruppo. La cresta segnata ha quindi quasi raggiunto il centro dell’inviluppo.`,
+    it`All’istante iniziale il centro dell’inviluppo coincide con l’origine. La sfera indica una cresta dell’onda centrale che si trova due lunghezze d’onda a sinistra dell’origine.`,
+    it`La cresta indicata dalla sfera ha quasi raggiunto il centro dell’inviluppo perché in acqua profonda la velocità di fase delle onde di gravità è doppia della velocità di gruppo.`,
     it`Superato il centro del pacchetto, la cresta si sposta verso la parte anteriore dell’inviluppo, dove l’ampiezza diminuisce.`,
   ];
   function show(k, t) {

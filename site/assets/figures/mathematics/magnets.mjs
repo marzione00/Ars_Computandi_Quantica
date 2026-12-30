@@ -59,9 +59,9 @@ export function figure() {
   scene.room([xOf(2) + 200, Y, HIGH + 40]);
   const steps = [
     it`Il primo magnete separa gli atomi secondo la componente dello spin lungo z. Dei due fasci di uguale intensità si lascia proseguire soltanto quello superiore.`,
-    it`Un secondo magnete orientato lungo z devia verso l’alto tutti gli atomi del fascio selezionato. La ripetizione della misura nella stessa base conferma il primo esito.`,
-    it`Con il secondo magnete orientato lungo x si ottengono due fasci di uguale intensità. Lo stato selezionato lungo z ha infatti ampiezze di uguale modulo nella base di x.`,
-    it`Al terzo magnete arriva soltanto il ramo superiore della misura lungo x. Per gli atomi così preparati i due esiti della nuova misura lungo z sono equiprobabili.`,
+    it`Quando anche il secondo magnete è orientato lungo z, tutti gli atomi del fascio selezionato vengono deviati verso l’alto. La misura ripetuta nella stessa base conferma quindi il primo esito.`,
+    it`Orientando il secondo magnete lungo x si ottengono due fasci di uguale intensità perché nella base di x lo stato selezionato lungo z ha due ampiezze di uguale modulo.`,
+    it`Al terzo magnete si invia soltanto il fascio superiore ottenuto nella misura lungo x. Una nuova misura lungo z dà ora i due esiti con uguale probabilità.`,
   ];
   function show(k, t) {
     const setup = SETUPS[k];

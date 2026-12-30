@@ -37,14 +37,14 @@ export function figure() {
     const p = number(a * a, 3);
     const q = number(b * b, 3);
     if (k === 0)
-      return it`Nello stato |0⟩ il vettore coincide con il primo asse. Il quadrato su questo asse ha area ${p}, mentre la proiezione sull’altro asse è nulla.`;
+      return it`Nello stato |0⟩ il vettore è diretto lungo il primo asse. Il quadrato costruito sulla prima componente ha area ${p} e la proiezione sul secondo asse è nulla.`;
     if (k === 1)
-      return it`A 45° le due proiezioni hanno entrambe lunghezza 1/√2. Le aree dei quadrati sono uguali e ciascun esito ha probabilità ${p}.`;
+      return it`A 45° le due proiezioni hanno la stessa lunghezza, 1/√2, per cui i due quadrati hanno uguale area e ciascun esito ha probabilità ${p}.`;
     if (k === 2)
       return it`Le ampiezze ${number(a, 3)} e ${number(b, 3)} sono le proiezioni del vettore sui due assi. Le aree dei quadrati corrispondenti danno le probabilità di leggere 0 e 1, rispettivamente ${number(a * a, 3)} e ${number(b * b, 3)}.`;
     if (k === 3)
-      return it`Quando il vettore coincide con il secondo asse, il quadrato sul primo scompare. La probabilità di leggere 1 è ora ${q}.`;
-    return it`A 30° le aree dei due quadrati sono ${p} e ${q}. Per il teorema di Pitagora la loro somma è il quadrato della lunghezza del vettore di stato, che vale sempre uno.`;
+      return it`Con il vettore diretto lungo il secondo asse si annulla l’area del primo quadrato e la probabilità di leggere 1 sale a ${q}.`;
+    return it`A 30° i due quadrati hanno area ${p} e ${q} rispettivamente. Per il teorema di Pitagora la somma delle aree vale uno per qualunque inclinazione del vettore di stato, poiché la sua lunghezza è unitaria.`;
   });
   function show(k, t) {
     const angle = (mix(ANGLES[Math.max(0, k - 1)], ANGLES[k], t) * Math.PI) / 180;

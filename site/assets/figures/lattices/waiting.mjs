@@ -36,12 +36,12 @@ export function figure() {
     const { x, y, z } = one;
     const late = exposed(one);
     if (y === 0)
-      return it`Se la migrazione è già conclusa, il periodo di riservatezza di ${x} anni coincide con i ${z} anni disponibili. Le due fasce terminano nello stesso punto.`;
+      return it`A migrazione conclusa, il periodo di riservatezza di ${x} anni occupa per intero i ${z} anni disponibili. Gli estremi delle due fasce coincidono.`;
     if (late === 1)
-      return it`Ai ${x} anni di riservatezza dell’ultimo documento si aggiungono i ${y} anni di migrazione. Occorrono quindi sedici anni, uno in più dei ${z} disponibili, come indica il tratto rosso.`;
+      return it`L’ultimo documento deve rimanere riservato per ${x} anni a partire dalla fine dei ${y} anni di migrazione. Occorrono in tutto sedici anni, uno in più dei ${z} disponibili, come indica il tratto rosso.`;
     return late
-      ? it`Se la riservatezza richiesta dura ${x} anni e la migrazione ne richiede ${y}, la durata complessiva supera i ${z} anni disponibili. Il tratto rosso indica i ${late} anni in eccesso.`
-      : it`Il periodo di riservatezza di ${x} anni per l’ultimo documento decorre dalla fine dei ${y} anni di migrazione. Dei ${z} anni disponibili restano quindi quattro anni di margine.`;
+      ? it`Per mantenere riservato l’ultimo documento per ${x} anni dopo i ${y} anni di migrazione occorrono sedici anni in tutto. Rispetto ai ${z} anni disponibili mancano i ${late} anni indicati in rosso.`
+      : it`I ${x} anni di riservatezza dell’ultimo documento decorrono dalla fine dei ${y} anni di migrazione. Il periodo complessivo occupa undici dei ${z} anni disponibili e lascia un margine di quattro anni.`;
   });
   function show(k, t) {
     const [before, now] = [CASES[Math.max(0, k - 1)], CASES[k]];
