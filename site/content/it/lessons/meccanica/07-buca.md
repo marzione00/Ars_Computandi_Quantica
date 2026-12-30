@@ -4,7 +4,7 @@ obiettivo: Determinare le energie ammesse in una buca a pareti impenetrabili e i
 simbolo: onda
 fonti: E. Schrödinger, Quantisierung als Eigenwertproblem, 1926 | F. Hund, Zur Deutung der Molekelspektren, 1927 | C. E. Cleeton, N. H. Williams, Electromagnetic Waves of 1.1 cm Wave-Length and the Absorption Spectrum of Ammonia, 1934 | J. P. Gordon, H. J. Zeiger, C. H. Townes, Molecular Microwave Oscillator and New Hyperfine Structure in the Microwave Spectrum of NH₃, 1954 | R. Landauer, Irreversibility and Heat Generation in the Computing Process, 1961 | R. Dingle, W. Wiegmann, C. H. Henry, Quantum States of Confined Carriers in Very Thin AlGaAs–GaAs–AlGaAs Heterostructures, 1974 | E. Merzbacher, The Early History of Quantum Tunneling, 2002 | T. Hayashi e altri, Coherent Manipulation of Electronic States in a Double Quantum Dot, 2003 | Halliday, Resnick, Walker, §§16.7, 39.1–39.3
 ---
-Nella prima memoria del 1926 Erwin Schrödinger paragonò la comparsa di numeri interi nello spettro dell’atomo alla successione dei modi di vibrazione di una corda. Per la corda fissata agli estremi e per la particella confinata fra due pareti impenetrabili, le funzioni che descrivono i modi spaziali soddisfano la stessa equazione con le stesse condizioni al contorno. Dalla diversa dipendenza dal tempo si ricavano due leggi distinte per le frequenze della corda e per le energie della particella.
+Nella prima memoria del 1926 Erwin Schrödinger paragonò la comparsa di numeri interi nello spettro dell’atomo alla successione dei modi di vibrazione di una corda. I modi di una corda fissata agli estremi e le autofunzioni di una particella confinata fra due pareti impenetrabili soddisfano la stessa equazione spaziale con le stesse condizioni al contorno. Poiché nelle due equazioni del moto le derivate temporali sono di ordine diverso, raddoppiando il numero di semionde si raddoppia la frequenza della corda e si quadruplica l’energia della particella.
 
 In una buca di profondità finita la funzione d’onda penetra nella regione esterna come nel gradino della lezione precedente. Se si accostano due buche, le code delle autofunzioni si sovrappongono nella barriera che le separa. Dalla differenza fra le due energie più basse si può allora ricavare l’accoppiamento fra i due siti introdotto nella lezione M.4.
 
@@ -30,7 +30,7 @@ Per una particella di massa $m$ che si muove fra due pareti impenetrabili con po
 
 $$-\frac{\hbar^2}{2m}\,\frac{d^2\varphi}{dx^2} = E\varphi, \quad \varphi(0) = \varphi(L) = 0.$$
 
-Se si moltiplica la (4) per $\varphi^*$ e si integra per parti, i termini al bordo si annullano e, per una funzione normalizzata, $E$ risulta uguale a $\hbar^2/2m$ volte l’integrale di $|d\varphi/dx|^2$. Un’energia nulla richiederebbe una funzione costante, necessariamente nulla per le condizioni agli estremi. Le energie sono dunque positive e, normalizzando le soluzioni della (2), si trova
+Si moltiplichi la (4) per $\varphi^*$ e si integri per parti. Poiché i termini al bordo si annullano, per una funzione normalizzata l’energia $E$ è uguale a $\hbar^2/2m$ volte l’integrale di $|d\varphi/dx|^2$. L’integrale potrebbe annullarsi soltanto per una funzione costante, che per le condizioni agli estremi sarebbe identicamente nulla e quindi incompatibile con la normalizzazione. Le energie sono dunque positive e, normalizzando le soluzioni della (2), si trova
 
 $$\varphi_n(x) = \sqrt{\frac{2}{L}}\,\sin\frac{n\pi x}{L}, \quad E_n = \frac{\pi^2\hbar^2}{2mL^2}\,n^2.$$
 
@@ -69,7 +69,7 @@ dove $K$ è la matrice della catena di perline della lezione A.7, con 2 sulla di
 La spezzata blu unisce i valori del terzo modo nei punti della griglia, compresi gli estremi fissi. Passando da 3 a 7 e poi a 15 punti interni, la spezzata si avvicina alla sinusoide in ambra.
 ```
 
-Con tre punti interni si sottostima l’energia del primo livello di circa il 5% e quella del terzo del 39%. A indice fissato, raddoppiare il numero degli intervalli dimezza l’angolo e riduce a circa un quarto l’errore relativo, come mostra lo sviluppo del seno attorno allo zero.
+Con tre punti interni si sottostima l’energia del primo livello di circa il 5% e quella del terzo del 39%. La diversa precisione dipende dal numero di punti disponibili per ciascuna semionda. A indice fissato, raddoppiando il numero degli intervalli si dimezza l’angolo che compare nel rapporto fra le energie. Poiché il primo termine dell’errore relativo nello sviluppo attorno allo zero è quadratico nell’angolo, l’errore si riduce a circa un quarto.
 
 Per un potenziale reale $V(x)$ si aggiungono i valori $V(x_j)$ alla diagonale dell’hamiltoniana della (7). La matrice resta simmetrica e ammette una base ortonormale di autovettori. Per controllare la convergenza di ciascun livello si ripete il calcolo aumentando $N$.
 
@@ -79,7 +79,7 @@ La densità $|\varphi_n(x)|^2$ di un autostato dell’energia è indipendente da
 
 $$|\psi(x, t)|^2 = \frac{\varphi_1^2 + \varphi_2^2}{2} + \varphi_1\varphi_2\,\cos\frac{(E_2 - E_1)\,t}{\hbar},$$
 
-dove il prodotto delle autofunzioni cambia segno al centro della buca. L’aumento di probabilità in una metà compensa così esattamente la diminuzione nell’altra. Integrando la posizione pesata con la densità (8) si trova che il valore medio oscilla attorno al centro con ampiezza $16L/(9\pi^2)$, circa il 18% della larghezza, e frequenza $(E_2 - E_1)/h$. Per l’elettrone dell’esempio il periodo è di 3,7 femtosecondi.
+dove il prodotto delle autofunzioni assume valori opposti in punti simmetrici rispetto al centro della buca. Il termine di interferenza contribuisce perciò in uguale misura e con segno opposto alla probabilità nelle due metà. Integrando il prodotto della posizione per la densità (8) si trova che il valore medio oscilla attorno al centro con ampiezza $16L/(9\pi^2)$, circa il 18% della larghezza, e frequenza $(E_2 - E_1)/h$. Per l’elettrone dell’esempio il periodo è di 3,7 femtosecondi.
 
 ```figura nome=oscillazione
 La posizione media, indicata in ambra, passa dal 32% al 68% della larghezza in mezzo periodo. Dopo un quarto di periodo il termine di interferenza si annulla e la densità in blu è simmetrica rispetto al centro.
@@ -101,7 +101,7 @@ le condizioni di raccordo per gli stati pari e dispari diventano rispettivamente
 
 $$z\,\tan z = \sqrt{z_0^2 - z^2}, \quad -\frac{z}{\tan z} = \sqrt{z_0^2 - z^2}.$$
 
-Il parametro $z_0$ dipende dalla massa, dalla larghezza e dalla profondità della buca. Nel primo intervallo della condizione pari, il membro di sinistra cresce da zero al crescere di $z$ verso $\pi/2$, mentre quello di destra decresce dal valore $z_0$. L’intersezione è unica, sia che si raggiunga prima lo zero della radice, sia che si raggiunga prima il polo della tangente.
+La massa, la larghezza e la profondità della buca determinano il parametro $z_0$. Si consideri la prima equazione della (11). Per $z$ compreso fra zero e $\pi/2$ il primo membro cresce da zero e diverge al polo della tangente. Il secondo decresce dal valore $z_0$ fino ad annullarsi al limite del suo dominio. Sia che si raggiunga prima lo zero della radice, sia che si raggiunga prima il polo della tangente, la differenza fra i due membri cambia segno una sola volta.
 
 Anche una buca arbitrariamente poco profonda possiede quindi uno stato legato pari. Nei successivi intervalli si alternano stati dispari e pari, con un nuovo livello ogni volta che $z_0$ supera un multiplo positivo di $\pi/2$.
 
@@ -124,7 +124,7 @@ Lo stato inferiore, $\ket{+}$, è pari rispetto al centro della barriera, mentre
 | 1,5 nm | 0,186 meV | 11,1 ps |
 | 2,0 nm | 0,0186 meV | 111 ps |
 
-Un aumento di mezzo nanometro nello spessore della barriera riduce la separazione dei livelli di un fattore prossimo a dieci, come prevede la dipendenza esponenziale della lezione M.6. Il fattore $e^{\kappa b}$ vale infatti circa dieci per uno spessore aggiuntivo $b$ di mezzo nanometro e per la costante di attenuazione della buca isolata.
+A ogni aumento di mezzo nanometro dello spessore della barriera, la separazione fra i livelli si riduce di un fattore prossimo a dieci e il tempo di passaggio aumenta nella stessa proporzione. Il fattore $e^{\kappa b}$ ricavato in M.6 vale infatti circa dieci se si assume per $b$ lo spessore aggiuntivo di mezzo nanometro e per la costante di attenuazione il valore calcolato nella buca isolata.
 
 Finché la popolazione dei livelli superiori è trascurabile, bastano i due autostati inferiori per descrivere il moto. Scegliendo il segno dell’autofunzione dispari in modo che le due autofunzioni si rinforzino a sinistra, si ottengono le combinazioni ortonormali
 
@@ -134,11 +134,11 @@ localizzate prevalentemente a sinistra e a destra, rispettivamente. Nella base c
 
 $$H = \pmatrix{E_0 & -\Delta/2 \\ -\Delta/2 & E_0} = E_0 I - \frac{\Delta}{2}X,$$
 
-dove $X$ scambia i due vettori di base. Per confronto con la (5) della lezione M.4, il parametro di accoppiamento è metà della separazione dei livelli. Dopo un tempo $t$ le componenti dello stato iniziale $\ket{s}$ hanno accumulato una differenza di fase pari a $\Delta t/\hbar$. Proiettando lo stato evoluto sul vettore localizzato a destra si ottiene la probabilità
+dove $X$ scambia i due vettori di base. Il confronto con la (5) della lezione M.4 identifica il parametro di accoppiamento con la metà della separazione dei livelli. Dopo un tempo $t$, fra le componenti pari e dispari dello stato iniziale $\ket{s}$ si è accumulata una differenza di fase $\Delta t/\hbar$. Per effetto del segno meno nella seconda delle (12), la proiezione sul vettore localizzato a destra è la semidifferenza dei due fattori di fase. Il quadrato del suo modulo dà la probabilità
 
 $$P_d(t) = \left|\frac{1 - e^{-i\Delta t/\hbar}}{2}\right|^2 = \sin^2\frac{\Delta t}{2\hbar}.$$
 
-Al tempo di passaggio $h/(2\Delta)$ riportato nella tabella, la fase relativa raggiunge mezzo giro e lo stato coincide, a meno di una fase globale, con il vettore localizzato a destra. Poiché questo vettore conserva una piccola coda nella buca opposta, l’integrale della densità sulla metà destra resta leggermente inferiore a uno.
+Al tempo di passaggio $h/(2\Delta)$ riportato nella tabella, la fase relativa raggiunge mezzo giro e lo stato coincide, a meno di una fase globale, con il vettore localizzato a destra. La (14) assegna quindi probabilità uno a questo stato. Una misura di posizione può tuttavia rivelare la particella nella metà sinistra, dove la funzione d’onda di questo stato conserva una piccola coda.
 
 ```figura nome=doppia
 Per una barriera spessa 0,5 nanometri, le curve blu e verde rappresentano le autofunzioni pari e dispari. La curva in ambra mostra la densità della sovrapposizione. Quando la fase relativa varia di mezzo giro, la probabilità nella metà destra passa da circa lo 0,38% al 99,62%.
@@ -148,7 +148,7 @@ Fra i sistemi molecolari ai quali si applica il meccanismo studiato da Friedrich
 
 Nel 2003 Toshiaki Hayashi e collaboratori controllarono con impulsi di tensione il moto di un elettrone fra due punti quantici, piccole regioni di un semiconduttore che confinano la carica. I due stati localizzati costituivano la base di un qubit.
 
-Nella base della (13) l’evoluzione, a meno di una fase globale, è una rotazione attorno all’asse X di angolo opposto a $\Delta t/\hbar$. Nel circuito si sceglie come vettore di base per lo stato 1 l’opposto del vettore di destra della (12). Il cambio di base inverte il segno degli elementi fuori diagonale e quello dell’angolo senza alterare le probabilità di occupazione. A un terzo del tempo di passaggio corrisponde allora una rotazione di 60°.
+Nella base della (13) l’evoluzione, a meno di una fase globale, è una rotazione attorno all’asse X di angolo opposto a $\Delta t/\hbar$. Il circuito associa allo stato 1 l’opposto del vettore di destra della (12). La scelta della fase inverte il segno degli elementi fuori diagonale della matrice e quindi anche quello dell’angolo di rotazione, lasciando invariate le probabilità di occupazione. A un terzo del tempo di passaggio la rotazione è di 60° e la (14) assegna probabilità 1/4 allo stato di destra.
 
 ```esempio vista=spheres
 // Il circuito calcola le probabilità di occupazione delle due buche.
@@ -211,7 +211,7 @@ Per un elettrone in una buca larga un nanometro e profonda 0,1 elettronvolt si c
 ```svolgimento
 Alla semilarghezza $a = 0{,}5$ nanometri corrisponde $z_0 = 0{,}5 \cdot 5{,}123 \cdot \sqrt{0{,}1} = 0{,}810$. Poiché questo valore è inferiore a $\pi/2$, l’unico stato legato ha un’autofunzione pari e la sua energia si ricava risolvendo $z\,\tan z = \sqrt{z_0^2 - z^2}$ con $z_0^2 = 0{,}656$.
 
-La differenza fra i due membri cresce nell’intervallo ammesso. I primi due valori della tabella delimitano un intervallo in cui la differenza cambia segno e i tre successivi consentono di restringerlo.
+Nella tabella il primo membro dell’equazione è minore del secondo per 0,600 e maggiore per 0,700. Poiché la differenza è strettamente crescente, il confronto fra le ultime tre coppie di valori restringe l’intervallo che contiene l’unica radice.
 
 | $z$ | $z\,\tan z$ | $\sqrt{z_0^2 - z^2}$ |
 |---|---|---|
@@ -232,7 +232,7 @@ $$V_0 - E = V_0\,\frac{z_0^2 - z^2}{z_0^2} \approx V_0 z_0^2.$$
 A larghezza fissata, quando la profondità $V_0$ tende a zero l’energia di legame diminuisce come il quadrato della profondità, poiché $z_0^2$ è proporzionale a $V_0$. Per la buca dell’esempio, dove $z_0$ è circa 0,81, la formula asintotica dà un’energia di legame di 0,066 elettronvolt, quasi doppia rispetto ai 0,036 elettronvolt ricavati dalla soluzione numerica.
 ```
 
-## Problema: Separazione dei livelli e probabilità di passaggio fra buche asimmetriche {#diverse}
+## Problema: Probabilità massima di trasferimento fra buche asimmetriche {#diverse}
 
 Si alzi il fondo della buca sinistra in modo che l’energia dello stato localizzato a sinistra superi di $\varepsilon$ quella dello stato localizzato a destra. Mantenendo invariato l’accoppiamento, si scriva l’hamiltoniana nella base degli stati localizzati, se ne determinino gli autovalori e si calcoli la massima probabilità di passaggio da sinistra a destra.
 

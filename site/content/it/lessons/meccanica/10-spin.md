@@ -14,7 +14,7 @@ Si consideri un corpo il cui momento magnetico sia proporzionale al momento ango
 
 $$\frac{d\mathbf{s}}{dt} = \gamma\,\mathbf{s} \times \mathbf{B}.$$
 
-Poiché la derivata è perpendicolare sia a $\mathbf{s}$ sia a $\mathbf{B}$, si conservano il modulo del momento angolare e la sua proiezione lungo il campo. Il vettore descrive un cono attorno alla direzione del campo con pulsazione di Larmor $\omega_0 = \gamma B$, indipendente dall’inclinazione del cono. Il segno del rapporto giromagnetico $\gamma$ determina il verso della **precessione**. Il rapporto $\gamma/2\pi$, espresso in valore assoluto, vale 28,0 gigahertz per tesla nel caso dell’elettrone e 42,6 megahertz per tesla in quello del protone.
+La derivata è perpendicolare sia a $\mathbf{s}$ sia a $\mathbf{B}$, per cui si conservano il modulo del momento angolare e la sua proiezione lungo il campo. Se il momento angolare ha una componente trasversale, l’estremo del vettore descrive una circonferenza attorno alla direzione del campo. La pulsazione di Larmor $\omega_0 = \gamma B$ è indipendente dall’inclinazione del vettore e il segno del rapporto giromagnetico $\gamma$ determina il verso della **precessione**. Il rapporto $\gamma/2\pi$, espresso in valore assoluto, vale 28,0 gigahertz per tesla nel caso dell’elettrone e 42,6 megahertz per tesla in quello del protone.
 
 ## Spettro delle componenti del momento angolare {#due_valori}
 
@@ -34,7 +34,9 @@ L’energia di interazione di un dipolo magnetico con il campo è $-\boldsymbol{
 
 $$H = -\frac{\hbar\omega_0}{2}\,Z, \quad U(t) = e^{i\omega_0tZ/2}.$$
 
-La differenza fra l’energia del secondo stato della base e quella del primo è $\hbar\omega_0$. L’operatore di evoluzione descrive una rotazione attorno all’asse $z$ di angolo $-\omega_0t$. Applicando il teorema di Ehrenfest e le (2) si ritrova la (1) per il vettore dei valori medi. Poiché l’hamiltoniana è lineare nelle componenti dello spin, il commutatore di ciascuna componente con l’hamiltoniana è ancora una combinazione lineare delle tre componenti. Le equazioni per le medie si chiudono quindi senza introdurre momenti di ordine superiore.
+La differenza fra l’energia del secondo stato della base e quella del primo è $\hbar\omega_0$. L’operatore di evoluzione descrive una rotazione attorno all’asse $z$ di angolo $-\omega_0t$.
+
+Per ricavare il moto dei valori medi si applichi il teorema di Ehrenfest a ciascuna componente dello spin. Poiché l’hamiltoniana è lineare in queste componenti, per le (2) anche i tre commutatori con l’hamiltoniana sono combinazioni lineari delle stesse componenti. Le derivate delle medie dipendono quindi soltanto dalle medie stesse e soddisfano l’equazione classica (1).
 
 ```figura nome=precessione
 Il vettore dei valori medi forma con il campo un angolo di 60 gradi. Durante la precessione il suo estremo descrive una circonferenza su un piano perpendicolare al campo.
@@ -46,7 +48,7 @@ Nel 1946 i gruppi di Felix Bloch e di Edward Purcell osservarono indipendentemen
 
 ## Periodicità dello spinore e interferometria neutronica {#due_giri}
 
-Quando $\omega_0t = 2\pi$, il vettore dei valori medi ha compiuto un giro e dalla (4) si ottiene $U = -I$. Il vettore a due componenti che rappresenta lo stato, detto *spinore*, cambia quindi segno e torna al valore iniziale dopo due giri. Per il primo postulato della lezione M.9 il cambiamento di segno lascia invariato lo stato fisico di uno spin isolato. Si può però misurare la fase relativa fra due cammini lungo uno solo dei quali lo spin ha compiuto la rotazione.
+Quando $\omega_0t = 2\pi$, il vettore dei valori medi ha compiuto un giro, mentre per l’operatore di evoluzione la (4) dà $U = -I$. Il vettore a due componenti che rappresenta lo stato, detto *spinore*, cambia dunque segno e torna al valore iniziale dopo due giri. Per il primo postulato della lezione M.9, il segno comune alle due componenti è irrilevante per qualunque misura sullo spin isolato. Se però la rotazione avviene lungo uno solo dei due cammini di un interferometro, il cambiamento di segno modifica la fase relativa delle ampiezze che si ricombinano all’uscita.
 
 Nel 1975 i gruppi di Helmut Rauch e di Samuel Werner realizzarono questo confronto mediante un interferometro a cristallo di silicio. Un fascio di neutroni veniva separato in due fasci coerenti, dei quali uno solo attraversava il campo magnetico prima della ricombinazione. Si consideri, per un interferometro ideale con uguali ampiezze lungo i due cammini, l’uscita che in assenza di campo riceve l’intero fascio. Normalizzata al suo valore massimo, l’intensità a questa uscita è
 
@@ -64,7 +66,7 @@ Il campo costante conserva le popolazioni dei due livelli della (4). Per indurre
 
 $$H = -\frac{\hbar\omega_0}{2}\,Z - \frac{\hbar\Omega}{2}\left(X\cos\omega t - Y\sin\omega t\right),$$
 
-dove $\omega$ è la pulsazione del campo rotante e $\Omega$ è la pulsazione di Rabi, proporzionale all’ampiezza del campo trasversale. Per esprimere il moto nel riferimento solidale con questo campo si effettua il cambiamento di variabili $\ket{\psi} = e^{i\omega tZ/2}\ket{\chi}$. Nell’equazione di Schrödinger la derivata dell’esponenziale introduce un termine che si combina con quello del campo statico. Lo stato $\ket{\chi}$ evolve così secondo l’hamiltoniana indipendente dal tempo
+dove $\omega$ è la pulsazione del campo rotante e $\Omega$ la pulsazione di Rabi, proporzionale all’ampiezza del campo trasversale. Per descrivere il moto rispetto ad assi solidali con il campo rotante si sostituisca $\ket{\psi} = e^{i\omega tZ/2}\ket{\chi}$ nell’equazione di Schrödinger. Il campo trasversale ha ora direzione fissa e, per effetto della derivata del fattore di fase, alla pulsazione di Larmor si sottrae la pulsazione del campo rotante. Lo stato $\ket{\chi}$ evolve così secondo l’hamiltoniana indipendente dal tempo
 
 $$H' = -\frac{\hbar}{2}\left(\delta Z + \Omega X\right), \quad \delta = \omega_0 - \omega.$$
 
@@ -72,7 +74,7 @@ Nel riferimento rotante la componente longitudinale è proporzionale allo scarto
 
 $$P_1(t) = \frac{\Omega^2}{\Omega^2 + \delta^2}\,\sin^2\frac{\sqrt{\Omega^2 + \delta^2}\;t}{2}.$$
 
-La (8) ha la stessa forma della probabilità di trasferimento fra le due buche asimmetriche della lezione M.7. Alla risonanza, per $\delta = 0$, l’asse di rotazione giace nel piano trasversale e il trasferimento è completo dopo un tempo $\pi/\Omega$. Quando $\delta = 3\Omega$, l’inclinazione dell’asse limita a un decimo la probabilità massima di transizione.
+Nella (8) lo scarto dalla risonanza ha lo stesso ruolo della differenza di energia fra gli stati localizzati nelle due buche asimmetriche di M.7. Alla risonanza, per $\delta = 0$, l’asse di rotazione giace nel piano trasversale e il trasferimento è completo dopo un tempo $\pi/\Omega$. Quando $\delta = 3\Omega$, il fattore che moltiplica il quadrato del seno vale un decimo. Per quanto si prolunghi l’impulso, la probabilità di transizione non può superare questo valore.
 
 ```figura nome=spirale
 Nel riferimento del laboratorio la traiettoria dello spin combina la precessione attorno al campo statico e la rotazione indotta dal campo trasversale. Nella figura la pulsazione di Larmor è dieci volte quella di Rabi.
@@ -91,7 +93,7 @@ Le matrici $I$, $X$, $Y$ e $Z$ formano una base reale dello spazio delle matrici
 
 $$H = E_0I - \frac{\hbar}{2}\,\boldsymbol{\omega} \cdot \boldsymbol{\sigma},$$
 
-Il termine proporzionale all’identità introduce una fase comune alle due ampiezze. Il vettore $\boldsymbol{\omega}$ determina invece l’asse e la velocità angolare della rotazione sulla sfera di Bloch. Nel 1957 Richard Feynman, Frank Vernon e Robert Hellwarth svilupparono questa rappresentazione geometrica nello studio del maser. La tabella indica, per quattro sistemi, le grandezze che determinano la differenza di energia fra gli stati della base e l’accoppiamento fra essi.
+dove il termine proporzionale all’identità introduce una fase comune alle due ampiezze e il vettore $\boldsymbol{\omega}$ determina l’asse e la velocità angolare della rotazione sulla sfera di Bloch. Nel 1957 Richard Feynman, Frank Vernon e Robert Hellwarth svilupparono questa rappresentazione geometrica nello studio del maser. La tabella indica, per quattro sistemi, le grandezze che determinano la differenza di energia fra gli stati della base e l’accoppiamento fra essi.
 
 | Sistema | $\ket{0}$ e $\ket{1}$ | Componente lungo $z$ | Componente lungo $x$ |
 |---|---|---|---|
@@ -100,7 +102,9 @@ Il termine proporzionale all’identità introduce una fase comune alle due ampi
 | Transmon, lezione M.8 | stato fondamentale e primo stato eccitato | separazione fra i livelli | impulso a microonde |
 | Interferometro, modulo 1 | primo e secondo cammino | differenza di cammino ottico | specchio semiriflettente |
 
-Per misurare lo scarto fra la frequenza di una sorgente e quella di una transizione, Norman Ramsey propose nel 1949 di separare due brevi interazioni con la sorgente mediante un intervallo di evoluzione libera. Il primo impulso ruota di un quarto di giro il vettore di Bloch, portandolo sul piano equatoriale. Durante l’intervallo $T$ lo spin accumula rispetto alla sorgente uno sfasamento $\delta T$, al quale corrisponde nel riferimento rotante una rotazione di segno opposto. Un secondo impulso, con la stessa fase del primo in questo riferimento, converte lo sfasamento nella probabilità $P_1 = \cos^2(\delta T/2)$. Il programma simula il caso $\delta T = 2\pi/3$.
+Per misurare lo scarto fra la frequenza di una sorgente e quella di una transizione, Norman Ramsey propose nel 1949 di separare due brevi interazioni con la sorgente mediante un intervallo di evoluzione libera. Il primo impulso ruota di un quarto di giro il vettore di Bloch e lo porta sul piano equatoriale. Durante l’intervallo $T$ lo spin accumula rispetto alla sorgente uno sfasamento $\delta T$, al quale corrisponde nel riferimento rotante una rotazione di segno opposto.
+
+Alla fine dell’intervallo i due livelli sono ancora equiprobabili. Il secondo impulso, con la stessa fase del primo nel riferimento rotante, converte lo sfasamento accumulato in una differenza di popolazione fra i livelli. Per impulsi di durata trascurabile si ottiene $P_1 = \cos^2(\delta T/2)$. Nel programma $\delta T = 2\pi/3$, per cui il secondo impulso porta la probabilità dell’esito 1 da 1/2 a 1/4.
 
 ```esempio vista=spheres
 // Simula una misura di Ramsey con due impulsi separati da un intervallo di evoluzione libera.
@@ -129,7 +133,7 @@ Fra il 1998 e il 2001 diversi esperimenti di calcolo quantistico impiegarono com
 
 Nel 1999 Samuel Braunstein e collaboratori dimostrarono che, per ogni numero fissato di qubit, esiste un intorno dello stato massimamente misto in cui tutti gli stati sono separabili, ossia miscele di stati prodotto. Le trasformazioni unitarie conservano la distanza dallo stato massimamente misto. Per i primi esperimenti che rientravano nei limiti del teorema, la separabilità era dunque garantita durante tutta l’evoluzione unitaria. Stabilire il costo della simulazione classica richiede anche di valutare quante componenti della miscela occorra seguire e come aggiornarle nel corso del calcolo.
 
-## Problema: Quantizzazione del momento angolare {#momento}
+## Problema: Autovalori di una componente del momento angolare {#momento}
 
 Per una rappresentazione irriducibile di dimensione finita delle (2) si dimostri che gli autovalori di $S_z$ sono $m\hbar$ con $m = -j, -j + 1, \ldots, j$ e che $2j$ è un intero non negativo.
 
@@ -144,7 +148,9 @@ Dalla prima identità segue che $S_+\ket{m}$, se diverso dal vettore nullo, è a
 
 Poiché il quadrato della norma non può diventare negativo, le applicazioni successive dell’operatore di innalzamento devono arrestarsi a un valore massimo $j$ per il quale $\lambda = j(j + 1)$. Analogamente, al valore minimo $m'$ deve valere $\lambda = m'(m' - 1)$. L’equazione $m'(m' - 1) = j(j + 1)$ ammette le radici $m' = -j$ e $m' = j + 1$. La seconda supera il massimo e va quindi esclusa. Poiché a ogni applicazione dell’operatore di abbassamento l’autovalore diminuisce di un’unità, la differenza $2j$ fra i due estremi è un intero non negativo.
 
-I vettori ottenuti a partire dal massimo generano un sottospazio invariante per le tre componenti. Per irriducibilità questo sottospazio coincide con l’intero spazio della rappresentazione. Nel caso orbitale la periodicità della funzione d’onda scalare rispetto all’angolo azimutale impone che $m$ sia intero. Per uno spin con $j = 1/2$, invece, una rotazione di un giro cambia il segno dello spinore, come si è verificato con la (4).
+L’operatore di abbassamento porta ciascun vettore della successione nel successivo, fino ad annullare quello di indice minimo. L’operatore di innalzamento ripercorre la successione in senso inverso, a meno dei fattori di normalizzazione. Il sottospazio generato da questi vettori è dunque invariante per entrambi gli operatori e per la componente lungo il terzo asse, quindi anche per le tre componenti del momento angolare. Per irriducibilità coincide con l’intero spazio della rappresentazione.
+
+Nel caso orbitale la periodicità della funzione d’onda scalare rispetto all’angolo azimutale impone che $m$ sia intero. Per uno spin con $j = 1/2$, invece, una rotazione di un giro cambia il segno dello spinore, come si è verificato con la (4).
 ```
 
 ## Problema: Larghezza della frangia di Ramsey {#orologio}
@@ -156,7 +162,9 @@ Per $t = \pi/\Omega$ il primo zero della (8) si incontra quando $\sqrt{\Omega^2 
 
 Per la sequenza di Ramsey la probabilità $P_1 = \cos^2(\delta T/2)$ si annulla per la prima volta a $\delta = \pi/T$. A parità di durata complessiva, trascurando il tempo occupato dai due impulsi, la distanza fra il massimo centrale e il primo zero si riduce quindi di un fattore pari alla radice quadrata di tre, circa 1,73.
 
-Passando dalla pulsazione alla frequenza mediante $\delta = 2\pi\,\Delta\nu$ si trova che la distanza è il reciproco del doppio del tempo di attesa, ossia $\Delta\nu = 1/(2T)$. Per $T = 0{,}5$ secondi la distanza è un hertz, pari a circa $10^{-10}$ della frequenza di transizione del cesio. La precisione con cui si stima il centro della frangia dipende anche dal numero di misure. Per prove indipendenti in condizioni stabili, l’incertezza statistica diminuisce in proporzione all’inverso della radice quadrata del numero di prove.
+Passando dalla pulsazione alla frequenza mediante $\delta = 2\pi\,\Delta\nu$ si trova per la distanza fra il massimo centrale e il primo zero $\Delta\nu = 1/(2T)$. Per $T = 0{,}5$ secondi la distanza è un hertz, pari a circa $10^{-10}$ della frequenza di transizione del cesio.
+
+A parità di larghezza della frangia, il centro si può localizzare con precisione crescente ripetendo la misura. Per prove indipendenti in condizioni stabili, l’incertezza statistica diminuisce in proporzione all’inverso della radice quadrata del numero di prove.
 
 Si possono confrontare due strategie ideali a parità di tempo di evoluzione libera. Si preparino $N$ spin in una sovrapposizione di due configurazioni equiprobabili, una con tutti gli spin paralleli al campo e l’altra con tutti gli spin antiparalleli. Fra le due componenti si accumula una fase $N\delta T$. Con una misura collettiva appropriata la sensibilità locale alla fase migliora di un fattore $N$ rispetto a un singolo spin. Per spin indipendenti il miglioramento statistico è invece di un fattore $\sqrt{N}$. Nella stima della fase del modulo 5 l’accumulo della fase si ottiene ripetendo l’operazione unitaria.
 ```

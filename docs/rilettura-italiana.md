@@ -51,6 +51,9 @@ Le sigle O, A e M indicano rispettivamente le sezioni [Origini](../site/content/
 | 31 | Rilettura trasversale e collaudo | Raccordi fra le lezioni, indice dei titoli, terminologia comune e riscontro sul sito | Parziale |
 | 32 | Seconda lettura dei Fondamenti classici | Rapporto fra le dimostrazioni, i circuiti e le tabelle dei risultati nelle lezioni 0.1–0.5 e nei due esempi | Parziale |
 | 33 | Seconda lettura di Origini | Dati sperimentali, interpretazioni storiche e formulazioni moderne nelle lezioni O.1–O.10 e nei tre esempi | Parziale |
+| 34 | Seconda lettura di Algebra | Ipotesi e passaggi delle dimostrazioni, interpretazione delle figure e dei risultati dei circuiti nelle lezioni A.1–A.12 e nei tre esempi | Parziale |
+| 35 | Seconda lettura di Meccanica | Ipotesi delle dimostrazioni, passaggio dai modelli classici a quelli quantistici e interpretazione dei risultati nelle lezioni M.1–M.10 e nei tre esempi | Completata |
+| 36 | Seconda lettura di Fenomeni | Fase relativa, basi di misura e contrasto delle frange nelle lezioni 1.1–1.4 e nei due esempi | Completata |
 
 ## Verifica e registro
 
@@ -553,4 +556,54 @@ Si sono rivisti i titoli di due domande e di una sezione. Rispetto alla tappa 32
 
 Sono state superate 152 prove unitarie e le verifiche di stile e integrità. In Chromium, a 320 e 1366 pixel di larghezza, si sono aperte le dieci lezioni e la raccolta, mostrate e richiuse le 30 risposte commentate e controllate le distribuzioni di probabilità dei quattro programmi delle lezioni e dei tre esempi.
 
-Le tappe 32 e 33 sono raccolte nella [versione 1.9.17](cronologia.md#1917).
+Le tappe 32 e 33 sono confluite nella [versione 1.9.17](https://github.com/marzione00/Ars_Computandi_Quantica/pull/14).
+
+### Tappa 34 · Seconda lettura di Algebra
+
+La rilettura delle dodici lezioni di [Algebra](../site/content/it/lessons/algebra) e dei [tre esempi](../site/content/it/examples/algebra.md) ha riguardato soprattutto i passaggi in cui la dimostrazione di un risultato generale si intreccia con la discussione di un esempio. La tappa rimane parziale. In A.2, A.11 e A.12 i brani sulle applicazioni crittografiche conservano la formulazione precedente.
+
+In [A.1](../site/content/it/lessons/algebra/01-complessi.md) la regola per il modulo del prodotto permette di esprimere il prodotto di due somme di quadrati come somma di due quadrati. In [A.2](../site/content/it/lessons/algebra/02-spazi-basi.md) si distingue il ruolo delle due ipotesi nella definizione di base. La proprietà di generare lo spazio assicura l’esistenza delle coordinate, l’indipendenza dei vettori ne garantisce l’unicità. In [A.3](../site/content/it/lessons/algebra/03-proiezioni.md) l’ortogonalità del residuo interviene sia nella dimostrazione del teorema di proiezione sia nel calcolo della retta dei minimi quadrati.
+
+La funzione costante studiata in [A.4](../site/content/it/lessons/algebra/04-fourier.md) ricompare in [A.6](../site/content/it/lessons/algebra/06-funzioni.md). L’errore quadratico medio delle somme parziali della serie di seni tende a zero, benché lo scarto agli estremi dell’intervallo resti uguale a uno. Il calcolo della proiezione su ciascun vettore di una base ortonormale spiega in quale senso la somma della serie coincida con la funzione assegnata.
+
+In [A.5](../site/content/it/lessons/algebra/05-applicazioni.md) si confrontano l’ordine delle porte nel circuito e quello dei fattori nel prodotto di matrici. La dimostrazione per induzione del teorema spettrale in [A.7](../site/content/it/lessons/algebra/07-autovalori.md) precisa perché si possa restringere l’operatore al complemento ortogonale di un autovettore. Nella tabella di [A.8](../site/content/it/lessons/algebra/08-esponenziale.md), il confronto fra la distanza degli operatori e la sua maggiorazione chiarisce perché il numero di passi sufficiente a garantire una data precisione possa essere superiore al minimo necessario.
+
+In [A.9](../site/content/it/lessons/algebra/09-tensori.md) la figura mostra come si scelgono le due basi di Schmidt per uno stato assegnato. Nel circuito si tiene fissa la base di calcolo e si prepara lo stato a partire dalle due ampiezze diagonali. In [A.10](../site/content/it/lessons/algebra/10-densita.md) la stessa decomposizione permette di confrontare gli spettri delle due matrici densità ridotte. In [A.11](../site/content/it/lessons/algebra/11-gruppi.md) si esplicita la corrispondenza fra un sottogruppo e una sua classe laterale. In [A.12](../site/content/it/lessons/algebra/12-bit.md) la stringa 110, ortogonale a sé stessa, illustra la differenza fra la forma bilineare sui bit e il prodotto scalare reale.
+
+Sono cambiati tre titoli di sezione e due di problema. Rispetto alla versione 1.9.17 restano invariati i 121 identificatori, le 1670 espressioni matematiche in linea, le 194 formule isolate, le tabelle, le fonti, i programmi e i risultati attesi. I rimandi dell’indice analitico conservano le destinazioni precedenti in entrambe le lingue.
+
+Sono state superate 152 prove unitarie e le verifiche di stile e integrità. In Chromium, a 320 e 1366 pixel di larghezza, si sono aperte le dodici lezioni e la raccolta, mostrati e richiusi i 36 svolgimenti e confrontate con i valori attesi le probabilità dei dodici programmi delle lezioni e dei tre esempi.
+
+Nella vista Ampiezze si sono eseguiti anche i quattro passi del primo esempio e i sei del secondo. Nel primo, la seconda porta Z cambia il segno di una delle due ampiezze e lascia equiprobabili i due esiti. Nel secondo, dopo quattro passi si osservano tutte le stringhe di due bit. Al sesto passo si ritrovano le probabilità del secondo, 75% per 00 e 25% per 11.
+
+### Tappa 35 · Seconda lettura di Meccanica
+
+Si sono rilette le [dieci lezioni di Meccanica](../site/content/it/lessons/meccanica) e i [tre esempi](../site/content/it/examples/meccanica.md), compresi i commenti ai programmi e i trenta svolgimenti. Dei 116 passi modificati, nove sono titoli di sezioni, problemi o esempi.
+
+In [M.1](../site/content/it/lessons/meccanica/01-stato.md) si distingue la conseguenza dell’unicità del moto a ritroso nel tempo, per cui due regioni inizialmente disgiunte restano tali, dalla conservazione del volume stabilita dal teorema di Liouville. In [M.2](../site/content/it/lessons/meccanica/02-onde.md) si ricavano dai dati iniziali le derivate dei due profili che si propagano in versi opposti. In [M.3](../site/content/it/lessons/meccanica/03-ottica.md) si precisa quali grandezze rimangano fisse quando si confrontano le velocità di fase in due regioni e quando si calcola la velocità di gruppo in una stessa regione.
+
+In [M.4](../site/content/it/lessons/meccanica/04-schroedinger.md) si risale alle ampiezze sui due siti a partire dalle leggi di evoluzione della loro somma e della loro differenza. In [M.5](../site/content/it/lessons/meccanica/05-indeterminazione.md) si ricavano le probabilità marginali delle due misure sommando le righe della distribuzione congiunta. Nell’esperimento sull’elettrone libero, dopo 100 femtosecondi, le larghezze iniziali di uno e due nanometri diventano rispettivamente 5,87 e 3,52 nanometri. Dimezzando il numero d’onda medio del secondo pacchetto, la larghezza finale rimane di 3,52 nanometri.
+
+In [M.6](../site/content/it/lessons/meccanica/06-barriera.md) la fase relativa delle due soluzioni esponenziali spiega come possa fluire una corrente attraverso una barriera finita. Nel circuito, dopo il primo e il secondo urto, la probabilità di trovare la particella a destra vale rispettivamente 1/4 e 3/4. In [M.7](../site/content/it/lessons/meccanica/07-buca.md) si distingue la probabilità di occupare lo stato localizzato a destra da quella di misurare una posizione nella metà destra della doppia buca. Nel primo caso si calcola una proiezione, nel secondo si integra la densità su una regione dello spazio.
+
+In [M.8](../site/content/it/lessons/meccanica/08-oscillatore.md) si giustifica l’unicità, a meno di una fase, dell’autostato di ciascun livello invertendo i passaggi che conducono allo stato fondamentale. In [M.9](../site/content/it/lessons/meccanica/09-postulati.md) si confrontano le quattro terne osservabili nel circuito di parità con le otto che si otterrebbero misurando separatamente i due qubit. In [M.10](../site/content/it/lessons/meccanica/10-spin.md) le due popolazioni restano uguali durante l’evoluzione libera fra gli impulsi di Ramsey. Nel programma il secondo impulso porta la probabilità dell’esito 1 da 1/2 a 1/4.
+
+Nella raccolta si sono ricondotte le uscite 00 e 10 alle due posizioni diametralmente opposte della griglia. Nel secondo esempio la sequenza 000 ha probabilità 27/64, mentre le quattro sequenze che terminano in zero hanno probabilità complessiva 9/16. Eliminando le misure intermedie si è ottenuto con certezza l’esito 1. Nell’interferometro si sono verificati gli esiti 1 dopo un giro dello spin e 0 dopo due giri.
+
+Rispetto alla tappa 34 restano invariati i 98 identificatori, le 1197 espressioni matematiche in linea, le 174 formule isolate, le tabelle, le fonti, i programmi e i risultati attesi. Gli indici analitici italiano e inglese conservano le stesse destinazioni. Sono state superate 152 prove unitarie e le verifiche di stile e integrità. In Chromium, a 320 e 1366 pixel di larghezza, si sono aperti e richiusi i trenta svolgimenti e si sono verificate le probabilità dei dieci programmi. A 1366 pixel si sono provati anche i cinque esperimenti e le varianti dei circuiti.
+
+### Tappa 36 · Seconda lettura di Fenomeni
+
+Si sono rilette le quattro lezioni di Fenomeni e i [due esempi](../site/content/it/examples/1.md), comprese le didascalie, le istruzioni per gli esperimenti e le soluzioni degli esercizi. Dei 77 passi modificati, otto sono titoli. Il nuovo titolo di [1.1](../site/content/it/lessons/1/01-cammini.md), «Interferenza e ampiezze di probabilità», compare anche nell’indice del modulo e nella bibliografia italiana.
+
+Il confronto fra due regolazioni dell’interferometro collega le prime due lezioni. Con uno sfasamento nullo o di 180° i cammini sono equiprobabili, ma dopo la ricombinazione si osservano con certezza uscite diverse. In [1.2](../site/content/it/lessons/1/02-qubit.md) si riconoscono nelle due preparazioni gli stati + e − e si ricava dalla loro posizione sulla sfera di Bloch la base in cui una misura li distingue.
+
+In [1.3](../site/content/it/lessons/1/03-realizzazione.md) si segue l’effetto di un errore sistematico nella durata di un impulso. Lo scarto di 9° nella rotazione si accumula fino a 90° dopo dieci impulsi, quando i due livelli risultano equiprobabili. In [1.4](../site/content/it/lessons/1/04-ambiente.md) si ricava il contrasto delle frange dal massimo e dal minimo della probabilità di rivelazione. Per un angolo di 45° fra i vettori di stato dell’ambiente il contrasto vale circa 0,707 e la probabilità massima circa 0,854.
+
+Nel primo esempio si ricostruiscono le tre componenti del vettore di Bloch tenendo conto dell’ordine degli assi nel registro di misura. Nel secondo si calcola la probabilità di ciascuna uscita a fase fissata. Per la fase di 90° le stringhe 0100 e 0101 hanno probabilità 1/16 ciascuna. Fra gli esiti con indice 010, metà corrisponde quindi all’uscita 0.
+
+Rispetto alla tappa 35 restano invariati i 23 identificatori, le 80 espressioni matematiche in linea, le 16 formule isolate, le tabelle, le fonti, i programmi e i risultati attesi. Gli indici analitici italiano e inglese conservano le stesse destinazioni. Sono state superate 152 prove unitarie e le verifiche di stile e integrità.
+
+In Chromium, a 320 e 1366 pixel di larghezza, si sono controllati i 25 fotogrammi delle cinque figure, i quattro esercizi con i sei suggerimenti e le probabilità dei nove programmi. Nell’esperimento delle due fenditure si sono simulati 10 000 arrivi per ciascuna delle tre regolazioni a 0°, 45° e 90°. I valori del contrasto indicati dal simulatore sono rispettivamente 1, 0,71 e 0.
+
+Le tappe 34–36 sono raccolte nella [versione 1.9.18](cronologia.md#1918).

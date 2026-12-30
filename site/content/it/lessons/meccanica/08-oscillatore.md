@@ -24,13 +24,15 @@ Nei due prodotti che si ottengono invertendo l’ordine dei fattori, i termini m
 
 $$[a, a^\dagger] = 1, \quad H = \hbar\omega\left(a^\dagger a + \frac{1}{2}\right).$$
 
-Nell’espressione classica dell’energia, $\omega|a|^2$, l’ordine dei fattori è indifferente. Nell’hamiltoniana quantistica il termine $\frac{1}{2}$ compensa il contributo dei termini misti al prodotto $N = a^\dagger a$, di cui occorre ora determinare gli autovalori.
+Nell’espressione classica dell’energia, $\omega|a|^2$, si possono scambiare i due fattori complessi coniugati. Nell’hamiltoniana quantistica (3) il segno del termine misto dipende dall’ordine dei fattori. Il termine $\frac{1}{2}$ compensa il contributo del commutatore al prodotto $N = a^\dagger a$, di cui occorre ora determinare gli autovalori.
 
-Sia $\ket{n}$ un autovettore normalizzato di $N$ con autovalore $n$. Poiché $n$ coincide con il valore medio $\bra{n}a^\dagger a\ket{n}$, pari al quadrato della norma di $a\ket{n}$, l’autovalore è non negativo. Dalla (3) si ricava inoltre $Na = a(N - 1)$, per cui $a\ket{n}$, se diverso dal vettore nullo, ha autovalore $n - 1$. Analogamente $a^\dagger\ket{n}$ ha autovalore $n + 1$ e il quadrato della sua norma supera di un’unità quello del primo vettore. Con una scelta opportuna delle fasi degli autovettori si ottengono i coefficienti reali non negativi delle relazioni
+Sia $\ket{n}$ un autovettore normalizzato di $N$ con autovalore $n$. Poiché $n$ coincide con il valore medio $\bra{n}a^\dagger a\ket{n}$, pari al quadrato della norma di $a\ket{n}$, l’autovalore è non negativo.
+
+Dalla (3) si ricava inoltre $Na = a(N - 1)$. Applicando entrambi i membri all’autovettore scelto si vede che $a\ket{n}$, se diverso dal vettore nullo, ha autovalore $n - 1$. Analogamente $a^\dagger\ket{n}$ ha autovalore $n + 1$ e il quadrato della sua norma supera di un’unità quello del primo vettore. Con una scelta opportuna delle fasi degli autovettori si ottengono i coefficienti reali non negativi delle relazioni
 
 $$a\ket{n} = \sqrt{n}\,\ket{n - 1}, \quad a^\dagger\ket{n} = \sqrt{n + 1}\,\ket{n + 1}.$$
 
-Finché il vettore risultante è diverso da zero, ogni applicazione di $a$ abbassa l’autovalore di un’unità. Per evitare che si raggiungano autovalori negativi, dopo un numero finito di passi si deve dunque incontrare uno stato che $a$ annulla. Per la (4) tale stato ha autovalore zero, sicché il valore iniziale $n$ è necessariamente intero. Nel verso opposto si può procedere indefinitamente, poiché il coefficiente nella seconda delle (4) è sempre positivo. Lo spettro dell’energia è quindi
+A ogni applicazione di $a$ l’autovalore diminuisce di un’unità, purché il vettore ottenuto sia diverso da zero. Se il procedimento potesse continuare indefinitamente, si otterrebbe un autovalore negativo, in contraddizione con il risultato appena dimostrato. Si deve quindi raggiungere uno stato che $a$ annulla e che per la (4) ha autovalore zero. L’autovalore iniziale $n$ coincide con il numero di passi compiuti per raggiungerlo ed è dunque intero. Nel verso opposto si può procedere indefinitamente, poiché il coefficiente nella seconda delle (4) è sempre positivo. Lo spettro dell’energia è quindi
 
 $$E_n = \hbar\omega\left(n + \frac{1}{2}\right), \quad n = 0, 1, 2, \ldots$$
 
@@ -44,7 +46,7 @@ $$\varphi_0' = -\frac{m\omega}{\hbar}\,x\varphi_0, \quad \varphi_0(x) = \left(\f
 
 Nello stato fondamentale lo scarto della posizione vale $\sqrt{\hbar/2m\omega}$ e il suo prodotto con lo scarto della quantità di moto raggiunge il limite inferiore $\hbar/2$ ricavato nella lezione M.5. Ogni applicazione di $a^\dagger$ a un autostato combina la moltiplicazione per la posizione con la derivazione rispetto a essa. Il risultato è il prodotto della stessa gaussiana per un polinomio di grado superiore di un’unità. A meno della normalizzazione e del cambiamento di scala della variabile, questi polinomi sono quelli di Hermite.
 
-L’unicità di $\varphi_0$ implica quella di ciascuno stato eccitato, a meno di una fase. Infatti, da ogni autovettore di un dato livello si raggiunge lo stato fondamentale con lo stesso numero di applicazioni dell’operatore di annichilazione, e la (4) permette di invertire ciascun passaggio.
+Per mostrare che anche i livelli eccitati sono non degeneri si considerino due autovettori normalizzati dello stesso livello. Dopo un numero di applicazioni dell’operatore di annichilazione pari all’indice del livello, si ottengono due vettori proporzionali a $\varphi_0$. Poiché a ogni passaggio il coefficiente nella (4) è diverso da zero, si può risalire al livello iniziale con l’operatore di creazione. Anche i due vettori di partenza differiscono dunque al più per una fase.
 
 ```figura nome=livelli
 Per ciascuno dei primi quattro livelli, le intersezioni della curva con il segmento tratteggiato individuano i nodi della funzione d’onda. Gli estremi del segmento indicano i punti di inversione del moto classico alla stessa energia.
@@ -62,7 +64,9 @@ Una caratterizzazione algebrica di questi pacchetti si ottiene cercando gli auto
 
 $$a\ket{\alpha} = \alpha\ket{\alpha}, \quad \ket{\alpha} = e^{-|\alpha|^2/2}\sum_{n = 0}^{\infty} \frac{\alpha^n}{\sqrt{n!}}\,\ket{n}.$$
 
-Per la prima delle (4) i coefficienti dello sviluppo soddisfano la relazione $c_{n+1}\sqrt{n + 1} = \alpha c_n$, dalla quale si ricava la serie della (7) imponendo che la somma dei moduli quadrati sia uno. In uno **stato coerente**, secondo la denominazione introdotta da Roy Glauber nel 1963, la probabilità di misurare $n$ quanti segue dunque una distribuzione di Poisson di media $|\alpha|^2$ e scarto quadratico medio $|\alpha|$.
+Uguagliando i coefficienti di uno stesso autostato dell’energia nei due membri dell’equazione agli autovalori, per la prima delle (4) si ottiene $c_{n+1}\sqrt{n + 1} = \alpha c_n$. La ricorrenza determina tutti i coefficienti a partire da quello dello stato fondamentale, il cui modulo si fissa imponendo che la somma dei moduli quadrati sia uno. Si ricava così lo sviluppo (7).
+
+In uno **stato coerente**, secondo la denominazione introdotta da Roy Glauber nel 1963, il numero $n$ di quanti misurati segue dunque una distribuzione di Poisson di media $|\alpha|^2$ e scarto quadratico medio $|\alpha|$.
 
 Nel corso dell’evoluzione il coefficiente di indice $n$ acquista il fattore di fase $e^{-iE_nt/\hbar}$. La parte $e^{-in\omega t}$ di questo fattore, moltiplicata per $\alpha^n$, si può incorporare nel parametro dello stato coerente. Rimane una fase comune a tutti i termini della serie, per cui
 
@@ -74,9 +78,9 @@ Il parametro dello stato coerente descrive quindi la stessa rotazione uniforme d
 Le due densità hanno lo stesso centro. La larghezza del pacchetto blu rimane costante, mentre quella del pacchetto color ambra, inizialmente pari alla metà della prima, quadruplica nel primo quarto di periodo.
 ```
 
-La conservazione della forma durante il moto è una proprietà degli stati coerenti. Il ritorno alla distribuzione iniziale dopo un periodo, invece, si verifica per qualunque pacchetto nell’oscillatore armonico, poiché le differenze di energia sono multipli interi di uno stesso quanto e tutte le fasi relative tornano simultaneamente al valore iniziale.
+Il pacchetto blu conserva la propria forma durante l’intera oscillazione perché rappresenta uno stato coerente. Anche il pacchetto in ambra, che si deforma durante il moto, ritrova la distribuzione iniziale dopo un periodo. Questo ritorno è comune a tutte le sovrapposizioni di autostati dell’oscillatore armonico, poiché le differenze di energia sono multipli interi dello stesso quanto e tutte le fasi relative tornano simultaneamente al valore iniziale.
 
-Si possono sfruttare queste fasi per distinguere quattro istanti equidistanti nell’arco di un periodo. Il programma prepara una sovrapposizione uniforme dei primi quattro livelli e ne simula l’evoluzione per un quarto di periodo. La trasformata di Fourier converte le differenze di fase fra livelli consecutivi nelle cifre binarie del tempo trascorso, espresso in quarti di periodo.
+Il programma prepara una sovrapposizione uniforme dei primi quattro livelli. In un quarto di periodo la fase di ciascuna componente diminuisce di un quarto di giro rispetto a quella del livello immediatamente inferiore. Poiché nel registro la cifra di sinistra ha peso doppio rispetto a quella di destra, la porta `p` applicata al qubit di sinistra introduce uno sfasamento di mezzo giro. La trasformata di Fourier converte infine la progressione delle fasi nel numero di quarti di periodo trascorsi.
 
 ```esempio vista=amplitudes
 // Distingue quattro istanti nel periodo di un oscillatore armonico.
@@ -102,7 +106,7 @@ h n[1];
 01 1
 ```
 
-Ai quattro istanti corrispondono stati ortogonali. L’esito 01 identifica quindi con certezza il primo quarto di periodo, a meno di un numero intero di periodi completi.
+Ai quattro istanti equidistanti nell’arco di un periodo corrispondono quattro stati ortogonali, che la trasformata di Fourier associa a quattro stringhe distinte. L’esito 01 identifica quindi con certezza il primo quarto di periodo, a meno di un numero intero di periodi completi.
 
 Nell’esperimento si mantenga fisso lo spostamento iniziale e si confrontino due pacchetti, uno di larghezza naturale e uno di larghezza dimezzata. Si osservi come varia lo scarto della posizione al passaggio per il centro e si confrontino le distribuzioni del numero di quanti.
 
@@ -113,7 +117,7 @@ Nell’esperimento si mantenga fisso lo spostamento iniziale e si confrontino du
 
 In un circuito costituito da un condensatore e da un induttore, l’energia $Q^2/2C + \Phi^2/2L$ dipende dalla carica $Q$ del condensatore e dal flusso $\Phi$ concatenato con l’induttore. Il confronto con la (1) identifica un oscillatore di pulsazione $1/\sqrt{LC}$. Alla frequenza di 5 gigahertz un quanto di energia vale 20,7 microelettronvolt, pari all’energia termica a 0,24 kelvin. In equilibrio a 20 millikelvin il numero medio di quanti è appena $6 \cdot 10^{-6}$ e la probabilità di trovare il circuito nello stato fondamentale è prossima a uno.
 
-Per impiegare i primi due livelli come stati di base di un qubit occorre poter eccitare la prima transizione senza eccitare anche le successive. Nell’oscillatore armonico tutte queste transizioni hanno la stessa pulsazione $\omega$. Una forza esterna che si accoppia linearmente alla posizione aggiunge all’evoluzione libera di $a$ un termine numerico dipendente dal tempo. Poiché gli autovettori di $a$ rimangono stati coerenti, un impulso applicato allo stato $\ket{0}$ produce una distribuzione di Poisson e non può trasferire l’intera probabilità allo stato $\ket{1}$.
+Per usare i primi due livelli come stati di base di un qubit occorre poter eccitare la prima transizione selettivamente. Nell’oscillatore armonico, però, tutte le transizioni fra livelli consecutivi hanno la stessa pulsazione $\omega$. Una forza esterna che si accoppia linearmente alla posizione aggiunge all’evoluzione libera di $a$ un termine numerico dipendente dal tempo. Se inizialmente lo stato è coerente, rimane dunque un autovettore di $a$ con autovalore in generale diverso. Se si parte dallo stato $\ket{0}$, al termine dell’impulso il numero di quanti segue ancora una distribuzione di Poisson, nella quale la probabilità di occupare il solo stato $\ket{1}$ è sempre inferiore a uno.
 
 In un **transmon** una giunzione Josephson sostituisce l’induttore. L’energia della giunzione dipende dalla differenza di fase $\varphi$ fra i due superconduttori secondo la legge $-E_J\cos\varphi$. Per piccole oscillazioni attorno al minimo del potenziale il termine quadratico restituisce l’oscillatore armonico, mentre quello di quarto grado modifica le distanze fra i primi livelli. Al primo ordine, come si dimostra nel secondo problema, si ottiene
 
@@ -161,7 +165,7 @@ $$\langle X^4\rangle = \left(\frac{\hbar}{2m\omega}\right)^2(6n^2 + 6n + 3).$$
 L’energia di un oscillatore classico di ampiezza $A$ è $m\omega^2A^2/2$. Poiché la media temporale di $x^2$ su un periodo vale $A^2/2$, il secondo momento della posizione è $E/m\omega^2$. Per $E = E_n$ i due scarti quadratici medi coincidono, benché le distribuzioni siano diverse. La densità classica diverge nei punti di inversione, mentre quella quantistica si estende oltre questi punti e ha $n$ nodi.
 ```
 
-## Problema: Anarmonicità del transmon {#anarmonico}
+## Problema: Correzione ai livelli del transmon dovuta al termine quartico {#anarmonico}
 
 In assenza di carica di compensazione l’hamiltoniana di un transmon è $H = 4E_CN_c^2 - E_J\cos\varphi$, dove $N_c$ conta le coppie di elettroni trasferite attraverso la giunzione e $[\varphi, N_c] = i$. Nell’approssimazione delle piccole oscillazioni si sviluppi il potenziale fino al quarto grado e si calcoli la correzione ai livelli di energia al primo ordine nella perturbazione.
 
@@ -170,7 +174,9 @@ Nello sviluppo $-E_J\cos\varphi \approx -E_J + E_J\varphi^2/2 - E_J\varphi^4/24$
 
 $$\hbar\omega = \sqrt{8E_JE_C}, \quad \frac{\hbar}{m\omega} = \sqrt{\frac{8E_C}{E_J}}.$$
 
-Per giustificare il calcolo della correzione si consideri un’hamiltoniana $H$ che dipende regolarmente da un parametro $\varepsilon$ e un suo autovettore normalizzato $\ket{\varphi}$ associato a un livello non degenere. Derivando $E = \bra{\varphi}H\ket{\varphi}$, i due termini che contengono la derivata di $\ket{\varphi}$ hanno per somma l’autovalore $E$ moltiplicato per la derivata della norma al quadrato $\braket{\varphi}{\varphi}$, che è nulla. Si ha dunque $dE/d\varepsilon = \bra{\varphi}(dH/d\varepsilon)\ket{\varphi}$. Se il parametro moltiplica il termine di quarto grado, la derivata calcolata in zero dà la correzione al primo ordine come valore medio di tale termine nello stato imperturbato.
+Per calcolare la correzione si consideri un’hamiltoniana $H$ che dipende regolarmente da un parametro $\varepsilon$ e un suo autovettore normalizzato $\ket{\varphi}$ associato a un livello non degenere. Derivando $E = \bra{\varphi}H\ket{\varphi}$ si ottengono tre termini. Nei due che contengono la derivata di $\ket{\varphi}$, l’equazione agli autovalori permette di raccogliere a fattore comune $E$. Rimane la derivata di $\braket{\varphi}{\varphi}$, nulla per la normalizzazione. Il terzo termine dà dunque da solo la variazione dell’energia, $dE/d\varepsilon = \bra{\varphi}(dH/d\varepsilon)\ket{\varphi}$.
+
+Se il parametro moltiplica il termine di quarto grado, la derivata calcolata in zero dà la correzione al primo ordine come valore medio di tale termine nello stato imperturbato.
 
 Applicando il risultato del problema precedente alla variabile di fase si trova
 

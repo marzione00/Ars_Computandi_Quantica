@@ -16,7 +16,7 @@ Nei trattati del 1930 e del 1932, Paul Dirac e John von Neumann diedero forma as
 
 $$A = \sum_k a_kP_k, \quad P_jP_k = 0 \text{ se } j \neq k, \quad \sum_k P_k = I.$$
 
-dove gli $a_k$ sono gli autovalori distinti e ciascun $P_k$ è il proiettore ortogonale sull’autospazio relativo ad $a_k$.
+Nella (1) gli $a_k$ sono gli autovalori distinti e ciascun $P_k$ è il proiettore ortogonale sull’autospazio relativo ad $a_k$.
 
 **3. Esiti e probabilità.** I possibili esiti della misura di $A$ sono i suoi autovalori. Per la regola di Born, la probabilità di ottenere $a_k$ è il quadrato della norma della proiezione dello stato sull’autospazio corrispondente,
 
@@ -41,16 +41,16 @@ Il confronto con la meccanica classica si riferisce a un sistema del quale sia a
 | Evoluzione di un sistema isolato | flusso hamiltoniano reversibile | trasformazione unitaria reversibile |
 | Spazio di due sistemi | prodotto cartesiano degli spazi delle fasi | prodotto tensoriale degli spazi degli stati |
 
-Nel prodotto cartesiano le dimensioni dei due spazi si sommano, mentre nel prodotto tensoriale si moltiplicano. Per due qubit si ottiene così uno spazio di dimensione quattro, nel quale la misura della parità permette di esaminare quali informazioni sullo stato iniziale si conservino dopo la proiezione.
+Nel prodotto cartesiano le dimensioni dei due spazi si sommano, mentre nel prodotto tensoriale si moltiplicano. Per due qubit si ottiene così uno spazio di dimensione quattro. La misura della parità lo scompone in due autospazi di dimensione due e permette di studiare l’effetto della misura sulle ampiezze interne a ciascuno di essi.
 
 ## La regola di Lüders e la misura di parità {#luders}
 
-Quando l’autovalore osservato è semplice, l’esito individua un unico stato puro. Se invece l’autovalore è degenere, la ripetibilità della misura richiede soltanto che lo stato finale appartenga all’autospazio corrispondente. Una possibilità discussa da von Neumann consiste nel misurare un’osservabile che distingua anche i vettori di una base di quell’autospazio.
+Quando l’autovalore osservato è semplice, l’esito individua un unico stato puro. Se l’autovalore è degenere, tutti i vettori unitari dell’autospazio corrispondente danno con certezza lo stesso esito a una seconda misura immediata. La sola ripetibilità lascia dunque indeterminata la scelta fra questi stati. Una possibilità discussa da von Neumann consiste nel misurare un’osservabile che distingua anche i vettori di una base di quell’autospazio.
 
 La proiezione di Lüders conserva i rapporti fra le ampiezze delle componenti interne all’autospazio selezionato. Nel caso limite dell’osservabile identità, per esempio, il proiettore coincide con l’identità stessa e la misura lascia invariato qualsiasi stato iniziale.
 
 ```figura nome=sottospazio
-Al primo esito corrisponde il piano e al secondo la retta a esso perpendicolare. Il confronto fra la proiezione sul piano e quella su uno dei suoi assi mostra in quale dei due casi si conserva il rapporto fra le componenti nel piano.
+Al primo esito corrisponde il piano e al secondo la retta a esso perpendicolare. La proiezione sul piano conserva entrambe le componenti del vettore lungo gli assi del piano e la normalizzazione le moltiplica per lo stesso fattore. Proiettando invece su uno solo di questi assi si perde la componente lungo l’altro.
 ```
 
 Si preparino due qubit, ciascuno nello stato $\ket{+}$. Nella base di calcolo le quattro coppie di cifre hanno la stessa ampiezza. Una misura di parità le ripartisce in due classi, ciascuna delle quali genera un autospazio di dimensione due. All’esito pari corrisponde la sovrapposizione $(\ket{00} + \ket{11})/\sqrt{2}$, mentre all’esito dispari corrisponde la sovrapposizione con uguali ampiezze di 01 e 10.
@@ -88,7 +88,9 @@ c[0] = measure q[0];
 111 1/4
 ```
 
-Le ultime due cifre coincidono per entrambi i valori della parità. Si supponga invece di misurare separatamente i qubit nella base di calcolo e di conservare soltanto la parità. Per l’esito zero si otterrebbe una miscela degli stati $\ket{00}$ e $\ket{11}$, per l’esito uno una miscela analoga degli altri due stati. Dopo le porte di Hadamard le letture sarebbero indipendenti e le otto terne di risultati avrebbero tutte la stessa probabilità. La possibilità di misurare la parità conservando la coerenza entro ciascun autospazio è alla base dei procedimenti di correzione degli errori del modulo 7.
+La prima cifra registra la parità. Fra le terne che iniziano per 0 compaiono soltanto 000 e 011, fra quelle che iniziano per 1 soltanto 100 e 111. In entrambi i casi le ultime due cifre coincidono perché, dopo le porte di Hadamard, i contributi alle coppie 01 e 10 si annullano per interferenza.
+
+Se si misurassero separatamente i due qubit nella base di calcolo e si conservasse soltanto la parità, per l’esito zero si otterrebbe una miscela degli stati $\ket{00}$ e $\ket{11}$, per l’esito uno una miscela analoga degli altri due stati. Dopo le porte di Hadamard le letture sarebbero indipendenti e le otto terne di risultati avrebbero tutte la stessa probabilità. La possibilità di misurare la parità conservando la coerenza entro ciascun autospazio è alla base dei procedimenti di correzione degli errori del modulo 7.
 
 ## Il teorema di Gleason e la regola di Born {#gleason}
 
@@ -100,7 +102,7 @@ A ogni proiettore $P$ si assegni un numero non negativo $f(P)$ in modo che, per 
 
 La somma con pesi $w_j$ si ottiene applicando la regola di Born alla decomposizione spettrale della matrice di densità studiata nella lezione A.10. Per uno stato puro la matrice ha rango uno e rimane un solo termine, come nella (2).
 
-La figura illustra il caso reale in dimensione tre. Per il teorema di Pitagora i quadrati delle proiezioni di un vettore unitario sugli assi di una qualunque terna ortonormale hanno somma uno. La stessa proprietà vale per ogni media ponderata di tali assegnazioni con pesi non negativi di somma uno. Gleason dimostrò che ogni assegnazione compatibile con tutte le terne si ottiene in questo modo. Per la dimostrazione si rinvia al lavoro del 1957.
+Nel caso reale in dimensione tre, illustrato nella figura, il teorema di Pitagora assicura che i quadrati delle proiezioni di un vettore unitario sugli assi di qualunque terna ortonormale abbiano somma uno. Anche una media di queste assegnazioni, con pesi non negativi di somma uno, soddisfa la stessa condizione. Gleason dimostrò che, viceversa, ogni assegnazione compatibile con tutte le terne si può esprimere come una media di questo tipo. Per la dimostrazione si rinvia al lavoro del 1957.
 
 ```figura nome=terna
 Le barre rappresentano le probabilità associate a tre assi ortogonali per uno stato puro fissato. Ruotando la terna cambiano le singole probabilità, mentre la loro somma rimane pari a uno.
@@ -116,7 +118,7 @@ Si eseguano $n$ misure a intervalli uguali, l’ultima all’istante $T$. Se tut
 
 $$P_n = \left(\cos^2\frac{\pi}{2n}\right)^n \approx 1 - \frac{\pi^2}{4n}.$$
 
-La probabilità della sequenza di soli zeri tende a uno al crescere di $n$, poiché per tempi brevi la probabilità di transizione è proporzionale al quadrato del tempo. A durata totale fissata, suddividendo l’impulso in $n$ intervalli, la probabilità di transizione in ciascun intervallo si riduce di un fattore dell’ordine di $n^2$, mentre il numero di intervalli cresce solo linearmente.
+Per tempi brevi la probabilità di transizione è proporzionale al quadrato del tempo trascorso. Se si suddivide l’impulso di durata fissata in $n$ intervalli uguali, la probabilità di osservare almeno un esito diverso da zero è al più la somma delle probabilità di transizione nei singoli intervalli. La somma contiene $n$ termini, ciascuno dei quali decresce come l’inverso di $n^2$. La probabilità di ottenere sempre zero tende quindi a uno.
 
 ```figura nome=zenone
 Le quattro curve si riferiscono a sequenze di 1, 2, 4 e 16 misure. L’ordinata indica la probabilità di ottenere sempre zero fino al tempo indicato in ascissa, includendo una misura a quell’istante.
@@ -124,13 +126,15 @@ Le quattro curve si riferiscono a sequenze di 1, 2, 4 e 16 misure. L’ordinata 
 
 Baidyanath Misra e George Sudarshan introdussero nel 1977 il nome di **effetto Zenone** per questa inibizione delle transizioni. Nel 1990 Wayne Itano e collaboratori sottoposero un insieme di ioni di berillio a un impulso a radiofrequenza, interponendo fino a 64 impulsi di luce per misurare lo stato degli ioni. La frazione di ioni che al termine occupava il livello iniziale comprendeva anche quelli che lo avevano lasciato e vi erano tornati. Per confrontare la previsione teorica con questa osservazione occorre quindi sommare le probabilità di più sequenze di esiti, come nel secondo problema.
 
-## Misure generalizzate {#generali}
+## Misure generalizzate mediante un sistema ausiliario {#generali}
 
 In uno spazio di dimensione finita il numero di autovalori distinti di un’osservabile non può superare la dimensione dello spazio. Per costruire una misura con un numero maggiore di esiti si può accoppiare il sistema a un ausiliario di dimensione sufficiente, preparato in uno stato puro fissato. Applicata una trasformazione unitaria al sistema composto, si misura l’ausiliario in una base ortonormale. Le componenti lungo i vettori di questa base dipendono linearmente dallo stato iniziale del sistema tramite operatori $M_k$ che soddisfano le relazioni
 
 $$p_k = \bra{\psi}M_k^\dagger M_k\ket{\psi}, \quad \sum_k M_k^\dagger M_k = I,$$
 
-Per ciascun esito di probabilità positiva, lo stato successivo alla misura è proporzionale a $M_k\ket{\psi}$. Viceversa, la seconda delle (5) garantisce che l’applicazione che raccoglie queste componenti nello spazio del sistema composto conservi il prodotto scalare. Completando una base ortonormale del sottospazio iniziale e la sua immagine si estende l’applicazione a una trasformazione unitaria. Questa costruzione realizza in dimensione finita la dilatazione di Naimark, di cui il primo problema presenta un’applicazione a una misura con tre esiti su un solo qubit.
+dove la prima relazione assegna a ciascun esito la sua probabilità e la seconda garantisce che la somma delle probabilità sia uno. Se l’esito osservato ha probabilità positiva, lo stato successivo alla misura è proporzionale a $M_k\ket{\psi}$.
+
+Viceversa, dati operatori che soddisfano la seconda delle (5), l’applicazione che raccoglie queste componenti nello spazio del sistema composto conserva il prodotto scalare. Completando una base ortonormale del sottospazio iniziale e la sua immagine si estende l’applicazione a una trasformazione unitaria. Questa costruzione realizza in dimensione finita la dilatazione di Naimark, di cui il primo problema presenta un’applicazione a una misura con tre esiti su un solo qubit.
 
 ## Probabilità classiche e trasformazioni delle ampiezze {#classico}
 
@@ -147,7 +151,9 @@ Con la postselezione, i problemi di decisione che un calcolatore quantistico pu�
 Una sorgente prepara con uguali probabilità due stati puri distinti di un qubit, rappresentati da vettori reali $\ket{\phi_0}$ e $\ket{\phi_1}$. Si scelgano le fasi in modo che l’angolo $\theta$ fra i vettori sia acuto. Si determini la massima probabilità di identificare lo stato senza errori ammettendo un esito inconcludente. Si confronti il risultato con quello di una misura proiettiva sul solo qubit.
 
 ```svolgimento
-Affinché l’esito zero identifichi con certezza il primo stato, l’operatore positivo associato a tale esito deve annullare $\ket{\phi_1}$. In dimensione due esso è quindi proporzionale al proiettore sulla direzione ortogonale $\ket{\phi_1^\perp}$. Lo stesso argomento vale per il secondo esito. Poiché i due stati sono equiprobabili, scambiandoli mediante la riflessione rispetto alla bisettrice e scambiando i nomi degli esiti si ottiene una misura con la stessa probabilità di successo. La media delle due misure conserva la probabilità di successo e uguaglia i due coefficienti. Si può quindi porre
+Affinché l’esito zero identifichi con certezza il primo stato, l’operatore positivo associato a tale esito deve annullare $\ket{\phi_1}$. In dimensione due esso è quindi proporzionale al proiettore sulla direzione ortogonale $\ket{\phi_1^\perp}$. Lo stesso argomento vale per il secondo esito.
+
+Per giustificare la scelta di un coefficiente comune ai due proiettori si rifletta la coppia di stati rispetto alla bisettrice dell’angolo e si scambino i nomi degli esiti. Poiché i due stati sono equiprobabili, la misura così ottenuta ha la stessa probabilità di successo di quella iniziale, con i due coefficienti scambiati. Scegliendo a caso fra le due misure con uguale probabilità si rendono uguali i coefficienti senza modificare la probabilità di successo. Si può quindi porre
 
 $$E_0 = c\,\ket{\phi_1^\perp}\bra{\phi_1^\perp}, \quad E_1 = c\,\ket{\phi_0^\perp}\bra{\phi_0^\perp}, \quad E_? = I - E_0 - E_1,$$
 
@@ -164,14 +170,16 @@ Il risultato, ottenuto fra il 1987 e il 1988 da Ivanovic, Dieks e Peres, dà per
 Con una misura proiettiva in una base che contiene il primo stato, soltanto l’esito ortogonale a tale stato identifica con certezza il secondo. La probabilità complessiva di successo scende a $\frac{1}{2}\sin^2\theta$, pari a 0,25 nell’esempio. Se invece si richiede una risposta a ogni prova e si ammette la possibilità di errore, la misura ottima della lezione A.10 identifica correttamente lo stato con probabilità $\frac{1}{2}(1 + \sin\theta)$, circa 0,854. In quest’ultimo caso tutte le risposte rimanenti sono errate, mentre nei primi due casi sono inconcludenti.
 ```
 
-## Problema: Probabilità congiunta degli esiti e popolazione finale {#sorvegliare}
+## Problema: Effetto Zenone e probabilità dell’esito finale {#sorvegliare}
 
 Nelle condizioni della (4) si determini il numero minimo di misure per cui la probabilità di ottenere sempre zero supera 0,99. Si calcoli poi la probabilità di trovare il sistema in $\ket{0}$ all’istante $T$ indipendentemente dagli esiti intermedi.
 
 ```svolgimento
 Per $n$ grande lo sviluppo $P_n \approx 1 - \pi^2/4n$ porta alla condizione $\pi^2/4n < 0{,}01$, ossia $n \geq 247$ per valori interi. Per $n = 247$ la probabilità esatta, arrotondata a quattro decimali, è 0,9901. Valutando la (4) per interi crescenti a partire da uno, si supera la soglia per la prima volta nel passaggio da 245 a 246 misure, quando la probabilità cresce da 0,989979 a 0,990020. Il minimo è dunque 246, una misura in meno della stima al primo ordine. Con 64 misure la probabilità di ottenere sempre zero è circa 0,9622.
 
-Se interessa soltanto l’esito finale si sommano le probabilità di tutte le sequenze che terminano in $\ket{0}$, comprese quelle nelle quali il sistema è passato in $\ket{1}$ ed è poi tornato nello stato iniziale. A ogni intervallo la probabilità di cambiare stato è $s = \sin^2(\pi/2n)$ per entrambi gli stati di partenza. Sottraendo fra loro le due probabilità aggiornate si vede che a ogni passo la differenza fra le popolazioni viene moltiplicata per $1 - 2s = \cos(\pi/n)$. Poiché la differenza iniziale vale uno e la somma rimane unitaria, dopo $n$ misure la popolazione del livello iniziale è
+Se interessa soltanto l’esito finale si sommano le probabilità di tutte le sequenze che terminano in $\ket{0}$, comprese quelle nelle quali il sistema è passato in $\ket{1}$ ed è poi tornato nello stato iniziale.
+
+A ogni intervallo la probabilità di cambiare stato è $s = \sin^2(\pi/2n)$ per entrambi gli stati di partenza. Il trasferimento netto dal primo livello al secondo è dunque il prodotto di questa probabilità per la differenza fra le due popolazioni. Quanto si sottrae alla prima popolazione si aggiunge alla seconda, per cui a ogni passo la differenza si moltiplica per $1 - 2s = \cos(\pi/n)$. Poiché la differenza iniziale vale uno e la somma rimane unitaria, dopo $n$ misure la popolazione del livello iniziale è
 
 $$p_0 = \frac{1}{2}\left(1 + \cos^n\frac{\pi}{n}\right).$$
 

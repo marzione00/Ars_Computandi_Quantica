@@ -1,6 +1,6 @@
-# 1.9.17 · Stato delle verifiche
+# 1.9.18 · Stato delle verifiche
 
-Il collaudo del 30 dicembre 2026 si è svolto su Linux con Node.js 24.24, Python 3.12, Playwright 1.62 e Chromium 131. Le prove hanno riguardato la versione 1.9.17 con le tappe 32 e 33 della rilettura italiana. I sette gruppi di prove nel browser sono stati eseguiti in più sessioni sullo stesso insieme di file.
+Il collaudo del 30 dicembre 2026 si è svolto su Linux con Node.js 24.24, Python 3.12, Playwright 1.62 e Chromium 131. Le prove hanno riguardato la versione 1.9.18 con le tappe 34–36 della rilettura italiana. I sette gruppi di prove nel browser sono stati eseguiti in più sessioni sullo stesso insieme di file.
 
 ## Verifiche
 
@@ -18,6 +18,12 @@ Il collaudo del 30 dicembre 2026 si è svolto su Linux con Node.js 24.24, Python
 | Uso senza rete | Su un server HTTPS locale `offline.py` ha verificato la disponibilità dei 393 file memorizzati alla prima visita, il ripristino delle copie alterate o mancanti e il passaggio a una nuova versione. |
 | Sito pubblicato | Dopo la pubblicazione si confrontano con la versione locale le pagine iniziali, i crediti e le lezioni nelle due lingue. |
 | Integrità | Sono state verificate le impronte SHA-256 di 394 file e gli attributi di integrità di 98 risorse locali. |
+
+## Algebra, Meccanica e Fenomeni nella 1.9.18
+
+Per le [tappe 34–36](../rilettura-italiana.md#tappa-34--seconda-lettura-di-algebra) si sono confrontati con la versione 1.9.17 i testi di 26 lezioni e tre raccolte. Le formule, le fonti, gli identificatori di sezione, i programmi e i risultati attesi coincidono. In entrambe le lingue il collegamento dalla bibliografia alla lezione 1.1 apre la pagina con il titolo riportato nel rinvio.
+
+Nella prova di aggiornamento, le due schede aperte sulle pagine dei crediti in italiano e in inglese mostravano la versione 1.9.17 anche dopo il completamento del download dei 393 file della 1.9.18. Chiuse entrambe le schede, si è verificato che il browser conservasse la sola copia aggiornata. Senza rete si sono controllati i crediti in entrambe le lingue e, a 320 pixel di larghezza, i titoli e la larghezza delle lezioni italiane A.3, M.7 e 1.1.
 
 ## Fondamenti classici e Origini nella 1.9.17
 

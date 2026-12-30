@@ -6,7 +6,7 @@ fonti: S.-D. Poisson, Mémoire sur la variation des constantes arbitraires dans 
 ---
 Per una particella che oscilla lungo una retta, i due passaggi per una stessa posizione intermedia nel corso di un periodo corrispondono a quantità di moto di segno opposto. Come si è visto nella lezione O.1, la posizione e la quantità di moto individuano insieme lo stato della particella. Nel *piano delle fasi* i due passaggi sono dunque rappresentati da punti distinti della stessa traiettoria.
 
-Nei lavori del 1834 e del 1835 William Rowan Hamilton mostrò come ricavare da un’unica funzione le equazioni che determinano l’evoluzione delle due variabili. La formulazione di Hamilton permette di precisare in quale senso l’energia governi il moto, proprietà che in meccanica quantistica si ritrova nell’equazione di Schrödinger. Il confronto fra le due teorie si estende alle leggi di conservazione grazie a un’operazione introdotta nel 1809 da Siméon-Denis Poisson nello studio delle perturbazioni planetarie e ripresa da Paul Dirac nel 1925.
+Nei lavori del 1834 e del 1835 William Rowan Hamilton ricavò le equazioni del moto da un’unica funzione che, per la particella qui considerata, coincide con l’energia totale. La formulazione di Hamilton consente di confrontare il ruolo dell’energia nella dinamica classica con quello che essa assume nell’equazione di Schrödinger. Il confronto si estende alle leggi di conservazione grazie a un’operazione introdotta nel 1809 da Siméon-Denis Poisson nello studio delle perturbazioni planetarie e ripresa da Paul Dirac nel 1925.
 
 ## Equazioni di Hamilton e conservazione dell’energia {#energia}
 
@@ -28,7 +28,7 @@ Se l’hamiltoniana $H$ non dipende esplicitamente dal tempo, per calcolarne la 
 
 $$\frac{dH}{dt} = \frac{\partial H}{\partial x}\frac{dx}{dt} + \frac{\partial H}{\partial p}\frac{dp}{dt} = \frac{\partial H}{\partial x}\frac{\partial H}{\partial p} - \frac{\partial H}{\partial p}\frac{\partial H}{\partial x} = 0.$$
 
-I contributi delle due variabili si compensano per il segno meno nella seconda delle (3). Nel caso della (2) ciò esprime la conservazione dell’energia. La traiettoria appartiene dunque alla curva di livello di $H$ che passa per il punto iniziale. Dall’esame di queste curve si possono già individuare le regioni accessibili alla particella, prima di calcolare la sua posizione in funzione del tempo.
+Per il segno meno nella seconda delle (3), i due termini della derivata si elidono. L’energia della particella descritta dalla (2) rimane dunque costante e la traiettoria giace sulla curva di livello di $H$ passante per il punto iniziale. La proiezione della curva sull’asse delle posizioni delimita le regioni accessibili alla particella senza che occorra integrare le equazioni del moto.
 
 ## Traiettorie in un potenziale a due minimi {#piano}
 
@@ -40,7 +40,7 @@ in unità tali che la massa valga uno. I due minimi si trovano in $x = \pm 1$, d
 
 Per $E$ compresa fra −1/4 e zero, estremi esclusi, le posizioni accessibili formano due intervalli disgiunti, a ciascuno dei quali corrisponde una curva chiusa nel piano delle fasi. La particella oscilla intorno a uno dei minimi e rimane nella buca di partenza. All’energia minima le due curve si riducono a due punti di equilibrio stabile.
 
-Per $E$ positiva la traiettoria è un’unica curva chiusa e la particella attraversa entrambe le buche. La curva di livello $E = 0$, detta *separatrice*, passa per il punto di equilibrio instabile nell’origine. Su questa curva, in prossimità dell’origine, il modulo della velocità è proporzionale, al primo ordine, alla distanza dall’equilibrio. Il tempo necessario a raggiungerlo diverge quindi come l’integrale del reciproco della distanza.
+Quando $E$ è positiva, la particella percorre un’unica orbita chiusa che attraversa entrambe le buche. Al valore di soglia $E = 0$ corrisponde la *separatrice*, una curva di livello che passa per l’equilibrio instabile nell’origine. Lungo la separatrice, vicino all’origine, il modulo della velocità è in prima approssimazione proporzionale alla distanza dall’equilibrio. Il tempo necessario a raggiungerlo diverge quindi come l’integrale del reciproco della distanza.
 
 ```figura nome=paesaggio
 La sfera indica la posizione della particella sul grafico del potenziale. Nel piano delle fasi il cubo indica anche la quantità di moto, che cambia segno a ogni inversione. Le due orbite interne corrispondono alla stessa energia, mentre l’orbita esterna rappresenta un moto al di sopra della barriera.
@@ -58,7 +58,7 @@ A ogni energia positiva corrisponde un’ellisse nel piano delle fasi. Si posson
 
 $$a = \sqrt{\frac{m\omega}{2}}\,x + \frac{i}{\sqrt{2m\omega}}\,p.$$
 
-Derivando la (7) rispetto al tempo e sostituendo le equazioni di Hamilton per l’oscillatore si ottiene un’equazione lineare per $a$. Integrando e confrontando il modulo al quadrato della (7) con l’energia nella (6) si trovano le relazioni
+Derivando la (7) rispetto al tempo e applicando le equazioni di Hamilton si ottiene un’equazione differenziale lineare per $a$. La sua soluzione descrive la rotazione nel piano complesso, mentre il confronto fra la (6) e la (7) lega il quadrato del raggio all’energia. Si trovano così le relazioni
 
 $$\frac{da}{dt} = -i\omega a, \quad a(t) = a(0)\,e^{-i\omega t}, \quad H = \omega\,|a|^2.$$
 
@@ -86,7 +86,9 @@ $$\{x, p\} = 1.$$
 
 Scegliendo come $A$ la posizione o la quantità di moto si ritrovano nella (9) le due equazioni di Hamilton. Più in generale, una grandezza priva di dipendenza esplicita dal tempo si conserva lungo ogni traiettoria se la sua parentesi con $H$ è identicamente nulla.
 
-L’antisimmetria $\{A, H\} = -\{H, A\}$ permette di interpretare questa condizione in termini di simmetria. Se $A$ è costante nel moto generato da $H$, anche $H$ è invariante lungo la trasformazione generata da $A$. Quando si sceglie come generatore $A$ la quantità di moto, dalla (11) segue che la posizione aumenta quanto il parametro della trasformazione e la quantità di moto resta costante. Si ottiene così una traslazione. L’invarianza dell’hamiltoniana per traslazioni implica la conservazione della quantità di moto, un caso del teorema di Emmy Noether del 1918.
+In virtù dell’antisimmetria $\{A, H\} = -\{H, A\}$, se $A$ è costante lungo le traiettorie generate da $H$, anche $H$ rimane costante lungo le trasformazioni generate da $A$.
+
+Si scelga come generatore $A$ la quantità di moto. Per la (11) la posizione varia di un tratto uguale all’incremento del parametro della trasformazione, mentre la quantità di moto rimane invariata. Si ottiene dunque una traslazione. L’equivalenza fra l’invarianza dell’hamiltoniana per traslazioni e la conservazione della quantità di moto è un caso del teorema di Emmy Noether del 1918.
 
 Per applicare la (9) si possono spesso evitare le derivate esplicite. Dalla regola del prodotto e dalla (11) segue $\{x, p^2\} = 2p$ e, poiché la parentesi della posizione con una funzione della sola posizione si annulla, dalla (2) si ricava $\{x, H\} = p/m$.
 
@@ -104,9 +106,11 @@ poiché le derivate seconde miste coincidono se sono continue. Integrando sull�
 Nel piano delle fasi di un pendolo l’ascissa è l’angolo e l’ordinata il momento coniugato. Le oscillazioni di ampiezza maggiore hanno periodo più lungo, per cui la regione inizialmente ellittica si allunga e si incurva. I valori riportati nella figura si ottengono calcolando l’area racchiusa dal contorno in istanti successivi.
 ```
 
-In un sistema a più gradi di libertà si conserva analogamente il volume nello spazio delle fasi. Il risultato è noto come *teorema di Liouville*. Come ha ricostruito David Nolte, nel 1838 Joseph Liouville dimostrò una proprietà generale dei sistemi di equazioni differenziali da cui discende questo risultato, senza discuterne le applicazioni alla meccanica.
+Per un sistema con più gradi di libertà, lo stesso argomento dimostra la conservazione del volume nello spazio delle fasi, nota come *teorema di Liouville*. Secondo la ricostruzione di David Nolte, nel 1838 Joseph Liouville dimostrò una proprietà generale dei sistemi di equazioni differenziali da cui discende il teorema, senza discuterne le applicazioni alla meccanica.
 
-L’unicità delle soluzioni, anche a ritroso nel tempo, garantisce che due regioni inizialmente disgiunte restino tali. Il teorema di Liouville aggiunge che ciascuna conserva il proprio volume. L’incertezza sulla sola posizione può quindi aumentare anche quando il volume degli stati compatibili con i dati iniziali rimane costante. Nei sistemi quantistici isolati l’evoluzione unitaria conserva i prodotti scalari e, con essi, la possibilità di distinguere gli stati mediante una misura.
+Se due regioni inizialmente disgiunte avessero in seguito un punto in comune, risalendo da quel punto lungo le due traiettorie si otterrebbero due stati iniziali distinti, in contraddizione con l’unicità della soluzione a ritroso nel tempo. Per il teorema di Liouville ciascuna regione conserva inoltre il proprio volume. Come si vedrà per il moto libero in M.5, la deformazione di una regione a parità di area può accrescere l’incertezza sulla posizione.
+
+Nei sistemi quantistici isolati l’evoluzione unitaria conserva i prodotti scalari e, con essi, la possibilità di distinguere gli stati mediante una misura.
 
 ## Area nel piano delle fasi e quantizzazione semiclassica {#passaggio}
 
@@ -116,7 +120,7 @@ L’area conserva un ruolo nel conteggio dei livelli di energia. Per un sistema 
 
 ## Reversibilità del calcolo e integrazione numerica del moto {#classico}
 
-La porta logica AND restituisce zero per tre diverse coppie di bit, che non si possono quindi distinguere conoscendo il solo risultato. In una realizzazione fisica reversibile la distinzione fra i tre casi deve quindi conservarsi in altri gradi di libertà del dispositivo o dell’ambiente. Per esempio, la porta di Toffoli con il terzo bit inizialmente a zero vi scrive il risultato della AND lasciando invariati i due ingressi. Il modulo 0 discute la dissipazione associata alla cancellazione dei dati ausiliari.
+Dal solo risultato della porta logica AND è impossibile risalire agli ingressi quando l’uscita vale zero, perché tre coppie di bit danno questo esito. Se il dispositivo opera in modo reversibile, i tre casi devono restare distinguibili in altri gradi di libertà del dispositivo o dell’ambiente. La porta di Toffoli, per esempio, scrive il risultato della AND sul terzo bit, inizialmente a zero, e conserva i due ingressi. Il modulo 0 discute la dissipazione associata alla cancellazione dei dati ausiliari.
 
 Nel 1982 Edward Fredkin e Tommaso Toffoli descrissero un modello di calcolo in cui sfere ideali, mediante urti elastici e riflessioni su pareti fisse, eseguono operazioni logiche reversibili. Invertendo le velocità di tutte le sfere in uscita si ripercorrono le traiettorie fino alla configurazione di ingresso. Nel modello gli urti devono avvenire in posizioni e istanti prestabiliti, condizione difficile da realizzare se le traiettorie iniziali sono imprecise. Il modulo 3 riprende la costruzione di circuiti reversibili per valutare funzioni classiche su registri quantistici.
 
@@ -145,7 +149,7 @@ $$\mathcal{A} = \pi\sqrt{\frac{2E}{m\omega^2}}\,\sqrt{2mE} = \frac{2\pi E}{\omeg
 
 la cui derivata rispetto all’energia restituisce il periodo $2\pi/\omega$, indipendente dall’ampiezza.
 
-Misurando l’altezza dal pavimento, per la palla si ha $V = mgx$ con $x \geq 0$. Il punto di inversione superiore si trova all’altezza $\ell = E/mg$. All’urto con il pavimento la quantità di moto cambia segno senza annullarsi, ma l’estremo inferiore dell’integrale è fisso e non contribuisce alla derivata. Si ricavano così
+Per la palla che rimbalza, scegliendo come origine delle altezze il pavimento, si ha $V = mgx$ con $x \geq 0$. Al punto di inversione superiore, di quota $\ell = E/mg$, la quantità di moto si annulla. All’urto con il pavimento cambia invece segno senza annullarsi. Anche in questo caso il contributo dell’estremo inferiore alla derivata è nullo, poiché la quota del pavimento è indipendente dall’energia. Si ricavano così
 
 $$\mathcal{A} = 2\int_0^{\ell}\sqrt{2m(E - mgx)}\,dx = \frac{4\sqrt{2m}}{3mg}\,E^{3/2}, \quad T = \frac{2\sqrt{2mE}}{mg} = 2\sqrt{\frac{2\ell}{g}},$$
 
@@ -165,7 +169,7 @@ Nelle unità scelte, il doppio dell’energia è la somma dei quadrati della pos
 
 $$x'^2 + p'^2 = (x + hp)^2 + (p - hx)^2 = (1 + h^2)(x^2 + p^2).$$
 
-Il rapporto fra l’energia alla fine e all’inizio di un passo è $1 + h^2 = 1{,}01$. Dopo mille passi l’energia è quindi $1{,}01^{1000} \approx 21\,000$ volte quella iniziale. Il determinante della matrice che descrive un passo vale anch’esso $1 + h^2$, per cui l’area racchiusa da un’orbita iniziale cresce nella stessa proporzione. Riducendo $h$ si rallenta la crescita, che rimane esponenziale nel numero di passi per ogni passo fissato e positivo.
+A ogni passo l’energia si moltiplica per $1 + h^2 = 1{,}01$ e dopo mille passi vale $1{,}01^{1000} \approx 21\,000$ volte quella iniziale. Lo stesso fattore $1 + h^2$ è il determinante della matrice che descrive un passo e misura perciò anche la dilatazione dell’area racchiusa dall’orbita. Per quanto piccolo si scelga $h$, se il passo rimane fisso e positivo la crescita è esponenziale nel numero di passi.
 
 Nel metodo simplettico la posizione finale dipende dalla quantità di moto già aggiornata. Sostituendo la prima istruzione nella seconda si ottiene la trasformazione
 
@@ -201,7 +205,7 @@ Per $H = \Omega L_z$, dalla (9) applicata a ciascuna componente e dalla bilinear
 
 $$\frac{dL_x}{dt} = \Omega\{L_x, L_z\} = -\Omega L_y, \quad \frac{dL_y}{dt} = \Omega\{L_y, L_z\} = \Omega L_x, \quad \frac{dL_z}{dt} = 0.$$
 
-La componente lungo il terzo asse rimane costante, mentre la proiezione del momento angolare sul piano perpendicolare ruota con velocità angolare $\Omega$. La lunghezza del vettore si conserva e, se la componente trasversale è diversa da zero, la sua punta descrive una circonferenza intorno all’asse $z$. Si tratta di un moto di *precessione*.
+La componente lungo il terzo asse rimane costante, mentre la proiezione del momento angolare sul piano perpendicolare ruota con velocità angolare $\Omega$. In questo moto di *precessione* il vettore conserva la propria lunghezza e, se la componente trasversale è diversa da zero, la sua punta descrive una circonferenza intorno all’asse $z$.
 
 Nel calcolo delle equazioni del moto sono intervenute soltanto le tre parentesi fra le componenti del momento angolare. Le relazioni corrispondenti fra commutatori valgono anche per lo spin dell’elettrone, un momento angolare intrinseco che si distingue da quello orbitale. Nella lezione M.10 si vedrà come, in un campo magnetico uniforme e costante, la precessione dello spin si rappresenti mediante il moto del vettore di Bloch.
 ```

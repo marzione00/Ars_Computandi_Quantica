@@ -6,7 +6,9 @@ fonti: A.-M. Legendre, Nouvelles méthodes pour la détermination des orbites de
 ---
 Le osservazioni di una cometa raccolte nel corso di molte notti forniscono in genere più dati di quanti siano i parametri dell’orbita. Per effetto degli errori di misura, le posizioni calcolate a partire da una singola orbita difficilmente coincidono con tutte quelle osservate. Nel 1805 Adrien-Marie Legendre propose di scegliere i parametri che rendono minima la somma dei quadrati degli scarti. Quando nel 1809 Carl Friedrich Gauss pubblicò lo stesso metodo, dichiarò di servirsene fin dal 1795, dando origine a una controversia sulla priorità.
 
-Per un modello lineare nei parametri, i valori previsti formano un sottospazio dello spazio dei dati e la somma dei quadrati degli scarti misura il quadrato di una distanza. Il metodo dei minimi quadrati consiste allora nel proiettare il vettore delle osservazioni su quel sottospazio. Anche nel calcolo delle probabilità di una misura quantistica interviene una proiezione, la cui lunghezza si determina mediante il prodotto scalare fra vettori complessi.
+Quando il modello dipende linearmente dai parametri, il problema dei minimi quadrati ammette una formulazione geometrica. I vettori delle previsioni formano un sottospazio dello spazio dei dati e la somma dei quadrati degli scarti è il quadrato della distanza fra il vettore delle osservazioni e quello delle previsioni. La ricerca dei parametri si riduce così al calcolo della proiezione ortogonale del vettore delle osservazioni su quel sottospazio.
+
+Nella regola di Born la stessa costruzione si applica a un vettore di componenti complesse. Per calcolare la lunghezza della sua proiezione occorre estendere al campo complesso la definizione di prodotto scalare.
 
 ## Il prodotto scalare complesso e la norma {#prodotto}
 
@@ -34,14 +36,14 @@ Fissato un vettore $\ket{e}$ di norma 1, i suoi multipli $c\ket{e}$ descrivono u
 
 $$\ket{\psi} - c\ket{e} = \left(\ket{\psi} - c_0\ket{e}\right) + (c_0 - c)\ket{e}.$$
 
-Il primo addendo è ortogonale a $\ket{e}$, poiché $\braket{e}{\psi} - c_0\braket{e}{e} = 0$. Il secondo è un multiplo del vettore unitario e il quadrato della sua norma vale $|c_0 - c|^2$. Per il teorema di Pitagora, il quadrato della distanza si ottiene sommando a questa quantità il quadrato della norma del primo addendo. Poiché il primo addendo resta fisso, la distanza è minima quando il secondo si annulla, ossia per $c = c_0$. Il vettore corrispondente
+Il primo addendo è ortogonale a $\ket{e}$, poiché $\braket{e}{\psi} - c_0\braket{e}{e} = 0$. Il secondo appartiene alla retta e il quadrato della sua norma è $|c_0 - c|^2$. Per il teorema di Pitagora il quadrato della distanza è la somma dei quadrati delle due norme. Al variare del punto sulla retta cambia soltanto il secondo termine, che si annulla per $c = c_0$. Il vettore corrispondente
 
 $$P\ket{\psi} = \ket{e}\braket{e}{\psi}$$
 
 si chiama **proiezione** ortogonale di $\ket{\psi}$ sulla retta generata da $\ket{e}$. La matrice $P = \ket{e}\bra{e}$ che associa a ogni vettore la sua proiezione si chiama **proiettore** ortogonale. Poiché lascia invariati i vettori della retta, una seconda applicazione conserva il risultato della prima, ossia $P^2 = P$.
 
 ```figura nome=proiezione
-Il segmento tratteggiato congiunge il punto di coordinate 3 e 2 all’estremo del vettore in ambra. Quando l’ascissa di quest’ultimo passa da 1,2 a 4,2 e infine a 3, la distanza raggiunge il minimo nell’ultima posizione, in cui il segmento è perpendicolare all’asse.
+Il segmento tratteggiato congiunge il punto di coordinate 3 e 2 all’estremo del vettore in ambra. L’ascissa di questo estremo passa da 1,2 a 4,2 e infine a 3. Nell’ultima posizione il segmento è perpendicolare all’asse e la sua lunghezza è minima.
 ```
 
 ## La disuguaglianza di Cauchy e Schwarz {#cauchy}
@@ -66,19 +68,21 @@ Per costruire una base ortonormale a partire da una base qualsiasi si usa il pro
 
 $$\ket{r_k} = \ket{b_k} - \sum_{j=1}^{k-1} \ket{e_j}\braket{e_j}{b_k}, \quad \ket{e_k} = \frac{\ket{r_k}}{\Vert r_k\Vert }.$$
 
-Il prodotto scalare del residuo con ciascun vettore già costruito è nullo, perché nella somma della (8) si è sottratta proprio la componente lungo quella direzione. Il residuo ha norma diversa da zero, altrimenti $\ket{b_k}$ sarebbe una combinazione dei vettori precedenti. Il passaggio conserva perciò il sottospazio generato dai primi $k$ vettori della base iniziale.
+Per ciascuna delle direzioni già costruite, la (8) sottrae esattamente la componente del nuovo vettore lungo quella direzione. Il residuo è quindi ortogonale ai vettori precedenti e ha norma positiva, altrimenti $\ket{b_k}$ sarebbe una combinazione dei vettori precedenti. Aggiungendo al residuo le componenti sottratte si ricostruisce il vettore di partenza. I primi $k$ vettori delle due basi generano dunque lo stesso sottospazio.
 
 ```figura nome=ortogonali
 Il primo vettore, in azzurro, viene normalizzato. Dal secondo, in ambra, si sottrae la proiezione sulla prima direzione. Normalizzando il residuo si ottiene il secondo vettore della base ortonormale.
 ```
 
-## La retta dei minimi quadrati come proiezione nello spazio dei dati {#vicino}
+## Proiezione su un sottospazio e retta dei minimi quadrati {#vicino}
 
 Sia $W$ un sottospazio con base ortonormale $\ket{e_1}, \ldots, \ket{e_m}$ e sia $P$ la somma dei proiettori sulle direzioni della base. Sottraendo a un vettore tutte le sue componenti lungo queste direzioni, si ottiene un residuo ortogonale all’intero sottospazio.
 
 **Teorema.** Fra tutti i vettori di $W$, il più vicino a $\ket{\psi}$ è la proiezione $P\ket{\psi}$. Il residuo $\ket{\psi} - P\ket{\psi}$ è ortogonale a $W$ e questa condizione caratterizza univocamente la proiezione.
 
-Per ogni vettore $\ket{w}$ di $W$ si può scrivere $\ket{\psi} - \ket{w} = (\ket{\psi} - P\ket{\psi}) + (P\ket{\psi} - \ket{w})$. Il primo addendo è ortogonale ai vettori della base di $W$, mentre il secondo appartiene a $W$. Il teorema di Pitagora esprime quindi il quadrato della distanza come somma di due termini, il primo costante e il secondo nullo soltanto per $\ket{w} = P\ket{\psi}$. Se anche il residuo rispetto a un altro vettore fosse ortogonale al sottospazio, la differenza dei due residui apparterrebbe al sottospazio e sarebbe anche ortogonale a esso, dunque a sé stessa. I due residui coinciderebbero, come pure i due vettori.
+Per ogni vettore $\ket{w}$ di $W$ si ha $\ket{\psi} - \ket{w} = (\ket{\psi} - P\ket{\psi}) + (P\ket{\psi} - \ket{w})$. Il primo addendo è ortogonale a ciascun vettore della base di $W$ e quindi anche al secondo addendo, che appartiene a $W$. Per il teorema di Pitagora il quadrato della distanza è la somma di una quantità fissa e del quadrato della norma del secondo addendo. Il minimo si raggiunge soltanto per $\ket{w} = P\ket{\psi}$.
+
+Per provare l’unicità si supponga che due punti del sottospazio diano entrambi residui ortogonali al sottospazio stesso. La differenza fra i residui è ancora ortogonale al sottospazio, ma vi appartiene perché coincide, a meno del segno, con la differenza fra i due punti. È dunque ortogonale a sé stessa e ha norma nulla, per cui i due punti coincidono.
 
 Si considerino ora quattro misure $y = (1, 2, 2, 4)$, eseguite agli istanti $x = 0, 1, 2, 3$. Si vuole approssimare l’andamento dei dati con una legge della forma $y = a + bx$. Alle quattro ascisse, i valori previsti dalla retta costituiscono il vettore $a\mathbf{u} + b\mathbf{x}$, dove $\mathbf{u} = (1, 1, 1, 1)$ e $\mathbf{x} = (0, 1, 2, 3)$. Al variare dei parametri $a$ e $b$ questo vettore descrive un piano nello spazio a quattro dimensioni.
 
@@ -98,7 +102,7 @@ Si consideri uno stato puro rappresentato da un vettore di norma 1 e una misura 
 
 $$p_k = |\braket{e_k}{\psi}|^2,$$
 
-ossia il quadrato della norma della proiezione sulla direzione corrispondente. Una volta attribuito a questa quantità il significato fisico di probabilità, la normalizzazione segue dalla terza identità della (7). Qualunque sia la base ortonormale scelta per la misura, la somma delle probabilità coincide infatti con il quadrato della norma dello stato iniziale, che vale 1.
+ossia il quadrato della norma della proiezione sulla direzione corrispondente. Attribuire a questo numero il significato di probabilità è il contenuto fisico della regola di Born. La normalizzazione segue dalla terza identità della (7). Qualunque sia la base ortonormale scelta per la misura, la somma delle probabilità coincide con il quadrato della norma dello stato iniziale e vale quindi 1.
 
 Nel piano delle ampiezze reali, il programma prepara uno stato inclinato di 60° rispetto a $\ket{0}$ e calcola le probabilità per una base il cui primo vettore è inclinato di 15° rispetto allo stesso asse. La porta di rotazione attorno all’asse y richiede come parametro il doppio dell’angolo di rotazione nel piano delle ampiezze, come si vedrà nella lezione A.8.
 
@@ -117,7 +121,7 @@ ry(-pi/6) q;
 1 1/2
 ```
 
-Dopo le due rotazioni lo stato forma un angolo di 45° con ciascuno degli assi. Le due proiezioni hanno perciò la stessa lunghezza e la regola di Born assegna a ciascun esito la probabilità di un mezzo.
+La seconda rotazione sottrae 15° ai 60° della preparazione. Il vettore risultante forma un angolo di 45° con ciascun asse, per cui le proiezioni hanno uguale lunghezza e la regola di Born assegna a ciascun esito probabilità un mezzo.
 
 Per distinguere con certezza due stati puri in una sola prova, gli esiti possibili per l’uno devono essere esclusi per l’altro. In una base di misura con questa proprietà, per ogni indice almeno una delle due componenti è nulla. Il prodotto scalare della (1) si annulla quindi termine per termine. Viceversa, se i vettori sono ortogonali, si può completare la coppia a una base ortonormale e distinguere gli stati mediante la misura corrispondente. Il modulo 7 esamina le conseguenze di questo vincolo per la comunicazione quantistica.
 
@@ -170,7 +174,7 @@ $$b = \frac{15}{16}, \quad a = \frac{3}{16}.$$
 
 Per valutare l’errore dell’approssimazione $(3 + 15x^2)/16$ si applica il teorema di Pitagora. Dal quadrato della norma di $|x|$, pari a $2/3$, si sottrae quello della proiezione. Poiché il residuo è ortogonale alla proiezione, il quadrato della norma di quest’ultima coincide con il suo prodotto scalare con $|x|$ e vale $a \cdot 1 + b \cdot \frac{1}{2} = \frac{3}{16} + \frac{15}{32} = \frac{21}{32}$. L’integrale minimo dell’errore al quadrato è dunque $\frac{64 - 63}{96} = \frac{1}{96}$, circa l’1,6% del quadrato della norma di $|x|$.
 
-Per costruire la proiezione sono bastati gli integrali dei prodotti della funzione con i due generatori. Il fatto che $|x|$ non sia derivabile nell’origine impedisce di svilupparla in serie di Taylor in quel punto, mentre lascia ben definita l’approssimazione ai minimi quadrati sull’intero intervallo.
+La costruzione della proiezione richiede soltanto gli integrali dei prodotti della funzione con i due generatori, una volta noti i prodotti scalari fra questi ultimi. Si può dunque approssimare $|x|$ ai minimi quadrati sull’intero intervallo, benché la funzione non sia derivabile nell’origine e non ammetta in quel punto uno sviluppo in serie di Taylor.
 ```
 
 ## Problema: L’identità di polarizzazione e le matrici che conservano la norma {#lunghezze}

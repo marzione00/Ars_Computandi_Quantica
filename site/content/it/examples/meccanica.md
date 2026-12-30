@@ -6,7 +6,9 @@ obiettivo: Simulare il moto libero su quattro posizioni, calcolare le probabilit
 
 Due qubit codificano quattro posizioni equidistanti su una circonferenza. Se la particella occupa inizialmente la posizione 0, la trasformata di Fourier del suo stato assegna ampiezze uguali alle quattro quantità di moto 0, 1, −2 e −1. Per questo particolare stato iniziale bastano due porte di Hadamard per preparare la sovrapposizione nella base delle quantità di moto.
 
-Nell’evoluzione libera della lezione 4 l’angolo di fase è proporzionale al quadrato della quantità di moto. Si scelga un intervallo di tempo in cui alle due componenti dispari spetti un quarto di giro in senso negativo. La componente associata a −2 compie allora un giro intero e torna in fase con quella di quantità di moto nulla. Dopo la trasformata inversa le ampiezze si annullano nelle posizioni 1 e 3, mentre il punto di partenza e quello diametralmente opposto hanno entrambi probabilità 1/2.
+Nell’evoluzione libera di M.4 la fase di ciascuna componente varia in proporzione al quadrato della quantità di moto. Si scelga l’intervallo di tempo in modo che le componenti di quantità di moto 1 e −1 perdano un quarto di giro. Per la componente di quantità di moto −2 la variazione è quattro volte maggiore, ossia un giro intero, per cui essa torna in fase con la componente di quantità di moto nulla.
+
+Nel registro solo le due componenti dispari hanno la cifra di destra uguale a uno. Basta dunque applicare la porta `sdg` al qubit corrispondente per introdurre lo sfasamento richiesto. Dopo la trasformata inversa le ampiezze si annullano nelle posizioni 1 e 3. Restano equiprobabili il punto di partenza e quello diametralmente opposto, indicati in base due dalle stringhe 00 e 10.
 
 ```esempio vista=interference
 // Simula l’evoluzione libera di una particella su una griglia periodica.
@@ -31,11 +33,11 @@ h r[1];
 10 1/2
 ```
 
-## Probabilità degli esiti di tre misure successive {#osservare}
+## Effetto Zenone in una sequenza di tre misure {#osservare}
 
-Una rotazione di mezzo giro attorno all’asse y porta un qubit dallo stato 0 allo stato 1. Si suddivida la rotazione in tre intervalli uguali, misurando il qubit al termine di ciascuno. La prima lettura dà zero con probabilità $\cos^2 30°$, pari a 3/4. Per ciascuna delle due letture successive, 3/4 è la probabilità di ritrovare il valore appena misurato, qualunque esso sia.
+Una rotazione di mezzo giro attorno all’asse y porta un qubit dallo stato 0 allo stato 1. Si esegua il mezzo giro in tre tratti di 60 gradi e si misuri il qubit dopo ciascuna. La probabilità di ottenere zero alla prima misura è $\cos^2 30°$, pari a 3/4. Poiché ogni misura prepara il qubit nello stato corrispondente all’esito appena osservato, alla lettura successiva si ritrova lo stesso esito con probabilità 3/4, sia che si sia letto zero sia che si sia letto uno.
 
-La sequenza 000 ha quindi probabilità 27/64. Per calcolare la probabilità di leggere zero alla fine si sommano invece le probabilità delle sequenze 000, 010, 100 e 110, ottenendo 36/64, ossia 9/16. Senza le due misure intermedie la probabilità di leggere zero sarebbe nulla. Si ritrovano così i due risultati della lezione 9 sull’effetto Zenone per $n = 3$.
+Nella tabella gli esiti si leggono da sinistra a destra in ordine cronologico. Alla sequenza 000 corrisponde il prodotto di tre fattori uguali a 3/4, ossia 27/64. Se interessa soltanto lo zero finale, alla riga 000 si aggiungono le righe 010, 100 e 110, ciascuna di probabilità 3/64. Si ottiene così 36/64, ossia 9/16, mentre senza le due misure intermedie la probabilità di leggere zero sarebbe nulla. Si ritrovano le due probabilità calcolate in M.9 per $n = 3$.
 
 ```esempio vista=results
 // Misura il qubit dopo ciascuna delle tre rotazioni di 60 gradi.
@@ -70,9 +72,9 @@ c[0] = measure q;
 
 ## Interferenza fra due cammini dopo una rotazione dello spin {#giro}
 
-Una rotazione di 360 gradi moltiplica per −1 il vettore di stato di uno spin 1/2. Nell’interferometro della lezione 10, un neutrone attraversa il campo magnetico lungo uno solo dei due cammini. Il cambiamento di segno introduce quindi una fase relativa fra le ampiezze che si ricombinano all’uscita.
+Nell’interferometro di M.10 il campo magnetico agisce sullo spin del neutrone lungo uno solo dei due cammini. Una rotazione di 360 gradi dello spin 1/2 moltiplica per −1 l’ampiezza relativa a quel cammino. Le due ampiezze, inizialmente in fase, giungono quindi in opposizione di fase alla seconda porta di Hadamard del circuito.
 
-Nel circuito il qubit di cammino controlla la rotazione del qubit di spin. Dopo un giro completo l’interferenza è distruttiva all’uscita 0 e costruttiva all’uscita 1. Sostituendo `2 * pi` con `4 * pi` si simulano due giri e si ritrova con certezza l’uscita 0, come in assenza di campo.
+Il qubit di cammino controlla la rotazione del qubit di spin. Alla ricombinazione, l’ampiezza dell’uscita 0 è proporzionale alla somma delle ampiezze dei cammini e quella dell’uscita 1 alla loro differenza. Dopo un giro la somma si annulla e si osserva con certezza l’uscita 1. Sostituendo `2 * pi` con `4 * pi` si simulano due giri e si ritrova l’uscita 0, come in assenza di campo.
 
 ```esempio vista=interference
 // Rileva per interferenza il cambiamento di segno del vettore di stato dello spin.

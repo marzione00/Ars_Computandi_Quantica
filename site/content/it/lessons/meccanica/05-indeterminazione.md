@@ -4,7 +4,7 @@ obiettivo: Calcolare la larghezza di un pacchetto gaussiano libero, dimostrare l
 simbolo: crescita
 fonti: E. H. Kennard, Zur Quantenmechanik einfacher Bewegungstypen, 1927 | C. G. Darwin, Free Motion in the Wave Mechanics, 1927 | H. P. Robertson, The Uncertainty Principle, 1929 | E. Wigner, On the Quantum Correction for Thermodynamic Equilibrium, 1932 | R. L. Hudson, When is the Wigner Quasi-Probability Density Non-Negative?, 1974 | H. Maassen, J. B. M. Uffink, Generalized Entropic Uncertainty Relations, 1988 | D. L. Donoho, P. B. Stark, Uncertainty Principles and Signal Recovery, 1989 | S. D. Bartlett, B. C. Sanders, S. L. Braunstein, K. Nemoto, Efficient Classical Simulation of Continuous Variable Quantum Information Processes, 2002 | O. Nairz, M. Arndt, A. Zeilinger, Experimental Verification of the Heisenberg Uncertainty Principle for Fullerene Molecules, 2002 | Halliday, Resnick, Walker, §38.7 | Haroche, Raimond, §2.1
 ---
-Per il teorema di Ehrenfest della lezione M.4, due pacchetti d’onda liberi con la stessa posizione media iniziale e la stessa quantità di moto media hanno centri che si muovono insieme. Attorno al centro comune, tuttavia, le misure di posizione possono dare risultati più o meno dispersi. L’evoluzione di questa dispersione dipende dalla distribuzione iniziale delle quantità di moto e dalle fasi delle singole componenti.
+Per il teorema di Ehrenfest della lezione M.4, due particelle libere di uguale massa hanno la stessa posizione media a ogni istante se inizialmente coincidono sia le posizioni medie sia le quantità di moto medie. I due pacchetti d’onda possono tuttavia avere larghezze diverse attorno al centro comune. Per stabilire come varino nel tempo queste larghezze occorre conoscere la distribuzione iniziale delle quantità di moto e le fasi delle singole componenti.
 
 Nel 1927 Earle Kennard studiò l’evoluzione di un pacchetto gaussiano nello stesso lavoro in cui dimostrò la relazione di indeterminazione fra posizione e quantità di moto, discussa nella lezione O.7. Per il moto libero Charles Galton Darwin giunse nello stesso anno alla medesima legge di allargamento. Quando la fase iniziale è lineare nella posizione, a una localizzazione iniziale più precisa corrisponde una maggiore dispersione delle velocità, che a tempi lunghi determina un allargamento più rapido.
 
@@ -14,7 +14,7 @@ Se si sceglie come zero dell’energia il valore costante del potenziale, a cias
 
 $$\psi(x, t) = \frac{1}{\sqrt{2\pi\hbar}}\int \hat{\psi}(p)\,e^{-ip^2t/2m\hbar}\,e^{ipx/\hbar}\,dp.$$
 
-Poiché il fattore temporale ha modulo unitario, il modulo di $\hat{\psi}$ e la distribuzione della quantità di moto rimangono invariati. La deformazione del pacchetto dipende dalla fase che ogni componente accumula in proporzione a $p^2$. Una fase proporzionale a $p$ si potrebbe infatti assorbire nell’esponenziale spaziale con una traslazione dell’origine, lasciando immutata la forma del pacchetto.
+Il fattore temporale della (1) ha modulo unitario, per cui lascia invariati il modulo di $\hat{\psi}$ e la distribuzione della quantità di moto. La deformazione del pacchetto dipende dalla fase che ogni componente accumula in proporzione a $p^2$. Se la fase fosse proporzionale a $p$, si potrebbe infatti incorporarla nell’esponenziale spaziale con una semplice traslazione dell’origine, che conserverebbe la forma del pacchetto.
 
 Per seguire la deformazione di una gaussiana inizialmente centrata nell’origine, si indichino con $\sigma$ lo scarto quadratico medio della posizione e con $p_0$ la quantità di moto media. Si assuma come stato iniziale
 
@@ -30,7 +30,7 @@ Mentre il centro si sposta con velocità costante, pari alla velocità di gruppo
 Le due densità hanno lo stesso centro e larghezze iniziali pari a 1 e a 3 nelle unità della figura. Le curve coincidono al tempo 6, dopo il quale il pacchetto inizialmente più stretto presenta un massimo più basso e una larghezza maggiore.
 ```
 
-Il tempo necessario perché la varianza della posizione raddoppi, ossia perché i due termini sotto radice nella (3) si eguaglino, è proporzionale alla massa e al quadrato della larghezza iniziale. Per un elettrone con larghezza iniziale di un nanometro, la larghezza aumenta di un fattore $\sqrt{2}$ in 17 femtosecondi e raggiunge 58 nanometri dopo un picosecondo. Per il centro di massa di un granello di un microgrammo, preparato con una larghezza iniziale di un micrometro, il raddoppio della varianza iniziale richiederebbe circa seicentomila anni di evoluzione libera.
+La varianza della posizione raddoppia quando i due termini sotto radice nella (3) si eguagliano. Il tempo necessario è proporzionale alla massa e al quadrato della larghezza iniziale. Per un elettrone localizzato inizialmente con uno scarto quadratico medio di un nanometro, in 17 femtosecondi lo scarto aumenta di un fattore $\sqrt{2}$ e dopo un picosecondo raggiunge 58 nanometri. Per il centro di massa di un granello di un microgrammo, con uno scarto iniziale di un micrometro, il raddoppio della varianza richiederebbe circa seicentomila anni di evoluzione libera.
 
 ## Dispersione delle velocità e funzione di Wigner {#classico_nuvola}
 
@@ -48,13 +48,13 @@ Per il pacchetto (2) la funzione di Wigner è una gaussiana positiva in due vari
 L’ellisse delimita una regione del piano delle fasi che si deforma a parità di area. I segmenti orizzontale e verticale misurano il doppio degli scarti quadratici medi della posizione e della quantità di moto, dei quali soltanto il primo cresce durante il moto.
 ```
 
-La conservazione dell’area dell’ellisse è compatibile con l’aumento del prodotto dei due scarti, poiché l’inclinazione dell’ellisse modifica l’estensione delle sue proiezioni sugli assi. Se in meccanica classica entrambi gli scarti iniziali possono essere piccoli a piacere, in meccanica quantistica il loro prodotto ha un limite inferiore proporzionale a $\hbar$.
+Nella figura l’ellisse si inclina e la sua proiezione sull’asse delle posizioni si allunga, mentre quella sull’asse delle quantità di moto resta invariata. Il prodotto dei due scarti può dunque crescere anche se l’area dell’ellisse si conserva. In meccanica classica entrambi gli scarti iniziali possono essere piccoli a piacere. Per uno stato quantistico il loro prodotto ha un limite inferiore proporzionale a $\hbar$.
 
 Per interpretare la funzione di Wigner come una densità di probabilità nel piano delle fasi occorre inoltre che sia ovunque non negativa. Nel 1974 Robin Hudson dimostrò che fra gli stati puri normalizzabili di una particella sulla retta solo quelli gaussiani soddisfano questa condizione.
 
 ## Disuguaglianza di Robertson per due osservabili {#robertson}
 
-Per formulare l’estensione della disuguaglianza di Kennard a due osservabili, dovuta a Howard Robertson nel 1929, si consideri un’osservabile $A$ di valore medio $\langle A\rangle$ nello stato normalizzato $\ket{\psi}$. Lo **scarto quadratico medio** dei risultati di misura è
+Nel 1929 Howard Robertson estese la disuguaglianza di Kennard a due osservabili qualunque. Per esprimere la dispersione dei risultati di misura si consideri un’osservabile $A$ di valore medio $\langle A\rangle$ nello stato normalizzato $\ket{\psi}$. Lo **scarto quadratico medio** dei risultati è
 
 $$\Delta A = \Vert (A - \langle A\rangle)\,\psi\Vert,$$
 
@@ -64,7 +64,7 @@ ossia la norma del vettore ottenuto applicando a $\ket{\psi}$ la differenza fra 
 
 $$\Delta A\,\Delta B \geq \frac{1}{2}\left|\bra{\psi}[A, B]\ket{\psi}\right|.$$
 
-Posti $\ket{f} = (A - \langle A\rangle)\ket{\psi}$ e $\ket{g} = (B - \langle B\rangle)\ket{\psi}$, per la disuguaglianza di Cauchy il prodotto delle norme dei due vettori, pari al prodotto degli scarti, è almeno uguale a $|\braket{f}{g}|$. A sua volta il modulo del prodotto scalare è almeno pari al valore assoluto della sua parte immaginaria, che si può scrivere come $(\braket{f}{g} - \braket{g}{f})/2i$.
+Si introducano i vettori $\ket{f} = (A - \langle A\rangle)\ket{\psi}$ e $\ket{g} = (B - \langle B\rangle)\ket{\psi}$, le cui norme coincidono per la (5) con i due scarti. Per la disuguaglianza di Cauchy il prodotto degli scarti è almeno pari a $|\braket{f}{g}|$. Per ottenere una stima in termini del commutatore basta ora osservare che il modulo di un numero complesso è almeno pari al valore assoluto della sua parte immaginaria. Nel caso del prodotto scalare la parte immaginaria vale $(\braket{f}{g} - \braket{g}{f})/2i$.
 
 Sviluppando la differenza $\braket{f}{g} - \braket{g}{f}$ si elidono tutti i termini che contengono i valori medi delle singole osservabili. Rimane il valore medio del commutatore, il cui modulo, diviso per due, dà il secondo membro della (6).
 
@@ -88,7 +88,7 @@ Poiché il modulo della quantità di moto è $h/\lambda$, al primo minimo la com
 In ascissa è riportato il seno dell’angolo di diffrazione e ogni intensità è divisa per il proprio valore massimo. Riducendo la larghezza della fenditura da 8 a 4 e poi a 2 lunghezze d’onda, il primo minimo si sposta da circa 7° a 14° e infine a 30°.
 ```
 
-La semilarghezza così misurata caratterizza la parte centrale della distribuzione, mentre lo scarto quadratico medio dipende anche dalle code. Per un’apertura ideale a bordi netti le code decadono tanto lentamente che il momento secondo della quantità di moto trasversale diverge, anche se il primo minimo di diffrazione si osserva a un angolo finito.
+La distanza fra il centro della figura di diffrazione e il primo minimo misura la semilarghezza del massimo centrale. Nel calcolo dello scarto quadratico medio interviene invece l’intera distribuzione e il contributo di ciascun valore è pesato con il quadrato della distanza dalla media. Per un’apertura ideale a bordi netti le code della distribuzione della quantità di moto trasversale decadono così lentamente che il momento secondo diverge, benché la semilarghezza resti finita.
 
 ## Entropia dei risultati di misura in due basi di un qubit {#qubit}
 
@@ -100,7 +100,7 @@ $$H(A) + H(B) \geq -2\log_2 \max_{j,k} |\braket{a_j}{b_k}|.$$
 
 Poiché tutti i prodotti scalari fra i vettori della base di $Z$ e quelli della base di $X$ hanno modulo $1/\sqrt{2}$, la somma delle entropie è almeno un bit. Se una delle due misure ha esito certo, l’altra deve avere entropia pari a un bit, il massimo per due risultati possibili.
 
-Si consideri ora lo stato che nel piano delle ampiezze reali forma un angolo di 22,5° sia con $\ket{0}$ sia con $\ket{+}$. In ciascuna base l’esito più frequente ha probabilità $\cos^2 22{,}5°$, circa 0,854, cui corrisponde un’entropia di circa 0,60 bit. La somma delle due entropie supera quindi il limite inferiore di circa 0,20 bit.
+Si consideri ora lo stato che nel piano delle ampiezze reali forma un angolo di 22,5° sia con $\ket{0}$ sia con $\ket{+}$. In entrambe le basi la probabilità del primo esito è $\cos^2 22{,}5°$, circa 0,854, e quella del secondo è circa 0,146. A questa distribuzione corrisponde un’entropia di circa 0,60 bit per ciascuna misura. La somma supera dunque di circa 0,20 bit il limite inferiore.
 
 ```esempio vista=results
 // Il circuito prepara due copie indipendenti dello stesso stato e le misura in basi diverse.
@@ -123,9 +123,9 @@ h b;
 11 0.0214466094
 ```
 
-Nelle due basi, le stesse che si incontreranno nella prima lezione del modulo 7, il risultato 0 corrisponde rispettivamente allo stato 0 e allo stato +. Poiché le due copie sono indipendenti, la probabilità della coppia 00 è il prodotto delle due probabilità marginali, ossia circa 0,729.
+Nelle due basi, le stesse della prima lezione del modulo 7, il risultato 0 corrisponde rispettivamente allo stato 0 e allo stato +. Poiché le due copie sono indipendenti, il programma assegna alla coppia 00 una probabilità pari al prodotto delle due probabilità marginali, circa 0,729. Per ritrovare nella tabella la probabilità di ottenere zero su una sola copia si sommino le righe 00 e 01 per la cifra di sinistra, 00 e 10 per quella di destra.
 
-Per la posizione e la quantità di moto si può misurare quanto il prodotto degli scarti superi, nel corso del moto, il limite inferiore della (7). Nell’esperimento sull’elettrone libero, a parità di numero d’onda medio, si confrontino dopo 100 femtosecondi due pacchetti larghi inizialmente uno e due nanometri. Si verifichi che il primo è già più largo del secondo, come prevede la (3), e che variando il solo numero d’onda medio cambia il moto del centro e resta invariata la legge di allargamento.
+Nell’esperimento sull’elettrone libero si può seguire nel tempo lo scarto fra il prodotto delle due incertezze e il limite inferiore della (7). Fissato il numero d’onda medio, si confrontino dopo 100 femtosecondi due pacchetti larghi inizialmente uno e due nanometri. La (3) prevede che a quell’istante il primo sia già più largo del secondo. Si verifichi la previsione e si ripeta poi la prova variando il solo numero d’onda medio per stabilire come ne dipendano il moto del centro e l’allargamento del pacchetto.
 
 ```esperimento nome=pacchetto
 ```
@@ -184,7 +184,7 @@ $$r = \frac{4\pi\varepsilon_0\hbar^2}{me^2} = 0{,}0529 \text{ nanometri}, \quad 
 I valori numerici coincidono con il raggio di Bohr e con l’energia fondamentale dell’idrogeno nell’approssimazione del nucleo fisso. Poiché un diverso coefficiente nella stima $\hbar/r$ per la quantità di moto modificherebbe entrambi i valori, il calcolo determina soltanto l’ordine di grandezza della lunghezza e dell’energia caratteristiche in funzione di $\hbar$, della massa e della carica dell’elettrone.
 ```
 
-## Problema: Disuguaglianza di Donoho e Stark e caso di uguaglianza {#pochi}
+## Problema: Disuguaglianza di Donoho e Stark per la trasformata discreta di Fourier {#pochi}
 
 Si dimostri la (10) mediante la disuguaglianza di Cauchy. Si verifichi poi che il limite inferiore è raggiunto dalla successione che vale uno in corrispondenza dei multipli di $r$ e zero altrove, con $r$ divisore positivo di $N$.
 
@@ -193,7 +193,7 @@ Sia $M$ il massimo dei moduli $|\hat{f}_y|$ dei coefficienti di Fourier. Con la 
 
 $$M \leq \frac{1}{\sqrt{N}}\sum_x |f_x|.$$
 
-Limitando la somma ai $N_f$ indici del supporto, si può interpretarla come il prodotto scalare fra il vettore dei moduli e un vettore con tutte le componenti uguali a uno. Dalla disuguaglianza di Cauchy segue
+Ristretta ai $N_f$ indici del supporto, la somma coincide con il prodotto scalare fra il vettore dei moduli e il vettore che ha tutte le componenti uguali a uno. Poiché la norma di quest’ultimo è la radice quadrata del numero delle componenti, dalla disuguaglianza di Cauchy segue
 
 $$\sum_x |f_x| \leq \sqrt{N_f}\,\Vert f\Vert.$$
 

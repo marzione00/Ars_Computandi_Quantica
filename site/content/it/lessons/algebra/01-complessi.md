@@ -4,9 +4,9 @@ obiettivo: Interpretare il prodotto di numeri complessi nel piano e ricavare le 
 simbolo: rotazione
 fonti: R. Bombelli, L’Algebra, 1572 | L. Euler, Introductio in analysin infinitorum, 1748 | C. Wessel, Om Directionens analytiske Betegning, 1799 | J.-R. Argand, Essai sur une manière de représenter les quantités imaginaires dans les constructions géométriques, 1806 | W. R. Hamilton, Theory of Conjugate Functions, or Algebraic Couples, 1837 | C. P. Steinmetz, Complex Quantities and Their Use in Electrical Engineering, 1893 | E. Bernstein, U. Vazirani, Quantum Complexity Theory, 1997 | D. Aharonov, A Simple Proof that Toffoli and Hadamard are Quantum Universal, 2003 | M.-O. Renou e altri, Quantum Theory Based on Real Numbers Can Be Experimentally Falsified, 2021 | M.-C. Chen e altri, Ruling Out Real-Valued Standard Formalism of Quantum Theory, 2022 | Lay, app. B, §5.5
 ---
-Nell’esperimento delle due fenditure, ciascuna fenditura aperta da sola può illuminare un punto dello schermo che rimane al buio quando si aprono entrambe. In quel punto le due onde giungono con uguale ampiezza e in opposizione di fase. Nel piano complesso le oscillazioni si rappresentano allora con due vettori di uguale lunghezza e verso opposto, la cui somma è nulla.
+In un esperimento a due fenditure si osservi sullo schermo il centro di una frangia scura. Chiudendo ora l’una ora l’altra fenditura, si vede che ciascuna da sola illumina quel punto. Quando entrambe sono aperte, le onde che vi giungono hanno uguale ampiezza e fasi opposte. Nel piano complesso alle due onde corrispondono vettori di uguale lunghezza e verso opposto, la cui somma è nulla.
 
-La possibilità di rappresentare un’oscillazione mediante un vettore rotante si comprende studiando la legge di moltiplicazione dei numeri complessi. La forma algebrica di questa legge si riconosce già nel calcolo con cui, nel 1572, Rafael Bombelli ricavò una soluzione reale di un’equazione di terzo grado passando per le radici quadrate di numeri negativi.
+La rappresentazione di un’oscillazione mediante un vettore rotante si fonda sulla legge di moltiplicazione dei numeri complessi. Nel 1572 Rafael Bombelli si servì di questa legge in un problema di algebra, per ricavare una soluzione reale di un’equazione di terzo grado da un’espressione contenente radici quadrate di numeri negativi.
 
 ## Le radici complesse nella formula di Cardano {#bombelli}
 
@@ -36,9 +36,9 @@ Cambiando segno alla parte immaginaria di $z = a + ib$ si ottiene il **coniugato
 
 $$|z| = \sqrt{a^2 + b^2}.$$
 
-Per $z$ diverso da zero, dividendo il coniugato per il quadrato del modulo si ottiene l’inverso $z^*/|z|^2$. La stessa identità permette di calcolare il modulo di un prodotto. Poiché il coniugato del prodotto è il prodotto dei coniugati, si può raggruppare ciascun fattore con il proprio coniugato e, passando alle radici quadrate, si trova $|zw| = |z|\,|w|$.
+Per $z$ diverso da zero l’inverso è dunque $z^*/|z|^2$. Dalla stessa identità si ricava la regola per il modulo di un prodotto. Poiché il coniugato del prodotto è il prodotto dei coniugati, nel calcolo del quadrato del modulo si può associare ciascun fattore al proprio coniugato. Si ottiene così il prodotto dei quadrati dei due moduli, da cui per estrazione della radice quadrata segue $|zw| = |z|\,|w|$.
 
-Se le componenti di entrambi i fattori sono intere, la (4) fornisce anche un’identità aritmetica. Il prodotto di due interi esprimibili come somme di due quadrati è a sua volta la somma dei quadrati delle due componenti del prodotto complesso.
+Se due interi sono entrambi somme di due quadrati, li si può interpretare come quadrati dei moduli di due numeri complessi a componenti intere. Poiché per la (4) anche il prodotto ha componenti intere, la somma dei quadrati di queste ultime è il prodotto dei due interi di partenza.
 
 ## Modulo e argomento del prodotto nel piano complesso {#piano}
 
@@ -54,7 +54,7 @@ Se due numeri complessi diversi da zero hanno moduli $r$ e $s$ e argomenti $\the
 
 $$zw = rs\,\left[(\cos\theta\cos\varphi - \sin\theta\sin\varphi) + i\,(\sin\theta\cos\varphi + \cos\theta\sin\varphi)\right],$$
 
-dove i coefficienti fra parentesi sono, per le formule di addizione, il coseno e il seno di $\theta + \varphi$. Nel prodotto si moltiplicano quindi i moduli e si sommano gli argomenti. La moltiplicazione per un numero di modulo unitario è una rotazione attorno all’origine. In particolare, moltiplicare per $i$ equivale a compiere un quarto di giro in senso antiorario, e la relazione $i^2 = -1$ esprime il fatto che due rotazioni successive di un quarto di giro invertono il verso del vettore.
+dove, per le formule di addizione, i coefficienti fra parentesi sono il coseno e il seno di $\theta + \varphi$. Nel prodotto si moltiplicano dunque i moduli e si sommano gli argomenti. Quando uno dei fattori ha modulo unitario, il prodotto si ottiene ruotando l’altro fattore attorno all’origine di un angolo pari all’argomento del primo. Moltiplicando due volte per $i$ si compiono due quarti di giro in senso antiorario e si inverte così il verso del vettore, in accordo con la relazione $i^2 = -1$.
 
 ```figura nome=giro
 Il primo fattore ha modulo 0,9 e argomento 35°. Per ottenere il prodotto, rappresentato in ambra, si ruota di 35° il secondo fattore, di argomento 70°, e si riduce la sua lunghezza da 1,2 a 1,08. L’argomento finale è 105°.
@@ -70,7 +70,7 @@ La funzione esponenziale $e^{k\theta}$ è caratterizzata, per $k$ reale, dalla c
 
 $$e^{i\theta} = \cos\theta + i\sin\theta.$$
 
-Per dimostrare l’unicità della soluzione, si supponga che anche $g$ soddisfi le condizioni della (8). La derivata del prodotto $g(\theta)f(\theta)^*$ vale $i g f^* - i g f^* = 0$, per cui il prodotto è costante e, per la condizione iniziale, uguale a 1. Poiché sulla circonferenza unitaria $f^*$ è l’inverso di $f$, ne segue $g = f$.
+Per verificare che la (8) determini univocamente l’esponenziale si consideri una qualunque soluzione $g$ della stessa equazione con lo stesso valore iniziale. La derivata di $g(\theta)f(\theta)^*$ è $i g f^* - i g f^* = 0$, dunque il prodotto conserva per ogni angolo il valore 1 che assume nell’origine. Sulla circonferenza unitaria $f^*$ è l’inverso di $f$ e si conclude che $g = f$.
 
 Sommando e sottraendo le espressioni della (9) per due angoli opposti si ottiene
 
@@ -104,7 +104,7 @@ e sono equidistanti lungo la circonferenza unitaria. Nel calcolo dei coefficient
 
 $$\sum_{j=0}^{n-1} \omega^{jk} = 0,$$
 
-mentre la somma vale $n$ quando $k$ è multiplo di $n$, poiché in tal caso ogni termine vale 1. Per dimostrare la (13) si indichi la somma con $S$. Moltiplicandola per la ragione della progressione si ottiene $\omega^k S = S$, dato che ogni termine prende il posto del successivo e l’ultimo ritorna al primo. Nelle ipotesi della (13) la ragione $\omega^k$ è diversa da 1, perciò $S = 0$.
+mentre la somma è uguale a $n$ se $k$ è multiplo di $n$, perché allora tutti gli addendi valgono 1. Per dimostrare la (13) si indichi con $S$ la somma e la si moltiplichi per la ragione della progressione. Ogni termine si trasforma nel successivo e l’ultimo nel primo, per cui $\omega^k S = S$. Poiché per ipotesi $\omega^k$ è diversa da 1, l’uguaglianza è possibile soltanto per $S = 0$.
 
 ```figura nome=radici
 A sinistra si elevano le otto radici ottave dell’unità, nell’ordine, agli esponenti 1, 2, 3 e 0. A destra si sommano i vettori risultanti disponendoli l’uno di seguito all’altro. La scala varia fra i quattro casi. Nei primi tre la spezzata si chiude, nell’ultimo la somma vale 8.
@@ -147,7 +147,7 @@ che trasforma le coordinate di un punto del piano come la moltiplicazione per qu
 
 Nel caso di un registro di $n$ qubit, basta quindi un qubit aggiuntivo per distinguere, per ciascuna configurazione, la parte reale dell’ampiezza da quella immaginaria. Sommando le probabilità dei due valori del qubit aggiunto si ritrova il quadrato del modulo dell’ampiezza originaria. La costruzione, dovuta a Ethan Bernstein e Umesh Vazirani, è ripresa da Dorit Aharonov nella dimostrazione dell’universalità delle porte di Toffoli e di Hadamard.
 
-La costruzione impiega lo stesso qubit aggiuntivo per l’intero registro. Se due sorgenti preparano sistemi indipendenti, occorre stabilire se si possano riprodurre le correlazioni osservate rispettando anche l’indipendenza delle preparazioni.
+Il qubit aggiunto è comune all’intero registro. Quando le parti del sistema provengono da due sorgenti indipendenti si pone quindi il problema di riprodurre le correlazioni fra le misure con ampiezze reali, rispettando anche il vincolo di indipendenza delle preparazioni.
 
 Nel 2021 Marc-Olivier Renou e i suoi collaboratori studiarono una rete con due sorgenti indipendenti e tre stazioni di misura. Per una particolare combinazione delle correlazioni ricavarono un limite valido per spazi di stati reali di qualunque dimensione, assumendo che i sistemi si compongano mediante il prodotto tensoriale ordinario. Nel 2022 due gruppi osservarono valori superiori a quel limite, come prevedeva la teoria complessa. La simulazione della (14) resta applicabile al circuito nel suo insieme, poiché in quel calcolo si è liberi di usare un registro ausiliario comune alle due sorgenti.
 
@@ -202,14 +202,14 @@ $$I = \frac{\sin^2(N\varphi/2)}{\sin^2(\varphi/2)}.$$
 
 Nel caso di $N = 2$ fenditure, l’identità $\sin\varphi = 2\sin(\varphi/2)\cos(\varphi/2)$ permette di riscrivere l’intensità nella forma $4\cos^2(\varphi/2) = 2(1 + \cos\varphi)$, in accordo con la (11).
 
-Quando $\varphi$ è multiplo di $2\pi$ occorre tornare alla somma iniziale. Tutti gli addendi valgono 1 e si ottiene $I = N^2$. È il massimo possibile, poiché il modulo della somma non supera la somma dei moduli.
+Quando $\varphi$ è multiplo di $2\pi$, nella somma iniziale tutti gli addendi valgono 1. L’intensità raggiunge quindi il valore $I = N^2$, che è il massimo possibile perché il modulo della somma non supera la somma dei moduli.
 
 L’intensità si annulla quando $N\varphi$ è multiplo di $2\pi$ e $\varphi$ non lo è. In tal caso gli addendi sono radici $N$-esime dell’unità, eventualmente ripetute, e per la (13) la loro somma è nulla. Fra due massimi principali consecutivi si contano così $N - 1$ zeri.
 
 Il primo zero a destra del massimo centrale si trova in $\varphi = 2\pi/N$. Al crescere di $N$ si riduce quindi la larghezza del massimo, mentre l’intensità al centro cresce come $N^2$. Nel modulo 5 la stessa somma di esponenziali determina la distribuzione degli esiti nella stima quantistica di una fase.
 ```
 
-## Problema: Dalle matrici unitarie complesse alle matrici ortogonali reali {#eliminare}
+## Problema: Rappresentazione reale delle matrici unitarie {#eliminare}
 
 Si dimostri che la corrispondenza della (14) fra $a + ib$ e la matrice reale di righe $(a, -b)$ e $(b, a)$ conserva somme e prodotti e trasforma la coniugazione nella trasposizione. Si deduca che, applicata a ogni elemento di una matrice unitaria di ordine $n$, essa produce una matrice ortogonale di ordine $2n$.
 

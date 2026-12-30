@@ -4,9 +4,9 @@ obiettivo: Verificare l’effetto di due riflessioni successive, l’invarianza 
 ---
 ## Rotazione nel piano delle ampiezze mediante le porte Z e H {#riflessioni}
 
-Nel piano delle ampiezze reali le porte Z e H rappresentano due riflessioni. L’asse di Z coincide con il primo asse coordinato, mentre quello di H forma con esso un angolo di 22,5°. Come si è dimostrato nel primo problema della lezione 5, applicando prima Z e poi H si ottiene una rotazione di 45°, pari al doppio dell’angolo fra i due assi.
+Nel piano delle ampiezze reali le porte Z e H rappresentano due riflessioni. L’asse di Z coincide con il primo asse coordinato e quello di H forma con esso un angolo di 22,5°. Per il risultato dimostrato nel primo problema della lezione A.5, la successione delle due riflessioni, prima Z e poi H, equivale a una rotazione di 45°, il doppio dell’angolo fra i due assi.
 
-Il circuito ripete due volte la sequenza Z, H e trasforma così lo stato $\ket{0}$ nello stato $\ket{1}$ con una rotazione complessiva di 90°. Nella vista delle ampiezze si può osservare come, alla seconda applicazione di Z, il vettore passi da 45° a −45° per effetto del cambiamento di segno della seconda componente. Per compiere un giro completo occorrono otto applicazioni della sequenza.
+Il circuito ripete la sequenza due volte. Per seguire il moto del vettore nella vista Ampiezze si torni allo stato iniziale con «Da capo» e si avanzi con «Passo». A partire da $\ket{0}$ la prima coppia di riflessioni porta il vettore a 45°. La seconda applicazione di Z cambia il segno della seconda componente e porta l’angolo a −45°, lasciando invariate le probabilità. L’ultima porta H riflette il vettore attorno all’asse inclinato di 22,5° e lo porta nella direzione a 90°, corrispondente a $\ket{1}$. Per compiere un giro completo occorrono otto applicazioni della sequenza.
 
 ```esempio vista=amplitudes
 // Il circuito compone due volte le riflessioni Z e H.
@@ -28,9 +28,9 @@ h q;
 
 ## Invarianza dei coefficienti di Schmidt per rotazioni locali {#schmidt}
 
-La decomposizione di Schmidt di uno stato puro di due qubit contiene al più due termini. Nello stato $\frac{\sqrt{3}}{2}\ket{00} + \frac{1}{2}\ket{11}$ i vettori delle due basi di Schmidt coincidono con quelli delle basi di calcolo. Le rotazioni locali modificano i vettori delle due basi preservandone l’ortonormalità e lasciano quindi invariati i coefficienti di Schmidt, anche quando nella base di calcolo tutte e quattro le ampiezze sono diverse da zero.
+La decomposizione di Schmidt di uno stato puro di due qubit contiene al più due termini. Nello stato $\frac{\sqrt{3}}{2}\ket{00} + \frac{1}{2}\ket{11}$ le due basi di Schmidt coincidono con le rispettive basi di calcolo. Ruotando separatamente i due qubit si trasformano i vettori delle basi di Schmidt senza alterarne l’ortonormalità. Si ottiene quindi una decomposizione dello stato trasformato con gli stessi due coefficienti, anche quando nella base di calcolo compaiono quattro ampiezze diverse da zero.
 
-Eseguendo il circuito un passo alla volta, si possono confrontare le probabilità di 00 e 11 subito dopo la porta CNOT e dopo le due rotazioni inverse. In entrambi i casi le probabilità valgono rispettivamente 3/4 e 1/4, i quadrati dei coefficienti di Schmidt.
+Nella vista Ampiezze si confrontino il secondo, il quarto e il sesto passo del circuito. Subito dopo la porta CNOT le sole stringhe con probabilità diversa da zero sono 00 e 11. Le loro probabilità, 3/4 e 1/4, sono i quadrati dei coefficienti di Schmidt. Dopo le due rotazioni locali si possono osservare tutte e quattro le stringhe. Applicando le rotazioni inverse si ritrovano nella base di calcolo le due probabilità iniziali.
 
 ```esempio vista=bonds
 // Il circuito applica a ciascun qubit una rotazione e poi la sua inversa.
@@ -59,9 +59,9 @@ ry(1.1) b;
 
 ## Complemento ortogonale di un sottospazio di stringhe binarie {#ortogonale}
 
-Le stringhe 000 e 110 formano un sottospazio di dimensione uno nello spazio delle stringhe di tre bit. Ogni stringa è ortogonale a 000, mentre l’ortogonalità a 110 impone che la somma modulo due delle prime due cifre sia nulla, ossia che le due cifre coincidano.
+Le stringhe 000 e 110 formano un sottospazio di dimensione uno nello spazio delle stringhe di tre bit. Per determinarne il complemento ortogonale basta considerare il generatore 110. Il prodotto con questo vettore è la somma modulo due delle prime due cifre della stringa in esame. Le due cifre devono dunque coincidere, mentre la terza è libera.
 
-Il circuito prepara la sovrapposizione uniforme di 000 e 110 e applica una porta H a ciascun qubit. Le quattro stringhe che si osservano con probabilità 1/4 sono precisamente quelle che soddisfano la condizione di ortogonalità. Il prodotto delle cardinalità dei due sottospazi vale $2 \cdot 4 = 2^3$, in accordo con la formula delle dimensioni della lezione 12. La stessa trasformazione interviene nell’algoritmo di Simon del modulo 4.
+Il circuito prepara la sovrapposizione uniforme di 000 e 110 e applica una porta H a ciascun qubit. Le stringhe 000, 001, 110 e 111, ciascuna con probabilità 1/4, esauriscono le possibilità appena individuate. Il prodotto delle cardinalità dei due sottospazi è $2 \cdot 4 = 2^3$, in accordo con la formula delle dimensioni della lezione A.12. La stessa trasformazione interviene nell’algoritmo di Simon del modulo 4.
 
 ```esempio vista=results
 // Il circuito prepara la sovrapposizione uniforme delle stringhe del complemento ortogonale.

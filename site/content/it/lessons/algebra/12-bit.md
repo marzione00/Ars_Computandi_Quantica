@@ -8,7 +8,7 @@ Il procedimento di eliminazione per risolvere sistemi lineari compare già nei *
 
 Lo studio delle operazioni sui valori 0 e 1 si sviluppò anche nell’ambito della logica, in particolare con l’opera di George Boole sulle leggi del pensiero del 1854. Nella tesi del 1937, pubblicata in forma di articolo l’anno successivo, Claude Shannon mostrò come applicare l’algebra della logica all’analisi dei circuiti a relè.
 
-Un problema in cui l’eliminazione si applica direttamente alle variabili binarie è la correzione degli errori di trasmissione. Nei codici lineari studiati da Richard Hamming nel 1950, ogni parola del codice soddisfa un sistema di equazioni sui bit. Il destinatario può quindi controllare la stringa ricevuta sostituendola nelle equazioni.
+Nei codici lineari studiati da Richard Hamming nel 1950, la correzione degli errori di trasmissione richiede di risolvere equazioni nelle quali ogni incognita può assumere soltanto i valori 0 e 1. Le parole del codice sono le soluzioni di un sistema lineare. Sostituendo nelle equazioni i bit ricevuti, il destinatario può verificare se la stringa appartenga al codice e, sotto opportune ipotesi sugli errori, individuare il bit da correggere.
 
 Nei circuiti quantistici la stessa algebra interviene in operazioni diverse. Nell’algoritmo di Simon si risolve un sistema di equazioni ottenute dalle misure, mentre in un circuito di porte CNOT ciascuna porta realizza un’operazione elementare dell’eliminazione. Per i circuiti di Clifford si può inoltre esprimere in termini di matrici binarie l’evoluzione di un’intera famiglia di stati.
 
@@ -16,7 +16,7 @@ Nei circuiti quantistici la stessa algebra interviene in operazioni diverse. Nel
 
 Sull’insieme $\{0, 1\}$ la somma e il prodotto modulo due coincidono rispettivamente con le operazioni logiche XOR e AND. Poiché l’unico elemento non nullo è inverso di sé stesso, ogni divisione per uno scalare non nullo è definita. Si ottiene così il **campo a due elementi**, indicato con $\mathbb{F}_2$. Dall’uguaglianza $1 + 1 = 0$ segue che ciascun elemento coincide con il proprio opposto e quindi la sottrazione coincide con la somma.
 
-Con la somma coordinata per coordinata, le stringhe di $n$ bit formano uno spazio vettoriale di dimensione $n$ sul campo a due elementi. Un sottoinsieme non vuoto è un sottospazio se è chiuso rispetto alla somma. Contiene infatti la stringa nulla, che si ottiene sommando una stringa a sé stessa, ed è chiuso rispetto alla moltiplicazione per entrambi gli scalari.
+Con la somma coordinata per coordinata, le stringhe di $n$ bit formano uno spazio vettoriale di dimensione $n$ sul campo a due elementi. Per verificare che un sottoinsieme non vuoto sia un sottospazio basta controllare che sia chiuso rispetto alla somma. Sommando una stringa a sé stessa si ottiene infatti la stringa nulla. Sono così compresi nel sottoinsieme entrambi i multipli scalari di ogni sua stringa, la stringa nulla e la stringa stessa.
 
 Se una base del sottospazio ha $k$ vettori, ogni stringa del sottospazio è specificata in modo univoco dai $k$ bit delle sue coordinate nella base. A un sottospazio di dimensione $k$ corrispondono quindi esattamente $2^k$ stringhe.
 
@@ -26,7 +26,7 @@ La dimensione di un sottospazio si può pertanto ricavare dal numero dei suoi el
 
 In un sistema di $m$ equazioni in $n$ incognite, scritto nella forma $Ax = b$, si può sostituire una riga della matrice completa con la sua somma con un’altra riga. L’operazione conserva le soluzioni ed è reversibile, poiché ripetendola si ripristina la riga iniziale.
 
-Si esaminano le colonne dei coefficienti da sinistra a destra. Se nella colonna in esame compare un 1 in una riga ancora disponibile, lo si sceglie come *pivot* e si somma la sua riga a tutte le altre che hanno un 1 nella stessa colonna. La riga scelta viene esclusa dalle successive scelte del pivot. Se manca un coefficiente adatto, si passa alla colonna seguente. Si applichi il procedimento al sistema
+Si esaminano le colonne dei coefficienti da sinistra a destra. In ciascuna colonna si cerca un 1 fra le righe che non sono ancora servite per l’eliminazione. Se lo si trova, lo si sceglie come *pivot* e si somma la riga che lo contiene a tutte le altre nelle quali la stessa colonna ha valore 1. Rimane così un solo 1 nella colonna. Se nessuna delle righe disponibili contiene un 1, si passa direttamente alla colonna successiva. Si applichi il procedimento al sistema
 
 $$\pmatrix{1 & 1 & 0 & 1 \\ 1 & 0 & 1 & 1 \\ 0 & 1 & 1 & 1 \\ 1 & 0 & 1 & 0}x = \pmatrix{1 \\ 0 \\ 0 \\ 1}.$$
 
@@ -34,7 +34,7 @@ $$\pmatrix{1 & 1 & 0 & 1 \\ 1 & 0 & 1 & 1 \\ 0 & 1 & 1 & 1 \\ 1 & 0 & 1 & 0}x = 
 Le prime quattro colonne contengono i coefficienti delle incognite e la quinta i termini noti della (1). I pivot, in ambra, occupano la prima, la seconda e la quarta colonna. La terza incognita rimane libera.
 ```
 
-Al termine dell’eliminazione l’ultima riga è nulla, compreso il termine noto. Il numero $r$ dei pivot, detto **rango** della matrice dei coefficienti, è tre. Le prime due incognite valgono uno se la terza vale zero e zero se la terza vale uno. Poiché la quarta è uguale a uno in entrambi i casi, le soluzioni sono 1101 e 0011.
+Al termine dell’eliminazione l’ultima riga è interamente nulla, compreso il termine noto. Il numero $r$ dei pivot, detto **rango** della matrice dei coefficienti, è tre. La quarta incognita vale 1, mentre la terza è libera. Assegnando alla terza il valore 0 si ricava 1 per entrambe le prime due incognite e si ottiene la soluzione 1101. Assegnandole il valore 1, le prime due si annullano e si ottiene 0011.
 
 In generale, se a una riga di coefficienti nulli corrisponde il termine noto 1, il sistema è incompatibile. Altrimenti ogni scelta delle incognite libere determina un’unica soluzione e le soluzioni sono $2^{n-r}$.
 
@@ -50,13 +50,15 @@ Con dieci righe in più delle $n$ necessarie per raggiungere il rango pieno, la 
 
 ## Forma bilineare e complemento ortogonale {#ortogonalita}
 
-Il prodotto $x \cdot y = x_1y_1 + \ldots + x_ny_n$, calcolato modulo due, è una forma bilineare simmetrica. Due stringhe si dicono ortogonali se il prodotto vale zero, ossia se le posizioni in cui entrambe hanno un 1 sono in numero pari. Una stringa non nulla con un numero pari di 1 è quindi ortogonale a sé stessa. Viene meno la positività del prodotto scalare reale e la decomposizione di un vettore in una componente lungo un sottospazio e una ortogonale, usata nella lezione 3, non è sempre possibile.
+Il prodotto $x \cdot y = x_1y_1 + \ldots + x_ny_n$, calcolato modulo due, è una forma bilineare simmetrica. Due stringhe si dicono ortogonali se il prodotto vale zero, ossia se le posizioni in cui entrambe hanno un 1 sono in numero pari. Una stringa non nulla con un numero pari di 1 è quindi ortogonale a sé stessa.
+
+In questo spazio può accadere che un sottospazio e il suo complemento ortogonale abbiano in comune un vettore non nullo. Si perde così la possibilità di scomporre ogni vettore in modo univoco nella somma di una componente nel sottospazio e di una ortogonale, come si è fatto nella lezione A.3.
 
 Sia $S$ un sottospazio di dimensione $k$. Per appartenere al suo complemento ortogonale $S^\perp$ basta essere ortogonali a ciascun vettore di una base, poiché il prodotto è lineare in entrambi gli argomenti. Disponendo i vettori della base come righe di una matrice si ottiene un sistema omogeneo di $k$ equazioni indipendenti. Dal numero delle incognite libere si ricava la prima delle due identità
 
 $$\dim S^\perp = n - k, \quad (S^\perp)^\perp = S.$$
 
-La seconda segue dalla simmetria della forma bilineare, per la quale $S$ è contenuto in $(S^\perp)^\perp$. Per la prima identità il doppio complemento ortogonale ha dimensione $n - (n - k) = k$ e coincide quindi con il sottospazio di partenza.
+Per dimostrare la seconda identità si osservi che, per la simmetria della forma bilineare, $S$ è contenuto in $(S^\perp)^\perp$. Applicando due volte la prima identità si trova che il doppio complemento ortogonale ha dimensione $n - (n - k) = k$. L’inclusione fra due sottospazi della stessa dimensione finita implica che essi coincidano.
 
 ```figura nome=cubo
 Ai vertici del cubo corrispondono le otto stringhe di tre bit. Il sottospazio in blu e il suo complemento ortogonale in ambra hanno in comune i vertici verdi. Quando il sottospazio è generato da 110, entrambi i suoi elementi appartengono anche al complemento ortogonale.
@@ -93,7 +95,7 @@ h c;
 111 1/4
 ```
 
-L’ortogonalità a 110 impone che la somma delle prime due cifre sia nulla modulo due e lascia libera la terza. Le quattro stringhe della tabella soddisfano la condizione, compresa la stessa 110.
+Perché una stringa sia ortogonale a 110, le sue prime due cifre devono avere somma nulla modulo due e quindi essere uguali. La terza cifra può assumere entrambi i valori. Fra le quattro stringhe della tabella compare perciò anche 110, che è ortogonale a sé stessa.
 
 ## Codici lineari, sindrome e distanza minima {#codici}
 
@@ -105,7 +107,7 @@ $$H(x + e) = He,$$
 
 una stringa detta **sindrome**. Per un dato errore essa è la stessa qualunque sia la parola trasmessa. Nel codice di Hamming con $n = 7$ le colonne della matrice di controllo $H$ sono le rappresentazioni binarie su tre bit degli interi da 1 a 7. Un errore che interessi la sola posizione $j$ produce come sindrome la colonna $j$, che indica direttamente la posizione da correggere.
 
-La **distanza di Hamming** fra due stringhe è il numero di posizioni in cui differiscono. Se la distanza minima fra parole distinte di un codice è tre, una stringa ottenuta con un solo errore non può distare un bit anche da una seconda parola, perché le due parole differirebbero allora in due posizioni al più. La parola trasmessa è quindi l’unica a distanza minima dalla stringa ricevuta.
+La **distanza di Hamming** fra due stringhe è il numero di posizioni in cui differiscono. Si supponga che la distanza minima fra parole distinte del codice sia tre e che durante la trasmissione si inverta un solo bit. Se dalla stringa ricevuta si potesse raggiungere un’altra parola del codice cambiando al più un bit, le due parole differirebbero in non più di due posizioni. Si identifica dunque univocamente la parola trasmessa cercando la parola del codice più vicina alla stringa ricevuta.
 
 ```figura nome=intorni
 Nel codice di ripetizione le parole 000 e 111 occupano due vertici opposti del cubo. Ciascuna parola e le tre stringhe che se ne ottengono invertendo un bit formano un insieme di quattro vertici. I due insiemi sono disgiunti e ricoprono l’intero cubo.
@@ -191,7 +193,7 @@ $$x_1 + x_2,\ x_2,\ x_3 \quad \to \quad x_1 + x_2,\ x_2 + x_3,\ x_3,$$
 
 e la terza porta somma al terzo bit il valore aggiornato del primo, $x_1 + x_2$, completando la trasformazione.
 
-Per due bit esistono soltanto due scelte del controllo e del bersaglio. Una sola porta lascia invariato il controllo, mentre due porte identiche si annullano. Due porte con versi opposti trasformano $x_1, x_2$ in $x_1 + x_2, x_1$ oppure in $x_2, x_1 + x_2$, per cui una delle due uscite contiene ancora la somma dei bit iniziali. Il minimo è dunque tre, come conferma il circuito che realizza lo scambio con la successione
+Su due bit la scelta del controllo determina anche il bersaglio. Una sola porta lascia invariato il bit di controllo e due porte identiche si annullano. Se le due porte hanno verso opposto, la coppia $x_1, x_2$ si trasforma in $x_1 + x_2, x_1$ oppure in $x_2, x_1 + x_2$. In entrambi i casi una delle uscite contiene la somma dei bit iniziali. Per realizzare lo scambio occorrono quindi almeno tre porte e tre bastano, come mostra la successione
 
 $$x_1 + x_2,\ x_2 \quad \to \quad x_1 + x_2,\ x_1 \quad \to \quad x_2,\ x_1.$$
 

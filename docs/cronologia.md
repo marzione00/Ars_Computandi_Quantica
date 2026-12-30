@@ -2,6 +2,14 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 1.9.18
+
+Le [tappe 34–36 della rilettura italiana](rilettura-italiana.md#tappa-34--seconda-lettura-di-algebra) riguardano le 26 lezioni di Algebra, Meccanica e Fenomeni e gli otto esempi delle tre raccolte. Il registro della tappa 34 indica i brani rimasti invariati.
+
+In A.2 si distingue l’ipotesi che assicura l’esistenza delle coordinate da quella che ne garantisce l’unicità. In M.7 si confrontano la probabilità di occupare uno stato localizzato nella buca di destra e quella di trovare la particella nella metà destra della doppia buca. Nel primo caso si calcola una proiezione, nel secondo si integra la densità di probabilità.
+
+La lezione 1.1, ora intitolata *Interferenza e ampiezze di probabilità*, introduce il confronto fra due regolazioni dell’interferometro che in 1.2 permetterà di distinguere gli stati + e −. In 1.4 si ricava il contrasto delle frange dalle probabilità massima e minima di rivelazione a una stessa uscita.
+
 ## 1.9.17
 
 Le [tappe 32 e 33 della rilettura italiana](rilettura-italiana.md#tappa-32--seconda-lettura-dei-fondamenti-classici) riguardano le quindici lezioni dei Fondamenti classici e di Origini e le due raccolte di esempi. In 0.2 si segue il contenuto del registro fra una misura e la successiva. In O.9 il qubit che rappresenta la memoria torna a zero in due esperimenti diversi. Per distinguerli occorre osservare anche il qubit sul quale si è eseguita la prima operazione.

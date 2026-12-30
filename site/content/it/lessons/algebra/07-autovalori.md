@@ -4,11 +4,11 @@ obiettivo: Dimostrare il teorema spettrale per le matrici hermitiane e ricavare 
 simbolo: matrice
 fonti: A.-L. Cauchy, Sur l’équation à l’aide de laquelle on détermine les inégalités séculaires des mouvements des planètes, 1829 | C. G. J. Jacobi, Über ein leichtes Verfahren die in der Theorie der Säcularstörungen vorkommenden Gleichungen numerisch aufzulösen, 1846 | C. Hermite, Remarque sur un théorème de M. Cauchy, 1855 | D. Hilbert, Grundzüge einer allgemeinen Theorie der linearen Integralgleichungen, 1904 | J. von Neumann, Allgemeine Eigenwerttheorie Hermitescher Funktionaloperatoren, 1930 | J. G. F. Francis, The QR Transformation, 1961 | T. Hawkins, Cauchy and the Spectral Theory of Matrices, 1975 | G. H. Golub, H. A. van der Vorst, Eigenvalue Computation in the 20th Century, 2000 | G. Golub, F. Uhlig, The QR Algorithm: 50 Years Later, 2009 | Lay, §§5.1–5.3, 5.8, 7.1 | Zee, pp. 20–27, §III.2
 ---
-Nel Settecento lo studio delle perturbazioni che i pianeti esercitano l’uno sull’orbita dell’altro pose un problema di scelta delle coordinate. Si cercavano variabili in cui le equazioni linearizzate del moto si potessero risolvere separatamente. Per determinare le frequenze delle oscillazioni si giungeva a un’equazione algebrica detta *secolare*, poiché le variazioni in esame diventano apprezzabili nell’arco di secoli.
+Nello studio delle perturbazioni che i pianeti esercitano sulle rispettive orbite, gli astronomi del Settecento cercavano coordinate nelle quali fosse possibile risolvere separatamente le equazioni linearizzate del moto. Il calcolo delle frequenze di oscillazione conduceva a un’equazione algebrica detta *secolare*, poiché le variazioni in esame diventavano apprezzabili nell’arco di secoli.
 
 Nel 1829 Augustin-Louis Cauchy dimostrò che le radici dell’equazione secolare di una matrice reale simmetrica sono tutte reali. Charles Hermite estese nel 1855 il risultato alle matrici complesse che portano il suo nome. L’uso del termine tedesco *Eigenwert*, da cui l’italiano *autovalore*, risale ai lavori di David Hilbert sulle equazioni integrali del 1904. Fra il 1927 e il 1930 John von Neumann sviluppò la teoria spettrale degli operatori autoaggiunti, anche illimitati, che intervengono nella meccanica quantistica.
 
-Per un registro finito di qubit basta il teorema spettrale per le matrici. Il problema delle oscillazioni di tre masse ne illustra il significato fisico e introduce la matrice che nella lezione M.7 descrive, su una griglia di tre punti interni, una particella confinata fra due pareti.
+Il problema della scelta delle coordinate si può studiare su un filo teso al quale sono fissate tre masse. Le equazioni del moto si separano scegliendo come base tre particolari configurazioni delle masse. Il teorema spettrale che giustifica questa scelta nella meccanica classica vale anche per le matrici hermitiane che descrivono le osservabili di un registro finito di qubit. Nella lezione M.7 si ritroverà la stessa matrice approssimando con una griglia di tre punti interni l’intervallo in cui una particella è confinata fra due pareti.
 
 ## Modi normali di tre masse accoppiate {#perle}
 
@@ -27,7 +27,7 @@ $$K\mathbf{v} = \lambda \mathbf{v}, \quad \lambda = \frac{\omega^2}{\omega_0^2}.
 Un vettore non nullo che soddisfa la prima uguaglianza è un **autovettore** di $K$ relativo all’**autovalore** $\lambda$. Se si assegnano alle perline gli spostamenti iniziali indicati dalle sue componenti e velocità iniziali nulle, si ottiene un *modo normale* di pulsazione data dalla seconda uguaglianza.
 
 ```figura nome=perle
-Al moto che si ottiene spostando inizialmente la sola prima perlina seguono i tre modi normali. Nel primo le perline si muovono nello stesso verso, nel secondo quella centrale rimane ferma e nel terzo si muove in verso opposto alle altre due. Gli spostamenti trasversali, calcolati dalla (1), sono rappresentati in scala amplificata.
+La prima sequenza mostra il moto delle perline quando all’inizio si sposta soltanto la prima. Le tre sequenze successive mostrano separatamente i modi normali che, sovrapposti, riproducono quel moto. Nel primo modo le perline si muovono nello stesso verso, nel secondo quella centrale rimane ferma e nel terzo si muove in verso opposto alle altre due. Gli spostamenti trasversali calcolati dalla (1) sono rappresentati in scala amplificata.
 ```
 
 ## Equazione caratteristica e indipendenza degli autovettori {#caratteristica}
@@ -50,7 +50,9 @@ $$S = \pmatrix{1 & 1 \\ 0 & 1}$$
 
 ha il solo autovalore 1, di molteplicità due. Poiché la prima equazione impone che la seconda coordinata sia nulla, tutti gli autovettori di $S$ appartengono alla stessa retta.
 
-Autovettori relativi ad autovalori distinti sono linearmente indipendenti. Se fra essi esistesse una relazione lineare non banale, se ne potrebbe scegliere una con il minor numero di coefficienti non nulli. Applicando la matrice alla relazione e sottraendo dal risultato la relazione iniziale moltiplicata per uno degli autovalori presenti, si eliminerebbe il termine corrispondente. Gli altri coefficienti rimarrebbero diversi da zero, in contraddizione con la minimalità della relazione scelta.
+Autovettori relativi ad autovalori distinti sono linearmente indipendenti. Si supponga per assurdo che esista una loro combinazione lineare nulla con coefficienti non tutti nulli. Omettendo i termini con coefficiente nullo, si scelga una relazione con il minor numero possibile di termini. Occorrono almeno due termini, poiché ogni autovettore è diverso da zero.
+
+Applicando la matrice alla relazione si moltiplica ciascun coefficiente per l’autovalore corrispondente. Si sottragga ora dal risultato la relazione iniziale moltiplicata per il primo autovalore. Il primo termine si elimina, mentre ciascuno degli altri coefficienti viene moltiplicato per una differenza di autovalori distinti e rimane quindi diverso da zero. Si è così costruita una relazione con un termine in meno, contro la scelta iniziale.
 
 Una matrice di ordine $n$ con altrettanti autovalori distinti ammette dunque una base di autovettori, in generale obliqua. In presenza di radici multiple il polinomio caratteristico da solo non decide la questione. L’identità del piano, per esempio, ha lo stesso polinomio caratteristico della (6) e ogni vettore non nullo ne è un autovettore.
 
@@ -76,7 +78,9 @@ La matrice simmetrica con elementi diagonali pari a 5/4 ed elementi fuori diagon
 
 **Teorema spettrale.** Ogni matrice hermitiana di ordine $n$ ammette una base ortonormale di autovettori.
 
-La dimostrazione procede per induzione sull’ordine. Per $n = 1$ ogni vettore di norma unitaria costituisce da solo la base cercata. Si supponga che il teorema valga per l’ordine $n - 1$ e sia $A$ hermitiana di ordine $n$. Esiste un autovettore normalizzato $\ket{v_1}$ con autovalore reale $\lambda_1$. Il sottospazio $W$ ortogonale a $\ket{v_1}$ ha dimensione $n - 1$. Se un vettore $\ket{w}$ appartiene a $W$, anche la sua immagine $A\ket{w}$ vi appartiene, poiché
+La dimostrazione procede per induzione sull’ordine della matrice. Per $n = 1$ ogni vettore unitario costituisce da solo la base cercata. Si supponga che il teorema valga per le matrici di ordine $n - 1$ e si consideri una matrice hermitiana $A$ di ordine $n$. Come si è visto, esiste almeno un autovettore normalizzato $\ket{v_1}$ con autovalore reale $\lambda_1$.
+
+Per applicare l’ipotesi induttiva si consideri il sottospazio $W$ ortogonale a $\ket{v_1}$, la cui dimensione è $n - 1$. Occorre verificare che la matrice lo trasformi in sé. Infatti, se $\ket{w}$ appartiene a $W$, anche $A\ket{w}$ vi appartiene, poiché
 
 $$\bra{v_1}A\ket{w} = \lambda_1\braket{v_1}{w} = 0.$$
 
@@ -88,7 +92,7 @@ Per la matrice delle tre perline il primo autovettore, in azzurro, determina il 
 
 L’ipotesi $A^\dagger = A$ assicura sia l’invarianza di $W$ sia il carattere hermitiano della restrizione. Per la matrice $S$ della (6) il secondo vettore della base canonica è ortogonale al primo, mentre la sua immagine ha entrambe le componenti uguali a uno. In questo caso il complemento ortogonale della direzione propria non è invariante.
 
-La dimostrazione vale anche per le radici multiple. In ciascun autospazio ogni base ortonormale è ammissibile, poiché la matrice moltiplica tutti i vettori del sottospazio per lo stesso scalare.
+In nessun passaggio della dimostrazione si è supposto che gli autovalori fossero distinti. Se un autospazio ha dimensione maggiore di uno, vi si può scegliere liberamente una base ortonormale, perché su tutto l’autospazio la matrice agisce per moltiplicazione per uno stesso scalare.
 
 ## Decomposizione spettrale e cambiamento di base {#decomposizione}
 
@@ -164,7 +168,7 @@ Una macchina probabilistica con un numero finito di stati si può descrivere med
 
 $$P = \pmatrix{0{,}9 & 0{,}2 \\ 0{,}1 & 0{,}8}$$
 
-ha autovalori 1 e 0,7. Al primo corrisponde la distribuzione stazionaria $(2/3, 1/3)$. Se il bit vale inizialmente 0, dopo $n$ passi lo scarto dalla distribuzione stazionaria è il vettore $(1/3, -1/3)$ moltiplicato per $0{,}7^n$. Il secondo autovalore determina quindi la rapidità di convergenza all’equilibrio.
+ha autovalori 1 e 0,7. All’autovalore 1 corrisponde la distribuzione stazionaria $(2/3, 1/3)$. Se il bit vale inizialmente 0, dopo $n$ passi lo scarto dalla distribuzione stazionaria è il vettore $(1/3, -1/3)$ moltiplicato per $0{,}7^n$. Lo scarto iniziale è infatti un autovettore relativo al secondo autovalore e a ogni passo viene moltiplicato per 0,7.
 
 La trasposta di ogni matrice stocastica lascia invariato il vettore con tutte le componenti uguali a uno. Poiché la trasposizione conserva il polinomio caratteristico, anche la matrice di partenza ha autovalore 1. La condizione sulle somme delle colonne non garantisce né la simmetria né l’esistenza di una base di autovettori.
 
@@ -193,7 +197,7 @@ $$\mathbf{v}_1 = \frac{1}{\sqrt{3}}\pmatrix{1 + i \\ -1}, \quad \mathbf{v}_2 = \
 
 Nel prodotto scalare tra i due vettori il numeratore vale $(1-i)(1+i) + (-1) \cdot 2 = 2 - 2 = 0$, in accordo con l’ortogonalità prevista dal teorema spettrale.
 
-Il prodotto di ogni colonna per la sua trasposta coniugata fornisce i due proiettori spettrali
+Moltiplicando ciascuna colonna per la propria trasposta coniugata si ricavano i due proiettori spettrali
 
 $$\ket{v_1}\bra{v_1} = \frac{1}{3}\pmatrix{2 & -(1+i) \\ -(1-i) & 1}, \quad \ket{v_2}\bra{v_2} = \frac{1}{3}\pmatrix{1 & 1+i \\ 1-i & 2}.$$
 
@@ -239,7 +243,7 @@ $$A(B\ket{v}) = B(A\ket{v}) = \lambda(B\ket{v}),$$
 
 quindi anche $B\ket{v}$ appartiene allo stesso autospazio. La restrizione di $B$ a $E_\lambda$ è hermitiana, per cui il teorema spettrale fornisce in $E_\lambda$ una base ortonormale di autovettori di $B$. Questi sono anche autovettori di $A$ in quanto vettori non nulli di $E_\lambda$.
 
-Riunendo le basi così ottenute al variare dell’autovalore di $A$ si ottiene un sistema ortonormale, poiché autospazi distinti sono ortogonali. Il sistema comprende esattamente $n$ vettori perché, per il teorema spettrale applicato ad $A$, la somma diretta degli autospazi coincide con l’intero spazio.
+Al variare dell’autovalore di $A$ si ottengono basi che si possono riunire in un unico sistema ortonormale, perché autospazi distinti sono ortogonali. Per verificare che i vettori siano in tutto $n$ basta applicare il teorema spettrale ad $A$, i cui autospazi hanno per somma diretta l’intero spazio.
 
 Per applicare il risultato a una matrice unitaria $U$ si introducono le due matrici
 

@@ -8,7 +8,7 @@ Il tempo di dimezzamento del torio 232 è di circa quattordici miliardi di anni,
 
 Per spiegare questa dipendenza occorreva capire come potesse uscire dal nucleo una particella di energia inferiore al massimo della barriera di potenziale. Nel 1928 George Gamow e, indipendentemente, Ronald Gurney ed Edward Condon mostrarono che l’equazione di Schrödinger ammette un’onda uscente anche in queste condizioni.
 
-La possibilità di trasmettere una corrente di probabilità dipende dall’estensione della regione classicamente proibita. Si confrontino un gradino di potenziale che si estende indefinitamente verso destra e una barriera della stessa altezza oltre la quale il potenziale torna al valore iniziale.
+Per stabilire se oltre l’ostacolo possa fluire una corrente di probabilità, occorre precisare fin dove si estenda la regione classicamente proibita. Si confronteranno perciò un gradino di potenziale che si estende indefinitamente verso destra e una barriera della stessa altezza oltre la quale il potenziale torna al valore iniziale.
 
 ## Riflessione e trasmissione al gradino di potenziale {#gradino}
 
@@ -20,7 +20,7 @@ A sinistra si sovrappongono l’onda incidente, alla quale si assegna ampiezza u
 
 $$\varphi(x) = e^{ik_1x} + r\,e^{-ik_1x} \text{ per } x < 0, \quad \varphi(x) = t\,e^{ik_2x} \text{ per } x > 0.$$
 
-Si integri l’equazione di Schrödinger su un intervallo centrato in $x = 0$. Poiché $V$ è limitato, al restringersi dell’intervallo l’integrale del prodotto della funzione d’onda per la differenza fra potenziale ed energia tende a zero. La derivata prima di $\varphi$ ha quindi lo stesso limite da entrambi i lati. Anche $\varphi$ è continua, poiché un suo salto introdurrebbe nella derivata seconda una singolarità assente negli altri termini dell’equazione.
+Si integri l’equazione di Schrödinger su un intervallo centrato in $x = 0$. L’integrale della derivata seconda è la differenza fra i valori della derivata prima agli estremi. Poiché $V$ è limitato, l’integrale del prodotto della funzione d’onda per la differenza fra potenziale ed energia tende a zero al restringersi dell’intervallo. La derivata prima di $\varphi$ ha dunque lo stesso limite da entrambi i lati. Anche $\varphi$ è continua, poiché un suo salto introdurrebbe nella derivata seconda una singolarità assente negli altri termini dell’equazione.
 
 Le condizioni di raccordo $1 + r = t$ e $k_1(1 - r) = k_2t$ coincidono con quelle ricavate nel primo problema della lezione M.2 per la giunzione fra due corde tese. Risolvendo il sistema si ottiene
 
@@ -30,7 +30,7 @@ Dalla formula per la corrente della lezione M.4 si ricavano la corrente incident
 
 $$R = \left(\frac{k_1 - k_2}{k_1 + k_2}\right)^2, \quad T = \frac{4k_1k_2}{(k_1 + k_2)^2}, \quad R + T = 1.$$
 
-Per ottenere la trasmissione si moltiplica il quadrato del modulo di $t$, pari al rapporto fra le densità trasmessa e incidente, per il rapporto delle velocità. Sul gradino in salita la particella rallenta, per cui la densità trasmessa può superare quella incidente anche in presenza di riflessione.
+Il quadrato del modulo di $t$ dà il rapporto fra la densità trasmessa e quella incidente. Per passare al rapporto fra le correnti occorre moltiplicarlo per il rapporto delle velocità, poiché ciascuna onda piana trasporta una corrente pari al prodotto della densità per la velocità. Sul gradino in salita la particella rallenta e la densità trasmessa può così superare quella incidente anche se una parte del flusso viene riflessa.
 
 Quando l’energia è doppia dell’altezza del gradino, la frazione riflessa è circa il 2,9%. Per un gradino in discesa che moltiplica per nove l’energia cinetica, si ha $k_2 = 3k_1$ e un quarto del flusso incidente torna verso sinistra. Un’applicazione della (4), studiata da Lothar Nordheim nel 1928, riguarda la riflessione alla superficie di un metallo per elettroni di energia sufficiente a uscirne.
 
@@ -58,7 +58,9 @@ La linea tratteggiata indica l’energia dell’elettrone, fissata a un elettron
 
 ## Matrice di trasferimento ed effetto tunnel nella barriera rettangolare {#barriera}
 
-Si ponga ora $V = V_0$ fra $0$ e $b$ e si assuma nullo il potenziale altrove. Per energie inferiori alla barriera, la distanza finita fra le due interfacce consente di conservare entrambe le soluzioni esponenziali, crescente e decrescente. La loro combinazione con coefficienti complessi può trasportare una corrente.
+Si ponga ora $V = V_0$ fra $0$ e $b$ e si assuma nullo il potenziale altrove. Per energie inferiori all’altezza della barriera, anche la soluzione esponenziale crescente resta finita in tutto l’intervallo. Occorrono in generale entrambe le soluzioni per raccordare l’onda alle due facce della barriera.
+
+Per ciascun esponenziale preso separatamente la corrente è nulla. Per calcolarla nella sovrapposizione si moltiplichi la funzione d’onda coniugata per la derivata della funzione d’onda, come in M.4. I termini misti possono dare un contributo immaginario anche se i due esponenziali sono reali. A parità dei moduli dei coefficienti, la corrente dipende dunque dalla loro fase relativa.
 
 Poiché l’equazione è del secondo ordine, i valori di $\varphi$ e di $\varphi'$ all’ingresso determinano entrambi i valori all’uscita. Per uno spessore $b$ e un’energia $E < V_0$, esprimendo la soluzione mediante il coseno e il seno iperbolici si ricava
 
@@ -68,7 +70,7 @@ La **matrice di trasferimento** della (7) collega i dati ai due estremi della ba
 
 Sia k il numero d’onda comune alle due regioni esterne. La funzione e la sua derivata valgono $1 + r$ e $ik(1 - r)$ sulla faccia sinistra, $t$ e $ikt$ sulla faccia destra, dove $t$ indica l’ampiezza trasmessa nel punto $b$.
 
-Applicando l’inversa di $M$ ai dati sulla destra e sommando alla prima equazione la seconda divisa per $ik$ si elimina $r$. Poiché le velocità esterne coincidono, il quadrato del modulo di $t$ dà direttamente la trasmissione,
+Si applichi l’inversa di $M$ ai dati sulla faccia destra e si divida la seconda equazione per $ik$. Sommando le due equazioni si elimina $r$ e si determina il coefficiente dell’onda trasmessa. Poiché nelle due regioni esterne le velocità coincidono, il quadrato del modulo di $t$ dà direttamente il coefficiente di trasmissione,
 
 $$T = \left[1 + \frac{V_0^2\,\sinh^2\kappa b}{4E(V_0 - E)}\right]^{-1}.$$
 
@@ -86,7 +88,7 @@ $$T \approx \frac{16E(V_0 - E)}{V_0^2}\,e^{-2\kappa b}.$$
 Per un elettrone di 0,5 elettronvolt e una barriera alta un elettronvolt, le due colonne coincidono entro le cifre riportate a partire da uno spessore di un nanometro. Il valore assoluto dell’esponente cresce con la radice quadrata della massa, per cui un protone di uguale energia attraversa quello stesso nanometro con probabilità dell’ordine di $10^{-134}$. Nel decadimento α le distanze si riducono a poche decine di femtometri e le energie salgono ai megaelettronvolt.
 
 ```figura nome=urto
-Il pacchetto di energia media prossima a 0,5 elettronvolt incontra una barriera alta un elettronvolt e spessa 0,25 nanometri, indicata in ambra. Dopo 40 femtosecondi le aree sotto i due profili ormai separati danno le probabilità di riflessione e di trasmissione.
+La barriera in ambra è alta un elettronvolt e spessa 0,25 nanometri, come nella prima riga della tabella. Il pacchetto incidente ha energia media prossima a 0,5 elettronvolt e comprende componenti di energia diversa. Dopo 40 femtosecondi le aree sotto i due profili ormai separati danno le probabilità di riflessione e di trasmissione dell’intero pacchetto.
 ```
 
 Al di sopra della barriera, la trasmissione è completa ogni volta che lo spessore contiene un numero intero di mezze lunghezze d’onda interne e le onde riflesse dalle due interfacce si annullano per interferenza. Per la barriera alta un elettronvolt e spessa un nanometro la prima risonanza si ha a circa 1,38 elettronvolt.
@@ -111,7 +113,7 @@ La **matrice di diffusione** trasforma le ampiezze delle onde incidenti da sinis
 
 $$S = \pmatrix{r & t \\ t & r}, \quad |r|^2 + |t|^2 = 1, \quad r^*t + t^*r = 0.$$
 
-Le due condizioni esprimono la conservazione del flusso per qualunque coppia di onde incidenti, ossia l’unitarietà della matrice. Se le ampiezze $t$ e $r$ sono entrambe non nulle, la seconda condizione impone uno sfasamento di un quarto di giro fra l’onda trasmessa e quella riflessa. A meno di una fase comune, la matrice si può quindi scrivere nella forma
+Le due condizioni esprimono la conservazione del flusso per qualunque coppia di onde incidenti, ossia l’unitarietà della matrice. La seconda impone che il prodotto di $t$ per il complesso coniugato di $r$ abbia parte reale nulla. Se entrambe le ampiezze sono diverse da zero, l’onda trasmessa è dunque in anticipo o in ritardo di un quarto di giro sull’onda riflessa. A meno di una fase comune, la matrice si può quindi scrivere nella forma
 
 $$S = \pmatrix{\cos\frac{\theta}{2} & -i\sin\frac{\theta}{2} \\ -i\sin\frac{\theta}{2} & \cos\frac{\theta}{2}}, \quad T = \sin^2\frac{\theta}{2}.$$
 
@@ -132,11 +134,13 @@ rx(pi/3) lato;
 1 3/4
 ```
 
-Si arriva a destra con una trasmissione seguita da una riflessione oppure con una riflessione seguita da una trasmissione. Per due urti indipendenti con probabilità di passaggio $1/4$, la somma delle probabilità dei percorsi darebbe $2 \cdot \frac{1}{4} \cdot \frac{3}{4} = 3/8$. Nel circuito i percorsi hanno la stessa ampiezza complessa, per cui il modulo quadrato della somma è quattro volte quello di ciascuno e la probabilità finale è tre quarti.
+Due percorsi conducono l’elettrone a destra dopo il secondo urto. Nel primo la trasmissione precede la riflessione, nel secondo la segue. Per urti indipendenti, con probabilità di trasmissione $1/4$, si sommerebbero le probabilità dei percorsi ottenendo $2 \cdot \frac{1}{4} \cdot \frac{3}{4} = 3/8$.
+
+Nel circuito i due percorsi contribuiscono con lo stesso prodotto delle ampiezze di riflessione e di trasmissione. La somma dei contributi ha dunque modulo doppio rispetto a ciascun addendo. Elevando al quadrato si ottiene per l’esito 1 una probabilità quattro volte quella del singolo percorso, ossia 3/4.
 
 Dopo $n$ urti coerenti gli angoli si sommano e la probabilità di trovarsi a destra vale $\sin^2(n\theta/2)$. Finché l’angolo complessivo rimane piccolo, la probabilità cresce come $n^2T$, mentre per urti indipendenti cresce come $nT$. Per piccole trasmissioni, il numero di urti necessario per avvicinarsi al primo massimo è proporzionale a $1/\sqrt{T}$. Per la (9) ne deriva il fattore $e^{\kappa b}$ che si ritroverà nel tempo di passaggio fra due buche nella lezione M.7.
 
-Nell’esperimento si confronti la trasmissione a 0,190 elettronvolt per una barriera spessa 0,5 nanometri e per due barriere uguali separate da un nanometro. Osservata la distribuzione della densità nel grafico superiore, si vari l’energia di 0,005 elettronvolt nei due versi per valutare la larghezza della risonanza nel grafico inferiore.
+Nell’esperimento si fissi l’energia a 0,190 elettronvolt e si confronti la trasmissione attraverso una barriera spessa 0,5 nanometri con quella attraverso due barriere uguali separate da un nanometro. Si osservi nel grafico superiore come cambia la densità fra le due barriere. Per stimare dal grafico inferiore la larghezza della risonanza si aumenti e poi si riduca l’energia di 0,005 elettronvolt rispetto al valore iniziale.
 
 ```esperimento nome=barriera
 ```
@@ -147,7 +151,7 @@ Per calcolare la trasmissione a un’energia assegnata attraverso $N$ tratti di 
 
 Nella ricottura simulata si associa a ciascuna configurazione di $n$ bit un’energia pari al valore della funzione da minimizzare. Se una modifica proposta aumenta l’energia di $V_0$, la regola di Metropolis la accetta con probabilità $e^{-V_0/k\Theta}$, dove $\Theta$ è una temperatura fittizia che diminuisce nel corso del calcolo. Accettare aumenti di energia consente al sistema di uscire da un minimo locale.
 
-Nel 1998 Tadashi Kadowaki e Hidetoshi Nishimori studiarono un procedimento di **ricottura quantistica** in cui un campo trasverso induce transizioni fra configurazioni. Nel modello unidimensionale della (9) anche barriere di uguale altezza danno probabilità di passaggio molto diverse se differiscono per spessore.
+Nel 1998 Tadashi Kadowaki e Hidetoshi Nishimori studiarono un procedimento di **ricottura quantistica** in cui un campo trasverso induce transizioni fra configurazioni. Per il passaggio fra due minimi si può esaminare, nel caso unidimensionale, l’effetto dello spessore della barriera. Secondo la (9), a parità di altezza la probabilità di attraversamento per effetto tunnel diminuisce esponenzialmente al crescere dello spessore.
 
 Il costo della ricottura quantistica dipende anche dalla dinamica collettiva dei bit. Nel 2016 Sergei Isakov e collaboratori esaminarono il passaggio fra i due stati fondamentali di un ferromagnete di Ising. Nel loro modello, il tempo caratteristico del passaggio incoerente per effetto tunnel e quello di una simulazione Monte Carlo su un calcolatore classico avevano la stessa dipendenza asintotica dalle dimensioni del sistema.
 
@@ -184,7 +188,7 @@ Nel modello adottato la regione classicamente proibita si estende dalla distanza
 
 $$\int_{x_1}^{x_2}\sqrt{\frac{x_2}{x} - 1}\;dx = x_2\left(u_1 - \sin u_1\cos u_1\right), \quad \cos^2 u_1 = \frac{x_1}{x_2},$$
 
-dove la sostituzione $x = x_2\cos^2 u$ trasforma la radice in $\tan u$. La derivata della posizione rispetto alla nuova variabile è negativa. Invertendo gli estremi si integra da zero all’angolo corrispondente alla superficie di contatto, con elemento di integrazione positivo $2x_2\sin u\cos u\,du$. Il valore assoluto dell’esponente della (10) è quindi
+dove la sostituzione $x = x_2\cos^2 u$ trasforma la radice in $\tan u$. Al crescere della distanza fra i frammenti l’angolo decresce fino a zero. Invertendo gli estremi si integra quindi da zero all’angolo di contatto con elemento di integrazione positivo $2x_2\sin u\cos u\,du$. Il prodotto per la tangente riduce l’integrando a una costante moltiplicata per il quadrato del seno. Il valore assoluto dell’esponente della (10) è quindi
 
 $$2G = \frac{2x_2\sqrt{2mE}}{\hbar}\left(u_1 - \sin u_1\cos u_1\right).$$
 

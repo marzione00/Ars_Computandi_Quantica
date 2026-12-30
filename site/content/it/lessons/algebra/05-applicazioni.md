@@ -4,7 +4,7 @@ obiettivo: Costruire la matrice di un operatore in basi diverse e stabilire medi
 simbolo: circuito
 fonti: J. J. Sylvester, Additions to the Articles «On a New Class of Theorems», 1850 | A. Cayley, A Memoir on the Theory of Matrices, 1858 | M. Born, P. Jordan, Zur Quantenmechanik, 1925 | A. Wintner, The Unboundedness of Quantum-Mechanical Matrices, 1947 | H. Wielandt, Über die Unbeschränktheit der Operatoren der Quantenmechanik, 1949 | V. Strassen, Gaussian Elimination is Not Optimal, 1969 | N. J. Higham, Cayley, Sylvester, and Early Matrix Theory, 2008 | M. Shapiro, N. Preguiça, C. Baquero, M. Zawirski, Conflict-free Replicated Data Types, 2011 | Lay, §§1.8, 1.9, 2.1–2.4, 3.1–3.3, 5.4 | Zee, pp. 9–19, 25
 ---
-La traslazione ciclica di una successione, studiata nella lezione A.4, permuta le coordinate nella base canonica e moltiplica ciascuna coordinata per un fattore di fase nella base di Fourier. A una stessa applicazione lineare corrispondono così due matrici di forma diversa. Dalla relazione che le lega si può stabilire quali proprietà della matrice siano indipendenti dalla scelta della base.
+Nella base canonica la traslazione ciclica della lezione A.4 permuta le coordinate di una successione. Nella base di Fourier moltiplica invece ciascuna coordinata per un fattore di fase. Le due matrici, una di permutazione e l’altra diagonale, rappresentano dunque la stessa applicazione lineare. La legge che permette di passare dall’una all’altra servirà a dimostrare che la traccia e il determinante sono indipendenti dalla scelta della base.
 
 Nel 1850 James Joseph Sylvester introdusse il termine *matrice* per indicare una tabella dalla quale si potevano estrarre determinanti. Otto anni più tardi Arthur Cayley ricavò la regola del prodotto di due matrici componendo due sostituzioni lineari e osservò che il risultato dipende in generale dal loro ordine. Nel 1925 Max Born riconobbe il prodotto matriciale nella regola di moltiplicazione introdotta da Werner Heisenberg per le grandezze quantistiche. Nella memoria che Born pubblicò con Pascual Jordan la differenza fra i prodotti della posizione e della quantità di moto, presi nei due ordini, compare nella condizione di quantizzazione.
 
@@ -14,7 +14,7 @@ Un’applicazione $A$ fra due spazi vettoriali sullo stesso campo si dice **line
 
 $$A(a\mathbf{u} + b\mathbf{w}) = a\,A\mathbf{u} + b\,A\mathbf{w}.$$
 
-Una rotazione del piano attorno all’origine, la proiezione ortogonale su un sottospazio e la derivazione di un polinomio soddisfano la (1). Traslando i punti del piano di uno stesso vettore non nullo si sposta invece l’origine, che ogni applicazione lineare deve lasciare fissa. Nella traslazione ciclica della lezione precedente si permutavano le componenti di una successione, operazione che conserva sia le somme sia i prodotti per uno scalare.
+Una rotazione del piano attorno all’origine, la proiezione ortogonale su un sottospazio e la derivazione di un polinomio soddisfano la (1). Fra le operazioni che prendono il nome di traslazione occorre distinguere due casi. Nel piano, aggiungere a ogni punto uno stesso vettore non nullo sposta l’origine, che per la (1) deve rimanere fissa. La traslazione ciclica di una successione si limita a permutarne le componenti e conserva perciò sia le somme sia i prodotti per uno scalare.
 
 Per un operatore lineare di uno spazio in sé, fissata una base $\mathbf{e}_1, \ldots, \mathbf{e}_n$, basta conoscere le immagini $A\mathbf{e}_1, \ldots, A\mathbf{e}_n$ dei vettori della base. Per la (1), infatti, ogni combinazione lineare viene trasformata nella combinazione delle immagini con gli stessi coefficienti. Lo sviluppo di queste immagini nella base scelta determina i $n^2$ elementi della matrice dell’operatore secondo la formula
 
@@ -34,7 +34,7 @@ Applicando a un vettore prima l’operatore $A$ e poi l’operatore $B$ si ottie
 
 $$(BA)_{jk} = \sum_{l=1}^{n} B_{jl}\,A_{lk}.$$
 
-La (4) esprime la regola del prodotto riga per colonna. Poiché l’operatore applicato per primo è il fattore più a destra, nel passare dal disegno di un circuito quantistico al prodotto delle matrici occorre invertire l’ordine in cui si leggono le porte da sinistra a destra.
+La (4) esprime la regola del prodotto riga per colonna. In un circuito quantistico la prima porta si trova a sinistra nel disegno. La matrice che la rappresenta va invece scritta a destra nel prodotto, perché è da quel lato che comincia l’applicazione dei fattori al vettore di stato.
 
 L’associatività del prodotto discende da quella della composizione, poiché raggruppare in due modi diversi tre applicazioni successive lascia invariato il loro ordine. Scambiare due fattori può invece modificare il risultato. Una dilatazione orizzontale seguita da una rotazione di 90° allunga i segmenti inizialmente orizzontali, mentre la stessa dilatazione eseguita dopo la rotazione allunga quelli inizialmente verticali.
 
@@ -54,11 +54,13 @@ Sostituendo nella (5) le componenti di due vettori si ottiene l’area orientata
 Le frecce indicano nell’ordine la prima e la seconda colonna della matrice. Nelle prime due immagini i determinanti valgono 1,5 e −1,36. Nella terza le colonne sono parallele e il parallelogramma si riduce a un segmento.
 ```
 
-Nel piano il determinante è nullo quando le colonne sono linearmente dipendenti. In questo caso una combinazione delle colonne con coefficienti non tutti nulli dà il vettore nullo, per cui due vettori distinti hanno la stessa immagine. In dimensione finita una matrice quadrata è invertibile se e solo se il suo determinante è diverso da zero. La condizione $\det(A - \lambda I) = 0$, che si userà nella lezione A.7, equivale perciò a richiedere che $A - \lambda I$ annulli almeno un vettore non nullo.
+Se le colonne sono linearmente dipendenti, il parallelogramma ha area nulla. Esiste allora una combinazione lineare delle colonne che dà il vettore nullo con coefficienti non tutti nulli. Presi nell’ordine, questi coefficienti formano un vettore diverso da zero che la matrice manda nell’origine. La trasformazione assegna dunque la stessa immagine a quel vettore e al vettore nullo.
+
+In dimensione finita una matrice quadrata è invertibile se e solo se il suo determinante è diverso da zero. La condizione $\det(A - \lambda I) = 0$, che si userà nella lezione A.7, equivale perciò a richiedere che $A - \lambda I$ annulli almeno un vettore non nullo.
 
 ## Traccia e determinante nel cambiamento di base {#base}
 
-Sia $B$ la matrice che ha per colonne le coordinate dei nuovi vettori di base nella base originaria. Per applicare l’operatore a un vettore espresso nella nuova base occorre prima moltiplicarne le coordinate per $B$, poi applicare la matrice originaria dell’operatore e infine riportare il risultato nella nuova base. Nell’ordine di scrittura della (4) la matrice cercata è dunque
+Sia $B$ la matrice le cui colonne esprimono i vettori della nuova base nelle coordinate originarie. Moltiplicando per $B$ la colonna delle nuove coordinate di un vettore si ottengono le sue coordinate nella base in cui è nota la matrice dell’operatore. Dopo aver applicato questa matrice occorre esprimere il risultato nella nuova base mediante la trasformazione inversa. Scrivendo i tre fattori nell’ordine prescritto dalla (4) si ottiene
 
 $$A' = B^{-1}AB.$$
 
@@ -102,7 +104,7 @@ A meno del fattore $2i$, le relazioni (12) hanno la stessa forma delle parentesi
 
 Nel piano delle ampiezze reali, le porte Z e H agiscono come riflessioni. L’asse della prima coincide con la direzione di $\ket{0}$, quello della seconda è inclinato di 22,5° rispetto al primo. Come si dimostra nel primo problema, la composizione ruota il vettore di un angolo doppio di quello fra gli assi, nel verso che va dal primo al secondo. A partire da $\ket{0}$, applicando prima Z e poi H si ottiene $\ket{+}$, mentre nell’ordine inverso si ottiene $\ket{-}$.
 
-Nel programma i due qubit partono dallo stato zero e subiscono le due riflessioni in ordine inverso l’uno rispetto all’altro. Le porte H finali trasformano gli stati più e meno negli stati zero e uno, per cui nell’ordine dei registri a e b l’unica stringa con probabilità non nulla è 01.
+Nel programma si applicano Z e poi H al primo qubit e si inverte l’ordine delle due porte sul secondo. Poiché entrambi partono dallo stato zero si ottengono, rispettivamente, gli stati più e meno. Le porte H finali permettono di distinguerli con certezza nella base di calcolo. Nell’ordine dei registri `a` e `b` si legge quindi 01.
 
 ```figura nome=specchi
 Il vettore iniziale forma un angolo di 50° con l’orizzontale. A sinistra la prima riflessione avviene rispetto all’asse orizzontale e la rotazione complessiva porta il vettore a 95°. A destra si comincia dall’asse inclinato di 22,5° e si arriva a 5°.
@@ -140,7 +142,9 @@ $$[D, M]\,q = \frac{d}{dx}(xq) - x\,\frac{dq}{dx} = q,$$
 
 per cui il commutatore coincide con l’identità. Se i due operatori fossero rappresentati da matrici di ordine $n$, la traccia del commutatore sarebbe nulla per la (7), mentre quella dell’identità sarebbe $n$. In effetti lo spazio dei polinomi ha dimensione infinita, poiché le successive moltiplicazioni della costante 1 per $x$ generano le potenze della variabile, che sono linearmente indipendenti.
 
-Per osservare l’effetto di un troncamento, si conservino i soli polinomi di grado inferiore a $n$ e si modifichi l’operatore di moltiplicazione ponendo uguale a zero $x \cdot x^{n-1}$. Sui monomi di grado inferiore al massimo il commutatore agisce ancora come l’identità. Sull’ultimo monomio, invece, la moltiplicazione seguita dalla derivazione dà zero, mentre nell’ordine inverso si recupera il monomio moltiplicato per il suo grado. L’ultimo elemento diagonale del commutatore vale quindi $-(n - 1)$ e compensa esattamente la somma dei precedenti. Al crescere di $n$ lo scarto si sposta verso i gradi più alti, come accade per i livelli dell’oscillatore nella lezione O.6.
+Si restringa ora lo spazio ai polinomi di grado inferiore a $n$. Perché la moltiplicazione per la variabile dia ancora un elemento dello spazio, si pone convenzionalmente $x \cdot x^{n-1}$ uguale a zero. Sui monomi di grado inferiore al massimo il commutatore continua ad agire come l’identità.
+
+Sull’ultimo monomio, invece, la moltiplicazione seguita dalla derivazione dà zero, mentre derivando prima di moltiplicare si ottiene il monomio stesso moltiplicato per il suo grado. L’ultimo elemento diagonale del commutatore vale quindi $-(n - 1)$ e compensa esattamente la somma dei precedenti. Al crescere di $n$ lo scarto si sposta verso i gradi più alti, come accade per i livelli dell’oscillatore nella lezione O.6.
 
 Un operatore si dice **limitato** se la norma dell’immagine di ogni vettore è al più un multiplo fisso della norma del vettore. Aurel Wintner nel 1947 e Helmut Wielandt nel 1949 dimostrarono che neppure in dimensione infinita due operatori limitati definiti su tutto lo spazio possono soddisfare $[A, B] = cI$ con $c$ diverso da zero.
 
@@ -197,7 +201,7 @@ $$a = \frac{\text{Tr}\,A}{2}, \quad b = \frac{\text{Tr}(XA)}{2}, \quad c = \frac
 
 Le formule ottenute esprimono le coordinate mediante proiezioni sulla base ortogonale relativa al prodotto scalare $\text{Tr}(A^\dagger B)$. Per la porta H si trovano, nell’ordine, $0$, $1/\sqrt{2}$, $0$ e $1/\sqrt{2}$, ossia $H = (X + Z)/\sqrt{2}$.
 
-Perché $A$ commuti con $Z$ occorre annullare il loro commutatore. Poiché i termini in $I$ e in $Z$ si annullano separatamente, per la (12) si ha
+Per stabilire se $A$ commuti con $Z$ si osservi che i termini dello sviluppo proporzionali a $I$ e a $Z$ danno entrambi un contributo nullo al commutatore. La condizione di commutazione si riduce quindi, per la (12), a
 
 $$[Z, A] = b\,[Z, X] + c\,[Z, Y] = 2ib\,Y - 2ic\,X = 0,$$
 
@@ -223,7 +227,7 @@ Poiché il commutatore della potenza con il secondo operatore è $A^nB - BA^n$, 
 
 $$n|c|\,\Vert A^{n-1}\Vert \leq 2\,\Vert A^n\Vert\,\Vert B\Vert \leq 2\,\Vert A^{n-1}\Vert\,\Vert A\Vert\,\Vert B\Vert.$$
 
-Se $\Vert A^{n-1}\Vert$ è diversa da zero per ogni esponente, si può dividere per questa quantità e si trova $n|c| \leq 2\,\Vert A\Vert\,\Vert B\Vert$. Il membro di sinistra cresce senza limite con $n$, mentre quello di destra è una costante finita.
+Se $\Vert A^{n-1}\Vert$ è diversa da zero per ogni esponente, dividendo entrambi i membri per questa quantità si ottiene $n|c| \leq 2\,\Vert A\Vert\,\Vert B\Vert$. La disuguaglianza dovrebbe valere per ogni intero positivo, ma al crescere di $n$ il primo membro supera qualunque limite, mentre il secondo è una costante finita.
 
 Resta da escludere che $A^{n-1}$ sia l’operatore nullo per qualche $n$. Sia $k$ il più piccolo intero positivo per cui $A^k = 0$. L’identità dimostrata per induzione dà $kc\,A^{k-1} = [A^k, B] = 0$, da cui $A^{k-1} = 0$, contro la minimalità di $k$. Anche il caso $k = 1$ è escluso, poiché $A = 0$ avrebbe commutatore nullo con ogni operatore.
 

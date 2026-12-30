@@ -16,7 +16,7 @@ Siano $A$ una sorgente posta nell’aria a un’altezza $d_1$ sopra la superfici
 
 $$T(x) = \frac{n_1}{c}\sqrt{d_1^2 + x^2} + \frac{n_2}{c}\sqrt{d_2^2 + (D - x)^2}.$$
 
-Per determinare il minimo si annulla la derivata del tempo rispetto alla posizione del punto di attraversamento. Nel primo termine compare il rapporto $x/\sqrt{d_1^2 + x^2}$, pari al seno dell’angolo di incidenza $\theta_1$ misurato rispetto alla normale alla superficie. Nel secondo compare con segno opposto il seno dell’angolo di rifrazione. Si ottiene così la legge di Snell,
+Nel derivare la (1) rispetto all’ascissa del punto di attraversamento, dal primo radicale si ottiene il rapporto $x/\sqrt{d_1^2 + x^2}$, pari al seno dell’angolo di incidenza $\theta_1$ misurato rispetto alla normale alla superficie. Poiché all’aumentare dell’ascissa il tratto nell’acqua si accorcia, la derivata del secondo radicale è il seno dell’angolo di rifrazione cambiato di segno. Annullando la derivata del tempo si ottiene la legge di Snell,
 
 $$n_1\sin\theta_1 = n_2\sin\theta_2.$$
 
@@ -32,7 +32,7 @@ Nelle ipotesi della (1), il prodotto del tempo di percorrenza per la velocità d
 
 Nella costruzione di Christiaan Huygens si segue la propagazione dei fronti d’onda, ai quali i raggi sono perpendicolari nei mezzi isotropi. Per un’onda piana monocromatica incidente su una superficie piana immobile, la fase dell’onda trasmessa deve raccordarsi con quella dell’onda incidente in ogni punto della superficie e in ogni istante.
 
-Le due onde hanno quindi la stessa frequenza. La distanza fra i fronti successivi cambia con la velocità di propagazione, mentre la distanza fra le loro intersezioni con la superficie è comune alle due onde. Proiettando i vettori d’onda lungo la superficie nel piano d’incidenza si trova
+Il raccordo della fase in ogni istante impone alle due onde la stessa frequenza. Perciò nell’acqua, dove la luce si propaga più lentamente, la distanza fra due fronti successivi è minore. Lungo la superficie, invece, le tracce dei fronti incidenti e trasmessi devono coincidere. Le proiezioni dei due vettori d’onda lungo la superficie nel piano d’incidenza soddisfano dunque la relazione
 
 $$k_1\sin\theta_1 = k_2\sin\theta_2.$$
 
@@ -50,7 +50,7 @@ $$A = \sum_{j} e^{i\omega T_j}.$$
 
 Se si dispongono in successione i vettori unitari che rappresentano gli addendi nel piano complesso, la risultante congiunge l’origine del primo con l’estremo dell’ultimo. Dove il tempo $T$ varia rapidamente con il punto di attraversamento, le direzioni dei vettori coprono un giro completo in un breve intervallo e i contributi tendono a compensarsi.
 
-In prossimità del minimo della (1) la variazione del tempo è quadratica nello spostamento e i contributi dei percorsi vicini si sommano quasi in fase. Per stimare l’estensione di questa regione si confronta il ritardo rispetto al minimo con metà del periodo dell’onda.
+In prossimità del minimo della (1), invece, la derivata prima si annulla e il ritardo cresce al secondo ordine nello spostamento del punto di attraversamento. I contributi dei percorsi più vicini al raggio rifratto si sommano perciò quasi in fase. Per delimitare questa regione si cercano i due punti nei quali il ritardo rispetto al minimo raggiunge metà del periodo dell’onda.
 
 ```figura nome=cammini
 Ai 121 punti di attraversamento equidistanti corrispondono altrettanti vettori unitari. Il tratto in ambra comprende quelli che differiscono in fase dal contributo di tempo minimo per meno di mezzo giro. Per rendere visibili le variazioni di fase si è scelta una lunghezza d’onda molto maggiore di quella della luce visibile.
@@ -74,13 +74,13 @@ rispetto alle variazioni del percorso. Nel caso di due regioni uniformi l’inte
 
 La (6) esprime in notazione moderna il principio di Maupertuis per una particella in un potenziale indipendente dal tempo. Nel 1744 anche Leonhard Euler studiò il problema delle traiettorie mediante il calcolo delle variazioni. La corrispondenza con l’ottica si estende al caso in cui l’indice $n$ vari con continuità. A energia fissata, nelle regioni accessibili a una particella soggetta al potenziale $V$, la traiettoria coincide con un raggio in un mezzo di indice proporzionale a $\sqrt{E - V}$. Questa proprietà permette, per esempio, di studiare l’azione delle lenti elettrostatiche sui fasci di elettroni.
 
-L’analogia riguarda la geometria dei percorsi. A un aumento della quantità di moto corrisponde un aumento della velocità della particella, mentre a un aumento dell’indice di rifrazione corrisponde una diminuzione della velocità della luce. Come si è visto nella seconda lezione di Origini, la misura della velocità della luce nell’acqua eseguita da Léon Foucault nel 1850 permise di distinguere le previsioni della teoria ondulatoria da quelle della teoria corpuscolare di Newton.
+La corrispondenza fra i percorsi permette di interpretare la deviazione verso la normale descritta all’inizio della lezione. A parità di massa, la velocità della particella cresce in proporzione al modulo della quantità di moto. La luce, invece, si propaga più lentamente nel mezzo di indice più alto. Come si è visto in O.2, la misura della velocità della luce nell’acqua eseguita da Léon Foucault nel 1850 permise di distinguere le previsioni della teoria ondulatoria da quelle della teoria corpuscolare di Newton.
 
 ## Funzione caratteristica di Hamilton ed equazione dell’iconale {#hamilton}
 
 Per una famiglia di traiettorie che partono dallo stesso punto con energia assegnata, la **funzione caratteristica** $W(\mathbf{r})$ di Hamilton associa al punto di arrivo il valore dell’integrale (6) lungo la traiettoria. Dove più traiettorie raggiungono lo stesso punto, si considera separatamente ciascun ramo regolare della funzione.
 
-Se si sposta di poco il punto di arrivo, la variazione al primo ordine di $W$ è data dal prodotto scalare fra la quantità di moto finale e lo spostamento. Per il principio di Maupertuis, infatti, la variazione a estremi fissi è nulla al primo ordine e rimane il solo contributo dell’estremità mobile. Il gradiente di $W$ coincide dunque con la quantità di moto ed è normale alle superfici di livello. Sostituendolo nell’espressione dell’energia si ottiene
+Spostando di poco il punto di arrivo si modifica anche la traiettoria che lo congiunge alla sorgente. Per il principio di Maupertuis, tuttavia, la deformazione del percorso a estremi fissi dà un contributo nullo al primo ordine. Rimane così, per la variazione di $W$, il solo contributo dell’estremità mobile, pari al prodotto scalare fra la quantità di moto finale e lo spostamento. Il gradiente di $W$ coincide dunque con la quantità di moto ed è normale alle superfici di livello. Sostituendolo nell’espressione dell’energia si ottiene
 
 $$\frac{|\nabla W|^2}{2m} + V(\mathbf{r}) = E.$$
 
@@ -106,13 +106,15 @@ Se si assume come fase spaziale il rapporto fra $W$ e una costante con le dimens
 
 $$p = \hbar k, \quad E = \hbar\omega.$$
 
-Per un’onda di materia monocromatica la velocità di fase vale $\omega/k = E/p$. Fissata l’energia a un valore positivo, la velocità di fase diminuisce all’aumentare della quantità di moto $p$. Per calcolare la velocità di gruppo occorre invece considerare un intervallo di energie a potenziale fissato. Dalla (9) e dalla relazione non relativistica fra energia e quantità di moto si ricava
+Per un’onda di materia monocromatica la velocità di fase vale $\omega/k = E/p$. Nel confronto fra due regioni a potenziale diverso si tiene fissa l’energia e, se questa è positiva, la velocità di fase diminuisce al crescere della quantità di moto $p$. Nel calcolo della velocità di gruppo si confrontano invece, nella stessa regione e quindi a potenziale fissato, onde piane di energia leggermente diversa. Dalla (9) e dalla relazione non relativistica fra energia e quantità di moto si ricava
 
 $$v_g = \frac{d\omega}{dk} = \frac{dE}{dp} = \frac{p}{m},$$
 
 che coincide con la velocità della particella. Si spiega così come, entrando in una regione di energia potenziale più bassa, una particella possa accelerare mentre le superfici di fase costante dell’onda associata avanzano più lentamente.
 
-Nella seconda memoria sulla meccanica ondulatoria Schrödinger usò l’analogia di Hamilton per imporre un vincolo all’equazione d’onda. Nel limite delle piccole lunghezze d’onda la fase doveva riprodurre le traiettorie della meccanica classica. Dall’esame dei quaderni di Schrödinger, Christian Joas e Christoph Lehner hanno concluso che egli comprese appieno questa funzione dell’analogia mentre preparava la seconda memoria, dopo aver già ottenuto la sua equazione. Il solo accordo con la (7) nel limite classico lascia aperta la scelta fra più equazioni d’onda. Un controllo indipendente venne dal confronto dei livelli di energia calcolati con gli spettri atomici.
+Nella seconda memoria sulla meccanica ondulatoria Schrödinger richiese, in virtù dell’analogia di Hamilton, che nel limite delle piccole lunghezze d’onda la fase delle soluzioni della sua equazione riproducesse le traiettorie classiche. Dall’esame dei quaderni di Schrödinger, Christian Joas e Christoph Lehner hanno concluso che egli comprese appieno questa funzione dell’analogia mentre preparava la seconda memoria, dopo aver già ottenuto l’equazione.
+
+Poiché più equazioni d’onda sono compatibili con la (7) nel limite classico, il confronto dei livelli di energia calcolati con gli spettri atomici offrì un controllo indipendente della teoria.
 
 Per valutare l’applicabilità dell’approssimazione si confronta la lunghezza d’onda locale con la distanza su cui varia sensibilmente la quantità di moto. Un elettrone con energia cinetica di 100 elettronvolt ha una lunghezza d’onda di circa 0,12 nanometri. La descrizione mediante traiettorie è adeguata nei campi lentamente variabili di un tubo a raggi catodici. In un cristallo, invece, le distanze interatomiche sono dell’ordine di qualche decimo di nanometro e si osserva la diffrazione degli elettroni. Per una palla da tennis che viaggi a trenta metri al secondo la lunghezza d’onda è circa $4 \cdot 10^{-34}$ metri, trascurabile rispetto alle dimensioni degli ostacoli che si incontrano nel moto ordinario.
 
@@ -120,7 +122,7 @@ Per valutare l’applicabilità dell’approssimazione si confronta la lunghezza
 
 In un grafo con tempi di percorrenza non negativi sugli archi, l’algoritmo di Edsger Dijkstra del 1959 calcola i tempi minimi di arrivo a partire da una sorgente. Inizialmente assegna tempo zero alla sorgente e tempo infinito agli altri nodi. A ogni passo rende definitivo il minore dei tempi provvisori e aggiorna quelli dei nodi adiacenti se il passaggio per il nodo appena scelto li riduce.
 
-Poiché i costi sono non negativi, nessun percorso attraverso i nodi ancora da esaminare può migliorare il tempo appena reso definitivo. Registrando il predecessore a ogni aggiornamento si può ricostruire un cammino minimo a ritroso dalla destinazione. La funzione dei tempi di primo arrivo è l’analogo discreto del tempo ottico e svolge un ruolo simile a quello della funzione caratteristica $W$.
+Si consideri un percorso qualsiasi dalla sorgente al nodo scelto e si individui lungo il percorso il primo nodo ancora provvisorio. Quando si è esaminato il nodo precedente, si è già calcolato il tempo di arrivo attraverso l’arco che li congiunge. Il percorso considerato raggiunge dunque il primo nodo provvisorio in un tempo almeno pari a quello che gli è stato assegnato e quindi non inferiore al minimo selezionato. Poiché il tratto rimanente ha costo non negativo, il minimo è definitivo. Registrando il predecessore a ogni aggiornamento si ricostruisce poi un cammino minimo a ritroso dalla destinazione. La funzione dei tempi di primo arrivo è l’analogo discreto del tempo ottico e svolge un ruolo simile a quello della funzione caratteristica $W$.
 
 ```figura nome=arrivi
 L’altezza di ciascuna colonna indica il tempo minimo per raggiungere la casella di base. Sono ammessi anche passi diagonali. Nella parte destra della griglia la velocità si riduce a un terzo e il percorso di durata minima attraversa la regione lenta con una direzione più vicina alla normale.
@@ -147,7 +149,7 @@ Il confronto fra i tempi si può eseguire sui cammini ottici. Per il raggio rifr
 
 $$cT = \sqrt{1 + 0{,}914^2} + \frac{4}{3}\sqrt{1 + 0{,}586^2} = 2{,}9002 \text{ metri}.$$
 
-Il segmento rettilineo attraversa la superficie a 0,75 metri dalla verticale della sorgente e ha due tratti di uguale lunghezza. In questo caso $cT = \frac{7}{3} \cdot 1{,}25 = 2{,}9167$ metri. Alla differenza di 1,65 centimetri fra i due cammini ottici corrisponde una differenza di tempo di circa 0,055 nanosecondi su 9,7.
+Il segmento rettilineo attraversa la superficie a 0,75 metri dalla verticale della sorgente e ha due tratti di uguale lunghezza, per cui $cT = \frac{7}{3} \cdot 1{,}25 = 2{,}9167$ metri. Il cammino ottico del raggio rifratto è dunque più breve di 1,65 centimetri, con un risparmio di circa 0,055 nanosecondi su un tempo di percorrenza di 9,7 nanosecondi.
 
 Lo spostamento del punto di attraversamento è di circa 16 centimetri e la variazione relativa del tempo è inferiore allo 0,6%. La piccola variazione è coerente con l’annullarsi della derivata prima nel punto di minimo. Per valutare l’interferenza occorre però confrontare il ritardo con il periodo della luce visibile, dell’ordine di due milionesimi di nanosecondo. Nell’intorno dell’intersezione del segmento rettilineo con la superficie, dove la derivata del tempo è diversa da zero, bastano spostamenti molto piccoli perché la fase vari di un giro completo.
 ```
@@ -167,7 +169,7 @@ La quota $y_0$ del vertice è quella per cui si annulla il numeratore. Introduce
 
 $$\frac{ds}{dx} = \frac{\sqrt{2m^2g}}{P}\,\sqrt{s},$$
 
-Sul ramo discendente la distanza verticale è positiva e si possono separare le variabili dividendo per la sua radice quadrata. Integrando e imponendo che tale distanza si annulli all’ascissa $x_0$ del vertice si trova
+dove la radice è positiva a destra del vertice. In questo intervallo si possono separare le variabili dividendo per la radice della distanza verticale. Integrando e imponendo che la distanza si annulli all’ascissa $x_0$ del vertice si trova
 
 $$y = y_0 - \frac{m^2g}{2P^2}\,(x - x_0)^2.$$
 
@@ -189,7 +191,7 @@ Alla differenza di lunghezza corrisponde uno sfasamento $2\pi\delta/\lambda$, ch
 
 $$d = \frac{\sqrt{\lambda L}}{2}.$$
 
-Questo valore è il raggio della *prima zona di Fresnel* nel piano mediano. All’esterno del disco così individuato la fase varia sempre più rapidamente con $d$. Le zone successive, delimitate da ulteriori incrementi di fase di mezzo giro, danno contributi che tendono a compensarsi. Il bordo del disco fornisce dunque una scala trasversale caratteristica, senza imporre un limite netto ai cammini che contribuiscono all’ampiezza.
+Il disco di questo raggio nel piano mediano costituisce la *prima zona di Fresnel*. Al crescere di $d$ la fase varia sempre più rapidamente e ogni ulteriore incremento di mezzo giro delimita una nuova zona anulare. Poiché i contributi di due zone consecutive tendono a compensarsi, il raggio della prima zona dà una stima dell’estensione trasversale della regione che contribuisce maggiormente all’ampiezza.
 
 Per la luce verde di lunghezza d’onda $\lambda = 0{,}5$ micrometri si ottiene $d \approx 0{,}35$ millimetri. Per l’elettrone, con $\lambda = 0{,}123$ nanometri, il raggio scende a $d \approx 5{,}5$ micrometri. Alla palla da tennis corrisponde una lunghezza d’onda di de Broglie $\lambda = h/mv = 3{,}9 \cdot 10^{-34}$ metri, da cui $d \approx 10^{-17}$ metri, circa un centesimo del raggio di un protone.
 

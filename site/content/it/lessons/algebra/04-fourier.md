@@ -8,7 +8,7 @@ Una corda tesa fra due punti fissi, sollevata in un punto intermedio, assume una
 
 Nel 1807, in una memoria sulla propagazione del calore presentata all’Istituto di Francia, Joseph Fourier espresse la distribuzione iniziale della temperatura mediante una serie trigonometrica. Joseph-Louis Lagrange sollevò obiezioni sulla generalità del procedimento, che Fourier espose poi nella *Théorie analytique de la chaleur* del 1822.
 
-Le proiezioni ortogonali della lezione precedente permettono di calcolare i coefficienti delle singole armoniche. Per stabilire in quale senso la loro somma approssimi la funzione assegnata occorre studiare la convergenza della serie.
+Nel caso della corda la difficoltà si può formulare distinguendo il calcolo dei coefficienti dalla convergenza della serie. La proiezione ortogonale studiata nella lezione A.3 determina il contributo di ciascuna armonica. Resta da stabilire in quale senso, sommando un numero crescente di armoniche, si ritrovi il profilo assegnato, anche nel punto in cui cambia bruscamente la pendenza.
 
 ## Ortogonalità dei seni e convergenza delle somme parziali {#base}
 
@@ -22,11 +22,13 @@ $$b_n = \frac{2}{L}\int_0^L f(x)\,\sin\frac{n\pi x}{L}\,dx.$$
 
 La somma parziale così ottenuta è la proiezione di $f$ sul sottospazio generato dai primi $N$ seni. Per il teorema della lezione A.3, fra tutte le combinazioni di questi $N$ elementi essa rende minimo l’integrale del quadrato dello scarto. Al crescere di $N$, l’ortogonalità fra le sinusoidi assicura che i coefficienti già calcolati rimangano invariati.
 
-Nel 1829 Peter Gustav Lejeune Dirichlet stabilì condizioni sufficienti per la convergenza puntuale delle serie trigonometriche. Per applicare il suo risultato alla serie di seni si estende la funzione a sinistra dell’origine per disparità e si ripete periodicamente il profilo così ottenuto. Se si può suddividere un periodo in un numero finito di tratti su ciascuno dei quali la funzione è continua e monotona con limiti finiti agli estremi, la serie converge al valore della funzione nei punti di continuità e alla media dei limiti laterali nei punti di salto. La dimostrazione, che richiede lo studio di un integrale oscillante, è omessa.
+Nel 1829 Peter Gustav Lejeune Dirichlet stabilì condizioni sufficienti per la convergenza puntuale delle serie trigonometriche. Per applicare il suo risultato alla serie di seni si prolunga la funzione a sinistra dell’origine per disparità e si ripete periodicamente il profilo ottenuto.
+
+Si supponga di poter dividere un periodo in un numero finito di tratti sui quali la funzione sia continua e monotona, con limiti finiti agli estremi di ciascun tratto. Nei punti di continuità la serie converge allora al valore della funzione, nei punti di salto alla media dei due limiti laterali. La dimostrazione, che richiede lo studio di un integrale oscillante, è omessa.
 
 Per la funzione costante uguale a 1, il prolungamento dispari presenta un salto di ampiezza 2 a ciascun estremo. La (2) dà $b_n = 4/(n\pi)$ per $n$ dispari e zero per $n$ pari. Per il teorema di Pitagora, sottraendo dal quadrato della norma della funzione i quadrati delle norme delle proiezioni e dividendo per la lunghezza dell’intervallo si ottiene il quadrato medio dell’errore. Con la sola fondamentale vale il 18,9% e con le prime tre armoniche dispari scende al 6,7%.
 
-Mentre il quadrato medio dell’errore tende a zero, il primo massimo si avvicina al punto di salto e la sua altezza tende a superare di circa il 18% il valore della costante. Henry Wilbraham descrisse nel 1848 questo effetto, oggi noto come **fenomeno di Gibbs** dal nome di Josiah Willard Gibbs, che lo discusse nel 1899.
+Al crescere del numero di armoniche il quadrato medio dell’errore tende a zero, ma lo scarto in prossimità del salto può rimanere apprezzabile. Il primo massimo si avvicina al punto di discontinuità e la sua altezza tende a un valore superiore di circa il 18% a quello della costante. Henry Wilbraham descrisse nel 1848 questo effetto, oggi noto come **fenomeno di Gibbs** dal nome di Josiah Willard Gibbs, che lo discusse nel 1899.
 
 ```figura nome=armoniche
 La curva azzurra mostra le somme di una, due, tre e dieci armoniche dispari. Agli estremi tutte le somme valgono zero, mentre all’interno dell’intervallo le oscillazioni più ampie si concentrano sempre più vicino ai bordi.
@@ -38,7 +40,7 @@ Per sviluppare una funzione complessa di periodo $L$ in serie di Fourier si usan
 
 $$e_n(x) = \frac{1}{\sqrt{L}}\,e^{2\pi i n x/L}, \quad n = 0, \pm 1, \pm 2, \ldots,$$
 
-che formano una base ortonormale rispetto al prodotto scalare su un periodo. Il prodotto $e_m^*e_n$ ha integrale nullo per $m \neq n$, poiché la fase compie un numero intero di giri. Per indici uguali l’integrando è costante e ha integrale 1.
+che formano una base ortonormale per il prodotto scalare su un periodo. Per verificarne l’ortogonalità si osservi che, nel prodotto $e_m^*e_n$ con $m \neq n$, la fase compie un numero intero di giri e l’integrale è quindi nullo. Per indici uguali l’integrando è costante e ha integrale 1.
 
 La variazione della fase per unità di lunghezza è il **numero d’onda** $k = 2\pi n/L$. Per un’armonica non costante la lunghezza d’onda è $\lambda = 2\pi/|k|$ e il segno di $k$ indica in quale verso cresce la fase. Le formule di Eulero esprimono il seno e il coseno mediante due esponenziali di numeri d’onda opposti, ai quali in meccanica quantistica corrispondono quantità di moto opposte.
 
@@ -60,9 +62,11 @@ Sia $T$ la traslazione che sposta ogni termine di un posto verso destra e riport
 
 $$(Te_y)_x = \frac{1}{\sqrt{N}}\,e^{2\pi i (x-1)y/N} = e^{-2\pi i y/N}\,e_y(x).$$
 
-La traslazione moltiplica ogni componente dell’onda per lo stesso fattore di fase. Un vettore non nullo che una trasformazione manda in un proprio multiplo si chiama **autovettore** e il fattore moltiplicativo è il relativo **autovalore**. Poiché gli autovalori di $T$ nella (6) sono tutti distinti, ogni autovettore di $T$ è proporzionale a una sola delle onde (4). Infatti, se nello sviluppo comparissero due onde distinte, i loro coefficienti verrebbero moltiplicati per fattori diversi.
+La traslazione moltiplica tutte le componenti di ciascuna onda per lo stesso fattore di fase. Un vettore non nullo che una trasformazione manda in un proprio multiplo si chiama **autovettore** e il fattore moltiplicativo è il relativo **autovalore**.
 
-Se un operatore lineare $A$ agisce allo stesso modo in ogni punto della successione periodica, commuta con la traslazione, ossia $AT = TA$. Traslando $Ae_y$ mediante $T$ si introduce perciò lo stesso fattore di fase che per l’onda iniziale. Ne segue che l’immagine è un multiplo di $e_y$, eventualmente nullo. Nella base di Fourier l’operatore ha dunque matrice diagonale e un sistema di $N$ equazioni accoppiate si separa in $N$ equazioni, una per ciascuna frequenza.
+Per determinare tutti gli autovettori di $T$ si sviluppi un vettore nella base di Fourier. Se nello sviluppo comparissero due onde distinte, i loro coefficienti acquisterebbero per la (6) fattori di fase diversi e il vettore traslato non potrebbe essere proporzionale a quello iniziale. Ogni autovettore di $T$ è dunque un multiplo di una sola delle onde (4).
+
+Un operatore lineare $A$ che agisce allo stesso modo in ogni punto della successione periodica commuta con la traslazione, ossia $AT = TA$. Applicando questa identità a un’onda si vede che $Ae_y$, sotto l’azione di $T$, acquista lo stesso fattore di fase dell’onda iniziale. Se l’immagine è diversa da zero, è quindi un autovettore con lo stesso autovalore e perciò un multiplo di $e_y$. La matrice dell’operatore nella base di Fourier è dunque diagonale, anche quando alcune immagini sono nulle. Un sistema di $N$ equazioni accoppiate si riduce così a $N$ equazioni che si possono risolvere separatamente, una per ciascuna frequenza.
 
 Iterando la (6) si trova che una traslazione di $s$ posti moltiplica il coefficiente $\hat{f}_y$ per $e^{-2\pi i ys/N}$ e ne lascia invariato il modulo. Se la successione rappresenta le ampiezze di uno stato, le probabilità di lettura dopo la trasformata sono quindi indipendenti dalla traslazione ciclica iniziale.
 
@@ -95,11 +99,11 @@ swap q[0], q[1];
 10 1/2
 ```
 
-## Dalla serie periodica alla trasformata sulla retta {#integrale}
+## La trasformata di Fourier sulla retta e la relazione di indeterminazione {#integrale}
 
 Si consideri una funzione liscia e nulla fuori di un intervallo limitato. Ripetendola con periodo $L$ abbastanza lungo perché le copie non si sovrappongano, si possono calcolare i coefficienti della serie integrando su una sola copia.
 
-La distanza fra numeri d’onda consecutivi è $2\pi/L$ e tende a zero al crescere del periodo. Nella serie il fattore di normalizzazione della (3) compare due volte, nel coefficiente e nell’onda. Il prodotto dei due fattori è il reciproco del periodo, dunque proporzionale alla distanza fra numeri d’onda consecutivi. Si riconosce così, a meno di una costante, una somma di Riemann rispetto al numero d’onda. Al limite, adottando la stessa normalizzazione per la trasformata e per la sua inversa, si ottengono le formule
+Fra due numeri d’onda consecutivi la distanza $2\pi/L$ tende a zero al crescere del periodo. In ogni termine della serie il fattore di normalizzazione della (3) compare sia nel coefficiente sia nell’onda. Il suo quadrato, pari al reciproco del periodo, è dunque proporzionale alla distanza fra numeri d’onda consecutivi. A meno di una costante si riconosce così una somma di Riemann rispetto al numero d’onda. Adottando per la trasformata e per la sua inversa la stessa normalizzazione, al limite si ottengono le formule
 
 $$\hat{f}(k) = \frac{1}{\sqrt{2\pi}}\int e^{-ikx}f(x)\,dx, \quad f(x) = \frac{1}{\sqrt{2\pi}}\int e^{ikx}\hat{f}(k)\,dk,$$
 
@@ -216,7 +220,7 @@ $$1 \leq 2\,\Delta x\,\Delta k,$$
 
 da cui si ricava la (9) dividendo per due.
 
-Per avere l’uguaglianza occorre che il prodotto scalare sia reale e negativo e che i due vettori siano proporzionali. Le due condizioni equivalgono a $f' = -cxf$ con $c$ reale positivo. Le soluzioni dell’equazione sono $f(x) = Ae^{-cx^2/2}$, dove la normalizzazione fissa il modulo della costante moltiplicativa. Ponendo $c = 1/(2\sigma^2)$ si ritrova la gaussiana della (8), a meno di una fase costante.
+L’uguaglianza nella prima stima richiede che il prodotto scalare sia reale, e l’integrazione per parti ne fissa il segno negativo. Nella disuguaglianza di Cauchy e Schwarz l’uguaglianza richiede invece che i due vettori siano proporzionali. Le due condizioni equivalgono a $f' = -cxf$ con $c$ reale positivo. Le soluzioni sono $f(x) = Ae^{-cx^2/2}$, dove la normalizzazione fissa il modulo della costante moltiplicativa. Ponendo $c = 1/(2\sigma^2)$ si ritrova la gaussiana della (8), a meno di una fase costante.
 
 Per valori medi arbitrari $x_0$ e $k_0$ basta applicare il risultato a $e^{-ik_0x}f(x + x_0)$. La traslazione dell’argomento e il fattore di fase riportano nell’origine i centri delle due distribuzioni senza alterarne le larghezze.
 ```
