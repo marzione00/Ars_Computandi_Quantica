@@ -53,6 +53,7 @@ Le sigle O, A e M indicano rispettivamente le sezioni [Origini](../site/content/
 | 33 | Seconda lettura di Origini | Dati sperimentali, interpretazioni storiche e formulazioni moderne nelle lezioni O.1–O.10 e nei tre esempi | Parziale |
 | 34 | Seconda lettura di Algebra | Ipotesi e passaggi delle dimostrazioni, interpretazione delle figure e dei risultati dei circuiti nelle lezioni A.1–A.12 e nei tre esempi | Parziale |
 | 35 | Seconda lettura di Meccanica | Ipotesi delle dimostrazioni, passaggio dai modelli classici a quelli quantistici e interpretazione dei risultati nelle lezioni M.1–M.10 e nei tre esempi | Completata |
+| 36 | Seconda lettura di Fenomeni | Fase relativa, basi di misura e contrasto delle frange nelle lezioni 1.1–1.4 e nei due esempi | Completata |
 
 ## Verifica e registro
 
@@ -590,3 +591,17 @@ In [M.8](../site/content/it/lessons/meccanica/08-oscillatore.md) si giustifica l
 Nella raccolta si sono ricondotte le uscite 00 e 10 alle due posizioni diametralmente opposte della griglia. Nel secondo esempio la sequenza 000 ha probabilità 27/64, mentre le quattro sequenze che terminano in zero hanno probabilità complessiva 9/16. Eliminando le misure intermedie si è ottenuto con certezza l’esito 1. Nell’interferometro si sono verificati gli esiti 1 dopo un giro dello spin e 0 dopo due giri.
 
 Rispetto alla tappa 34 restano invariati i 98 identificatori, le 1197 espressioni matematiche in linea, le 174 formule isolate, le tabelle, le fonti, i programmi e i risultati attesi. Gli indici analitici italiano e inglese conservano le stesse destinazioni. Sono state superate 152 prove unitarie e le verifiche di stile e integrità. In Chromium, a 320 e 1366 pixel di larghezza, si sono aperti e richiusi i trenta svolgimenti e si sono verificate le probabilità dei dieci programmi. A 1366 pixel si sono provati anche i cinque esperimenti e le varianti dei circuiti.
+
+### Tappa 36 · Seconda lettura di Fenomeni
+
+Si sono rilette le quattro lezioni di Fenomeni e i [due esempi](../site/content/it/examples/1.md), comprese le didascalie, le istruzioni per gli esperimenti e le soluzioni degli esercizi. Dei 77 passi modificati, otto sono titoli. Il nuovo titolo di [1.1](../site/content/it/lessons/1/01-cammini.md), «Interferenza e ampiezze di probabilità», compare anche nell’indice del modulo e nella bibliografia italiana.
+
+Il confronto fra due regolazioni dell’interferometro collega le prime due lezioni. Con uno sfasamento nullo o di 180° i cammini sono equiprobabili, ma dopo la ricombinazione si osservano con certezza uscite diverse. In [1.2](../site/content/it/lessons/1/02-qubit.md) si riconoscono nelle due preparazioni gli stati + e − e si ricava dalla loro posizione sulla sfera di Bloch la base in cui una misura li distingue.
+
+In [1.3](../site/content/it/lessons/1/03-realizzazione.md) si segue l’effetto di un errore sistematico nella durata di un impulso. Lo scarto di 9° nella rotazione si accumula fino a 90° dopo dieci impulsi, quando i due livelli risultano equiprobabili. In [1.4](../site/content/it/lessons/1/04-ambiente.md) si ricava il contrasto delle frange dal massimo e dal minimo della probabilità di rivelazione. Per un angolo di 45° fra i vettori di stato dell’ambiente il contrasto vale circa 0,707 e la probabilità massima circa 0,854.
+
+Nel primo esempio si ricostruiscono le tre componenti del vettore di Bloch tenendo conto dell’ordine degli assi nel registro di misura. Nel secondo si calcola la probabilità di ciascuna uscita a fase fissata. Per la fase di 90° le stringhe 0100 e 0101 hanno probabilità 1/16 ciascuna. Fra gli esiti con indice 010, metà corrisponde quindi all’uscita 0.
+
+Rispetto alla tappa 35 restano invariati i 23 identificatori, le 80 espressioni matematiche in linea, le 16 formule isolate, le tabelle, le fonti, i programmi e i risultati attesi. Gli indici analitici italiano e inglese conservano le stesse destinazioni. Sono state superate 152 prove unitarie e le verifiche di stile e integrità.
+
+In Chromium, a 320 e 1366 pixel di larghezza, si sono controllati i 25 fotogrammi delle cinque figure, i quattro esercizi con i sei suggerimenti e le probabilità dei nove programmi. Nell’esperimento delle due fenditure si sono simulati 10 000 arrivi per ciascuna delle tre regolazioni a 0°, 45° e 90°. I valori del contrasto indicati dal simulatore sono rispettivamente 1, 0,71 e 0.

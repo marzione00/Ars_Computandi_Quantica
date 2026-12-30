@@ -1,15 +1,15 @@
 ---
-titolo: Dai quanti all’ampiezza di probabilità
+titolo: Interferenza e ampiezze di probabilità
 obiettivo: Ricostruire l’origine dell’interpretazione probabilistica dell’onda e ricavare le probabilità di uscita di un interferometro in funzione della fase relativa.
 simbolo: fenditure
 slide: 96
 fonti: M. Planck, Zur Theorie des Gesetzes der Energieverteilung im Normalspectrum, 1900 | M. Born, Zur Quantenmechanik der Stoßvorgänge, 1926 | C. Davisson, L. H. Germer, Diffraction of Electrons by a Crystal of Nickel, 1927 | P. G. Merli, G. F. Missiroli, G. Pozzi, On the Statistical Aspect of Electron Interference Phenomena, 1976 | Mermin, §1.6 | Haroche, Raimond, §2.2
 ---
-Quando si inviano elettroni uno alla volta verso due fenditure, ogni arrivo lascia sullo schermo una traccia localizzata. Dopo molte rivelazioni, nella distribuzione delle tracce si riconoscono i massimi e i minimi della figura di interferenza. Come per le onde luminose della lezione A.1, la posizione dei massimi dipende dalla differenza di fase fra i due contributi. Per gli elettroni la grandezza da calcolare è la probabilità che una singola particella raggiunga una data regione dello schermo.
+Quando si inviano elettroni uno alla volta verso due fenditure, ogni arrivo lascia sullo schermo una traccia localizzata. Con l’accumularsi delle tracce si distinguono fasce in cui gli arrivi sono frequenti e fasce in cui sono rari. La posizione dei massimi dipende dalla differenza di fase fra i contributi delle due fenditure, come per le onde luminose studiate in A.1. Per confrontare la previsione teorica con la frazione di tracce che cade in una data regione dello schermo, occorre calcolare la probabilità che vi giunga un singolo elettrone.
 
-## Dai quanti di energia all’interpretazione di Born {#storia}
+## Quanti di energia, onde di materia e interpretazione di Born {#storia}
 
-Nell’ottobre del 1900 Max Planck propose una formula per lo spettro della radiazione di corpo nero. Per dedurla, nel dicembre dello stesso anno, ripartì l’energia di un insieme di oscillatori di frequenza $\nu$ in elementi di grandezza $h\nu$, dove $h$ è la costante che porta il suo nome. Come si è visto nella parte sulle origini, la suddivisione interveniva nel conteggio dei modi di distribuire l’energia fra gli oscillatori.
+Nell’ottobre del 1900 Max Planck propose una formula per lo spettro della radiazione di corpo nero. Nella deduzione che ne presentò in dicembre, suddivise l’energia di un insieme di oscillatori di frequenza $\nu$ in elementi di grandezza $h\nu$, dove $h$ è la costante che porta il suo nome. La suddivisione gli permise di contare le possibili distribuzioni degli elementi di energia fra gli oscillatori.
 
 Nel 1905 Albert Einstein attribuì alla radiazione stessa una struttura discreta e ne ricavò la relazione fra la frequenza della luce incidente e l’energia massima degli elettroni emessi per effetto fotoelettrico. Rimaneva da conciliare lo scambio di energia in quanti con la descrizione ondulatoria della propagazione della luce, sulla quale si fondava la teoria dell’interferenza.
 
@@ -17,25 +17,27 @@ Fra il 1923 e il 1924 Louis de Broglie estese alla materia la relazione fra prop
 
 $$\lambda = \frac{h}{p}.$$
 
-Nel 1926 Erwin Schrödinger formulò l’equazione che descrive la propagazione di queste onde e cercò inizialmente di interpretare la densità associata all’onda di un elettrone come una distribuzione continua di carica. Nello stesso anno, studiando la diffusione di elettroni da parte di un atomo, Max Born propose di interpretare il quadrato del modulo dell’ampiezza dell’onda diffusa in una data direzione come una misura della **probabilità** relativa di osservare l’elettrone in quella direzione.
+Nel 1926 Erwin Schrödinger formulò l’equazione che descrive la propagazione delle onde di materia. Per l’elettrone propose inizialmente di interpretare la densità associata all’onda come una distribuzione continua di carica.
 
-Nel 1927 Clinton Davisson e Lester Germer osservarono che i massimi di diffrazione degli elettroni da parte di un cristallo di nichel cadevano nelle direzioni previste dalla teoria ondulatoria per la lunghezza d’onda di de Broglie. La relazione (1) permetteva così di interpretare la posizione dei massimi e la regola di Born di dare significato statistico alla distribuzione delle intensità.
+Nello stesso anno Max Born studiò la diffusione di elettroni da parte di un atomo. Nell’interpretazione che propose, il quadrato del modulo dell’ampiezza dell’onda diffusa in una data direzione misura la **probabilità** relativa di osservare l’elettrone in quella direzione.
+
+Nell’esperimento di Clinton Davisson e Lester Germer del 1927, un fascio di elettroni incideva su un cristallo di nichel. Nota la quantità di moto degli elettroni, la lunghezza d’onda di de Broglie calcolata con la (1) permetteva di prevedere le direzioni dei massimi di diffrazione, in accordo con le osservazioni. La regola di Born consentiva di interpretare le intensità relative in termini delle frequenze con cui si rivelavano gli elettroni nelle diverse direzioni.
 
 La formazione delle frange a partire da singoli eventi fu documentata a Bologna da Pier Giorgio Merli, Gian Franco Missiroli e Giulio Pozzi. Nel loro esperimento un biprisma montato su un microscopio elettronico sovrapponeva due parti dell’onda associata a ciascun elettrone. Le registrazioni successive, descritte in un lavoro inviato nel 1974 all’*American Journal of Physics* e pubblicato nel 1976, mostravano come dalle tracce isolate emergesse la figura di interferenza.
 
 ```figura nome=frange
-Nella simulazione delle due fenditure i punti rappresentano gli arrivi sullo schermo. La curva dell’ultimo fotogramma mostra la distribuzione teorica da cui sono estratte le posizioni dei singoli punti.
+Nella simulazione ogni punto corrisponde a un arrivo sullo schermo posto oltre le due fenditure. Nell’ultimo fotogramma la curva rappresenta la distribuzione teorica da cui si sono estratte le posizioni dei punti.
 ```
 
-## Ampiezza di probabilità e termine di interferenza {#regola}
+## Interferenza fra due cammini {#regola}
 
-Si consideri una particella che può raggiungere una data uscita lungo due cammini. Nel modello classico in cui ogni particella segue uno solo dei due percorsi, la probabilità di raggiungere l’uscita è la somma delle probabilità $p_1$ e $p_2$ di raggiungerla lungo il primo e il secondo cammino rispettivamente.
+Si consideri un apparato in cui due cammini conducono a una stessa uscita. Nel modello classico ogni particella segue uno solo dei due cammini. Poiché i due modi di raggiungere l’uscita si escludono a vicenda, la probabilità che vi giunga la particella è la somma delle probabilità $p_1$ e $p_2$ di arrivarvi rispettivamente per il primo e per il secondo cammino.
 
 Nella descrizione quantistica a ciascun percorso si associa un numero complesso, detto **ampiezza di probabilità**. Se i due contributi sono coerenti e confluiscono nello stesso stato finale, si sommano le ampiezze $A_1$ e $A_2$ dei due percorsi. Applicando alla somma la regola di Born si ottiene
 
 $$P = |A_1 + A_2|^2 = |A_1|^2 + |A_2|^2 + 2\,|A_1|\,|A_2| \cos\varphi,$$
 
-dove la **fase relativa** $\varphi$ è la differenza fra gli argomenti delle due ampiezze. I primi due addendi danno la probabilità che si otterrebbe sommando i contributi dei cammini senza interferenza. Rispetto a questa somma, il **termine di interferenza** aumenta la probabilità quando il coseno è positivo e la diminuisce quando è negativo. Perché la probabilità si annulli occorre che le ampiezze abbiano lo stesso modulo e differiscano in fase di mezzo giro.
+dove la **fase relativa** $\varphi$ è la differenza fra gli argomenti delle due ampiezze. I primi due addendi danno la probabilità di rivelazione in assenza di interferenza. Il terzo, detto **termine di interferenza**, accresce o riduce tale probabilità secondo il segno del coseno. Perché i due contributi si cancellino del tutto, le ampiezze devono avere lo stesso modulo e fasi che differiscono di mezzo giro.
 
 ## Probabilità alle uscite dell’interferometro di Mach e Zehnder {#interferometro}
 
@@ -43,7 +45,7 @@ Nell’interferometro di Mach e Zehnder un primo divisore di fascio prepara una 
 
 $$H\ket{0} = \frac{\ket{0} + \ket{1}}{\sqrt{2}}, \quad H\ket{1} = \frac{\ket{0} - \ket{1}}{\sqrt{2}}.$$
 
-Nella convenzione adottata, il segno meno nella seconda relazione rende ortogonali i due stati in uscita. Come si vedrà nel modulo 2, l’ortogonalità e la normalizzazione di questi stati garantiscono la conservazione della probabilità totale per qualunque sovrapposizione in ingresso. Lo sfasamento moltiplica per $e^{i\varphi}$ la sola ampiezza del cammino 1.
+Il segno meno nella seconda delle (3) rende ortogonali i due vettori di uscita. Poiché entrambi hanno norma uno, il divisore conserva la norma di qualunque sovrapposizione in ingresso e quindi la probabilità totale. Lungo il cammino 1 si introduce lo sfasamento moltiplicando la sola ampiezza di quel cammino per $e^{i\varphi}$.
 
 Per una particella che entra in $\ket{0}$, lo stato immediatamente prima del secondo divisore è $(\ket{0} + e^{i\varphi}\ket{1})/\sqrt{2}$. Applicando la (3) a ciascun termine e raccogliendo i contributi diretti alla medesima uscita si ottiene
 
@@ -54,10 +56,10 @@ Le probabilità di rivelazione alle due uscite si ricavano dai moduli quadrati d
 $$P(0) = \frac{1 + \cos\varphi}{2}, \quad P(1) = \frac{1 - \cos\varphi}{2}.$$
 
 ```figura nome=interferometro
-Le colonne indicano le probabilità di rivelazione per particella incidente. Con entrambi i cammini aperti la loro somma è uno, mentre la chiusura di un cammino comporta l’assorbimento di metà del fascio. In questo caso ciascuna uscita riceve un quarto delle particelle incidenti.
+L’altezza di ciascuna colonna indica la probabilità di rivelazione per particella incidente. Con uno sfasamento di 90° e con entrambi i cammini aperti, ciascuna uscita riceve metà del fascio. Se si chiude un cammino, metà del fascio viene assorbita. Le particelle rimaste si ripartiscono ancora in parti uguali fra le due uscite, per cui a ciascuna giunge un quarto del fascio incidente.
 ```
 
-Il primo programma simula uno sfasamento di 180°. Nella scheda **Interferenza** i due contributi all’uscita 0 hanno lo stesso modulo e segno opposto, per cui la loro somma è nulla. All’uscita 1 i due segni negativi, introdotti dallo sfasamento e dal secondo divisore, si compensano e le ampiezze si sommano in fase.
+Il primo programma simula uno sfasamento di 180°. Per esaminare la ricombinazione nella scheda **Interferenza** si torni all’inizio con «Da capo» e si avanzi con «Passo» fino alla seconda porta H. All’uscita 0 i contributi hanno lo stesso modulo e segno opposto, per cui la loro somma è nulla. All’uscita 1 il secondo divisore cambia nuovamente il segno del contributo proveniente dal cammino 1 e le due ampiezze si sommano in fase.
 
 ```esempio vista=interference
 // Simula un interferometro con uno sfasamento di 180 gradi fra i cammini.
@@ -79,9 +81,9 @@ c = measure q;
 1 1
 ```
 
-Una misura del cammino eseguita prima o dopo la porta di fase darebbe in entrambi i casi probabilità 1/2 per ciascun percorso. Lo sfasamento diventa osservabile nelle probabilità di uscita quando il secondo divisore ricombina le ampiezze.
+Fra i due divisori una misura del cammino darebbe probabilità 1/2 per ciascun percorso, sia prima sia dopo la porta di fase. Nel programma i cammini si ricombinano senza che si sia eseguita questa misura. Dalla (5) si ricava che la differenza fra le probabilità di uscita è il coseno dello sfasamento.
 
-Con uno sfasamento di 90° i due contributi a ciascuna uscita sono perpendicolari nel piano complesso. Il termine di interferenza della (2) si annulla e le uscite diventano equiprobabili.
+Nel secondo programma lo sfasamento è di 90°. I due contributi a ciascuna uscita sono ora perpendicolari nel piano complesso, per cui il termine di interferenza della (2) si annulla e le due uscite sono equiprobabili.
 
 ```esempio vista=interference
 // Ripete il calcolo con uno sfasamento di 90 gradi.
@@ -104,7 +106,9 @@ c = measure q;
 1 1/2
 ```
 
-Nell’esperimento delle due fenditure la differenza di lunghezza fra i percorsi, e quindi la fase relativa, varia con la posizione sullo schermo. Applicando la (2) punto per punto si ottiene la distribuzione degli arrivi. Nella simulazione si mantengano fisse la lunghezza d’onda e la geometria delle fenditure e si confronti il contrasto delle frange per tre regolazioni del rivelatore di cammino, a 0°, 45° e 90°.
+Nell’esperimento delle due fenditure la differenza di lunghezza fra i percorsi varia con la posizione sullo schermo. Anche la fase relativa varia quindi da un punto all’altro e la (2), applicata alle ampiezze che giungono in ciascun punto, dà il profilo delle frange.
+
+Si mantengano fisse la lunghezza d’onda e la geometria delle fenditure e si vari l’angolo fra gli stati che il rivelatore assume al passaggio della particella per l’una o per l’altra fenditura. Per ciascuna delle tre regolazioni a 0°, 45° e 90° si azzeri il conteggio e si simulino 10 000 arrivi. Si confrontino le frequenze relative con la curva teorica e si osservi come varia il contrasto delle frange.
 
 ```esperimento nome=fenditure
 ```
@@ -115,13 +119,13 @@ Per confrontare il circuito con un processo probabilistico classico, si supponga
 
 $$S = \frac{1}{2}\pmatrix{1 & 1 \\ 1 & 1},$$
 
-Dopo il primo divisore la distribuzione è $(1/2, 1/2)$ e il secondo la lascia invariata. Poiché ogni percorso contribuisce con una probabilità non negativa, basta che un solo percorso abbia probabilità positiva perché sia possibile raggiungere la relativa uscita.
+le cui colonne coincidono perché le due uscite sono equiprobabili per entrambi gli ingressi. Dopo il primo divisore la distribuzione è $(1/2, 1/2)$ e il secondo la lascia invariata. In questo modello basta che un percorso abbia probabilità positiva perché la sua uscita sia accessibile, dato che tutti i contributi alla probabilità sono non negativi.
 
 Nell’interferometro senza sfasamento, invece, due applicazioni successive di H riportano la particella con certezza all’uscita corrispondente all’ingresso, poiché i contributi all’altra uscita si cancellano. Negli algoritmi quantistici la scelta delle fasi permette di ridurre in modo analogo la probabilità di determinati esiti a favore di altri.
 
-Il calcolo presuppone che i due cammini possano interferire. Se al passaggio della particella un rivelatore cambia stato in modo diverso a seconda del cammino, il contrasto delle frange dipende da quanto siano distinguibili i due stati finali del rivelatore. La lezione 1.4 ricava questa dipendenza.
+Se lungo i due cammini si pone un rivelatore, il contrasto delle frange dipende dall’angolo fra i due stati che il rivelatore può assumere. In 1.4 si ricaverà questa dipendenza e si vedrà quando le probabilità di uscita dell’interferometro coincidono con quelle previste dalla matrice (6).
 
-## Esercizio: Regolazione della fase per una probabilità assegnata {#tre_su_quattro}
+## Esercizio: Sfasamento fra i cammini dell’interferometro {#tre_su_quattro}
 
 Si modifichi l’angolo della porta di fase affinché la probabilità di rivelazione all’uscita 0 sia pari a 3/4.
 
@@ -152,7 +156,7 @@ h q;
 c = measure q;
 ```
 ```suggerimento
-Sostituendo nella prima delle (5) la probabilità richiesta si ottiene $1 + \cos\varphi = 3/2$.
+Si ponga la probabilità dell’uscita 0 uguale a 3/4 nella prima delle (5). Moltiplicando entrambi i membri per due si ottiene $1 + \cos\varphi = 3/2$.
 ```
 ```suggerimento
 Il coseno assume il valore $1/2$ per un angolo di 60 gradi, che in radianti si scrive `pi/3` nel programma.
