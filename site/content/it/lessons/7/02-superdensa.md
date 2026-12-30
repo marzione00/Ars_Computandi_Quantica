@@ -5,13 +5,13 @@ simbolo: busta
 slide: 46
 fonti: C. H. Bennett, S. J. Wiesner, Communication via One- and Two-Particle Operators on Einstein–Podolsky–Rosen States, 1992 | K. Mattle e altri, Dense Coding in Experimental Quantum Communication, 1996 | Mermin, §6.4 | Wilde, §§6.2, 11.4
 ---
-Nelle condizioni del teorema di Holevo discusse nella lezione 1.2, Bob può ricavare al più un bit di informazione dal qubit che Alice gli invia. Il limite si riferisce al caso in cui Bob disponga soltanto del sistema ricevuto. Se i due interlocutori condividono una coppia di Bell prima della scelta del messaggio, Bob può misurare congiuntamente il qubit che riceve da Alice e quello che possiede fin dall’inizio.
+Nel caso discusso nella lezione 1.2, Bob dispone soltanto del qubit che Alice gli invia e il teorema di Holevo limita a un bit l’informazione che può ricavarne. Se Alice e Bob condividono una coppia di Bell prima della scelta del messaggio, Bob ha a disposizione per la misura anche il proprio qubit della coppia.
 
-Nel 1992 Charles Bennett e Stephen Wiesner dimostrarono che in queste condizioni è possibile comunicare due bit inviando un solo qubit. Il protocollo prende il nome di **codifica superdensa**. Nell’esperimento con fotoni pubblicato nel 1996, Klaus Mattle e i suoi collaboratori riuscirono a distinguere tre messaggi, mentre la misura ideale descritta qui ne distingue quattro.
+Nel 1992 Charles Bennett e Stephen Wiesner dimostrarono che, misurando congiuntamente i due qubit, Bob può leggere un messaggio di due bit benché Alice gli abbia inviato un solo qubit. La **codifica superdensa** permette così di distinguere quattro messaggi nel caso ideale. Nell’esperimento con fotoni pubblicato nel 1996, Klaus Mattle e i suoi collaboratori riuscirono a distinguerne tre.
 
-## Parità e segno relativo nei quattro stati di Bell {#quattro}
+## Parità e segno relativo nella base di Bell {#quattro}
 
-Prima che Alice scelga il messaggio, una sorgente distribuisce la coppia di Bell $(\ket{00} + \ket{11})/\sqrt{2}$. Nella scrittura degli stati il primo posto spetta al qubit `a` di Alice e il secondo al qubit `b` di Bob. A ciascun messaggio di due bit corrisponde nella tabella un’operazione sul solo qubit `a`.
+Una sorgente distribuisce la coppia di Bell $(\ket{00} + \ket{11})/\sqrt{2}$ prima che Alice scelga il messaggio. Nella tabella la prima cifra di ciascun termine si riferisce al qubit `a` di Alice, la seconda al qubit `b` di Bob. Per codificare i due bit del messaggio Alice interviene soltanto su `a`.
 
 | Messaggio | Operazione | Stato della coppia |
 |---|---|---|
@@ -20,12 +20,14 @@ Prima che Alice scelga il messaggio, una sorgente distribuisce la coppia di Bell
 | 10 | Z | $(\ket{00} - \ket{11})/\sqrt{2}$ |
 | 11 | X, poi Z | $(\ket{01} - \ket{10})/\sqrt{2}$ |
 
-I due termini di ciascuna riga hanno cifre uguali se il secondo bit del messaggio vale zero e cifre diverse se vale uno. Il primo bit determina invece il segno relativo fra i termini. Due righe di parità diversa sono ortogonali perché non hanno termini in comune. Fra due righe della stessa parità, invece, i contributi al prodotto scalare hanno segno opposto e si annullano. I quattro **stati di Bell** formano quindi una base ortonormale dello spazio dei due qubit.
+La parità di ciascun termine dipende dal secondo bit del messaggio. Quando vale zero le due cifre sono uguali, quando vale uno sono diverse. Il primo bit determina il segno relativo fra i termini, positivo per zero e negativo per uno.
 
-Ricevuto `a`, Bob applica una CNOT con controllo `a` e bersaglio `b`. Il valore di `b` diventa la parità delle due cifre ed è lo stesso in entrambi i termini di ciascuna riga. Il qubit `a` si trova allora nello stato più oppure nello stato meno, secondo il segno relativo. Una porta H trasforma questi due stati rispettivamente in zero e uno, cosicché Bob può leggere il primo bit su `a` e il secondo su `b`.
+Due righe di parità diversa sono ortogonali perché non hanno termini in comune. Per le due righe della stessa parità i contributi al prodotto scalare sono uguali in modulo e opposti in segno. I quattro **stati di Bell** formano dunque una base ortonormale dello spazio dei due qubit.
+
+Ricevuto `a`, Bob lo usa come controllo di una CNOT con bersaglio `b`. La seconda cifra diventa così la somma modulo due delle cifre iniziali e registra la parità comune ai due termini della riga. Il segno relativo determina se il qubit `a` si trova nello stato più o nello stato meno. Con una H su `a` Bob trasforma questi stati rispettivamente in zero e uno e può leggere il primo bit del messaggio su `a` e il secondo su `b`.
 
 ```figura nome=superdensa
-L’arco unisce i due qubit della coppia di Bell. Per il messaggio 11 Alice applica prima X e poi Z, nell’ordine indicato dal prodotto ZX letto da destra a sinistra. Dopo la codifica soltanto il qubit a, in azzurro, attraversa il canale.
+L’arco unisce i qubit della coppia di Bell distribuita prima della codifica. Per comunicare 11 Alice applica prima X e poi Z, come indica il prodotto ZX letto da destra a sinistra. Dopo la scelta del messaggio attraversa il canale soltanto il qubit a, in azzurro.
 ```
 
 ```esempio vista=amplitudes
@@ -62,27 +64,27 @@ c[0] = measure b;
 11 1
 ```
 
-Dopo la CNOT di Bob, i due termini della riga 11 sono 01 e 11, con segno relativo negativo. La seconda cifra vale dunque uno e la prima porta l’informazione sul segno. Prima della decodifica, invece, ciascun qubit preso separatamente ha lo stesso stato misto per tutti e quattro i messaggi. Per distinguerli Bob deve avere accesso alla coppia.
+Per il messaggio 11, la CNOT di Bob lascia invariato 01 e trasforma 10 in 11, conservando il segno relativo negativo. Il qubit `b` vale dunque uno e `a` si trova nello stato meno, che la H trasforma in uno. Prima di questa decodifica, ciascun qubit preso separatamente ha lo stesso stato misto per tutti e quattro i messaggi. A distinguerli sono le correlazioni fra i due qubit.
 
-## Entropia condizionata e capacità della codifica superdensa {#entropia}
+## Entropia della coppia e capacità di trasmissione {#entropia}
 
-L’**entropia di von Neumann** $S$ di uno stato è l’entropia di Shannon, definita in 0.5, della distribuzione costituita dagli autovalori della sua matrice densità. Per un qubit questi autovalori dipendono soltanto dalla lunghezza $\ell$ del vettore di Bloch. La loro somma è uno e la loro differenza in valore assoluto è la lunghezza del vettore, per cui
+Gli autovalori di una matrice densità sono non negativi e hanno somma uno. L’**entropia di von Neumann** $S$ dello stato è l’entropia di Shannon di questa distribuzione, secondo la definizione della lezione 0.5. Per un qubit, la differenza in valore assoluto fra i due autovalori è la lunghezza $\ell$ del vettore di Bloch. Dalla somma e dalla differenza si ricavano entrambi gli autovalori e quindi l’entropia
 
 $$S = -\frac{1 + \ell}{2}\log_2\frac{1 + \ell}{2} - \frac{1 - \ell}{2}\log_2\frac{1 - \ell}{2},$$
 
-dove il contributo di un autovalore nullo si intende nullo per continuità. Sulla superficie della sfera lo stato è puro e l’entropia si annulla, mentre al centro i due autovalori valgono entrambi 1/2 e l’entropia è di un bit.
+dove a un autovalore nullo si assegna per continuità un contributo nullo. Sulla superficie della sfera gli autovalori sono uno e zero, lo stato è puro e l’entropia si annulla. Al centro entrambi gli autovalori valgono 1/2 e l’entropia è di un bit.
 
-Per ciascuno dei quattro messaggi lo stato della coppia è puro e quindi $S(AB) = 0$. I singoli qubit hanno invece il vettore di Bloch nullo, da cui $S(A) = S(B) = 1$. L’entropia del sistema di Alice condizionata al sistema di Bob, definita da
+Qualunque sia il messaggio, la coppia si trova in uno stato puro, per cui $S(AB) = 0$. Il vettore di Bloch di ciascun qubit è nullo e si ha quindi $S(A) = S(B) = 1$. L’entropia del sistema di Alice condizionata al sistema di Bob, definita dalla differenza
 
 $$S(A|B) = S(AB) - S(B)$$
 
-vale dunque $-1$ bit. Per due variabili casuali classiche la stessa differenza è la media delle entropie delle distribuzioni di $A$ condizionate ai diversi valori di $B$, ciascuna delle quali è non negativa. Nella coppia di Bell l’entropia dello stato congiunto è inferiore a quella di ciascuna delle sue parti.
+vale in questo caso $-1$ bit, poiché l’entropia della coppia è inferiore a quella di ciascuna delle sue parti. Per due variabili casuali classiche la stessa differenza è una media delle entropie delle distribuzioni di $A$ condizionate ai singoli valori di $B$. Ciascuna di queste entropie è non negativa e tale è anche la loro media.
 
-Si consideri ora una sorgente che distribuisca copie indipendenti di una coppia in uno stato puro, anche non massimamente entangled. Con un canale ideale e operazioni unitarie di codifica sul qubit di Alice, la capacità, espressa in bit per qubit inviato nel limite di messaggi lunghi, è
+Si supponga ora che la sorgente distribuisca copie indipendenti di una coppia in uno stato puro con un grado di entanglement arbitrario. Se il canale è ideale e Alice codifica il messaggio mediante operazioni unitarie sul proprio qubit, nel limite di messaggi lunghi la capacità in bit per qubit inviato è
 
 $$C = \log_2 2 - S(A|B) = 1 - S(A|B).$$
 
-Per uno stato puro prodotto l’entropia condizionata è nulla e la capacità è di un bit, mentre per una coppia di Bell si raggiungono due bit. Nel programma seguente la rotazione iniziale assegna ai due termini ampiezze diverse. La CNOT produce allora una sovrapposizione di 00 e 11 con probabilità rispettivamente pari a circa 0,905 e 0,095.
+Per uno stato puro prodotto l’entropia condizionata è nulla e la capacità è di un bit per qubit inviato. Per una coppia di Bell l’entropia condizionata vale −1 bit e la capacità sale a due. Nel caso intermedio del programma, la rotazione iniziale assegna al primo qubit ampiezze pari al coseno e al seno di 18°. Dopo la CNOT le probabilità di leggere 00 e 11 valgono rispettivamente circa 0,905 e 0,095.
 
 ```esempio vista=bonds
 // Il circuito prepara una coppia con entropia di entanglement inferiore a un bit.
@@ -101,17 +103,17 @@ cx a, b;
 11 0.095492
 ```
 
-Le probabilità riportate nella tabella sono anche i due autovalori della matrice densità di ciascun qubit. La scheda **Legami** mostra un’entropia complessiva nulla e un’entropia di circa 0,455 bit per ciascun qubit. Dalla differenza $S(A|B) \approx -0{,}45$ si ricava con la (3) una capacità di circa 1,45 bit per qubit inviato. Il valore frazionario riguarda la media su molte coppie.
+Poiché ai due valori di `a` corrispondono stati ortogonali di `b`, nella matrice densità di ciascun qubit i termini fuori diagonale si annullano. Le due probabilità della tabella sono quindi anche gli autovalori di entrambe le matrici ridotte. Nella scheda **Legami** l’entropia della coppia è nulla e quella di ciascun qubit è circa 0,455 bit. Sostituendo $S(A|B) \approx -0{,}45$ nella (3) si ottiene una capacità di circa 1,45 bit per qubit inviato. Il valore frazionario esprime una media su molte trasmissioni.
 
-## Capacità del canale e risorse distribuite in anticipo {#classico}
+## Uso del canale e risorse condivise in anticipo {#classico}
 
-Si supponga che Alice e Bob abbiano ricevuto in anticipo due copie dello stesso bit casuale, indipendente dal messaggio. Per ciascun valore di quel bit, l’invio di un bit classico lascia ad Alice la scelta fra due segnali. Anche se la regola di codifica dipende dal valore condiviso, Bob può distinguere al più due messaggi per uso del canale.
+Si consideri un canale classico e si supponga che Alice e Bob conoscano entrambi il valore di un bit casuale, estratto prima della scelta del messaggio e indipendente da esso. Il bit condiviso può determinare quale regola di codifica usare. Per ogni regola fissata, tuttavia, un bit trasmesso ammette due soli valori e Bob può distinguere al più due messaggi.
 
-Nel protocollo quantistico Bob distingue quattro messaggi perché misura una coppia di qubit. Il conteggio di un solo qubit inviato si riferisce all’intervallo successivo alla scelta del messaggio. Se si include la distribuzione iniziale, bisogna contabilizzare anche il costo di preparare e condividere una nuova coppia di Bell per ogni impiego del protocollo.
+Nella codifica superdensa Bob distingue quattro messaggi misurando la coppia. Il costo di un qubit trasmesso si riferisce alla sola comunicazione successiva alla scelta del messaggio. Per valutare il costo complessivo occorre includere anche la preparazione e la distribuzione di una nuova coppia di Bell per ogni uso del protocollo.
 
 ## Esercizio: Codifica del messaggio 10 sul qubit di Alice {#messaggio_10}
 
-Si inseriscano nel circuito le operazioni che Alice deve eseguire sul solo qubit `a` per comunicare 10. Si lascino invariate la preparazione della coppia e le operazioni di Bob, verificando che il risultato della misura sia 10 con certezza.
+Si completi la codifica del messaggio 10 intervenendo soltanto sul qubit `a` di Alice. Lasciando invariate la preparazione della coppia e la decodifica di Bob, si verifichi che la misura dia 10 con certezza.
 
 ```inizio
 qubit a;
@@ -160,8 +162,8 @@ c[1] = measure a;
 c[0] = measure b;
 ```
 ```regola dopo=2 bersaglio=a
-Si conservino la preparazione della coppia e la decodifica di Bob. La codifica può agire soltanto sul qubit a.
+Il blocco da inserire agisce soltanto su `a`, fra la preparazione della coppia e la decodifica di Bob. Si lascino invariate le due parti del circuito già presenti.
 ```
 ```suggerimento
-La prima cifra di 10 richiede un segno relativo negativo, mentre la seconda indica che le due cifre di ciascun termine devono rimanere uguali.
+Nella riga 10 il primo bit indica che i due termini devono avere segno opposto. Il secondo richiede che in ciascun termine le due cifre restino uguali.
 ```

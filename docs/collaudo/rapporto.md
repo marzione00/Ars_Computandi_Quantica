@@ -1,6 +1,6 @@
-# 1.9.19 · Stato delle verifiche
+# 1.9.20 · Stato delle verifiche
 
-Il collaudo del 30 dicembre 2026 si è svolto su Linux con Node.js 24.24, Python 3.12, Playwright 1.62 e Chromium 131. Le prove hanno riguardato la versione 1.9.19 con le tappe 37–40 della rilettura italiana. I sette gruppi di prove nel browser sono stati eseguiti in più sessioni sullo stesso insieme di file.
+Il collaudo del 30 dicembre 2026 si è svolto su Linux con Node.js 24.24, Python 3.12, Playwright 1.62 e Chromium 131. Le prove hanno riguardato la versione 1.9.20 con le tappe 41 e 42 della rilettura italiana. I sette gruppi di prove nel browser sono stati eseguiti in più sessioni sullo stesso insieme di file.
 
 ## Verifiche
 
@@ -18,6 +18,14 @@ Il collaudo del 30 dicembre 2026 si è svolto su Linux con Node.js 24.24, Python
 | Uso senza rete | Su un server HTTPS locale `offline.py` ha verificato la disponibilità dei 393 file memorizzati alla prima visita, il ripristino delle copie alterate o mancanti e il passaggio a una nuova versione. |
 | Sito pubblicato | Dopo la pubblicazione si confrontano con la versione locale le pagine iniziali, i crediti e le lezioni nelle due lingue. |
 | Integrità | Sono state verificate le impronte SHA-256 di 394 file e gli attributi di integrità di 98 risorse locali. |
+
+## Grover e Protocolli nella 1.9.20
+
+Il confronto fra le [tappe 41 e 42](../rilettura-italiana.md#tappa-41--seconda-lettura-di-grover) e la versione 1.9.19 riguarda otto lezioni e due raccolte di esempi. Nei dieci testi coincidono le 219 espressioni matematiche, le fonti nelle intestazioni, i 50 identificatori di sezione, le tabelle, i programmi e gli esiti attesi. Gli indici analitici italiano e inglese conservano le stesse destinazioni. Il registro della tappa 42 specifica quali parti della lezione 7.1 sono rimaste invariate.
+
+A 320 pixel di larghezza si sono controllati i 46 titoli modificati. Per i 36 paragrafi delle lezioni si è aperto il collegamento diretto e si è verificato che il titolo corretto risultasse visibile e che la navigazione da tastiera riprendesse da quel punto. I cinque titoli degli esercizi e i cinque degli esempi sono stati controllati nelle rispettive schede.
+
+Durante il passaggio dalla 1.9.19 alla 1.9.20 le due schede aperte sui crediti italiani e inglesi hanno conservato la versione precedente fino alla chiusura. Alla riapertura, senza rete, erano disponibili soltanto i 393 file della nuova versione. Si sono verificati i crediti nelle due lingue e, a 320 pixel di larghezza, il titolo e almeno un’intestazione di sezione in ciascuna delle otto lezioni italiane.
 
 ## Matematica, Circuiti, Stringhe nascoste e trasformata di Fourier nella 1.9.19
 

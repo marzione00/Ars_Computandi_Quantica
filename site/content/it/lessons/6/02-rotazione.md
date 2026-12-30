@@ -5,37 +5,37 @@ simbolo: rotazione
 slide: 123
 fonti: M. Boyer, G. Brassard, P. Høyer, A. Tapp, Tight Bounds on Quantum Searching, 1998 | C. H. Bennett, E. Bernstein, G. Brassard, U. Vazirani, Strengths and Weaknesses of Quantum Computing, 1997 | C. Zalka, Grover’s Quantum Searching Algorithm Is Optimal, 1999 | Mermin, §§4.2, 4.4
 ---
-Nella figura della lezione 6.1, dedicata alla ricerca su tre qubit, la seconda iterazione porta la probabilità di leggere 101 dal 78,1% al 94,5%, mentre una terza iterazione la ridurrebbe al 33,0%. Per stabilire quando convenga fermarsi basta seguire l’evoluzione di due sole componenti dello stato, anche nel caso di un registro con molti qubit.
+Nella ricerca di 101 fra le otto stringhe della lezione 6.1, la probabilità di successo sale dal 78,1% della prima iterazione al 94,5% della seconda e scende al 33,0% alla terza. Per determinare a quale iterazione convenga arrestare la ricerca si può descrivere l’intera evoluzione come una rotazione in un piano, qualunque sia il numero di qubit del registro.
 
-Nel 1996 Michel Boyer, Gilles Brassard, Peter Høyer e Alain Tapp ricavarono la probabilità di successo in funzione del numero di iterazioni. Il loro lavoro, pubblicato nel 1998, tratta anche il caso in cui il numero delle soluzioni sia ignoto.
+La relazione fra la probabilità di successo e il numero di iterazioni fu ricavata nel 1996 da Michel Boyer, Gilles Brassard, Peter Høyer e Alain Tapp. Nel lavoro pubblicato nel 1998 gli autori trattano anche il caso in cui si ignori il numero delle soluzioni.
 
-## Le due riflessioni nel piano della ricerca {#piano}
+## Composizione delle due riflessioni nel piano della ricerca {#piano}
 
-Sia $M$ il numero delle soluzioni fra gli $N$ elementi e si supponga che almeno un elemento soddisfi la condizione e almeno uno non la soddisfi. Si indichi con $\ket{B}$ la sovrapposizione uniforme delle soluzioni e con $\ket{A}$ quella degli elementi rimanenti. I due vettori, entrambi normalizzati, sono ortogonali perché nessuna stringa compare in entrambe le sovrapposizioni.
+Sia $M$ il numero delle soluzioni fra gli $N$ elementi dell’insieme. Se almeno un elemento soddisfa la condizione e almeno uno ne è escluso, si possono formare la sovrapposizione uniforme $\ket{B}$ delle soluzioni e quella $\ket{A}$ degli elementi rimanenti. I due vettori normalizzati sono ortogonali, poiché nessuna stringa compare in entrambe le sovrapposizioni.
 
-Si scelgano A e B come versori rispettivamente dell’asse orizzontale e di quello verticale. Poiché nello stato uniforme la probabilità di leggere una soluzione coincide con la frazione di elementi che soddisfano la condizione, la componente verticale è la radice quadrata di tale frazione. Misurando l’angolo iniziale a partire dal semiasse orizzontale positivo si ottiene
+Nel piano che ha per versori A sull’asse orizzontale e B su quello verticale, il quadrato della componente verticale dello stato dà la probabilità di leggere una soluzione. Per lo stato uniforme questa probabilità coincide con la frazione di soluzioni nell’insieme. Poiché entrambe le componenti sono positive, misurando l’angolo dal semiasse orizzontale positivo si ha
 
 $$\ket{u} = \cos\theta \ket{A} + \sin\theta \ket{B}, \quad \sin\theta = \sqrt{\frac{M}{N}}.$$
 
-L’oracolo inverte il segno della componente lungo $\ket{B}$ e agisce quindi nel piano come una riflessione rispetto alla retta generata da $\ket{A}$. Il diffusore riflette a sua volta il vettore rispetto alla retta generata da $\ket{u}$. Le due operazioni conservano il piano e la loro composizione equivale a una rotazione di $2\theta$ in senso antiorario.
+L’oracolo inverte il segno della componente lungo $\ket{B}$, riflettendo il vettore rispetto alla retta generata da $\ket{A}$. Il diffusore lo riflette poi rispetto alla retta generata da $\ket{u}$. Entrambe le riflessioni lasciano invariato il piano e la loro composizione equivale a una rotazione di $2\theta$ in senso antiorario.
 
-Per verificarlo, si osservi che la prima riflessione cambia il segno dell’angolo orientato e la seconda sottrae l’angolo così ottenuto al doppio dell’inclinazione dello stato iniziale. Si aggiunge dunque a ogni passo lo stesso angolo, anche dopo che il vettore ha oltrepassato la direzione di $\ket{B}$. Dopo $k$ iterazioni l’angolo orientato a partire da $\ket{A}$ vale $(2k+1)\theta$. Il quadrato della componente verticale dà quindi la probabilità di successo
+Per ricavare l’angolo di rotazione si consideri l’inclinazione del vettore all’inizio di una qualunque iterazione. L’oracolo ne cambia il segno e il diffusore sottrae il valore così ottenuto al doppio dell’inclinazione del proprio asse. A ogni iterazione l’angolo cresce dunque della stessa quantità, anche quando il vettore ha oltrepassato la direzione di $\ket{B}$. Dopo $k$ iterazioni l’angolo misurato da $\ket{A}$ vale $(2k+1)\theta$ e il quadrato della componente verticale dà la probabilità di successo
 
 $$P_k = \sin^2\left((2k+1)\,\theta\right).$$
 
 ```figura nome=rotazione
-L’asse orizzontale rappresenta A e quello verticale B. Per una soluzione fra otto elementi, l’oracolo porta la freccia da 20,7° a −20,7° e il diffusore da −20,7° a 62,1°. Alla fine della seconda iterazione la freccia si trova a 103,5°, oltre l’asse verticale ma più vicina a esso. Il segmento azzurro indica l’asse di riflessione del diffusore.
+Gli assi orizzontale e verticale corrispondono rispettivamente ad A e B. Per una soluzione fra otto elementi, l’oracolo porta la freccia da 20,7° a −20,7° e il diffusore la riflette rispetto alla retta azzurra, portandola a 62,1°. Alla seconda iterazione la freccia passa per −62,1° e raggiunge 103,5°. Lo scarto dalla verticale si riduce così da 27,9° a 13,5°.
 ```
 
-## Scelta del numero di iterazioni al primo massimo {#iterazioni}
+## Numero di iterazioni in prossimità del primo massimo {#iterazioni}
 
-Il primo massimo della curva descritta dalla (2) si ha quando $(2k+1)\theta$ vale 90°. Risolvendo questa equazione si ottiene il valore a sinistra nella (3), da arrotondare all’intero più vicino. Se le soluzioni sono rare, l’angolo iniziale espresso in radianti è piccolo e si può usare l’approssimazione $\theta \approx \sqrt{M/N}$, da cui segue la stima a destra
+Se si tratta il numero di iterazioni come una variabile continua, la (2) raggiunge il primo massimo quando $(2k+1)\theta$ vale 90°. Per scegliere il numero di iterazioni si arrotonda all’intero più vicino la soluzione di questa equazione, riportata a sinistra nella (3). Quando le soluzioni sono rare, l’angolo in radianti è piccolo e si può porre $\theta \approx \sqrt{M/N}$. Se si trascura anche la correzione di mezza iterazione si ottiene la stima a destra
 
 $$\frac{\pi}{4\theta} - \frac{1}{2} \approx \frac{\pi}{4}\sqrt{\frac{N}{M}}.$$
 
-Poiché l’angolo aumenta del doppio del suo valore iniziale a ogni iterazione, l’arrotondamento lascia uno scarto da 90° al più pari a $\theta$. La probabilità di errore, uguale al quadrato del seno di questo scarto, non supera dunque $\sin^2\theta = M/N$. Se metà degli elementi sono soluzioni, per esempio, il limite è raggiunto sia prima sia dopo la prima iterazione.
+L’arrotondamento introduce un errore al più pari a mezza iterazione, ossia uno scarto angolare da 90° non superiore a $\theta$. La probabilità di errore, pari al quadrato del seno di tale scarto, è quindi al più $\sin^2\theta = M/N$. Se metà degli elementi sono soluzioni, gli angoli prima e dopo la prima iterazione sono 45° e 135°. In entrambi i casi lo scarto è di 45° e la probabilità di errore raggiunge il limite di un mezzo.
 
-Per la stringa 101 fra otto elementi si ha $\sin\theta = 1/\sqrt{8}$, da cui $\theta \approx 20{,}7°$. Il numero da arrotondare è circa 1,67 e si scelgono perciò due iterazioni. Nella tabella che segue il programma si può confrontare la probabilità della (2) con quella calcolata dal simulatore, variando da 1 a 3 il limite superiore del ciclo.
+Nella ricerca di 101 fra otto stringhe si ha $\sin\theta = 1/\sqrt{8}$, da cui $\theta \approx 20{,}7°$. Il primo massimo corrisponde a circa 1,67 iterazioni e l’intero più vicino è due. Per confrontare i valori della (2) riportati nella tabella con le probabilità del simulatore, si esegua il programma variando da 1 a 3 l’estremo superiore dell’intervallo `[1:2]`.
 
 ```esempio vista=results
 // Il circuito esegue due iterazioni per cercare 101 fra otto stringhe.
@@ -96,47 +96,51 @@ c = measure q;
 | 2 | 103,5° | 94,5% |
 | 3 | 144,9° | 33,0% |
 
-Se il numero $M$ delle soluzioni è ignoto, manca il dato da cui dipende l’angolo iniziale. Boyer e i suoi collaboratori proposero di estrarre a sorte il numero delle iterazioni, verificare la stringa ottenuta e, in caso di insuccesso, ripartire dallo stato uniforme ampliando gradualmente l’intervallo di estrazione. Quando esiste almeno una soluzione, il numero atteso di interrogazioni è dell’ordine di $\sqrt{N/M}$.
+Se il numero $M$ delle soluzioni è ignoto, dalla (1) non si può ricavare l’angolo iniziale. Boyer e i suoi collaboratori proposero di scegliere a caso il numero di iterazioni entro un intervallo assegnato e di verificare la stringa ottenuta con la misura. Dopo ogni insuccesso si riparte dallo stato uniforme e si amplia gradualmente l’intervallo di scelta. In presenza di almeno una soluzione, il numero atteso di interrogazioni è dell’ordine di $\sqrt{N/M}$.
 
-Anche per il confronto con la ricerca classica occorre precisare in quale momento si sceglie la risposta. Con una sola soluzione fra 64 elementi, dopo tre interrogazioni distinte la probabilità di averla già trovata è 3/64. Se tutti e tre i tentativi falliscono, si può ancora indicare uno dei 61 elementi rimasti. Questo caso contribuisce alla probabilità complessiva per 61/64 moltiplicato per 1/61, portandola a 4/64.
+Nel confronto con la ricerca classica si assegna ai due procedimenti lo stesso numero di interrogazioni e si chiede a entrambi di indicare una soluzione. Se la soluzione è unica fra 64 elementi, tre prove classiche distinte la individuano con probabilità 3/64. Con probabilità 61/64 le tre prove falliscono e la scelta fra gli elementi rimasti ha probabilità di successo 1/61. Il contributo di quest’ultimo caso è dunque 1/64 e porta il totale a 4/64, ossia al 6,25%. Con tre interrogazioni la (2) dà circa il 59,1%.
 
 ```figura nome=tentativi
-Le due file indicano la probabilità di successo dopo il numero di interrogazioni riportato alla base. Su 64 elementi le colonne azzurre, sul fondo, raggiungono il primo massimo dopo sei iterazioni di Grover. Quelle anteriori, color ambra, comprendono la scelta finale fra gli elementi ancora inesplorati e crescono di 1/64 a ogni passo.
+Le colonne azzurre sul fondo rappresentano la probabilità di successo di Grover per una soluzione fra 64 elementi. Dopo sei interrogazioni si raggiunge il primo massimo, circa il 99,7%. Le colonne color ambra in primo piano includono la scelta finale della ricerca classica. Alla sesta interrogazione la probabilità è 7/64 e alla dodicesima raggiunge 13/64, quando per Grover è ormai prossima a zero.
 ```
 
-## Limite inferiore per la ricerca con una sola soluzione {#limite}
+## Limite inferiore al costo della ricerca di un’unica soluzione {#limite}
 
-Per dimostrare che nessun algoritmo quantistico nel modello di 4.1 può migliorare l’ordine di grandezza del numero di interrogazioni, si confrontino due esecuzioni dello stesso circuito. L’argomento, dovuto a Charles Bennett, Ethan Bernstein, Gilles Brassard e Umesh Vazirani, si basa sulla distanza fra i due stati finali.
+Per la ricerca di un’unica soluzione, l’algoritmo di Grover è ottimale nell’ordine di grandezza del numero di interrogazioni richieste nel modello della lezione 4.1. La dimostrazione di Charles Bennett, Ethan Bernstein, Gilles Brassard e Umesh Vazirani confronta due esecuzioni dello stesso circuito e stima la distanza fra gli stati finali al variare dell’oracolo.
 
-Nella prima esecuzione l’oracolo risponde sempre zero e il circuito compie $T$ interrogazioni. Subito prima della $t$-esima, si consideri la componente dello stato per la quale il registro d’ingresso contiene $y$. Si indichi con $\alpha_{y,t}$ la norma di questa componente, che comprende tutti i possibili valori dei registri di lavoro.
+Nell’esecuzione di riferimento l’oracolo risponde sempre zero e il circuito compie $T$ interrogazioni. Subito prima della $t$-esima interrogazione, si proietti lo stato sul sottospazio in cui il registro d’ingresso contiene $y$. La norma $\alpha_{y,t}$ della proiezione tiene conto di tutti i possibili valori dei registri di lavoro.
 
-Nella seconda esecuzione l’oracolo riconosce come unica soluzione $y$. A ogni interrogazione la distanza già accumulata si conserva se si applica ai due stati lo stesso operatore unitario. Per la disuguaglianza triangolare, alla distanza precedente si aggiunge al più la differenza prodotta dai due oracoli sullo stato della prima esecuzione. Sommando questi contributi si ottiene per la distanza finale il limite superiore
+Nella seconda esecuzione l’oracolo riconosce come unica soluzione $y$. Fra due interrogazioni il circuito applica a entrambi gli stati le stesse operazioni unitarie, che ne conservano la distanza. Per stimare di quanto possa aumentare la distanza a ogni interrogazione si consideri lo stato intermedio che si otterrebbe applicando il secondo oracolo allo stato di riferimento.
+
+La distanza fra questo stato intermedio e quello della seconda esecuzione è uguale alla distanza prima dell’interrogazione. Per la disuguaglianza triangolare, l’incremento è quindi al più la distanza fra i risultati dei due oracoli applicati allo stesso stato di riferimento. Sommando sulle interrogazioni si ottiene per la distanza finale il limite superiore
 
 $$2 \sum_{t=1}^{T} \alpha_{y,t},$$
 
-poiché i due oracoli coincidono fuori dalla componente di ingresso $y$ e su di essa la distanza fra i due vettori trasformati non può superare il doppio della norma di quella componente prima dell’interrogazione.
+poiché i due oracoli coincidono fuori dal sottospazio di ingresso $y$ e, su tale sottospazio, ciascuno conserva la norma della proiezione. La distanza fra le due immagini è quindi al più il doppio di questa norma.
 
-Se il circuito distingue l’assenza di soluzioni dalla presenza di una soluzione con probabilità di successo almeno 2/3 in entrambi i casi, le probabilità di rispondere «sì» differiscono di almeno 1/3. Poiché la differenza fra le probabilità di uno stesso evento non supera la distanza in norma fra i due vettori di stato, anche questa distanza è limitata inferiormente da una costante positiva indipendente da $y$. Per ricondurre la ricerca a questa decisione basta verificare con un’ulteriore interrogazione il candidato proposto dal circuito.
+Supponiamo che il circuito distingua i due casi con probabilità di successo almeno pari a 2/3 in ciascuno di essi. La probabilità che segnali l’esistenza di una soluzione è al più 1/3 nella prima esecuzione e almeno 2/3 nella seconda. La differenza fra le probabilità di uno stesso evento non supera la distanza in norma fra i vettori di stato. Tale distanza è dunque almeno 1/3 per ogni scelta di $y$.
 
-Si elevi al quadrato il limite nella (4) e si applichi la disuguaglianza di Cauchy–Schwarz alla somma sulle interrogazioni. Sommando poi su tutti gli ingressi e tenendo conto che a ogni passo la normalizzazione implica $\sum_y \alpha_{y,t}^2 = 1$, si ottiene
+Un circuito che individua l’unica soluzione con probabilità almeno 2/3 permette anche di decidere se una soluzione esista. Basta verificare con un’ulteriore interrogazione il candidato proposto, poiché in assenza di soluzioni la verifica dà sempre esito negativo.
+
+Poiché il quadrato della distanza è almeno 1/9, si può assumere questo valore come costante nella (5). Per ottenere il limite superiore si eleva al quadrato la (4) e si applica la disuguaglianza di Cauchy–Schwarz alla somma sulle interrogazioni. Sommando su tutti gli ingressi e usando a ogni passo la condizione di normalizzazione $\sum_y \alpha_{y,t}^2 = 1$ si ricava
 
 $$N \cdot \text{costante} \leq \sum_y 4\, T \sum_{t=1}^{T} \alpha_{y,t}^2 = 4\, T^2,$$
 
-da cui segue che $T$ è almeno dell’ordine di $\sqrt{N}$. La verifica aggiuntiva del candidato lascia invariato quest’ordine di grandezza.
+da cui segue che $T$ è almeno dell’ordine di $\sqrt{N}$. L’interrogazione aggiunta per verificare il candidato lascia invariato quest’ordine di grandezza.
 
-Nel lavoro pubblicato nel 1999 Christof Zalka determinò anche la costante ottimale per la ricerca con un’unica soluzione. Mostrò inoltre che, disponendo di $K$ interrogazioni simultanee, la suddivisione in parti uguali dell’insieme riduce il numero di turni di un fattore dell’ordine di $\sqrt{K}$ e che nessuna organizzazione del lavoro parallelo migliora tale ordine. Nella ricerca classica lo stesso frazionamento riduce il numero di turni di un fattore dell’ordine di $K$.
+Nel 1999 Christof Zalka determinò la costante ottimale per la ricerca con un’unica soluzione ed esaminò il caso di $K$ interrogazioni simultanee. Dividendo l’insieme in parti uguali e svolgendo una ricerca per parte si riduce il numero di turni di un fattore dell’ordine di $\sqrt{K}$. Zalka dimostrò che questa riduzione è ottimale in ordine di grandezza. Nella ricerca classica la stessa suddivisione riduce il numero di turni di un fattore dell’ordine di $K$.
 
-## Ricerca fra certificati e problemi NP-completi {#classico}
+## Ricerca di un certificato e accesso alla formula {#classico}
 
-Secondo la definizione di NP della lezione 0.4, una risposta affermativa si può verificare in tempo polinomiale se si dispone di un certificato. Quando i certificati hanno lunghezza n in bit, la ricerca esaustiva esamina nel caso peggiore $2^n$ stringhe. Se l’unica operazione disponibile è la verifica e si ammette una probabilità di errore limitata, il numero di interrogazioni richieste nel caso peggiore è dell’ordine di $2^{n/2}$, ancora esponenziale nella lunghezza del certificato.
+Per la definizione di NP della lezione 0.4, un certificato permette di verificare in tempo polinomiale una risposta affermativa. Se il certificato ha lunghezza n in bit, una ricerca esaustiva esamina nel caso peggiore $2^n$ stringhe. Se si ha accesso soltanto all’oracolo di verifica e si ammette una probabilità di errore limitata, la ricerca quantistica richiede nel caso peggiore un numero di interrogazioni dell’ordine di $2^{n/2}$, ancora esponenziale nella lunghezza del certificato.
 
-Bennett e i suoi collaboratori dimostrarono inoltre che esiste un oracolo rispetto al quale NP non è contenuta in BQP. Come per i risultati di 4.1, la conclusione dipende dall’accesso consentito all’algoritmo. Un procedimento che riceva una formula booleana può usare le informazioni sulla disposizione delle variabili e dei connettivi, che il solo esito della verifica di un’assegnazione non fornisce.
+Bennett e i suoi collaboratori dimostrarono inoltre che esiste un oracolo rispetto al quale NP non è contenuta in BQP. La portata di questo risultato dipende, come nella lezione 4.1, dalle informazioni accessibili all’algoritmo. Un algoritmo che riceva una formula booleana può esaminare la disposizione delle variabili e dei connettivi, mentre l’oracolo di verifica restituisce soltanto il valore di verità della formula sull’assegnazione proposta.
 
-Se un algoritmo classico sfrutta la struttura di una formula per escludere in anticipo intere famiglie di assegnazioni, il costo di quell’algoritmo è il termine di confronto pertinente. La lezione 6.3 esamina il caso in cui sia possibile incorporare nel circuito quantistico un procedimento che già favorisca le soluzioni.
+Dalla struttura della formula un algoritmo classico può talvolta dedurre che intere famiglie di assegnazioni siano da escludere. Per valutare il vantaggio della ricerca quantistica occorre allora confrontarne il costo con quello del procedimento classico che sfrutta queste deduzioni. La lezione 6.3 esamina come incorporare nel circuito una preparazione che già favorisca le soluzioni.
 
 ## Esercizio: Diffusore a tre qubit per due soluzioni fra otto {#due_su_otto}
 
-L’oracolo del programma riconosce 001 e 101. Poiché $\sin\theta = 1/2$, il vettore parte da 30° e dopo una sola iterazione raggiunge l’asse delle soluzioni. Si inserisca il diffusore a tre qubit prima della misura, lasciando invariate le altre istruzioni. Le due stringhe devono risultare equiprobabili.
+L’oracolo riconosce 001 e 101, due stringhe su otto. Poiché $\sin\theta = 1/2$, l’angolo iniziale è di 30° e una sola iterazione porta il vettore sull’asse delle soluzioni. Si completi il circuito inserendo il diffusore a tre qubit fra l’oracolo e la misura, in modo che ciascuna delle due stringhe abbia probabilità 1/2.
 
 ```inizio
 qubit[3] q;
@@ -178,8 +182,8 @@ h q;
 c = measure q;
 ```
 ```regola dopo=6
-Si conservino la preparazione, l’oracolo e la misura. Si controlli che il diffusore rifletta rispetto allo stato uniforme per ogni ingresso, a meno di una fase globale.
+Si lascino invariate la preparazione, l’interrogazione e la misura. Il blocco inserito deve realizzare su ogni ingresso la riflessione rispetto allo stato uniforme, a meno di una fase globale.
 ```
 ```suggerimento
-Per distinguere 000 dalle altre stringhe si possono invertire i tre qubit prima e dopo una porta Z con due controlli. Si consideri in quale base questa operazione realizza il diffusore a meno di una fase globale.
+Invertendo i tre qubit prima e dopo una porta Z con due controlli si cambia il segno della sola componente di 000. Per ricavare il diffusore si individui il cambiamento di base che scambia 000 con lo stato uniforme.
 ```

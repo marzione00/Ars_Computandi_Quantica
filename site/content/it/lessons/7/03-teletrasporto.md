@@ -4,27 +4,27 @@ obiettivo: Ricavare dalle misure di Alice le correzioni di Bob e distinguere lo 
 simbolo: teletrasporto
 fonti: C. H. Bennett e altri, Teleporting an Unknown Quantum State via Dual Classical and Einstein–Podolsky–Rosen Channels, 1993 | D. Bouwmeester e altri, Experimental Quantum Teleportation, 1997 | D. Boschi e altri, Experimental Realization of Teleporting an Unknown Pure Quantum State, 1998 | Mermin, §6.5 | Wilde, §6.2
 ---
-Nella codifica superdensa, una volta condivisa la coppia di Bell, Alice invia un qubit e Bob ricava due bit da una misura congiunta. Nel **teletrasporto** è Alice a eseguire la misura congiunta, sul proprio qubit della coppia e su un terzo qubit di cui intende trasferire lo stato. I due bit con cui comunica l’esito consentono a Bob di riprodurre quello stato sul proprio qubit, anche quando nessuno dei due ne conosce le ampiezze.
+Nella codifica superdensa Alice invia il proprio qubit della coppia di Bell e Bob, misurando la coppia, legge due bit. Nel **teletrasporto** la misura congiunta spetta ad Alice, che la esegue sul proprio qubit della coppia e sul qubit di cui vuole trasferire lo stato. Conosciuti i due bit che Alice gli comunica, Bob può riprodurre lo stato sul proprio qubit, anche se nessuno dei due interlocutori ne conosce le ampiezze.
 
-Charles Bennett, Gilles Brassard, Claude Crépeau, Richard Jozsa, Asher Peres e William Wootters descrissero il protocollo nel 1993. Le prime realizzazioni con fotoni furono pubblicate nel 1997 dal gruppo di Anton Zeilinger a Innsbruck e nel 1998 da quello di Francesco De Martini a Roma.
+Charles Bennett, Gilles Brassard, Claude Crépeau, Richard Jozsa, Asher Peres e William Wootters descrissero il protocollo nel 1993. Fra le prime realizzazioni con fotoni figurano quelle pubblicate nel 1997 dal gruppo di Anton Zeilinger a Innsbruck e nel 1998 dal gruppo di Francesco De Martini a Roma.
 
-## Misura di Bell e correzioni sul qubit di Bob {#protocollo}
+## Stato di Bob condizionato all’esito della misura di Bell {#protocollo}
 
-Sia $\ket{\psi} = \alpha\ket{0} + \beta\ket{1}$ lo stato del qubit `m` da trasferire. Alice possiede anche il qubit `a` della coppia di Bell, mentre Bob dispone di `b`. Nella tabella di 7.2 si indichi con $\ket{B_{ij}}$ lo stato della riga corrispondente al messaggio di cifre i e j. Sviluppando il prodotto iniziale nella base di Bell dei qubit `m` e `a` si ottiene
+Sia $\ket{\psi} = \alpha\ket{0} + \beta\ket{1}$ lo stato da trasferire, inizialmente sul qubit `m` di Alice. Alice dispone anche di `a`, mentre l’altro membro della coppia di Bell, `b`, si trova presso Bob. Indichiamo con $\ket{B_{ij}}$ lo stato che nella tabella della lezione 7.2 corrisponde al messaggio di cifre i e j. Sviluppando lo stato iniziale nella base di Bell dei due qubit `m` e `a` di Alice si ottiene
 
 $$\ket{\psi}_m \ket{B_{00}}_{ab} = \frac{1}{2} \sum_{i,j} \ket{B_{ij}}_{ma} \otimes X^j Z^i \ket{\psi}_b.$$
 
-Per verificare la (1) si possono raggruppare i quattro termini del prodotto iniziale secondo la parità delle prime due cifre. Le coppie 00 e 11 si esprimono mediante la somma e la differenza dei due stati di Bell di parità pari, mentre per 01 e 10 si usano i due stati di parità dispari.
+Per verificare la (1) si raggruppino i quattro termini del prodotto a sinistra secondo la parità delle prime due cifre. La somma dei due stati di Bell di parità pari isola il termine 00 e la loro differenza isola 11. Per la parità dispari, le stesse combinazioni isolano 01 e 10. Raccogliendo i coefficienti di ciascuno stato di Bell si ricavano le due ampiezze del qubit di Bob per l’esito corrispondente.
 
-Poiché i quattro termini a destra hanno norma 1/2, ogni esito della misura di Alice ha probabilità 1/4. Per un dato esito lo stato di Bob è $X^j Z^i \ket{\psi}$. Ricevuti i bit $i$ e $j$, Bob inverte le operazioni nell’ordine opposto a quello in cui agiscono nel prodotto. Applica quindi $X$ se $j = 1$ e poi $Z$ se $i = 1$, recuperando $\ket{\psi}$.
+I quattro termini a destra nella (1) hanno norma 1/2, per cui ogni esito della misura di Alice ha probabilità 1/4. Condizionato a un dato esito, lo stato di Bob è $X^j Z^i \ket{\psi}$. Ricevuti i bit $i$ e $j$, Bob può annullare le trasformazioni nell’ordine inverso a quello in cui agiscono nel prodotto. Applica prima $X$ se $j = 1$ e poi $Z$ se $i = 1$, recuperando così $\ket{\psi}$.
 
 ```figura nome=teletrasporto
-Per l’esito 10 la misura di Alice lascia sul qubit b lo stato iniziale con il segno della seconda ampiezza invertito. Il riquadro verde trasporta i due bit da Alice a Bob, che applica Z e ripristina il segno originario.
+Per l’esito 10 la prima ampiezza del qubit b coincide con quella dello stato da trasferire e la seconda ha segno opposto. Ricevuti i due bit rappresentati nel riquadro verde, Bob applica Z e ripristina il segno originario.
 ```
 
-Alice realizza la misura di Bell applicando una CNOT da `m` ad `a`, poi H a `m` e infine misurando i due qubit nella base di calcolo. Nel programma lo stato da trasferire ha ampiezze 3/5 e 4/5. La rotazione che lo prepara è nota a chi esegue la simulazione e serve anche a verificare il risultato.
+Per misurare nella base di Bell, Alice applica una CNOT con controllo `m` e bersaglio `a`, poi una H a `m` e infine misura entrambi i qubit nella base di calcolo. Nel programma una rotazione prepara lo stato di ampiezze 3/5 e 4/5. La conoscenza di questa rotazione permette a chi esegue la simulazione di verificare il trasferimento.
 
-Il teletrasporto termina con le correzioni di Bob. Le ultime due istruzioni costituiscono una prova separata, nella quale si applica al qubit `b` l’inversa della preparazione e lo si misura. Se lo stato è stato trasferito correttamente, l’ultima cifra di ogni esito è zero.
+Il teletrasporto si conclude con le correzioni di Bob. Le ultime due istruzioni verificano il risultato applicando a `b` la rotazione inversa e misurando il qubit nella base di calcolo. Se il trasferimento è esatto, la rotazione riporta il qubit nello stato zero per ciascuno dei quattro esiti di Alice.
 
 ```esempio vista=spheres
 // Il circuito trasferisce da m a b lo stato di ampiezze 3/5 e 4/5.
@@ -71,40 +71,42 @@ r = measure b;
 110 1/4
 ```
 
-Nella tabella le prime due cifre sono quelle comunicate da Alice e la terza è il valore di `r`. Per esempio, la riga 100 corrisponde all’esito 10 della figura e alla verifica riuscita. Nella scheda **Sfere** si confronti la direzione iniziale del vettore di `m` con quella del vettore di `b` subito dopo le correzioni, prima della rotazione di verifica. A quel punto `m` si trova già in uno stato della base di calcolo, cosicché del qubit iniziale non rimane una seconda copia.
+Nella tabella le prime due cifre riportano l’esito comunicato da Alice e la terza il risultato `r` della verifica. La riga 100, per esempio, riunisce in un’unica stringa l’esito 10 della figura e lo zero ottenuto dopo la rotazione inversa.
 
-## Stato locale di Bob prima dell’arrivo dei due bit {#due_bit}
+Nella scheda **Sfere** si confronti la direzione del vettore di `m` subito dopo la preparazione con quella del vettore di `b` fra le correzioni e la verifica. Al passo 9 il vettore di `b` ha la direzione che quello di `m` aveva al passo 1. A questo punto la misura di Alice ha già lasciato `m` in uno stato della base di calcolo.
 
-Per descrivere il qubit di Bob senza conoscere l’esito di Alice occorre prendere la media delle quattro matrici densità associate ai termini della (1), con peso 1/4 ciascuna. I termini fuori diagonale si cancellano a coppie per effetto dei segni opposti. Lo scambio fra le due ampiezze rende uguali i termini diagonali, entrambi pari a 1/2.
+## Matrice densità di Bob prima della comunicazione classica {#due_bit}
 
-Lo stato misto risultante è indipendente da $\ket{\psi}$. Bob può dunque eseguire una misura prima di ricevere i due bit, ma la distribuzione degli esiti non contiene informazioni sullo stato da trasferire. La necessità della comunicazione classica esclude la trasmissione di segnali a velocità superiore a quella della luce.
+In assenza dei due bit di Alice, la matrice densità del qubit di Bob si ottiene mediando con pesi uguali a 1/4 le quattro matrici densità associate ai termini della (1). A parità di secondo bit, i due valori del primo danno termini fuori diagonale di segno opposto, che si cancellano. Lo scambio delle ampiezze dovuto alla X fa sì che, mediando sui valori del secondo bit, entrambi gli elementi diagonali valgano 1/2.
 
-Il confronto fra i due protocolli richiede di distinguere la coppia distribuita in anticipo dal sistema che attraversa il canale dopo la scelta del messaggio o dello stato.
+Si ottiene dunque lo stesso stato misto per ogni stato di ingresso $\ket{\psi}$. Prima di ricevere i due bit, Bob ottiene quindi la stessa distribuzione degli esiti per ogni possibile stato di ingresso, qualsiasi misura locale scelga di eseguire. Il teletrasporto richiede la comunicazione classica e non consente di inviare segnali a velocità superiore a quella della luce.
+
+Per confrontare i due protocolli conviene distinguere la coppia di Bell distribuita in anticipo da ciò che Alice invia dopo aver scelto il messaggio o lo stato da trasferire.
 
 | Protocollo | Risorse consumate | Risultato |
 |---|---|---|
 | codifica superdensa | una coppia di Bell, un qubit inviato | due bit trasmessi |
 | teletrasporto | una coppia di Bell, due bit inviati | un qubit trasmesso |
 
-Ciascuna riga esprime una relazione fra risorse nel senso discusso da Wilde. Per esempio, un canale classico capace di trasmettere due bit, insieme con una coppia di Bell, permette di simulare un uso di un canale ideale per un qubit. La coppia viene consumata e per ripetere l’operazione occorre distribuirne un’altra.
+Ogni riga indica quali risorse permettono di simulare un canale, nel senso discusso da Wilde. Nella seconda, per esempio, la coppia di Bell e due usi di un canale classico da un bit permettono di simulare un uso di un canale ideale per un qubit. La misura congiunta consuma la coppia, per cui una nuova trasmissione richiede una nuova coppia condivisa.
 
-## Scambio di entanglement e applicazione di porte mediante teletrasporto {#applicazioni}
+## Scambio di entanglement e teletrasporto di porte {#applicazioni}
 
-Se il qubit `m` è parte di una seconda coppia di Bell, le operazioni di Alice e Bob trasferiscono a `b` anche le correlazioni con l’altro membro della coppia. Nel primo esempio della raccolta i due qubit estremi diventano così entangled pur senza aver interagito fra loro. Lo scambio di entanglement permette ai **ripetitori quantistici** di collegare tratti di una linea sui quali siano già state distribuite coppie indipendenti.
+Se `m` appartiene a un’altra coppia di Bell, il trasferimento dello stato preserva anche le correlazioni con l’altro membro della coppia, che ora risulta entangled con `b`. Nel primo esempio della raccolta i due qubit agli estremi della linea acquistano così correlazioni pur senza avere interagito fra loro. Su questo scambio di entanglement si fonda l’impiego dei **ripetitori quantistici** per collegare tratti di linea lungo i quali si sono distribuite coppie indipendenti.
 
-Nel calcolo con correzione degli errori si può preparare separatamente uno stato ausiliario che dipende dalla porta da eseguire. Una misura congiunta sul dato e su parte dell’ausiliario, seguita dalle correzioni associate all’esito, trasferisce il dato trasformato sul registro di uscita. Per alcune porte, fra cui la T, si può così concentrare parte del lavoro nella preparazione e nella verifica degli stati ausiliari.
+Nel calcolo con correzione degli errori si può incorporare la porta da eseguire nella preparazione di uno stato ausiliario. Una misura congiunta sul dato e su parte dell’ausiliario, seguita dalle correzioni determinate dall’esito, restituisce sul registro di uscita lo stato trasformato dalla porta. Per alcune porte, fra cui la T, parte del lavoro può quindi svolgersi prima che sia disponibile il dato, preparando e verificando gli stati ausiliari.
 
-## Comunicazione pubblica nel teletrasporto e nel cifrario di Vernam {#classico}
+## Distribuzione dei bit pubblici nel teletrasporto e nel cifrario di Vernam {#classico}
 
-Nel cifrario di Vernam della lezione 0.5, Alice combina il bit $m$ del messaggio con un bit $k$ uniforme, indipendente dal messaggio e condiviso in anticipo con Bob. Il valore trasmesso $m \oplus k$ assume i valori zero e uno con la stessa probabilità, qualunque sia il messaggio. Bob recupera $m$ sommando di nuovo modulo due il bit $k$ che ha conservato.
+Nel cifrario di Vernam della lezione 0.5, Alice somma modulo due al bit $m$ del messaggio un bit $k$ uniforme, indipendente dal messaggio e già condiviso con Bob. Il bit trasmesso $m \oplus k$ vale zero o uno con la stessa probabilità per entrambi i valori del messaggio. Bob recupera $m$ sommando di nuovo modulo due il bit $k$ che ha conservato.
 
-L’identità $m = (m \oplus k) \oplus k$ chiarisce il ruolo della correlazione iniziale. Come nel teletrasporto, il dato pubblico preso da solo ha la stessa distribuzione per ogni ingresso e determina l’operazione che il destinatario deve eseguire. Nel caso quantistico le quattro alternative della (1) richiedono due bit per specificare le correzioni.
+Nell’identità $m = (m \oplus k) \oplus k$ il destinatario combina il bit pubblico con il bit di cui già dispone. Anche nel teletrasporto la distribuzione dei dati pubblici è indipendente dallo stato iniziale. I due bit comunicati da Alice indicano a Bob quale delle quattro trasformazioni della (1) debba invertire.
 
-## Esercizio: Correzioni controllate prima della misura {#rinviata}
+## Esercizio: Correzioni con controllo quantistico e misura rinviata {#rinviata}
 
-Si supponga di poter agire con porte congiunte sui tre qubit nello stesso laboratorio. Invece di misurare subito `m` e `a`, si usino questi qubit come controlli delle correzioni su `b`. Si completi il circuito lasciando invariate le altre istruzioni. Il controllo della soluzione verifica l’azione su stati diversi del bersaglio per ciascuna coppia di valori dei controlli.
+Si supponga che i tre qubit si trovino nello stesso laboratorio e che si possano applicare porte congiunte. Rinviando la misura di `m` e `a`, si usino questi due qubit come controlli delle correzioni su `b`. Si inseriscano le due porte lasciando invariate le istruzioni già presenti. Il correttore esamina l’azione delle porte su stati diversi del bersaglio per ciascuna delle quattro configurazioni dei controlli.
 
-Questa variante richiede che i qubit di Alice possano interagire con quello di Bob. Nel protocollo a distanza, invece, Bob riceve soltanto i due bit classici.
+Nel protocollo a distanza l’interazione diretta fra i qubit di Alice e quello di Bob è sostituita dalla comunicazione dei due bit classici.
 
 ```inizio
 qubit m;
@@ -159,8 +161,8 @@ bit r;
 r = measure b;
 ```
 ```regola dopo=5 bersaglio=b controlli="m a"
-Si conservino le istruzioni iniziali. Le correzioni devono agire su b per ogni stato di ingresso e per ciascuna coppia di valori di m e a.
+Si conservino le istruzioni già presenti e si verifichi l’azione delle correzioni su `b` per ogni stato di ingresso e per ciascuna coppia di valori di `m` e `a`.
 ```
 ```suggerimento
-Se si rinvia la misura di `a`, all’istruzione `if (c[0] == 1) x b;` corrisponde una porta `cx` con controllo `a` e bersaglio `b`. Si applichi lo stesso criterio alla correzione del segno.
+Se si rinvia la misura di `a`, il controllo classico di `if (c[0] == 1) x b;` si traduce in una porta `cx` con controllo `a` e bersaglio `b`. Si individui allo stesso modo il qubit che controlla la correzione del segno.
 ```
