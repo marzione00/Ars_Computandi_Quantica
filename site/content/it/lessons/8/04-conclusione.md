@@ -4,33 +4,39 @@ obiettivo: Confrontare le due formulazioni della tesi di Church–Turing e disti
 simbolo: nastro
 fonti: A. M. Turing, On Computable Numbers, 1936 | R. P. Feynman, Simulating Physics with Computers, 1982 | D. Deutsch, Quantum Theory, the Church–Turing Principle and the Universal Quantum Computer, 1985 | F. Arute e altri, Quantum Supremacy Using a Programmable Superconducting Processor, 2019 | R. Raz, A. Tal, Oracle Separation of BQP and PH, 2019
 ---
-La macchina universale di Turing della lezione 0.1 esegue le istruzioni di un’altra macchina a partire dalla descrizione che ne riceve sul nastro. In modo analogo, il simulatore del laboratorio legge la descrizione di un circuito quantistico e calcola le probabilità dei suoi esiti.
+Per eseguire un nuovo programma sulla macchina universale di Turing della lezione 0.1 basta cambiare le istruzioni scritte sul nastro. In modo analogo, il simulatore del laboratorio legge la descrizione di un circuito, ne esegue le istruzioni e calcola le probabilità degli esiti delle misure.
 
-Per rappresentare lo stato dei quattro qubit del circuito che conclude la lezione bastano sedici ampiezze complesse. Con quaranta qubit lo stesso metodo richiederebbe oltre mille miliardi di ampiezze. La distinzione fra la possibilità di simulare un calcolo e le risorse necessarie per eseguirlo è alla base del confronto fra la tesi di Church–Turing della lezione 0.1 e la sua formulazione estesa, discussa nella lezione 4.1.
+Il simulatore rappresenta lo stato dei quattro qubit dell’ultimo circuito di questa lezione con sedici ampiezze complesse. Per quaranta qubit, lo stesso procedimento richiederebbe oltre mille miliardi di ampiezze. La tesi di Church–Turing della lezione 0.1 riguarda la possibilità di eseguire il calcolo, mentre la formulazione estesa della lezione 4.1 pone un vincolo anche sulle risorse necessarie alla simulazione.
 
 ```figura nome=storia
-Fra le sette date della cronologia, il 1936 e il 1985 corrispondono alle due nozioni di macchina universale discusse nel testo. La prima esegue le istruzioni di una macchina di Turing qualsiasi, la seconda estende la simulazione ai sistemi quantistici.
+Nella cronologia il 1936 e il 1985 corrispondono a due formulazioni dell’universalità. La macchina universale di Turing può eseguire il programma di qualunque macchina di Turing descritta sul nastro, mentre nel modello di Deutsch la simulazione si estende ai sistemi quantistici.
 ```
 
-## Calcolabilità di una funzione e costo della simulazione {#tesi}
+## Calcolabilità e costo della rappresentazione dello stato {#tesi}
 
-Secondo la **tesi di Church–Turing**, ogni funzione calcolabile mediante un procedimento effettivo è calcolabile da una macchina di Turing. Per stabilire se un nuovo modello sia compatibile con la tesi occorre precisare come si ottengono le istruzioni del calcolo a partire dall’ingresso.
+La **tesi di Church–Turing** afferma che ogni funzione calcolabile mediante un procedimento effettivo è calcolabile da una macchina di Turing. Per applicare la tesi al calcolo quantistico occorre precisare sia come si costruisca il circuito a partire dall’ingresso sia come si calcolino gli effetti delle singole porte.
 
-Nei modelli quantistici considerati in 4.1, un algoritmo classico genera la descrizione del circuito per ogni lunghezza dell’ingresso e gli elementi delle matrici delle porte si possono calcolare con precisione arbitraria. Per un registro di $n$ qubit, una macchina di Turing può quindi aggiornare, porta dopo porta, le $2^n$ ampiezze dello stato e approssimare la probabilità di accettazione.
+Nel modello della lezione 4.1 un algoritmo classico genera la descrizione del circuito per ogni lunghezza dell’ingresso. Poiché gli elementi delle matrici delle porte sono calcolabili con precisione arbitraria, per un registro di $n$ qubit una macchina di Turing può aggiornare le $2^n$ ampiezze dopo ogni porta e approssimare la probabilità di accettazione.
 
-Per i problemi di decisione in BQP, la probabilità di accettazione è al più 1/3 quando la risposta corretta è negativa e almeno 2/3 quando è positiva. Basta allora calcolarla con errore inferiore a 1/6 e confrontare il risultato con 1/2. Se una famiglia di circuiti generata in questo modo decidesse il problema dell’arresto, la simulazione fornirebbe il procedimento che la dimostrazione di 0.1 esclude.
+Per i problemi di decisione in BQP, la probabilità di accettazione è al più 1/3 quando la risposta è negativa e almeno 2/3 quando è positiva. Per decidere il problema basta quindi che la macchina di Turing approssimi la probabilità con un errore assoluto inferiore a 1/6. La stima sarà inferiore a 1/2 nel primo caso e superiore a 1/2 nel secondo.
 
-Nella simulazione appena descritta, a parità di precisione, ogni qubit aggiunto raddoppia la memoria occupata dalle ampiezze. Il costo di questa particolare rappresentazione lascia aperta la possibilità di una simulazione più economica.
+Se una famiglia di circuiti generata con queste regole decidesse il problema dell’arresto con le stesse garanzie di successo, la simulazione fornirebbe un procedimento effettivo per risolverlo, in contraddizione con il risultato della lezione 0.1.
 
-La **tesi di Church–Turing estesa**, nella formulazione di 4.1, richiede che una macchina di Turing probabilistica possa simulare ogni calcolo fisicamente realizzabile con un aumento al più polinomiale del tempo di esecuzione. Se tutte le famiglie di circuiti che definiscono BQP fossero fisicamente realizzabili con un costo polinomiale, la tesi estesa implicherebbe l’inclusione di BQP in BPP. Per l’inclusione inversa, dimostrata in 4.1, le due classi coinciderebbero.
+A parità di precisione, ogni qubit aggiunto raddoppia la memoria occupata dalle ampiezze. Questo conteggio riguarda la simulazione che conserva l’intero vettore di stato e lascia aperta la possibilità di calcolare la risposta con un procedimento meno costoso.
 
-Nel 1982 Richard Feynman esaminò il costo della simulazione dei sistemi quantistici e propose di affidarla a un sistema soggetto alle stesse leggi fisiche. Tre anni dopo David Deutsch descrisse una macchina quantistica universale e propose di assumere come principio fisico la possibilità di simulare ogni sistema realizzabile con mezzi finiti. Per valutare l’efficienza di una simulazione occorre inoltre stabilire come cresca il tempo di calcolo al variare delle dimensioni del sistema e della precisione richiesta.
+Secondo la **tesi di Church–Turing estesa**, nella formulazione della lezione 4.1, una macchina di Turing probabilistica può simulare ogni calcolo fisicamente realizzabile con un aumento al più polinomiale del tempo di esecuzione.
 
-## Numero di interrogazioni, tempo di calcolo e probabilità di successo {#vantaggi}
+Supponiamo che le famiglie di circuiti che definiscono BQP siano fisicamente realizzabili con un costo polinomiale. La simulazione prevista dalla tesi estesa permetterebbe allora di decidere in tempo polinomiale e con errore limitato ogni problema di BQP. Si avrebbe quindi l’inclusione di BQP in BPP e, per l’inclusione inversa dimostrata nella lezione 4.1, le due classi coinciderebbero.
 
-Nell’algoritmo di Deutsch–Jozsa la scelta del criterio di successo modifica il confronto con i procedimenti classici. Se si esige la certezza della risposta, nel caso peggiore occorre leggere oltre metà della tabella della funzione per riconoscerla come costante. Se si ammette una probabilità di errore prefissata, basta estrarre un numero di ingressi indipendente dalla lunghezza della tabella, scegliendoli in modo uniforme e con reinserimento. Quando la funzione è bilanciata, dopo la prima lettura ogni nuova interrogazione dimezza la probabilità che tutti i valori osservati coincidano.
+Nel 1982 Richard Feynman esaminò il costo della simulazione dei sistemi quantistici e propose di affidarla a un sistema soggetto alle stesse leggi fisiche. Tre anni dopo David Deutsch descrisse una macchina quantistica universale e formulò come principio fisico la possibilità di simulare ogni sistema realizzabile con mezzi finiti. Per valutare l’efficienza della simulazione occorre stabilire come cresca il tempo di calcolo al variare delle dimensioni del sistema e della precisione richiesta.
 
-La tabella indica per ciascun confronto la grandezza a cui si riferisce il vantaggio. Nel gioco di Bell di 2.5, per esempio, il vincolo imposto ai giocatori riguarda la possibilità di comunicare dopo aver ricevuto gli ingressi.
+## Criteri di confronto fra algoritmi classici e quantistici {#vantaggi}
+
+Nel problema di Deutsch–Jozsa si sa che la funzione è costante oppure bilanciata. Per riconoscere con certezza una funzione costante, un algoritmo classico deve leggere nel caso peggiore più di metà della tabella, poiché fino a quel punto una funzione bilanciata potrebbe dare le stesse risposte.
+
+Se si ammette una probabilità di errore prefissata, si possono scegliere gli ingressi a caso, in modo uniforme e con reinserimento. Per una funzione bilanciata, dopo la prima lettura ogni nuova interrogazione dimezza la probabilità che tutti i valori osservati coincidano. Si passa così da 1/8 con quattro letture a 1/64 con sette, qualunque sia la lunghezza della tabella.
+
+Il criterio di successo va quindi specificato insieme alla grandezza che si confronta. Per esempio, nella prima riga della tabella si richiede la certezza della risposta e si conta il numero di interrogazioni. Nell’ultima, relativa al gioco di Bell della lezione 2.5, si vieta ai giocatori di comunicare dopo aver ricevuto gli ingressi e si confrontano le probabilità di vittoria.
 
 | Caso | Vantaggio quantistico | Portata del risultato |
 |---|---|---|
@@ -41,19 +47,19 @@ La tabella indica per ciascun confronto la grandezza a cui si riferisce il vanta
 | Shor | superiore a ogni polinomio rispetto al miglior algoritmo classico conosciuto | congetturato |
 | gioco di Bell (CHSH) | probabilità di vittoria da 3/4 a circa 0,854 | ingressi uniformi e indipendenti, senza comunicazione |
 
-Contare le interrogazioni equivale ad assegnare costo unitario a ogni chiamata dell’oracolo, qualunque sia il circuito necessario a realizzarlo. Per passare al tempo di esecuzione occorre includere anche quel circuito e le operazioni che l’algoritmo compie fra due chiamate.
+Nel conteggio delle interrogazioni ogni chiamata dell’oracolo ha costo unitario. Per stimare il tempo di esecuzione occorre conoscere anche la durata del circuito che realizza l’oracolo e quella delle operazioni che l’algoritmo esegue fra due chiamate.
 
-Un altro uso degli oracoli, introdotto in 4.1, consiste nel mettere la stessa operazione a disposizione di due modelli di calcolo e confrontare le classi di problemi che ne risultano. Nel lavoro diffuso nel 2018 e pubblicato nel 2019, Ran Raz e Avishay Tal costruirono un oracolo rispetto al quale BQP contiene problemi estranei alla gerarchia polinomiale, una successione di classi che comprende P e NP. La separazione ottenuta dipende dall’accesso a quell’oracolo.
+Nella lezione 4.1 gli oracoli servivano anche a confrontare due modelli di calcolo ai quali si concede l’accesso alla stessa operazione. Nel lavoro diffuso nel 2018 e pubblicato nel 2019, Ran Raz e Avishay Tal costruirono un oracolo rispetto al quale BQP contiene problemi che non appartengono alla gerarchia polinomiale, una successione di classi che comprende P e NP. La separazione vale per le classi definite rispetto a quell’oracolo.
 
-Nella ricerca senza struttura il teorema di Bennett, Bernstein, Brassard e Vazirani fornisce un limite inferiore al numero di interrogazioni di qualunque algoritmo quantistico a errore limitato. Nel problema della soddisfacibilità di 0.4, invece, l’algoritmo ha accesso all’intera formula booleana e può sfruttarne la struttura. Il limite sulla ricerca lascia quindi aperta la questione dell’appartenenza dei problemi NP-completi a BQP.
+Nella ricerca senza struttura, il teorema di Bennett, Bernstein, Brassard e Vazirani stabilisce un limite inferiore al numero di interrogazioni per qualunque algoritmo quantistico a errore limitato. Nel problema della soddisfacibilità della lezione 0.4, l’algoritmo dispone dell’intera formula booleana e può esaminarne la struttura. Il limite dimostrato per la ricerca senza struttura lascia quindi aperta la questione dell’appartenenza dei problemi NP-completi a BQP.
 
-## Campionamento di un circuito e confronto dei tempi di esecuzione {#esperimento}
+## Campionamento su Sycamore e stima dei tempi di simulazione {#esperimento}
 
-Nell’esperimento del 2019 descritto da Frank Arute e collaboratori, i ricercatori di Google impiegarono circa 200 secondi per raccogliere un milione di esiti di uno stesso circuito generato casualmente sui 53 qubit attivi del processore Sycamore. Per ottenere un campione di qualità comparabile su un supercalcolatore classico, gli autori stimavano allora un tempo di circa diecimila anni.
+Nell’esperimento del 2019 descritto da Frank Arute e collaboratori, i ricercatori di Google raccolsero in circa 200 secondi un milione di esiti di uno stesso circuito generato casualmente ed eseguito sui 53 qubit attivi del processore Sycamore. Per ottenere un campione di qualità comparabile su un supercalcolatore classico, gli autori stimarono un tempo di circa diecimila anni.
 
-Mentre i 200 secondi misurano la durata delle esecuzioni sul dispositivo, la stima dei diecimila anni dipende dagli algoritmi di simulazione presi in esame e può cambiare anche se il circuito e la precisione richiesta rimangono gli stessi. La tesi estesa riguarda invece l’andamento del costo lungo un’intera famiglia di circuiti di dimensioni crescenti.
+A circuito e precisione invariati, la stima dei diecimila anni può diminuire con il perfezionamento dei metodi di simulazione, mentre i 200 secondi restano il tempo misurato su Sycamore. Entrambi i valori si riferiscono a un calcolo di dimensione fissata. La tesi estesa riguarda la crescita del costo lungo un’intera famiglia di circuiti.
 
-Nel programma seguente il primo strato di porte H assegna la stessa probabilità, 1/16, a ciascuno dei sedici esiti di un registro di quattro qubit. Le porte intermedie modificano soltanto le fasi delle ampiezze. Le differenze di fase incidono sulle probabilità di lettura quando l’ultimo strato di H combina le ampiezze con segni diversi per ciascun esito.
+Nel circuito a quattro qubit del laboratorio, il primo strato di porte H assegna a ciascuna delle sedici stringhe ampiezza 1/4 e quindi probabilità 1/16. Le porte intermedie modificano le fasi delle ampiezze conservandone i moduli. Con l’ultimo strato di H, ciascuna ampiezza di uscita si ottiene sommando i contributi delle sedici stringhe con segni che dipendono dall’esito. Le differenze di fase incidono così sulle probabilità di misura.
 
 ```esempio vista=results
 // Il circuito viene eseguito più volte con le stesse porte.
@@ -78,19 +84,21 @@ h q;
 c = measure q;
 ```
 
-Nella scheda **Risultati** gli esiti 0000 e 1000 hanno la stessa probabilità, circa il 15,36%, anche quando nell’ultima colonna compaiono conteggi diversi. Selezionando cento ripetizioni e premendo più volte **Ripeti il campione**, si osserva come variano le frequenze da un campione all’altro. Se invece si elimina soltanto l’ultima istruzione `h q;` e si esegue di nuovo il programma, la probabilità di ciascun esito torna a 1/16, pari al 6,25%.
+Nella scheda **Risultati** le righe 0000 e 1000 riportano la stessa probabilità, circa il 15,36% per ciascun esito. Nell’ultima colonna compaiono i conteggi osservati, che possono differire anche quando le probabilità coincidono. Si scelgano cento ripetizioni e si confrontino i conteggi delle due righe in più campioni, usando il comando **Ripeti il campione**.
 
-## Dalla simulazione di un circuito alla stima di una grandezza fisica {#aperto}
+Per isolare l’effetto dell’ultimo strato di porte H si elimini soltanto la seconda istruzione `h q;` e si esegua di nuovo il programma. Poiché le porte intermedie hanno conservato i moduli delle ampiezze, tutte le stringhe hanno ora probabilità 1/16, pari al 6,25%.
 
-Le inclusioni fra P, BPP, BQP e PSPACE dimostrate in 4.1 lasciano aperta la possibilità che esista un problema di decisione appartenente a BQP ed estraneo a BPP. Dimostrarne l’esistenza comporterebbe anche la separazione fra P e PSPACE, poiché l’uguaglianza fra le due classi estreme della catena implicherebbe quella di tutte le classi intermedie.
+## Precisione e risorse nella simulazione quantistica {#aperto}
 
-Per valutare il beneficio di una simulazione quantistica in un caso concreto si può riprendere il problema da cui muoveva Feynman. Se, per esempio, interessa l’energia di una molecola, il confronto fra i metodi di calcolo ha senso una volta fissato l’errore che si è disposti ad accettare sulla stima dell’energia. Nel costo del procedimento quantistico rientrano allora, oltre alle porte che simulano l’evoluzione, la preparazione dello stato e le misure necessarie per raggiungere la precisione richiesta.
+Dalle inclusioni fra P, BPP, BQP e PSPACE dimostrate nella lezione 4.1 segue che, se P e PSPACE coincidessero, anche le due classi intermedie coinciderebbero. Basterebbe quindi esibire un problema di decisione che appartenga a BQP e dimostrare che è estraneo a BPP per separare anche P e PSPACE. Resta da stabilire se un tale problema esista.
 
-Il tempo di esecuzione dipende infine dal dispositivo su cui si realizza il circuito. Come si è visto in 7.5, la protezione di un qubit logico richiede un numero di qubit fisici che cresce con la distanza del codice. Già nel caso ideale, senza errori, due circuiti che preparano lo stesso stato con lo stesso numero di porte possono richiedere tempi diversi, a seconda di quante porte si possono eseguire in parallelo.
+Per valutare il vantaggio di un metodo di simulazione nel caso fisico discusso da Feynman occorre fissare la grandezza da stimare e l’errore ammesso. Se si cerca, per esempio, l’energia di una molecola, la precisione della stima dipende anche dal numero di misure. Il confronto dei costi deve quindi comprendere, oltre alle porte che simulano l’evoluzione, la preparazione dello stato e le ripetizioni necessarie per raggiungere la precisione assegnata.
 
-## Esercizio: Profondità minima per preparare uno stato GHZ su quattro qubit {#ghz}
+Il passaggio dal circuito al dispositivo introduce altri costi. Nella memoria della lezione 7.5, per esempio, il numero di qubit fisici necessari per proteggere un qubit logico cresce con la distanza del codice. Anche nel modello ideale, a parità di stato finale e di numero di porte, il tempo di preparazione può variare con il numero di strati necessari, poiché le porte che agiscono su insiemi disgiunti di qubit possono essere eseguite in parallelo.
 
-A partire da quattro qubit nello stato zero, si prepari lo stato $(\ket{0000} + \ket{1111})/\sqrt{2}$ con una porta H e tre CNOT. Si supponga che le porte abbiano tutte la stessa durata e che si possa collegare direttamente qualunque coppia di qubit. Si dispongano le quattro porte in tre strati, assegnando a ciascun qubit al più un’operazione per strato, e si giustifichi perché due strati sarebbero insufficienti.
+## Esercizio: Profondità minima di un circuito per lo stato GHZ a quattro qubit {#ghz}
+
+A partire da quattro qubit inizialmente a zero, si prepari lo stato $(\ket{0000} + \ket{1111})/\sqrt{2}$ usando una H e tre CNOT. Si supponga che tutte le porte abbiano la stessa durata e che ogni coppia di qubit possa interagire direttamente. Si dispongano le quattro porte in tre strati, con al più un’operazione per qubit in ciascuno strato, e si dimostri che due strati non bastano.
 
 ```inizio
 qubit[4] q;
@@ -121,8 +129,8 @@ cx q[2], q[1];
 cx q[1], q[0];
 ```
 ```regola porte="h cx" numero=4 profondita=3
-Si usino una H e tre CNOT in tre strati. Due porte che agiscono sullo stesso qubit richiedono strati distinti.
+Si dispongano una H e tre CNOT in tre strati. Due porte possono appartenere allo stesso strato soltanto se non hanno qubit in comune.
 ```
 ```suggerimento
-La prima H produce due termini che differiscono in una sola cifra. Una CNOT può estendere la differenza a un’altra cifra se il controllo assume valori diversi nei due termini. Dopo il secondo strato le cifre diverse sono quindi al più due. Si scelgano entrambe come controlli nello strato successivo.
+Dopo la H i due termini della sovrapposizione differiscono in una sola cifra. Una CNOT estende la differenza al bersaglio se le cifre di controllo dei due termini sono diverse e quelle del bersaglio coincidono. Si stabilisca prima quante cifre possono differire dopo il secondo strato e poi quali di esse si possono usare come controlli nel terzo.
 ```

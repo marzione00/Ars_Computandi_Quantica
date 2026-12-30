@@ -54,25 +54,25 @@ c = measure k;
 
 Anche per le chiavi di 128 bit il pericolo è remoto, giacché l’attacco richiederebbe circa $2^{64}$ iterazioni **consecutive**, ciascuna delle quali comprende due esecuzioni complete di AES su qubit protetti dagli errori, e per il teorema di Zalka esposto nel modulo 6 la suddivisione fra molte macchine è poco efficace; il NIST considera infatti adeguate le chiavi simmetriche di almeno 128 bit.
 
-## Durata della riservatezza e tempi di migrazione {#prima}
+## Tempi di migrazione e durata della riservatezza dei dati {#prima}
 
-Durante la sostituzione di un sistema crittografico, alcune applicazioni continuano a usare il sistema precedente fino al termine della migrazione. Si consideri l’ultimo documento trasmesso da una di queste applicazioni. Il periodo per cui deve rimanere riservato decorre dalla data di trasmissione, che può essere di parecchi anni successiva all’inizio dei lavori.
+Se la sostituzione di un sistema crittografico richiede sei anni, le ultime applicazioni da aggiornare possono continuare a usare il sistema precedente fino alla fine del sesto anno. Per un documento inviato a quella data, un periodo di riservatezza di dieci anni si concluderà dunque al termine del sedicesimo anno dall’inizio dei lavori.
 
-Michele Mosca ha espresso questa relazione fra le scadenze indicando con $x$ la durata richiesta della riservatezza, con $y$ il tempo necessario a completare la migrazione e con $z$ il tempo che si stima di avere a disposizione prima che il sistema in uso perda efficacia. Misurando i tre intervalli in anni, la protezione richiesta per gli ultimi documenti si estende oltre la scadenza prevista quando
+Michele Mosca indica con $x$ la durata della riservatezza richiesta dopo la trasmissione, con $y$ il tempo necessario alla migrazione e con $z$ la durata residua stimata della protezione offerta dal sistema in uso. Per l’ultimo documento trasmesso con il vecchio sistema, l’obbligo di riservatezza si protrae oltre la scadenza prevista per la protezione dei dati quando
 
 $$x + y > z.$$
 
 ```figura nome=attesa
-Nella fascia superiore, al tempo della migrazione segue il periodo di riservatezza dell’ultimo documento. Nel secondo caso il tratto rosso indica di quanto i sedici anni complessivi eccedono i quindici disponibili nella fascia inferiore.
+Le due fasce hanno origine all’inizio dei lavori. Nella fascia superiore ai sei anni di migrazione seguono cinque anni di riservatezza nel primo caso e dieci nel secondo. Rispetto ai quindici anni disponibili nella fascia inferiore, si passa così da un margine di quattro anni a un anno di ritardo, indicato in rosso.
 ```
 
-La stima di $z$ dipende da previsioni sullo sviluppo dei dispositivi. Per valutare $x$ occorre conoscere la natura dei dati e gli obblighi di conservazione della riservatezza, mentre la stima di $y$ richiede un inventario dei sistemi da aggiornare, comprese le applicazioni che dipendono da servizi esterni.
+La stima di $z$ dipende dalle previsioni sull’evoluzione dei dispositivi. Per determinare $x$ si considerano la natura dei dati e gli obblighi di riservatezza, mentre per stimare $y$ occorre censire le applicazioni da aggiornare e tener conto dei tempi di adeguamento dei servizi esterni dai quali dipendono.
 
-Per le firme digitali conta anche la durata di esercizio dei dispositivi che le verificano. Un apparecchio che accetta soltanto aggiornamenti firmati deve poter riconoscere il nuovo formato di firma prima che il produttore cessi di usare quello precedente.
+Per le firme digitali la durata della transizione dipende anche dalla vita utile dei dispositivi che le verificano. Se un apparecchio accetta soltanto aggiornamenti firmati, il produttore deve abilitarlo a riconoscere il nuovo formato prima di abbandonare il precedente.
 
-## Standard del NIST per lo scambio di chiavi e la firma digitale {#standard}
+## Standard del NIST e calendario della transizione {#standard}
 
-La **crittografia post-quantum** comprende metodi che si eseguono su calcolatori ordinari e sono progettati per conservare le proprie garanzie di sicurezza anche in presenza di calcolatori quantistici. Dei primi tre standard pubblicati dal NIST il 13 agosto 2024, uno specifica come due interlocutori possano stabilire una chiave condivisa e gli altri due descrivono come generare e verificare una firma digitale.
+I metodi della **crittografia post-quantum** si eseguono su calcolatori classici e sono progettati per offrire garanzie di sicurezza anche nei confronti di chi dispone di un calcolatore quantistico. Dei primi tre standard pubblicati dal NIST il 13 agosto 2024, il FIPS 203 specifica come stabilire una chiave condivisa, mentre il FIPS 204 e il FIPS 205 descrivono come generare e verificare le firme digitali.
 
 | Standard | Algoritmo | Funzione | Base matematica |
 |---|---|---|---|
@@ -80,11 +80,11 @@ La **crittografia post-quantum** comprende metodi che si eseguono su calcolatori
 | FIPS 204 | ML-DSA | firma digitale | reticoli |
 | FIPS 205 | SLH-DSA | firma digitale | funzioni hash |
 
-Fra la selezione di un algoritmo e la pubblicazione dello standard che ne specifica l’uso possono trascorrere diversi anni. Il NIST ha selezionato anche Falcon per le firme digitali e, nel marzo 2025, HQC per stabilire una chiave condivisa. Quest’ultimo metodo si basa sui codici di correzione degli errori e offre un’alternativa a ML-KEM.
+La selezione di un algoritmo e la pubblicazione dello standard che ne specifica l’uso sono due fasi distinte. Fra gli algoritmi selezionati dal NIST figurano anche Falcon per le firme digitali e HQC per stabilire una chiave condivisa. Quest’ultimo, scelto nel marzo 2025, si basa sui codici di correzione degli errori e offre un’alternativa a ML-KEM.
 
-Nel rapporto IR 8547 dell’ottobre 2026 il NIST distingue due fasi della migrazione. Per gli schemi a chiave pubblica interessati, fra cui RSA e quelli a curve ellittiche elencati nel rapporto, il calendario prevede che l’uso sia sconsigliato dopo il 2030 ed escluso dagli standard e dalle linee guida dell’istituto dopo il 2035. Il comunicato del 3 dicembre 2026 invita a dare priorità ai sistemi critici e annuncia una revisione delle scadenze, senza indicare nuove date.
+Il rapporto IR 8547 dell’ottobre 2026 distingue due scadenze per gli schemi a chiave pubblica che vi sono elencati, fra cui RSA e gli schemi a curve ellittiche. Secondo il calendario del rapporto, dopo il 2030 il NIST ne sconsiglia l’uso e dopo il 2035 non lo ammette più nei propri standard e nelle proprie linee guida. Nel comunicato del 3 dicembre 2026 l’istituto ha invitato le organizzazioni a dare priorità ai sistemi critici e ha annunciato una revisione delle scadenze, senza indicare nuove date.
 
-## Risorse fisiche del calcolo quantistico e dei protocolli crittografici {#distinzioni}
+## Risorse fisiche per il calcolo e la comunicazione {#distinzioni}
 
 | Ambito | Operazione | Risorsa fisica |
 |---|---|---|
@@ -92,11 +92,11 @@ Nel rapporto IR 8547 dell’ottobre 2026 il NIST distingue due fasi della migraz
 | distribuzione quantistica delle chiavi | stabilire una chiave, come in BB84 | canale quantistico e canale classico autenticato |
 | crittografia post-quantum | stabilire una chiave o firmare un documento | calcolatori e canali classici |
 
-## Riduzioni e ipotesi nelle dimostrazioni di sicurezza {#classico}
+## Ipotesi e portata di una dimostrazione di sicurezza {#classico}
 
-Nella lezione 0.4 una riduzione permetteva di trasferire un risultato da un problema di decisione a un altro. In una dimostrazione di sicurezza per riduzione si stabilisce a quali condizioni un’ipotesi sul problema di partenza garantisca una proprietà del protocollo. L’enunciato precisa come si generano le chiavi, quali informazioni sono disponibili ai partecipanti e con quale probabilità deve valere la proprietà richiesta.
+Nella lezione 0.4 una riduzione consentiva di trasferire un risultato da un problema di decisione a un altro. In una dimostrazione di sicurezza per riduzione si deduce una proprietà del protocollo da un’ipotesi sul problema di partenza. Per precisare la portata della conclusione occorre specificare come si generano le chiavi, quali informazioni sono accessibili a ciascun partecipante e con quale probabilità vale la proprietà enunciata.
 
-Il caso delle firme digitali illustra la necessità di delimitare la garanzia offerta dal protocollo. Quando verifica la firma di un documento, il destinatario usa una determinata chiave pubblica. Per attribuire il documento al mittente occorre inoltre che una fonte attendibile attesti il legame fra quella chiave e l’identità dichiarata, per esempio mediante un certificato digitale.
+Per verificare la firma di un documento il destinatario usa una determinata chiave pubblica. L’attribuzione del documento al mittente richiede anche la conferma che la chiave appartenga alla persona indicata. Un certificato digitale rilasciato da un’autorità di cui il destinatario si fida può attestare questo legame.
 
 ## Esercizio: Un’altra chiave {#chiave_01}
 

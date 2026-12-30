@@ -3,7 +3,7 @@
 //
 // A new release arrives with a new number: the browser downloads it beside the old one, which goes on serving the open
 // pages, and uses it when they have all been closed.
-const VERSION = '1.9.20';
+const VERSION = '1.9.21';
 const PREFIX = `computandi-quantica ${new URL(self.registration.scope).pathname} `;
 const NAME = PREFIX + VERSION;
 const SCOPE = self.registration.scope;
@@ -361,7 +361,7 @@ const SUMS = {
   'content/it/examples/algebra.md': 'JWC+LMH92solvI5PicHqXwCSDAey0ghHpHWUwwytrW4=',
   'content/it/examples/fisica.md': 'Q1UT4a5OTFbWA86kQ1QQRcFVTjWLWP5PDTPOZmtOgUg=',
   'content/it/examples/meccanica.md': 'WtfJ6K8+lTIPDngVAyJ4sQQ/mmq1wI6DvPj/1xHi9b4=',
-  'content/it/glossario.json': 'MahBv5deGk3M14bwI4yyw8KRna0+GN6YCx4sptEfswQ=',
+  'content/it/glossario.json': 'eliVw/Uo/ioVnYRzKxW/0JP1p2oVeFpjoP79ZV4c1zs=',
   'content/it/glossario.md': '1FDlFtR/CsyhuKs1CJZtVPMJkE1yb2Yk2gIY+ch1vIQ=',
   'content/it/guida.md': 'NlMakX+Y9GQdOpWMfyAX3uYr3vdJxiNRn7Hq21wPLKE=',
   'content/it/lessons/0/01-decisione.md': 'KF+bkUJfkAv7VdA7fj/WYufH1y6nnwsiADRNKuHUPAw=',
@@ -404,10 +404,10 @@ const SUMS = {
   'content/it/lessons/7/04-sindrome.md': '4c/EwSJj8TwvVsrCpymu9/Y6noLh6Zgt4d3ZRYgevX8=',
   'content/it/lessons/7/05-codici.md': 'FV/iEZFwWmIol/xbKE6H5U3nq8K8Jx4hqH09Q+zSgB0=',
   'content/it/lessons/7/indice.json': 'YxfpBumhbSz79gn0LuI3tv6hyyR8negwnh1QkEZO9gE=',
-  'content/it/lessons/8/01-minaccia.md': 'OYqsoQxwuoAiLjjFDnyhLrl+c7fx8Cx0H8btHwZprr0=',
+  'content/it/lessons/8/01-minaccia.md': 'zCF7J5OU7ZPFi9RK7NwagiA3bpWYGCGJjM7F2nsxifY=',
   'content/it/lessons/8/02-reticoli.md': 'TZLoUD8vjjOHp5SaFyXJf/30/DfDkhxfQqt1XtaHHd0=',
-  'content/it/lessons/8/03-equazioni.md': 'i/Twz9evvkpC40LdxMQMFn0mUqu8qjwRSvyeqh/HW2k=',
-  'content/it/lessons/8/04-conclusione.md': 'IFel6/swbRekkVt/QHJ42rAQgzvHQ1+RELC74ybImRk=',
+  'content/it/lessons/8/03-equazioni.md': 'WnGS5cb1kZOqIQz5dcJ0eqmX2eMjR/BZGJhyyBqpVc8=',
+  'content/it/lessons/8/04-conclusione.md': '0+62fa3L18l9a0JuPCj6lVvBnH+Jk/C2ypxmGUEkcps=',
   'content/it/lessons/8/indice.json': 'jYjZK6H3EjVrAMrX64uyGpTjBf/Zq3Oq90Sb0lblI1Y=',
   'content/it/lessons/algebra/01-complessi.md': '5j88lCU0crPQtM0jF5wV2GQZXlyiAUPCKNIsbPdTmCE=',
   'content/it/lessons/algebra/02-spazi-basi.md': 'dw0vTu9aj3KDY01cDePMtraFWsGrMnxkARODCtZQmKk=',
@@ -444,9 +444,9 @@ const SUMS = {
   'content/it/lessons/meccanica/09-postulati.md': 'xRzyfrS5yg2XG6UBMF8XLzjO+z/SHBcJHPTQG6fFjqU=',
   'content/it/lessons/meccanica/10-spin.md': 'Z+QpIye3RjoH/SkYRb1uMZeOY9jkX5xxNEPmXXCT1z0=',
   'content/it/lessons/meccanica/indice.json': 'tXbPS3ywbbSfrfE4N0mY7B7hfNxHz2natSvGOS1Qu/I=',
-  'crediti.html': 'axRbWk0xq7CBKCa+NViYt9sib95u9fOIY3SJuJhIUOc=',
+  'crediti.html': 'rqZfkU32KdAQoc/hvRJdkOa95tzAzADfam48AUMN7Zg=',
   'en/bibliography.html': 'RkTK5eYMY1+G3ZOsMDq9rjrbQ9AICl5R0Z0GZu1G16g=',
-  'en/credits.html': 'mzT8S0r9dm2FZx+9rY90KVL8DnBf4OvmYD+kXJiBEc0=',
+  'en/credits.html': 'MSDCup56NN6kyE71qSEes506IyxmXyJgEJv+L9YYRs0=',
   'en/glossary.html': 'cBMZCX0kHi+7M8kEBWb6imeAguVFsNCXWEDeGhmhg/A=',
   'en/index.html': 'GZTj9sM5IxcCOXfOMUuxNTzej2xb6klZCd1ktVu7f9Q=',
   'en/lab.html': '8wB3Gj47jJpLFoRibf2sIkF5fF8ZrVzidWVBq2t3388=',

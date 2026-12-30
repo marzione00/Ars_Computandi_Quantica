@@ -76,9 +76,9 @@ L’attacco è inapplicabile ai cifrari, perché chi li vuole violare dispone di
 
 Lo schema precedente trasmette un bit alla volta con chiavi molto estese. Nel 2010 Vadim Lyubashevsky, Chris Peikert e Regev sostituirono ai numeri i polinomi, considerati modulo $X^{n} + 1$; una sola moltiplicazione fra polinomi, eseguita rapidamente con una trasformata di Fourier discreta, equivale a $n$ equazioni. Lo standard **ML-KEM** adotta polinomi con 256 coefficienti modulo 3329, organizzati in piccole matrici, e ne varia le dimensioni secondo il livello di sicurezza. Questa struttura è la causa sia dell’efficienza sia dell’attenzione rivolta agli attacchi descritti nella lezione precedente.
 
-Nello standard FIPS 203 la funzione di ML-KEM è l’**incapsulamento** di una chiave. Bob genera una coppia di chiavi e rende pubblica quella di incapsulamento. Alice usa questa chiave per ottenere due valori, un segreto condiviso di 32 byte e un cifrato che invia a Bob. Per ricavare lo stesso segreto dal cifrato, Bob usa la chiave privata di decapsulamento.
+Per stabilire un segreto condiviso con ML-KEM, Bob genera una coppia di chiavi e pubblica quella di **incapsulamento**. Secondo la procedura del FIPS 203, Alice usa questa chiave per ottenere un segreto di 32 byte e un cifrato che invia a Bob. La chiave privata di decapsulamento permette a Bob di ricavare dal cifrato lo stesso segreto.
 
-La tabella riporta le dimensioni dei due oggetti che possono transitare sul canale pubblico. Il segreto ha la stessa lunghezza per tutti e tre gli insiemi di parametri e rimane presso i due interlocutori.
+Le ultime due colonne della tabella riportano le dimensioni della chiave pubblica e del cifrato, i due dati che possono transitare sul canale pubblico. Il segreto conserva la stessa lunghezza per tutti e tre gli insiemi di parametri e rimane presso i due interlocutori.
 
 | Versione | Dimensione del reticolo | Chiave pubblica | Cifrato |
 |---|---|---|---|
@@ -86,9 +86,9 @@ La tabella riporta le dimensioni dei due oggetti che possono transitare sul cana
 | ML-KEM-768 | 768 | 1184 byte | 1088 byte |
 | ML-KEM-1024 | 1024 | 1568 byte | 1568 byte |
 
-Per stimare il volume dei dati scambiati con ML-KEM-768 si deve tener conto di come Alice ottiene la chiave pubblica di Bob. Se la riceve insieme ai dati della sessione, la chiave e il cifrato occupano in tutto 2272 byte. Se ne possiede già una copia autenticata, per l’incapsulamento le basta trasmettere i 1088 byte del cifrato. In entrambi i casi vanno conteggiati a parte gli altri dati del protocollo.
+Per ML-KEM-768, la trasmissione della chiave pubblica da Bob ad Alice richiede 1184 byte e quella del cifrato in senso inverso ne richiede 1088. Se entrambe avvengono nella stessa sessione, il totale è di 2272 byte. Se Alice dispone già di una copia autenticata della chiave, per l’incapsulamento bastano i 1088 byte del cifrato. Gli altri dati del protocollo si conteggiano a parte.
 
-L’autenticazione della chiave pubblica è un requisito distinto. Per stabilire con chi condivide il segreto, Alice deve poter verificare che la chiave di incapsulamento appartenga a Bob. Un certificato digitale firmato da un’autorità di cui Alice si fida può attestare questa corrispondenza.
+L’autenticazione della chiave pubblica consente ad Alice di stabilire con chi condivide il segreto. Come nella lezione 8.1, un certificato digitale emesso da un’autorità di cui Alice si fida può attestare che la chiave appartiene a Bob.
 
 ## Apprendimento di funzioni lineari in presenza di rumore {#classico}
 
