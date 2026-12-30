@@ -2,6 +2,14 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 1.9.20
+
+Le [tappe 41 e 42 della rilettura italiana](rilettura-italiana.md#tappa-41--seconda-lettura-di-grover) riguardano le otto lezioni e i cinque esempi dei moduli Grover e Protocolli. In 7.1 restano invariati la figura sui fotoni con la didascalia e la sezione sull’intercettazione, inclusi il secondo programma e l’esperimento.
+
+Nella ricerca fra quattro elementi la lezione 6.1 distingue il costo medio di ottenere una risposta positiva da quello di individuare la soluzione anche per esclusione. In 6.2 si segue sulla figura la variazione della probabilità di successo fra un’iterazione e la successiva. Il circuito di 6.3 permette di confrontare le probabilità delle tre soluzioni con e senza il ripristino del qubit ausiliario.
+
+Nel teletrasporto si confrontano lo stato preparato da Alice e quello ottenuto da Bob dopo le correzioni, prima della verifica finale. Nel codice a tre qubit le etichette della scheda Ampiezze consentono di seguire separatamente il dato e la sindrome. Per i codici di Steane e di Shor si esamina quali errori i controlli debbano distinguere per consentire la correzione.
+
 ## 1.9.19
 
 Le [tappe 37–40 della rilettura italiana](rilettura-italiana.md#tappa-37--seconda-lettura-di-matematica) comprendono le lezioni e gli esempi di Matematica, Circuiti e Stringhe nascoste, la lezione sulla trasformata di Fourier, la sezione sull’algoritmo di Euclide e il primo esempio del modulo 5. Il registro delle tappe 39 e 40 indica i brani che conservano la formulazione precedente.

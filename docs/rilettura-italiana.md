@@ -707,3 +707,5 @@ In [7.5](../site/content/it/lessons/7/05-codici.md) si esplicita l’ipotesi di 
 Rispetto alla tappa 41 sono invariati i 31 identificatori di sezione, le 77 espressioni matematiche in linea, le 12 formule isolate, le tabelle, le fonti nelle intestazioni, i programmi e i risultati attesi. Gli indici analitici italiano e inglese conservano le stesse destinazioni.
 
 Sono state superate 152 prove unitarie e le verifiche di stile e integrità. In Chromium, a 320 e 1366 pixel di larghezza, si sono controllati i 19 fotogrammi delle quattro figure riviste, dieci programmi, dieci varianti e i cinque suggerimenti. Il correttore ha accettato le cinque soluzioni e le varianti equivalenti. Ha respinto i programmi iniziali, le sette risposte errate presenti nelle lezioni e cinque varianti che davano le probabilità attese senza rispettare i vincoli dell’esercizio o le fasi relative.
+
+Le tappe 41 e 42 sono raccolte nella [versione 1.9.20](cronologia.md#1920).
