@@ -1196,57 +1196,57 @@ Per la funzione XOR di due bit l’oracolo cambia il segno delle ampiezze di 01 
 rinvii: 4/01-oracoli#interrogazioni | 4/01-oracoli#relativizzazione | 3/02-reversibile#forma
 vedi: ritorno | vantaggio | limite
 
-Un oracolo permette di valutare una funzione senza conoscerne la realizzazione interna. Nel modello quantistico si può rappresentare l’interrogazione mediante l’operatore unitario $U_f\ket{x}\ket{t} = \ket{x}\ket{t \oplus f(x)}$, che conserva l’ingresso e somma il valore della funzione al contenuto del secondo registro, bit per bit modulo due. Fissati il modello di calcolo e la probabilità di errore ammessa per ciascun ingresso, la complessità in interrogazioni è il minimo numero di chiamate sufficiente a risolvere il problema nel caso peggiore.
+Un oracolo consente di valutare una funzione senza conoscerne la realizzazione interna. Nel modello quantistico si può descrivere una chiamata all’oracolo mediante l’operatore unitario $U_f\ket{x}\ket{t} = \ket{x}\ket{t \oplus f(x)}$, che conserva l’ingresso e somma il valore della funzione al contenuto del secondo registro, bit per bit modulo due. Nel conteggio delle interrogazioni si attribuisce costo unitario a ogni chiamata. Fissati il modello di calcolo e la probabilità di errore ammessa per ciascun ingresso, la complessità in interrogazioni è il minimo numero di chiamate sufficiente a risolvere il problema nel caso peggiore.
 
 ```figura nome=oracolo momento=4
-Con il secondo registro inizialmente a zero, l’oracolo vi scrive 1 soltanto nel termine della sovrapposizione che ha 11 come ingresso.
+Nella sovrapposizione iniziale il secondo registro vale zero in tutti i termini. Poiché soltanto all’ingresso 11 la funzione associa il valore uno, l’oracolo modifica il secondo registro in quel solo termine.
 ```
 
 ## Classe BQP {#bqp}
 rinvii: 4/01-oracoli#calcolabilita | 4/01-oracoli#fisica | 8/04-conclusione#vantaggi
 vedi: bpp | p-np | vantaggio
 
-La classe BQP comprende i problemi di decisione per i quali esiste un algoritmo quantistico che, su ogni ingresso, dà la risposta corretta con probabilità almeno pari a due terzi in tempo polinomiale nella lunghezza dell’ingresso. La scelta della soglia è convenzionale, poiché ripetendo il calcolo in prove indipendenti e decidendo a maggioranza si può ridurre la probabilità di errore. BQP contiene BPP perché il calcolo quantistico può simulare quello probabilistico classico. L’inclusione in PSPACE segue dalla possibilità di simulare il calcolo quantistico in spazio polinomiale.
+Un problema di decisione appartiene a BQP se un algoritmo quantistico lo risolve in tempo polinomiale nella lunghezza dell’ingresso e, per ogni ingresso, dà la risposta corretta con probabilità almeno pari a due terzi. Ripetendo il calcolo in prove indipendenti e decidendo a maggioranza, si può ridurre la probabilità di errore mantenendo polinomiale il tempo di esecuzione. Poiché il calcolo quantistico può simulare un calcolo probabilistico classico, BQP contiene BPP. D’altra parte, un calcolatore classico può simulare il calcolo quantistico usando spazio polinomiale, da cui segue l’inclusione di BQP in PSPACE.
 
 ```figura nome=quantistiche momento=4
-Le regioni delimitate indicano che P è contenuta in BPP, BPP in BQP e BQP in PSPACE. Per ciascuna inclusione resta aperta la possibilità che le due classi coincidano.
+Dall’alto verso il basso si leggono le inclusioni di P in BPP, di BPP in BQP e di BQP in PSPACE. Per ciascuna coppia di classi consecutive resta da stabilire se l’inclusione sia stretta.
 ```
 
 ## Algoritmo di Bernstein–Vazirani {#bernstein-vazirani}
 rinvii: 4/02-bernstein#circuito | 4/02-bernstein#problema | 4/02-bernstein#caso
 vedi: oracolo | hadamard | simon
 
-Nel problema di Bernstein–Vazirani si cerca una stringa $s$ di $n$ bit interrogando un oracolo che calcola la funzione $f(x) = s \cdot x$, dove il prodotto scalare si esegue modulo due. Per determinare la stringa con certezza, un algoritmo classico richiede $n$ interrogazioni, una per ciascun bit se si scelgono come ingressi i vettori della base canonica. Nell’algoritmo quantistico una sola interrogazione cambia il segno delle ampiezze associate agli ingressi il cui prodotto scalare con $s$ vale uno. Le porte di Hadamard finali concentrano tutta la probabilità sull’esito $s$.
+Nel problema di Bernstein–Vazirani si cerca una stringa $s$ di $n$ bit interrogando un oracolo che calcola $f(x) = s \cdot x$, dove il prodotto scalare si esegue modulo due. Scegliendo come ingressi i vettori della base canonica, un algoritmo classico ricava un bit della stringa a ogni interrogazione. Le $n$ interrogazioni così impiegate sono il minimo necessario per determinare la stringa con certezza nel modello classico. Nell’algoritmo quantistico una sola interrogazione cambia il segno delle ampiezze associate agli ingressi il cui prodotto scalare con $s$ vale uno. Le porte di Hadamard finali concentrano tutta la probabilità sull’esito $s$.
 
 ```figura nome=segni momento=2
-Per la stringa 101 cambiano segno le ampiezze di 001, 011, 100 e 110, ossia degli ingressi in cui la prima e l’ultima cifra sono diverse.
+Per la stringa 101 contano soltanto la prima e l’ultima cifra dell’ingresso. Quando queste sono diverse, come in 001, 011, 100 e 110, il prodotto scalare modulo due vale uno e l’ampiezza cambia segno.
 ```
 
 ## Algoritmo di Simon {#simon}
 rinvii: 4/03-simon#circuito | 4/03-simon#limite | 4/03-simon#significato
 vedi: equazioni-binarie | sottogruppo | shor
 
-Nel problema di Simon una stringa non nulla $s$ determina le coppie di ingressi ai quali una funzione assegna lo stesso valore. Per ogni ingresso $x$, l’unico altro ingresso con lo stesso valore è $x \oplus s$, dove la somma si esegue bit per bit modulo due. Ogni esecuzione del circuito quantistico restituisce una stringa ortogonale a $s$ rispetto al prodotto scalare binario. Per ricavare la stringa cercata con probabilità di errore al più pari a un terzo basta un numero di interrogazioni proporzionale alla lunghezza $n$ degli ingressi. Per un algoritmo classico probabilistico il costo nel caso peggiore è dell’ordine di $2^{n/2}$.
+Nel problema di Simon si cerca una stringa non nulla $s$ che determina le coppie di ingressi sui quali una funzione assume lo stesso valore. Per ciascun ingresso $x$, l’unico altro ingresso con lo stesso valore è $x \oplus s$, dove la somma si esegue bit per bit modulo due. Ogni esecuzione del circuito quantistico restituisce una stringa ortogonale a $s$ rispetto al prodotto scalare binario. Per individuare la stringa cercata con probabilità di errore al più pari a un terzo basta un numero di interrogazioni proporzionale alla lunghezza $n$ degli ingressi. A parità di errore ammesso, nel modello classico probabilistico il costo nel caso peggiore è dell’ordine di $2^{n/2}$.
 
 ```figura nome=collisioni momento=4
-Alla terza interrogazione il procedimento classico ha ottenuto tre valori distinti. Si possono già escludere le stringhe che assocerebbero fra loro due degli ingressi esaminati.
+Le prime tre interrogazioni del procedimento classico hanno dato valori distinti. Si escludono quindi le stringhe che assocerebbero nella stessa coppia due degli ingressi già esaminati.
 ```
 
 ## Equazioni binarie {#equazioni-binarie}
 rinvii: 4/03-simon#equazioni | algebra/12-bit#eliminazione
 vedi: simon | lwe
 
-In un sistema di equazioni lineari sul campo binario i coefficienti e le incognite assumono i valori zero e uno, con somme e prodotti modulo due. Nell’algoritmo di Simon ogni lettura fornisce un’equazione $s \cdot y = 0$. Se è indipendente dalle precedenti, il numero delle soluzioni si dimezza, contando anche la stringa nulla. Per stringhe di lunghezza n, con $n - 1$ equazioni indipendenti restano due soluzioni, delle quali una sola è diversa da zero. L’eliminazione di Gauss permette di determinarla in tempo polinomiale.
+In un sistema di equazioni lineari sul campo binario i coefficienti e le incognite assumono i valori zero e uno e tutte le operazioni si eseguono modulo due. Nell’algoritmo di Simon ogni lettura fornisce un’equazione $s \cdot y = 0$. Quando l’equazione è indipendente dalle precedenti, il numero delle soluzioni, compresa la stringa nulla, si dimezza. Per stringhe di lunghezza n, dopo $n - 1$ equazioni indipendenti rimangono la stringa nulla e quella cercata, che si può determinare in tempo polinomiale mediante l’eliminazione di Gauss.
 
 ```figura nome=candidati momento=2
-La lettura 010 impone che la cifra centrale sia zero. Delle sette stringhe non nulle rimangono ammissibili 001, 100 e 101.
+La lettura 010 impone che la cifra centrale sia zero. Restano quattro soluzioni, ma nella figura si contano soltanto le tre stringhe non nulle 001, 100 e 101.
 ```
 
 ## Problema del sottogruppo nascosto {#sottogruppo}
 rinvii: 4/03-simon#significato | 5/02-periodo#classico
 vedi: simon | periodo | reticolo
 
-Una funzione definita su un gruppo è costante su ciascuna classe laterale di un sottogruppo e assume valori distinti su classi diverse. Il problema del sottogruppo nascosto consiste nel determinare il sottogruppo interrogando la funzione. Nel problema di Simon il gruppo è formato dalle stringhe di una data lunghezza con l’operazione di somma bit per bit modulo due. Il sottogruppo contiene la stringa nulla e la stringa cercata, per cui ogni classe laterale comprende due ingressi.
+Nel problema del sottogruppo nascosto si cerca di determinare un sottogruppo interrogando una funzione definita sul gruppo che lo contiene. Si sa che la funzione assume lo stesso valore su tutti gli elementi di una classe laterale del sottogruppo e valori distinti su classi diverse. Nel problema di Simon il gruppo è formato dalle stringhe di lunghezza fissata con la somma bit per bit modulo due. Il sottogruppo comprende la stringa nulla e la stringa cercata, cosicché ogni classe laterale contiene due ingressi.
 
 ```circuito
 // Esegue il circuito di Simon per la stringa 11.
@@ -1268,34 +1268,34 @@ h a;
 // Le stringhe 00 e 11 hanno entrambe probabilità 1/2.
 c = measure a;
 ---
-La funzione XOR vale zero su 00 e 11, uno su 01 e 10. La misura del registro di ingresso dopo le ultime due H restituisce 00 oppure 11 con uguale probabilità.
+I due ingressi 00 e 11 formano la classe su cui XOR vale zero, mentre su 01 e 10 la funzione vale uno. Dopo le ultime due H, la misura del registro di ingresso restituisce 00 oppure 11 con uguale probabilità.
 ```
 
 ## Vantaggio quantistico {#vantaggio}
 rinvii: 8/04-conclusione#vantaggi | 8/04-conclusione#esperimento | 4/01-oracoli#relativizzazione
 vedi: bqp | oracolo | limite
 
-Un algoritmo quantistico offre un vantaggio rispetto a un procedimento classico se, a parità di compito e di probabilità di successo richiesta, impiega meno risorse. La portata del confronto dipende dalla risorsa scelta e dai procedimenti classici presi in esame. Nel modello a interrogazioni si può dimostrare un limite inferiore valido per ogni algoritmo classico che acceda allo stesso oracolo. In un confronto sperimentale fra tempi di esecuzione il risultato riguarda gli algoritmi, le macchine e le dimensioni degli ingressi considerati.
+Per stabilire se un algoritmo quantistico presenti un vantaggio rispetto a un procedimento classico occorre confrontare il consumo di una stessa risorsa a parità di compito e di probabilità di successo richiesta. La portata della conclusione dipende dai procedimenti classici presi in esame. Nel modello a interrogazioni si può per esempio dimostrare un limite inferiore valido per ogni algoritmo classico che acceda allo stesso oracolo. Se si confrontano tempi di esecuzione misurati in un esperimento, la conclusione riguarda gli algoritmi, le macchine e le dimensioni degli ingressi considerati.
 
 ```figura nome=vantaggio momento=3
-Per il problema di Simon le curve rappresentano la crescita del numero di interrogazioni a meno di fattori costanti. A 12 bit le ordinate sono 64 per il calcolo classico e 12 per quello quantistico.
+Per ingressi di 12 bit le curve relative al problema di Simon hanno ordinata 64 nel caso classico e 12 in quello quantistico. Rappresentano l’andamento del numero di interrogazioni a meno di fattori costanti.
 ```
 
 ## Trasformata di Fourier discreta {#fourier}
 rinvii: 5/01-fourier#discreta | 5/01-fourier#quantistica | algebra/04-fourier#finita
 vedi: qft | periodo
 
-La trasformata discreta di Fourier esprime una successione di $Q$ numeri complessi come combinazione di oscillazioni periodiche. Per calcolare un coefficiente si moltiplica ciascun dato per un fattore di fase e si sommano i prodotti. L’argomento del fattore varia di un passo costante fra due posizioni consecutive. La convenzione adottata fissa il segno delle fasi e il fattore di normalizzazione. Se la successione ha periodo $r$ e contiene un numero intero di periodi, i coefficienti possono essere diversi da zero soltanto in corrispondenza dei multipli di $Q/r$. Per lunghezze pari a una potenza di due l’algoritmo di Cooley e Tukey richiede un numero di operazioni dell’ordine di $Q \log Q$.
+La trasformata discreta di Fourier associa a una successione di $Q$ numeri complessi i coefficienti che permettono di ricostruirla come somma di oscillazioni periodiche. Per calcolare ciascun coefficiente si sommano i dati moltiplicati per fattori di fase il cui argomento varia di un passo costante da una posizione alla successiva. Il segno delle fasi e il fattore di normalizzazione dipendono dalla convenzione adottata. Se la successione ha periodo $r$ e contiene un numero intero di periodi, ogni coefficiente il cui indice non sia multiplo di $Q/r$ è nullo. Per lunghezze pari a una potenza di due, l’algoritmo di Cooley e Tukey richiede un numero di operazioni dell’ordine di $Q \log Q$.
 
 ```figura nome=fasori momento=2
-Con otto posizioni e ingresso di indice 1, la fase aumenta di 45° a ogni passaggio all’indice successivo. Le otto ampiezze hanno lo stesso modulo.
+Con otto posizioni e ingresso di indice 1, le otto ampiezze hanno lo stesso modulo. Nella convenzione della figura, passando da un indice al successivo la fase aumenta di un ottavo di giro, pari a 45°.
 ```
 
 ## Trasformata di Fourier quantistica {#qft}
 rinvii: 5/01-fourier#quantistica | 5/01-fourier#frequenza | 5/01-fourier#classico
 vedi: fourier | stima-fase | porta-di-fase
 
-La trasformata di Fourier quantistica, abbreviata in QFT, è l’operatore unitario che applica la trasformata discreta di Fourier normalizzata alle ampiezze di un registro. Per $n$ qubit, la decomposizione in porte di Hadamard, rotazioni di fase controllate e scambi richiede circa $n^2/2$ porte. Le $2^n$ ampiezze in uscita descrivono lo stato del registro. Una misura nella base di calcolo restituisce un solo indice, con probabilità uguale al quadrato del modulo dell’ampiezza corrispondente.
+La trasformata di Fourier quantistica, indicata con QFT, è l’operatore unitario che applica la trasformata discreta di Fourier normalizzata alle ampiezze di un registro. Per $n$ qubit, la decomposizione in porte di Hadamard, rotazioni di fase controllate e scambi richiede circa $n^2/2$ porte. Le $2^n$ ampiezze in uscita determinano la distribuzione di probabilità della misura nella base di calcolo. A ogni esecuzione si legge un solo indice, con probabilità pari al quadrato del modulo dell’ampiezza corrispondente.
 
 ```circuito
 // Applica la trasformata di Fourier quantistica allo stato 000.
@@ -1317,14 +1317,14 @@ h q[0];
 // Lo scambio inverte l’ordine dei tre qubit.
 swap q[0], q[2];
 ---
-Sul registro inizialmente in 000 le tre H producono otto ampiezze uguali. Le fasi controllate lasciano invariato questo risultato e lo scambio finale riordina i qubit.
+Per l’ingresso 000 le tre H producono otto ampiezze uguali. Ciascuna rotazione controllata interviene quando il qubit di controllo è ancora a zero. Lo scambio finale permuta quindi ampiezze uguali.
 ```
 
 ## Stima della fase {#stima-fase}
 rinvii: 5/01-fourier#frequenza | 5/02-periodo#schema | 6/03-amplificazione#stima
 vedi: qft | autovettore | shor
 
-La stima della fase determina la frazione di giro $\phi$ che compare nell’autovalore $e^{2\pi i\phi}$ di un operatore unitario, dato un autovettore corrispondente. Applicando potenze controllate dell’operatore si introducono fra le ampiezze del registro di controllo differenze di fase proporzionali agli esponenti. La trasformata di Fourier inversa le converte in una distribuzione sugli indici della base di calcolo. Un registro di $n$ qubit permette di leggere esattamente la frazione di giro se $\phi$ è un multiplo di $2^{-n}$. Negli altri casi la probabilità si concentra sugli indici che corrispondono alle frazioni più vicine.
+A partire da un autovettore di un operatore unitario, l’algoritmo stima la frazione di giro $\phi$ che compare nel corrispondente autovalore $e^{2\pi i\phi}$. Le potenze controllate dell’operatore introducono fra le ampiezze del registro di controllo differenze di fase proporzionali agli esponenti. La trasformata di Fourier inversa le converte in una distribuzione di probabilità sugli indici della base di calcolo. Con $n$ qubit di controllo si legge esattamente la frazione di giro se $\phi$ è un multiplo di $2^{-n}$. Negli altri casi la probabilità si concentra sugli indici delle frazioni più vicine.
 
 ```circuito
 // Stima con tre cifre binarie la fase della porta T.
@@ -1362,7 +1362,7 @@ h a[2];
 // La lettura 001 rappresenta un ottavo di giro.
 c = measure a;
 ---
-Per il secondo stato della base la porta T introduce uno sfasamento di un ottavo di giro. Con tre qubit di controllo si legge 001 con certezza.
+L’autovalore di T corrispondente al secondo vettore della base di calcolo ha argomento pari a un ottavo di giro. Poiché tre qubit di controllo distinguono gli ottavi di giro, la misura restituisce 001 con certezza.
 ```
 
 ## Ordine di un numero {#periodo}
@@ -1409,97 +1409,97 @@ Le potenze del cifrato 13 modulo 15: lungo il ciclo si incontra il messaggio.
 rinvii: 6/01-quattro#operazioni | 6/02-rotazione#piano | 6/02-rotazione#iterazioni
 vedi: diffusore | amplificazione | limite
 
-L’algoritmo di Grover cerca uno degli $M$ elementi che soddisfano una condizione in un insieme di $N$ elementi. Se il numero di soluzioni è noto, per trovarne una con elevata probabilità basta un numero di interrogazioni dell’ordine di $\sqrt{N/M}$. A partire dalla sovrapposizione uniforme, ogni iterazione combina due riflessioni, una dovuta all’oracolo e l’altra al diffusore. La loro composizione fa ruotare lo stato di un angolo costante nel piano generato dalle sovrapposizioni uniformi delle soluzioni e degli altri elementi. La probabilità di successo comincia a diminuire quando si supera il primo massimo.
+Si supponga che vi siano $M$ soluzioni fra $N$ elementi e che il numero delle soluzioni sia noto. L’algoritmo di Grover ne trova una con elevata probabilità effettuando un numero di interrogazioni dell’ordine di $\sqrt{N/M}$. Il calcolo si svolge nel piano generato dalle due sovrapposizioni uniformi, una delle soluzioni e l’altra dei restanti elementi. A ogni iterazione l’oracolo e il diffusore eseguono due riflessioni successive, la cui composizione fa ruotare lo stato di un angolo costante. Superato il primo massimo della probabilità di successo, ulteriori iterazioni cominciano a ridurla.
 
 ```figura nome=rotazione momento=3
-Con una soluzione fra otto elementi, dopo la prima iterazione l’angolo con la direzione degli ingressi privi della proprietà cercata passa da 20,7° a 62,1°.
+Se fra otto elementi vi è un’unica soluzione, lo stato iniziale forma un angolo di 20,7° con la direzione che rappresenta gli altri sette elementi. La prima iterazione triplica l’angolo, portandolo a 62,1°.
 ```
 
 ## Diffusore {#diffusore}
 rinvii: 6/01-quattro#operazioni | 6/01-quattro#diffusore
 vedi: grover | amplificazione
 
-Nell’algoritmo di Grover il diffusore è la riflessione rispetto alla direzione dello stato uniforme. Se si rappresenta lo stato nella base di calcolo, la riflessione trasforma ogni ampiezza nella sua simmetrica rispetto alla media aritmetica di tutte le ampiezze, secondo la regola $a_x \mapsto 2\bar{a} - a_x$. La media si calcola sulle ampiezze risultanti dall’applicazione dell’oracolo. Alla prima iterazione, quando la soluzione è unica, il cambiamento di segno introdotto dall’oracolo fa sì che il diffusore accresca l’ampiezza della soluzione a spese delle altre.
+Il diffusore di Grover lascia invariata la componente dello stato lungo la direzione della sovrapposizione uniforme e cambia segno alla componente ortogonale. Nella base di calcolo questa riflessione si esprime mediante la regola $a_x \mapsto 2\bar{a} - a_x$, dove la media aritmetica si calcola sulle ampiezze immediatamente dopo l’azione dell’oracolo. Alla prima iterazione, se vi è una sola soluzione fra molti elementi, l’oracolo rende negativa la sola ampiezza della soluzione, che perciò dista dalla media più di tutte le altre. La riflessione la porta altrettanto al di sopra della media.
 
 ```figura nome=media momento=3
-La linea rossa indica la media. Dopo la riflessione l’ampiezza della soluzione vale circa 0,884 e la probabilità di osservarla è del 78,1%.
+La distanza dell’ampiezza della soluzione dalla linea rossa, che indica la media, è la stessa prima e dopo la riflessione. Il valore finale di circa 0,884 corrisponde a una probabilità di successo del 78,1%.
 ```
 
 ## Ottimalità della ricerca {#limite}
 rinvii: 6/02-rotazione#limite | 8/04-conclusione#vantaggi
 vedi: grover | oracolo | vantaggio
 
-Nella ricerca senza struttura si dispone soltanto di un oracolo che indica se un elemento soddisfa la condizione richiesta. Si supponga che la soluzione sia unica fra $N$ elementi e si richieda di trovarla con probabilità almeno pari a due terzi in ogni istanza. Charles Bennett, Ethan Bernstein, Gilles Brassard e Umesh Vazirani hanno dimostrato per il numero di interrogazioni quantistiche nel caso peggiore un limite inferiore dell’ordine di $\sqrt{N}$. L’algoritmo di Grover raggiunge questo limite a meno di un fattore costante.
+Nella ricerca senza struttura si può stabilire se un elemento sia una soluzione soltanto interrogando un oracolo. Si supponga che la soluzione sia unica fra $N$ elementi e che si debba trovarla con probabilità almeno pari a due terzi in ogni istanza. In queste ipotesi Charles Bennett, Ethan Bernstein, Gilles Brassard e Umesh Vazirani hanno dimostrato che nel caso peggiore ogni algoritmo quantistico ha un costo in interrogazioni limitato inferiormente da una costante positiva moltiplicata per $\sqrt{N}$. A meno di un fattore costante, l’algoritmo di Grover è dunque ottimale.
 
 ```figura nome=tentativi momento=3
-Con una soluzione fra 64 elementi, la probabilità di successo dell’algoritmo di Grover raggiunge il primo massimo dopo sei iterazioni, quando vale circa il 99,7%.
+Nella ricerca di un’unica soluzione fra 64 elementi conviene arrestarsi alla sesta iterazione di Grover, quando la probabilità di successo raggiunge il primo massimo, circa il 99,7%.
 ```
 
 ## Amplificazione di ampiezza {#amplificazione}
 rinvii: 6/03-amplificazione#generale | 6/03-amplificazione#stima | 6/03-amplificazione#esatta
 vedi: grover | valore-atteso | stima-fase
 
-L’amplificazione di ampiezza estende il procedimento di Grover al caso in cui un circuito unitario prepari uno stato che, alla misura, fornisce una soluzione con probabilità $p$. Quando la probabilità iniziale è piccola e nota, per ottenere un’elevata probabilità di successo basta un numero di applicazioni del circuito e del suo inverso dell’ordine di $1/\sqrt{p}$. Ripetendo invece la preparazione e la misura in prove indipendenti, il numero medio di tentativi fino al primo successo è $1/p$. Il risparmio deriva dalla rotazione dello stato verso il sottospazio delle soluzioni, con un angolo per iterazione determinato da $p$.
+Si consideri un circuito unitario che prepara uno stato dalla cui misura si ottiene una soluzione con probabilità $p$. L’amplificazione di ampiezza generalizza il procedimento di Grover impiegando il circuito e il suo inverso per realizzare una riflessione rispetto allo stato preparato. Se la probabilità iniziale è piccola e nota, si raggiunge un’elevata probabilità di successo con un numero di applicazioni del circuito e del suo inverso dell’ordine di $1/\sqrt{p}$. Ripetendo la preparazione e la misura in prove indipendenti occorrono invece in media $1/p$ tentativi fino al primo successo. L’amplificazione sfrutta la rotazione dello stato verso il sottospazio delle soluzioni. L’angolo di rotazione a ogni iterazione dipende da $p$.
 
 ```figura nome=amplifica momento=2
-Alla prima iterazione l’angolo passa da circa 18,4° a 55,3°. La probabilità di successo, inizialmente del 10%, sale al 67,6%.
+Alla rotazione da 18,4° a 55,3° corrisponde un aumento della probabilità di successo dal 10% al 67,6%. I due valori si ricavano dai quadrati dei seni dei rispettivi angoli.
 ```
 
 ## Teorema di non clonazione {#clonazione}
 rinvii: 7/01-bb84#clonazione | 3/02-reversibile#ausiliari
 vedi: prodotto-scalare | bb84 | teletrasporto
 
-Il teorema di non clonazione esclude che una stessa operazione fisica possa produrre con certezza due copie perfette di uno stato puro arbitrario ricevuto in un solo esemplare. Per due stati distinti e non ortogonali, il modulo del prodotto scalare è compreso fra zero e uno. Una trasformazione unitaria lo conserva, mentre per due copie di ciascuno stato il modulo sarebbe elevato al quadrato. Gli stati di una base ortonormale si possono invece copiare con un’operazione adatta alla base scelta.
+Il teorema di non clonazione esclude che una sola operazione possa produrre con certezza due copie perfette di qualunque stato puro a partire da un esemplare. Per comprenderne la ragione si considerino due stati distinti e non ortogonali. Il modulo del loro prodotto scalare è strettamente compreso fra zero e uno e una trasformazione unitaria lo conserva. Se si ottenessero due copie di ciascuno stato, quel modulo si ridurrebbe al suo quadrato. Per gli stati di una base ortonormale il prodotto scalare fra vettori distinti è nullo e si può costruire un’operazione che li copi tutti.
 
 ```figura nome=copia momento=3
-Con il bersaglio inizialmente a zero, la CNOT copia i valori della base di calcolo. Se il controllo è in |+⟩, la coppia in uscita ha ampiezze non nulle soltanto per 00 e 11.
+Se il bersaglio parte da zero, la CNOT vi copia la cifra del controllo quando questo è in uno stato della base di calcolo. Con il controllo in |+⟩ si ottiene una coppia di Bell, con ampiezze non nulle solo per 00 e 11.
 ```
 
 ## BB84 {#bb84}
 rinvii: 7/01-bb84#protocollo | 7/01-bb84#eve | 7/01-bb84#ipotesi
 vedi: clonazione | cifrario | prodotto-scalare
 
-Il protocollo BB84, proposto nel 1984 da Charles Bennett e Gilles Brassard, consente a due interlocutori di distribuire una chiave mediante un canale quantistico e un canale classico autenticato. Per ciascun bit casuale Alice sceglie a caso una di due basi e invia a Bob il qubit corrispondente. Bob sceglie indipendentemente la base in cui misurarlo. Confrontando pubblicamente le basi, i due conservano i bit delle sole posizioni in cui le scelte coincidono. La sequenza ottenuta costituisce la chiave grezza. Se il tasso di errore stimato lo consente, Alice e Bob correggono le discrepanze e comprimono la sequenza per ricavarne la chiave finale.
+Nel protocollo BB84, proposto da Charles Bennett e Gilles Brassard nel 1984, Alice e Bob si servono di un canale quantistico e di un canale classico autenticato per condividere una chiave. Per trasmettere ciascun bit casuale Alice sceglie a caso fra due basi e invia a Bob il qubit corrispondente. Bob sceglie la base di misura indipendentemente da Alice. Dal confronto pubblico delle basi i due ricavano le posizioni in cui le scelte coincidono. I bit di queste posizioni formano la chiave grezza. Se il tasso di errore stimato lo consente, i due correggono le discrepanze e comprimono la sequenza per ricavarne la chiave finale.
 
 ```figura nome=fotoni momento=3
-Nelle otto trasmissioni ideali illustrate le basi coincidono in cinque posizioni. In queste posizioni Alice e Bob hanno gli stessi bit.
+Delle otto trasmissioni illustrate, cinque avvengono con la stessa base in preparazione e in misura. Nella trasmissione ideale qui rappresentata, i cinque bit che Bob conserva coincidono con quelli di Alice.
 ```
 
 ## Stati di Bell {#stati-di-bell}
 rinvii: 7/02-superdensa#quattro | 2/05-tensore#criterio
 vedi: entanglement | superdensa | teletrasporto
 
-I quattro stati di Bell formano una base ortonormale dello spazio di due qubit e hanno tutti entanglement massimo. A partire da 00, una porta H sul primo qubit seguita da una CNOT con il primo qubit come controllo prepara $(\ket{00} + \ket{11})/\sqrt{2}$. Applicando X o Z al primo qubit si modificano rispettivamente la parità delle due cifre e il segno relativo delle due ampiezze. Queste due caratteristiche distinguono i quattro stati, che si possono identificare invertendo il circuito di preparazione e misurando nella base di calcolo.
+Gli stati di Bell sono quattro stati di due qubit con entanglement massimo che costituiscono una base ortonormale. A partire da 00, una porta H sul primo qubit e una CNOT controllata dallo stesso qubit preparano lo stato $(\ket{00} + \ket{11})/\sqrt{2}$. Gli altri tre si ottengono applicando al primo qubit X, Z oppure entrambe le porte. La prima cambia la parità delle due cifre, la seconda il segno relativo delle ampiezze. Invertendo il circuito di preparazione, la parità e il segno si possono leggere come due bit nella base di calcolo.
 
 ```figura nome=quartetto momento=2
-La porta Z cambia il segno dell’ampiezza di 11. Lo stato risultante è ortogonale a quello di partenza, benché le probabilità di leggere 00 e 11 rimangano uguali.
+La porta Z cambia il segno dell’ampiezza di 11 e lascia invariata quella di 00. I due stati, prima e dopo la porta, sono ortogonali e assegnano entrambi probabilità 1/2 a ciascuno dei due esiti.
 ```
 
 ## Codifica superdensa {#superdensa}
 rinvii: 7/02-superdensa#quattro | 7/02-superdensa#entropia
 vedi: stati-di-bell | teletrasporto
 
-La codifica superdensa, proposta da Charles Bennett e Stephen Wiesner nel 1992, permette ad Alice di trasmettere due bit classici inviando un solo qubit, purché condivida già con Bob una coppia di Bell. In base al messaggio, Alice sceglie fra quattro operazioni sul proprio qubit che trasformano la coppia nei quattro stati della base di Bell. Ricevuto il qubit di Alice, Bob dispone di entrambi i membri della coppia e può distinguere i quattro messaggi con una misura congiunta. Nel calcolo del costo si considera separatamente la distribuzione della coppia, che precede la scelta del messaggio.
+La codifica superdensa, proposta da Charles Bennett e Stephen Wiesner nel 1992, permette di trasmettere due bit classici con l’invio di un qubit. Alice e Bob condividono una coppia di Bell già prima della scelta del messaggio. Il costo di distribuzione della coppia si computa a parte. A ciascuno dei quattro messaggi corrisponde un’operazione sul qubit di Alice che porta la coppia in uno dei quattro stati di Bell. Alice invia il proprio qubit a Bob, che identifica il messaggio misurando congiuntamente i due qubit nella base di Bell.
 
 ```figura nome=superdensa momento=3
-Per il messaggio 11 Alice applica X e Z al proprio qubit e lo invia a Bob. La misura di Bob coinvolge anche il qubit che possedeva prima della trasmissione.
+Al messaggio 11 corrisponde l’applicazione di X e Z al qubit di Alice. Bob misura insieme il qubit che riceve da Alice e quello che possiede fin dalla distribuzione della coppia.
 ```
 
 ## Teletrasporto quantistico {#teletrasporto}
 rinvii: 7/03-teletrasporto#protocollo | 7/03-teletrasporto#due_bit | 7/03-teletrasporto#applicazioni
 vedi: stati-di-bell | clonazione | scambio
 
-Il teletrasporto quantistico trasferisce lo stato di un qubit da Alice a Bob mediante una coppia di Bell condivisa e la trasmissione di due bit classici. Alice misura nella base di Bell il qubit da trasferire e il proprio membro della coppia. Ciascuno dei quattro esiti, tutti equiprobabili, indica quale operazione Bob debba applicare per ricostruire lo stato sul proprio qubit. Dopo la misura lo stato originario non è più disponibile presso Alice. Finché ignora l’esito, Bob dispone di uno stato massimamente misto, indipendente dallo stato da trasferire.
+Il teletrasporto quantistico consente ad Alice di trasferire a Bob lo stato di un qubit utilizzando una coppia di Bell condivisa e due bit di comunicazione classica. Alice esegue una misura nella base di Bell sui due qubit in suo possesso, quello di cui intende trasferire lo stato e il proprio membro della coppia. La misura ha quattro esiti equiprobabili e lo stato originario cessa di essere disponibile presso Alice. Per Bob, in assenza di informazioni sull’esito, lo stato del proprio qubit è massimamente misto, qualunque fosse lo stato da trasferire. I due bit comunicati da Alice determinano la correzione con cui Bob lo ricostruisce.
 
 ```figura nome=teletrasporto momento=4
-Per l’esito 10 la seconda ampiezza del qubit di Bob ha cambiato segno. Ricevuti i due bit, Bob applica Z e ripristina lo stato iniziale.
+Quando Alice ottiene 10, lo stato del qubit di Bob differisce da quello iniziale per il segno della seconda ampiezza. Ricevuto 10, Bob ripristina quel segno con la porta Z.
 ```
 
 ## Scambio di entanglement {#scambio}
 rinvii: 7/03-teletrasporto#applicazioni
 vedi: teletrasporto | bb84
 
-Si considerino due coppie di Bell preparate indipendentemente. Una misura congiunta nella base di Bell su un qubit di ciascuna coppia lascia gli altri due, che non hanno mai interagito fra loro, in uno stato di Bell determinato dall’esito. Una volta noto l’esito, si può ottenere sempre la stessa coppia di Bell applicando una correzione locale. Nei ripetitori quantistici lo scambio di entanglement permette così di distribuire l’entanglement fra gli estremi di due tratti adiacenti di una linea.
+Lo scambio di entanglement consente di preparare in uno stato di Bell due qubit che non hanno mai interagito fra loro. Da due coppie di Bell preparate indipendentemente si preleva un qubit per coppia e si esegue sui due qubit scelti una misura congiunta nella base di Bell. L’esito determina in quale dei quattro stati di Bell si trovano i due qubit rimanenti e quale correzione locale li porti nello stato desiderato. Un ripetitore quantistico può così estendere l’entanglement fra gli estremi di due tratti adiacenti di una linea.
 
 ```circuito
 // Prepara una coppia di Bell sui qubit esterni mediante una misura dei qubit interni.
@@ -1527,14 +1527,14 @@ if (c[0]) x q[0];
 // Se il segno è negativo, Z ripristina il segno positivo.
 if (c[1]) z q[0];
 ---
-La misura dei qubit 2 e 1 dà quattro esiti equiprobabili. Le correzioni sul qubit 0 preparano i qubit 3 e 0 nello stesso stato di Bell in tutti e quattro i casi.
+Ciascuno dei quattro esiti della misura sui qubit 2 e 1 ha probabilità 1/4. Le correzioni sul qubit 0, scelte in base ai due bit letti, lasciano i qubit 3 e 0 nello stesso stato di Bell in tutti i casi.
 ```
 
 ## SWAP test {#swap-test}
 rinvii: 7/01-bb84#clonazione | 2/01-vettori#distinguibilita
 vedi: prodotto-scalare | ausiliario
 
-Lo SWAP test permette di stimare il quadrato del modulo del prodotto scalare di due stati puri. Un qubit ausiliario, preparato in una sovrapposizione uniforme, controlla lo scambio dei due registri. Dopo una porta di Hadamard sull’ausiliario, la probabilità di leggervi zero è $(1 + |\braket{\phi}{\psi}|^2)/2$. Se gli stati coincidono si ottiene sempre zero, mentre per stati ortogonali i due esiti sono equiprobabili. Per stimare il modulo del prodotto scalare occorre ripetere la prova su più coppie di stati preparate nello stesso modo.
+Lo SWAP test consente di stimare quanto si sovrappongano due stati puri. Si prepara un qubit ausiliario in sovrapposizione uniforme e lo si usa come controllo per scambiare i due registri. Applicata una porta di Hadamard all’ausiliario, la probabilità di leggervi zero è $(1 + |\braket{\phi}{\psi}|^2)/2$. La frequenza degli zeri in prove ripetute su coppie di stati preparate allo stesso modo permette quindi di stimare il quadrato del modulo del prodotto scalare. Quando gli stati coincidono si legge sempre zero, mentre per stati ortogonali i due esiti hanno la stessa probabilità.
 
 ```circuito
 // Esegue lo SWAP test sugli stati |0⟩ e |+⟩.
@@ -1558,14 +1558,14 @@ h e;
 // La probabilità di registrare zero è 3/4.
 c = measure e;
 ---
-Per gli stati |0⟩ e |+⟩ il quadrato del modulo del prodotto scalare è 1/2. Si legge quindi zero sull’ausiliario con probabilità 3/4.
+Per i due stati in ingresso |0⟩ e |+⟩ il quadrato del modulo del prodotto scalare vale 1/2. La probabilità di leggere zero sul qubit ausiliario è dunque 3/4, quella di leggere uno è 1/4.
 ```
 
 ## Correzione quantistica degli errori {#correzione}
 rinvii: 7/04-sindrome#codice | 7/04-sindrome#continuo | 7/05-codici#errori
 vedi: sindrome | stabilizzatore | soglia
 
-La correzione quantistica degli errori protegge l’informazione codificando lo stato di un qubit logico in un sottospazio dello spazio degli stati di più qubit fisici. Le misure di controllo permettono di scegliere una correzione senza rivelare le ampiezze dello stato logico. Per esempio, nel codice a tre qubit le parità di due coppie di qubit consentono di localizzare e correggere una singola inversione. I primi codici capaci di correggere un errore arbitrario su un qubit furono proposti da Peter Shor nel 1995 e da Andrew Steane nel 1996.
+Per proteggere un qubit logico dagli errori si codifica il suo stato in un sottospazio dello spazio degli stati di più qubit fisici. Le misure di controllo forniscono le informazioni necessarie per scegliere la correzione senza rivelare le ampiezze dello stato logico. Nel codice a tre qubit, per esempio, dalle parità di due coppie di qubit si risale alla posizione di un’eventuale inversione singola. I primi codici capaci di correggere un errore arbitrario su un qubit si devono a Peter Shor nel 1995 e ad Andrew Steane nel 1996.
 
 ```circuito
 // Codifica un qubit per proteggerlo da una singola inversione.
@@ -1579,24 +1579,24 @@ cx q[2], q[1];
 // La seconda trasferisce a 111 l’ampiezza di 110 lasciando invariata quella di 000.
 cx q[2], q[0];
 ---
-La rotazione iniziale prepara ampiezze √3/2 e 1/2. Le due CNOT le assegnano rispettivamente a 000 e 111, che si osservano con probabilità 3/4 e 1/4.
+La rotazione assegna ai due stati della base le ampiezze √3/2 e 1/2. Dopo le due CNOT le stesse ampiezze corrispondono a 000 e 111, per cui si osserva 000 in media tre volte su quattro e 111 una volta su quattro.
 ```
 
 ## Sindrome {#sindrome}
 rinvii: 7/04-sindrome#sindrome | 7/05-codici#controlli
 vedi: correzione | stabilizzatore | steane
 
-La sindrome è la sequenza degli esiti delle misure di controllo di un codice. Nel codice a tre qubit, se si ammette al più un’inversione, le parità di due coppie permettono di distinguere l’assenza di errori dalle tre possibili inversioni singole. Le parità sono indipendenti dalle ampiezze dello stato codificato. La corrispondenza fra sindrome ed errore dipende dalle ipotesi sul rumore, poiché due inversioni possono produrre la stessa sindrome di un’inversione sul terzo qubit.
+La sindrome di un codice è la sequenza degli esiti delle misure di controllo. Nel codice a tre qubit si misurano le parità di due coppie che hanno in comune il qubit centrale. Le quattro sindromi possibili distinguono l’assenza di errori dalle tre inversioni singole senza fornire informazioni sulle ampiezze dello stato codificato. Per decidere quale correzione applicare occorre tuttavia un’ipotesi sul rumore. Se si invertono due qubit si ottiene infatti la stessa sindrome che darebbe l’inversione del terzo.
 
 ```figura nome=sindrome momento=3
-Il qubit centrale q1 appartiene a entrambe le coppie. La sua inversione cambia tutte e due le parità e produce la sindrome 11.
+Poiché il qubit centrale q1 compare in entrambe le coppie, invertendolo si modificano entrambe le parità. I due controlli restituiscono quindi la sindrome 11.
 ```
 
 ## Stabilizzatore {#stabilizzatore}
 rinvii: 7/05-codici#controlli
 vedi: pauli | sindrome | gottesman-knill
 
-Un operatore di Pauli stabilizza uno stato se lo lascia invariato. In un codice a stabilizzatori lo spazio del codice è l’autospazio comune di autovalore +1 di un insieme di operatori di Pauli che commutano fra loro. Misurandoli su uno stato del codice si ottiene quindi +1 per ciascuno di essi, qualunque sia il dato logico. Un errore di Pauli che anticommuta con un controllo ne porta l’esito a −1. L’insieme degli esiti costituisce la sindrome.
+Si dice che un operatore di Pauli stabilizza uno stato quando lo lascia invariato. In un codice a stabilizzatori si sceglie una famiglia di operatori di Pauli che commutano fra loro e si definisce lo spazio del codice come l’intersezione dei loro autospazi di autovalore +1. Ogni misura di controllo su uno stato del codice dà quindi +1, qualunque sia il dato logico. Se interviene un errore di Pauli, l’esito passa a −1 per i soli controlli che anticommutano con l’errore. La successione degli esiti costituisce la sindrome.
 
 ```circuito
 // Misura lo stabilizzatore Z ⊗ Z di una coppia di Bell.
@@ -1618,44 +1618,44 @@ cx q[0], m;
 // La lettura restituisce zero e conserva la coppia di Bell.
 c = measure m;
 ---
-I termini 00 e 11 della coppia di Bell hanno entrambi parità zero. Il qubit ausiliario restituisce sempre zero, che corrisponde all’autovalore +1 di Z ⊗ Z.
+Sia 00 sia 11 hanno parità zero. La coppia di Bell formata dalla loro sovrapposizione è dunque un autovettore di Z ⊗ Z con autovalore +1, al quale corrisponde la lettura zero sull’ausiliario.
 ```
 
 ## Codice di Steane {#steane}
 rinvii: 7/05-codici#steane
 vedi: sindrome | correzione | superficie
 
-Il codice di Steane codifica un qubit logico in sette qubit fisici e corregge un errore arbitrario su uno di essi. I tre controlli di parità del codice classico di Hamming individuano gli insiemi di qubit sui quali si misurano tre prodotti di matrici Z e tre di matrici X. I primi rilevano le inversioni dei bit e i secondi i cambiamenti di fase. Per eseguire una CNOT logica fra due blocchi si applica una CNOT a ciascuna coppia di qubit nelle posizioni corrispondenti.
+Il codice di Steane protegge un qubit logico da un errore arbitrario su uno dei sette qubit fisici in cui è codificato. Dal codice classico di Hamming si ricavano tre insiemi di posizioni, uno per ciascun controllo di parità. Su ogni insieme si misura il prodotto delle matrici Z per rilevare le inversioni dei bit e quello delle matrici X per rilevare i cambiamenti di fase. Per eseguire una CNOT logica fra due blocchi bastano sette CNOT fisiche, ciascuna delle quali collega due qubit che occupano la stessa posizione nei rispettivi blocchi.
 
 ```figura nome=steane momento=3
-Il qubit 4 appartiene alle regioni dei controlli M2 e M0. Se l’errore ne cambia entrambi gli esiti, leggendo i controlli nell’ordine M2, M1, M0 si ottiene 101.
+Il qubit 4 si trova nell’intersezione delle regioni M2 e M0, fuori da M1. Se l’errore modifica gli esiti di M2 e M0, la sindrome letta nell’ordine M2, M1, M0 è 101.
 ```
 
 ## Codice di superficie {#superficie}
 rinvii: 7/05-codici#superficie
 vedi: soglia | stabilizzatore | correzione
 
-Nel codice di superficie i qubit occupano i vertici di una griglia e si misurano controlli locali di tipo X e Z. Nella variante planare ruotata ogni controllo coinvolge quattro qubit di dati all’interno della griglia e due sul bordo. Se la distanza $d$ è dispari e le misure della sindrome sono ideali, il codice corregge fino a $(d-1)/2$ errori su qubit distinti. Con un ausiliario per ogni controllo, una griglia quadrata richiede in tutto $2d^2 - 1$ qubit fisici per un qubit logico.
+Nella variante planare ruotata del codice di superficie i qubit di dati occupano i vertici di una griglia quadrata. Ciascun controllo locale, di tipo X o Z, coinvolge quattro qubit se è interno alla griglia, due se è posto sul bordo. Se la distanza $d$ del codice è dispari e le misure della sindrome sono ideali, si possono correggere fino a $(d-1)/2$ errori su qubit distinti. Assegnando un qubit ausiliario a ogni controllo, il numero complessivo di qubit fisici necessari per codificare un qubit logico è $2d^2 - 1$.
 
 ```figura nome=superficie momento=2
-A distanza tre si impiegano nove qubit per i dati e otto per le misure. Un errore X sul qubit centrale cambia l’esito dei due controlli di tipo Z adiacenti.
+I nove qubit di dati e gli otto ausiliari formano un codice di distanza tre. L’inversione X del qubit centrale modifica gli esiti dei due controlli di tipo Z a cui quel qubit appartiene.
 ```
 
 ## Soglia e qubit logico {#soglia}
 rinvii: 7/05-codici#superficie | 1/03-realizzazione#classico
 vedi: superficie | correzione
 
-Un qubit logico è un’unità di informazione quantistica codificata in più qubit fisici. Fissati il modello di rumore e il procedimento di correzione, la soglia è il valore del tasso di errore fisico al di sotto del quale l’aumento della distanza del codice permette di ridurre il tasso di errore logico. Nel 2024 il gruppo Google Quantum AI ha stimato, per una memoria basata sul codice di superficie, che a ogni aumento di due unità della distanza l’errore logico per ciclo si riduceva di un fattore 2,14.
+Un qubit logico è un’unità di informazione quantistica codificata in più qubit fisici. La soglia dipende dal modello di rumore e dal procedimento di correzione. Quando il tasso di errore fisico è inferiore alla soglia, aumentando la distanza del codice si può ridurre il tasso di errore logico. Nel 2024 il gruppo Google Quantum AI ha misurato l’errore logico per ciclo in una memoria basata sul codice di superficie. Per ogni aumento di due unità della distanza ha stimato un fattore di riduzione dell’errore pari a 2,14.
 
 ```figura nome=soglia momento=1
-Nel modello della figura il tasso di errore fisico è pari a due terzi della soglia. Passando da distanza 3 a 5, da 5 a 7 e da 7 a 9, l’errore logico si riduce ogni volta di un fattore 1,5.
+Nella figura il tasso di errore fisico è pari a due terzi della soglia. Nel passaggio dalla distanza 3 alla distanza 5 il tasso di errore logico scende a due terzi del valore iniziale. La stessa proporzione si ritrova nei passaggi successivi alle distanze 7 e 9.
 ```
 
 ## Teorema di Gottesman–Knill {#gottesman-knill}
 rinvii: 3/01-leggere#classico
 vedi: stabilizzatore | universale | entanglement
 
-Il teorema di Gottesman–Knill stabilisce che un calcolatore classico può simulare in tempo polinomiale un circuito che parte da uno stato della base di calcolo, applica porte di Clifford, generate da H, S e CNOT, ed esegue misure nella base di calcolo. La simulazione segue l’evoluzione di un insieme di generatori dello stabilizzatore dello stato. Poiché questi circuiti possono produrre stati con entanglement fra molti qubit, la sola presenza di entanglement non basta a garantire un vantaggio quantistico.
+Per il teorema di Gottesman–Knill un calcolatore classico può simulare in tempo polinomiale un circuito che parte da uno stato della base di calcolo, applica porte di Clifford ed esegue misure nella base di calcolo. Le porte H, S e CNOT generano il gruppo di Clifford. Per seguirne l’azione sullo stato basta aggiornare a ogni passo un insieme di generatori del suo stabilizzatore. Poiché con queste porte si possono preparare anche stati con entanglement fra molti qubit, la presenza di entanglement da sola non garantisce un vantaggio quantistico.
 
 ```circuito
 // Prepara uno stato entangled di tre qubit con porte di Clifford.
@@ -1671,17 +1671,17 @@ cx q[2], q[1];
 // La seconda la trasferisce a 111 e conserva lo sfasamento di 90°.
 cx q[1], q[0];
 ---
-La porta S introduce una fase relativa di 90° che le due CNOT conservano. Le sole stringhe osservabili sono 000 e 111, entrambe con probabilità 1/2.
+Lo sfasamento di 90° introdotto da S fra le due componenti del primo qubit si ritrova dopo le CNOT fra le ampiezze di 000 e 111. Misurando nella base di calcolo si ottengono i due esiti con uguale probabilità.
 ```
 
 ## Crittografia a chiave pubblica {#pubblica}
 rinvii: 8/01-minaccia#famiglie | 0/05-informazione#computazionale
 vedi: rsa | unidirezionale | ml-kem
 
-Nella crittografia a chiave pubblica ciascun titolare dispone di una coppia di chiavi, una pubblica e una privata, il cui impiego dipende dal servizio richiesto. Per inviare un messaggio riservato a Bob, Alice lo cifra con la chiave pubblica di Bob, che lo decifra con la corrispondente chiave privata. Se Alice intende invece firmare un documento, genera la firma con la propria chiave privata di firma e Bob la verifica con la chiave pubblica di Alice.
+Nella crittografia a chiave pubblica il titolare di una coppia di chiavi conserva la chiave privata e rende accessibile quella pubblica. Per trasmettere un messaggio riservato si utilizzano le chiavi del destinatario. Alice cifra il messaggio con la chiave pubblica di Bob, che lo decifra con la propria chiave privata. Per la firma digitale si usano le chiavi del firmatario. Se Alice sottoscrive un documento con la propria chiave privata, Bob può verificare la firma con la corrispondente chiave pubblica di Alice.
 
 ```figura nome=chiavi momento=3
-Alice ha ottenuto la chiave pubblica di Bob e la usa per cifrare il messaggio. Per decifrarlo Bob dispone della chiave privata, che rimane presso di lui.
+Bob comunica ad Alice la propria chiave pubblica e riceve da lei il messaggio cifrato. La chiave privata con cui Bob decifra il messaggio rimane presso di lui.
 ```
 
 ## Crittografia simmetrica {#simmetrica}
@@ -1698,20 +1698,20 @@ L’algoritmo di Grover dimezza l’esponente del numero delle prove.
 rinvii: 8/01-minaccia#standard | 8/01-minaccia#prima | 8/01-minaccia#distinzioni
 vedi: ml-kem | reticolo | bb84
 
-La crittografia post-quantum studia e realizza su calcolatori classici sistemi crittografici progettati per proteggere le comunicazioni anche in presenza di avversari dotati di un calcolatore quantistico. Nell’agosto 2024 il NIST ha pubblicato i primi tre standard, uno per l’incapsulamento delle chiavi e due per le firme digitali. Per pianificare la migrazione, il criterio di Mosca confronta il tempo stimato a disposizione con la somma di due durate, quella della transizione e quella per cui i dati devono restare riservati.
+La crittografia post-quantum studia sistemi crittografici che si eseguono su calcolatori classici e che sono progettati per proteggere le comunicazioni anche in presenza di avversari dotati di un calcolatore quantistico. Dei primi tre standard pubblicati dal NIST nell’agosto 2024, uno riguarda l’incapsulamento delle chiavi e due riguardano le firme digitali. Per pianificare la migrazione secondo il criterio di Mosca si considera anche l’ultimo documento trasmesso prima di completarla. Al tempo richiesto dalla transizione occorre aggiungere il periodo per il quale quel documento dovrà rimanere riservato. La somma si confronta con la stima del tempo disponibile.
 
 ```figura nome=attesa momento=3
-Se la migrazione dura 6 anni e la riservatezza richiesta è di 10 anni, occorre considerare un orizzonte di 16 anni. Il tempo disponibile nell’esempio è di 10 anni.
+Se la migrazione dura sei anni e l’ultimo documento deve rimanere riservato per altri dieci, occorrono sedici anni di protezione. Nell’esempio se ne prevedono dieci, con un deficit di sei anni.
 ```
 
 ## Reticolo {#reticolo}
 rinvii: 8/02-reticoli#definizioni | 8/02-reticoli#vicino
 vedi: vettore-corto | lll | lwe
 
-Un reticolo è l’insieme delle combinazioni lineari a coefficienti interi di una famiglia di vettori linearmente indipendenti in uno spazio euclideo. Questi vettori costituiscono una base del reticolo. Nel piano, due vettori indipendenti individuano un parallelogramma le cui traslazioni secondo i vettori del reticolo ricoprono il piano senza sovrapposizioni degli interni. Basi diverse dello stesso reticolo possono dar luogo a parallelogrammi di forma diversa, tutti della stessa area.
+Un reticolo in uno spazio euclideo è l’insieme delle combinazioni lineari a coefficienti interi di una famiglia di vettori linearmente indipendenti, detta base del reticolo. Nel piano i due vettori di una base individuano un parallelogramma. Traslandolo di tutti i vettori del reticolo si ricopre il piano senza sovrapposizioni fra gli interni dei parallelogrammi. Al variare della base di uno stesso reticolo può cambiare la forma del parallelogramma, mentre la sua area rimane costante.
 
 ```figura nome=reticolo momento=2
-Le due coppie di vettori hanno lunghezze e angoli diversi. Le loro combinazioni a coefficienti interi individuano gli stessi punti del piano.
+Le due basi individuano parallelogrammi di forma diversa. Prendendo tutte le combinazioni a coefficienti interi dei due vettori di ciascuna base si ottiene lo stesso insieme di punti.
 ```
 
 ## Vettore più corto e punto più vicino {#vettore-corto}
@@ -1748,8 +1748,8 @@ La cifratura di un bit: errori piccoli lasciano il risultato nella zona corretta
 rinvii: 8/03-equazioni#mlkem | 8/01-minaccia#standard
 vedi: lwe | post-quantum | pubblica
 
-ML-KEM è il meccanismo di incapsulamento delle chiavi definito dal NIST nello standard FIPS 203 dell’agosto 2024. Con la chiave pubblica di incapsulamento di Bob, Alice genera un segreto condiviso di 32 byte e un cifrato. Dei due valori trasmette a Bob soltanto il cifrato. Per ricavare lo stesso segreto dal cifrato, Bob usa la chiave privata di decapsulamento. L’autenticazione della chiave pubblica permette ad Alice di verificare che la chiave utilizzata appartenga effettivamente a Bob.
+ML-KEM è il meccanismo di incapsulamento delle chiavi definito dal NIST nello standard FIPS 203 dell’agosto 2024. Per stabilire un segreto condiviso con Bob, Alice verifica anzitutto che la chiave pubblica di incapsulamento appartenga a Bob. Con questa chiave genera un segreto di 32 byte e un cifrato. Alice conserva il segreto e invia a Bob il solo cifrato, dal quale Bob ricava lo stesso segreto mediante la propria chiave privata di decapsulamento.
 
 ```figura nome=matrici momento=3
-Nella rappresentazione algebrica della figura, A e b sono i dati pubblici. Lo schema mostra la relazione fra le grandezze, mentre il formato della chiave è definito dallo standard.
+La figura indica con A e b i dati pubblici e ne rappresenta la relazione algebrica. Per la codifica dei dati nella chiave pubblica si rimanda al formato prescritto dal FIPS 203.
 ```

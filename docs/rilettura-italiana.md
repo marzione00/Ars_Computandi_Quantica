@@ -63,6 +63,7 @@ Le sigle O, A e M indicano rispettivamente le sezioni [Origini](../site/content/
 | 43 | Seconda lettura del modulo 8 | Tempi di migrazione in 8.1, dati trasmessi con ML-KEM in 8.3, calcolabilità e costo della simulazione in 8.4 | Parziale |
 | 44 | Seconda lettura del glossario, voci 1–49 | Dai fondamenti classici all’algebra, con particolare attenzione alle ipotesi e agli esempi numerici | Completata |
 | 45 | Seconda lettura del glossario, voci 50–101 | Dall’hamiltoniana all’algoritmo di Deutsch–Jozsa, con le didascalie delle figure e dei circuiti | Completata |
+| 46 | Seconda lettura del glossario, voci 102–141 | Modello a interrogazioni, trasformata di Fourier, ricerca, protocolli, correzione degli errori e impiego delle chiavi | Parziale |
 
 ## Verifica e registro
 
@@ -760,5 +761,19 @@ Nel circuito della voce Porta CNOT l’ingresso 00 da solo non consente di ricon
 Sono rimasti invariati i titoli, gli identificatori, le 77 espressioni matematiche, i 132 rinvii alle lezioni, i 139 collegamenti fra voci e gli undici programmi. In Chromium, a 320, 360, 390 e 1366 pixel di larghezza, si sono controllati la disposizione del testo, le formule, le didascalie e i collegamenti. Si sono esaminati i 155 fotogrammi delle figure e si sono confrontati gli esiti degli undici programmi e delle cinque varianti con le rispettive previsioni.
 
 Nella prima esecuzione in parallelo uno dei casi della prova sull’interruzione dei programmi di lunghezza eccessiva ha superato il limite di 1,5 secondi. Alla ripetizione in serie la prova è riuscita con lo stesso limite.
+
+Sono state superate le 152 prove unitarie e le verifiche di stile e integrità.
+
+### Tappa 46 · Seconda lettura del glossario dagli oracoli a ML-KEM
+
+Fra [Oracolo e interrogazioni](../site/content/it/glossario.md#oracolo) e [ML-KEM](../site/content/it/glossario.md#ml-kem) si sono riviste 32 definizioni e le didascalie di 24 figure e otto circuiti. Come nella tappa 25, la revisione è parziale. Le voci 112–115, 135 e 138–140 mantengono il testo precedente.
+
+Nella voce Equazioni binarie si precisa quali soluzioni si contano nel problema di Simon. L’equazione ottenuta dalla lettura 010 ammette quattro soluzioni, tre delle quali non nulle. Nella voce sul diffusore si riconduce la regola per le singole ampiezze alla riflessione rispetto alla direzione della sovrapposizione uniforme. Con una soluzione fra otto elementi, dopo la prima iterazione l’ampiezza della soluzione è circa 0,884 e il suo quadrato vale circa 0,781.
+
+Per la codifica superdensa e il teletrasporto si indica quali qubit possiedano Alice e Bob prima e dopo la comunicazione. Nella voce Sindrome si spiega perché la scelta della correzione dipenda dalle ipotesi sul rumore. Per la voce sulla soglia si distingue il fattore di riduzione dell’errore misurato nell’esperimento da quello assunto nel modello della figura.
+
+Si sono eseguiti gli otto programmi e sei varianti. Per lo scambio di entanglement si è invertito il circuito di preparazione della coppia di Bell sui due qubit esterni. Dopo le correzioni si legge 00 per ciascuno dei quattro esiti della misura sui due qubit interni. Nello SWAP test la probabilità di leggere zero passa da 3/4 per la coppia proposta a 1 per due stati uguali e a 1/2 per due stati ortogonali.
+
+Nelle 32 voci restano invariati i titoli, gli identificatori, le 42 espressioni matematiche, i 73 rinvii alle lezioni, gli 89 collegamenti fra voci e gli otto programmi. In Chromium si sono verificati i 100 fotogrammi delle figure. Le prove a 320, 360, 390 e 1366 pixel di larghezza hanno riguardato la disposizione del testo, le formule, le didascalie e le destinazioni dei collegamenti.
 
 Sono state superate le 152 prove unitarie e le verifiche di stile e integrità.
