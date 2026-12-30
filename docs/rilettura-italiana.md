@@ -669,3 +669,5 @@ Nella [sezione di 5.3 sull’algoritmo di Euclide](../site/content/it/lessons/5/
 Nei passi rivisti restano invariati rispetto alla tappa 39 i sette identificatori, le 48 espressioni matematiche in linea, le cinque formule isolate, le fonti, i programmi e i risultati attesi. Gli indici analitici italiano e inglese conservano le stesse destinazioni.
 
 Sono state superate 152 prove unitarie e le verifiche di stile e integrità. In Chromium, a 320 e 1366 pixel di larghezza, si sono controllati gli otto fotogrammi delle due figure, le direzioni delle quattro frecce nella scheda Ampiezze, i tre programmi e la variante a tre qubit. Nell’esercizio di 5.1 il correttore ha accettato sia le due H sia le due rotazioni di un quarto di giro attorno all’asse y. Ha respinto il programma iniziale, la risposta con una sola H, quella con uno scambio superfluo e quella con le rotazioni attorno all’asse x, che producono le stesse probabilità con fasi diverse.
+
+Le tappe 37–40 sono raccolte nella [versione 1.9.19](cronologia.md#1919).

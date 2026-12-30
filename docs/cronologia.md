@@ -2,6 +2,14 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 1.9.19
+
+Le [tappe 37–40 della rilettura italiana](rilettura-italiana.md#tappa-37--seconda-lettura-di-matematica) comprendono le lezioni e gli esempi di Matematica, Circuiti e Stringhe nascoste, la lezione sulla trasformata di Fourier, la sezione sull’algoritmo di Euclide e il primo esempio del modulo 5. Il registro delle tappe 39 e 40 indica i brani che conservano la formulazione precedente.
+
+In 2.1 si confrontano le probabilità di misura dello stesso stato nelle basi dei cammini e di Hadamard. In 3.2 si distingue il dato che si ricava dall’entropia del qubit ausiliario da quello che si ottiene leggendone il valore nella tabella. La figura di 4.2 e il simulatore applicano le ultime tre porte H in ordine opposto. La didascalia indica quali ampiezze si annullano prima che si giunga allo stesso risultato.
+
+Nel primo esempio del modulo 5 si stima una fase di 0,3 giri con tre e quattro qubit. Fissato uno scarto massimo di un sedicesimo di giro, si confrontano la probabilità di leggere il punto più vicino e quella di ottenere una stima entro la tolleranza.
+
 ## 1.9.18
 
 Le [tappe 34–36 della rilettura italiana](rilettura-italiana.md#tappa-34--seconda-lettura-di-algebra) riguardano le 26 lezioni di Algebra, Meccanica e Fenomeni e gli otto esempi delle tre raccolte. Il registro della tappa 34 indica i brani rimasti invariati.

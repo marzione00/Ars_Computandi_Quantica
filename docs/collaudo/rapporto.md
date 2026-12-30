@@ -1,6 +1,6 @@
-# 1.9.18 · Stato delle verifiche
+# 1.9.19 · Stato delle verifiche
 
-Il collaudo del 30 dicembre 2026 si è svolto su Linux con Node.js 24.24, Python 3.12, Playwright 1.62 e Chromium 131. Le prove hanno riguardato la versione 1.9.18 con le tappe 34–36 della rilettura italiana. I sette gruppi di prove nel browser sono stati eseguiti in più sessioni sullo stesso insieme di file.
+Il collaudo del 30 dicembre 2026 si è svolto su Linux con Node.js 24.24, Python 3.12, Playwright 1.62 e Chromium 131. Le prove hanno riguardato la versione 1.9.19 con le tappe 37–40 della rilettura italiana. I sette gruppi di prove nel browser sono stati eseguiti in più sessioni sullo stesso insieme di file.
 
 ## Verifiche
 
@@ -18,6 +18,14 @@ Il collaudo del 30 dicembre 2026 si è svolto su Linux con Node.js 24.24, Python
 | Uso senza rete | Su un server HTTPS locale `offline.py` ha verificato la disponibilità dei 393 file memorizzati alla prima visita, il ripristino delle copie alterate o mancanti e il passaggio a una nuova versione. |
 | Sito pubblicato | Dopo la pubblicazione si confrontano con la versione locale le pagine iniziali, i crediti e le lezioni nelle due lingue. |
 | Integrità | Sono state verificate le impronte SHA-256 di 394 file e gli attributi di integrità di 98 risorse locali. |
+
+## Matematica, Circuiti, Stringhe nascoste e trasformata di Fourier nella 1.9.19
+
+Per le [tappe 37–40](../rilettura-italiana.md#tappa-37--seconda-lettura-di-matematica) si sono confrontati con la versione 1.9.18 i testi di tredici lezioni e quattro raccolte. Le formule, le fonti, gli identificatori di sezione, le tabelle, i programmi e i risultati attesi coincidono. In entrambe le lingue l’indice analitico conserva le stesse destinazioni. Il registro delle tappe 39 e 40 delimita i brani sottoposti a revisione.
+
+Per i 41 titoli modificati si è ripetuto il controllo a 320 pixel di larghezza. Per i 34 paragrafi delle lezioni si è verificato che ciascun collegamento portasse il titolo corretto nell’area visibile e che la navigazione da tastiera riprendesse da quel punto. Si sono inoltre controllati i sei titoli nelle raccolte di esempi e quello dell’esercizio di 5.1.
+
+Durante la prova di aggiornamento, le due schede aperte sui crediti italiani e inglesi hanno continuato a mostrare la versione 1.9.18 fino alla chiusura, anche dopo il completamento del download della 1.9.19. Alla riapertura, il browser conservava soltanto i 393 file della nuova versione. Senza connessione si sono controllati i crediti nelle due lingue e, a 320 pixel di larghezza, i titoli delle lezioni italiane 2.1, 3.2, 4.2 e 5.1 e un titolo di sezione per ciascuna lezione.
 
 ## Algebra, Meccanica e Fenomeni nella 1.9.18
 
