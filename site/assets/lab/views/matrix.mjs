@@ -99,8 +99,8 @@ export function matrix({ op, before, chances, outcome, skipped }, program) {
           'p',
           {},
           op.kind === 'measure'
-            ? it`A ogni esito della misura corrisponde un proiettore che conserva le componenti compatibili con l’esito e annulla le altre. Il quadrato della norma del vettore ottenuto dà la probabilità dell’esito.`
-            : it`L’istruzione reset misura il qubit e applica X se l’esito è 1. In entrambi i casi il qubit si trova infine nello stato |0⟩.`,
+            ? it`Il proiettore associato a ciascun esito conserva le componenti del vettore di stato compatibili con quell’esito e annulla le altre. La probabilità dell’esito è il quadrato della norma del vettore proiettato.`
+            : it`Per riportare il qubit nello stato |0⟩, l’istruzione reset esegue una misura e applica la porta X soltanto se l’esito è 1.`,
         ),
         el(
           'ul',
@@ -129,14 +129,14 @@ export function matrix({ op, before, chances, outcome, skipped }, program) {
         {},
         it`La porta ${op.label} ${GATES[op.name].does}.` +
           (op.controls.length
-            ? it` Sui vettori della base che non soddisfano i controlli, la porta agisce come l’identità.`
+            ? it` La porta lascia invariati i vettori della base per i quali almeno un controllo non è soddisfatto.`
             : ''),
       ),
       table ??
         el(
           'p',
           { class: 'aside' },
-          it`La vista mostra la matrice completa per porte su un massimo di tre qubit. Questa porta ne coinvolge di più e lascia invariati i vettori della base per i quali almeno un controllo non è soddisfatto.`,
+          it`La matrice completa è disponibile per porte che agiscono al massimo su tre qubit. La porta selezionata ne coinvolge di più.`,
         ),
     ),
     update: still,

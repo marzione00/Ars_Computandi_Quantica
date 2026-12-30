@@ -28,7 +28,7 @@ export function small(value) {
 const [W, H, LOW] = [800, 270, 210];
 const REACH = 5; // nanometres on each side
 const [LEAST, MOST, FLOOR] = [0.02, 2, -8]; // energies, and the lowest power of ten of the second diagram
-export const title = it`Trasmissione attraverso una barriera di potenziale`;
+export const title = it`Trasmissione di un elettrone attraverso una o due barriere di potenziale`;
 export function mount(host) {
   const set = { energy: 0.5, thick: 0.5, count: 1 };
   const across = x => ((x + REACH) / (2 * REACH)) * W;
@@ -101,7 +101,7 @@ export function mount(host) {
     el(
       'p',
       {},
-      it`Per un elettrone incidente da sinistra, il primo grafico sovrappone la densità di probabilità dello stato stazionario al profilo del potenziale, indicato in ambra. Ogni barriera è alta 1 eV. Il secondo grafico riporta il coefficiente di trasmissione per energie fino a 2 eV. Sulla scala logaritmica il valore si riduce di un fattore cento a ogni intervallo verso il basso.`,
+      it`Per un elettrone incidente da sinistra, il primo grafico mostra la densità di probabilità dello stato stazionario insieme al profilo del potenziale, tracciato in ambra. Ogni barriera è alta 1 eV. Nel secondo grafico si legge il coefficiente di trasmissione per energie fino a 2 eV. Scendendo di un intervallo sulla scala logaritmica si passa a un valore cento volte più piccolo.`,
     ),
     svg(
       'svg',
@@ -109,7 +109,7 @@ export function mount(host) {
         class: 'plot',
         viewBox: `0 0 ${W} ${H}`,
         role: 'img',
-        'aria-label': it`La densità di probabilità e il potenziale`,
+        'aria-label': it`Densità di probabilità e profilo del potenziale`,
       },
       svg('path', { class: 'axis', d: `M0 ${base}H${W}` }),
       potential,
@@ -121,7 +121,7 @@ export function mount(host) {
         class: 'plot',
         viewBox: `0 0 ${W} ${LOW}`,
         role: 'img',
-        'aria-label': it`La trasmissione al variare dell’energia`,
+        'aria-label': it`Coefficiente di trasmissione in funzione dell’energia`,
       },
       svg('path', {
         class: 'axis',
@@ -165,7 +165,7 @@ export function mount(host) {
     el(
       'p',
       { class: 'aside' },
-      it`Quando le due barriere distano un nanometro, il coefficiente di trasmissione presenta picchi molto stretti in prossimità dei livelli della buca intermedia. A queste energie le onde riflesse più volte fra le barriere interferiscono costruttivamente. La densità nella buca aumenta e la probabilità di attraversare entrambe le barriere può avvicinarsi a uno anche quando la trasmissione attraverso una sola è molto bassa.`,
+      it`Fra due barriere distanti un nanometro si forma una buca. In prossimità dei suoi livelli di energia le onde riflesse più volte fra le barriere interferiscono costruttivamente e la densità di probabilità nella buca aumenta. A queste risonanze corrispondono i picchi stretti del secondo grafico. La probabilità di attraversare entrambe le barriere può allora avvicinarsi a uno anche se la trasmissione attraverso una sola barriera è molto bassa.`,
     ),
   );
   begin();

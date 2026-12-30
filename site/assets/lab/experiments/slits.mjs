@@ -123,7 +123,7 @@ export function mount(host) {
     el(
       'p',
       {},
-      it`Al crescere del numero di particelle rivelate, la distribuzione degli arrivi sullo schermo si avvicina al profilo teorico. Il contrasto delle frange dipende dalla sovrapposizione fra gli stati del rivelatore associati ai due cammini.`,
+      it`All’aumentare del numero di particelle rivelate la distribuzione degli arrivi sullo schermo si avvicina al profilo teorico. Il contrasto delle frange dipende dal grado di sovrapposizione fra gli stati del rivelatore associati ai due cammini.`,
     ),
     canvas,
     svg(
@@ -132,7 +132,7 @@ export function mount(host) {
         class: 'plot',
         viewBox: `0 0 ${W} ${H + 24}`,
         role: 'img',
-        'aria-label': it`Conteggi e distribuzione prevista`,
+        'aria-label': it`Distribuzione degli arrivi e profilo teorico`,
       },
       bars,
       curve,
@@ -181,7 +181,7 @@ export function mount(host) {
     el(
       'p',
       { class: 'aside' },
-      it`Il modello assume che sulle fenditure incida un’onda piana e usa l’approssimazione di campo lontano per uno schermo posto a un metro. A 0° i due stati del rivelatore coincidono e i cammini sono indistinguibili. A 90° gli stati sono ortogonali e le frange scompaiono anche se nessuno consulta il rivelatore.`,
+      it`Sulle fenditure incide un’onda piana e lo schermo si trova a un metro di distanza. Il profilo teorico è calcolato nell’approssimazione di campo lontano. Per un angolo di 0° gli stati del rivelatore coincidono e i due cammini sono indistinguibili. A 90° gli stati sono ortogonali e le frange scompaiono anche se nessuno legge il rivelatore.`,
     ),
   );
   clear();

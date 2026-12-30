@@ -10,7 +10,7 @@ export async function offline() {
     status.hidden = false;
     status.textContent = text;
   };
-  const failed = it`La copia per l’uso senza rete non è disponibile. Puoi continuare a leggere online.`;
+  const failed = it`La copia per l’uso senza rete non è disponibile. Puoi proseguire la lettura online.`;
   try {
     const registration = await navigator.serviceWorker.register(ROOT + 'sw.js', { scope: ROOT });
     if (!status) return;
@@ -20,9 +20,7 @@ export async function offline() {
       if (worker.state === 'activated') show(it`Il libro e il laboratorio sono pronti per l’uso senza rete.`);
       else if (worker.state === 'redundant') show(failed);
       else
-        show(
-          it`È in corso la preparazione della copia per l’uso senza rete. Lascia aperta la pagina fino al termine.`,
-        );
+        show(it`Lascia aperta la pagina finché il browser non ha completato la copia per l’uso senza rete.`);
     };
     worker.addEventListener('statechange', update);
     update();

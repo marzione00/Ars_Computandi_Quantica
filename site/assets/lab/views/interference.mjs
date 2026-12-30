@@ -129,15 +129,15 @@ export function interference(step) {
       : el(
           'p',
           { class: 'empty' },
-          it`Seleziona «Passo» per esaminare i contributi a ciascuna ampiezza dopo l’operazione.`,
+          it`Seleziona «Passo» per vedere come si sommano i contributi a ciascuna ampiezza in uscita.`,
         ),
     cards.length
       ? el(
           'p',
           { class: 'aside' },
-          it`Ogni freccia colorata rappresenta il prodotto di un’ampiezza iniziale per l’elemento corrispondente della matrice. La freccia tratteggiata indica la somma dei contributi, cioè la nuova ampiezza.` +
+          it`Ogni freccia colorata rappresenta il prodotto di un’ampiezza in ingresso per il corrispondente elemento della matrice. Quando i contributi sono più di uno, la freccia tratteggiata ne indica la somma, ossia l’ampiezza in uscita.` +
             (every.length > MOST
-              ? it` L’operazione interessa ${every.length} stati e la figura ne mostra ${MOST}.`
+              ? it` Dei ${every.length} stati interessati dall’operazione, la figura ne mostra ${MOST}.`
               : ''),
         )
       : null,

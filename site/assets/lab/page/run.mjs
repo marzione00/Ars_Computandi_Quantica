@@ -85,7 +85,9 @@ export function edited() {
     if (!readProgram({ mark: false })) return;
     state.at = 0;
     showStep(false);
-    say(it`Il circuito è aggiornato. Seleziona «Esegui» per calcolare i risultati.`);
+    say(
+      it`Il circuito mostra le modifiche apportate al programma. Per calcolare i nuovi risultati, seleziona «Esegui».`,
+    );
   }, 350);
 }
 export function connect() {

@@ -78,8 +78,8 @@ export function mount(host) {
         [it`Tempo trascorso`, number(now / 10, 0)],
         [it`Distanza fra i due stati`, number(apart[now], apart[now] < 0.01 ? 8 : 2)],
         [
-          it`Primo istante con distanza superiore a 1`,
-          lost < 0 ? it`mai nell’intervallo simulato` : it`t ≈ ${number(lost / 10, 1)}`,
+          it`Primo istante campionato con distanza superiore a 1`,
+          lost < 0 ? it`nessun superamento nell’intervallo simulato` : it`t ≈ ${number(lost / 10, 1)}`,
         ],
       ]),
     );
@@ -114,7 +114,7 @@ export function mount(host) {
     el(
       'p',
       {},
-      it`Due pendoli identici, soggetti allo stesso smorzamento e alla stessa forza periodica, partono da posizioni angolari leggermente diverse. Nel piano delle fasi l’ascissa indica l’angolo e l’ordinata la velocità angolare. Il secondo grafico mostra come varia nel tempo la distanza fra i due stati. Sulla scala logaritmica due linee orizzontali consecutive corrispondono a valori che differiscono di un fattore cento.`,
+      it`Due pendoli identici partono da posizioni angolari leggermente diverse e sono soggetti allo stesso smorzamento e alla stessa forza periodica. Il primo grafico riporta l’angolo in ascissa e la velocità angolare in ordinata. Il secondo mostra la distanza fra i due stati in funzione del tempo. Sulla scala logaritmica la distanza aumenta di un fattore cento fra una linea orizzontale e quella successiva più in alto.`,
     ),
     svg(
       'svg',
@@ -122,7 +122,7 @@ export function mount(host) {
         class: 'plot',
         viewBox: `0 0 ${W} ${H}`,
         role: 'img',
-        'aria-label': it`Le traiettorie dei due pendoli`,
+        'aria-label': it`Traiettorie dei due pendoli nel piano dell’angolo e della velocità angolare`,
       },
       svg('path', { class: 'axis', d: `M0 ${H / 2}H${W}M${W / 2} 0V${H}` }),
       lines,
@@ -134,7 +134,7 @@ export function mount(host) {
         class: 'plot',
         viewBox: `0 -8 ${W} ${LOW + 34}`,
         role: 'img',
-        'aria-label': it`La distanza fra i due stati nel tempo`,
+        'aria-label': it`Distanza fra i due stati in funzione del tempo`,
       },
       powers.map(power => svg('path', { class: 'grid', d: `M0 ${height(10 ** power).toFixed(1)}H${W}` })),
       powers
@@ -190,7 +190,7 @@ export function mount(host) {
     el(
       'p',
       { class: 'aside' },
-      it`Con una forza debole lo smorzamento attenua la differenza iniziale e i due moti tendono a coincidere. Per un’ampiezza di 1,2 si osservano intervalli in cui la distanza cresce approssimativamente in modo esponenziale. Confrontando i tempi del primo superamento della soglia si può stimare di quanto si prolunghi la previsione riducendo di un fattore cento la differenza iniziale.`,
+      it`Con una forza debole lo smorzamento attenua la differenza iniziale e i due moti tendono a coincidere. Per un’ampiezza della forza pari a 1,2 la distanza cresce in alcuni intervalli con andamento quasi esponenziale. L’indicatore si riferisce al primo superamento della soglia 1 nell’intera simulazione, anche se in seguito la distanza torna al di sotto di 1. Riducendo di un fattore cento la differenza iniziale si può stimare di quanto si prolunghi la previsione.`,
     ),
   );
   begin();

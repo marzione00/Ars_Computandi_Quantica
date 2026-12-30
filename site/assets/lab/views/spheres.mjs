@@ -54,7 +54,7 @@ export function spheres({ op, before, after, skipped }, program) {
     el(
       'p',
       { class: 'aside' },
-      it`Il polo nord rappresenta lo stato |0⟩. Le direzioni + e +i corrispondono a sovrapposizioni di |0⟩ e |1⟩ con ampiezze di uguale modulo e fase relativa rispettivamente di 0° e 90°. Poiché lo stato del registro è puro, un vettore più corto del raggio della sfera indica entanglement fra il qubit e il resto del registro.`,
+      it`Il polo nord rappresenta lo stato |0⟩. Alle direzioni + e +i corrispondono sovrapposizioni di |0⟩ e |1⟩ con ampiezze di uguale modulo e fase relativa rispettivamente di 0° e 90°. Per uno stato puro dell’intero registro, un vettore che termina all’interno della sfera indica che il qubit è entangled con il resto del registro.`,
     ),
   );
   return { node, update: share => balls.forEach(one => one.update(share)) };

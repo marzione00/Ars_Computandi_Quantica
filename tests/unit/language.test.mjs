@@ -98,6 +98,22 @@ test('gli errori distinguono i parametri locali di una porta dai registri del pr
   refuse('qubit q;\ncx q;', 2, /2 qubit e ne riceve 1/);
 });
 
+test('un operando ripetuto richiede di verificare i qubit anche per una porta senza controllo', () => {
+  for (const gate of ['swap', 'cx'])
+    refuse('qubit q;\n' + gate + ' q, q;', 2, /stesso qubit.*nomi e gli indici/);
+});
+
+test('il correttore distingue un reset deterministico da un reset che genera più rami', async () => {
+  const { check } = await import('../../site/assets/lab/lessons/check.mjs');
+  const exercise = { rules: [], compare: 'stato', solution: 'qubit q;' };
+  assert.ok(check('qubit q; reset q;', exercise).passed);
+  for (const code of ['reset q;', 'measure q; x q;']) {
+    const result = check('qubit q; h q; ' + code, exercise);
+    assert.equal(result.passed, false);
+    assert.match(result.message, /misura intermedia.*reset.*più rami/);
+  }
+});
+
 test('la spiegazione di un passo distingue una fase globale da una fase relativa', async () => {
   const { record } = await import('../../site/assets/circuit/run.mjs');
   const { story } = await import('../../site/assets/lab/page/story.mjs');

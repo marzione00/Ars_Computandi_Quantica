@@ -84,7 +84,7 @@ export function mount(host) {
     el(
       'p',
       {},
-      it`Il primo grafico confronta il profilo scelto con la somma parziale della serie di Fourier e mostra in ambra l’ultimo termine aggiunto. Nel secondo grafico, che riporta i valori assoluti dei primi quaranta coefficienti, lo stesso colore distingue quelli già inclusi nella somma.`,
+      it`Nel primo grafico si confrontano il profilo scelto e la somma parziale della serie di Fourier. La curva in ambra rappresenta l’ultimo termine aggiunto. Nel secondo grafico le barre indicano i moduli dei primi quaranta coefficienti e il colore ambra distingue i termini già inclusi nella somma.`,
     ),
     options(
       it`Forma`,
@@ -101,7 +101,7 @@ export function mount(host) {
         class: 'plot',
         viewBox: `0 0 ${W} ${H}`,
         role: 'img',
-        'aria-label': it`La forma e la somma delle sinusoidi`,
+        'aria-label': it`Profilo del segnale e somma parziale della serie di Fourier`,
       },
       svg('path', { class: 'axis', d: `M0 ${H - 50}H${W}` }),
       goal,
@@ -135,7 +135,7 @@ export function mount(host) {
     el(
       'p',
       { class: 'aside' },
-      it`Per la corda pizzicata i coefficienti non nulli decrescono come 1/n², dove n è l’ordine dell’armonica. Per la rampa e per il profilo costante decrescono come 1/n. Nel caso dell’impulso, largo un decimo dell’intervallo, contribuiscono alla somma molte armoniche dispari, mentre i coefficienti delle armoniche pari si annullano per simmetria.`,
+      it`Al crescere dell’ordine n dell’armonica, i coefficienti non nulli decrescono come 1/n² per la corda pizzicata e come 1/n per la rampa e per il profilo costante. Alla ricostruzione dell’impulso, largo un decimo dell’intervallo, contribuiscono numerose armoniche dispari. I coefficienti delle armoniche pari si annullano per simmetria.`,
     ),
   );
   draw();

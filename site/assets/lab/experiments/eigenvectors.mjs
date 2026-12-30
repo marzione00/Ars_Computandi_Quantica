@@ -72,10 +72,10 @@ export function mount(host) {
     verdict.className = aligned ? 'verdict' : 'aside';
     verdict.textContent =
       length < 1e-9
-        ? it`L’immagine è il vettore nullo. Il vettore iniziale è un autovettore con autovalore 0 e l’angolo fra i due vettori non è definito.`
+        ? it`L’immagine è il vettore nullo, perciò l’angolo con il vettore iniziale non è definito. Il vettore iniziale è un autovettore con autovalore 0.`
         : aligned
-          ? it`Entro la tolleranza del grafico, l’immagine è un multiplo del vettore iniziale. Il fattore di proporzionalità stima l’autovalore corrispondente, circa ${number(along, 2)}.`
-          : it`Il vettore e la sua immagine non sono allineati. Le due rette sottili indicano le direzioni proprie della matrice.`;
+          ? it`Entro la tolleranza del grafico, l’immagine risulta proporzionale al vettore iniziale. Il fattore di proporzionalità fornisce una stima dell’autovalore, pari a circa ${number(along, 2)}.`
+          : it`Il vettore scelto non è un autovettore perché la sua immagine ha una direzione diversa. Le due rette sottili indicano le direzioni proprie della matrice.`;
   };
   const control = (key, label, min, max, step, show) => {
     const node = slider({
@@ -103,7 +103,7 @@ export function mount(host) {
     el(
       'p',
       {},
-      it`La freccia blu rappresenta un vettore unitario e quella in ambra la sua immagine per effetto della matrice. Al variare della direzione del vettore, l’estremità della seconda freccia descrive l’immagine della circonferenza unitaria. Il vettore è un autovettore quando la sua immagine è un suo multiplo, anche negativo o nullo.`,
+      it`La freccia blu rappresenta un vettore unitario e quella in ambra il risultato della moltiplicazione per la matrice. Mentre l’estremità della freccia blu percorre la circonferenza unitaria, l’altra ne traccia l’immagine. Il vettore iniziale è un autovettore se la sua immagine è un multiplo del vettore stesso, anche negativo o nullo.`,
     ),
     svg(
       'svg',
@@ -140,7 +140,7 @@ export function mount(host) {
     el(
       'p',
       { class: 'aside' },
-      it`Se gli elementi fuori dalla diagonale sono nulli, i due assi individuano direzioni proprie. Se inoltre i due elementi diagonali coincidono, la matrice è un multiplo dell’identità e ogni vettore non nullo è un autovettore. Le due rette disegnate sono allora soltanto una delle possibili scelte.`,
+      it`Quando gli elementi fuori diagonale sono nulli, gli assi coordinati individuano due direzioni proprie. Se inoltre i due elementi diagonali coincidono, la matrice è un multiplo dell’identità e ogni vettore non nullo è un autovettore. Al posto delle rette disegnate si potrebbe allora scegliere qualunque coppia di rette ortogonali passanti per l’origine.`,
     ),
   );
   draw();

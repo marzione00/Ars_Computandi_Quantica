@@ -50,14 +50,14 @@ export function amplitudes({ before, after }) {
           { class: 'aside' },
           it`Ampiezze diverse da zero: ${total} su ${after.size}.` +
             (omitted
-              ? it` Sono mostrati i ${MOST} stati finali più probabili. Probabilità esclusa dalla vista: ${shareText(omitted)}.`
+              ? it` La figura mostra i ${MOST} stati di base più probabili al termine del passo. La probabilità complessiva degli stati omessi è ${shareText(omitted)}.`
               : ''),
         )
       : null,
     el(
       'p',
       { class: 'aside' },
-      it`Il raggio del disco rappresenta il modulo dell’ampiezza. La freccia e il colore ne indicano la fase, misurata in senso antiorario a partire dalla semiretta orizzontale diretta verso destra. La percentuale esprime la probabilità, pari al quadrato del modulo.`,
+      it`Il raggio del disco indica il modulo dell’ampiezza, il cui quadrato dà la probabilità espressa in percentuale. La freccia e il colore indicano la fase dell’ampiezza, misurata in senso antiorario a partire dalla semiretta orizzontale diretta verso destra.`,
     ),
   );
   const update = share => {
