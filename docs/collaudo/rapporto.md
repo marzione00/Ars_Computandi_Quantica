@@ -1,6 +1,6 @@
-# 1.9.20 · Stato delle verifiche
+# 1.9.21 · Stato delle verifiche
 
-Il collaudo del 30 dicembre 2026 si è svolto su Linux con Node.js 24.24, Python 3.12, Playwright 1.62 e Chromium 131. Le prove hanno riguardato la versione 1.9.20 con le tappe 41 e 42 della rilettura italiana. I sette gruppi di prove nel browser sono stati eseguiti in più sessioni sullo stesso insieme di file.
+Il collaudo del 30 dicembre 2026 si è svolto su Linux con Node.js 24.24, Python 3.12, Playwright 1.62 e Chromium 131. Le prove hanno riguardato la versione 1.9.21 con la tappa 43 della rilettura italiana. I sette gruppi di prove nel browser sono stati eseguiti in più sessioni sullo stesso insieme di file.
 
 ## Verifiche
 
@@ -11,13 +11,23 @@ Il collaudo del 30 dicembre 2026 si è svolto su Linux con Node.js 24.24, Python
 | Lezioni ed esempi | Per ciascuna lingua si sono verificati 103 programmi e 35 esercizi. Dove il testo riporta gli esiti, i valori coincidono con quelli calcolati. Per tre esempi con numerosi esiti si è controllata la sola esecuzione. Il correttore ha accettato le soluzioni e respinto i programmi iniziali e le risposte errate sottoposte alla prova. |
 | Laboratorio | In `laboratory.py` si sono aperte le 68 lezioni e si sono eseguiti i programmi dalle pagine. La prova comprende le cinque viste del circuito, l’editor, i file, i collegamenti, gli esercizi, 30 domande con risposta, 66 problemi con svolgimento e i comandi dei 19 esperimenti. |
 | Figure | Per ciascuna lingua `figures.py` ha verificato che i 559 fotogrammi delle 142 figure rientrassero nelle rispettive cornici. Si sono provati anche l’avvio, la pausa e la ripresa delle animazioni. |
-| Glossario | Per ciascuna lingua `glossary.py` ha controllato le 141 voci, con 121 figure, 471 fotogrammi e 20 circuiti. Si sono provati la ricerca, i filtri per modulo, i due indici, i rinvii fra le voci e le lezioni e la lettura su schermi stretti. |
+| Glossario | In ciascuna lingua si sono controllate le 141 voci, comprese le 121 figure con 471 fotogrammi e i 20 circuiti. Si sono provati la ricerca, i filtri per modulo, i due indici, i rinvii fra le voci e le lezioni e la lettura su schermi stretti. |
 | Inglese | La prova `english.py` non ha rilevato parole italiane nelle pagine, nelle lezioni, nelle viste del laboratorio, negli esercizi, nella guida e negli esperimenti. |
 | Accessibilità | In `accessibility.py` axe-core 4.14.1 ha esaminato 44 schermate con due temi e a due larghezze, senza rilevare violazioni. Con la tastiera si sono provati il passaggio fra le schede, l’avanzamento nel circuito e l’uscita dall’editor. |
 | Sicurezza | La prova `attacks.py` ha verificato il trattamento di testi non attendibili e di 11 valori in cinque posizioni dell’indirizzo, oltre al rifiuto di uno script alterato. Fra le pagine esterne provate, soltanto il sito personale di Marzio De Corato ha potuto incorporare il laboratorio. |
 | Uso senza rete | Su un server HTTPS locale `offline.py` ha verificato la disponibilità dei 393 file memorizzati alla prima visita, il ripristino delle copie alterate o mancanti e il passaggio a una nuova versione. |
 | Sito pubblicato | Dopo la pubblicazione si confrontano con la versione locale le pagine iniziali, i crediti e le lezioni nelle due lingue. |
 | Integrità | Sono state verificate le impronte SHA-256 di 394 file e gli attributi di integrità di 98 risorse locali. |
+
+## Calcolabilità e costo della simulazione nella 1.9.21
+
+Il [registro della tappa 43](../rilettura-italiana.md#tappa-43--seconda-lettura-del-modulo-8) delimita i passi rivisti nelle lezioni 8.1, 8.3 e 8.4. Rispetto alla versione 1.9.20 le tre lezioni mantengono le stesse 49 espressioni matematiche, i 17 identificatori di sezione, le fonti nelle intestazioni, le tabelle, i programmi e i risultati attesi. Gli indici analitici conservano in entrambe le lingue gli stessi rinvii.
+
+Per simulare il passaggio dalla 1.9.20 alla 1.9.21 si sono aperte due schede sui crediti, una per lingua. Durante l’attesa dell’attivazione le due copie contenevano 393 file ciascuna e i crediti indicavano ancora la 1.9.20. Chiuse entrambe le schede, si sono riaperti i crediti senza rete e si è verificato che nel browser fosse rimasta soltanto la 1.9.21. A 320 pixel di larghezza, sempre senza rete, si sono controllati il titolo delle tre lezioni, la posizione del focus da tastiera all’apertura di nove collegamenti diretti e il titolo dell’esercizio sullo stato GHZ.
+
+Nelle prime esecuzioni simultanee delle prove unitarie, i tempi di simulazione su dodici qubit e di arresto dei programmi di lunghezza eccessiva hanno superato le soglie in alcune sessioni. Alla ripetizione le 152 prove sono riuscite con le stesse soglie. Anche il passaggio dalla pagina iniziale al laboratorio, che nella prima prova aveva superato l’attesa di cinque secondi, è riuscito ripetendo il controllo senza modificare il sito o i tempi di attesa.
+
+Nella prova in inglese il caricamento di una lezione ha superato i 15 secondi. Si è ripetuta la prova con lo stesso limite e con connessioni HTTP persistenti al server locale. Nel glossario le figure della sfera di Bloch e dello spazio delle fasi hanno superato in due esecuzioni distinte i 18 secondi previsti per la comparsa del disegno. Si sono quindi provate tutte le voci nelle due lingue con un’attesa massima di 60 secondi per disegno. L’avanzamento dei fotogrammi e i controlli geometrici sono stati eseguiti direttamente nella pagina, utilizzando le stesse funzioni di verifica delle cornici. Questa prova riguarda il funzionamento delle figure e non certifica il rispetto dei tempi di caricamento iniziali.
 
 ## Grover e Protocolli nella 1.9.20
 
