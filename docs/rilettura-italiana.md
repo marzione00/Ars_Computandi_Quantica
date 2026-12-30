@@ -56,6 +56,7 @@ Le sigle O, A e M indicano rispettivamente le sezioni [Origini](../site/content/
 | 36 | Seconda lettura di Fenomeni | Fase relativa, basi di misura e contrasto delle frange nelle lezioni 1.1–1.4 e nei due esempi | Completata |
 | 37 | Seconda lettura di Matematica | Basi di misura, unitarietà, osservabili, dispersione degli esiti e correlazioni nelle lezioni 2.1–2.5 e nei due esempi | Completata |
 | 38 | Seconda lettura di Circuiti | Ordine delle porte, ripristino degli ausiliari e numero di interrogazioni nelle lezioni 3.1–3.3 e nei tre esempi | Completata |
+| 39 | Seconda lettura di Stringhe nascoste | Costo delle interrogazioni, segni delle ampiezze e rango del sistema nelle lezioni 4.1–4.3 e nei due esempi | Parziale |
 
 ## Verifica e registro
 
@@ -637,3 +638,19 @@ In [3.3](../site/content/it/lessons/3/03-deutsch.md) si ricava l’ampiezza dell
 Per gli esempi si sono verificati l’informazione mutua di ciascuna coppia di qubit dello stato GHZ, i quattro risultati del semisommatore e tutti i 64 elementi della matrice ottenuta scomponendo la porta di Toffoli.
 
 Rispetto alla tappa 37 restano invariati i 20 identificatori, le 57 espressioni matematiche in linea, le 11 formule isolate, la tabella, le fonti, i programmi e i risultati attesi. Gli indici analitici italiano e inglese conservano le stesse destinazioni. Sono state superate 152 prove unitarie e le verifiche di stile e integrità. In Chromium, a 320 e 1366 pixel di larghezza, si sono controllati i 12 fotogrammi delle tre figure, i nove programmi, i cinque suggerimenti e i tre esercizi. Il correttore ha accettato le soluzioni e respinto i programmi iniziali e le quattro risposte errate.
+
+### Tappa 39 · Seconda lettura di Stringhe nascoste
+
+Nelle tre lezioni e nei [due esempi di Stringhe nascoste](../site/content/it/examples/4.md) si sono rivisti 106 passi, fra cui tredici titoli. La tappa rimane parziale per gli stessi brani indicati nella tappa 18. Conservano la formulazione precedente il capoverso di 4.2 su Goldreich e Levin e, in 4.3, la tabella dei gruppi e i due capoversi successivi.
+
+In [4.1](../site/content/it/lessons/4/01-oracoli.md) si riprende il circuito a dieci porte di 3.3 per distinguere la dimensione del circuito dal numero di chiamate all’oracolo. Nella dimostrazione dell’inclusione di BQP in PSPACE si spiega perché basti confrontare con 1/2 una stima della probabilità di accettazione con errore assoluto inferiore a 1/6.
+
+In [4.2](../site/content/it/lessons/4/02-bernstein.md) si esplicita il passaggio dal limite sulla probabilità media di successo alla garanzia richiesta per ciascuna stringa. La didascalia della figura per 101 tiene conto dell’ordine in cui si applicano le ultime tre porte H. Dopo le prime due, nel registro d’ingresso hanno ampiezza non nulla 100 e 101 nella figura, 001 e 101 nel simulatore. Si sono eseguiti entrambi i circuiti e in entrambi i casi la terza porta lascia soltanto 101.
+
+In [4.3](../site/content/it/lessons/4/03-simon.md) si distingue il tempo medio di attesa per raggiungere il rango richiesto dalla probabilità di non raggiungerlo in un numero prefissato di prove. Nel caso a tre bit, tre dei quattro esiti possibili aumentano il rango da zero a uno e soltanto due lo aumentano da uno a due. Le attese medie sono quindi 4/3 e 2 esecuzioni, per un totale di 10/3.
+
+Nel primo esempio si è sostituito l’indice 1 con 0 nel ciclo delle CNOT, ottenendo 110001 in luogo di 110010. Nello SWAP test la probabilità di leggere zero è 3/4 per gli stati zero e più, uno per due stati più e 1/2 per gli stati zero e uno.
+
+Rispetto alla tappa 38 restano invariati i 19 identificatori, le 166 espressioni matematiche in linea, le 17 formule isolate, le tabelle, le fonti, i programmi e i risultati attesi. Gli indici analitici italiano e inglese conservano le stesse destinazioni. Sono state superate 152 prove unitarie e le verifiche di stile e integrità.
+
+In Chromium, a 320 e 1366 pixel di larghezza, si sono controllati i 23 fotogrammi delle cinque figure, i sei programmi, i quattro suggerimenti e i tre esercizi. Il correttore ha accettato le tre soluzioni e respinto i programmi iniziali e le quattro risposte errate. Si sono provate anche due varianti per ciascuno degli esercizi di 4.2 e 4.3. In entrambi i casi il correttore ha accettato la soluzione equivalente e respinto quella che riproduceva la distribuzione degli esiti senza rispettare i vincoli sull’oracolo.
