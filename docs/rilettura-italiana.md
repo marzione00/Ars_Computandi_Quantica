@@ -61,6 +61,7 @@ Le sigle O, A e M indicano rispettivamente le sezioni [Origini](../site/content/
 | 41 | Seconda lettura di Grover | Costo della ricerca, scelta del numero di iterazioni e amplificazione di ampiezza nelle lezioni 6.1–6.3 e nei due esempi | Completata |
 | 42 | Seconda lettura di Protocolli | Sezioni di 7.1 sulla non clonazione, la trasmissione ideale e le ipotesi di sicurezza, lezioni 7.2–7.5 e tre esempi | Parziale |
 | 43 | Seconda lettura del modulo 8 | Tempi di migrazione in 8.1, dati trasmessi con ML-KEM in 8.3, calcolabilità e costo della simulazione in 8.4 | Parziale |
+| 44 | Seconda lettura del glossario, voci 1–49 | Dai fondamenti classici all’algebra, con particolare attenzione alle ipotesi e agli esempi numerici | Completata |
 
 ## Verifica e registro
 
@@ -730,3 +731,17 @@ Rispetto alla versione 1.9.20 restano invariati i 17 identificatori di sezione, 
 Sono state superate 152 prove unitarie e le verifiche di stile e integrità. In Chromium, a 320 e 1366 pixel di larghezza, si sono verificati i collegamenti a nove sezioni, le quattro tabelle, gli undici fotogrammi delle due figure, il programma di campionamento e la variante senza le ultime quattro porte H. Per l’esercizio si sono controllati il suggerimento e la soluzione. Il correttore ha accettato anche una seconda disposizione delle porte e respinto il programma iniziale, le due risposte errate della lezione e una variante di profondità quattro.
 
 La tappa 43 è inclusa nella [versione 1.9.21](cronologia.md#1921).
+
+### Tappa 44 · Seconda lettura del glossario dai fondamenti classici all’algebra
+
+Si sono rilette le prime 49 voci, da [Macchina di Turing](../site/content/it/glossario.md#macchina-di-turing) a [Codice lineare](../site/content/it/glossario.md#codice-lineare). Si sono riviste 48 definizioni con le rispettive didascalie. La voce Funzione unidirezionale conserva la formulazione precedente.
+
+Nella voce sul problema dell’arresto si precisa perché si sottopongono all’algoritmo ipotetico due copie della stessa descrizione. La prima identifica la macchina e la seconda ne costituisce l’ingresso. La voce Riduzione esplicita il verso dell’implicazione che permette di trasferire un risultato di indecidibilità. Nella didascalia del calcolo reversibile si riportano gli stati del registro prima e dopo ciascuna porta di Toffoli. Preparando i due controlli a uno si passa da 110 a 111 e poi di nuovo a 110.
+
+Nella figura di meccanica statistica il 50% indica la classe che raggruppa le configurazioni con un numero di molecole a sinistra compreso fra 45 e 54 su cento. La probabilità della classe, data dalla somma delle dieci probabilità binomiali, è circa il 68%. Nelle voci dedicate alla misura si seguono le ipotesi rappresentate dai tre riquadri della figura e si precisa come mutino nelle diverse interpretazioni.
+
+Nella voce Delta di Dirac si confrontano le medie della stessa funzione calcolate con pesi gaussiani di area unitaria. Dimezzando due volte la deviazione standard, da 0,2 a 0,1 e poi a 0,05, si ottengono rispettivamente 0,66, 0,54 e 0,51. Nello stato a prodotto di matrici si ricavano dai ranghi dei sette tagli le dimensioni delle matrici. Il conteggio dà 128 elementi per i quattro qubit centrali e 40 per i restanti quattro.
+
+Il confronto con la versione 1.9.21 conferma che nelle prime 49 voci sono invariati i titoli, gli identificatori, le 70 espressioni matematiche, i 96 rinvii alle lezioni, i 125 collegamenti fra voci e il programma. In Chromium si sono verificati i titoli, i testi delle didascalie e le destinazioni dei collegamenti a 320, 360, 390 e 1366 pixel di larghezza. Si sono controllati i 185 fotogrammi delle 48 figure e, nel laboratorio, il programma originale e la variante con i controlli a uno.
+
+Sono state superate le 152 prove unitarie e le verifiche di stile e integrità.
