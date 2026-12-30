@@ -58,6 +58,7 @@ Le sigle O, A e M indicano rispettivamente le sezioni [Origini](../site/content/
 | 38 | Seconda lettura di Circuiti | Ordine delle porte, ripristino degli ausiliari e numero di interrogazioni nelle lezioni 3.1–3.3 e nei tre esempi | Completata |
 | 39 | Seconda lettura di Stringhe nascoste | Costo delle interrogazioni, segni delle ampiezze e rango del sistema nelle lezioni 4.1–4.3 e nei due esempi | Parziale |
 | 40 | Seconda lettura della trasformata di Fourier e della stima della fase | Lezione 5.1, sezione di 5.3 sull’algoritmo di Euclide e primo esempio del modulo 5 | Parziale |
+| 41 | Seconda lettura di Grover | Costo della ricerca, scelta del numero di iterazioni e amplificazione di ampiezza nelle lezioni 6.1–6.3 e nei due esempi | Completata |
 
 ## Verifica e registro
 
@@ -671,3 +672,19 @@ Nei passi rivisti restano invariati rispetto alla tappa 39 i sette identificator
 Sono state superate 152 prove unitarie e le verifiche di stile e integrità. In Chromium, a 320 e 1366 pixel di larghezza, si sono controllati gli otto fotogrammi delle due figure, le direzioni delle quattro frecce nella scheda Ampiezze, i tre programmi e la variante a tre qubit. Nell’esercizio di 5.1 il correttore ha accettato sia le due H sia le due rotazioni di un quarto di giro attorno all’asse y. Ha respinto il programma iniziale, la risposta con una sola H, quella con uno scambio superfluo e quella con le rotazioni attorno all’asse x, che producono le stesse probabilità con fasi diverse.
 
 Le tappe 37–40 sono raccolte nella [versione 1.9.19](cronologia.md#1919).
+
+### Tappa 41 · Seconda lettura di Grover
+
+Si sono rivisti 96 passi, fra cui 17 titoli, nelle tre lezioni del modulo 6 e nei [due esempi](../site/content/it/examples/6.md). I calcoli delle probabilità sono stati confrontati con le distribuzioni del simulatore e, nei circuiti in cui interviene una fase globale, con la direzione delle frecce nella scheda Ampiezze.
+
+In [6.1](../site/content/it/lessons/6/01-quattro.md) si distinguono i due criteri di arresto della ricerca classica. Su quattro elementi equiprobabili occorrono in media 5/2 interrogazioni per ottenere una risposta positiva e 9/4 per individuare l’unica soluzione, anche per esclusione. Nei circuiti per 11 e 01 il segno dell’ampiezza finale dipende dalla seconda CZ e dalle due coppie di porte X che la precedono e la seguono.
+
+In [6.2](../site/content/it/lessons/6/02-rotazione.md) si ricava l’angolo di rotazione dalle due riflessioni e si distingue il valore da arrotondare dalla sua approssimazione per soluzioni rare. Per la stringa 101 lo scarto dalla verticale si riduce da 27,9° a 13,5° fra la prima e la seconda iterazione. Nella dimostrazione del limite inferiore si esplicita il confronto fra i due oracoli applicati al medesimo stato di riferimento.
+
+In [6.3](../site/content/it/lessons/6/03-amplificazione.md) si segue l’evoluzione del qubit ausiliario durante la verifica della formula. Omettendo l’inversa della disgiunzione, la probabilità di ciascuna soluzione scende da 9/32 a 5/32 e quella complessiva da 27/32 a 15/32. Un calcolo separato ha confermato il valore di 3/128 dopo due iterazioni complete con il ripristino dell’ausiliario.
+
+Nel primo esempio si è variato il numero di iterazioni da due a tre, quattro e sei. Le probabilità di leggere 1011 sono rispettivamente circa 0,908, 0,961, 0,582 e 0,020. Nel secondo esempio si distingue la rotazione di 60° sulla sfera di Bloch da quella di 30° nel piano delle ampiezze e si ricostruisce la sequenza che porta l’ampiezza di uno a −1.
+
+Rispetto alla versione 1.9.19 restano invariati i 19 identificatori di sezione, le 117 espressioni matematiche in linea, le 13 formule isolate, la tabella, le fonti, i programmi e i risultati attesi. Gli indici analitici italiano e inglese conservano le stesse destinazioni.
+
+Sono state superate 152 prove unitarie e le verifiche di stile e integrità. In Chromium, a 320 e 1366 pixel di larghezza, si sono controllati i 14 fotogrammi delle tre figure, i sei programmi, sei varianti e i tre suggerimenti. Per ciascun esercizio il correttore ha accettato la soluzione e una variante equivalente. Ha respinto il programma iniziale, la risposta errata fornita con l’esercizio e una variante che introduce una porta Z prima della misura pur conservando le probabilità degli esiti.
