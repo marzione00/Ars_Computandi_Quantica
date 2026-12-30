@@ -8,11 +8,11 @@ L’oscillatore della lezione M.1 ha un solo grado di libertà. Per descrivere l
 
 Nelle memorie dell’Accademia di Berlino per il 1747, pubblicate nel 1749, Jean le Rond d’Alembert ricavò l’equazione del moto della corda e ne espresse la soluzione come somma di due onde che viaggiano in versi opposti. Pochi anni dopo Daniel Bernoulli propose la rappresentazione in modi stazionari. La controversia ricordata nella lezione A.4 riguardava in particolare la possibilità di rappresentare con una serie di sinusoidi una deformazione iniziale arbitraria.
 
-Le due rappresentazioni hanno un impiego anche in meccanica quantistica. Negli esempi di confinamento che si studieranno nella lezione M.7, ai modi stazionari corrispondono gli stati di energia definita. Per descrivere una particella libera localizzata in una regione limitata dello spazio occorre invece sovrapporre onde di diversa lunghezza. La velocità con cui si muove il pacchetto così formato può differire da quella delle singole creste.
+Le due descrizioni si ritrovano in meccanica quantistica. Fra due pareti impenetrabili, come si vedrà in M.7, i profili spaziali degli stati di energia definita coincidono, a meno della normalizzazione, con quelli dei modi stazionari della corda fissata agli estremi. Per rappresentare una particella libera localizzata in una regione dello spazio si sovrappongono invece onde viaggianti di diversa lunghezza. La velocità del pacchetto così formato può differire da quella delle singole creste.
 
 ## Equazione delle onde per una corda tesa {#corda}
 
-Per specificare lo stato della corda occorre assegnare lo spostamento trasversale e la velocità di ogni suo punto. Si consideri dapprima, come nella lezione A.7, un filo teso di massa trascurabile su cui sono fissate perline di massa $m$ a intervalli regolari di lunghezza $a$. Indicando con $\tau$ la tensione del filo e con $u_j$ lo spostamento trasversale della perlina $j$, dalla legge di Newton per piccole pendenze del filo si ricava
+Per ricavare l’equazione del moto conviene sostituire alla corda continua la catena della lezione A.7. Su un filo teso di massa trascurabile sono fissate perline di massa $m$ a intervalli regolari di lunghezza $a$. Siano $\tau$ la tensione del filo e $u_j$ lo spostamento trasversale della perlina $j$. Per piccole pendenze la forza trasversale sulla perlina è proporzionale alla differenza fra le pendenze dei due tratti adiacenti e la legge di Newton dà
 
 $$m\,\frac{d^2u_j}{dt^2} = \frac{\tau}{a}\,(u_{j-1} - 2u_j + u_{j+1}).$$
 
@@ -28,7 +28,7 @@ Su una corda illimitata un profilo $f$ che si propaghi verso destra con velocit�
 
 $$u(x, t) = f(x - vt) + g(x + vt),$$
 
-nella quale le funzioni $f$ e $g$ si determinano, a meno di due costanti additive opposte, assegnando la forma e la velocità iniziali della corda. Infatti, all’istante iniziale la derivata spaziale dello spostamento dà la somma delle derivate dei due profili, mentre la velocità trasversale divisa per la velocità di propagazione ne dà la differenza. Le due condizioni permettono quindi di ricavare separatamente le derivate dei profili.
+nella quale i dati iniziali determinano $f$ e $g$ a meno di due costanti additive opposte. All’istante iniziale, infatti, la pendenza della corda è la somma delle derivate dei due profili. Dividendo la velocità trasversale per quella di propagazione si ottiene invece la differenza fra la derivata del profilo che viaggia verso sinistra e quella del profilo che viaggia verso destra. Dalla somma e dalla differenza si ricavano le due derivate, che si integrano poi separatamente.
 
 Se la corda viene lasciata andare da ferma nella configurazione $u_0(x)$, le derivate dei profili sono uguali e si può scegliere $f = g = u_0/2$. Si propagano così in versi opposti due copie della deformazione iniziale, ciascuna di ampiezza dimezzata.
 
@@ -44,7 +44,9 @@ L’impulso si propaga verso il vincolo di sinistra. Durante la riflessione i co
 
 ## Frequenze proprie e modi stazionari della corda {#stazionari}
 
-Su una corda di lunghezza $L$ fissata a entrambi gli estremi, dopo due riflessioni ogni onda ritrova il verso di propagazione e il segno iniziali. In assenza di dissipazione, trascorso il tempo $2L/v$, si riproduce lo stato iniziale. Un *modo stazionario* è un moto nel quale il profilo spaziale rimane invariato a meno di un fattore che dipende dal tempo. Per esempio, la somma di due sinusoidi di uguale ampiezza e frequenza che viaggiano in versi opposti si può scrivere nella forma
+Su una corda di lunghezza $L$ fissata a entrambi gli estremi, ogni onda subisce due riflessioni nel tempo $2L/v$ e ritrova perciò il verso di propagazione e il segno iniziali. In assenza di dissipazione la corda ritorna così allo stato di partenza.
+
+In un *modo stazionario* il profilo spaziale rimane invariato a meno di un fattore che dipende dal tempo. Per esempio, la somma di due sinusoidi di uguale ampiezza e frequenza che viaggiano in versi opposti si può scrivere nella forma
 
 $$\frac{1}{2}\sin(kx - \omega t) + \frac{1}{2}\sin(kx + \omega t) = \sin kx\,\cos\omega t, \quad \omega = kv,$$
 
@@ -64,7 +66,7 @@ La serie (6) descrive lo stesso moto mediante un’infinità di modi stazionari.
 
 ## Distribuzione dell’energia fra i modi normali {#energia}
 
-Per unità di lunghezza, l’energia cinetica della corda vale $\frac{1}{2}\mu(\partial u/\partial t)^2$ e l’energia potenziale associata all’allungamento vale $\frac{1}{2}\tau(\partial u/\partial x)^2$. Sostituendo la (6) e integrando lungo la corda, i termini che contengono indici diversi si annullano per l’ortogonalità delle funzioni di base in ciascuna delle due serie. Per ciascun indice i contributi cinetico e potenziale hanno lo stesso coefficiente, moltiplicato nel primo caso per il quadrato del seno e nel secondo per il quadrato del coseno della stessa fase. Sommandoli si ottiene l’energia totale
+Per unità di lunghezza, l’energia cinetica della corda vale $\frac{1}{2}\mu(\partial u/\partial t)^2$ e l’energia potenziale dovuta all’allungamento vale $\frac{1}{2}\tau(\partial u/\partial x)^2$. Per la (6) la velocità trasversale si sviluppa, a ogni istante, in una serie di seni e la pendenza in una serie di coseni, poiché la derivazione rispetto alla posizione trasforma ciascun seno in un coseno. Nell’integrale di ciascuna densità di energia i prodotti fra modi distinti si annullano per ortogonalità. Per ogni modo i due contributi hanno un coefficiente comune, moltiplicato rispettivamente per il quadrato del seno e per quello del coseno della medesima fase. Sommandoli si ottiene l’energia totale della corda
 
 $$E = \sum_{n=1}^{\infty} \frac{\mu L}{4}\,\omega_n^2\,b_n^2.$$
 
@@ -94,7 +96,7 @@ $$v_g = \frac{d\omega}{dk},$$
 
 detta **velocità di gruppo**. Per interpretare la (10) si rappresenti un pacchetto come un integrale di onde $e^{i(kx - \omega(k)t)}$ con ampiezze concentrate in un piccolo intervallo intorno a $k_0$. Sviluppando la pulsazione al primo ordine si ha $\omega(k) \approx \omega_0 + v_g(k - k_0)$, dove il termine costante è ora la pulsazione centrale del pacchetto.
 
-Raccogliendo nell’integrale l’onda di numero d’onda $k_0$, rimane una funzione della sola variabile $x - v_gt$. A quest’ordine l’inviluppo si propaga dunque con la velocità di gruppo senza deformarsi. Se la curvatura della relazione di dispersione è apprezzabile nell’intervallo considerato, le componenti si sfasano progressivamente e il profilo cambia. Nella lezione M.5 si calcolerà l’allargamento di un pacchetto che descrive un elettrone libero.
+Raccogliendo il fattore di fase della componente centrale di numero d’onda $k_0$, si ottiene un integrale che dipende dalla posizione e dal tempo solo attraverso la combinazione $x - v_gt$. L’inviluppo si propaga dunque con la velocità di gruppo senza deformarsi, finché è lecito trascurare la curvatura della relazione di dispersione. Quando i termini di ordine superiore diventano apprezzabili, le componenti si sfasano e il profilo cambia. Nella lezione M.5 si calcolerà l’allargamento di un pacchetto che descrive un elettrone libero.
 
 ```figura nome=gruppo
 La sfera segue una cresta di un’onda di gravità in acqua profonda. La cresta, inizialmente a sinistra del centro del pacchetto, lo supera perché la velocità di fase è doppia della velocità di gruppo.
@@ -102,9 +104,9 @@ La sfera segue una cresta di un’onda di gravità in acqua profonda. La cresta,
 
 Hamilton affrontò il problema della propagazione di un gruppo di onde in un mezzo dispersivo in una comunicazione del 1839 alla Royal Irish Academy, pubblicata negli atti del 1841. George Gabriel Stokes propose un problema analogo sulle onde in acqua come tema d’esame a Cambridge nel 1876. Dal 1877 Lord Rayleigh sviluppò la teoria della velocità di gruppo. Nella monografia del 1914 sulla propagazione delle perturbazioni nei mezzi dispersivi, Thomas Havelock richiamò l’attenzione sul precedente di Hamilton.
 
-Per una particella libera non relativistica, derivando $\omega = \hbar k^2/2m$ rispetto al numero d’onda si ottiene la velocità di gruppo $\hbar k/m$, doppia della velocità di fase. Poiché nella relazione di de Broglie la quantità di moto vale $\hbar k$, il centro di un pacchetto a banda stretta si muove alla velocità della particella classica di pari quantità di moto. Le singole creste si spostano invece, rispetto al centro del pacchetto, in verso opposto a quello osservato nella figura.
+Per una particella libera non relativistica, derivando $\omega = \hbar k^2/2m$ rispetto al numero d’onda si ottiene la velocità di gruppo $\hbar k/m$, doppia della velocità di fase. Poiché nella relazione di de Broglie la quantità di moto vale $\hbar k$, il centro di un pacchetto a banda stretta si muove alla velocità della particella classica di pari quantità di moto. Rispetto al centro del pacchetto le creste arretrano, mentre nell’onda di gravità della figura avanzano.
 
-## Calcolo del profilo della corda e condizione di Courant, Friedrichs e Lewy {#classico}
+## Differenze finite e condizione di Courant, Friedrichs e Lewy {#classico}
 
 Il costo del calcolo dipende sia dalla rappresentazione del moto sia dai dati che si vogliono ottenere. Per ricostruire a un istante assegnato l’intero profilo della corda rilasciata da ferma si possono calcolare i coefficienti della (6), moltiplicarli per i corrispondenti coseni e tornare ai valori dello spostamento nei punti della griglia. Su una griglia di N intervalli l’impiego della trasformata rapida di Fourier per l’analisi e la sintesi richiede un numero di operazioni dell’ordine di $N\log N$.
 
@@ -112,7 +114,9 @@ Per seguire nel tempo lo spostamento di un solo punto conviene usare la (3). Pro
 
 Un terzo metodo sostituisce le derivate della (2) con differenze finite centrate. Lo spostamento in un punto si ricava da quello al passo precedente e dai valori correnti nel punto e nei due adiacenti. Come mostrarono Richard Courant, Kurt Friedrichs e Hans Lewy nel 1928, una condizione necessaria per la convergenza di questo schema è che in un passo di durata $h$ l’onda percorra al più la distanza fra due punti consecutivi, ossia $vh \leq a$.
 
-Infatti, al tempo considerato la soluzione della (2) può dipendere dai dati iniziali su un intervallo di lunghezza $2vt$. Lo schema numerico amplia l’intervallo da cui riceve informazioni di una sola cella per lato a ogni passo. Se tale intervallo rimane più corto di quello richiesto dalla soluzione esatta, dati iniziali distinti possono produrre lo stesso risultato numerico e soluzioni esatte diverse. Un vincolo analogo vale per una catena di qubit in cui le porte agiscono soltanto su singoli qubit o su coppie adiacenti. Dopo $d$ strati, le statistiche di una misura su un solo qubit dipendono unicamente dallo stato iniziale ridotto ai qubit che distano da esso al più $d$ posizioni.
+Al tempo considerato la soluzione della (2) in un punto può dipendere dai dati iniziali su un intervallo di lunghezza $2vt$ centrato in quel punto. Nello schema a differenze finite ciascun passo estende di una sola cella per lato l’intervallo dei dati che concorrono al calcolo. Se una parte dell’intervallo richiesto dalla soluzione esatta resta esclusa anche al limite, basta modificare i dati iniziali in quella parte per ottenere due soluzioni diverse che lo schema numerico non può distinguere.
+
+Un vincolo analogo vale per una catena di qubit in cui le porte agiscono soltanto su singoli qubit o su coppie adiacenti. Dopo $d$ strati, le statistiche di una misura su un solo qubit dipendono unicamente dallo stato iniziale ridotto ai qubit che distano da esso al più $d$ posizioni.
 
 ## Problema: Riflessione e trasmissione fra corde di densità diversa {#giunzione}
 
@@ -123,7 +127,7 @@ In regime sinusoidale il nodo oscilla alla pulsazione $\omega$ dell’onda incid
 
 $$u = e^{ik_1x} + r\,e^{-ik_1x} \text{ per } x < 0, \quad u = t\,e^{ik_2x} \text{ per } x > 0.$$
 
-Nel nodo lo spostamento deve avere lo stesso valore sui due lati. Inoltre, poiché la massa del nodo è trascurabile, le componenti trasversali delle tensioni si devono equilibrare. Per piccole pendenze il modulo di ciascuna componente è il prodotto della tensione per il valore assoluto della pendenza. Dall’uguaglianza delle tensioni e dalla condizione di equilibrio segue la continuità della derivata spaziale. Si ottiene così il sistema
+La continuità dello spostamento alla giunzione fornisce la prima equazione per le ampiezze. La seconda esprime l’equilibrio delle forze trasversali sul nodo, che ha massa trascurabile. Per piccole pendenze le due forze sono proporzionali alle pendenze dei tratti adiacenti, con segni opposti perché le corde tirano il nodo in versi opposti. A parità di tensione, l’equilibrio richiede quindi che anche la derivata spaziale sia continua. Ne risulta il sistema
 
 $$1 + r = t, \quad k_1(1 - r) = k_2t,$$
 
@@ -177,7 +181,7 @@ Come si è ricavato nella lezione A.4, i coefficienti di Fourier del profilo ini
 
 $$E_n = \frac{\mu L}{4}\,\frac{n^2\pi^2\tau}{\mu L^2}\,\frac{64h^2}{\pi^4n^4} = \frac{16\,\tau h^2}{\pi^2L}\,\frac{1}{n^2}.$$
 
-Gli indici pari non contribuiscono alla somma. Poiché la somma dei reciproci dei quadrati degli interi dispari positivi è $\pi^2/8$, si ha
+Restano da sommare i contributi degli indici dispari. Poiché la somma dei reciproci dei loro quadrati vale $\pi^2/8$, si ha
 
 $$\sum_{n} E_n = \frac{16\,\tau h^2}{\pi^2L}\,\frac{\pi^2}{8} = \frac{2\tau h^2}{L},$$
 

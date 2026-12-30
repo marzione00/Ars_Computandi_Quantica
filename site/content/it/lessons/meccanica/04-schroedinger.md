@@ -8,7 +8,7 @@ Le relazioni di de Broglie, introdotte nella lezione M.3, associano alla quantit
 
 Alla fine del 1925 Felix Bloch, allora studente a Zurigo, assistette a un seminario in cui Erwin Schrödinger esponeva la tesi di de Broglie. Secondo la testimonianza che Bloch pubblicò nel 1976, fu Peter Debye a osservare in quell’occasione che una teoria ondulatoria della materia richiedeva un’equazione d’onda. La versione dipendente dal tempo dell’equazione di Schrödinger apparve nella quarta comunicazione sulla meccanica ondulatoria, datata giugno 1926.
 
-## Dall’onda piana all’equazione di Schrödinger {#costruzione}
+## Equazione di Schrödinger per una particella in un potenziale {#costruzione}
 
 Per una particella libera di quantità di moto $p$ ed energia $E$, le relazioni $p = \hbar k$ ed $E = \hbar\omega$ assegnano all’onda piana la forma
 
@@ -26,7 +26,9 @@ $$i\hbar\,\frac{\partial\psi}{\partial t} = -\frac{\hbar^2}{2m}\,\frac{\partial^
 
 Nelle regioni in cui $V$ è costante e l’energia supera il potenziale, la (3) ammette onde piane la cui quantità di moto ha modulo $p = \sqrt{2m(E - V)}$. Si ritrova così la relazione fra lunghezza d’onda e quantità di moto impiegata nel confronto con l’ottica geometrica nella lezione precedente. L’estensione della (3) ai potenziali variabili nello spazio si giustifica con il confronto fra le sue previsioni e i dati sperimentali.
 
-Poiché la (3) è del primo ordine nel tempo, la derivata temporale si ricava dal profilo spaziale dell’onda. Fissate le condizioni al contorno che rendono autoaggiunto l’operatore al secondo membro, il dato iniziale che determina l’evoluzione è la funzione complessa $\psi$. Per due onde piane con quantità di moto opposte il modulo è identico, mentre la fase varia in versi opposti lungo l’asse della posizione. Dalla variazione spaziale della fase dipende, come si vedrà, il verso della corrente di probabilità.
+La (3) è del primo ordine nel tempo. Fissate le condizioni al contorno che rendono autoaggiunto l’operatore al secondo membro, basta dunque assegnare all’istante iniziale la funzione complessa $\psi$, dalla quale si ricava anche la derivata temporale.
+
+L’importanza della fase si riconosce confrontando due onde piane con quantità di moto opposte. Le due onde hanno lo stesso modulo, ma lungo l’asse della posizione la fase cresce per l’una e decresce per l’altra. Da questa differenza dipende il verso della corrente di probabilità.
 
 ```figura nome=elica
 Lungo l’asse della posizione, l’altezza della curva rappresenta la parte reale della funzione d’onda e lo scostamento laterale la parte immaginaria. Invertendo il verso di avvolgimento dell’elica si conserva il quadrato della distanza dall’asse, ossia la densità di probabilità tracciata in ambra.
@@ -44,11 +46,11 @@ Si consideri una particella che possa occupare due siti, indicati con 0 e 1, e p
 
 $$i\hbar\,\frac{d\psi_0}{dt} = -J\psi_1, \quad i\hbar\,\frac{d\psi_1}{dt} = -J\psi_0.$$
 
-Sommando e sottraendo membro a membro le due equazioni si trova che la somma $\psi_0 + \psi_1$ e la differenza $\psi_0 - \psi_1$ delle ampiezze evolvono separatamente, con fattori di fase rispettivamente uguali a $e^{iJt/\hbar}$ ed $e^{-iJt/\hbar}$. Se al tempo zero la particella occupa il sito 0, il valore iniziale di entrambe le combinazioni è uno e le ampiezze ai tempi successivi sono
+Il sistema (5) si disaccoppia se si prendono come incognite la somma $\psi_0 + \psi_1$ e la differenza $\psi_0 - \psi_1$ delle ampiezze. La somma delle due equazioni dà per la prima combinazione il fattore di fase $e^{iJt/\hbar}$ e la differenza dà per la seconda il fattore $e^{-iJt/\hbar}$. Se all’istante iniziale la particella occupa il sito 0, entrambe le combinazioni valgono uno. Per risalire alle ampiezze dei due siti si calcolano la semisomma e la semidifferenza dei fattori di fase,
 
 $$\psi_0(t) = \cos\frac{Jt}{\hbar}, \quad \psi_1(t) = i\,\sin\frac{Jt}{\hbar}.$$
 
-Le probabilità di occupazione dei due siti oscillano nel tempo come i quadrati del coseno e del seno. Sul qubit che rappresenta la particella, la porta `rx` di angolo $-2Jt/\hbar$ produce le ampiezze della (6). All’istante in cui $Jt/\hbar$ vale un sesto di $\pi$, la probabilità di ritrovare la particella nel sito iniziale è dunque tre quarti.
+I quadrati dei moduli nella (6) danno le probabilità di occupazione dei due siti. Per riprodurre le due ampiezze su un qubit si applica la porta `rx` di angolo $-2Jt/\hbar$. Nel programma $Jt/\hbar$ vale un sesto di $\pi$, per cui la rotazione ha angolo −π/3 e la particella si trova con probabilità 3/4 nel sito iniziale e 1/4 nell’altro.
 
 ```esempio vista=spheres
 // Il circuito simula il passaggio di una particella fra due siti.
@@ -75,7 +77,7 @@ Per una particella sulla retta si può seguire anche la variazione della probabi
 
 $$\frac{\partial\rho}{\partial t} + \frac{\partial j}{\partial x} = 0, \quad j = \frac{\hbar}{m}\,\text{Im}\left(\psi^*\,\frac{\partial\psi}{\partial x}\right).$$
 
-Integrando la (8) fra $x_1$ e $x_2$ si trova che la derivata temporale della probabilità nell’intervallo è pari alla **corrente di probabilità** $j$ all’estremo sinistro diminuita della corrente all’estremo destro. Per l’onda piana (1) la corrente è il prodotto della velocità $p/m$ per la densità, mentre si annulla per una funzione d’onda reale a meno di una fase comune a tutti i punti.
+Integrando la (8) fra $x_1$ e $x_2$ si ottiene il bilancio della probabilità nell’intervallo. La sua derivata temporale è la differenza fra i valori della **corrente di probabilità** $j$ all’estremo sinistro e all’estremo destro, presi in quest’ordine. Per l’onda piana (1) la corrente è il prodotto della velocità $p/m$ per la densità. Se la funzione d’onda è reale a meno di una fase comune a tutti i punti, nel prodotto della (8) i fattori di fase si elidono. Il prodotto è dunque reale e la corrente si annulla.
 
 ```figura nome=corrente
 Fra due pareti impenetrabili, la sovrapposizione dei due stati di energia più bassa produce la densità in blu. Dopo un quarto di periodo la corrente al centro è positiva e la probabilità nella metà destra cresce. Dopo mezzo periodo il profilo della densità è il riflesso di quello iniziale rispetto al centro.
@@ -93,7 +95,9 @@ Quando gli autovettori $\ket{\varphi_n}$ costituiscono una base ortonormale comp
 
 $$\ket{\psi(t)} = \sum_n c_n\,e^{-iE_nt/\hbar}\,\ket{\varphi_n}.$$
 
-Le fasi relative delle componenti variano con pulsazioni $(E_n - E_m)/\hbar$, da cui dipendono le oscillazioni della densità osservate nella figura. Sommando i pesi $|c_n|^2$ per tutti gli autovettori con la stessa energia si ottiene la probabilità di misurare quel valore. Poiché i pesi sono costanti, si conservano tanto la distribuzione dell’energia quanto il suo valore medio. Per la particella libera sulla retta, dove le energie formano un continuo, nella prossima lezione la somma lascerà il posto a un integrale di Fourier.
+Nella sovrapposizione (10) le fasi relative variano con pulsazioni $(E_n - E_m)/\hbar$. Nella figura, in cui intervengono due soli livelli, la densità oscilla perciò con una sola pulsazione, determinata dalla loro differenza di energia.
+
+Per calcolare la probabilità di misurare una data energia si sommano invece i pesi $|c_n|^2$ di tutti gli autovettori con quell’energia. Poiché i pesi rimangono costanti, si conservano sia la distribuzione dell’energia sia il suo valore medio. Per la particella libera sulla retta lo spettro è continuo e nella prossima lezione si ricorrerà a un integrale di Fourier.
 
 ## Teorema di Ehrenfest e moto del centro del pacchetto {#ehrenfest}
 
@@ -107,7 +111,9 @@ $$\frac{d\langle X\rangle}{dt} = \frac{\langle P\rangle}{m}, \quad \frac{d\langl
 
 Le equazioni (12), pubblicate da Paul Ehrenfest nel 1927, assegnano al centro del pacchetto un’accelerazione pari alla forza media divisa per la massa. Per confrontarne il moto con quello di una particella classica, occorre stabilire quando la media della forza coincida con la forza calcolata nella posizione media.
 
-L’uguaglianza vale per qualunque pacchetto se $V'$ è una funzione affine di $x$, come accade per la particella libera, per una forza uniforme e per l’oscillatore armonico. Per altre leggi di forza, il centro segue con buona approssimazione la traiettoria classica finché il pacchetto rimane confinato in una regione in cui si possono trascurare i termini di ordine superiore al primo nello sviluppo della forza attorno alla posizione media.
+Se $V'$ è una funzione affine di $x$, per calcolare la forza media basta sostituire alla posizione il suo valore medio. Il centro di qualunque pacchetto segue dunque esattamente il moto classico per la particella libera, per una forza uniforme e per l’oscillatore armonico.
+
+Per una forza non lineare si consideri lo sviluppo attorno alla posizione media. Il termine lineare ha media nulla, perché è proporzionale allo scarto della posizione dalla media. L’approssimazione classica rimane quindi valida finché, nella regione occupata dal pacchetto, si possono trascurare i termini di ordine superiore.
 
 ```figura nome=caduta
 Sotto l’azione di una forza uniforme diretta verso destra, il pacchetto inizialmente in moto verso sinistra rallenta e inverte il moto. Il centro della distribuzione coincide in ogni istante con la posizione della sfera che rappresenta la particella classica, mentre la larghezza cresce come nel moto libero.
@@ -131,7 +137,7 @@ $$\left(I + \frac{ih}{2\hbar}H\right)\ket{\psi'} = \left(I - \frac{ih}{2\hbar}H\
 
 Per una matrice hamiltoniana hermitiana il passaggio da $\ket{\psi}$ a $\ket{\psi'}$ è unitario, sebbene l’errore sulle fasi relative possa alterare la distribuzione della posizione, come mostra il secondo problema. Nel 1967 Abraham Goldberg, Harry Schey e Judah Schwartz impiegarono una variante di questo metodo per produrre, fotogramma per fotogramma, filmati della riflessione e della trasmissione di un pacchetto d’onda attraverso una barriera.
 
-Un’altra procedura consiste nel far evolvere lo stato per effetto di ciascun termine dell’hamiltoniana in successione. L’energia potenziale è diagonale nella base delle posizioni e quella cinetica nella base delle quantità di moto. Nella rispettiva base ciascuna evoluzione moltiplica le ampiezze per fattori di fase, mentre la trasformata di Fourier consente di passare da una base all’altra. Se i due termini non commutano, la separazione introduce un errore che diminuisce al diminuire del passo $h$.
+Si possono anche trattare separatamente i due termini dell’hamiltoniana, facendo evolvere lo stato prima sotto l’azione dell’uno e poi sotto quella dell’altro. Nella base delle posizioni l’energia potenziale è diagonale e la sua azione si riduce a moltiplicare ciascuna ampiezza per un fattore di fase. Con la trasformata di Fourier si passa alla base delle quantità di moto, dove la stessa procedura si applica all’energia cinetica. Se i due termini non commutano, l’errore introdotto dalla separazione si riduce accorciando il passo $h$.
 
 Nelle simulazioni quantistiche studiate da Stephen Wiesner e da Christof Zalka, la trasformata di Fourier descritta nel modulo 5 e le porte di fase agiscono sul registro che rappresenta lo stato. Per $m$ particelle in tre dimensioni, con $2^n$ punti per coordinata, la rappresentazione esplicita sulla griglia richiede $2^{3mn}$ ampiezze complesse, che si possono codificare in un registro di $3mn$ qubit. Per valutare il costo della simulazione occorre inoltre stabilire quante operazioni richiedano la preparazione dello stato, il calcolo delle fasi alla precisione voluta e la stima delle osservabili d’interesse.
 
@@ -150,7 +156,7 @@ Per calcolare la corrente si sostituisce la derivata $\psi' = ik\,(e^{ikx} - r\,
 
 $$\psi^*\psi' = ik\left(e^{-ikx} + r^*e^{ikx}\right)\left(e^{ikx} - r\,e^{-ikx}\right) = ik\left(1 - |r|^2 + r^*e^{2ikx} - r\,e^{-2ikx}\right).$$
 
-Nella parentesi gli ultimi due termini sono l’uno l’opposto del complesso coniugato dell’altro. La loro somma è puramente immaginaria e, moltiplicata per $i$, dà un contributo reale che si elimina prendendo la parte immaginaria del prodotto. Dalla (8) segue quindi
+Gli ultimi due termini fra parentesi formano la differenza fra un numero complesso e il suo coniugato. Tale differenza è puramente immaginaria e il fattore $i$ che moltiplica la parentesi la rende reale. I termini di interferenza scompaiono quindi dal calcolo della parte immaginaria e dalla (8) si ricava
 
 $$j = \frac{\hbar k}{m}\left(1 - |r|^2\right).$$
 
@@ -168,7 +174,7 @@ $$\ket{\psi'} = \frac{1 - i\alpha}{1 + i\alpha}\,\ket{\varphi}.$$
 
 Poiché numeratore e denominatore sono complessi coniugati e il denominatore ha parte reale uguale a uno, il rapporto è sempre definito e ha modulo unitario. Il passo conserva quindi il modulo di ciascuna componente nella base ortonormale dell’energia e, per somma dei quadrati, la norma dello stato.
 
-Confrontando la fase $-2\,\text{arctan}\,\alpha$ del rapporto con la fase esatta $-Eh/\hbar = -2\alpha$, si trova che per piccoli valori di $\alpha$ la differenza è circa $2\alpha^3/3$. Poiché l’errore dipende dall’energia, in una sovrapposizione di livelli distinti si alterano in generale le fasi relative. Le probabilità di misurare le singole energie restano esatte, mentre quelle di trovare la particella nei diversi punti della griglia possono cambiare per effetto dell’interferenza.
+Lo sviluppo della fase $-2\,\text{arctan}\,\alpha$ del rapporto attorno allo zero ha come termine lineare la fase esatta $-Eh/\hbar = -2\alpha$. Per piccoli valori di $\alpha$, l’errore di un passo è dunque approssimativamente $2\alpha^3/3$. Poiché l’errore dipende dall’energia, in una sovrapposizione di livelli distinti si alterano in generale le fasi relative. Le probabilità di misurare le singole energie restano esatte, mentre quelle di trovare la particella nei diversi punti della griglia possono cambiare per effetto dell’interferenza.
 
 Il passo di Eulero moltiplica la stessa componente per $1 - 2i\alpha$, di modulo $\sqrt{1 + 4\alpha^2}$. Se $E$ è diverso da zero, dopo $N$ passi il modulo della componente è cresciuto di un fattore $(1 + 4\alpha^2)^{N/2}$. La norma dello stato aumenta dunque appena sia presente una componente di energia non nulla, anche quando il valore medio dell’energia è zero.
 ```
