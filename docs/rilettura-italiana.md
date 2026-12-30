@@ -605,3 +605,5 @@ Nel primo esempio si ricostruiscono le tre componenti del vettore di Bloch tenen
 Rispetto alla tappa 35 restano invariati i 23 identificatori, le 80 espressioni matematiche in linea, le 16 formule isolate, le tabelle, le fonti, i programmi e i risultati attesi. Gli indici analitici italiano e inglese conservano le stesse destinazioni. Sono state superate 152 prove unitarie e le verifiche di stile e integrità.
 
 In Chromium, a 320 e 1366 pixel di larghezza, si sono controllati i 25 fotogrammi delle cinque figure, i quattro esercizi con i sei suggerimenti e le probabilità dei nove programmi. Nell’esperimento delle due fenditure si sono simulati 10 000 arrivi per ciascuna delle tre regolazioni a 0°, 45° e 90°. I valori del contrasto indicati dal simulatore sono rispettivamente 1, 0,71 e 0.
+
+Le tappe 34–36 sono raccolte nella [versione 1.9.18](cronologia.md#1918).
