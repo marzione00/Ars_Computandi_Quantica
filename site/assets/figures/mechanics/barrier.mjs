@@ -11,7 +11,7 @@ const TALL = 1.7; // one electronvolt, on the scale of the density
 export const before = height => scatter(1, [[0, 0.01, height]], height);
 export function step() {
   const scene = new Scene(
-    it`Densità di probabilità di un elettrone di energia 1 eV per quattro altezze del gradino di potenziale`,
+    it`Densità di probabilità di un elettrone di energia 1 eV al variare dell’altezza di un gradino di potenziale`,
   );
   const [from, to] = [-3, 1.8];
   const { at, points, marks, title } = wall(scene, { from, to, top: 4, wide: 450, tall: 160, depth: 130 });
@@ -30,10 +30,10 @@ export function step() {
   scene.room(at(from, 4));
   const told = STEPS.map(height => before(height).back);
   const steps = [
-    it`In assenza del gradino l’onda si propaga senza riflessione e la densità di probabilità è uniforme. La linea tratteggiata indica l’energia dell’elettrone, pari a 1 eV.`,
+    it`La linea tratteggiata indica l’energia dell’elettrone, che rimane pari a 1 eV in tutta la sequenza. In assenza del gradino l’onda si propaga senza riflessione e la densità di probabilità è uniforme.`,
     it`Per un gradino di 0,5 eV la probabilità di riflessione è circa il ${percent(told[1])}. Le oscillazioni della densità a sinistra dell’origine sono dovute all’interferenza fra l’onda incidente e quella riflessa.`,
-    it`Alzando il gradino a 0,9 eV, la probabilità di riflessione sale a circa il ${percent(told[2])}. A sinistra aumenta la differenza fra i massimi e i minimi della densità.`,
-    it`Con un gradino di 1,25 eV la riflessione è totale. A sinistra si formano nodi equidistanti, mentre a destra la densità decresce esponenzialmente e si dimezza ogni ${number(Math.log(2) / (2 * 5.1231673 * 0.5), 2)} nm circa.`,
+    it`Quando l’altezza del gradino passa a 0,9 eV, la probabilità di riflessione sale a circa il ${percent(told[2])} e si accentuano le oscillazioni della densità a sinistra dell’origine.`,
+    it`A 1,25 eV il gradino supera l’energia dell’elettrone e la riflessione è totale. A sinistra si formano nodi equidistanti, mentre a destra la densità decresce esponenzialmente, dimezzandosi ogni ${number(Math.log(2) / (2 * 5.1231673 * 0.5), 2)} nm circa.`,
   ];
   function show(k, t) {
     const height = between(STEPS, k, t);
@@ -75,10 +75,10 @@ export function collision() {
   scene.room(at(0, Math.max(...list.flat())));
   const over = list.at(-1).reduce((sum, v, i) => sum + (places[i] > 0 ? v : 0), 0) * COLLISION.step;
   const steps = [
-    it`Il pacchetto di larghezza iniziale 1,5 nm si muove verso la barriera alta 1 eV. L’energia media dell’elettrone è prossima a 0,5 eV.`,
-    it`A ${MOMENTS[1]} femtosecondi la parte anteriore del pacchetto ha raggiunto la barriera. A sinistra compaiono le prime frange dovute all’interferenza fra l’onda riflessa e quella incidente.`,
-    it`A ${MOMENTS[2]} femtosecondi la distanza fra le frange a sinistra è circa metà della lunghezza d’onda incidente. A destra si distingue il pacchetto trasmesso.`,
-    it`Dopo ${MOMENTS[3]} femtosecondi i due pacchetti sono separati. L’area sotto il profilo di destra dà la probabilità di trovare l’elettrone oltre la barriera, circa il ${percent(over, 0)}.`,
+    it`Il pacchetto incidente ha larghezza iniziale di 1,5 nm. L’energia media dell’elettrone è prossima a 0,5 eV, circa la metà dell’altezza della barriera verso cui si muove.`,
+    it`Dopo ${MOMENTS[1]} femtosecondi la parte anteriore del pacchetto raggiunge la barriera e a sinistra si formano le prime frange d’interferenza fra l’onda incidente e quella riflessa.`,
+    it`A ${MOMENTS[2]} femtosecondi si distingue a destra della barriera il pacchetto trasmesso. A sinistra la distanza fra due massimi consecutivi è circa la metà della lunghezza d’onda incidente.`,
+    it`Dopo ${MOMENTS[3]} femtosecondi i pacchetti riflesso e trasmesso sono ormai separati. L’area sotto il profilo di destra dà la probabilità di trovare l’elettrone oltre la barriera, pari a circa il ${percent(over, 0)}.`,
   ];
   const seen = places.map((x, i) => i).filter(i => Math.abs(places[i]) <= reach && i % 2 === 0);
   function show(k, t) {
@@ -133,10 +133,10 @@ export function tip() {
   const kept = current(from, DISTANCES[2] + ATOM.radius);
   const rise = followed(ALONE[0], kept) - followed(from, kept);
   const steps = [
-    it`La corrente di tunnel misurata con la punta a ${number(DISTANCES[0], 1)} nm dalla superficie serve da riferimento per confrontare le tre distanze.`,
-    it`A una distanza di ${number(DISTANCES[1], 1)} nm dalla superficie, la corrente vale circa ${number(ratio[1], 1)} volte quella di riferimento.`,
+    it`Per confrontare le correnti alle tre distanze si assume come riferimento il valore misurato con la punta a ${number(DISTANCES[0], 1)} nm dalla superficie.`,
+    it`Quando la punta dista ${number(DISTANCES[1], 1)} nm dalla superficie, la corrente è circa ${number(ratio[1], 1)} volte quella di riferimento.`,
     it`A ${number(DISTANCES[2], 1)} nm la corrente raggiunge circa ${number(ratio[2], 0)} volte il valore iniziale. Il contributo degli atomi vicini attenua leggermente la variazione prevista per un atomo isolato.`,
-    it`Durante la scansione il regolatore varia la quota della punta per mantenere costante la corrente. In corrispondenza dell’atomo in rilievo la punta si alza di circa ${number(rise, 2)} nm.`,
+    it`Durante la scansione il regolatore mantiene costante la corrente variando la quota della punta. Il profilo così tracciato si innalza di circa ${number(rise, 2)} nm in corrispondenza dell’atomo in rilievo.`,
   ];
   function show(k, t) {
     const x = k === 3 ? from + (to - from) * t : from;

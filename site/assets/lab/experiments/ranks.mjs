@@ -74,7 +74,7 @@ export function mount(host) {
     );
     numbers.replaceChildren(
       figures([
-        [it`Quota della norma al quadrato`, percent(held(terms, set.count), 1), 'cool'],
+        [it`Frazione conservata della norma al quadrato`, percent(held(terms, set.count), 1), 'cool'],
         [it`Rango della matrice iniziale`, number(terms.filter(({ value }) => value > 1e-9).length, 0)],
         [it`Numeri da conservare`, number(set.count * 2 * N, 0)],
         [it`Pixel dell’immagine`, number(N * N, 0)],
@@ -92,7 +92,7 @@ export function mount(host) {
     el(
       'p',
       {},
-      it`L’immagine a sinistra è una matrice di ${N} righe e ${N} colonne. Per ricostruirla a destra si conservano i termini della decomposizione associati ai valori singolari maggiori. Le barre in basso rappresentano i valori singolari in ordine decrescente. Le barre piene indicano i termini inclusi nella ricostruzione.`,
+      it`L’immagine a sinistra è rappresentata da una matrice di ${N} righe e ${N} colonne. Le barre in basso indicano in ordine decrescente i valori singolari della matrice. Per ricostruire l’immagine a destra si sommano i termini della decomposizione associati ai valori singolari maggiori, indicati dalle barre piene.`,
     ),
     options(
       it`Immagine`,
@@ -146,7 +146,7 @@ export function mount(host) {
     el(
       'p',
       { class: 'aside' },
-      it`La percentuale indica quale frazione della somma dei quadrati dei valori singolari si conserva nella ricostruzione. Ogni termine richiede ${N} numeri per una colonna e ${N} per una riga, con il valore singolare incluso in uno dei due fattori. Con meno di ${N / 2} termini si memorizzano quindi meno numeri che per l’immagine originale.`,
+      it`La percentuale esprime la frazione della somma dei quadrati dei valori singolari che si conserva nella ricostruzione. Per ogni termine si memorizzano ${N} numeri per una colonna e ${N} per una riga, incorporando il valore singolare in uno dei due fattori. Con meno di ${N / 2} termini la ricostruzione richiede quindi meno numeri dell’immagine originale.`,
     ),
   );
   choose(set.name);

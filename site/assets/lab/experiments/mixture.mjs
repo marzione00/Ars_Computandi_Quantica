@@ -72,7 +72,7 @@ export function mount(host) {
     el(
       'p',
       {},
-      it`Misurando entrambi i qubit nella base di calcolo si ottiene 00 con probabilità p e 11 con probabilità 1 − p. Se si misura soltanto il secondo qubit lungo la direzione scelta, a ciascun esito possibile corrisponde uno stato del primo qubit. I dischi in ambra rappresentano questi stati e hanno area proporzionale alla probabilità dell’esito. Il vettore blu rappresenta lo stato ridotto del primo qubit.`,
+      it`Misurando i due qubit nella base di calcolo si ottiene 00 con probabilità p e 11 con probabilità 1 − p. Se si misura il secondo qubit lungo la direzione scelta, a ogni esito possibile corrisponde uno stato del primo. I dischi in ambra indicano questi stati e la loro area è proporzionale alla probabilità del rispettivo esito. Il vettore blu rappresenta lo stato ridotto del primo qubit, indipendente dalla scelta della direzione di misura.`,
     ),
     svg(
       'svg',
@@ -103,7 +103,7 @@ export function mount(host) {
     el(
       'p',
       { class: 'aside' },
-      it`Al variare della direzione di misura, la corda ruota attorno all’estremità del vettore blu. La media dei due vettori, ponderata con le probabilità degli esiti, resta invariata. Per p = 1 lo stato della coppia è un prodotto e la misura sul secondo qubit lascia il primo nello stato |0⟩.`,
+      it`Al variare della direzione di misura la corda ruota attorno all’estremità del vettore blu. Questo vettore è la media dei due vettori di Bloch associati agli esiti, ponderata con le rispettive probabilità. Per p = 1 lo stato della coppia è un prodotto e il primo qubit rimane in |0⟩ per qualunque direzione di misura sul secondo.`,
     ),
   );
   draw();

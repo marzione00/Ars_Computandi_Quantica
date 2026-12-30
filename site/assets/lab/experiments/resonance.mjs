@@ -53,16 +53,16 @@ export function mount(host) {
     el(
       'p',
       {},
-      it`Uno spin inizialmente nel livello 0 è sottoposto a un impulso con frequenza angolare di Rabi Ω alla risonanza. Il primo grafico mostra come varia fino a 4π/Ω la probabilità di trovare lo spin nel livello 1. Il secondo mostra come questa probabilità, calcolata al termine dell’impulso, dipenda dallo scarto dalla risonanza fra −6Ω e 6Ω.`,
+      it`Lo spin parte dal livello 0. Indicata con Ω la pulsazione di Rabi alla risonanza, il primo grafico mostra come varia fino al tempo 4π/Ω la probabilità di trovare lo spin nel livello 1. Nel secondo grafico si fissa la durata dell’impulso e si confrontano le probabilità finali al variare dello scarto dalla risonanza fra −6Ω e 6Ω.`,
     ),
     plot(
-      it`La probabilità del livello 1 nel tempo`,
+      it`Probabilità di occupazione del livello 1 nel tempo`,
       [1, 2, 3].map(n => `M${(n * W) / LONG} 0V${H}`).join(''),
       inTime,
       spots[0],
     ),
     plot(
-      it`La probabilità del livello 1 al variare della frequenza`,
+      it`Probabilità finale di occupazione del livello 1 in funzione dello scarto dalla risonanza`,
       `M${W / 2} 0V${H}`,
       inFrequency,
       spots[1],
@@ -93,7 +93,7 @@ export function mount(host) {
     el(
       'p',
       { class: 'aside' },
-      it`Alla risonanza un impulso di durata π/Ω porta lo spin nel livello 1. Se la durata raddoppia, lo spin torna al livello 0. Nel secondo grafico, in corrispondenza della risonanza, il massimo di probabilità del primo caso lascia quindi il posto a un minimo nel secondo.`,
+      it`In risonanza un impulso di durata π/Ω trasferisce lo spin nel livello 1 con certezza, mentre un impulso di durata 2π/Ω lo riporta al livello 0. Nel secondo grafico, per uno scarto nullo dalla risonanza, la probabilità di occupare il livello 1 passa quindi dal 100% allo 0%.`,
     ),
   );
   draw();

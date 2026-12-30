@@ -24,7 +24,7 @@ async function share() {
   const hash = encodeURIComponent(lab.editor.text);
   if (hash.length >= MAX_LINK) {
     say(
-      it`Il programma supera la lunghezza consentita per un collegamento. Puoi salvarlo scaricando il file.`,
+      it`Il programma è troppo lungo per essere incluso nel collegamento. Puoi conservarne una copia scaricando il file.`,
       true,
     );
     return;

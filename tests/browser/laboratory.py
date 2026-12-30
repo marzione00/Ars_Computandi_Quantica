@@ -80,7 +80,7 @@ def steps(page, base):
     follow = page.locator('#status button')
     wanted = follow.inner_text()[-1]
     follow.click()
-    expect(page.locator('#status')).to_contain_text(f'dà {wanted}')
+    expect(page.locator('#status')).to_contain_text(f'ha dato {wanted}, esito che aveva probabilità 50%')
     report('misure: si può seguire l’esito che non è uscito')
     page.click('#watch')
     expect(page.locator('#watch')).to_have_text('Pausa')
@@ -159,6 +159,12 @@ def messages(page, base):
                 'supported types (int, uint, float, angle)',
             ),
             ('qubit q; rx q;', 'un angolo e ne riceve 0', 'one angle and received 0'),
+            ('qubit q; swap q, q;', 'nomi e gli indici', 'names and indices'),
+            (
+                'qubit[5] q; cx q[0:1], q[2:4];',
+                'devono avere tutti la stessa lunghezza',
+                'must select the same number of qubits',
+            ),
         ):
             page.fill('#editor', source)
             page.click('#run')
@@ -213,7 +219,11 @@ def regressions(page, base):
     typed.fill('qubit[8] q; h q;')
     page.click('#run')
     page.click('#view-amplitudes')
-    expect(page.locator('#panel-amplitudes')).to_contain_text('Probabilità esclusa dalla vista: 50%')
+    expect(cells).to_have_count(128)
+    summary = page.locator('#panel-amplitudes .aside').first
+    expect(summary).to_contain_text('256 su 256')
+    expect(summary).to_contain_text('128 stati di base')
+    expect(summary).to_contain_text('La probabilità complessiva degli stati omessi è 50%')
     report('regressioni: condizione, porta inversa e stati finali nella vista Ampiezze')
 
     def cancel(dialog):

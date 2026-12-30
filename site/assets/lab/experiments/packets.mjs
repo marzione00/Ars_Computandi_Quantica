@@ -98,7 +98,7 @@ export function mount(host) {
     el(
       'p',
       {},
-      it`Nel primo grafico, che si estende per 70 nm, la curva blu rappresenta la densità di probabilità e la linea tratteggiata la parte reale della funzione d’onda. La retta verticale indica la posizione della particella classica. Il secondo grafico mostra la distribuzione dei numeri d’onda fra −8 e 8 nm⁻¹.`,
+      it`Nel primo grafico la curva blu rappresenta la densità di probabilità su un intervallo di 70 nm e il tratteggio la parte reale della funzione d’onda. La retta verticale indica la posizione della particella classica. Nel secondo grafico si legge la distribuzione dei numeri d’onda fra −8 e 8 nm⁻¹.`,
     ),
     svg(
       'svg',
@@ -151,7 +151,7 @@ export function mount(host) {
     el(
       'p',
       { class: 'aside' },
-      it`Durante la propagazione le componenti più veloci del pacchetto precedono le altre. Le oscillazioni della parte reale della funzione d’onda si fanno quindi più fitte nella regione anteriore e più rade in quella posteriore. In assenza di forze la distribuzione dei numeri d’onda resta invariata.`,
+      it`Durante la propagazione le componenti più veloci del pacchetto precedono le altre, per cui le oscillazioni della parte reale della funzione d’onda diventano più fitte nella regione anteriore e più rade in quella posteriore. La distribuzione dei numeri d’onda resta invariata perché sulla particella non agiscono forze.`,
     ),
   );
   begin();

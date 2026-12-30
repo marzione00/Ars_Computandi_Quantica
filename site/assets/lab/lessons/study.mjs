@@ -103,7 +103,7 @@ export class Study {
       el(
         'p',
         { class: 'aside' },
-        it`Le lezioni si possono consultare singolarmente o seguire nell’ordine proposto. Gli esempi si aprono nell’editor, dove si può eseguire il programma per intero oppure esaminare l’effetto di ciascuna operazione.`,
+        it`Puoi seguire le lezioni nell’ordine proposto o consultarle singolarmente. Aprendo un esempio nell’editor puoi eseguire l’intero programma oppure seguire passo per passo l’evoluzione dello stato.`,
       ),
       el(
         'p',

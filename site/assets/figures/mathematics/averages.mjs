@@ -49,16 +49,16 @@ export function figure() {
   scene.room(at(1, 1.6));
   const steps = COUNTS.map((n, k) => {
     if (!k)
-      return it`Nella prima prova si ottiene ${number(values[0], 0)}. I soli esiti di una misura di Z sono +1 e −1, mentre il valore atteso ${number(EXPECTED, 2)} è la loro media ponderata con le rispettive probabilità.`;
+      return it`La prima misura di Z dà ${number(values[0], 0)}. Il valore atteso, pari a ${number(EXPECTED, 2)}, si ottiene ponderando i due soli esiti possibili, +1 e −1, con le rispettive probabilità.`;
     const average = number(values[n - 1], 3);
     const error = number(DEVIATION / Math.sqrt(n), 4);
     if (k === 1)
-      return it`Su ${whole(n)} misure la media osservata è ${average}. Le due curve delimitano una fascia che si estende per un errore standard, qui circa ${error}, da ciascun lato del valore atteso.`;
+      return it`Su ${whole(n)} misure la media osservata vale ${average}. Le due curve delimitano una fascia simmetrica attorno al valore atteso, con una semiampiezza pari a un errore standard, qui circa ${error}.`;
     if (k === 2)
-      return it`Dopo ${whole(n)} prove la media è ${average}. Lo scarto dal valore atteso supera un errore standard, pari a ${error}. La media può quindi uscire dalla fascia fra le due curve.`;
+      return it`Dopo ${whole(n)} prove la media osservata vale ${average} e cade fuori dalla fascia perché la sua distanza dal valore atteso supera un errore standard, qui pari a ${error}.`;
     if (k === 3)
-      return it`Su ${whole(n)} misure la media è ${average} e rientra nella fascia. L’errore standard è circa ${error} e diminuisce in proporzione all’inverso della radice del numero di prove.`;
-    return it`Dopo ${whole(n)} misure la media è ${average}. Rispetto al campione di cento misure l’errore standard si è ridotto a un decimo, cioè a ${error}.`;
+      return it`Con ${whole(n)} misure la media, pari a ${average}, rientra nella fascia. L’errore standard è sceso a circa ${error} e varia in proporzione inversa alla radice quadrata del numero di prove.`;
+    return it`Dopo ${whole(n)} misure la media è ${average}. Rispetto al campione di cento misure l’errore standard si è ridotto a un decimo, ossia a ${error}, poiché il numero di prove è aumentato di un fattore cento.`;
   });
   function show(k, t) {
     const n = 10 ** mix(Math.max(0, k - 1), k, t);

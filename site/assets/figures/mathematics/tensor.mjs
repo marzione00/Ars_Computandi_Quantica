@@ -36,12 +36,12 @@ export function figure() {
   const steps = STATES.map(({ a, b, cells: values }, k) => {
     const shown = values.map(value => number(value, 2)).join('; ');
     if (k === 1)
-      return it`Il secondo qubit è nello stato |+⟩, con due ampiezze uguali. Le due colonne coincidono e, leggendo la matrice per righe, si ottengono i valori arrotondati ${shown}.`;
+      return it`Poiché il secondo qubit è in |+⟩ e ha due ampiezze uguali, le colonne della matrice coincidono. Le quattro ampiezze, lette per righe e arrotondate ai centesimi, sono ${shown}.`;
     if (k === 2)
-      return it`Entrambi i qubit sono nello stato |+⟩. Ciascuna delle quattro ampiezze vale (1/√2)² e la matrice ha elementi ${shown}.`;
+      return it`Se entrambi i qubit sono in |+⟩, le quattro ampiezze sono uguali al prodotto (1/√2)². I valori della matrice, in ordine di riga, sono ${shown}.`;
     return a
-      ? it`I vettori (${a.map(v => number(v, 2)).join('; ')}) e (${b.map(v => number(v, 2)).join('; ')}) rappresentano i due qubit. Moltiplicando la componente di ciascuna riga per quella di ciascuna colonna si ottengono, in ordine di riga, le ampiezze ${shown}.`
-      : it`Per lo stato di Bell si leggono le ampiezze ${shown}. Il determinante della matrice è 1/2, mentre per uno stato prodotto sarebbe nullo. I due qubit sono quindi entangled.`;
+      ? it`I vettori (${a.map(v => number(v, 2)).join('; ')}) e (${b.map(v => number(v, 2)).join('; ')}) rappresentano gli stati dei singoli qubit. Ogni casella contiene il prodotto delle componenti indicate ai margini della riga e della colonna. Leggendo per righe si ottengono le ampiezze ${shown}.`
+      : it`Per lo stato di Bell le ampiezze arrotondate ai centesimi sono ${shown}. Con le ampiezze esatte il determinante vale 1/2, mentre per uno stato prodotto sarebbe nullo. I due qubit sono quindi entangled.`;
   });
   function show(k, t) {
     const [before, now] = [STATES[Math.max(0, k - 1)], STATES[k]];

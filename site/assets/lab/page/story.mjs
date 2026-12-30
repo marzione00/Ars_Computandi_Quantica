@@ -16,12 +16,12 @@ function change({ before, after }, program) {
     if (Math.hypot(before.re[i] - after.re[i], before.im[i] - after.im[i]) > 1e-9) moved.push(i);
   if (!moved.length) return it`La porta lascia invariato lo stato corrente.`;
   if (before.overlap(after) > 1 - 1e-10)
-    return it`Tutte le ampiezze acquistano la stessa fase globale, che non influisce sulle probabilità di alcuna misura.`;
+    return it`La porta moltiplica tutte le ampiezze per lo stesso fattore di fase. Questa fase globale lascia invariate le probabilità degli esiti di qualunque misura.`;
   if (p.every((value, i) => Math.abs(value - q[i]) < 1e-9)) {
     const names = moved.slice(0, 4).map(i => `|${before.label(i)}⟩`);
     return moved.length > 4
-      ? it`La fase cambia per più di quattro componenti, fra cui ${list(names)}. Le probabilità nella base di calcolo restano invariate.`
-      : it`La variazione di fase interessa ${list(names)} e lascia invariate le probabilità nella base di calcolo.`;
+      ? it`La porta modifica la fase di più di quattro componenti, fra cui ${list(names)}, conservando i moduli delle ampiezze e quindi le probabilità nella base di calcolo.`
+      : it`La porta modifica la fase di ${list(names)} senza alterare i moduli delle ampiezze. Le probabilità nella base di calcolo restano quindi invariate.`;
   }
   const [a, b] = [count(before), count(after)];
   let text =
@@ -34,9 +34,9 @@ function change({ before, after }, program) {
     const bound = program.qubits.filter((_, wire) => is[wire] && !was[wire]);
     const free = program.qubits.filter((_, wire) => !is[wire] && was[wire]);
     if (bound.length > 1)
-      text += it` Dopo la porta, ciascuno dei qubit ${list(bound)} è entangled con il resto del registro.`;
+      text += it` Per effetto della porta, ciascuno dei qubit ${list(bound)} risulta entangled con il resto del registro.`;
     else if (bound.length)
-      text += it` Dopo la porta, il qubit ${bound[0]} è entangled con il resto del registro.`;
+      text += it` Per effetto della porta, il qubit ${bound[0]} risulta entangled con il resto del registro.`;
     if (free.length)
       text += it` L’operazione elimina l’entanglement di ${list(free)} con il resto del registro.`;
   }
@@ -44,18 +44,17 @@ function change({ before, after }, program) {
 }
 export function story(step, program) {
   const { op } = step;
-  if (!op) return it`All’inizio dell’esecuzione ogni qubit si trova nello stato |0⟩.`;
+  if (!op) return it`All’inizio dell’esecuzione tutti i qubit del registro sono nello stato |0⟩.`;
   const name = op.kind === 'gate' ? describe(op, program) : '';
   if (step.skipped)
-    return it`L’operazione viene omessa perché la condizione sui bit classici non è soddisfatta.`;
+    return it`La condizione sui bit classici non è soddisfatta, perciò il simulatore omette l’operazione.`;
   if (op.kind === 'measure') {
     const p = step.chances[step.outcome];
     const qubit = program.qubits[op.wire];
     return p > 1 - 1e-9
       ? it`La misura di ${qubit} dà ${step.outcome} con certezza e lascia invariato lo stato.`
-      : it`La misura di ${qubit} dà ${step.outcome}, esito che prima della misura aveva probabilità ${percent(p)}. Per ottenere il nuovo stato si conservano le componenti compatibili con l’esito e si normalizza il vettore risultante.`;
+      : it`La misura di ${qubit} ha dato ${step.outcome}, esito che aveva probabilità ${percent(p)} subito prima della misura. Lo stato successivo si ottiene conservando le sole componenti compatibili con l’esito e normalizzando il vettore risultante.`;
   }
-  if (op.kind === 'reset')
-    return it`Dopo il reset il qubit ${program.qubits[op.wire]} si trova nello stato |0⟩.`;
+  if (op.kind === 'reset') return it`Il reset riporta il qubit ${program.qubits[op.wire]} nello stato |0⟩.`;
   return it`L’istruzione ${name} ${GATES[op.name].does}. ${change(step, program)}`;
 }

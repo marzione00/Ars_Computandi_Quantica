@@ -33,11 +33,11 @@ export function figure() {
   const arrow = scene.arrow(at(0, 0), at(angle), 'arrow bright bold');
   const degrees = units => number((units * angle * 180) / Math.PI, 1);
   const steps = [
-    it`Con una soluzione fra otto elementi, la proiezione dello stato iniziale sulla direzione |B⟩ della soluzione vale 1/√8. L’angolo θ con |A⟩ è quindi circa ${degrees(1)}°.`,
+    it`Con una sola soluzione fra otto elementi, la proiezione dello stato iniziale sull’asse |B⟩ vale 1/√8. Poiché questa componente è il seno dell’angolo θ con l’asse |A⟩, si ha θ ≈ ${degrees(1)}°.`,
     it`L’oracolo inverte il segno della componente lungo |B⟩ e conserva quella lungo |A⟩. La riflessione rispetto all’asse |A⟩ porta l’angolo da θ a −θ.`,
-    it`Il diffusore riflette il vettore rispetto alla direzione iniziale. L’angolo con |A⟩ passa da −θ a 3θ, circa ${degrees(3)}°. Le due riflessioni producono così una rotazione di 2θ.`,
+    it`Il diffusore riflette il vettore rispetto alla direzione iniziale, portando l’angolo con |A⟩ da −θ a 3θ, circa ${degrees(3)}°. Nel complesso le due riflessioni fanno ruotare il vettore di 2θ.`,
     it`Alla seconda interrogazione l’oracolo riflette di nuovo il vettore rispetto all’asse |A⟩, portando l’angolo da 3θ a −3θ.`,
-    it`A 5θ, circa ${degrees(5)}°, il vettore ha superato l’asse |B⟩ e la probabilità di successo è del ${percent(success(2, angle), 1)}. Una terza iterazione porterebbe l’angolo a ${degrees(7)}°, allontanando il vettore dalla direzione della soluzione.`,
+    it`Dopo la seconda iterazione l’angolo misura 5θ, circa ${degrees(5)}°. Il vettore ha superato l’asse |B⟩ e la probabilità di successo è del ${percent(success(2, angle), 1)}. Una terza iterazione porterebbe l’angolo a ${degrees(7)}°, allontanando il vettore dalla direzione della soluzione.`,
   ];
   function show(k, t) {
     const [from, to] = [turns[Math.max(0, k - 1)] * angle, turns[k] * angle];

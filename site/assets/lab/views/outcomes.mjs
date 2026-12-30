@@ -80,7 +80,7 @@ export function outcomeView({ measured, names, table }, { shots, seed, change })
       : el(
           'p',
           { class: 'aside' },
-          it`Il programma non registra esiti di misura. Le probabilità si riferiscono a una misura di tutti i qubit al termine dell’esecuzione.`,
+          it`Poiché il programma non registra esiti di misura, le probabilità riportate si riferiscono a una misura di tutti i qubit alla fine dell’esecuzione.`,
         ),
     body,
     el(
@@ -92,7 +92,7 @@ export function outcomeView({ measured, names, table }, { shots, seed, change })
     el(
       'p',
       { class: 'aside' },
-      it`La barra rappresenta la probabilità calcolata per ciascun esito. Il tratto che l’accompagna indica la frequenza relativa nel campione, ottenuta dividendo il numero di occorrenze dell’esito per il numero di ripetizioni.`,
+      it`Per ciascun esito la barra indica la probabilità calcolata e il tratto che l’accompagna la frequenza relativa nel campione. Per ricavare la frequenza relativa si divide il numero di occorrenze dell’esito per il numero di ripetizioni.`,
     ),
   );
 }

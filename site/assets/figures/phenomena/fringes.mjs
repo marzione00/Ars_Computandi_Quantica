@@ -51,10 +51,10 @@ export function figure() {
   scene.plate([SCREEN + 8, middle + 60, 40], [40, 60], it`Due fenditure`, 'amber');
   scene.room([SCREEN + 90, middle, 40]);
   const steps = [
-    it`La sorgente emette una particella per volta verso la parete con le due fenditure. Ogni rivelazione sullo schermo è rappresentata da un punto.`,
-    it`Le prime ${COUNTS[1]} rivelazioni individuano altrettante posizioni sullo schermo. Il numero di punti è ancora troppo piccolo per riconoscere la distribuzione degli arrivi.`,
+    it`La sorgente invia verso le due fenditure una particella alla volta e sullo schermo compare un punto nella posizione in cui la particella viene rivelata.`,
+    it`I primi ${COUNTS[1]} punti sullo schermo indicano le posizioni di altrettante particelle. Con così poche rivelazioni è ancora difficile riconoscere le frange.`,
     it`Dopo ${COUNTS[2]} arrivi si cominciano a distinguere sullo schermo fasce in cui i punti si addensano, separate da zone con poche rivelazioni.`,
-    it`Con ${whole(COUNTS[3])} arrivi le frange sono visibili. Le zone più dense coincidono con i massimi della distribuzione di probabilità da cui la simulazione estrae le posizioni.`,
+    it`Con ${whole(COUNTS[3])} arrivi le frange sono ben visibili. I punti si addensano in corrispondenza dei massimi della distribuzione di probabilità da cui la simulazione estrae le posizioni.`,
   ];
   function show(k, t) {
     const count = Math.round(mix(COUNTS[Math.max(0, k - 1)], COUNTS[k], t));

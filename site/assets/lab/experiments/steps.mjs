@@ -10,7 +10,7 @@ import { figures, slider, trace } from './controls.mjs';
 const [W, H, LOW] = [800, 300, 170];
 const R = 112;
 const MOST = 24;
-export const title = it`Approssimazione di una rotazione per passi successivi`;
+export const title = it`Approssimazione di una rotazione mediante rotazioni alternate attorno a due assi`;
 export function mount(host) {
   const set = { count: 3, angle: 90 };
   const onSheet = plane([W / 2, H / 2 + 4], R);
@@ -77,7 +77,7 @@ export function mount(host) {
     el(
       'p',
       {},
-      it`Per approssimare una rotazione di π attorno alla bisettrice di due assi si alternano piccole rotazioni attorno ai singoli assi. Partendo dallo stato |0⟩, la curva in ambra descrive il percorso approssimato sulla sfera di Bloch e la linea tratteggiata quello esatto. Per un numero di passi da 1 a ${MOST}, il secondo grafico confronta la distanza fra le due rotazioni con la sua maggiorazione teorica, indicata dal tratteggio.`,
+      it`La rotazione di π attorno alla bisettrice di due assi si approssima alternando rotazioni attorno ai singoli assi. Sulla sfera di Bloch la curva in ambra descrive la traiettoria approssimata a partire da |0⟩ e il tratteggio quella esatta. Al variare del numero di passi da 1 a ${MOST}, il secondo grafico confronta la distanza fra le due rotazioni con il limite superiore teorico, indicato dalla linea tratteggiata.`,
     ),
     svg(
       'svg',
@@ -85,7 +85,7 @@ export function mount(host) {
         class: 'plot',
         viewBox: `0 0 ${W} ${H}`,
         role: 'img',
-        'aria-label': it`Il percorso dello stato sulla sfera`,
+        'aria-label': it`Traiettoria esatta e traiettoria approssimata sulla sfera di Bloch`,
       },
       svg('circle', { class: 'axis', cx: ox, cy: oy, r: R * Math.sqrt(3 / 2), fill: 'none' }),
       ...['xy', 'xz', 'yz'].map(plane2 =>
@@ -134,7 +134,7 @@ export function mount(host) {
     el(
       'p',
       { class: 'aside' },
-      it`Quando gli assi sono quasi paralleli, invertire l’ordine delle due rotazioni incide poco sul risultato e già un solo passo dà una buona approssimazione. A parità di angolo fra gli assi, raddoppiando il numero dei passi si dimezza il limite superiore dell’errore.`,
+      it`Se i due assi sono quasi paralleli, l’ordine delle rotazioni influisce poco sul risultato e già un solo passo dà una buona approssimazione. A parità di angolo fra gli assi, ogni volta che si raddoppia il numero dei passi si dimezza il limite superiore dell’errore.`,
     ),
   );
   draw();

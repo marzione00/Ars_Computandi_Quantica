@@ -67,6 +67,8 @@ Le sigle O, A e M indicano rispettivamente le sezioni [Origini](../site/content/
 | 47 | Seconda lettura della guida e delle pagine introduttive | Lettura dei risultati, schede del laboratorio, presentazioni e rinvii nelle cinque pagine | Parziale |
 | 48 | Seconda lettura delle note bibliografiche | Contributo degli autori, attribuzioni storiche e corrispondenza con le lezioni | Parziale |
 | 49 | Seconda lettura delle animazioni di Fondamenti, Origini, Algebra e glossario | Spiegazioni dei singoli fotogrammi, descrizioni accessibili e corrispondenza fra testo e disegno | Parziale |
+| 50 | Seconda lettura delle animazioni di Meccanica e dei moduli da 1 a 8 | Relazione fra grandezze fisiche e disegni, probabilità condizionate e arrotondamenti | Parziale |
+| 51 | Seconda lettura dei messaggi del laboratorio e delle istruzioni degli esperimenti | Diagnosi degli errori, interpretazione dei risultati e confronto fra grafici e valori numerici | Parziale |
 
 ## Verifica e registro
 
@@ -820,3 +822,35 @@ Nei 44 moduli modificati si sono riscritti 233 testi, alcuni dei quali ricorrono
 In Chromium si sono percorsi nei due sensi i 365 fotogrammi delle 100 figure, in italiano e in inglese, a 320, 360, 390 e 1366 pixel di larghezza. Si sono controllati anche i comandi di riproduzione, le date della cronologia di Origini e i determinanti indicati nella lezione A.5. Sono riuscite le 152 prove unitarie e le verifiche di stile e integrità.
 
 Le tappe 47, 48 e 49 sono raccolte nella [versione 1.9.23](cronologia.md#1923).
+
+### Tappa 50 · Seconda lettura delle animazioni di Meccanica e dei moduli da 1 a 8
+
+Si sono riletti i testi delle 33 figure di Meccanica e di 26 figure dei moduli successivi. Come nella [tappa 28](#tappa-28--figure-di-meccanica-e-dei-moduli-da-1-a-8), restano escluse dalla revisione le figure `pettine`, `quoziente`, `ciclo`, `fotoni`, `reticolo` e `quadrante`. Fra le 59 figure esaminate, `collisioni` e `candidati` conservano la formulazione precedente.
+
+Per la [diffrazione da una fenditura](../site/assets/figures/mechanics/packets.mjs) si distingue la distanza angolare del primo minimo dall’asse dalla larghezza del massimo centrale, che si misura fra i due minimi simmetrici. Nell’[effetto Zenone](../site/assets/figures/mechanics/postulates.mjs) la probabilità di ottenere sedici zeri consecutivi è circa l’85,7%. La probabilità di leggere zero all’ultima misura è circa l’86,7% perché al suo calcolo contribuiscono anche le sequenze in cui si è ottenuto 1 e poi di nuovo 0.
+
+Nella [matrice delle ampiezze di uno stato di Bell](../site/assets/figures/mathematics/tensor.mjs) i due elementi diagonali sono arrotondati a 0,71. Il determinante 1/2 si ricava dalle ampiezze esatte. Per il [teletrasporto](../site/assets/figures/protocols/exchange.mjs) si distingue lo stato del qubit di Bob condizionato all’esito 10 della misura di Alice dallo stato che Bob gli attribuisce prima di ricevere i due bit.
+
+Nei 34 moduli modificati si sono riscritti 200 testi. Rispetto alla versione 1.9.23 cambiano le spiegazioni di 194 fotogrammi e nove descrizioni accessibili, distribuite fra 57 figure. Il confronto dei sorgenti conferma che restano invariati i calcoli e le 1.590 traduzioni inglesi. Le scritte nei disegni coincidono con quelle della 1.9.23 in entrambe le lingue.
+
+In Chromium si sono percorsi nei due sensi i 239 fotogrammi delle 59 figure a 320, 360, 390 e 1366 pixel di larghezza nelle due lingue. A 320 pixel si è controllato che le 41 voci del glossario che richiamano queste figure si aprano sul fotogramma previsto, con il testo e la didascalia corrispondenti. Nella lezione M.9 si sono confrontati i valori dell’animazione con quelli dello svolgimento sull’effetto Zenone. Sono riuscite le 152 prove unitarie e le verifiche di stile e integrità.
+
+### Tappa 51 · Seconda lettura dei messaggi del laboratorio e delle istruzioni degli esperimenti
+
+Dei 120 testi italiani rivisti, 66 riguardano il funzionamento del laboratorio e 54 accompagnano 14 esperimenti. Come nella [tappa 29](#tappa-29--messaggi-del-laboratorio-e-istruzioni-degli-esperimenti), conservano la formulazione precedente gli esperimenti `congruenze`, `disturbo`, `bb84`, `reticolo` ed `equazioni`.
+
+Il [compilatore](../site/assets/circuit/compile.mjs) segnalava la ripetizione di uno stesso qubit invitando a distinguere il controllo dal bersaglio. Il suggerimento risultava improprio per `swap`, che scambia due qubit e non ha un controllo. Il messaggio invita ora a verificare i nomi e gli indici degli operandi. Anche l’errore relativo alla lunghezza degli operandi può presentarsi all’interno di un solo registro, quando si selezionano due intervalli di lunghezze diverse.
+
+Il [correttore](../site/assets/lab/lessons/check.mjs) può confrontare gli stati finali di due programmi soltanto se per ciascuno di essi l’esecuzione segue un unico ramo. Il messaggio ricorda ora che anche l’istruzione `reset` può generare più rami. Applicata a un qubit nello stato |0⟩, l’istruzione lascia lo stato invariato. Se prima del ripristino si applica H allo stesso qubit, la misura eseguita da `reset` ammette due esiti equiprobabili. Il simulatore segue allora due rami, benché in entrambi il qubit ritorni nello stato |0⟩.
+
+Se si applica H a ciascuno degli otto qubit di un registro inizialmente nello stato |00000000⟩, i 256 esiti di una misura nella base di calcolo sono equiprobabili. La scheda [Ampiezze](../site/assets/lab/views/amplitudes.mjs) mostra 128 stati della base e indica che agli altri 128 corrisponde il 50% della probabilità totale.
+
+L’indicatore dei [pendoli](../site/assets/lab/experiments/pendulums.mjs) riporta il primo istante campionato in cui la distanza supera 1. Il valore si riferisce all’intera simulazione e rimane visibile anche se la distanza torna al di sotto della soglia. Con i parametri iniziali la distanza supera 1 per la prima volta a t ≈ 108, mentre in assenza della forza periodica rimane al di sotto della soglia per tutta la durata della simulazione.
+
+Il confronto dei 31 moduli modificati con quelli della tappa 50 conferma che i calcoli e le espressioni da cui dipendono i valori inseriti nei testi sono invariati. Nel dizionario inglese, che contiene 1.590 voci, si sono aggiornati cinque messaggi relativi agli operandi, al ripristino dei qubit, alla dimensione della matrice e alla distanza fra gli stati dei pendoli.
+
+In Chromium si sono verificati i comandi di tutti i 19 esperimenti. Per i 14 esperimenti rivisti si sono confrontate le due edizioni a 320, 360, 390 e 1366 pixel di larghezza, provando anche gli estremi dei cursori e i pulsanti a 1366 pixel. A 320 pixel si sono controllati, fra gli altri, i valori della [probabilità di occupazione del livello 1 alla risonanza](../site/assets/lab/experiments/resonance.mjs) e il numero di dati necessari per [ricostruire l’immagine](../site/assets/lab/experiments/ranks.mjs) con 15 e 16 termini, rispettivamente 960 e 1.024.
+
+Le nuove prove riguardano la ripetizione di un qubit fra gli operandi, la selezione di intervalli di lunghezze diverse, i due casi di ripristino e la probabilità complessiva degli stati omessi. Nella lezione sul teletrasporto si sono seguite 11 operazioni in cinque viste, verificando anche la probabilità dell’esito alternativo della misura. Sono riuscite le 154 prove unitarie, le verifiche di stile e integrità e le prove di consultazione e aggiornamento della copia per l’uso senza rete.
+
+Le tappe 50 e 51 sono raccolte nella [versione 1.9.24](cronologia.md#1924).

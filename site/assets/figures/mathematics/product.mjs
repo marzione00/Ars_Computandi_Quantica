@@ -49,9 +49,9 @@ export function figure() {
   scene.room([367, 40, TALL + 20], [117, 40, TALL]);
   const steps = [
     it`Per l’ingresso |0⟩ contribuisce soltanto la prima colonna di H, che rappresenta lo stato |+⟩.`,
-    it`Per l’ingresso |1⟩ si ottiene la seconda colonna di H. Il segno negativo della seconda componente caratterizza lo stato |−⟩.`,
-    it`Per l’ingresso |+⟩ le due colonne hanno lo stesso peso. Nella prima riga i contributi si sommano e nella seconda si annullano, dando lo stato |0⟩.`,
-    it`Per l’ingresso |−⟩ la seconda colonna cambia segno. I contributi si annullano nella prima riga e si sommano nella seconda, dando lo stato |1⟩.`,
+    it`Per l’ingresso |1⟩ si ottiene la seconda colonna di H, che rappresenta lo stato |−⟩ e ha la seconda componente negativa.`,
+    it`Per l’ingresso |+⟩ le due colonne di H hanno lo stesso peso. Nella prima riga i contributi si sommano e nella seconda si annullano, per cui si ottiene |0⟩.`,
+    it`Per l’ingresso |−⟩ i coefficienti delle due colonne hanno segno opposto. I contributi si annullano nella prima riga e si sommano nella seconda, producendo lo stato |1⟩.`,
   ].map((text, k) => text + ending(times(H, INPUTS[k])));
   const paint = (column, value) =>
     column.grow(value * TALL).colour(Math.abs(value) < 0.01 ? '' : value > 0 ? 'blue' : 'amber');

@@ -26,7 +26,9 @@ export function check(text, exercise) {
   }
   const right = compile(exercise.solution);
   if (!same(mine, right))
-    return no(it`Mantieni lo stesso numero di qubit e di bit classici del programma iniziale.`);
+    return no(
+      it`Mantieni invariati sia il numero di qubit sia quello di bit classici del programma iniziale.`,
+    );
   for (const rule of exercise.rules) {
     if (rule.after === undefined && !allowed(mine, rule)) return no(rule.message);
     if (rule.after !== undefined && !completion(mine, right, compile(exercise.start), rule, exercise.compare))
@@ -39,20 +41,23 @@ export function check(text, exercise) {
     for (const [label, p] of b.table)
       if (Math.abs((found.get(label) ?? 0) - p) > 1e-6)
         return no(
-          it`Per l’esito ${label} il programma calcola una probabilità di ${number(found.get(label) ?? 0, 3)}, mentre l’esercizio richiede ${number(p, 3)}.`,
+          it`Per l’esito ${label} il programma dà una probabilità pari a ${number(found.get(label) ?? 0, 3)}, mentre quella richiesta è ${number(p, 3)}.`,
         );
     if (a.table.length !== b.table.length)
-      return no(it`Il programma ammette anche esiti che l’esercizio esclude.`);
+      return no(it`Il programma assegna una probabilità positiva anche a esiti esclusi dall’esercizio.`);
     return ok;
   }
-  if (!a.state) return no(it`L’esercizio non prevede misure intermedie.`);
+  if (!a.state)
+    return no(
+      it`Una misura intermedia o un reset ha generato più rami di esecuzione. Il correttore può confrontare gli stati finali soltanto se l’esecuzione segue un unico ramo.`,
+    );
   if (a.state.overlap(b.state) > 1 - 1e-9) return ok;
   const alike =
     a.table.length === b.table.length &&
     b.table.every(([label, p], i) => a.table[i][0] === label && Math.abs(a.table[i][1] - p) < 1e-6);
   return no(
     alike
-      ? it`Le probabilità coincidono con quelle richieste, ma le fasi relative sono diverse.`
+      ? it`Le probabilità nella base di calcolo coincidono con quelle richieste. Controlla le fasi relative fra le ampiezze.`
       : it`Lo stato finale è diverso da quello richiesto.`,
   );
 }
@@ -181,7 +186,7 @@ function sameOnQubit(given, wanted, n, wire, allAssignments) {
 
 function transformation(mine, right, flip = null) {
   if ([mine, right].some(one => one.ops.some(op => op.kind !== 'gate' && op.kind !== 'barrier')))
-    return no(it`Per questo esercizio il circuito deve contenere soltanto porte ed eventuali barriere.`);
+    return no(it`In questo esercizio il circuito può contenere soltanto porte e barriere.`);
   const n = right.qubits.length;
   const matches = state => {
     const result = act(mine.ops, state.copy());
@@ -193,14 +198,14 @@ function transformation(mine, right, flip = null) {
     start.re[0] = 0;
     start.re[i] = 1;
     if (!matches(start))
-      return no(it`Con l’ingresso |${start.label(i)}⟩ il risultato è diverso da quello richiesto.`);
+      return no(it`Per l’ingresso |${start.label(i)}⟩ lo stato in uscita differisce da quello richiesto.`);
   }
   // The same phase for every input: it is checked on the sum of all of them.
   const sum = new State(n);
   sum.re.fill(2 ** (-n / 2));
   if (!matches(sum))
     return no(
-      it`Sui singoli stati della base la trasformazione dà il risultato richiesto. Per una loro sovrapposizione le fasi relative differiscono da quelle previste.`,
+      it`Il circuito trasforma correttamente ciascuno stato della base preso singolarmente. Applicato alla loro sovrapposizione uniforme, produce fasi relative diverse da quelle richieste.`,
     );
   return ok;
 }

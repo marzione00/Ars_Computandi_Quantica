@@ -170,22 +170,22 @@ export function mount(host) {
   };
   const message = (weight, recovery, logical) => {
     if (!weight)
-      return it`In assenza di errori tutti i controlli danno 0. Premendo più volte il pulsante di un qubit si passa dall’identità I agli errori X, Y e Z e infine si torna a I.`;
+      return it`In assenza di errori tutti i controlli danno 0. Premendo più volte il pulsante di un qubit si selezionano nell’ordine gli errori X, Y e Z, per poi tornare all’identità I.`;
     if (!recovery)
-      return it`Il codice rileva l’errore, ma la procedura di recupero non prevede una correzione per questa sindrome, che nessun errore singolo può produrre.`;
+      return it`Nessun errore su un solo qubit può produrre la sindrome rilevata. Per questa sindrome la procedura di recupero non prevede alcuna correzione.`;
     if (logical === 'I')
       return weight > 1
-        ? it`Anche in presenza di più errori il recupero ripristina lo stato logico iniziale. In questo caso l’effetto congiunto degli errori e della correzione equivale a un prodotto di operatori di controllo, che lascia invariati gli stati del codice.`
-        : it`Il recupero ripristina lo stato logico iniziale per qualunque scelta delle ampiezze.`;
+        ? it`In questo caso il recupero ripristina lo stato logico iniziale anche in presenza di più errori. La composizione degli errori con la correzione equivale infatti a un prodotto di operatori di controllo e lascia invariati tutti gli stati del codice.`
+        : it`Il recupero ripristina lo stato logico iniziale per qualunque valore delle sue ampiezze.`;
     return code.n === 3 && weight === 1
-      ? it`Nel codice a tre qubit le misure di parità rivelano le inversioni di bit. La componente Z dell’errore lascia invariata la sindrome e agisce sul qubit logico anche dopo il recupero.`
-      : it`Per questa combinazione di errori la sindrome non basta a individuare la correzione necessaria. Dopo il recupero, sul qubit logico agisce ancora l’operatore ${logical}.`;
+      ? it`Nel codice a tre qubit le misure di parità segnalano le inversioni di bit. La componente Z dell’errore non modifica la sindrome e il suo effetto sul qubit logico persiste dopo il recupero.`
+      : it`Per questa combinazione di errori la correzione associata alla sindrome lascia sul qubit logico l’effetto dell’operatore ${logical}.`;
   };
   host.replaceChildren(
     el(
       'p',
       {},
-      it`Scegli un codice e introduci un errore su uno o più qubit. Gli esiti delle misure di parità formano la sindrome, da cui la procedura di recupero determina quale correzione applicare, se prevista, senza misurare il qubit logico.`,
+      it`Scegli un codice e introduci un errore su uno o più qubit. La sequenza degli esiti dei controlli di parità costituisce la sindrome. Da questi esiti si ricava la correzione, quando è prevista, senza misurare il qubit logico.`,
     ),
     el(
       'div',
@@ -207,7 +207,7 @@ export function mount(host) {
     el(
       'p',
       { class: 'aside' },
-      it`Per ogni controllo la tabella evidenzia in rosso gli operatori che anticommutano con l’errore sul rispettivo qubit. Il controllo dà 1 se il numero di questi operatori è dispari. Come nelle slide, gli indici dei qubit crescono da sinistra a destra.`,
+      it`In ciascuna riga della tabella sono indicati in rosso gli operatori che anticommutano con l’errore sul qubit della rispettiva colonna. Se il loro numero è dispari, il controllo dà 1. Gli indici dei qubit crescono da sinistra a destra, come nelle slide.`,
     ),
   );
   draw();

@@ -36,7 +36,7 @@ export async function showGuide(host, insert) {
     el(
       'p',
       { class: 'aside' },
-      it`Nel circuito il colore ambra identifica le porte che modificano soltanto le fasi e il blu quelle che combinano o scambiano le ampiezze.`,
+      it`Nel circuito le porte in ambra agiscono soltanto sulle fasi, mentre quelle in blu combinano o scambiano le ampiezze.`,
     ),
     el(
       'p',

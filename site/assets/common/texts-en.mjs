@@ -4,11 +4,11 @@
 
 export default {
   // circuit/compile.mjs
-  'L’annidamento delle espressioni o dei blocchi supera il limite del laboratorio.':
+  'Le espressioni o i blocchi sono annidati oltre il limite consentito dal laboratorio.':
     'The expressions or blocks exceed the nesting limit of the laboratory.',
   'Il programma termina prima di «{0}».': 'The program ends before “{0}”.',
   'Manca «{0}» prima di «{1}».': 'Expected “{0}” before “{1}”.',
-  'Il punto e virgola indica la fine dell’istruzione.': 'A semicolon marks the end of the statement.',
+  'Chiudi l’istruzione con un punto e virgola.': 'A semicolon marks the end of the statement.',
   'Inserisci un nome.': 'Enter a name.',
   'L’espressione richiede un numero o un nome.': 'The expression requires a number or a name.',
   'Dopo const specifica uno dei tipi ammessi ({0}).':
@@ -26,30 +26,32 @@ export default {
   'Un registro deve contenere almeno un elemento.': 'A register must contain at least one element.',
   'Il laboratorio simula al massimo {0} qubit.': 'The laboratory simulates at most {0} qubits.',
   'Il laboratorio ammette al massimo 32 bit classici.': 'The laboratory supports up to 32 classical bits.',
-  'Per ogni qubit aggiunto raddoppia il numero di ampiezze da conservare in memoria.':
+  'Ogni qubit aggiunto raddoppia il numero di ampiezze da conservare in memoria.':
     'Each additional qubit doubles the number of amplitudes held in memory.',
-  'Il parametro {0} indica un singolo qubit e si usa senza indice.':
+  'Usa il parametro {0} senza indice, perché indica un solo qubit.':
     'The parameter {0} denotes a single qubit and takes no index.',
   'Il qubit {0} non figura fra i parametri della porta.': 'Qubit {0} is not a parameter of this gate.',
-  'Nel corpo della porta usa i nomi dei qubit indicati dopo gate.':
+  'Nel corpo della porta usa soltanto i nomi dei qubit dichiarati come parametri.':
     'Use the qubit names from the gate definition inside its body.',
   'Il nome {0} non è stato dichiarato.': 'The name {0} has not been declared.',
   'Puoi dichiarare un singolo qubit con l’istruzione qubit {0};':
     'To declare a single qubit, write qubit {0};',
   'Puoi dichiarare un singolo bit con l’istruzione bit {0};': 'To declare a single bit, write bit {0};',
-  '{0} contiene bit classici, mentre l’operazione richiede un qubit.':
+  'Il registro {0} contiene bit classici. Per questa operazione occorre un qubit.':
     '{0} contains classical bits, but this operation requires a qubit.',
-  '{0} contiene qubit, mentre l’operazione richiede un bit classico.':
+  'Il registro {0} contiene qubit. Per questa operazione occorre un bit classico.':
     '{0} contains qubits, but this operation requires a classical bit.',
-  'L’indice in {0}[{1}] è fuori dai limiti del registro.':
+  'L’indice usato in {0}[{1}] è fuori dall’intervallo ammesso.':
     'The index in {0}[{1}] is outside the bounds of the register.',
   'Gli indici di {0} vanno da 0 a {1}.': 'The indices of {0} go from 0 to {1}.',
-  'I registri hanno lunghezze diverse.': 'The registers have different lengths.',
+  'Gli operandi che indicano più qubit devono avere tutti la stessa lunghezza.':
+    'Operands that select more than one qubit must select the same number of qubits.',
   'Lo stesso qubit compare più volte fra gli argomenti della porta.':
     'The same qubit occurs more than once among the arguments of the gate.',
-  'Controllo e bersaglio devono essere qubit diversi.': 'Control and target must be different qubits.',
+  'Controlla i nomi e gli indici dei qubit passati alla porta.':
+    'Check the names and indices of the qubits supplied to the gate.',
   'La porta {0} non è definita.': 'Gate {0} is undefined.',
-  'Consulta l’elenco delle porte nella Guida oppure definisci la porta con gate.':
+  'Verifica il nome nell’elenco delle porte della Guida oppure definisci la porta con gate.':
     'See the list of gates in the Guide or define the gate with gate.',
   'La porta {0} richiede un solo qubit e ne riceve {1}.': 'Gate {0} requires one qubit and received {1}.',
   'La porta {0} richiede {1} qubit e ne riceve {2}.': 'Gate {0} requires {1} qubits and received {2}.',
@@ -57,15 +59,16 @@ export default {
   'La porta {0} richiede un angolo e ne riceve {1}.': 'Gate {0} requires one angle and received {1}.',
   'La porta {0} richiede {1} angoli e ne riceve {2}.': 'Gate {0} requires {1} angles and received {2}.',
   'Almeno uno degli angoli ha un valore non finito.': 'At least one angle has a non-finite value.',
-  'Le chiamate fra le porte definite nel programma superano il limite di annidamento.':
+  'Le chiamate fra le porte definite nel programma superano il limite di annidamento del laboratorio.':
     'Calls between gates defined in the program exceed the nesting limit.',
-  'La condizione deve riferirsi a un bit o a un registro classico, come in if (c == 1).':
+  'Specifica nella condizione un bit o un registro classico, come in if (c == 1).':
     'The condition must refer to a classical bit or register, as in if (c == 1).',
-  'Nella definizione di una porta sono ammessi soltanto richiami ad altre porte, barriere e cicli for.':
+  'Nel corpo di una porta puoi richiamare altre porte, inserire barriere e usare cicli for.':
     'A gate definition may contain only gate calls, barriers and for loops.',
-  'La porta {0} esiste già.': 'The gate {0} already exists.',
-  'Il laboratorio non ammette condizioni annidate.': 'The laboratory does not support nested conditions.',
-  'Nella misura il numero di qubit ({0}) deve coincidere con il numero di bit di destinazione ({1}).':
+  'Il nome {0} identifica già una porta.': 'The gate {0} already exists.',
+  'Il laboratorio non consente di inserire una condizione all’interno di un’altra.':
+    'The laboratory does not support nested conditions.',
+  'Il numero di qubit da misurare ({0}) deve coincidere con quello dei bit in cui registrare gli esiti ({1}).':
     'The number of measured qubits ({0}) must equal the number of destination bits ({1}).',
   'Il programma contiene un’espressione troppo lunga.': 'The program holds an expression that is too long.',
   'Il programma non dichiara nessun qubit.': 'The program does not declare any qubit.',
@@ -83,7 +86,7 @@ export default {
   'scambia le ampiezze di |0⟩ e |1⟩': 'swaps the amplitudes of |0⟩ and |1⟩',
   'trasforma le ampiezze (α, β) in (−iβ, iα)': 'maps the amplitudes (α, β) to (−iβ, iα)',
   'cambia il segno dell’ampiezza di |1⟩': 'reverses the sign of the amplitude of |1⟩',
-  'calcola la somma e la differenza delle ampiezze e divide entrambe per √2':
+  'calcola la somma e la differenza delle due ampiezze e divide ciascun risultato per √2':
     'takes the sum and difference of the amplitudes and divides each by √2',
   'aumenta di 90° la fase della componente |1⟩': 'adds 90° to the phase of the |1⟩ component',
   'modifica di −90° la fase della componente |1⟩': 'shifts the phase of the |1⟩ component by −90°',
@@ -94,36 +97,38 @@ export default {
   'ruota il vettore di Bloch attorno all’asse x': 'rotates the Bloch vector about the x-axis',
   'ruota il vettore di Bloch attorno all’asse y': 'rotates the Bloch vector about the y-axis',
   'ruota il vettore di Bloch attorno all’asse z': 'rotates the Bloch vector about the z-axis',
-  'applica la trasformazione unitaria a un qubit definita dai tre angoli':
+  'applica a un qubit la trasformazione unitaria definita dai tre angoli':
     'applies the single-qubit unitary transformation specified by the three angles',
-  'inverte il bersaglio quando il controllo vale 1': 'flips the target when the control is 1',
-  'applica Y quando il controllo vale 1': 'applies Y when the control is 1',
+  'inverte il qubit bersaglio nelle componenti in cui il controllo vale 1':
+    'flips the target when the control is 1',
+  'applica Y al bersaglio nelle componenti in cui il controllo vale 1': 'applies Y when the control is 1',
   'cambia il segno dell’ampiezza di |11⟩': 'reverses the sign of the amplitude of |11⟩',
-  'applica H quando il controllo vale 1': 'applies H when the control is 1',
+  'applica H al bersaglio nelle componenti in cui il controllo vale 1': 'applies H when the control is 1',
   'aggiunge l’angolo indicato alla fase della componente |11⟩':
     'adds the specified angle to the phase of the |11⟩ component',
-  'applica Ry quando il controllo vale 1': 'applies Ry when the control is 1',
-  'applica Rx quando il controllo vale 1': 'applies Rx when the control is 1',
-  'applica Rz quando il controllo vale 1': 'applies Rz when the control is 1',
-  'inverte il bersaglio quando i due controlli valgono 1': 'flips the target when both controls are 1',
+  'applica Ry al bersaglio nelle componenti in cui il controllo vale 1': 'applies Ry when the control is 1',
+  'applica Rx al bersaglio nelle componenti in cui il controllo vale 1': 'applies Rx when the control is 1',
+  'applica Rz al bersaglio nelle componenti in cui il controllo vale 1': 'applies Rz when the control is 1',
+  'inverte il bersaglio nelle componenti in cui entrambi i controlli valgono 1':
+    'flips the target when both controls are 1',
   'scambia gli stati dei due qubit': 'swaps the states of the two qubits',
-  'scambia gli stati dei due qubit bersaglio quando il controllo vale 1':
+  'scambia i due qubit bersaglio nelle componenti in cui il controllo vale 1':
     'swaps the states of the two target qubits when the control is 1',
   // circuit/lexer.mjs
   'Il carattere «{0}» non fa parte del linguaggio.': 'The character “{0}” is not part of the language.',
   // circuit/run.mjs
-  'Il calcolo esatto delle probabilità supera le risorse disponibili per la simulazione.':
+  'Le risorse del simulatore non bastano per calcolare le probabilità esatte di tutti gli esiti.':
     'Computing the exact probabilities exceeds the resources available for the simulation.',
   'Riduci il numero di qubit, di operazioni o di misure intermedie.':
     'Reduce the number of qubits, operations or intermediate measurements.',
-  'Le misure intermedie o le operazioni di reset generano più rami di quanti il laboratorio possa seguire.':
+  'Le misure intermedie o le operazioni di reset hanno generato più rami di quanti il laboratorio possa seguire.':
     'Intermediate measurements or resets produce more branches than the laboratory can track.',
   // common/offline.mjs
-  'La copia per l’uso senza rete non è disponibile. Puoi continuare a leggere online.':
+  'La copia per l’uso senza rete non è disponibile. Puoi proseguire la lettura online.':
     'The offline copy is unavailable. You can continue reading online.',
   'Il libro e il laboratorio sono pronti per l’uso senza rete.':
     'The book and the laboratory are ready for offline use.',
-  'È in corso la preparazione della copia per l’uso senza rete. Lascia aperta la pagina fino al termine.':
+  'Lascia aperta la pagina finché il browser non ha completato la copia per l’uso senza rete.':
     'The offline copy is being prepared. Keep this page open until it is ready.',
   // common/theme-button.mjs
   'Tema scuro': 'Dark theme',
@@ -525,35 +530,35 @@ export default {
   Risultato: 'Result',
   'Calcolo reversibile di una funzione e ripristino degli ausiliari mediante il circuito inverso':
     'Reversible evaluation of a function and restoration of the work register by the inverse circuit',
-  'Il primo registro contiene l’ingresso x. Il registro ausiliario e quello destinato al risultato sono inizialmente a zero.':
+  'All’ingresso del circuito il primo registro contiene x, mentre il registro ausiliario e quello destinato al risultato contengono entrambi zero.':
     'The first register holds the input x. The work and output registers both start at zero.',
   'Il blocco C scrive nel registro ausiliario i dati g(x), che comprendono i risultati intermedi e il valore f(x) da trasferire al terzo registro.':
     'The block C writes the data g(x) into the work register, including the intermediate results and the value f(x) to be transferred to the third register.',
-  'La CNOT somma f(x) modulo due al contenuto del terzo registro. Poiché il registro era inizialmente a zero, ora contiene f(x), mentre gli ausiliari conservano g(x).':
+  'La CNOT somma f(x) modulo due al contenuto del terzo registro, inizialmente nullo. Si ottiene così f(x) nel terzo registro senza modificare i dati g(x) conservati nel registro ausiliario.':
     'The CNOT adds f(x) modulo two to the third register. Since this register started at zero, it now holds f(x), while the work register still holds g(x).',
-  'Il blocco C† ripercorre il circuito C a ritroso applicando l’inversa di ogni porta. Il registro ausiliario torna a zero, mentre il primo e il terzo registro conservano x e f(x).':
+  'Il blocco C† annulla una alla volta le operazioni di C, a partire dall’ultima. Il registro ausiliario torna così a zero e negli altri due registri rimangono x e f(x).':
     'The block C† applies the inverse gates of C in reverse order. The work register returns to zero while the first and third registers retain x and f(x).',
   // figures/circuits/deutsch.mjs
-  'Segni delle ampiezze dopo l’oracolo e risultato dell’ultima porta H per le quattro funzioni dell’algoritmo di Deutsch':
+  'Ampiezze prima e dopo l’ultima porta H per le quattro funzioni dell’algoritmo di Deutsch':
     'Amplitude signs after the oracle and output of the final H gate for the four functions in Deutsch’s algorithm',
   'Dopo l’oracolo': 'After the oracle',
   'Prima della misura': 'Before the measurement',
-  'Per {0} le ampiezze dopo l’oracolo hanno segni {1} e {2}. Dividendo per √2 la loro somma e la loro differenza si ottengono le ampiezze finali {3} e {4}.':
+  'Per {0} i segni delle ampiezze dopo l’oracolo sono {1} e {2}. La somma e la differenza delle due ampiezze, divise per √2, danno all’uscita di H i valori {3} e {4}.':
     'For {0} the amplitude signs after the oracle are {1} and {2}. H computes their sum and difference divided by √2, giving {3} and {4}.',
-  ' La misura dà 0 con certezza perché f(0) = f(1).':
+  ' Si legge quindi 0 con certezza e si conclude che f(0) = f(1).':
     ' The measurement gives 0 with certainty because f(0) = f(1).',
-  ' La misura dà 1 con certezza perché f(0) e f(1) sono diversi.':
+  ' Si legge quindi 1 con certezza e si conclude che f(0) e f(1) sono diversi.':
     ' The measurement gives 1 with certainty because f(0) and f(1) differ.',
   // figures/circuits/pair.mjs
   'Ampiezze nella base di calcolo durante la preparazione e la misura di una coppia di Bell':
     'Computational basis amplitudes during preparation and measurement of a Bell pair',
-  'I due qubit sono preparati nello stato |00⟩. La prima colonna ha altezza uno e le altre tre ampiezze sono nulle.':
+  'Nello stato iniziale |00⟩ la sola ampiezza diversa da zero è quella della prima colonna, di altezza uno.':
     'The two qubits start in |00⟩. The first column has height one and the other three amplitudes vanish.',
   'La porta H applicata al primo qubit produce una sovrapposizione di |00⟩ e |10⟩, entrambi con ampiezza 1/√2.':
     'Applying H to the first qubit produces a superposition of |00⟩ and |10⟩, each with amplitude 1/√2.',
-  'La CNOT lascia invariato |00⟩ e trasforma |10⟩ in |11⟩. Nello stato di Bell così ottenuto una misura nella base di calcolo dà 00 oppure 11 con uguale probabilità.':
+  'La CNOT conserva il termine |00⟩ e trasforma |10⟩ in |11⟩ senza modificare le rispettive ampiezze. Nello stato di Bell così ottenuto una misura nella base di calcolo dà 00 e 11 con uguale probabilità.':
     'The CNOT leaves |00⟩ unchanged and maps |10⟩ to |11⟩. Measuring the resulting Bell state in the computational basis gives 00 or 11 with equal probability.',
-  'In questa prova la misura del primo qubit ha dato 1 e ha proiettato la coppia su |11⟩. Misurando il secondo qubit nella stessa base si ottiene quindi 1 con certezza.':
+  'In questa prova la misura del primo qubit ha dato 1. Poiché a questo esito corrisponde il solo termine |11⟩, la misura del secondo qubit nella stessa base dà anch’essa 1 con certezza.':
     'In this trial measuring the first qubit gave 1 and projected the pair onto |11⟩. Measuring the second qubit in the same basis will therefore give 1 with certainty.',
   // figures/concepts/computation.mjs
   'Quattro cammini di un calcolo in due passi con esiti 0 e 1':
@@ -1052,33 +1057,33 @@ export default {
   ' Anche l’ingresso 000 aveva dato 00. Lo XOR dei due ingressi con la stessa risposta determina la stringa s = 101.':
     ' Input 000 also gave 00. Taking the XOR of the two inputs with the same answer gives the string s = 101.',
   // figures/hidden/oracle.mjs
-  'Interrogazioni dell’oracolo della congiunzione logica su singoli ingressi e su una loro sovrapposizione':
+  'Valutazione della congiunzione logica su ingressi singoli e su una sovrapposizione uniforme di ingressi':
     'Queries to a logical AND oracle on individual inputs and on a superposition',
   Oracolo: 'Oracle',
-  'Il primo registro contiene due bit e il secondo parte da zero. L’oracolo conserva l’ingresso x e scrive nell’altro registro la congiunzione f(x) delle due cifre.':
+  'Il primo registro contiene l’ingresso x di due bit e il secondo è inizialmente a zero. L’oracolo lascia invariato x e scrive nel secondo registro la congiunzione logica f(x) delle due cifre.':
     'The first register holds two bits and the second starts at zero. The oracle preserves the input x and writes the logical AND of its two bits, f(x), in the other register.',
-  'Per l’ingresso 01 la prima cifra è zero. La risposta alla prima interrogazione classica è quindi f(01) = 0.':
+  'Alla prima interrogazione classica si ottiene f(01) = 0 perché la prima cifra dell’ingresso è zero.':
     'The first bit of input 01 is zero, so the first classical query gives f(01) = 0.',
-  'La seconda interrogazione classica riguarda 11, l’unico ingresso per cui entrambe le cifre valgono uno e quindi f(11) = 1.':
+  'La seconda interrogazione dà f(11) = 1, poiché 11 è l’unico ingresso in cui entrambe le cifre valgono uno.':
     'The second classical query uses 11, the only input with both bits equal to one, so f(11) = 1.',
-  'Con i quattro ingressi in sovrapposizione uniforme, una sola interrogazione produce quattro termini di uguale ampiezza. Il secondo registro vale uno soltanto nel termine associato a 11.':
+  'Interrogando l’oracolo sulla sovrapposizione uniforme dei quattro ingressi si ottengono quattro termini di uguale ampiezza. Soltanto nel termine associato a 11 il secondo registro passa da zero a uno.':
     'A single query on a uniform superposition of the four inputs produces four terms of equal amplitude. The second register is one only in the term for input 11.',
-  'La misura dei due registri seleziona una delle quattro coppie equiprobabili. In questa prova la lettura 100 corrisponde all’ingresso 10 e al valore f(10) = 0.':
+  'Le quattro coppie di valori dei registri sono equiprobabili. In questa prova si legge 100, dove le prime due cifre indicano l’ingresso 10 e l’ultima il valore f(10) = 0.':
     'Measuring both registers selects one of the four equally likely pairs. In this trial the reading 100 corresponds to input 10 and the value f(10) = 0.',
   // figures/hidden/signs.mjs
   'Variazioni delle otto ampiezze del registro d’ingresso nell’algoritmo di Bernstein e Vazirani per s = 101':
     'Changes in the eight input amplitudes in the Bernstein–Vazirani algorithm for s = 101',
   'Ampiezza positiva': 'Positive amplitude',
   'Ampiezza negativa': 'Negative amplitude',
-  'Le prime tre porte H preparano una sovrapposizione uniforme delle otto stringhe. In questa fase ciascuna stringa ha probabilità 1/8.':
+  'Le prime tre porte H preparano una sovrapposizione uniforme delle otto stringhe. Una misura a questo punto del circuito darebbe ciascuna stringa con probabilità 1/8.':
     'The first three H gates prepare a uniform superposition of the eight strings. At this stage each string has probability 1/8.',
   'Per s = 101 il prodotto s · x vale 1 modulo due quando la prima e l’ultima cifra di x sono diverse. L’oracolo cambia il segno delle quattro ampiezze corrispondenti e ne conserva il modulo.':
     'For s = 101 the product s · x is 1 modulo two when the first and last bits of x differ. The oracle reverses the signs of the four corresponding amplitudes without changing their magnitudes.',
-  'La porta H sul qubit di sinistra combina a due a due le ampiezze delle stringhe che differiscono per la prima cifra. Si annullano quelle delle quattro stringhe che iniziano per 0.':
+  'La porta H sul qubit di sinistra combina le ampiezze delle stringhe che differiscono soltanto nella prima cifra. In ciascuna coppia si annulla l’ampiezza della stringa che comincia per 0.':
     'H on the leftmost qubit combines pairs of amplitudes whose strings differ in the first bit. The four amplitudes for strings beginning with 0 vanish.',
-  'Applicando H al qubit centrale si annullano anche le ampiezze delle stringhe con la seconda cifra uguale a 1. Restano soltanto i contributi di 100 e 101.':
+  'La porta H sul qubit centrale annulla le ampiezze delle stringhe che hanno 1 in seconda posizione. Rimangono quindi le sole ampiezze di 100 e 101.':
     'Applying H to the middle qubit also cancels the amplitudes for strings with a 1 in the second position. Only 100 and 101 still contribute.',
-  'La porta H sul qubit di destra combina le due ampiezze opposte. Quella di 100 si annulla e quella di 101 diventa uno, perciò la misura restituisce 101 con certezza.':
+  'La porta H sul qubit di destra combina le due ampiezze di segno opposto, annullando quella di 100 e portando a uno quella di 101. La misura restituisce quindi 101 con certezza.':
     'H on the rightmost qubit combines the two opposite amplitudes. The amplitude of 100 vanishes and that of 101 becomes one, so the measurement gives 101 with certainty.',
   // figures/lattices/bases.mjs
   'Un reticolo di punti descritto da una base corta e da una base lunga':
@@ -1117,13 +1122,13 @@ export default {
   'Riservatezza, x': 'Confidentiality, x',
   'Tempo disponibile, z': 'Available time, z',
   Anni: 'Years',
-  'Se la migrazione è già conclusa, il periodo di riservatezza di {0} anni coincide con i {1} anni disponibili. Le due fasce terminano nello stesso punto.':
+  'A migrazione conclusa, il periodo di riservatezza di {0} anni occupa per intero i {1} anni disponibili. Gli estremi delle due fasce coincidono.':
     'If migration is complete, the {0}-year confidentiality period matches the {1} years available. Both bars end at the same point.',
-  'Ai {0} anni di riservatezza dell’ultimo documento si aggiungono i {1} anni di migrazione. Occorrono quindi sedici anni, uno in più dei {2} disponibili, come indica il tratto rosso.':
+  'L’ultimo documento deve rimanere riservato per {0} anni a partire dalla fine dei {1} anni di migrazione. Occorrono in tutto sedici anni, uno in più dei {2} disponibili, come indica il tratto rosso.':
     'The last document requires {0} years of confidentiality after {1} years of migration. The red segment shows the extra year needed beyond the {2} years available.',
-  'Se la riservatezza richiesta dura {0} anni e la migrazione ne richiede {1}, la durata complessiva supera i {2} anni disponibili. Il tratto rosso indica i {3} anni in eccesso.':
+  'Per mantenere riservato l’ultimo documento per {0} anni dopo i {1} anni di migrazione occorrono sedici anni in tutto. Rispetto ai {2} anni disponibili mancano i {3} anni indicati in rosso.':
     'With {0} years of confidentiality and {1} years of migration, the total exceeds the {2} years available. The red segment shows the {3}-year shortfall.',
-  'Il periodo di riservatezza di {0} anni per l’ultimo documento decorre dalla fine dei {1} anni di migrazione. Dei {2} anni disponibili restano quindi quattro anni di margine.':
+  'I {0} anni di riservatezza dell’ultimo documento decorrono dalla fine dei {1} anni di migrazione. Il periodo complessivo occupa undici dei {2} anni disponibili e lascia un margine di quattro anni.':
     'The last document requires {0} years of confidentiality after the {1} years of migration. Of the {2} years available, four remain in reserve.',
   // figures/mathematics/averages.mjs
   'Media progressiva delle misure di Z e fascia di un errore standard intorno al valore atteso':
@@ -1131,15 +1136,15 @@ export default {
   'Numero delle misure': 'Number of measurements',
   'Valore atteso': 'Expected value',
   'Errore standard': 'Standard error',
-  'Nella prima prova si ottiene {0}. I soli esiti di una misura di Z sono +1 e −1, mentre il valore atteso {1} è la loro media ponderata con le rispettive probabilità.':
+  'La prima misura di Z dà {0}. Il valore atteso, pari a {1}, si ottiene ponderando i due soli esiti possibili, +1 e −1, con le rispettive probabilità.':
     'The first result is {0}. A measurement of Z gives either +1 or −1, while the expectation {1} is their probability-weighted average.',
-  'Su {0} misure la media osservata è {1}. Le due curve delimitano una fascia che si estende per un errore standard, qui circa {2}, da ciascun lato del valore atteso.':
+  'Su {0} misure la media osservata vale {1}. Le due curve delimitano una fascia simmetrica attorno al valore atteso, con una semiampiezza pari a un errore standard, qui circa {2}.':
     'Over {0} measurements the sample mean is {1}. The curves on either side of the expectation lie one standard error away, here about {2}.',
-  'Dopo {0} prove la media è {1}. Lo scarto dal valore atteso supera un errore standard, pari a {2}. La media può quindi uscire dalla fascia fra le due curve.':
+  'Dopo {0} prove la media osservata vale {1} e cade fuori dalla fascia perché la sua distanza dal valore atteso supera un errore standard, qui pari a {2}.':
     'After {0} trials the mean is {1}. Its distance from the expectation exceeds one standard error of {2}. The sample mean can therefore fall outside the band between the two curves.',
-  'Su {0} misure la media è {1} e rientra nella fascia. L’errore standard è circa {2} e diminuisce in proporzione all’inverso della radice del numero di prove.':
+  'Con {0} misure la media, pari a {1}, rientra nella fascia. L’errore standard è sceso a circa {2} e varia in proporzione inversa alla radice quadrata del numero di prove.':
     'Over {0} measurements the mean is {1}, back inside the band. The standard error is about {2} and decreases as the inverse square root of the number of trials.',
-  'Dopo {0} misure la media è {1}. Rispetto al campione di cento misure l’errore standard si è ridotto a un decimo, cioè a {2}.':
+  'Dopo {0} misure la media è {1}. Rispetto al campione di cento misure l’errore standard si è ridotto a un decimo, ossia a {2}, poiché il numero di prove è aumentato di un fattore cento.':
     'After {0} measurements the mean is {1}. The standard error has fallen to {2}, one tenth of its value for a sample of one hundred.',
   // figures/mathematics/magnets.mjs
   'Selezione dei fasci in misure successive delle componenti dello spin lungo z e lungo x':
@@ -1147,11 +1152,11 @@ export default {
   Fascio: 'Beam',
   'Il primo magnete separa gli atomi secondo la componente dello spin lungo z. Dei due fasci di uguale intensità si lascia proseguire soltanto quello superiore.':
     'The first magnet separates the atoms by their z spin component. Only the upper of the two equally intense beams continues.',
-  'Un secondo magnete orientato lungo z devia verso l’alto tutti gli atomi del fascio selezionato. La ripetizione della misura nella stessa base conferma il primo esito.':
+  'Quando anche il secondo magnete è orientato lungo z, tutti gli atomi del fascio selezionato vengono deviati verso l’alto. La misura ripetuta nella stessa base conferma quindi il primo esito.':
     'A second magnet along z deflects every selected atom upwards. Repeating the measurement in the same basis confirms the first outcome.',
-  'Con il secondo magnete orientato lungo x si ottengono due fasci di uguale intensità. Lo stato selezionato lungo z ha infatti ampiezze di uguale modulo nella base di x.':
+  'Orientando il secondo magnete lungo x si ottengono due fasci di uguale intensità perché nella base di x lo stato selezionato lungo z ha due ampiezze di uguale modulo.':
     'A second magnet along x produces two equally intense beams. The state selected along z has amplitudes of equal magnitude in the x basis.',
-  'Al terzo magnete arriva soltanto il ramo superiore della misura lungo x. Per gli atomi così preparati i due esiti della nuova misura lungo z sono equiprobabili.':
+  'Al terzo magnete si invia soltanto il fascio superiore ottenuto nella misura lungo x. Una nuova misura lungo z dà ora i due esiti con uguale probabilità.':
     'Only the upper beam from the x measurement reaches the third magnet. For atoms prepared this way the two outcomes of the new z measurement are equally likely.',
   // figures/mathematics/product.mjs
   ' Le ampiezze in uscita sono {0} e {1}.': ' The output amplitudes are {0} and {1}.',
@@ -1162,24 +1167,24 @@ export default {
   'Ampiezze in uscita': 'Output amplitudes',
   'Per l’ingresso |0⟩ contribuisce soltanto la prima colonna di H, che rappresenta lo stato |+⟩.':
     'For input |0⟩ only the first column of H contributes. It represents the state |+⟩.',
-  'Per l’ingresso |1⟩ si ottiene la seconda colonna di H. Il segno negativo della seconda componente caratterizza lo stato |−⟩.':
+  'Per l’ingresso |1⟩ si ottiene la seconda colonna di H, che rappresenta lo stato |−⟩ e ha la seconda componente negativa.':
     'Input |1⟩ gives the second column of H. The negative sign of its second component identifies the state |−⟩.',
-  'Per l’ingresso |+⟩ le due colonne hanno lo stesso peso. Nella prima riga i contributi si sommano e nella seconda si annullano, dando lo stato |0⟩.':
+  'Per l’ingresso |+⟩ le due colonne di H hanno lo stesso peso. Nella prima riga i contributi si sommano e nella seconda si annullano, per cui si ottiene |0⟩.':
     'For input |+⟩ the two columns have equal weights. The contributions add in the first row and cancel in the second, giving |0⟩.',
-  'Per l’ingresso |−⟩ la seconda colonna cambia segno. I contributi si annullano nella prima riga e si sommano nella seconda, dando lo stato |1⟩.':
+  'Per l’ingresso |−⟩ i coefficienti delle due colonne hanno segno opposto. I contributi si annullano nella prima riga e si sommano nella seconda, producendo lo stato |1⟩.':
     'For input |−⟩ the second column changes sign. The contributions cancel in the first row and add in the second, giving |1⟩.',
   // figures/mathematics/squares.mjs
   'Probabilità di misura come aree dei quadrati costruiti sulle componenti reali del vettore di stato':
     'Measurement probabilities as areas of squares on the real components of the state vector',
-  'Nello stato |0⟩ il vettore coincide con il primo asse. Il quadrato su questo asse ha area {0}, mentre la proiezione sull’altro asse è nulla.':
+  'Nello stato |0⟩ il vettore è diretto lungo il primo asse. Il quadrato costruito sulla prima componente ha area {0} e la proiezione sul secondo asse è nulla.':
     'In state |0⟩ the vector lies on the first axis. The square on that axis has area {0} and the projection onto the other axis is zero.',
-  'A 45° le due proiezioni hanno entrambe lunghezza 1/√2. Le aree dei quadrati sono uguali e ciascun esito ha probabilità {0}.':
+  'A 45° le due proiezioni hanno la stessa lunghezza, 1/√2, per cui i due quadrati hanno uguale area e ciascun esito ha probabilità {0}.':
     'At 45° both projections have length 1/√2. The squares have equal areas, so each outcome has probability {0}.',
   'Le ampiezze {0} e {1} sono le proiezioni del vettore sui due assi. Le aree dei quadrati corrispondenti danno le probabilità di leggere 0 e 1, rispettivamente {2} e {3}.':
     'The amplitudes {0} and {1} are the projections onto the two axes. The areas of the corresponding squares give probabilities {2} and {3} of reading 0 and 1 respectively.',
-  'Quando il vettore coincide con il secondo asse, il quadrato sul primo scompare. La probabilità di leggere 1 è ora {0}.':
+  'Con il vettore diretto lungo il secondo asse si annulla l’area del primo quadrato e la probabilità di leggere 1 sale a {0}.':
     'When the vector lies on the second axis the first square disappears. The probability of reading 1 is now {0}.',
-  'A 30° le aree dei due quadrati sono {0} e {1}. Per il teorema di Pitagora la loro somma è il quadrato della lunghezza del vettore di stato, che vale sempre uno.':
+  'A 30° i due quadrati hanno area {0} e {1} rispettivamente. Per il teorema di Pitagora la somma delle aree vale uno per qualunque inclinazione del vettore di stato, poiché la sua lunghezza è unitaria.':
     'At 30° the squares have areas {0} and {1}. By the Pythagorean theorem their sum equals the squared length of the state vector, which is always one.',
   // figures/mathematics/tensor.mjs
   'Matrici delle ampiezze di tre stati prodotto e di uno stato di Bell':
@@ -1187,223 +1192,223 @@ export default {
   'Ampiezze di a': 'Amplitudes of a',
   'Ampiezze di b': 'Amplitudes of b',
   'Stato entangled': 'Entangled state',
-  'Il secondo qubit è nello stato |+⟩, con due ampiezze uguali. Le due colonne coincidono e, leggendo la matrice per righe, si ottengono i valori arrotondati {0}.':
+  'Poiché il secondo qubit è in |+⟩ e ha due ampiezze uguali, le colonne della matrice coincidono. Le quattro ampiezze, lette per righe e arrotondate ai centesimi, sono {0}.':
     'The second qubit is in |+⟩ with equal amplitudes. Both columns are identical. In row order the rounded entries are {0}.',
-  'Entrambi i qubit sono nello stato |+⟩. Ciascuna delle quattro ampiezze vale (1/√2)² e la matrice ha elementi {0}.':
+  'Se entrambi i qubit sono in |+⟩, le quattro ampiezze sono uguali al prodotto (1/√2)². I valori della matrice, in ordine di riga, sono {0}.':
     'Both qubits are in |+⟩. Each amplitude equals (1/√2)², giving the matrix entries {0}.',
-  'I vettori ({0}) e ({1}) rappresentano i due qubit. Moltiplicando la componente di ciascuna riga per quella di ciascuna colonna si ottengono, in ordine di riga, le ampiezze {2}.':
+  'I vettori ({0}) e ({1}) rappresentano gli stati dei singoli qubit. Ogni casella contiene il prodotto delle componenti indicate ai margini della riga e della colonna. Leggendo per righe si ottengono le ampiezze {2}.':
     'The vectors ({0}) and ({1}) describe the two qubits. Multiplying each row component by each column component gives the amplitudes {2} in row order.',
-  'Per lo stato di Bell si leggono le ampiezze {0}. Il determinante della matrice è 1/2, mentre per uno stato prodotto sarebbe nullo. I due qubit sono quindi entangled.':
+  'Per lo stato di Bell le ampiezze arrotondate ai centesimi sono {0}. Con le ampiezze esatte il determinante vale 1/2, mentre per uno stato prodotto sarebbe nullo. I due qubit sono quindi entangled.':
     'The Bell state has amplitudes {0}. Its matrix has determinant 1/2, whereas any product state has zero determinant. The two qubits are therefore entangled.',
   // figures/mechanics/barrier.mjs
-  'Densità di probabilità di un elettrone di energia 1 eV per quattro altezze del gradino di potenziale':
+  'Densità di probabilità di un elettrone di energia 1 eV al variare dell’altezza di un gradino di potenziale':
     'Probability density of a 1 eV electron for four potential step heights',
   'Posizione, in nanometri': 'Position, in nanometres',
   Densità: 'Density',
   Potenziale: 'Potential',
-  'In assenza del gradino l’onda si propaga senza riflessione e la densità di probabilità è uniforme. La linea tratteggiata indica l’energia dell’elettrone, pari a 1 eV.':
+  'La linea tratteggiata indica l’energia dell’elettrone, che rimane pari a 1 eV in tutta la sequenza. In assenza del gradino l’onda si propaga senza riflessione e la densità di probabilità è uniforme.':
     'With no step the wave travels without reflection and the probability density is uniform. The dashed line marks the electron energy of 1 eV.',
   'Per un gradino di 0,5 eV la probabilità di riflessione è circa il {0}. Le oscillazioni della densità a sinistra dell’origine sono dovute all’interferenza fra l’onda incidente e quella riflessa.':
     'For a 0.5 eV step the reflection probability is about {0}. Interference between the incident and reflected waves produces the density oscillations to the left of the origin.',
-  'Alzando il gradino a 0,9 eV, la probabilità di riflessione sale a circa il {0}. A sinistra aumenta la differenza fra i massimi e i minimi della densità.':
+  'Quando l’altezza del gradino passa a 0,9 eV, la probabilità di riflessione sale a circa il {0} e si accentuano le oscillazioni della densità a sinistra dell’origine.':
     'Raising the step to 0.9 eV increases the reflection probability to about {0}. The difference between the density maxima and minima on the left grows.',
-  'Con un gradino di 1,25 eV la riflessione è totale. A sinistra si formano nodi equidistanti, mentre a destra la densità decresce esponenzialmente e si dimezza ogni {0} nm circa.':
+  'A 1,25 eV il gradino supera l’energia dell’elettrone e la riflessione è totale. A sinistra si formano nodi equidistanti, mentre a destra la densità decresce esponenzialmente, dimezzandosi ogni {0} nm circa.':
     'A 1.25 eV step gives total reflection. Equally spaced nodes form on the left, while on the right the density decays exponentially, halving roughly every {0} nm.',
   'Riflessione e trasmissione di un pacchetto elettronico attraverso una barriera di potenziale':
     'Reflection and transmission of an electron wave packet at a potential barrier',
   Barriera: 'Barrier',
-  'Il pacchetto di larghezza iniziale 1,5 nm si muove verso la barriera alta 1 eV. L’energia media dell’elettrone è prossima a 0,5 eV.':
+  'Il pacchetto incidente ha larghezza iniziale di 1,5 nm. L’energia media dell’elettrone è prossima a 0,5 eV, circa la metà dell’altezza della barriera verso cui si muove.':
     'A packet of initial width 1.5 nm moves towards the 1 eV barrier. The mean electron energy is close to 0.5 eV.',
-  'A {0} femtosecondi la parte anteriore del pacchetto ha raggiunto la barriera. A sinistra compaiono le prime frange dovute all’interferenza fra l’onda riflessa e quella incidente.':
+  'Dopo {0} femtosecondi la parte anteriore del pacchetto raggiunge la barriera e a sinistra si formano le prime frange d’interferenza fra l’onda incidente e quella riflessa.':
     'At {0} femtoseconds the leading edge of the packet has reached the barrier. Interference between the reflected and incident waves produces the first fringes on the left.',
-  'A {0} femtosecondi la distanza fra le frange a sinistra è circa metà della lunghezza d’onda incidente. A destra si distingue il pacchetto trasmesso.':
+  'A {0} femtosecondi si distingue a destra della barriera il pacchetto trasmesso. A sinistra la distanza fra due massimi consecutivi è circa la metà della lunghezza d’onda incidente.':
     'At {0} femtoseconds the fringe spacing on the left is about half the incident wavelength. The transmitted packet is visible on the right.',
-  'Dopo {0} femtosecondi i due pacchetti sono separati. L’area sotto il profilo di destra dà la probabilità di trovare l’elettrone oltre la barriera, circa il {1}.':
+  'Dopo {0} femtosecondi i pacchetti riflesso e trasmesso sono ormai separati. L’area sotto il profilo di destra dà la probabilità di trovare l’elettrone oltre la barriera, pari a circa il {1}.':
     'After {0} femtoseconds the two packets have separated. The area under the right-hand profile gives the probability of finding the electron beyond the barrier, about {1}.',
   'Corrente di tunnel in funzione della distanza dalla superficie e scansione di una fila di atomi a corrente costante':
     'Tunnelling current as a function of tip distance and a constant-current scan along a row of atoms',
   Corrente: 'Current',
-  'La corrente di tunnel misurata con la punta a {0} nm dalla superficie serve da riferimento per confrontare le tre distanze.':
+  'Per confrontare le correnti alle tre distanze si assume come riferimento il valore misurato con la punta a {0} nm dalla superficie.':
     'The tunnelling current with the tip {0} nm from the surface serves as the reference for comparing the three distances.',
-  'A una distanza di {0} nm dalla superficie, la corrente vale circa {1} volte quella di riferimento.':
+  'Quando la punta dista {0} nm dalla superficie, la corrente è circa {1} volte quella di riferimento.':
     'At a distance of {0} nm from the surface the current is about {1} times the reference value.',
   'A {0} nm la corrente raggiunge circa {1} volte il valore iniziale. Il contributo degli atomi vicini attenua leggermente la variazione prevista per un atomo isolato.':
     'At {0} nm the current is about {1} times its initial value. Contributions from neighbouring atoms slightly reduce the change predicted for an isolated atom.',
-  'Durante la scansione il regolatore varia la quota della punta per mantenere costante la corrente. In corrispondenza dell’atomo in rilievo la punta si alza di circa {0} nm.':
+  'Durante la scansione il regolatore mantiene costante la corrente variando la quota della punta. Il profilo così tracciato si innalza di circa {0} nm in corrispondenza dell’atomo in rilievo.':
     'During the scan the controller adjusts the tip height to maintain a constant current. Above the raised atom the tip rises by about {0} nm.',
   // figures/mechanics/box.mjs
   'Frequenze dei primi quattro modi di una corda e livelli energetici di una particella in una buca a pareti impenetrabili':
     'Frequencies of the first four string modes and energy levels of a particle in an infinite well',
   Corda: 'String',
   Particella: 'Particle',
-  'Le frequenze dei primi quattro modi della corda sono multipli interi della fondamentale. Fra due colonne verdi successive la differenza di altezza è quindi costante.':
+  'Le colonne verdi crescono a intervalli regolari perché le frequenze dei primi quattro modi della corda sono multipli interi della frequenza fondamentale.':
     'The first four string frequencies are integer multiples of the fundamental. Successive green columns therefore increase in height by a constant amount.',
-  'Alle stesse forme d’onda corrispondono, nella buca, energie proporzionali al quadrato dell’indice del modo. La quarta colonna blu raggiunge sedici volte l’altezza della prima.':
+  'Nella buca le stesse forme d’onda corrispondono a energie proporzionali al quadrato dell’indice del modo. L’altezza della quarta colonna blu è quindi sedici volte quella della prima.':
     'In the well the same wave shapes have energies proportional to the square of the mode number. The fourth blue column is sixteen times as high as the first.',
   'Terzo modo di una buca a pareti impenetrabili su griglie con 3, 7 e 15 punti interni':
     'Third mode of an infinite well on grids with 3, 7 and 15 interior points',
-  'Con tre punti interni, la spezzata blu approssima grossolanamente le tre semionde della sinusoide. L’energia calcolata raggiunge il {0} del valore esatto.':
+  'Con tre soli punti interni la spezzata blu si discosta sensibilmente dalle tre semionde della sinusoide. L’energia calcolata è il {0} del valore esatto.':
     'With three interior points the blue polygonal line gives a coarse approximation to the three half-waves. The computed energy is {0} of the exact value.',
-  'Con sette punti interni l’energia sale all’{0} del valore esatto. La matrice delle differenze seconde è la stessa che descrive l’accoppiamento fra le perline in A.7.':
+  'Portando a sette il numero dei punti interni si ottiene l’{0} dell’energia esatta. La matrice delle differenze seconde coincide con quella che nella lezione A.7 descrive l’accoppiamento fra le perline.':
     'With seven interior points the energy rises to {0} of the exact value. The second-difference matrix also describes the coupling between the beads in A.7.',
-  'Con quindici punti interni la spezzata segue da vicino la sinusoide e l’energia calcolata raggiunge il {0} del valore esatto.':
+  'Con quindici punti interni la spezzata segue più da vicino il profilo della sinusoide e l’energia calcolata raggiunge il {0} del valore esatto.':
     'With fifteen interior points the line closely follows the sinusoid and the computed energy reaches {0} of the exact value.',
   'Densità di probabilità e posizione media nella sovrapposizione dei due livelli più bassi di una buca':
     'Probability density and mean position for a superposition of the two lowest levels in a well',
   'Posizione nella buca': 'Position in the well',
   'Densità di probabilità': 'Probability density',
   'Posizione media': 'Mean position',
-  'Le due componenti della funzione d’onda interferiscono costruttivamente a sinistra e distruttivamente a destra. La posizione media dista dalla parete sinistra circa {0} volte la larghezza della buca.':
+  'La sovrapposizione delle due componenti dà interferenza costruttiva a sinistra e distruttiva a destra. La posizione media dista dalla parete sinistra circa {0} volte la larghezza della buca.':
     'The two components interfere constructively on the left and destructively on the right. The mean position lies about {0} times the well width from the left wall.',
-  'Dopo un quarto di periodo il termine d’interferenza si annulla. La densità è la media delle densità dei due stati stazionari e la posizione media coincide con il centro della buca.':
+  'Dopo un quarto di periodo il termine d’interferenza si annulla e la densità si riduce alla media delle densità dei due stati stazionari. Per simmetria la posizione media coincide allora con il centro della buca.':
     'After a quarter period the interference term vanishes. The density is the average of the two stationary-state densities and the mean position lies at the centre.',
-  'Dopo mezzo periodo il termine d’interferenza ha cambiato segno. La posizione media, ora nella metà destra, dista dalla parete sinistra circa {0} volte la larghezza della buca.':
+  'Dopo mezzo periodo il termine d’interferenza ha cambiato segno e la densità è maggiore nella metà destra. La distanza della posizione media dalla parete sinistra è ora circa {0} volte la larghezza della buca.':
     'After half a period the interference term has reversed sign. The mean position is now in the right half, about {0} times the well width from the left wall.',
-  'Dopo un periodo la fase relativa fra le due componenti è variata di un giro completo. La densità e la posizione media riprendono i valori iniziali.':
+  'Nel corso di un periodo la fase relativa fra le due componenti varia di 2π, per cui la densità e la posizione media tornano ai valori iniziali.':
     'After one period the relative phase between the two components has changed by a full turn. The density and mean position return to their initial values.',
   // figures/mechanics/oscillator.mjs
   'Potenziale armonico, primi quattro livelli di energia e relative autofunzioni':
     'Harmonic potential, first four energy levels and corresponding eigenfunctions',
-  'Lo stato fondamentale ha energia ħω/2. La sua funzione d’onda è una gaussiana priva di nodi, centrata nel minimo del potenziale.':
+  'La funzione d’onda dello stato fondamentale, di energia ħω/2, è una gaussiana priva di nodi e centrata nel minimo del potenziale.':
     'The ground state has energy ħω/2. Its wave function is a Gaussian centred at the potential minimum and has no nodes.',
-  'Applicando l’operatore di creazione allo stato fondamentale si ottiene il primo stato eccitato, di energia 3ħω/2. La funzione d’onda si annulla al centro.':
+  'L’operatore di creazione trasforma lo stato fondamentale nel primo stato eccitato, di energia 3ħω/2, la cui funzione d’onda ha un nodo al centro.':
     'The creation operator takes the ground state to the first excited state of energy 3ħω/2. Its wave function vanishes at the centre.',
   'Nel secondo stato eccitato, di energia 5ħω/2, la funzione d’onda presenta due nodi simmetrici rispetto al centro.':
     'The second excited state has energy 5ħω/2. Its wave function has two nodes placed symmetrically about the centre.',
-  'Al livello n = 3 si contano tre nodi. In tutti e quattro i livelli la funzione d’onda si estende oltre i punti di inversione del moto classico, indicati dagli estremi dei segmenti tratteggiati.':
+  'Al livello n = 3 si contano tre nodi. Per tutti e quattro i livelli la funzione d’onda si estende oltre i punti di inversione del moto classico, segnati dagli estremi dei segmenti tratteggiati.':
     'At n = 3 there are three nodes. For all four levels the wave function extends beyond the classical turning points marked by the ends of the dashed segments.',
   'Confronto fra le larghezze di uno stato coerente e di un pacchetto gaussiano inizialmente compresso':
     'Widths of a coherent state and an initially squeezed Gaussian packet',
   'Stato coerente': 'Coherent state',
   'Stato compresso': 'Squeezed state',
-  'I centri dei due pacchetti partono da fermi nella stessa posizione. La larghezza iniziale del pacchetto color ambra è metà di quella dello stato coerente, in blu.':
+  'I due pacchetti hanno inizialmente lo stesso centro e velocità media nulla. Il pacchetto color ambra è largo la metà di quello blu, che rappresenta lo stato coerente.':
     'The two packet centres start at rest at the same position. The initial width of the amber packet is half that of the coherent state in blue.',
-  'Dopo un quarto di periodo i due centri attraversano la posizione di equilibrio. La larghezza dello stato coerente è invariata, mentre quella dell’altro pacchetto è {0} volte il suo valore iniziale.':
+  'Dopo un quarto di periodo i due centri attraversano insieme la posizione di equilibrio. Lo stato coerente conserva la propria larghezza, mentre quella del pacchetto color ambra è {0} volte la larghezza iniziale.':
     'After a quarter period both centres cross equilibrium. The coherent state keeps its width, while the other packet is {0} times as wide as it was initially.',
-  'Dopo mezzo periodo i centri raggiungono il punto di inversione opposto. Il pacchetto in ambra ha già riacquistato la larghezza iniziale, che si ripete due volte per periodo.':
+  'Dopo mezzo periodo i due centri raggiungono il punto di inversione opposto. Il pacchetto color ambra ha già riacquistato la larghezza iniziale, che si ripresenta due volte per periodo.':
     'After half a period both centres reach the opposite turning point. The amber packet has already regained its initial width, which recurs twice per period.',
-  'Al termine del periodo le due densità riprendono il profilo iniziale. Poiché i livelli sono equidistanti, tutte le fasi relative tornano ai valori di partenza per qualunque pacchetto.':
+  'Al termine del periodo le due densità riprendono il profilo iniziale. Poiché i livelli di energia sono equidistanti, dopo un periodo si ritrovano le fasi relative iniziali per qualunque sovrapposizione di autostati.':
     'After a full period both densities recover their original profiles. Equally spaced levels ensure that all relative phases return to their initial values for any packet.',
   'Popolazioni dei livelli durante un impulso risonante in un oscillatore armonico e in un sistema a due livelli':
     'Level populations during a resonant pulse in a harmonic oscillator and a two-level system',
   'Livelli equidistanti': 'Equidistant levels',
   'Due livelli': 'Two levels',
-  'Entrambi i sistemi sono inizialmente nello stato fondamentale. L’altezza di ciascuna colonna indica la probabilità di occupare il livello corrispondente.':
+  'Le colonne indicano le probabilità di occupazione dei singoli livelli. In entrambi i sistemi, preparati nello stato fondamentale, tutta la probabilità è inizialmente concentrata sul livello 0.':
     'Both systems start in the ground state. The height of each column gives the probability of occupying the corresponding level.',
-  'Con un impulso di area π/2 i due livelli a destra sono equiprobabili. Nell’oscillatore armonico è già popolato anche il livello 2, con probabilità di circa il {0}.':
+  'Con un impulso di area π/2 i due livelli del sistema a destra sono equiprobabili. Nell’oscillatore, a sinistra, la probabilità di occupare il livello 2 è già circa il {0}.':
     'A pulse of area π/2 gives equal populations to the two levels on the right. In the harmonic oscillator the probability of level 2 is already about {0}.',
-  'Con un impulso di area π il sistema a destra passa al livello 1 con certezza. Nell’oscillatore la probabilità di occupare lo stesso livello è circa il {0}, perché l’impulso eccita più transizioni.':
+  'Con un impulso di area π il sistema a destra raggiunge con certezza il livello 1. Nell’oscillatore lo stesso livello ha una probabilità di occupazione di circa il {0}, poiché l’impulso eccita più transizioni.':
     'A pulse of area π transfers the system on the right to level 1 with certainty. In the oscillator the probability of level 1 is about {0} because the pulse drives several transitions.',
-  'Quando l’area dell’impulso raggiunge 2π, il sistema a destra torna al livello 0. Nell’oscillatore circa il {0} della probabilità complessiva si distribuisce fra i livelli superiori al 7, fuori dal grafico.':
+  'Quando l’area dell’impulso raggiunge 2π, il sistema a destra torna al livello 0. Nell’oscillatore la probabilità di occupare uno dei livelli superiori al 7, esclusi dal grafico, è circa il {0}.':
     'At a pulse area of 2π the system on the right returns to level 0. In the oscillator about {0} of the probability lies in levels above 7, outside the chart.',
   // figures/mechanics/packets.mjs
   'Dispersione di due pacchetti gaussiani liberi con uguale velocità media e diverse larghezze iniziali':
     'Spreading of two free Gaussian packets with equal mean velocities and different initial widths',
   'Stretto all’inizio': 'Narrow at first',
   'Largo all’inizio': 'Wide at first',
-  'I centri dei pacchetti si muovono alla stessa velocità. Nelle unità in cui ħ e la massa valgono uno, gli scarti quadratici medi della posizione sono inizialmente {0} e {1}.':
+  'I due pacchetti hanno la stessa velocità media e si distinguono per la dispersione iniziale delle posizioni. Nelle unità in cui ħ e la massa valgono uno, i rispettivi scarti quadratici medi sono {0} e {1}.':
     'The packet centres move at the same speed. In units where ħ and the mass are one, the initial standard deviations of position are {0} and {1}.',
-  'Il pacchetto inizialmente più stretto ha una dispersione maggiore delle velocità. Al tempo 3 la sua larghezza è già circa {0}, mentre quella dell’altro è ancora prossima a {1}.':
+  'Il pacchetto inizialmente più stretto si allarga più rapidamente dell’altro per la maggiore dispersione delle velocità. Al tempo 3 la sua larghezza è circa {0} e quella dell’altro è ancora prossima a {1}.':
     'The initially narrower packet has a greater spread of velocities. At time 3 its width is already about {0}, while the other width is still close to {1}.',
-  'Al tempo 6 la larghezza di entrambi i pacchetti è circa {0}. Poiché anche i centri coincidono, le due densità gaussiane si sovrappongono esattamente.':
+  'Al tempo 6 i due pacchetti hanno la stessa larghezza, circa {0}. Poiché hanno anche lo stesso centro, le densità gaussiane coincidono in ogni punto.':
     'At time 6 both widths are about {0}. Since the centres also coincide, the two Gaussian densities overlap exactly.',
-  'Al tempo 12 il pacchetto inizialmente più stretto ha una larghezza di circa {0}, maggiore di quella dell’altro, pari a circa {1}. I centri continuano a coincidere.':
+  'Al tempo 12 la larghezza del pacchetto inizialmente più stretto è circa {0} e supera quella dell’altro, pari a circa {1}. I centri dei due pacchetti continuano a coincidere.':
     'At time 12 the initially narrower packet has a width of about {0}, greater than the other packet’s width of about {1}. The centres still coincide.',
   'Evoluzione dell’ellisse di un pacchetto gaussiano libero nel piano delle fasi':
     'Evolution of the phase space ellipse of a free Gaussian packet',
   'Quantità di moto': 'Momentum',
   'Gli assi dell’ellisse iniziale sono paralleli agli assi delle coordinate perché posizione e quantità di moto sono incorrelate. L’area dell’ellisse è circa {0} ħ.':
     'The initial ellipse is aligned with the coordinate axes because position and momentum are uncorrelated. Its area is about {0} ħ.',
-  'A una quantità di moto maggiore corrisponde uno spostamento maggiore. L’ellisse si inclina e la dispersione delle posizioni cresce, mentre quella delle quantità di moto rimane costante.':
+  'A parità di tempo trascorso, lo spostamento cresce con la quantità di moto. L’ellisse si inclina e si allarga lungo l’asse delle posizioni, mentre la dispersione delle quantità di moto rimane costante.':
     'Larger momenta give larger displacements. The ellipse tilts and the spread of positions grows while the momentum spread stays constant.',
   'L’ellisse allungata racchiude ancora un’area di circa {0} ħ. La sua inclinazione indica una correlazione positiva fra posizione e quantità di moto.':
     'The elongated ellipse still encloses an area of about {0} ħ. Its tilt indicates a positive correlation between position and momentum.',
-  'Intensità relativa di diffrazione per tre larghezze della fenditura':
+  'Profilo dell’intensità relativa della luce diffratta per tre larghezze della fenditura':
     'Relative diffraction intensity for three slit widths',
   Fenditura: 'Slit',
   'sin θ': 'sin θ',
-  'Per una fenditura larga otto lunghezze d’onda il primo minimo cade a circa {0}° dall’asse. I due minimi simmetrici delimitano il massimo centrale.':
+  'Se la fenditura è larga otto lunghezze d’onda, i primi due minimi si trovano a circa {0}° dall’asse, uno per lato. La loro distanza angolare misura la larghezza del massimo centrale.':
     'For a slit eight wavelengths wide the first minimum lies about {0}° from the axis. The two symmetric minima bound the central peak.',
-  'Riducendo la larghezza della fenditura a quattro lunghezze d’onda, il primo minimo si sposta a circa {0}° dall’asse su ciascun lato del massimo centrale.':
+  'Con una fenditura larga quattro lunghezze d’onda, il massimo centrale si estende su ciascun lato dell’asse fino al primo minimo, a circa {0}°.':
     'With the slit narrowed to four wavelengths, the first minimum moves to about {0}° from the axis on each side of the central peak.',
-  'Quando la fenditura è larga due lunghezze d’onda, il primo minimo si trova a {0}°. Alla maggiore localizzazione trasversale corrisponde una distribuzione più ampia delle direzioni di propagazione.':
+  'Con una fenditura larga due lunghezze d’onda il primo minimo dista {0}° dall’asse. Al restringersi della fenditura aumenta dunque la dispersione delle direzioni di propagazione.':
     'For a slit two wavelengths wide the first minimum lies at {0}°. Tighter transverse localisation corresponds to a broader distribution of propagation directions.',
   // figures/mechanics/phase.mjs
   'Moto in un potenziale a due minimi e tre orbite nel piano delle fasi':
     'Motion in a potential with two minima and three orbits in the phase plane',
   'Energia potenziale': 'Potential energy',
-  'La sfera segue la particella che oscilla intorno al minimo di destra. Nel piano delle fasi le coordinate del cubo ne indicano la posizione e la quantità di moto.':
+  'La sfera rappresenta la particella che oscilla attorno al minimo di destra. Le coordinate del cubo nel piano delle fasi ne indicano in ogni istante la posizione e la quantità di moto.':
     'The sphere follows the particle as it oscillates about the right minimum. The coordinates of the cube in the phase plane give its position and momentum.',
-  'Alla stessa energia, inferiore alla sommità della barriera, la particella può oscillare anche intorno al minimo di sinistra. Le due orbite sono separate dalla regione classicamente inaccessibile.':
+  'Alla stessa energia è possibile anche un’oscillazione attorno al minimo di sinistra. Poiché l’energia è inferiore al massimo del potenziale fra le due buche, le due orbite sono separate da una regione classicamente inaccessibile.':
     'At the same energy, below the top of the barrier, the particle can also oscillate about the left minimum. A classically forbidden region separates the two orbits.',
-  'Quando l’energia supera il valore del potenziale alla sommità della barriera, l’orbita racchiude entrambi i minimi. La particella rallenta in prossimità dell’origine e passa da una buca all’altra.':
+  'Quando l’energia supera il massimo del potenziale fra le due buche, la particella passa dall’una all’altra rallentando presso l’origine. L’orbita racchiude ora entrambi i punti di equilibrio stabile.':
     'Above the barrier a single orbit encloses both minima. The particle slows near the origin as it crosses from one well to the other.',
   'Orbite circolari di due oscillatori armonici di uguale frequenza e diversa ampiezza':
     'Circular orbits of two harmonic oscillators with the same frequency and different amplitudes',
   'I due oscillatori partono da fermi a distanze diverse dalla posizione di equilibrio. Nelle coordinate scelte l’energia di ciascuno è proporzionale al quadrato del raggio della sua orbita.':
     'The oscillators start at rest at different distances from equilibrium. In these coordinates the energy of each is proportional to the squared radius of its orbit.',
-  'In un ottavo di periodo i due vettori ruotano di 45° in senso orario. Le loro proiezioni sull’asse orizzontale danno gli spostamenti dall’equilibrio.':
+  'In un ottavo di periodo i due vettori ruotano di 45° in senso orario e le loro proiezioni sull’asse orizzontale indicano di quanto ciascun oscillatore si discosta dall’equilibrio.':
     'In one eighth of a period both vectors turn 45° clockwise. Their projections onto the horizontal axis give the displacements from equilibrium.',
-  'Dopo un quarto di periodo entrambi gli oscillatori attraversano la posizione di equilibrio. I vettori giacciono sull’asse verticale perché la posizione è nulla e il modulo della quantità di moto è massimo.':
+  'Dopo un quarto di periodo entrambi gli oscillatori attraversano la posizione di equilibrio. I vettori giacciono sull’asse della quantità di moto, che in quell’istante è massima in modulo.':
     'After a quarter period both oscillators pass through equilibrium. The vectors lie on the vertical axis because the displacement is zero and the magnitude of the momentum is greatest.',
-  'I due vettori completano un giro nello stesso tempo. Per l’oscillatore armonico il periodo è indipendente dall’ampiezza, perciò l’intero piano delle fasi ruota rigidamente.':
+  'Il periodo dell’oscillatore armonico è indipendente dall’ampiezza. I due vettori completano quindi un giro nello stesso tempo e, nelle coordinate scelte, l’intero piano delle fasi ruota rigidamente.':
     'Both vectors complete a turn in the same time. The period of a harmonic oscillator is independent of amplitude, so the entire phase plane rotates rigidly.',
-  'Deformazione a parità di area di una regione del piano delle fasi di un pendolo':
+  'Deformazione di una regione del piano delle fasi del pendolo a parità di area':
     'Area-preserving deformation of a region in the phase plane of a pendulum',
   Angolo: 'Angle',
   'Momento coniugato': 'Conjugate momentum',
   'Ogni punto dell’ellisse rappresenta uno stato iniziale del pendolo, individuato dall’angolo e dal momento coniugato. L’area racchiusa dal contorno è {0}.':
     'Each point in the ellipse represents an initial pendulum state specified by the angle and its conjugate momentum. The enclosed area is {0}.',
-  'Le oscillazioni di maggiore ampiezza hanno un periodo più lungo. La regione comincia perciò ad allungarsi, conservando un’area di {0}.':
+  'Il periodo cresce con l’ampiezza delle oscillazioni, per cui l’ellisse comincia ad allungarsi pur conservando un’area pari a {0}.':
     'Larger oscillations have longer periods, so the region begins to stretch while retaining an area of {0}.',
-  'I punti del bordo interno, che descrivono oscillazioni di minore ampiezza, sopravanzano quelli del bordo esterno. L’area racchiusa è ancora {0}.':
+  'Sul bordo interno, dove le oscillazioni hanno ampiezza minore, i punti avanzano più rapidamente che sul bordo esterno. L’area racchiusa dal contorno rimane pari a {0}.':
     'Points on the inner boundary represent smaller oscillations and advance ahead of those on the outer boundary. The enclosed area is still {0}.',
-  'L’ellisse iniziale si è allungata fino a formare una fascia ricurva. La sua area è ancora {0}, come prevede il teorema di Liouville.':
+  'L’ellisse iniziale si è deformata in una fascia ricurva di area ancora pari a {0}, come prevede il teorema di Liouville.':
     'The initial ellipse has stretched into a curved strip. Its area remains {0}, as predicted by Liouville’s theorem.',
   // figures/mechanics/postulates.mjs
   'Proiezione del vettore di stato sui due autospazi di un’osservabile, un piano e la retta a esso perpendicolare':
     'Projection of the state vector onto the two eigenspaces of an observable, a plane and its normal line',
   'Secondo autovalore': 'Second eigenvalue',
   'Primo autovalore': 'First eigenvalue',
-  'Il vettore di stato ha componenti 0,64, −0,48 e 0,60. Al primo autovalore dell’osservabile corrisponde l’intero piano, al secondo la retta verticale.':
+  'Al primo autovalore è associato il piano orizzontale, al secondo la retta verticale. Nella base della figura il vettore di stato ha componenti 0,64, −0,48 e 0,60.':
     'The state vector has components 0.64, −0.48 and 0.60. The whole plane corresponds to the first eigenvalue of the observable and the vertical line to the second.',
-  'Il primo esito ha probabilità {0}, pari alla somma dei quadrati delle prime due componenti. La proiezione di Lüders sul piano, una volta normalizzata, conserva il rapporto fra queste componenti.':
+  'Sommando i quadrati delle prime due componenti si ottiene la probabilità del primo esito, pari a {0}. Nella misura di Lüders la proiezione sul piano e la successiva normalizzazione conservano il rapporto fra le due componenti.':
     'The first outcome has probability {0}, the sum of the squares of the first two components. Normalising the Lüders projection onto the plane preserves the ratio of these components.',
-  'Il quadrato della terza componente dà la probabilità del secondo esito, pari a {0}. In questo caso il vettore di stato dopo la misura è il versore verticale.':
+  'Al secondo esito corrisponde la probabilità {0}, pari al quadrato della terza componente. La proiezione sulla retta verticale, una volta normalizzata, dà il versore di quella retta.':
     'The square of the third component gives the probability of the second outcome, {0}. In this case the state vector after the measurement is the vertical unit vector.',
-  'Una misura più fine distingue anche due direzioni ortogonali nel piano. Se si ottiene la direzione indicata, resta una sola delle due componenti che la misura precedente conservava insieme.':
+  'Una misura più fine distingue anche due direzioni ortogonali nel piano. La proiezione sull’asse indicato elimina la componente lungo l’altro asse, che la misura di Lüders conservava.':
     'A finer measurement also distinguishes two orthogonal directions in the plane. The outcome shown retains only one of the two components preserved together by the coarser measurement.',
   'Probabilità di tre esiti al ruotare di una base ortonormale rispetto a un vettore di stato fisso':
     'Probabilities of three outcomes as an orthonormal basis rotates relative to a fixed state vector',
-  'Le barre indicano i quadrati delle proiezioni del vettore di stato sui tre assi. Le probabilità dei tre esiti, arrotondate ai centesimi, sono {0}, {1} e {2}.':
+  'Le barre indicano i quadrati delle lunghezze delle proiezioni del vettore di stato sui tre assi. Le probabilità così ottenute valgono, ai centesimi, {0}, {1} e {2}.':
     'The bars show the squared projections of the state vector onto the three axes. The outcome probabilities rounded to two decimal places are {0}, {1} and {2}.',
-  'Dopo la rotazione della base si leggono {0}, {1} e {2}. Il primo asse è quasi perpendicolare al vettore di stato e la probabilità corrispondente, circa 0,0025, si arrotonda a zero.':
+  'Dopo la rotazione le barre indicano {0}, {1} e {2}. Poiché il primo asse è quasi perpendicolare al vettore di stato, la probabilità del primo esito è circa 0,0025 e si arrotonda a zero.':
     'After the basis rotates the readings are {0}, {1} and {2}. The first axis is nearly perpendicular to the state vector and the corresponding probability, about 0.0025, rounds to zero.',
-  'Nella terza base le probabilità sono {0}, {1} e {2}. Se si tiene fisso un asse e si ruotano gli altri due, la proiezione sul primo rimane invariata.':
+  'Nella terza base si ottengono le probabilità {0}, {1} e {2}. Se due assi ruotano attorno al terzo, la proiezione su quest’ultimo resta invariata e con essa la probabilità corrispondente.':
     'In the third basis the probabilities are {0}, {1} and {2}. Holding one axis fixed while rotating the other two leaves the projection onto the fixed axis unchanged.',
   'La quarta terna dà {0}, {1} e {2}. Per il teorema di Gleason, se la probabilità di ciascun asse è indipendente dalla terna e la somma vale uno per ogni terna, le probabilità seguono la regola di Born.':
     'The fourth frame gives {0}, {1} and {2}. By Gleason’s theorem, probabilities that are independent of the frame containing each axis and sum to one in every frame obey the Born rule.',
-  'Effetto Zenone su un sistema a due livelli. Probabilità di ottenere solo zeri con una, due, quattro e sedici misure':
+  'Effetto Zenone in un sistema a due livelli e probabilità di ottenere solo zeri con una, due, quattro e sedici misure':
     'Quantum Zeno effect in a two-level system. Probability of obtaining only zeros with one, two, four and sixteen measurements',
   'Tempo in unità di T': 'Time in units of T',
-  'In assenza di misure intermedie l’impulso trasferisce il sistema da |0⟩ a |1⟩ nel tempo T. La probabilità di leggere zero all’istante T è quindi nulla.':
+  'In assenza di misure intermedie l’impulso trasferisce il sistema da |0⟩ a |1⟩ nel tempo T, per cui la probabilità di leggere zero all’istante T è nulla.':
     'With no intermediate measurements the pulse takes the system from |0⟩ to |1⟩ in time T. The probability of reading zero at T is therefore zero.',
-  'A metà dell’impulso si legge zero con probabilità 1/2. Poiché in tal caso la probabilità di leggere zero alla fine è ancora 1/2, la sequenza 00 ha probabilità 1/4, ossia il {0}.':
+  'A metà dell’impulso si ottiene zero con probabilità 1/2. Se si è ottenuto zero, la probabilità di leggerlo di nuovo alla fine è 1/2, per cui la sequenza 00 ha probabilità 1/4, ossia il {0}.':
     'Halfway through the pulse the probability of zero is 1/2. Given this outcome, the probability of another zero at the end is 1/2, so the probability of the sequence 00 is {0}.',
-  'Con quattro misure equidistanti la probabilità di ottenere quattro zeri sale a circa il {0}. Dopo ogni esito zero la probabilità di transizione cresce inizialmente con il quadrato del tempo trascorso.':
+  'Con quattro misure a intervalli uguali la probabilità di ottenere sempre zero sale a circa il {0}. Dopo ciascuno zero il sistema riparte da |0⟩ e la probabilità di transizione cresce inizialmente come il quadrato del tempo.':
     'With four equally spaced measurements the probability of four zeros rises to {0}. After each zero the transition probability initially grows as the square of the elapsed time.',
-  'Con sedici misure la probabilità di ottenere sempre zero è circa l’{0}. Se si considera soltanto l’ultima misura, si includono anche i ritorni a |0⟩ e la probabilità sale a circa l’86,7%.':
+  'Con sedici misure la probabilità di ottenere sempre zero è circa l’{0}. Quella di leggere zero all’ultima misura è maggiore, circa l’86,7%, perché comprende anche i ritorni a |0⟩ dopo un esito 1.':
     'With sixteen measurements the probability of obtaining only zeros is about {0}. Counting all sequences ending in zero also includes returns to |0⟩ and raises the probability to about 86.7%.',
   // figures/mechanics/rays.mjs
   'Confronto fra i tempi di percorrenza di tre raggi luminosi dall’aria all’acqua':
     'Travel times for three light paths from air into water',
   'Sorgente, nell’aria': 'Source, in the air',
   'Osservatore, nell’acqua': 'Observer, in the water',
-  'Nel primo caso la luce entra in acqua a 0,20 m dalla verticale della sorgente. Poiché gran parte del tragitto si svolge in acqua, il tempo di percorrenza è di {0} nanosecondi.':
+  'Se la luce entra in acqua a 0,20 m dalla verticale della sorgente, gran parte del tragitto si svolge in acqua e il tempo di percorrenza è di {0} nanosecondi.':
     'The first path crosses the surface 0.20 m from the vertical through the source. Much of the path lies in water and the travel time is {0} nanoseconds.',
-  'Il segmento che unisce direttamente la sorgente all’osservatore attraversa la superficie a 0,75 m dalla verticale. La distanza è minima e il tempo di percorrenza scende a {0} nanosecondi.':
+  'Il percorso più breve è il segmento che unisce la sorgente all’osservatore e attraversa la superficie a 0,75 m dalla verticale della sorgente. Il tempo di percorrenza scende a {0} nanosecondi.':
     'The straight segment joining source and observer crosses the surface 0.75 m from the vertical. It has the shortest length and takes {0} nanoseconds.',
-  'Il tempo minimo di {0} nanosecondi si ottiene attraversando la superficie a {1} m dalla verticale della sorgente. Il tratto in acqua si accorcia a vantaggio di quello in aria, dove la luce è più veloce.':
+  'Il tempo di percorrenza è minimo, {0} nanosecondi, quando il raggio entra in acqua a {1} m dalla verticale della sorgente. Il tempo risparmiato in acqua supera quello richiesto dal tratto aggiuntivo in aria.':
     'The minimum travel time of {0} nanoseconds occurs for a crossing {1} m from the vertical through the source. More of the path lies in air, where light travels faster.',
   'Inclinazione e distanza dei fronti d’onda al passaggio dall’aria all’acqua':
     'Angle and spacing of wavefronts as a wave passes from air into water',
@@ -1411,99 +1416,99 @@ export default {
   'Fronti nell’acqua': 'Fronts in the water',
   'Nell’aria i fronti d’onda formano un angolo di 45° con la superficie dell’acqua. La direzione di propagazione è perpendicolare ai fronti.':
     'In air the wavefronts make an angle of 45° with the water surface. The propagation direction is perpendicular to the fronts.',
-  'In acqua la velocità si riduce a tre quarti di quella in aria. Perché i fronti si raccordino sulla superficie, la loro distanza si riduce nella stessa proporzione e l’inclinazione scende a circa {0}°.':
+  'In acqua la velocità di propagazione e la distanza fra i fronti si riducono a tre quarti dei valori in aria. Per raccordarsi lungo la superficie, i fronti in acqua formano con essa un angolo di circa {0}°.':
     'In water the speed falls to three quarters of its value in air. The wavefront spacing decreases in the same proportion and the angle falls to about {0}° so the fronts meet at the surface.',
-  'Tracciando le perpendicolari ai fronti si ottengono i raggi incidente e rifratto. In acqua il raggio si avvicina alla normale alla superficie, secondo la legge di Snell.':
+  'Le perpendicolari ai fronti individuano il raggio incidente e quello rifratto. Il raggio rifratto forma con la normale alla superficie un angolo minore di quello d’incidenza, in accordo con la legge di Snell.':
     'The normals to the wavefronts give the incident and refracted rays. The ray in water bends towards the surface normal in accordance with Snell’s law.',
   'Somma vettoriale delle ampiezze associate a 121 percorsi fra la sorgente e l’osservatore':
     'Vector sum of the amplitudes for 121 paths from the source to the observer',
   'Percorsi lontani': 'Distant paths',
   'Percorsi vicini al minimo': 'Paths close to the minimum',
-  'Lontano dal percorso di tempo minimo, la fase varia rapidamente fra un percorso e il successivo. Disponendo i vettori uno di seguito all’altro si ottiene una spirale, con una risultante piccola.':
+  'Lontano dal minimo del tempo di percorrenza, la fase varia rapidamente fra percorsi consecutivi. I vettori disposti in successione formano una spirale e la loro somma ha modulo piccolo.':
     'Far from the path of least time the phase varies rapidly from one path to the next. The vectors placed head to tail form a spiral with a small resultant.',
-  'Per i {0} percorsi evidenziati in ambra lo scarto di fase rispetto al percorso di tempo minimo è inferiore a mezzo giro. Il modulo della somma di questi vettori unitari è circa {1}.':
+  'Per i {0} percorsi evidenziati in ambra la fase differisce da quella del percorso di tempo minimo per meno di mezzo giro. La somma dei corrispondenti vettori unitari ha modulo circa {1}.':
     'For the {0} paths in amber the phase differs by less than half a turn from that of the fastest path. The sum of their unit vectors has magnitude about {1}.',
-  'I contributi rimanenti formano una seconda spirale. Sommando tutti i {0} vettori si ottiene una risultante di modulo circa {1}, inferiore a quello del solo tratto in ambra.':
+  'Con i contributi rimanenti si forma una seconda spirale. La somma dei {0} vettori ha modulo circa {1}, inferiore a quello della somma parziale rappresentata in ambra.':
     'The remaining contributions form a second spiral. The sum of all {0} vectors has magnitude about {1}, less than the magnitude of the amber contribution alone.',
   'Tempi minimi di arrivo su una griglia con due velocità di propagazione':
     'Minimum arrival times on a grid with two propagation speeds',
   Partenza: 'Start',
   Arrivo: 'Arrival',
-  'Le colonne colorate indicano le caselle raggiunte entro {0} unità di tempo. La loro altezza cresce con il tempo necessario per raggiungerle dalla partenza.':
+  'Su ciascuna casella raggiunta entro {0} unità di tempo si innalza una colonna la cui altezza indica il tempo minimo per arrivarvi dalla partenza.':
     'Coloured columns mark cells reached within {0} time units. Their heights increase with travel time from the starting cell.',
-  'A destra la velocità si riduce a un terzo. A parità di distanza fra le caselle, il tempo necessario per passare dall’una all’altra triplica.':
+  'Nella regione di destra la velocità è un terzo di quella nella regione di sinistra. Per percorrere la stessa distanza fra due caselle occorre quindi il triplo del tempo.':
     'On the right the speed falls to one third. Covering the same distance between cells takes three times as long.',
-  'L’ultima casella viene raggiunta dopo circa {0} unità di tempo. A ciascuna colonna corrisponde il più breve dei tempi di percorrenza fino alla casella di base.':
+  'Dopo circa {0} unità di tempo si raggiunge l’ultima casella. Le altezze delle colonne permettono ora di confrontare i tempi minimi di arrivo su tutta la griglia.':
     'The front reaches the last cell after about {0} time units. Each column records the shortest travel time to the cell at its base.',
-  'A partire dall’arrivo si ripercorrono in ordine inverso i passi del tragitto più rapido. Nel tratto a velocità minore la direzione è più vicina alla normale al confine fra le due regioni.':
+  'Seguendo a ritroso il tragitto più rapido a partire dall’arrivo, si osserva che nel tratto a velocità minore la direzione del moto è più vicina alla normale al confine fra le due regioni.':
     'Tracing the quickest path backwards from the destination recovers its successive steps. In the slower region the path runs closer to the normal to the boundary.',
   // figures/mechanics/schroedinger.mjs
   'Parte reale e parte immaginaria della funzione d’onda lungo l’asse della posizione e corrispondente densità di probabilità':
     'Real and imaginary parts of the wave function along the position axis and the corresponding probability density',
   'Funzione d’onda': 'Wave function',
-  'Per un’onda piana la fase varia linearmente con la posizione. La curva descrive un’elica di raggio costante, il cui quadrato dà la densità di probabilità.':
+  'Per un’onda piana la fase varia linearmente con la posizione e il modulo rimane costante. L’elica ha quindi raggio costante e il quadrato del raggio dà la densità di probabilità.':
     'For a plane wave the phase varies linearly with position. The curve forms a helix of constant radius, whose square gives the probability density.',
-  'Invertendo la quantità di moto si inverte il senso di avvolgimento dell’elica. La densità di probabilità rimane invariata perché dipende soltanto dal modulo della funzione d’onda.':
+  'Se la quantità di moto cambia segno, l’elica si avvolge in senso opposto conservando lo stesso raggio. Rimane quindi invariata anche la densità di probabilità.':
     'Reversing the momentum reverses the winding of the helix. The probability density is unchanged because it depends only on the magnitude of the wave function.',
-  'Nel pacchetto gaussiano il raggio dell’elica diminuisce allontanandosi dal centro. La curva in ambra mostra come varia il quadrato di questo raggio con la posizione.':
+  'Nel pacchetto gaussiano il raggio dell’elica si riduce con la distanza dal centro. Il suo quadrato, tracciato in ambra in funzione della posizione, dà il profilo della densità di probabilità.':
     'In the Gaussian packet the radius of the helix decreases away from the centre. The amber curve shows how the squared radius varies with position.',
   'Densità e corrente di probabilità per la sovrapposizione dei due livelli più bassi di una buca a pareti impenetrabili':
     'Probability density and current for a superposition of the two lowest levels in an infinite well',
   'Posizione fra le pareti': 'Position between the walls',
   'All’istante iniziale la densità è maggiore nella metà sinistra della buca. La corrente di probabilità si annulla in ogni punto perché la funzione d’onda è reale.':
     'Initially the density is greater in the left half of the well. The probability current vanishes everywhere because the wave function is real.',
-  'Dopo un quarto di periodo la corrente verso destra raggiunge il massimo al centro della buca. Alle pareti la corrente rimane nulla per tutta la durata del moto.':
+  'Dopo un quarto di periodo la corrente di probabilità è diretta verso destra e raggiunge il massimo al centro della buca. Sulle pareti impenetrabili resta nulla durante tutto il moto.':
     'After a quarter period the rightward current peaks at the centre of the well. At the walls the current remains zero throughout the motion.',
-  'Dopo mezzo periodo la densità è l’immagine speculare del profilo iniziale, con il massimo nella metà destra. In questo istante la corrente si annulla di nuovo in tutta la buca.':
+  'Dopo mezzo periodo la corrente si annulla di nuovo in tutta la buca. Il profilo della densità è il riflesso di quello iniziale rispetto al centro, con il massimo nella metà destra.':
     'After half a period the density mirrors the initial profile, with its peak in the right half. The current again vanishes throughout the well.',
-  'A tre quarti del periodo la densità ha lo stesso profilo che aveva dopo un quarto di periodo, mentre la corrente ha verso opposto e la probabilità nella metà sinistra cresce.':
+  'A tre quarti del periodo la densità ha di nuovo il profilo osservato dopo un quarto di periodo. La corrente è ora diretta verso sinistra e cresce la probabilità di trovare la particella in quella metà della buca.':
     'At three quarters of a period the density has the same profile as at one quarter, but the current is reversed and the probability in the left half is increasing.',
   'Centro e larghezza di un pacchetto gaussiano soggetto a una forza uniforme, a confronto con la traiettoria classica':
     'Centre and width of a Gaussian packet under a uniform force compared with the classical trajectory',
   'Particella classica': 'Classical particle',
   Forza: 'Force',
-  'La velocità iniziale del centro è diretta verso sinistra e la forza verso destra. Nelle unità in cui ħ e la massa valgono uno, la larghezza iniziale del pacchetto è {0}.':
+  'Il centro del pacchetto si muove inizialmente verso sinistra, in verso opposto alla forza applicata. Nelle unità in cui ħ e la massa valgono uno, la larghezza iniziale è {0}.':
     'The centre initially moves left while the force acts to the right. In units where ħ and the mass are one, the initial packet width is {0}.',
-  'Nel punto di inversione la velocità del centro si annulla insieme a quella della particella classica. Il pacchetto continua intanto ad allargarsi.':
+  'Nel punto di inversione si annullano insieme la velocità della particella classica e quella del centro del pacchetto. La larghezza del pacchetto continua a crescere.':
     'At the turning point the centre and the classical particle both have zero velocity. The packet continues to spread.',
-  'Dopo l’inversione del moto il centro accelera verso destra insieme alla particella classica. La larghezza del pacchetto è ora circa {0}.':
+  'Dopo l’inversione del moto il centro del pacchetto e la particella classica procedono verso destra con la stessa accelerazione. La larghezza del pacchetto è salita a circa {0}.':
     'After reversing direction the centre accelerates to the right along with the classical particle. The packet width is now about {0}.',
-  'La forza uniforme modifica il moto del centro senza alterare la dispersione del pacchetto. La larghezza di circa {0} coincide con quella che si avrebbe nel moto libero allo stesso istante.':
+  'La forza uniforme modifica la traiettoria del centro e lascia invariata la legge di dispersione del pacchetto. La larghezza, circa {0}, è quella che si avrebbe allo stesso istante nel moto libero.':
     'The uniform force changes the motion of the centre without affecting the spreading. The width of about {0} equals that of a freely moving packet at the same time.',
   // figures/mechanics/spin.mjs
   'Precessione del vettore dei valori medi dello spin intorno a un campo magnetico verticale':
     'Precession of the spin expectation vector about a vertical magnetic field',
   Campo: 'Field',
-  'Il vettore dei valori medi dello spin forma un angolo di 60° con il campo. La probabilità di ottenere +ħ/2, pari al 75% lungo il campo, sale a circa il {0} lungo x.':
+  'Il vettore dei valori medi dello spin forma un angolo di 60° con il campo. La probabilità di ottenere +ħ/2 è del 75% per una misura lungo il campo e di circa il {0} per una misura lungo x.':
     'The spin expectation vector makes an angle of 60° with the field. The probability of measuring +ħ/2 is 75% along the field and about {0} along x.',
-  'Dopo un quarto di giro il vettore è perpendicolare all’asse x. La probabilità di ottenere +ħ/2 lungo x scende al {0}, mentre lungo il campo rimane del 75%.':
+  'Dopo un quarto di giro il vettore è perpendicolare all’asse x e la probabilità di ottenere +ħ/2 lungo x scende al {0}. Lungo il campo resta del 75% perché l’angolo con il campo è invariato.':
     'After a quarter turn the vector is perpendicular to the x axis. The probability of +ħ/2 along x falls to {0}, while along the field it remains 75%.',
-  'Dopo mezzo giro la componente lungo x ha cambiato segno. Per una misura lungo questo asse la probabilità di ottenere +ħ/2 è ora circa il {0}.':
+  'Dopo mezzo giro la componente lungo x ha segno opposto a quello iniziale e la probabilità di ottenere +ħ/2 lungo questo asse è scesa a circa il {0}.':
     'After half a turn the x component has changed sign. The probability of measuring +ħ/2 along this axis is now about {0}.',
-  'Dopo un giro il vettore dei valori medi torna nella posizione iniziale. Il cambio di segno dello spinore si può rilevare per interferenza con un fascio di riferimento.':
+  'Dopo un giro completo il vettore dei valori medi torna nella posizione iniziale. Il cambio di segno dello spinore si manifesta nell’interferenza con un fascio di riferimento.':
     'After one turn the spin expectation vector returns to its starting point. Interference with a reference beam can reveal the sign change of the spinor.',
   'Intensità all’uscita di un interferometro per neutroni al variare dell’angolo di rotazione dello spin in un ramo':
     'Neutron interferometer output intensity as a function of spin rotation in one arm',
   'Angolo di precessione': 'Angle of precession',
   'In assenza di campo i due fasci si ricombinano in fase e l’intensità all’uscita considerata è massima.':
     'With no field the two beams recombine in phase and the intensity at the observed output is maximal.',
-  'Dopo una rotazione di 180° in un ramo, il termine d’interferenza, proporzionale al coseno della metà dell’angolo, si annulla. L’intensità si riduce alla metà del massimo.':
+  'Il termine d’interferenza è proporzionale al coseno di metà dell’angolo di rotazione. Per una rotazione di 180° in un ramo il termine si annulla e l’intensità si riduce alla metà del massimo.':
     'After a 180° rotation in one arm the interference term, proportional to the cosine of half the angle, vanishes. The intensity falls to half its maximum.',
-  'A 360° la direzione dello spin è di nuovo quella iniziale, ma lo spinore ha cambiato segno rispetto al ramo di riferimento. L’interferenza distruttiva annulla l’intensità a questa uscita.':
+  'A 360° lo spin ha di nuovo la direzione iniziale. Il cambio di segno dello spinore rispetto al ramo di riferimento produce un’interferenza distruttiva che annulla l’intensità a questa uscita.':
     'At 360° the spin direction has returned to its original orientation, but the spinor has changed sign relative to the reference arm. Destructive interference gives zero intensity at this output.',
-  'A 720° anche lo spinore ha ripreso il valore iniziale. I due contributi sono di nuovo in fase e l’intensità torna al massimo.':
+  'Dopo una rotazione di 720° anche lo spinore riacquista il valore iniziale e i due fasci si ricombinano in fase, riportando l’intensità al massimo.':
     'At 720° the spinor itself has returned to its original value. The two contributions are back in phase and the intensity returns to its maximum.',
-  'Traiettorie del vettore di Bloch durante un impulso in risonanza e per due scarti dalla risonanza':
+  'Traiettorie del vettore di Bloch in risonanza e per due valori dello scarto dalla pulsazione di Larmor':
     'Bloch vector paths during a resonant pulse and for two detunings',
-  'Il polo nord della sfera rappresenta il livello di energia inferiore. In presenza del solo campo statico, uno spin preparato in questo stato vi rimane.':
+  'Uno spin preparato nel livello di energia inferiore, rappresentato dal polo nord della sfera, rimane in questo stato finché agisce il solo campo statico.':
     'The north pole of the sphere represents the lower energy level. With only the static field present, a spin prepared in this state stays there.',
   'In risonanza il campo trasversale ruota alla pulsazione di Larmor. Dopo un tempo π/(2Ω), dove Ω è la pulsazione di Rabi, il vettore raggiunge l’equatore della sfera.':
     'At resonance the transverse field rotates at the Larmor angular frequency. After a time π/(2Ω), where Ω is the Rabi angular frequency, the vector reaches the equator.',
-  'Se l’impulso risonante dura π/Ω, il vettore arriva al polo sud. La probabilità di trovare il sistema nel livello superiore è allora pari a uno.':
+  'Se l’impulso risonante dura π/Ω, il vettore raggiunge il polo sud e una misura dell’energia dà con certezza il valore del livello superiore.':
     'A resonant pulse of duration π/Ω brings the vector to the south pole. The probability of finding the system in the upper level is then one.',
-  'Per uno scarto dalla risonanza pari a Ω, il vettore raggiunge al più l’equatore. La probabilità di transizione ha quindi un massimo del 50%.':
+  'Quando la pulsazione del campo si discosta di Ω da quella di risonanza, il vettore raggiunge al più l’equatore e la probabilità di transizione non supera il 50%.':
     'At a detuning of Ω the vector reaches only as far as the equator. The maximum transition probability is therefore 50%.',
-  'Con uno scarto di 3Ω il vettore rimane vicino al polo nord. Anche scegliendo la durata più favorevole dell’impulso, la probabilità di transizione non supera il {0}.':
+  'Per uno scarto di 3Ω il vettore resta vicino al polo nord e la probabilità di transizione non supera il {0}, qualunque sia la durata dell’impulso.':
     'At a detuning of 3Ω the vector stays near the north pole. Even with the optimal pulse duration the transition probability cannot exceed {0}.',
   // figures/mechanics/waves.mjs
   'Riflessione di un impulso gaussiano all’estremo fisso di una corda':
@@ -1512,25 +1517,25 @@ export default {
     'The pulse travels to the left, where a fixed support holds the end of the string at equilibrium.',
   'Finché è lontano dal vincolo, l’impulso conserva il profilo iniziale perché tutte le sue componenti si propagano alla stessa velocità.':
     'Far from the support the pulse retains its initial shape because all its components travel at the same speed.',
-  'Quando il centro dell’impulso raggiunge il vincolo, i profili dell’onda incidente e di quella riflessa sono opposti. In quell’istante lo spostamento si annulla lungo tutta la corda.':
+  'Nell’istante in cui il centro dell’impulso raggiunge il vincolo, i profili dell’onda incidente e di quella riflessa sono opposti e lo spostamento si annulla lungo tutta la corda.':
     'When the pulse centre reaches the support, the incident and reflected profiles are opposite. At that instant the displacement vanishes along the entire string.',
-  'L’impulso riflesso si propaga verso destra con la stessa larghezza e la stessa ampiezza dell’impulso incidente, ma lo spostamento ha segno opposto.':
+  'L’impulso riflesso si propaga verso destra conservando la larghezza e l’ampiezza dell’impulso incidente. La riflessione all’estremo fisso inverte il segno dello spostamento.':
     'The reflected pulse travels to the right with the same width and amplitude as the incident pulse and the opposite sign of displacement.',
   'Quattro profili di una corda pizzicata a un terzo della lunghezza':
     'Four profiles of a string plucked one third of the way along its length',
-  'Si solleva la corda a un terzo della distanza fra i due estremi fissi e la si lascia libera con velocità iniziale nulla. Il tratteggio indica il profilo iniziale.':
+  'Il tratteggio indica il profilo iniziale della corda, sollevata a un terzo della distanza fra i due estremi fissi e lasciata libera con velocità nulla.':
     'The string is lifted one third of the way between its fixed ends and released from rest. The dashed line marks its initial shape.',
-  'Dal vertice iniziale si allontanano due spigoli con velocità v. Il tratto di corda compreso fra gli spigoli si sposta mantenendosi rettilineo.':
+  'Dal vertice del profilo iniziale si propagano in versi opposti due spigoli con velocità di modulo v. Il tratto di corda fra i due spigoli rimane rettilineo durante il moto.':
     'Two corners move away from the original peak at speed v. The section between them moves while remaining straight.',
   'Dopo un quarto di periodo della fondamentale, lo spigolo diretto a sinistra ha già raggiunto il vincolo e si è riflesso, mentre l’altro si avvicina all’estremo destro.':
     'After a quarter of the fundamental period the left-moving corner has already reflected at the support while the other approaches the right end.',
-  'Dopo mezzo periodo il vertice si trova a due terzi della lunghezza, sotto la posizione di equilibrio. Nella seconda metà del periodo i profili si susseguono in ordine inverso.':
+  'Dopo mezzo periodo il vertice si trova sotto la posizione di equilibrio, a due terzi della lunghezza della corda a partire dall’estremo sinistro. Nella seconda metà del periodo si ritrovano gli stessi profili in ordine inverso.':
     'After half a period the peak lies two thirds of the way along the string, below equilibrium. The profiles recur in reverse order during the second half of the period.',
   'Velocità di una cresta e dell’inviluppo di un gruppo di onde in acqua profonda':
     'Speeds of a crest and of the wave envelope in deep water',
-  'L’inviluppo è centrato nell’origine. La sfera individua una cresta dell’onda centrale a due lunghezze d’onda di distanza, a sinistra del centro del pacchetto.':
+  'All’istante iniziale il centro dell’inviluppo coincide con l’origine. La sfera indica una cresta dell’onda centrale che si trova due lunghezze d’onda a sinistra dell’origine.':
     'The envelope is centred at the origin. The sphere marks a crest of the central wave two wavelengths to the left of the packet centre.',
-  'In acqua profonda la velocità di fase delle onde di gravità è doppia della velocità di gruppo. La cresta segnata ha quindi quasi raggiunto il centro dell’inviluppo.':
+  'La cresta indicata dalla sfera ha quasi raggiunto il centro dell’inviluppo perché in acqua profonda la velocità di fase delle onde di gravità è doppia della velocità di gruppo.':
     'For deep-water gravity waves the phase velocity is twice the group velocity. The marked crest has therefore almost caught up with the centre of the envelope.',
   'Superato il centro del pacchetto, la cresta si sposta verso la parte anteriore dell’inviluppo, dove l’ampiezza diminuisce.':
     'After passing the packet centre the crest moves towards the leading edge of the envelope, where the amplitude decreases.',
@@ -1538,23 +1543,23 @@ export default {
   'Energia e funzione d’onda dello stato fondamentale di un elettrone in una buca di profondità variabile':
     'Ground-state energy and wave function of an electron in a well of varying depth',
   Autofunzione: 'Eigenfunction',
-  'Per una buca profonda 2 eV, la linea tratteggiata indica l’energia fondamentale di circa {0} eV rispetto al fondo. La funzione d’onda si estende oltre entrambe le pareti.':
+  'Per una buca profonda 2 eV la linea tratteggiata indica l’energia dello stato fondamentale, circa {0} eV rispetto al fondo. Ai due lati della buca si distinguono le code della funzione d’onda.':
     'For a well 2 eV deep the dashed line marks the ground-state energy of about {0} eV above the bottom. The wave function extends beyond both walls.',
   'Quando la profondità scende a 1 eV le code esterne dell’autofunzione si allungano e l’energia fondamentale si riduce a circa {0} eV.':
     'As the depth decreases to 1 eV the outer tails of the eigenfunction lengthen and the ground-state energy falls to about {0} eV.',
-  'Anche a una profondità di 0,25 eV rimane uno stato legato, di energia circa {0} eV. La probabilità di trovare l’elettrone oltre le pareti supera un quinto.':
+  'Alla profondità di 0,25 eV la buca ammette ancora uno stato legato, di energia circa {0} eV rispetto al fondo. La probabilità di trovare l’elettrone fuori dalla buca supera il 20%.':
     'At a depth of 0.25 eV a bound state remains, with energy about {0} eV. The probability of finding the electron outside the well exceeds one fifth.',
   'Autofunzioni pari e dispari in una doppia buca e trasferimento di probabilità fra le due metà':
     'Even and odd eigenfunctions in a double well and transfer of probability between the two halves',
   'Stato pari': 'Even state',
   'Stato dispari': 'Odd state',
-  'Nello stato fondamentale l’autofunzione è pari e conserva lo stesso segno nelle due buche e nella barriera. L’energia è circa {0} eV.':
+  'Nello stato fondamentale, di energia circa {0} eV, l’autofunzione è pari e mantiene lo stesso segno nelle due buche e nella barriera che le separa.':
     'The ground-state eigenfunction is even and has the same sign in both wells and in the barrier. Its energy is about {0} eV.',
-  'L’autofunzione dispari cambia segno al centro della barriera. L’energia di questo stato è circa {0} eV e supera quella dello stato pari di circa {1} meV.':
+  'L’autofunzione dispari cambia segno al centro della barriera. L’energia del primo stato eccitato, circa {0} eV, supera di circa {1} meV quella dello stato fondamentale.':
     'The odd eigenfunction changes sign at the centre of the barrier. Its energy is about {0} eV, roughly {1} meV above that of the even state.',
-  'Nella sovrapposizione iniziale le due autofunzioni interferiscono costruttivamente a sinistra e quasi si annullano a destra. Nella metà destra resta una probabilità di circa lo 0,38%.':
+  'Nella sovrapposizione iniziale l’interferenza è costruttiva a sinistra. A destra le due autofunzioni quasi si cancellano e la probabilità di trovare l’elettrone è circa lo 0,38%.':
     'In the initial superposition the two eigenfunctions reinforce each other on the left and nearly cancel on the right. The right half retains a probability of about 0.38%.',
-  'Poiché le energie sono diverse, la fase relativa varia nel tempo. Quando è cambiata di π, la probabilità di trovare l’elettrone nella metà destra è salita a circa il 99,62%.':
+  'La differenza fra le energie dei due stati fa variare la fase relativa. Dopo una variazione di π l’interferenza è costruttiva a destra e la probabilità in questa metà sale a circa il 99,62%.':
     'The energy difference makes the relative phase vary in time. When it has changed by π, the probability of finding the electron in the right half has risen to about 99.62%.',
   // figures/periods/comb.mjs
   'Le ampiezze del registro degli esponenti durante la ricerca del periodo di 2ˣ modulo 15':
@@ -1596,68 +1601,68 @@ export default {
     'Phases of the eight Fourier amplitudes for four computational basis states',
   'Fase dell’ampiezza': 'Phase of the amplitude',
   'Indice y': 'Index y',
-  'Per l’ingresso x = 0 le otto ampiezze hanno fase nulla e modulo 1/√8. Le frecce sono quindi parallele e concordi.':
+  'Per x = 0 le otto frecce sono parallele, concordi e di uguale lunghezza perché tutte le ampiezze hanno fase nulla e modulo 1/√8.':
     'For input x = 0 all eight amplitudes have zero phase and magnitude 1/√8. The arrows therefore point in the same direction.',
-  'Per x = 1 la fase aumenta di {0}° ogni volta che l’indice y cresce di uno. Includendo il passaggio dall’ultima freccia alla prima si completa un giro.':
+  'Per x = 1 a ogni incremento unitario dell’indice y la fase aumenta di {0}°. Con il passaggio dall’ultima freccia alla prima si completa un giro.':
     'For x = 1 the phase increases by {0}° whenever y increases by one. Including the step from the last arrow back to the first completes a full turn.',
   'Per x = {0} lo sfasamento fra frecce consecutive è di {1}°. Negli otto passaggi, compreso il ritorno alla prima freccia, la fase compie {2} giri completi.':
     'For x = {0} the phase difference between consecutive arrows is {1}°. Over eight steps, including the return to the first arrow, the phase completes {2} turns.',
   // figures/phenomena/bloch.mjs
-  'Evoluzione del vettore di Bloch di un qubit sotto la successione di porte H, S, S e H':
+  'Traiettoria del vettore di Bloch per la successione di porte H, S, S e H':
     'Evolution of a qubit’s Bloch vector under the gate sequence H, S, S and H',
-  'Il polo nord della sfera di Bloch rappresenta lo stato |0⟩. Una misura nella base di calcolo dà zero con certezza.':
+  'Al polo nord della sfera di Bloch si trova lo stato |0⟩, per il quale una misura nella base di calcolo dà zero con certezza.':
     'The north pole of the Bloch sphere represents |0⟩. A measurement in the computational basis gives zero with certainty.',
   'La porta H fa ruotare il vettore di 180° intorno alla bisettrice fra gli assi x e z. Lo stato |+⟩ così ottenuto si trova sull’equatore e la probabilità di leggere zero è del {0}.':
     'H rotates the vector by 180° about the bisector of the x and z axes. The resulting state |+⟩ lies on the equator and the probability of reading zero is {0}.',
-  'La porta S aumenta di 90° la fase relativa fra le ampiezze. Il vettore ruota lungo l’equatore, perciò la probabilità di leggere zero rimane del {0}.':
+  'La porta S aumenta di 90° la fase relativa fra le ampiezze e fa ruotare il vettore lungo l’equatore. La probabilità di leggere zero rimane quindi del {0}.':
     'S increases the relative phase between the amplitudes by 90°. The vector moves along the equator, so the probability of reading zero remains {0}.',
-  'Dopo la seconda applicazione di S, la fase relativa vale 180°. Lo stato |−⟩ è ortogonale a |+⟩, benché i due stati diano le stesse probabilità nella base di calcolo.':
+  'La seconda applicazione di S porta la fase relativa a 180° e trasforma |+⟩ nello stato ortogonale |−⟩. Nella base di calcolo i due stati danno le stesse probabilità per entrambi gli esiti.':
     'A second S gate brings the relative phase to 180°. The state |−⟩ is orthogonal to |+⟩ even though both states give the same computational basis probabilities.',
-  'L’ultima porta H trasforma |−⟩ in |1⟩. Il vettore raggiunge il polo sud e una misura nella base di calcolo dà uno con certezza.':
+  'L’ultima porta H trasforma |−⟩ in |1⟩ e porta il vettore al polo sud, dove la misura nella base di calcolo dà uno con certezza.':
     'The final H gate maps |−⟩ to |1⟩. The vector reaches the south pole and a computational basis measurement gives one with certainty.',
   // figures/phenomena/cryostat.mjs
   'Percorso di un impulso a microonde attraverso gli stadi di un refrigeratore a diluizione fino al processore':
     'Path of a microwave pulse through the stages of a dilution refrigerator to the processor',
-  'L’elettronica di controllo genera a temperatura ambiente l’impulso a microonde che realizza una porta sul qubit. Il cavo lo conduce agli stadi più freddi del refrigeratore.':
+  'A temperatura ambiente l’elettronica di controllo genera l’impulso a microonde con cui si realizza una porta sul qubit. L’impulso percorre il cavo verso gli stadi più freddi del refrigeratore.':
     'Control electronics at room temperature generate the microwave pulse that implements a qubit gate. A cable carries it through the colder stages of the refrigerator.',
   'Il primo stadio, a circa 50 K, intercetta gran parte del calore proveniente dall’esterno e limita il carico termico sugli stadi successivi.':
     'The first stage, at about 50 K, intercepts much of the incoming heat and reduces the thermal load on the colder stages.',
-  'Allo stadio di 4 K l’attenuatore lungo il cavo riduce sia l’ampiezza dell’impulso sia il rumore termico proveniente dagli stadi più caldi.':
+  'A 4 K l’attenuatore inserito lungo il cavo riduce l’ampiezza dell’impulso e il rumore termico proveniente dagli stadi più caldi.':
     'At the 4 K stage an attenuator in the cable reduces both the pulse amplitude and the thermal noise arriving from warmer stages.',
-  'A temperature inferiori a 1 K il refrigeratore sfrutta il calore assorbito dall’elio-3 nel passaggio dalla fase concentrata alla fase diluita in elio-4.':
+  'Al di sotto di 1 K il raffreddamento si deve al calore che l’elio-3 assorbe passando dalla fase concentrata a quella diluita in elio-4.':
     'Below 1 K the refrigerator uses the heat absorbed as helium-3 passes from the concentrated phase into the dilute phase in helium-4.',
   'Allo stadio di 100 mK un’ulteriore attenuazione riduce il rumore termico che raggiunge il processore attraverso il cavo.':
     'At the 100 mK stage further attenuation reduces the thermal noise reaching the processor through the cable.',
-  'Il processore è collegato allo stadio a circa 15 mK. All’equilibrio termico, in un modo a 5 GHz, il numero medio di fotoni è inferiore a un milionesimo. L’eccitazione termica del qubit è quindi poco probabile.':
+  'Il processore è collegato allo stadio a circa 15 mK. A questa temperatura il numero medio di fotoni in un modo a 5 GHz all’equilibrio è inferiore a un milionesimo e l’eccitazione termica del qubit è poco probabile.':
     'The processor is coupled to the stage at about 15 mK. At thermal equilibrium the mean photon number in a 5 GHz mode is below one millionth, so thermal excitation of the qubit is unlikely.',
   // figures/phenomena/environment.mjs
   'Riduzione del contrasto d’interferenza di un qubit durante otto interazioni successive con l’ambiente':
     'Loss of qubit interference contrast over eight successive interactions with the environment',
   'Contrasto dell’interferenza': 'Contrast of the interference',
   Ambiente: 'Environment',
-  'Prima dell’interazione con l’ambiente il qubit si trova in una sovrapposizione coerente. L’altezza iniziale della colonna corrisponde al massimo contrasto delle frange.':
+  'Prima dell’interazione con l’ambiente il qubit si trova in una sovrapposizione coerente che dà il massimo contrasto delle frange, indicato dall’altezza iniziale della colonna.':
     'Before interacting with the environment the qubit is in a coherent superposition. The initial column height represents maximum fringe contrast.',
-  'Alle due componenti del qubit si associano due stati della prima particella. Il modulo del loro prodotto scalare dà la frazione di contrasto che si conserva, pari al {0}.':
+  'A ciascuna componente della sovrapposizione si associa uno stato della prima particella. Il modulo del prodotto scalare fra i due stati della particella dà la frazione di contrasto residuo, pari al {0}.':
     'The two qubit components become correlated with two states of the first particle. The magnitude of their inner product gives the fraction of contrast retained, {0}.',
-  'Dopo {0} incontri indipendenti rimane circa il {1} del contrasto iniziale. Ogni nuova particella riduce il contrasto a tre quarti del valore precedente.':
+  'Dopo {0} incontri indipendenti rimane circa il {1} del contrasto iniziale, poiché a ogni incontro il contrasto si riduce a tre quarti del valore precedente.':
     'After {0} independent encounters about {1} of the original contrast remains. Each new particle reduces the contrast to three quarters of its previous value.',
-  'Dopo {0} interazioni il contrasto è circa il {1} di quello iniziale. La diminuzione è esponenziale perché a ogni incontro si applica lo stesso fattore di riduzione.':
+  'Dopo {0} interazioni il contrasto è sceso a circa il {1} del valore iniziale. La diminuzione è esponenziale nel numero di incontri perché il fattore di riduzione è sempre lo stesso.':
     'After {0} interactions the contrast is about {1} of its initial value. The decay is exponential because every encounter applies the same reduction factor.',
   // figures/phenomena/fringes.mjs
   'Distribuzione degli arrivi di singole particelle sullo schermo posto oltre due fenditure':
     'Distribution of individual particle detections on a screen beyond two slits',
   Schermo: 'Screen',
   'Due fenditure': 'Two slits',
-  'La sorgente emette una particella per volta verso la parete con le due fenditure. Ogni rivelazione sullo schermo è rappresentata da un punto.':
+  'La sorgente invia verso le due fenditure una particella alla volta e sullo schermo compare un punto nella posizione in cui la particella viene rivelata.':
     'The source sends one particle at a time towards the wall with two slits. Each detection on the screen is represented by a dot.',
-  'Le prime {0} rivelazioni individuano altrettante posizioni sullo schermo. Il numero di punti è ancora troppo piccolo per riconoscere la distribuzione degli arrivi.':
+  'I primi {0} punti sullo schermo indicano le posizioni di altrettante particelle. Con così poche rivelazioni è ancora difficile riconoscere le frange.':
     'The first {0} detections mark individual positions on the screen. There are still too few points to discern the distribution of arrivals.',
   'Dopo {0} arrivi si cominciano a distinguere sullo schermo fasce in cui i punti si addensano, separate da zone con poche rivelazioni.':
     'After {0} arrivals denser bands of dots begin to appear, separated by regions with few detections.',
-  'Con {0} arrivi le frange sono visibili. Le zone più dense coincidono con i massimi della distribuzione di probabilità da cui la simulazione estrae le posizioni.':
+  'Con {0} arrivi le frange sono ben visibili. I punti si addensano in corrispondenza dei massimi della distribuzione di probabilità da cui la simulazione estrae le posizioni.':
     'After {0} arrivals the fringes are visible. The densest bands coincide with the peaks of the probability distribution used to sample positions in the simulation.',
   // figures/phenomena/interferometer.mjs
-  'Probabilità di rivelazione alle due uscite di un interferometro al variare della fase relativa e con un cammino chiuso':
+  'Probabilità di rivelazione alle uscite di un interferometro al variare della fase relativa e alla chiusura di uno dei due cammini':
     'Detection probabilities at the two interferometer outputs as the relative phase changes and when one path is blocked',
   Divisore: 'Splitter',
   'Uscita 0': 'Exit 0',
@@ -1665,37 +1670,37 @@ export default {
   Sfasamento: 'Phase shift',
   'Il primo divisore prepara una sovrapposizione dei due cammini. Al secondo divisore le ampiezze si ricombinano e determinano le probabilità di rivelazione alle due uscite.':
     'The first beam splitter prepares a superposition of the two paths. The amplitudes recombine at the second beam splitter, setting the detection probabilities at the two outputs.',
-  'A parità di cammino ottico, le ampiezze che contribuiscono all’uscita 1 sono opposte e si annullano. Tutte le particelle raggiungono l’uscita 0.':
+  'A parità di cammino ottico le due ampiezze all’uscita 1 si cancellano perché hanno lo stesso modulo e segno opposto. Tutte le particelle raggiungono quindi l’uscita 0.':
     'For equal optical path lengths the amplitudes at output 1 are opposite and cancel. Every particle reaches output 0.',
-  'Uno sfasamento di 90° fra i due cammini annulla il termine d’interferenza. Ciascun rivelatore registra in media metà delle particelle incidenti.':
+  'Uno sfasamento di 90° fra i due cammini annulla il termine d’interferenza, per cui ciascun rivelatore registra in media metà delle particelle incidenti.':
     'A 90° phase difference makes the interference term vanish. Each detector records half the incident particles on average.',
   'Con uno sfasamento di 180° l’interferenza diventa distruttiva all’uscita 0 e costruttiva all’uscita 1, dove si registrano tutte le particelle.':
     'At a phase difference of 180° the interference is destructive at output 0 and constructive at output 1, where every particle is detected.',
-  'Chiudendo un cammino si assorbe metà del fascio incidente. Il secondo divisore ripartisce in parti uguali il fascio rimanente, perciò ciascun rivelatore riceve un quarto delle particelle iniziali.':
+  'Quando si chiude un cammino, metà del fascio incidente viene assorbita. Il secondo divisore ripartisce a metà il fascio residuo e a ciascuna uscita giunge quindi un quarto delle particelle incidenti.':
     'Blocking one path absorbs half the incident beam. The second beam splitter divides the rest equally, so each detector receives a quarter of the incident particles.',
   // figures/protocols/exchange.mjs
   'Trasmissione di due bit mediante codifica superdensa con una coppia di Bell condivisa':
     'Transmission of two bits by dense coding with a shared Bell pair',
   'Messaggio 11': 'Message 11',
-  'Prima che Alice scelga il messaggio, una sorgente distribuisce i qubit di una coppia di Bell. Alice riceve il qubit a e Bob il qubit b.':
+  'Prima che Alice scelga il messaggio, la sorgente distribuisce una coppia di Bell fra Alice e Bob. Ad Alice spetta il qubit a e a Bob il qubit b.':
     'Before Alice chooses the message a source distributes a Bell pair. Alice receives qubit a and Bob receives qubit b.',
-  'A ciascun messaggio di due bit corrisponde una delle quattro operazioni sul qubit a. Per codificare 11 Alice applica prima X e poi Z.':
+  'Alice codifica i due bit scegliendo fra quattro operazioni sul qubit a. Al messaggio 11 corrisponde il prodotto ZX, in cui si applica prima X e poi Z.':
     'Each two-bit message corresponds to one of four operations on qubit a. To encode 11 Alice applies X first and then Z.',
-  'Alice invia a Bob il qubit a. Poiché Bob possiede già il qubit b, dopo la codifica basta trasmettere un solo qubit.':
+  'Poiché Bob possiede già il qubit b, per comunicargli i due bit del messaggio Alice invia soltanto il qubit a.':
     'Alice sends qubit a to Bob. Since Bob already has qubit b, only one qubit needs to be transmitted after encoding.',
-  'La misura congiunta nella base di Bell permette a Bob di distinguere i quattro stati ortogonali della coppia. In questo caso l’esito identifica il messaggio 11.':
+  'Ricevuto il qubit di Alice, Bob misura la coppia nella base di Bell. La misura distingue i quattro stati ortogonali e in questa prova identifica il messaggio 11.':
     'A joint measurement in the Bell basis lets Bob distinguish the four orthogonal states of the pair. In this case the outcome identifies the message 11.',
   'Teletrasporto dello stato di un qubit mediante una coppia di Bell condivisa e due bit classici':
     'Teleportation of a qubit state using a shared Bell pair and two classical bits',
   'Alice dispone del qubit m nello stato incognito ψ e del qubit a, che forma una coppia di Bell con il qubit b di Bob.':
     'Alice holds qubit m in the unknown state ψ and qubit a, which forms a Bell pair with Bob’s qubit b.',
-  'Alice misura m e a nella base di Bell. I quattro esiti sono equiprobabili e, dopo la misura, il qubit m non conserva più lo stato ψ.':
+  'Alice misura congiuntamente m e a nella base di Bell. Ciascuno dei quattro esiti ha probabilità 1/4 e il qubit m dopo la misura non conserva più lo stato iniziale ψ.':
     'Alice measures m and a in the Bell basis. The four outcomes are equally likely and after the measurement qubit m no longer retains the state ψ.',
-  'Per l’esito 10 il qubit di Bob si trova nello stato Zψ. Finché ignora l’esito di Alice, Bob descrive il proprio qubit con lo stesso stato massimamente misto per ogni ψ.':
+  'Se Alice ottiene 10, lo stato del qubit b condizionato a questo esito è Zψ. Prima di conoscere l’esito, Bob attribuisce a b lo stato massimamente misto, indipendentemente da ψ.':
     'For outcome 10 Bob’s qubit is in state Zψ. Until he learns Alice’s outcome, Bob assigns the same maximally mixed state to his qubit for every ψ.',
-  'Alice trasmette sul canale classico i due bit 10 che identificano l’esito della misura. Da questi bit Bob ricava quale operazione applicare al qubit b.':
+  'Alice comunica a Bob l’esito 10 attraverso il canale classico. I due bit ricevuti indicano a Bob quale operazione applicare al qubit b.':
     'Alice sends the two bits 10 identifying her measurement outcome over the classical channel. They tell Bob which operation to apply to qubit b.',
-  'Bob applica Z al qubit b. Poiché due applicazioni successive di Z equivalgono all’identità, il qubit b assume lo stato iniziale ψ del qubit m.':
+  'Bob applica Z al qubit b, che si trova nello stato Zψ. Poiché Z² è l’identità, si ottiene ψ, lo stato iniziale del qubit m.':
     'Bob applies Z to qubit b. Since applying Z twice gives the identity, qubit b takes on the original state ψ of m.',
   // figures/protocols/photons.mjs
   'Otto trasmissioni del protocollo BB84, dai bit di Alice alla chiave comune':
@@ -1720,65 +1725,65 @@ export default {
   'Controllo M2': 'Check M2',
   'Controllo M1': 'Check M1',
   'Controllo M0': 'Check M0',
-  'Ogni regione comprende quattro qubit. In assenza di errori le tre parità, lette nell’ordine M2, M1, M0, danno la sindrome 000.':
+  'Ciascuna delle tre regioni comprende quattro qubit sui quali si misura la parità. In assenza di errori gli esiti, letti nell’ordine M2, M1, M0, danno la sindrome 000.':
     'Each region contains four qubits. In the absence of errors the three parities, read in the order M2, M1, M0, give the syndrome 000.',
-  'Il qubit {0} al centro appartiene a tutte e tre le regioni. Una sua inversione modifica i tre esiti e produce la sindrome {1}.':
+  'Poiché il qubit {0} al centro della figura appartiene a tutte e tre le regioni, la sua inversione modifica i tre esiti e produce la sindrome {1}.':
     'The central qubit {0} belongs to all three regions. Flipping it changes all three outcomes and produces syndrome {1}.',
-  'Il qubit {0} appartiene a due regioni. La sua inversione dà la sindrome {1}, in cui le due cifre uguali a uno identificano i controlli interessati.':
+  'Il qubit {0} si trova nell’intersezione di due regioni. Nella sindrome {1} prodotta dalla sua inversione, le posizioni dei due 1 identificano i controlli corrispondenti.':
     'Qubit {0} belongs to two regions. Flipping it gives syndrome {1}, whose two ones identify the affected checks.',
-  'Il qubit {0} al vertice inferiore sinistro appartiene alla sola regione M0. Se si inverte questo qubit, la sindrome è {1}.':
+  'Il qubit {0}, al vertice inferiore sinistro, appartiene alla sola regione M0. La sua inversione modifica soltanto l’ultima cifra della sindrome, che diventa {1}.':
     'Qubit {0} at the lower left vertex belongs only to region M0. Flipping this qubit gives syndrome {1}.',
   // figures/protocols/syndrome.mjs
   'Sindrome di una o due inversioni nel codice a ripetizione su tre qubit':
     'Syndromes of single and double bit flips in the three-qubit repetition code',
   'Parità di q2 e q1': 'Parity of q2 and q1',
   'Parità di q1 e q0': 'Parity of q1 and q0',
-  'Nei due termini |000⟩ e |111⟩ le cifre adiacenti sono uguali. I controlli danno quindi la stessa sindrome 00 e conservano la sovrapposizione fra i due termini.':
+  'Nei due termini |000⟩ e |111⟩ le cifre di ogni coppia adiacente coincidono. I controlli restituiscono la sindrome 00 in entrambi i casi e preservano la sovrapposizione dei due termini.':
     'In both |000⟩ and |111⟩ adjacent bits agree. The checks give the same syndrome 00 for both terms and preserve their superposition.',
   'L’inversione di q{0} cambia la parità delle coppie che lo contengono. Se si ammette una sola inversione, la sindrome {1}{2} identifica senza ambiguità il qubit q{3} da correggere.':
     'Flipping q{0} changes the parity of every pair containing it. Assuming a single flip, syndrome {1}{2} uniquely identifies q{3} as the qubit to correct.',
-  'Invertendo q0 e q1 si ottiene la sindrome {0}{1}, identica a quella di una sola inversione su q{2}. La correzione inverte anche il terzo qubit e scambia i due stati logici.':
+  'L’inversione di q0 e q1 produce la sindrome {0}{1}, identica a quella di un’inversione del solo q{2}. La correzione prevista per un errore singolo inverte quindi il terzo qubit e scambia i due stati logici.':
     'Flipping q0 and q1 gives syndrome {0}{1}, identical to that of a single flip on q{2}. The correction flips the third qubit as well and swaps the two logical basis states.',
   // figures/search/attempts.mjs
   'Probabilità di trovare una soluzione fra 64 elementi con l’algoritmo di Grover e con la ricerca classica':
     'Probability of finding one solution among 64 items with Grover’s algorithm and with classical search',
   'Algoritmo di Grover': 'Grover’s algorithm',
   'Ricerca classica': 'Classical search',
-  'Prima di interrogare l’oracolo, una scelta uniforme fra le 64 caselle ha probabilità di successo 1/64.':
+  'Prima di interrogare l’oracolo si può scegliere a caso una delle 64 caselle. Poiché la soluzione è unica, una scelta uniforme ha probabilità di successo 1/64.':
     'Before any query a uniform choice among the 64 boxes has success probability 1/64.',
-  'Dopo tre interrogazioni la probabilità di successo è circa il {0} per l’algoritmo di Grover e il {1} per la ricerca classica, che include una scelta finale fra le caselle ancora chiuse.':
+  'Dopo tre interrogazioni la probabilità di successo è circa il {0} con l’algoritmo di Grover e il {1} con la ricerca classica, compresa la scelta finale fra le caselle ancora chiuse.':
     'After three queries the success probability is about {0} for Grover’s algorithm and {1} for classical search, including a final guess among unopened boxes.',
-  'Al termine della sesta iterazione di Grover la probabilità di successo raggiunge il primo massimo, circa il {0}. La stima (π/4)√64 dà circa 6,3 iterazioni.':
+  'La probabilità di successo raggiunge il primo massimo, circa il {0}, alla sesta iterazione di Grover, in accordo con la stima (π/4)√64 ≈ 6,3.':
     'After six Grover iterations the success probability reaches its first peak at about {0}. The estimate (π/4)√64 gives about 6.3 iterations.',
-  'Alla dodicesima iterazione di Grover la probabilità di successo è prossima a zero. La ricerca classica guadagna invece 1/64 a ogni interrogazione e dopo dodici interrogazioni raggiunge 13/64.':
+  'Alla dodicesima iterazione di Grover la probabilità di successo è tornata prossima a zero. Nella ricerca classica, contando anche la scelta finale fra le caselle rimaste chiuse, dopo dodici interrogazioni si arriva a 13/64.':
     'At the twelfth Grover iteration the success probability is close to zero. Classical search gains 1/64 with each query and reaches 13/64 after twelve queries.',
   // figures/search/mean.mjs
   'Ampiezze di otto stati di base e loro media durante due iterazioni dell’algoritmo di Grover':
     'Amplitudes of eight basis states and their mean over two Grover iterations',
   media: 'mean',
-  'Nella sovrapposizione uniforme ogni ampiezza vale 1/√8, circa {0}. La linea rossa che rappresenta la media passa per la sommità delle otto colonne.':
+  'Nella sovrapposizione uniforme le otto ampiezze valgono tutte 1/√8, circa {0}. La linea rossa della media coincide quindi con il bordo superiore delle otto colonne.':
     'In the uniform superposition every amplitude is 1/√8, about {0}. The red line marking their mean passes through the tops of all eight columns.',
-  'L’oracolo cambia il segno della sola ampiezza associata alla soluzione 101. La media delle otto ampiezze scende a circa {0}.':
+  'Invertendo il segno della sola ampiezza associata alla soluzione 101, l’oracolo fa scendere la media delle otto ampiezze a circa {0}.':
     'The oracle reverses only the sign of the amplitude for the solution 101. The mean of the eight amplitudes falls to about {0}.',
-  'Il diffusore riflette le otto ampiezze rispetto alla media. L’ampiezza di 101 sale a circa {0} e il suo quadrato dà una probabilità di successo del {1}.':
+  'Il diffusore riflette le ampiezze rispetto alla media e porta quella di 101 a circa {0}. Il quadrato di questo valore dà la probabilità di successo, pari al {1}.':
     'The diffuser reflects all eight amplitudes about their mean. The amplitude of 101 rises to about {0} and its square gives a success probability of {1}.',
-  'La seconda applicazione dell’oracolo rende negativa l’ampiezza di 101. Poiché questa ha ora modulo maggiore, la media si abbassa fin quasi a zero.':
+  'Alla seconda applicazione dell’oracolo l’ampiezza di 101 diventa negativa e compensa quasi per intero la somma delle altre sette ampiezze. La media è quindi prossima a zero.':
     'The second oracle call makes the amplitude of 101 negative. Since its magnitude is now larger, the mean drops almost to zero.',
-  'Dopo la seconda riflessione le sette ampiezze delle altre stringhe sono negative. La probabilità di leggere 101 sale al {0} e diminuirebbe alla successiva iterazione.':
+  'Dopo la seconda riflessione rispetto alla media le sette ampiezze diverse da quella di 101 sono negative. La probabilità di leggere 101 raggiunge il {0} e diminuirebbe alla successiva iterazione.':
     'After the second reflection the other seven amplitudes are negative. The probability of reading 101 rises to {0} and would fall on the next iteration.',
   // figures/search/rotation.mjs
   'Riflessioni del vettore di stato nel piano di |A⟩ e |B⟩ durante due iterazioni di Grover':
     'Reflections of the state vector in the plane of |A⟩ and |B⟩ over two Grover iterations',
   'Stato iniziale': 'Initial state',
-  'Con una soluzione fra otto elementi, la proiezione dello stato iniziale sulla direzione |B⟩ della soluzione vale 1/√8. L’angolo θ con |A⟩ è quindi circa {0}°.':
+  'Con una sola soluzione fra otto elementi, la proiezione dello stato iniziale sull’asse |B⟩ vale 1/√8. Poiché questa componente è il seno dell’angolo θ con l’asse |A⟩, si ha θ ≈ {0}°.':
     'With one solution among eight items the initial projection onto the solution direction |B⟩ is 1/√8. The angle θ with |A⟩ is therefore about {0}°.',
   'L’oracolo inverte il segno della componente lungo |B⟩ e conserva quella lungo |A⟩. La riflessione rispetto all’asse |A⟩ porta l’angolo da θ a −θ.':
     'The oracle reverses the component along |B⟩ and leaves the one along |A⟩ unchanged. This reflection about |A⟩ takes the angle from θ to −θ.',
-  'Il diffusore riflette il vettore rispetto alla direzione iniziale. L’angolo con |A⟩ passa da −θ a 3θ, circa {0}°. Le due riflessioni producono così una rotazione di 2θ.':
+  'Il diffusore riflette il vettore rispetto alla direzione iniziale, portando l’angolo con |A⟩ da −θ a 3θ, circa {0}°. Nel complesso le due riflessioni fanno ruotare il vettore di 2θ.':
     'The diffuser reflects the vector about its initial direction. The angle with |A⟩ changes from −θ to 3θ, about {0}°. The two reflections thus give a rotation of 2θ.',
   'Alla seconda interrogazione l’oracolo riflette di nuovo il vettore rispetto all’asse |A⟩, portando l’angolo da 3θ a −3θ.':
     'On the second query the oracle again reflects the vector about |A⟩, changing the angle from 3θ to −3θ.',
-  'A 5θ, circa {0}°, il vettore ha superato l’asse |B⟩ e la probabilità di successo è del {1}. Una terza iterazione porterebbe l’angolo a {2}°, allontanando il vettore dalla direzione della soluzione.':
+  'Dopo la seconda iterazione l’angolo misura 5θ, circa {0}°. Il vettore ha superato l’asse |B⟩ e la probabilità di successo è del {1}. Una terza iterazione porterebbe l’angolo a {2}°, allontanando il vettore dalla direzione della soluzione.':
     'At 5θ, about {0}°, the vector has passed |B⟩ and the success probability is {1}. A third iteration would increase the angle to {2}°, moving the vector away from the solution.',
   // figures/transition/atoms.mjs
   'Energia cinetica massima dei fotoelettroni in funzione della frequenza della luce incidente sul sodio e sullo zinco':
@@ -2057,22 +2062,22 @@ export default {
   '{0} voci': '{0} entries',
   'Lettera {0}': 'Letter {0}',
   // lab/experiments/barrier.mjs
-  'Trasmissione attraverso una barriera di potenziale': 'An electron against a barrier',
+  'Trasmissione di un elettrone attraverso una o due barriere di potenziale': 'An electron against a barrier',
   Trasmissione: 'Transmission',
   Riflessione: 'Reflection',
   'Densità massima': 'Greatest density',
   'Lunghezza di decadimento 1/κ': 'Decay length 1/κ',
   'Onda sulla barriera': 'Wave on the barrier',
-  'Per un elettrone incidente da sinistra, il primo grafico sovrappone la densità di probabilità dello stato stazionario al profilo del potenziale, indicato in ambra. Ogni barriera è alta 1 eV. Il secondo grafico riporta il coefficiente di trasmissione per energie fino a 2 eV. Sulla scala logaritmica il valore si riduce di un fattore cento a ogni intervallo verso il basso.':
+  'Per un elettrone incidente da sinistra, il primo grafico mostra la densità di probabilità dello stato stazionario insieme al profilo del potenziale, tracciato in ambra. Ogni barriera è alta 1 eV. Nel secondo grafico si legge il coefficiente di trasmissione per energie fino a 2 eV. Scendendo di un intervallo sulla scala logaritmica si passa a un valore cento volte più piccolo.':
     'For an electron incident from the left, the first plot superimposes the probability density of the stationary state on the potential profile in amber. Each barrier is 1 eV high. The second plot gives the transmission coefficient for energies up to 2 eV. Each interval down the logarithmic scale corresponds to a decrease by a factor of one hundred.',
-  'La densità di probabilità e il potenziale': 'The probability density and the potential',
-  'La trasmissione al variare dell’energia': 'The transmission as the energy varies',
+  'Densità di probabilità e profilo del potenziale': 'The probability density and the potential',
+  'Coefficiente di trasmissione in funzione dell’energia': 'The transmission as the energy varies',
   'Numero delle barriere': 'Number of barriers',
   'Una barriera': 'One barrier',
   'Due barriere': 'Two barriers',
   'Energia dell’elettrone': 'Energy of the electron',
   'Spessore di ogni barriera': 'Thickness of each barrier',
-  'Quando le due barriere distano un nanometro, il coefficiente di trasmissione presenta picchi molto stretti in prossimità dei livelli della buca intermedia. A queste energie le onde riflesse più volte fra le barriere interferiscono costruttivamente. La densità nella buca aumenta e la probabilità di attraversare entrambe le barriere può avvicinarsi a uno anche quando la trasmissione attraverso una sola è molto bassa.':
+  'Fra due barriere distanti un nanometro si forma una buca. In prossimità dei suoi livelli di energia le onde riflesse più volte fra le barriere interferiscono costruttivamente e la densità di probabilità nella buca aumenta. A queste risonanze corrispondono i picchi stretti del secondo grafico. La probabilità di attraversare entrambe le barriere può allora avvicinarsi a uno anche se la trasmissione attraverso una sola barriera è molto bassa.':
     'When the two barriers are one nanometre apart, the transmission coefficient has sharp peaks near the energy levels of the intervening well. At these energies, waves reflected repeatedly between the barriers interfere constructively. The density in the well increases and transmission through both barriers can approach unity even when transmission through either barrier alone is very low.',
   // lab/experiments/bb84.mjs
   'Prime trasmissioni': 'First transmissions',
@@ -2126,23 +2131,23 @@ export default {
   Recupero: 'Recovery',
   'Effetto sul qubit logico': 'Effect on the logical qubit',
   nessuno: 'none',
-  'In assenza di errori tutti i controlli danno 0. Premendo più volte il pulsante di un qubit si passa dall’identità I agli errori X, Y e Z e infine si torna a I.':
+  'In assenza di errori tutti i controlli danno 0. Premendo più volte il pulsante di un qubit si selezionano nell’ordine gli errori X, Y e Z, per poi tornare all’identità I.':
     'With no errors, every check gives 0. Repeatedly pressing a qubit’s button cycles from the identity I through errors X, Y and Z and back to I.',
-  'Il codice rileva l’errore, ma la procedura di recupero non prevede una correzione per questa sindrome, che nessun errore singolo può produrre.':
+  'Nessun errore su un solo qubit può produrre la sindrome rilevata. Per questa sindrome la procedura di recupero non prevede alcuna correzione.':
     'The code detects the error, but the recovery procedure has no correction for this syndrome, which no single error can produce.',
-  'Anche in presenza di più errori il recupero ripristina lo stato logico iniziale. In questo caso l’effetto congiunto degli errori e della correzione equivale a un prodotto di operatori di controllo, che lascia invariati gli stati del codice.':
+  'In questo caso il recupero ripristina lo stato logico iniziale anche in presenza di più errori. La composizione degli errori con la correzione equivale infatti a un prodotto di operatori di controllo e lascia invariati tutti gli stati del codice.':
     'Recovery restores the original logical state despite multiple errors. Here the errors and the correction together act as a product of check operators, leaving all code states unchanged.',
-  'Il recupero ripristina lo stato logico iniziale per qualunque scelta delle ampiezze.':
+  'Il recupero ripristina lo stato logico iniziale per qualunque valore delle sue ampiezze.':
     'Recovery restores the original logical state for any choice of amplitudes.',
-  'Nel codice a tre qubit le misure di parità rivelano le inversioni di bit. La componente Z dell’errore lascia invariata la sindrome e agisce sul qubit logico anche dopo il recupero.':
+  'Nel codice a tre qubit le misure di parità segnalano le inversioni di bit. La componente Z dell’errore non modifica la sindrome e il suo effetto sul qubit logico persiste dopo il recupero.':
     'In the three-qubit code, parity checks detect bit flips. The Z component of the error leaves the syndrome unchanged and acts on the logical qubit even after recovery.',
-  'Per questa combinazione di errori la sindrome non basta a individuare la correzione necessaria. Dopo il recupero, sul qubit logico agisce ancora l’operatore {0}.':
+  'Per questa combinazione di errori la correzione associata alla sindrome lascia sul qubit logico l’effetto dell’operatore {0}.':
     'For this combination of errors, the syndrome does not identify the correction needed. After recovery, the operator {0} still acts on the logical qubit.',
-  'Scegli un codice e introduci un errore su uno o più qubit. Gli esiti delle misure di parità formano la sindrome, da cui la procedura di recupero determina quale correzione applicare, se prevista, senza misurare il qubit logico.':
+  'Scegli un codice e introduci un errore su uno o più qubit. La sequenza degli esiti dei controlli di parità costituisce la sindrome. Da questi esiti si ricava la correzione, quando è prevista, senza misurare il qubit logico.':
     'Choose a code and introduce an error on one or more qubits. The parity check outcomes form the syndrome. The recovery procedure uses it to select a correction, if one is available, without measuring the logical qubit.',
   Codice: 'Code',
   'Togli gli errori': 'Remove the errors',
-  'Per ogni controllo la tabella evidenzia in rosso gli operatori che anticommutano con l’errore sul rispettivo qubit. Il controllo dà 1 se il numero di questi operatori è dispari. Come nelle slide, gli indici dei qubit crescono da sinistra a destra.':
+  'In ciascuna riga della tabella sono indicati in rosso gli operatori che anticommutano con l’errore sul qubit della rispettiva colonna. Se il loro numero è dispari, il controllo dà 1. Gli indici dei qubit crescono da sinistra a destra, come nelle slide.':
     'For each check, the table highlights in red the operators that anticommute with the error on the corresponding qubit. The check gives 1 if their number is odd. As in the slides, qubit indices increase from left to right.',
   // lab/experiments/congruences.mjs
   'Cicli della moltiplicazione modulare': 'The cycles of a multiplication',
@@ -2165,14 +2170,14 @@ export default {
   Autovalori: 'Eigenvalues',
   'Lunghezza dell’immagine': 'Length of the image',
   'Angolo fra vettore e immagine': 'Angle between vector and image',
-  'L’immagine è il vettore nullo. Il vettore iniziale è un autovettore con autovalore 0 e l’angolo fra i due vettori non è definito.':
+  'L’immagine è il vettore nullo, perciò l’angolo con il vettore iniziale non è definito. Il vettore iniziale è un autovettore con autovalore 0.':
     'The image is the zero vector. The original vector is an eigenvector with eigenvalue 0 and the angle between the two vectors is undefined.',
-  'Entro la tolleranza del grafico, l’immagine è un multiplo del vettore iniziale. Il fattore di proporzionalità stima l’autovalore corrispondente, circa {0}.':
+  'Entro la tolleranza del grafico, l’immagine risulta proporzionale al vettore iniziale. Il fattore di proporzionalità fornisce una stima dell’autovalore, pari a circa {0}.':
     'Within the tolerance of the plot, the image is a multiple of the original vector. The scale factor gives an estimate of the corresponding eigenvalue, about {0}.',
-  'Il vettore e la sua immagine non sono allineati. Le due rette sottili indicano le direzioni proprie della matrice.':
+  'Il vettore scelto non è un autovettore perché la sua immagine ha una direzione diversa. Le due rette sottili indicano le direzioni proprie della matrice.':
     'The vector and its image are not collinear. The two thin lines show the eigendirections of the matrix.',
   'Direzione del vettore': 'Direction of the vector',
-  'La freccia blu rappresenta un vettore unitario e quella in ambra la sua immagine per effetto della matrice. Al variare della direzione del vettore, l’estremità della seconda freccia descrive l’immagine della circonferenza unitaria. Il vettore è un autovettore quando la sua immagine è un suo multiplo, anche negativo o nullo.':
+  'La freccia blu rappresenta un vettore unitario e quella in ambra il risultato della moltiplicazione per la matrice. Mentre l’estremità della freccia blu percorre la circonferenza unitaria, l’altra ne traccia l’immagine. Il vettore iniziale è un autovettore se la sua immagine è un multiplo del vettore stesso, anche negativo o nullo.':
     'The blue arrow represents a unit vector and the amber arrow its image under the matrix. As the vector turns, the tip of the second arrow traces the image of the unit circle. The vector is an eigenvector when its image is a scalar multiple of it, including a negative multiple or zero.',
   'Un vettore e la sua immagine': 'A vector and its image',
   'Primo autovettore': 'First eigenvector',
@@ -2180,7 +2185,7 @@ export default {
   'Primo elemento diagonale': 'First diagonal element',
   'Secondo elemento diagonale': 'Second diagonal element',
   'Elemento fuori dalla diagonale': 'Element off the diagonal',
-  'Se gli elementi fuori dalla diagonale sono nulli, i due assi individuano direzioni proprie. Se inoltre i due elementi diagonali coincidono, la matrice è un multiplo dell’identità e ogni vettore non nullo è un autovettore. Le due rette disegnate sono allora soltanto una delle possibili scelte.':
+  'Quando gli elementi fuori diagonale sono nulli, gli assi coordinati individuano due direzioni proprie. Se inoltre i due elementi diagonali coincidono, la matrice è un multiplo dell’identità e ogni vettore non nullo è un autovettore. Al posto delle rette disegnate si potrebbe allora scegliere qualunque coppia di rette ortogonali passanti per l’origine.':
     'When the off-diagonal entries vanish, the two axes are eigendirections. If the diagonal entries are also equal, the matrix is a scalar multiple of the identity and every nonzero vector is an eigenvector. The two lines shown are then just one possible choice.',
   // lab/experiments/harmonics.mjs
   'Corda pizzicata': 'Plucked string',
@@ -2191,13 +2196,13 @@ export default {
   'Errore quadratico medio': 'Mean squared error',
   'Ultimo coefficiente': 'Last coefficient',
   'Massimo della somma': 'Maximum of the sum',
-  'Il primo grafico confronta il profilo scelto con la somma parziale della serie di Fourier e mostra in ambra l’ultimo termine aggiunto. Nel secondo grafico, che riporta i valori assoluti dei primi quaranta coefficienti, lo stesso colore distingue quelli già inclusi nella somma.':
+  'Nel primo grafico si confrontano il profilo scelto e la somma parziale della serie di Fourier. La curva in ambra rappresenta l’ultimo termine aggiunto. Nel secondo grafico le barre indicano i moduli dei primi quaranta coefficienti e il colore ambra distingue i termini già inclusi nella somma.':
     'The first plot compares the chosen profile with the partial sum of its Fourier series and shows the last term added in amber. The second plot gives the absolute values of the first forty coefficients, with those already included in the sum in amber.',
   Forma: 'Form',
-  'La forma e la somma delle sinusoidi': 'The form and the sum of the sinusoids',
+  'Profilo del segnale e somma parziale della serie di Fourier': 'The form and the sum of the sinusoids',
   'I coefficienti': 'The coefficients',
   'Numero di sinusoidi': 'Number of sinusoids',
-  'Per la corda pizzicata i coefficienti non nulli decrescono come 1/n², dove n è l’ordine dell’armonica. Per la rampa e per il profilo costante decrescono come 1/n. Nel caso dell’impulso, largo un decimo dell’intervallo, contribuiscono alla somma molte armoniche dispari, mentre i coefficienti delle armoniche pari si annullano per simmetria.':
+  'Al crescere dell’ordine n dell’armonica, i coefficienti non nulli decrescono come 1/n² per la corda pizzicata e come 1/n per la rampa e per il profilo costante. Alla ricostruzione dell’impulso, largo un decimo dell’intervallo, contribuiscono numerose armoniche dispari. I coefficienti delle armoniche pari si annullano per simmetria.':
     'For the plucked string the nonzero coefficients decay as 1/n², where n is the harmonic number. For the ramp and the constant profile they decay as 1/n. The pulse occupies a tenth of the interval. Many odd harmonics contribute to its sum, while the even coefficients vanish by symmetry.',
   // lab/experiments/lattice.mjs
   'Il punto più vicino di un reticolo': 'The nearest point of a lattice',
@@ -2251,13 +2256,13 @@ export default {
   'Lunghezza della freccia': 'Length of the arrow',
   'Entropia del primo qubit': 'Entropy of the first qubit',
   'Entropia della coppia': 'Entropy of the pair',
-  'Misurando entrambi i qubit nella base di calcolo si ottiene 00 con probabilità p e 11 con probabilità 1 − p. Se si misura soltanto il secondo qubit lungo la direzione scelta, a ciascun esito possibile corrisponde uno stato del primo qubit. I dischi in ambra rappresentano questi stati e hanno area proporzionale alla probabilità dell’esito. Il vettore blu rappresenta lo stato ridotto del primo qubit.':
+  'Misurando i due qubit nella base di calcolo si ottiene 00 con probabilità p e 11 con probabilità 1 − p. Se si misura il secondo qubit lungo la direzione scelta, a ogni esito possibile corrisponde uno stato del primo. I dischi in ambra indicano questi stati e la loro area è proporzionale alla probabilità del rispettivo esito. Il vettore blu rappresenta lo stato ridotto del primo qubit, indipendente dalla scelta della direzione di misura.':
     'Measuring both qubits in the computational basis yields 00 with probability p and 11 with probability 1 − p. If only the second qubit is measured along the chosen direction, each possible outcome determines a state of the first qubit. The amber discs represent these states, with areas proportional to the outcome probabilities. The blue vector represents the reduced state of the first qubit.',
   'Sezione della sfera di Bloch con il vettore dello stato ridotto e la corda che congiunge i due stati condizionati':
     'Cross-section of the Bloch sphere showing the reduced state vector and the chord joining the two conditional states',
   'Direzione di misura sul secondo qubit': 'Measurement direction on the second qubit',
   'Probabilità di 00': 'Probability of 00',
-  'Al variare della direzione di misura, la corda ruota attorno all’estremità del vettore blu. La media dei due vettori, ponderata con le probabilità degli esiti, resta invariata. Per p = 1 lo stato della coppia è un prodotto e la misura sul secondo qubit lascia il primo nello stato |0⟩.':
+  'Al variare della direzione di misura la corda ruota attorno all’estremità del vettore blu. Questo vettore è la media dei due vettori di Bloch associati agli esiti, ponderata con le rispettive probabilità. Per p = 1 lo stato della coppia è un prodotto e il primo qubit rimane in |0⟩ per qualunque direzione di misura sul secondo.':
     'As the measurement direction changes, the chord turns about the tip of the blue vector. The average of the two vectors, weighted by the outcome probabilities, stays fixed. At p = 1 the pair is in a product state and measuring the second qubit leaves the first in state |0⟩.',
   // lab/experiments/noise.mjs
   'Sistemi lineari binari in presenza di errori': 'A system with wrong equations',
@@ -2281,61 +2286,62 @@ export default {
   'Larghezza Δp': 'Width Δp',
   'Prodotto Δx Δp': 'Product Δx Δp',
   Ferma: 'Stop',
-  'Nel primo grafico, che si estende per 70 nm, la curva blu rappresenta la densità di probabilità e la linea tratteggiata la parte reale della funzione d’onda. La retta verticale indica la posizione della particella classica. Il secondo grafico mostra la distribuzione dei numeri d’onda fra −8 e 8 nm⁻¹.':
+  'Nel primo grafico la curva blu rappresenta la densità di probabilità su un intervallo di 70 nm e il tratteggio la parte reale della funzione d’onda. La retta verticale indica la posizione della particella classica. Nel secondo grafico si legge la distribuzione dei numeri d’onda fra −8 e 8 nm⁻¹.':
     'In the first plot, which spans 70 nm, the blue curve represents the probability density and the dashed line the real part of the wave function. The vertical line marks the position of the classical particle. The second plot shows the distribution of wave numbers from −8 to 8 nm⁻¹.',
   'La densità di probabilità dell’elettrone': 'The probability density of the electron',
   'La distribuzione dei numeri d’onda': 'The distribution of the wave numbers',
   'Larghezza iniziale': 'Initial width',
   'Numero d’onda medio': 'Mean wave number',
-  'Durante la propagazione le componenti più veloci del pacchetto precedono le altre. Le oscillazioni della parte reale della funzione d’onda si fanno quindi più fitte nella regione anteriore e più rade in quella posteriore. In assenza di forze la distribuzione dei numeri d’onda resta invariata.':
+  'Durante la propagazione le componenti più veloci del pacchetto precedono le altre, per cui le oscillazioni della parte reale della funzione d’onda diventano più fitte nella regione anteriore e più rade in quella posteriore. La distribuzione dei numeri d’onda resta invariata perché sulla particella non agiscono forze.':
     'As the packet propagates, its faster components move ahead of the others. The real part of the wave function therefore oscillates more rapidly in space at the front of the packet than at the back. In the absence of forces, the wave number distribution is unchanged.',
   // lab/experiments/parabola.mjs
   'Evoluzione di un pacchetto nel potenziale armonico': 'A packet in the parabola',
   periodi: 'periods',
   'Numero medio di quanti': 'Mean number of quanta',
-  'Il primo grafico sovrappone la densità di probabilità al profilo parabolico del potenziale. Il punto indica la posizione della particella classica. Il secondo grafico riporta la probabilità di trovare l’oscillatore in ciascun livello, da 0 a {0}. Le unità di lunghezza e di quantità di moto sono rispettivamente √(ħ/mω) e √(ħmω).':
+  'Nel primo grafico la densità di probabilità è sovrapposta al profilo parabolico del potenziale e il punto indica la posizione della particella classica. Nel secondo si leggono le probabilità di occupazione dei livelli da 0 a {0}. Le lunghezze sono espresse in unità di √(ħ/mω) e le quantità di moto in unità di √(ħmω).':
     'The first plot superimposes the probability density on the parabolic potential. The dot marks the position of the classical particle. The second plot gives the probability of finding the oscillator in each level from 0 to {0}. The units of length and momentum are √(ħ/mω) and √(ħmω), respectively.',
   'La densità di probabilità del pacchetto': 'The probability density of the packet',
   'Distribuzione del numero di quanti': 'Distribution of the number of quanta',
   'Spostamento iniziale': 'Initial displacement',
   'Larghezza in unità della larghezza naturale': 'Width in units of the natural width',
-  'Il potenziale è indipendente dal tempo, perciò le probabilità di occupazione dei livelli restano costanti durante il moto. Se la larghezza iniziale coincide con quella dello stato fondamentale, il pacchetto è uno stato coerente e il numero di quanti segue la distribuzione di Poisson. Se la larghezza è diversa e lo spostamento iniziale è nullo, la simmetria della funzione d’onda esclude i livelli dispari.':
+  'Le probabilità di occupazione dei livelli restano costanti perché il potenziale è indipendente dal tempo. Se la larghezza iniziale coincide con quella dello stato fondamentale, il pacchetto è uno stato coerente e il numero di quanti segue la distribuzione di Poisson. Per una larghezza diversa, se il centro parte dalla posizione di equilibrio, la funzione d’onda è pari e contribuiscono soltanto i livelli pari.':
     'Since the potential is time independent, the occupation probabilities remain constant throughout the motion. If the initial width equals the ground-state width, the packet is a coherent state and the number of quanta follows a Poisson distribution. For any other width and zero initial displacement, the symmetry of the wave function excludes odd levels.',
   // lab/experiments/pendulums.mjs
   'Sensibilità del pendolo alle condizioni iniziali': 'Two almost equal pendulums',
   'Tempo trascorso': 'Time elapsed',
   'Distanza fra i due stati': 'Distance between the two states',
-  'Primo istante con distanza superiore a 1': 'First time the distance exceeds 1',
-  'mai nell’intervallo simulato': 'never in the simulated interval',
+  'Primo istante campionato con distanza superiore a 1': 'First sample with distance above 1',
+  'nessun superamento nell’intervallo simulato': 'never in the simulated interval',
   't ≈ {0}': 't ≈ {0}',
-  'Due pendoli identici, soggetti allo stesso smorzamento e alla stessa forza periodica, partono da posizioni angolari leggermente diverse. Nel piano delle fasi l’ascissa indica l’angolo e l’ordinata la velocità angolare. Il secondo grafico mostra come varia nel tempo la distanza fra i due stati. Sulla scala logaritmica due linee orizzontali consecutive corrispondono a valori che differiscono di un fattore cento.':
+  'Due pendoli identici partono da posizioni angolari leggermente diverse e sono soggetti allo stesso smorzamento e alla stessa forza periodica. Il primo grafico riporta l’angolo in ascissa e la velocità angolare in ordinata. Il secondo mostra la distanza fra i due stati in funzione del tempo. Sulla scala logaritmica la distanza aumenta di un fattore cento fra una linea orizzontale e quella successiva più in alto.':
     'Two identical pendulums with the same damping and periodic driving force start at slightly different angles. In the phase plane the horizontal axis gives the angle and the vertical axis the angular velocity. The second plot shows how the distance between the states changes over time. Consecutive horizontal grid lines on the logarithmic scale differ by a factor of one hundred.',
-  'Le traiettorie dei due pendoli': 'The trajectories of the two pendulums',
-  'La distanza fra i due stati nel tempo': 'The distance between the two states over time',
+  'Traiettorie dei due pendoli nel piano dell’angolo e della velocità angolare':
+    'The trajectories of the two pendulums',
+  'Distanza fra i due stati in funzione del tempo': 'The distance between the two states over time',
   'Ampiezza della forza': 'Amplitude of the force',
   'Differenza iniziale': 'Initial difference',
-  'Con una forza debole lo smorzamento attenua la differenza iniziale e i due moti tendono a coincidere. Per un’ampiezza di 1,2 si osservano intervalli in cui la distanza cresce approssimativamente in modo esponenziale. Confrontando i tempi del primo superamento della soglia si può stimare di quanto si prolunghi la previsione riducendo di un fattore cento la differenza iniziale.':
+  'Con una forza debole lo smorzamento attenua la differenza iniziale e i due moti tendono a coincidere. Per un’ampiezza della forza pari a 1,2 la distanza cresce in alcuni intervalli con andamento quasi esponenziale. L’indicatore si riferisce al primo superamento della soglia 1 nell’intera simulazione, anche se in seguito la distanza torna al di sotto di 1. Riducendo di un fattore cento la differenza iniziale si può stimare di quanto si prolunghi la previsione.':
     'With weak driving, damping reduces the initial difference and the two motions tend to coincide. At a driving amplitude of 1.2 there are intervals in which the distance grows approximately exponentially. Compare the first threshold crossing times to estimate how much longer the motion remains predictable when the initial difference is reduced by a factor of one hundred.',
   // lab/experiments/radiation.mjs
-  'Lo spettro del corpo nero': 'The spectrum of the black body',
+  'Spettro di emissione del corpo nero': 'The spectrum of the black body',
   'Lunghezza d’onda del massimo': 'Peak wavelength',
   'Frazione di energia nel visibile': 'Fraction of energy in the visible range',
   'Wien rispetto a Planck': 'Wien compared with Planck',
   'Equipartizione rispetto a Planck': 'Equipartition compared with Planck',
-  'Le tre curve rappresentano lo spettro di emissione del corpo nero secondo la legge di Planck, la legge di Wien e il principio classico di equipartizione. Quando varia la temperatura, il grafico adegua la scala verticale per mantenere alla stessa altezza il massimo della curva di Planck.':
+  'Le tre curve descrivono lo spettro di emissione del corpo nero secondo le leggi di Planck e di Wien e il principio classico di equipartizione. Al variare della temperatura cambia anche la scala verticale, in modo che il massimo della curva di Planck rimanga alla stessa altezza sul grafico.':
     'The three curves give the blackbody emission spectrum predicted by Planck’s law, Wien’s law and the classical equipartition principle. As the temperature changes, the vertical scale adjusts to keep the peak of Planck’s curve at the same height.',
-  'Lo spettro previsto dalle tre leggi': 'The spectrum predicted by the three laws',
+  'Spettri di emissione previsti dalle tre leggi': 'The spectrum predicted by the three laws',
   Temperatura: 'Temperature',
   'Lunghezza d’onda del confronto': 'Wavelength of the comparison',
-  'La fascia chiara delimita lo spettro visibile. Alle piccole lunghezze d’onda la previsione classica cresce senza limite e supera la scala del grafico. Alle grandi lunghezze d’onda la curva classica si avvicina a quella di Planck, mentre la curva di Wien se ne discosta.':
+  'La fascia chiara delimita la regione visibile dello spettro. Al tendere a zero della lunghezza d’onda, la previsione classica cresce senza limite ed esce dalla scala del grafico. Alle grandi lunghezze d’onda la curva classica si avvicina a quella di Planck, da cui si discosta invece la curva di Wien.':
     'The light band marks the visible spectrum. At short wavelengths the classical prediction grows without bound and goes off the scale. At long wavelengths the classical curve approaches Planck’s curve, while Wien’s curve departs from it.',
   // lab/experiments/ranks.mjs
   'Approssimazione di un’immagine a rango ridotto': 'An image with few terms',
-  'Quota della norma al quadrato': 'Fraction of the squared norm',
+  'Frazione conservata della norma al quadrato': 'Fraction of the squared norm',
   'Rango della matrice iniziale': 'Rank of the original matrix',
   'Numeri da conservare': 'Numbers to be kept',
   'Pixel dell’immagine': 'Pixels in the image',
-  'L’immagine a sinistra è una matrice di {0} righe e {1} colonne. Per ricostruirla a destra si conservano i termini della decomposizione associati ai valori singolari maggiori. Le barre in basso rappresentano i valori singolari in ordine decrescente. Le barre piene indicano i termini inclusi nella ricostruzione.':
+  'L’immagine a sinistra è rappresentata da una matrice di {0} righe e {1} colonne. Le barre in basso indicano in ordine decrescente i valori singolari della matrice. Per ricostruire l’immagine a destra si sommano i termini della decomposizione associati ai valori singolari maggiori, indicati dalle barre piene.':
     'The image on the left is a matrix with {0} rows and {1} columns. The reconstruction on the right retains the terms associated with the largest singular values. The bars below show the singular values in decreasing order. Solid bars mark the terms included in the reconstruction.',
   Bande: 'Bands',
   Disco: 'Disc',
@@ -2343,7 +2349,7 @@ export default {
   'L’immagine di partenza e quella ricostruita': 'The starting image and the reconstructed one',
   'Valori singolari della matrice': 'Singular values of the matrix',
   'Numero dei termini': 'Number of terms',
-  'La percentuale indica quale frazione della somma dei quadrati dei valori singolari si conserva nella ricostruzione. Ogni termine richiede {0} numeri per una colonna e {1} per una riga, con il valore singolare incluso in uno dei due fattori. Con meno di {2} termini si memorizzano quindi meno numeri che per l’immagine originale.':
+  'La percentuale esprime la frazione della somma dei quadrati dei valori singolari che si conserva nella ricostruzione. Per ogni termine si memorizzano {0} numeri per una colonna e {1} per una riga, incorporando il valore singolare in uno dei due fattori. Con meno di {2} termini la ricostruzione richiede quindi meno numeri dell’immagine originale.':
     'The percentage gives the fraction of the sum of squared singular values retained in the reconstruction. Each term needs {0} numbers for a column and {1} for a row, with the singular value absorbed into one factor. Using fewer than {2} terms therefore requires fewer numbers than storing the original image.',
   // lab/experiments/resonance.mjs
   'Risonanza di uno spin in un campo magnetico': 'A spin in resonance',
@@ -2351,14 +2357,14 @@ export default {
   'Massimo raggiungibile': 'Greatest attainable',
   'Velocità angolare': 'Angular speed',
   'Angolo percorso': 'Angle travelled',
-  'Uno spin inizialmente nel livello 0 è sottoposto a un impulso con frequenza angolare di Rabi Ω alla risonanza. Il primo grafico mostra come varia fino a 4π/Ω la probabilità di trovare lo spin nel livello 1. Il secondo mostra come questa probabilità, calcolata al termine dell’impulso, dipenda dallo scarto dalla risonanza fra −6Ω e 6Ω.':
+  'Lo spin parte dal livello 0. Indicata con Ω la pulsazione di Rabi alla risonanza, il primo grafico mostra come varia fino al tempo 4π/Ω la probabilità di trovare lo spin nel livello 1. Nel secondo grafico si fissa la durata dell’impulso e si confrontano le probabilità finali al variare dello scarto dalla risonanza fra −6Ω e 6Ω.':
     'A spin initially in level 0 is driven by a pulse with resonant Rabi angular frequency Ω. The first plot follows the probability of finding the spin in level 1 up to time 4π/Ω. The second shows how the probability at the end of the pulse varies with detuning from −6Ω to 6Ω.',
-  'La probabilità del livello 1 nel tempo': 'The probability of level 1 in time',
-  'La probabilità del livello 1 al variare della frequenza':
+  'Probabilità di occupazione del livello 1 nel tempo': 'The probability of level 1 in time',
+  'Probabilità finale di occupazione del livello 1 in funzione dello scarto dalla risonanza':
     'The probability of level 1 as the frequency varies',
   'Scarto dalla risonanza': 'Detuning from resonance',
   'Durata dell’impulso': 'Pulse duration',
-  'Alla risonanza un impulso di durata π/Ω porta lo spin nel livello 1. Se la durata raddoppia, lo spin torna al livello 0. Nel secondo grafico, in corrispondenza della risonanza, il massimo di probabilità del primo caso lascia quindi il posto a un minimo nel secondo.':
+  'In risonanza un impulso di durata π/Ω trasferisce lo spin nel livello 1 con certezza, mentre un impulso di durata 2π/Ω lo riporta al livello 0. Nel secondo grafico, per uno scarto nullo dalla risonanza, la probabilità di occupare il livello 1 passa quindi dal 100% allo 0%.':
     'At resonance a pulse of duration π/Ω transfers the spin to level 1. Doubling the duration returns the spin to level 0. In the second plot, the probability peak at resonance for the first pulse therefore becomes a minimum for the second.',
   // lab/experiments/slits.mjs
   'Interferenza da due fenditure': 'Double-slit interference',
@@ -2367,68 +2373,69 @@ export default {
   'Distanza fra le frange': 'Distance between the fringes',
   'Contrasto delle frange': 'Contrast of the fringes',
   'Un arrivo alla volta': 'One arrival at a time',
-  'Al crescere del numero di particelle rivelate, la distribuzione degli arrivi sullo schermo si avvicina al profilo teorico. Il contrasto delle frange dipende dalla sovrapposizione fra gli stati del rivelatore associati ai due cammini.':
+  'All’aumentare del numero di particelle rivelate la distribuzione degli arrivi sullo schermo si avvicina al profilo teorico. Il contrasto delle frange dipende dal grado di sovrapposizione fra gli stati del rivelatore associati ai due cammini.':
     'As more particles are detected, the distribution of hits on the screen approaches the theoretical profile. Fringe contrast depends on the overlap between the detector states associated with the two paths.',
-  'Conteggi e distribuzione prevista': 'Counts and expected distribution',
+  'Distribuzione degli arrivi e profilo teorico': 'Counts and expected distribution',
   Azzera: 'Clear',
   'Angolo fra gli stati del rivelatore': 'Angle between detector states',
   'Distanza fra le fenditure': 'Distance between the slits',
   'Larghezza di ciascuna fenditura': 'Width of each slit',
   'Lunghezza d’onda': 'Wavelength',
-  'Il modello assume che sulle fenditure incida un’onda piana e usa l’approssimazione di campo lontano per uno schermo posto a un metro. A 0° i due stati del rivelatore coincidono e i cammini sono indistinguibili. A 90° gli stati sono ortogonali e le frange scompaiono anche se nessuno consulta il rivelatore.':
+  'Sulle fenditure incide un’onda piana e lo schermo si trova a un metro di distanza. Il profilo teorico è calcolato nell’approssimazione di campo lontano. Per un angolo di 0° gli stati del rivelatore coincidono e i due cammini sono indistinguibili. A 90° gli stati sono ortogonali e le frange scompaiono anche se nessuno legge il rivelatore.':
     'The model assumes a plane wave incident on the slits and uses the far-field approximation for a screen one metre away. At 0° the two detector states coincide and the paths are indistinguishable. At 90° the states are orthogonal and the fringes disappear even if the detector is never read out.',
   // lab/experiments/steps.mjs
-  'Approssimazione di una rotazione per passi successivi': 'A rotation by steps',
+  'Approssimazione di una rotazione mediante rotazioni alternate attorno a due assi': 'A rotation by steps',
   Distanza: 'Distance',
   'Limite teorico': 'Theoretical limit',
   'Probabilità di 0': 'Probability of 0',
   'Valore esatto': 'Exact value',
-  'Per approssimare una rotazione di π attorno alla bisettrice di due assi si alternano piccole rotazioni attorno ai singoli assi. Partendo dallo stato |0⟩, la curva in ambra descrive il percorso approssimato sulla sfera di Bloch e la linea tratteggiata quello esatto. Per un numero di passi da 1 a {0}, il secondo grafico confronta la distanza fra le due rotazioni con la sua maggiorazione teorica, indicata dal tratteggio.':
+  'La rotazione di π attorno alla bisettrice di due assi si approssima alternando rotazioni attorno ai singoli assi. Sulla sfera di Bloch la curva in ambra descrive la traiettoria approssimata a partire da |0⟩ e il tratteggio quella esatta. Al variare del numero di passi da 1 a {0}, il secondo grafico confronta la distanza fra le due rotazioni con il limite superiore teorico, indicato dalla linea tratteggiata.':
     'A rotation by π about the bisector of two axes is approximated by alternating small rotations about each axis. Starting from |0⟩, the amber curve traces the approximate path on the Bloch sphere and the dashed line the exact path. For step counts from 1 to {0}, the second plot compares the distance between the rotations with its theoretical upper bound, shown as a dashed line.',
-  'Il percorso dello stato sulla sfera': 'The path of the state on the sphere',
+  'Traiettoria esatta e traiettoria approssimata sulla sfera di Bloch': 'The path of the state on the sphere',
   'Distanza dalla rotazione esatta in funzione del numero di passi':
     'Distance from the exact rotation as a function of the number of steps',
   'Numero dei passi': 'Number of steps',
   'Angolo fra i due assi': 'Angle between the two axes',
-  'Quando gli assi sono quasi paralleli, invertire l’ordine delle due rotazioni incide poco sul risultato e già un solo passo dà una buona approssimazione. A parità di angolo fra gli assi, raddoppiando il numero dei passi si dimezza il limite superiore dell’errore.':
+  'Se i due assi sono quasi paralleli, l’ordine delle rotazioni influisce poco sul risultato e già un solo passo dà una buona approssimazione. A parità di angolo fra gli assi, ogni volta che si raddoppia il numero dei passi si dimezza il limite superiore dell’errore.':
     'When the axes are nearly parallel, reversing the order of the rotations makes little difference and even one step gives a good approximation. For a fixed angle between the axes, doubling the number of steps halves the upper bound on the error.',
   // lab/experiments/wells.mjs
   'Dinamica di una particella in una doppia buca': 'A particle in two wells',
   'Separazione fra i livelli': 'Energy splitting',
   'Tempo fino al primo massimo': 'Time to the first maximum',
   'Probabilità a destra': 'Probability on the right',
-  'Un elettrone si muove in due buche larghe un nanometro ciascuna. In assenza di dislivello entrambe sono profonde 1 eV. Il primo grafico mostra il potenziale, i due livelli di energia più bassi e la densità di probabilità. Il secondo segue per due periodi la probabilità di trovare l’elettrone a destra.':
+  'Le due buche in cui si muove l’elettrone sono larghe un nanometro ciascuna e, quando i fondi sono alla stessa quota, hanno entrambe profondità di 1 eV. Nel primo grafico sono rappresentati il potenziale, i due livelli di energia più bassi e la densità di probabilità. Nel secondo si segue per due periodi la probabilità di trovare l’elettrone a destra.':
     'An electron moves in two wells, each one nanometre wide. With no offset both wells are 1 eV deep. The first plot shows the potential, the two lowest energy levels and the probability density. The second tracks the probability of finding the electron on the right over two periods.',
   'Il potenziale e la densità di probabilità': 'The potential and the probability density',
-  'La probabilità a destra nel tempo': 'The probability on the right in time',
+  'Probabilità di trovare l’elettrone nella metà destra in funzione del tempo':
+    'The probability on the right in time',
   'Spessore della barriera': 'Thickness of the barrier',
   'Innalzamento del fondo della buca sinistra': 'Rise in the floor of the left well',
-  'Fra le sovrapposizioni dei due autostati di energia più bassa si sceglie come stato iniziale quella che massimizza la probabilità di trovare l’elettrone a sinistra. Il tempo necessario per raggiungere il primo massimo a destra dipende dalla separazione fra i livelli, mentre la durata dell’animazione rimane fissa. Alzando il fondo della buca sinistra si riduce la probabilità massima di passaggio.':
+  'Fra le sovrapposizioni dei due autostati di energia più bassa, lo stato iniziale è quello che rende massima la probabilità di trovare l’elettrone a sinistra. La separazione fra i livelli determina il tempo necessario perché la probabilità a destra raggiunga il primo massimo. La durata della riproduzione rimane fissa anche quando cambia il periodo del moto. Alzando il fondo della buca sinistra si riduce la probabilità massima di passaggio.':
     'Of all superpositions of the two lowest energy eigenstates, the initial state is the one most likely to place the electron on the left. The time to the first maximum on the right depends on the energy splitting, while the animation duration stays fixed. Raising the floor of the left well reduces the maximum transfer probability.',
   // lab/lessons/check.mjs
   'Corretto.': 'Correct.',
   'Riga {0}. ': 'Line {0}. ',
-  'Mantieni lo stesso numero di qubit e di bit classici del programma iniziale.':
+  'Mantieni invariati sia il numero di qubit sia quello di bit classici del programma iniziale.':
     'Keep the same number of qubits and classical bits as in the initial program.',
-  'Per l’esito {0} il programma calcola una probabilità di {1}, mentre l’esercizio richiede {2}.':
+  'Per l’esito {0} il programma dà una probabilità pari a {1}, mentre quella richiesta è {2}.':
     'For outcome {0} the program gives a probability of {1}, while the exercise requires {2}.',
-  'Il programma ammette anche esiti che l’esercizio esclude.':
+  'Il programma assegna una probabilità positiva anche a esiti esclusi dall’esercizio.':
     'The program allows additional outcomes that the exercise rules out.',
-  'L’esercizio non prevede misure intermedie.':
-    'The exercise does not provide for intermediate measurements.',
-  'Le probabilità coincidono con quelle richieste, ma le fasi relative sono diverse.':
+  'Una misura intermedia o un reset ha generato più rami di esecuzione. Il correttore può confrontare gli stati finali soltanto se l’esecuzione segue un unico ramo.':
+    'An intermediate measurement or a reset created several branches. To compare final states, the checker needs a single branch.',
+  'Le probabilità nella base di calcolo coincidono con quelle richieste. Controlla le fasi relative fra le ampiezze.':
     'The probabilities match the requested ones, but the relative phases differ.',
   'Lo stato finale è diverso da quello richiesto.': 'The final state is different from the one required.',
-  'Per questo esercizio il circuito deve contenere soltanto porte ed eventuali barriere.':
+  'In questo esercizio il circuito può contenere soltanto porte e barriere.':
     'For this exercise the circuit may contain only gates and optional barriers.',
-  'Con l’ingresso |{0}⟩ il risultato è diverso da quello richiesto.':
+  'Per l’ingresso |{0}⟩ lo stato in uscita differisce da quello richiesto.':
     'With the input |{0}⟩ the result is different from the one required.',
-  'Sui singoli stati della base la trasformazione dà il risultato richiesto. Per una loro sovrapposizione le fasi relative differiscono da quelle previste.':
+  'Il circuito trasforma correttamente ciascuno stato della base preso singolarmente. Applicato alla loro sovrapposizione uniforme, produce fasi relative diverse da quelle richieste.':
     'The transformation gives the required result for each basis state separately. For a superposition, the relative phases differ from the expected ones.',
   // lab/lessons/study.mjs
   'Probabilità dei risultati': 'Probabilities of the results',
   'LEZIONE {0}': 'LESSON {0}',
-  'Le lezioni si possono consultare singolarmente o seguire nell’ordine proposto. Gli esempi si aprono nell’editor, dove si può eseguire il programma per intero oppure esaminare l’effetto di ciascuna operazione.':
+  'Puoi seguire le lezioni nell’ordine proposto o consultarle singolarmente. Aprendo un esempio nell’editor puoi eseguire l’intero programma oppure seguire passo per passo l’evoluzione dello stato.':
     'The lessons can be read individually or in the suggested order. Examples open in the editor, where you can run the entire program or examine each operation in turn.',
   'Glossario e indici': 'Glossary and indexes',
   'Slide del modulo (PDF)': 'Slides of the module (PDF, in Italian)',
@@ -2536,7 +2543,7 @@ export default {
   'Inserisci {0}': 'Insert {0}',
   Guida: 'Guide',
   'Le porte': 'The gates',
-  'Nel circuito il colore ambra identifica le porte che modificano soltanto le fasi e il blu quelle che combinano o scambiano le ampiezze.':
+  'Nel circuito le porte in ambra agiscono soltanto sulle fasi, mentre quelle in blu combinano o scambiano le ampiezze.':
     'In the circuit, amber marks gates that change only phases and blue marks gates that combine or exchange amplitudes.',
   'Il corso comprende altri 87 esperimenti, raccolti in ':
     'The course includes 87 further experiments, collected in ',
@@ -2547,7 +2554,7 @@ export default {
   // lab/page/main.mjs
   '// Il circuito prepara una coppia di Bell e misura entrambi i qubit.\n\n// I due qubit si trovano inizialmente nello stato |00⟩.\nqubit[2] q;\n// Il registro classico conserva gli esiti delle misure.\nbit[2] c;\n\n// H prepara q[1] in una sovrapposizione con ampiezze uguali.\nh q[1];\n// La CNOT inverte q[0] nella sola componente in cui q[1] vale 1.\ncx q[1], q[0];\n// Gli esiti 00 e 11 hanno entrambi probabilità 1/2.\nc = measure q;\n':
     '// The circuit prepares a Bell pair and measures both qubits.\n\n// The two qubits start in state |00⟩.\nqubit[2] q;\n// The classical register stores the measurement outcomes.\nbit[2] c;\n\n// H prepares q[1] in a superposition with equal amplitudes.\nh q[1];\n// CNOT flips q[0] only in the component where q[1] is 1.\ncx q[1], q[0];\n// Outcomes 00 and 11 each have probability 1/2.\nc = measure q;\n',
-  'Se prosegui, perderai le modifiche al programma. Per conservarle, annulla questa operazione e scarica il file.':
+  'Se prosegui, perderai le modifiche al programma. Per salvarle, annulla l’operazione e scarica il file.':
     'Continuing will discard your changes to the program. To keep them, cancel this action and download the file.',
   'Apri il laboratorio in una scheda separata.': 'Open the laboratory in a separate tab.',
   'Questa pagina non consente di avviare il laboratorio al suo interno.':
@@ -2555,11 +2562,11 @@ export default {
   // lab/page/run.mjs
   'Eseguito il programma su {0} in {1}. Con «Passo» puoi ripercorrerlo dall’inizio.':
     'Ran the program on {0} in {1}. Select “Step” to follow it from the start.',
-  'Il circuito è aggiornato. Seleziona «Esegui» per calcolare i risultati.':
+  'Il circuito mostra le modifiche apportate al programma. Per calcolare i nuovi risultati, seleziona «Esegui».':
     'The circuit is up to date. Select “Run” to compute the results.',
   // lab/page/sharing.mjs
   'circuito.qasm': 'circuit.qasm',
-  'Il programma supera la lunghezza consentita per un collegamento. Puoi salvarlo scaricando il file.':
+  'Il programma è troppo lungo per essere incluso nel collegamento. Puoi conservarne una copia scaricando il file.':
     'The program is too long to share as a link. Download the file to save it.',
   'Il collegamento copiato apre il programma nell’editor.':
     'The copied link opens the program in the editor.',
@@ -2570,43 +2577,43 @@ export default {
   // lab/page/story.mjs
   ' e ': ' and ',
   'La porta lascia invariato lo stato corrente.': 'The gate leaves the current state unchanged.',
-  'Tutte le ampiezze acquistano la stessa fase globale, che non influisce sulle probabilità di alcuna misura.':
+  'La porta moltiplica tutte le ampiezze per lo stesso fattore di fase. Questa fase globale lascia invariate le probabilità degli esiti di qualunque misura.':
     'All amplitudes acquire the same global phase, which leaves the probabilities of every measurement unchanged.',
-  'La fase cambia per più di quattro componenti, fra cui {0}. Le probabilità nella base di calcolo restano invariate.':
+  'La porta modifica la fase di più di quattro componenti, fra cui {0}, conservando i moduli delle ampiezze e quindi le probabilità nella base di calcolo.':
     'The phase changes for more than four components, including {0}. Probabilities in the computational basis stay the same.',
-  'La variazione di fase interessa {0} e lascia invariate le probabilità nella base di calcolo.':
+  'La porta modifica la fase di {0} senza alterare i moduli delle ampiezze. Le probabilità nella base di calcolo restano quindi invariate.':
     'The phase change affects {0} and leaves probabilities in the computational basis unchanged.',
   'Il numero di ampiezze non nulle rimane pari a {0}.': 'The number of nonzero amplitudes remains {0}.',
   'Il numero di ampiezze non nulle passa da {0} a {1}.':
     'The number of nonzero amplitudes changes from {0} to {1}.',
-  ' Dopo la porta, ciascuno dei qubit {0} è entangled con il resto del registro.':
+  ' Per effetto della porta, ciascuno dei qubit {0} risulta entangled con il resto del registro.':
     ' After the gate, each of the qubits {0} is entangled with the rest of the register.',
-  ' Dopo la porta, il qubit {0} è entangled con il resto del registro.':
+  ' Per effetto della porta, il qubit {0} risulta entangled con il resto del registro.':
     ' After the gate, qubit {0} is entangled with the rest of the register.',
   ' L’operazione elimina l’entanglement di {0} con il resto del registro.':
     ' The operation removes the entanglement of {0} with the rest of the register.',
-  'All’inizio dell’esecuzione ogni qubit si trova nello stato |0⟩.':
+  'All’inizio dell’esecuzione tutti i qubit del registro sono nello stato |0⟩.':
     'At the start of the run each qubit is in state |0⟩.',
-  'L’operazione viene omessa perché la condizione sui bit classici non è soddisfatta.':
+  'La condizione sui bit classici non è soddisfatta, perciò il simulatore omette l’operazione.':
     'The operation is skipped because the condition on the classical bits is not satisfied.',
   'La misura di {0} dà {1} con certezza e lascia invariato lo stato.':
     'Measuring {0} gives {1} with certainty and leaves the state unchanged.',
-  'La misura di {0} dà {1}, esito che prima della misura aveva probabilità {2}. Per ottenere il nuovo stato si conservano le componenti compatibili con l’esito e si normalizza il vettore risultante.':
+  'La misura di {0} ha dato {1}, esito che aveva probabilità {2} subito prima della misura. Lo stato successivo si ottiene conservando le sole componenti compatibili con l’esito e normalizzando il vettore risultante.':
     'Measuring {0} gives {1}, an outcome whose probability before measurement was {2}. To obtain the new state, keep the components compatible with the outcome and normalise the resulting vector.',
-  'Dopo il reset il qubit {0} si trova nello stato |0⟩.': 'After the reset, qubit {0} is in state |0⟩.',
+  'Il reset riporta il qubit {0} nello stato |0⟩.': 'After the reset, qubit {0} is in state |0⟩.',
   'L’istruzione {0} {1}. {2}': 'The instruction {0} {1}. {2}',
   // lab/views/amplitudes.mjs
   'Ampiezze diverse da zero: {0} su {1}.': 'Amplitudes other than zero: {0} of {1}.',
-  ' Sono mostrati i {0} stati finali più probabili. Probabilità esclusa dalla vista: {1}.':
+  ' La figura mostra i {0} stati di base più probabili al termine del passo. La probabilità complessiva degli stati omessi è {1}.':
     ' Showing the {0} most probable final states. Probability outside this view: {1}.',
-  'Il raggio del disco rappresenta il modulo dell’ampiezza. La freccia e il colore ne indicano la fase, misurata in senso antiorario a partire dalla semiretta orizzontale diretta verso destra. La percentuale esprime la probabilità, pari al quadrato del modulo.':
+  'Il raggio del disco indica il modulo dell’ampiezza, il cui quadrato dà la probabilità espressa in percentuale. La freccia e il colore indicano la fase dell’ampiezza, misurata in senso antiorario a partire dalla semiretta orizzontale diretta verso destra.':
     'The radius of the disc represents the magnitude of the amplitude. The arrow and colour indicate its phase, measured anticlockwise from the positive horizontal axis. The percentage gives the probability, equal to the squared magnitude.',
   // lab/views/bonds.mjs
   'Questa vista è disponibile per registri fino a {0} qubit.':
     'This view is available for registers of up to {0} qubits.',
   'Informazione mutua fra coppie di qubit': 'Mutual information between pairs of qubits',
   'Entropia dei singoli qubit': 'Single-qubit entropies',
-  'Poiché lo stato dell’intero registro è puro, un qubit con entropia positiva è entangled con il resto del registro. Il numero accanto a ogni linea esprime in bit l’informazione mutua fra i due qubit collegati. Per due bit classici l’informazione mutua vale al massimo un bit, mentre per una coppia di Bell vale due bit.':
+  'Il numero accanto a ogni linea indica in bit l’informazione mutua fra i due qubit collegati. Per una coppia di Bell vale due bit, mentre per due bit classici può valere al più un bit. Poiché lo stato dell’intero registro è puro, un’entropia positiva indica che il singolo qubit è entangled con il resto del registro.':
     'Since the whole register is in a pure state, a qubit with positive entropy is entangled with the rest of the register. The number beside each line gives the mutual information in bits between the two qubits it joins. For two classical bits the mutual information is at most one bit, while for a Bell pair it is two bits.',
   // lab/views/interference.mjs
   'nessun contributo': 'no contribution',
@@ -2617,27 +2624,27 @@ export default {
   'sono perpendicolari': 'they are perpendicular',
   'si cancellano in parte': 'they partly cancel out',
   'da ': 'from ',
-  'Seleziona «Passo» per esaminare i contributi a ciascuna ampiezza dopo l’operazione.':
+  'Seleziona «Passo» per vedere come si sommano i contributi a ciascuna ampiezza in uscita.':
     'Select “Step” to examine the contributions to each amplitude after the operation.',
-  'Ogni freccia colorata rappresenta il prodotto di un’ampiezza iniziale per l’elemento corrispondente della matrice. La freccia tratteggiata indica la somma dei contributi, cioè la nuova ampiezza.':
+  'Ogni freccia colorata rappresenta il prodotto di un’ampiezza in ingresso per il corrispondente elemento della matrice. Quando i contributi sono più di uno, la freccia tratteggiata ne indica la somma, ossia l’ampiezza in uscita.':
     'Each coloured arrow represents an input amplitude multiplied by the corresponding matrix element. The dashed arrow shows the sum of these contributions, the new amplitude.',
-  ' L’operazione interessa {0} stati e la figura ne mostra {1}.':
+  ' Dei {0} stati interessati dall’operazione, la figura ne mostra {1}.':
     ' The operation affects {0} states and the plot shows {1}.',
   // lab/views/matrix.mjs
   'Le colonne corrispondono agli stati in ingresso e le righe a quelli in uscita. In entrambi i casi l’ordine è ':
     'Columns correspond to input states and rows to output states. In both cases the order is ',
   'Seleziona «Passo» per esaminare la matrice della porta o i proiettori della misura.':
     'Select “Step” to examine the gate matrix or the measurement projectors.',
-  'A ogni esito della misura corrisponde un proiettore che conserva le componenti compatibili con l’esito e annulla le altre. Il quadrato della norma del vettore ottenuto dà la probabilità dell’esito.':
+  'Il proiettore associato a ciascun esito conserva le componenti del vettore di stato compatibili con quell’esito e annulla le altre. La probabilità dell’esito è il quadrato della norma del vettore proiettato.':
     'Each measurement outcome has a projector that retains the components compatible with that outcome and sets the others to zero. The squared norm of the resulting vector gives the outcome probability.',
-  'L’istruzione reset misura il qubit e applica X se l’esito è 1. In entrambi i casi il qubit si trova infine nello stato |0⟩.':
+  'Per riportare il qubit nello stato |0⟩, l’istruzione reset esegue una misura e applica la porta X soltanto se l’esito è 1.':
     'The reset instruction measures the qubit and applies X if the outcome is 1. In either case the qubit ends in state |0⟩.',
   'probabilità ': 'probability ',
   'La porta {0} {1}.': 'Gate {0} {1}.',
-  ' Sui vettori della base che non soddisfano i controlli, la porta agisce come l’identità.':
+  ' La porta lascia invariati i vettori della base per i quali almeno un controllo non è soddisfatto.':
     ' The gate acts as the identity on basis states that do not satisfy the controls.',
-  'La vista mostra la matrice completa per porte su un massimo di tre qubit. Questa porta ne coinvolge di più e lascia invariati i vettori della base per i quali almeno un controllo non è soddisfatto.':
-    'The full matrix is shown for gates on up to three qubits. This gate acts on more than three and leaves unchanged any basis state for which at least one control is not satisfied.',
+  'La matrice completa è disponibile per porte che agiscono al massimo su tre qubit. La porta selezionata ne coinvolge di più.':
+    'This gate acts on more than three qubits. The full matrix is shown for gates on up to three qubits.',
   // lab/views/outcomes.mjs
   'Ordine delle cifre: ': 'Order of the digits: ',
   'Bit letto: ': 'Bit read: ',
@@ -2645,11 +2652,11 @@ export default {
   'Probabilità esatta': 'Exact probability',
   'Su ': 'Out of ',
   Ripetizioni: 'Repetitions',
-  'Il programma non registra esiti di misura. Le probabilità si riferiscono a una misura di tutti i qubit al termine dell’esecuzione.':
+  'Poiché il programma non registra esiti di misura, le probabilità riportate si riferiscono a una misura di tutti i qubit alla fine dell’esecuzione.':
     'The program records no measurement outcomes. The probabilities refer to measuring all qubits at the end of the run.',
   'Ripetizioni ': 'Repetitions ',
   'Ripeti il campione': 'Draw again',
-  'La barra rappresenta la probabilità calcolata per ciascun esito. Il tratto che l’accompagna indica la frequenza relativa nel campione, ottenuta dividendo il numero di occorrenze dell’esito per il numero di ripetizioni.':
+  'Per ciascun esito la barra indica la probabilità calcolata e il tratto che l’accompagna la frequenza relativa nel campione. Per ricavare la frequenza relativa si divide il numero di occorrenze dell’esito per il numero di ripetizioni.':
     'The bar represents the calculated probability of each outcome. The accompanying mark shows the relative frequency in the sample, obtained by dividing the number of occurrences of the outcome by the number of repetitions.',
   '{0} esiti possibili': '{0} possible outcomes',
   'L’asse orizzontale riporta il valore intero di ciascuna sequenza binaria. Gli esiti più probabili sono ':
@@ -2658,6 +2665,6 @@ export default {
   'stato puro': 'pure state',
   'stato massimamente misto': 'maximally mixed state',
   'stato misto, vettore di lunghezza {0}': 'mixed state, vector length {0}',
-  'Il polo nord rappresenta lo stato |0⟩. Le direzioni + e +i corrispondono a sovrapposizioni di |0⟩ e |1⟩ con ampiezze di uguale modulo e fase relativa rispettivamente di 0° e 90°. Poiché lo stato del registro è puro, un vettore più corto del raggio della sfera indica entanglement fra il qubit e il resto del registro.':
+  'Il polo nord rappresenta lo stato |0⟩. Alle direzioni + e +i corrispondono sovrapposizioni di |0⟩ e |1⟩ con ampiezze di uguale modulo e fase relativa rispettivamente di 0° e 90°. Per uno stato puro dell’intero registro, un vettore che termina all’interno della sfera indica che il qubit è entangled con il resto del registro.':
     'The north pole represents state |0⟩. The + and +i directions correspond to superpositions of |0⟩ and |1⟩ with equal amplitude magnitudes and relative phases of 0° and 90°, respectively. Since the register is in a pure state, a vector shorter than the sphere’s radius indicates entanglement between the qubit and the rest of the register.',
 };

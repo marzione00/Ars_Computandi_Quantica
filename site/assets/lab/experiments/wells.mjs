@@ -153,7 +153,7 @@ export function mount(host) {
     el(
       'p',
       {},
-      it`Un elettrone si muove in due buche larghe un nanometro ciascuna. In assenza di dislivello entrambe sono profonde 1 eV. Il primo grafico mostra il potenziale, i due livelli di energia più bassi e la densità di probabilità. Il secondo segue per due periodi la probabilità di trovare l’elettrone a destra.`,
+      it`Le due buche in cui si muove l’elettrone sono larghe un nanometro ciascuna e, quando i fondi sono alla stessa quota, hanno entrambe profondità di 1 eV. Nel primo grafico sono rappresentati il potenziale, i due livelli di energia più bassi e la densità di probabilità. Nel secondo si segue per due periodi la probabilità di trovare l’elettrone a destra.`,
     ),
     svg(
       'svg',
@@ -173,7 +173,7 @@ export function mount(host) {
         class: 'plot',
         viewBox: `0 0 ${W} 82`,
         role: 'img',
-        'aria-label': it`La probabilità a destra nel tempo`,
+        'aria-label': it`Probabilità di trovare l’elettrone nella metà destra in funzione del tempo`,
       },
       svg('path', { class: 'grid', d: `M0 4H${W}M0 41H${W}M0 78H${W}` }),
       chance,
@@ -206,7 +206,7 @@ export function mount(host) {
     el(
       'p',
       { class: 'aside' },
-      it`Fra le sovrapposizioni dei due autostati di energia più bassa si sceglie come stato iniziale quella che massimizza la probabilità di trovare l’elettrone a sinistra. Il tempo necessario per raggiungere il primo massimo a destra dipende dalla separazione fra i livelli, mentre la durata dell’animazione rimane fissa. Alzando il fondo della buca sinistra si riduce la probabilità massima di passaggio.`,
+      it`Fra le sovrapposizioni dei due autostati di energia più bassa, lo stato iniziale è quello che rende massima la probabilità di trovare l’elettrone a sinistra. La separazione fra i livelli determina il tempo necessario perché la probabilità a destra raggiunga il primo massimo. La durata della riproduzione rimane fissa anche quando cambia il periodo del moto. Alzando il fondo della buca sinistra si riduce la probabilità massima di passaggio.`,
     ),
   );
   begin();

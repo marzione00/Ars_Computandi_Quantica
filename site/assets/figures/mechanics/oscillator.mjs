@@ -36,10 +36,10 @@ export function levels() {
   const moving = scene.wire([at(0)], 'curve blue');
   scene.room(at(0, 4.6));
   const steps = [
-    it`Lo stato fondamentale ha energia ħω/2. La sua funzione d’onda è una gaussiana priva di nodi, centrata nel minimo del potenziale.`,
-    it`Applicando l’operatore di creazione allo stato fondamentale si ottiene il primo stato eccitato, di energia 3ħω/2. La funzione d’onda si annulla al centro.`,
+    it`La funzione d’onda dello stato fondamentale, di energia ħω/2, è una gaussiana priva di nodi e centrata nel minimo del potenziale.`,
+    it`L’operatore di creazione trasforma lo stato fondamentale nel primo stato eccitato, di energia 3ħω/2, la cui funzione d’onda ha un nodo al centro.`,
     it`Nel secondo stato eccitato, di energia 5ħω/2, la funzione d’onda presenta due nodi simmetrici rispetto al centro.`,
-    it`Al livello n = 3 si contano tre nodi. In tutti e quattro i livelli la funzione d’onda si estende oltre i punti di inversione del moto classico, indicati dagli estremi dei segmenti tratteggiati.`,
+    it`Al livello n = 3 si contano tre nodi. Per tutti e quattro i livelli la funzione d’onda si estende oltre i punti di inversione del moto classico, segnati dagli estremi dei segmenti tratteggiati.`,
   ];
   function show(k, t) {
     // From a level to the next the wave turns, in the plane of the two functions, from one to the other.
@@ -99,10 +99,10 @@ export function swing() {
   const angles = [0, TURN / 4, TURN / 2, TURN];
   const ratio = breathing(widths[1], TURN / 4) / widths[1];
   const steps = [
-    it`I centri dei due pacchetti partono da fermi nella stessa posizione. La larghezza iniziale del pacchetto color ambra è metà di quella dello stato coerente, in blu.`,
-    it`Dopo un quarto di periodo i due centri attraversano la posizione di equilibrio. La larghezza dello stato coerente è invariata, mentre quella dell’altro pacchetto è ${number(ratio, 0)} volte il suo valore iniziale.`,
-    it`Dopo mezzo periodo i centri raggiungono il punto di inversione opposto. Il pacchetto in ambra ha già riacquistato la larghezza iniziale, che si ripete due volte per periodo.`,
-    it`Al termine del periodo le due densità riprendono il profilo iniziale. Poiché i livelli sono equidistanti, tutte le fasi relative tornano ai valori di partenza per qualunque pacchetto.`,
+    it`I due pacchetti hanno inizialmente lo stesso centro e velocità media nulla. Il pacchetto color ambra è largo la metà di quello blu, che rappresenta lo stato coerente.`,
+    it`Dopo un quarto di periodo i due centri attraversano insieme la posizione di equilibrio. Lo stato coerente conserva la propria larghezza, mentre quella del pacchetto color ambra è ${number(ratio, 0)} volte la larghezza iniziale.`,
+    it`Dopo mezzo periodo i due centri raggiungono il punto di inversione opposto. Il pacchetto color ambra ha già riacquistato la larghezza iniziale, che si ripresenta due volte per periodo.`,
+    it`Al termine del periodo le due densità riprendono il profilo iniziale. Poiché i livelli di energia sono equidistanti, dopo un periodo si ritrovano le fasi relative iniziali per qualunque sovrapposizione di autostati.`,
   ];
   function show(k, t) {
     const angle = between(angles, k, t);
@@ -149,10 +149,10 @@ export function climb() {
   const told = angles.map(angle => filled(angle, count));
   const beyond = 1 - told[3][0].reduce((sum, p) => sum + p, 0);
   const steps = [
-    it`Entrambi i sistemi sono inizialmente nello stato fondamentale. L’altezza di ciascuna colonna indica la probabilità di occupare il livello corrispondente.`,
-    it`Con un impulso di area π/2 i due livelli a destra sono equiprobabili. Nell’oscillatore armonico è già popolato anche il livello 2, con probabilità di circa il ${percent(told[1][0][2], 0)}.`,
-    it`Con un impulso di area π il sistema a destra passa al livello 1 con certezza. Nell’oscillatore la probabilità di occupare lo stesso livello è circa il ${percent(told[2][0][1], 0)}, perché l’impulso eccita più transizioni.`,
-    it`Quando l’area dell’impulso raggiunge 2π, il sistema a destra torna al livello 0. Nell’oscillatore circa il ${percent(beyond, 0)} della probabilità complessiva si distribuisce fra i livelli superiori al 7, fuori dal grafico.`,
+    it`Le colonne indicano le probabilità di occupazione dei singoli livelli. In entrambi i sistemi, preparati nello stato fondamentale, tutta la probabilità è inizialmente concentrata sul livello 0.`,
+    it`Con un impulso di area π/2 i due livelli del sistema a destra sono equiprobabili. Nell’oscillatore, a sinistra, la probabilità di occupare il livello 2 è già circa il ${percent(told[1][0][2], 0)}.`,
+    it`Con un impulso di area π il sistema a destra raggiunge con certezza il livello 1. Nell’oscillatore lo stesso livello ha una probabilità di occupazione di circa il ${percent(told[2][0][1], 0)}, poiché l’impulso eccita più transizioni.`,
+    it`Quando l’area dell’impulso raggiunge 2π, il sistema a destra torna al livello 0. Nell’oscillatore la probabilità di occupare uno dei livelli superiori al 7, esclusi dal grafico, è circa il ${percent(beyond, 0)}.`,
   ];
   function show(k, t) {
     filled(between(angles, k, t), count).forEach((row, i) =>

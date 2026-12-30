@@ -28,7 +28,7 @@ const [W, H] = [800, 260];
 const LONGEST = 6; // micrometres on the drawing
 const VISIBLE = [0.38, 0.75];
 
-export const title = it`Lo spettro del corpo nero`;
+export const title = it`Spettro di emissione del corpo nero`;
 export function mount(host) {
   const set = { heat: 3000, wave: 2 };
   const across = wave => (wave / LONGEST) * W;
@@ -82,7 +82,7 @@ export function mount(host) {
     el(
       'p',
       {},
-      it`Le tre curve rappresentano lo spettro di emissione del corpo nero secondo la legge di Planck, la legge di Wien e il principio classico di equipartizione. Quando varia la temperatura, il grafico adegua la scala verticale per mantenere alla stessa altezza il massimo della curva di Planck.`,
+      it`Le tre curve descrivono lo spettro di emissione del corpo nero secondo le leggi di Planck e di Wien e il principio classico di equipartizione. Al variare della temperatura cambia anche la scala verticale, in modo che il massimo della curva di Planck rimanga alla stessa altezza sul grafico.`,
     ),
     svg(
       'svg',
@@ -90,7 +90,7 @@ export function mount(host) {
         class: 'plot',
         viewBox: `0 0 ${W} ${H + 24}`,
         role: 'img',
-        'aria-label': it`Lo spettro previsto dalle tre leggi`,
+        'aria-label': it`Spettri di emissione previsti dalle tre leggi`,
       },
       svg('rect', {
         class: 'visible',
@@ -124,7 +124,7 @@ export function mount(host) {
     el(
       'p',
       { class: 'aside' },
-      it`La fascia chiara delimita lo spettro visibile. Alle piccole lunghezze d’onda la previsione classica cresce senza limite e supera la scala del grafico. Alle grandi lunghezze d’onda la curva classica si avvicina a quella di Planck, mentre la curva di Wien se ne discosta.`,
+      it`La fascia chiara delimita la regione visibile dello spettro. Al tendere a zero della lunghezza d’onda, la previsione classica cresce senza limite ed esce dalla scala del grafico. Alle grandi lunghezze d’onda la curva classica si avvicina a quella di Planck, da cui si discosta invece la curva di Wien.`,
     ),
   );
   draw();

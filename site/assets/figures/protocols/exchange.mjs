@@ -53,10 +53,10 @@ export function dense() {
   const [a, b] = [scene.packet('blue').write('a'), scene.packet('amber').write('b')];
   const result = scene.plate([BOB, Y - 60, 30], [50, -80], it`Messaggio 11`, 'green');
   const steps = [
-    it`Prima che Alice scelga il messaggio, una sorgente distribuisce i qubit di una coppia di Bell. Alice riceve il qubit a e Bob il qubit b.`,
-    it`A ciascun messaggio di due bit corrisponde una delle quattro operazioni sul qubit a. Per codificare 11 Alice applica prima X e poi Z.`,
-    it`Alice invia a Bob il qubit a. Poiché Bob possiede già il qubit b, dopo la codifica basta trasmettere un solo qubit.`,
-    it`La misura congiunta nella base di Bell permette a Bob di distinguere i quattro stati ortogonali della coppia. In questo caso l’esito identifica il messaggio 11.`,
+    it`Prima che Alice scelga il messaggio, la sorgente distribuisce una coppia di Bell fra Alice e Bob. Ad Alice spetta il qubit a e a Bob il qubit b.`,
+    it`Alice codifica i due bit scegliendo fra quattro operazioni sul qubit a. Al messaggio 11 corrisponde il prodotto ZX, in cui si applica prima X e poi Z.`,
+    it`Poiché Bob possiede già il qubit b, per comunicargli i due bit del messaggio Alice invia soltanto il qubit a.`,
+    it`Ricevuto il qubit di Alice, Bob misura la coppia nella base di Bell. La misura distingue i quattro stati ortogonali e in questa prova identifica il messaggio 11.`,
   ];
   function show(k, t) {
     const place = {
@@ -95,10 +95,10 @@ export function teleport() {
   );
   const steps = [
     it`Alice dispone del qubit m nello stato incognito ψ e del qubit a, che forma una coppia di Bell con il qubit b di Bob.`,
-    it`Alice misura m e a nella base di Bell. I quattro esiti sono equiprobabili e, dopo la misura, il qubit m non conserva più lo stato ψ.`,
-    it`Per l’esito 10 il qubit di Bob si trova nello stato Zψ. Finché ignora l’esito di Alice, Bob descrive il proprio qubit con lo stesso stato massimamente misto per ogni ψ.`,
-    it`Alice trasmette sul canale classico i due bit 10 che identificano l’esito della misura. Da questi bit Bob ricava quale operazione applicare al qubit b.`,
-    it`Bob applica Z al qubit b. Poiché due applicazioni successive di Z equivalgono all’identità, il qubit b assume lo stato iniziale ψ del qubit m.`,
+    it`Alice misura congiuntamente m e a nella base di Bell. Ciascuno dei quattro esiti ha probabilità 1/4 e il qubit m dopo la misura non conserva più lo stato iniziale ψ.`,
+    it`Se Alice ottiene 10, lo stato del qubit b condizionato a questo esito è Zψ. Prima di conoscere l’esito, Bob attribuisce a b lo stato massimamente misto, indipendentemente da ψ.`,
+    it`Alice comunica a Bob l’esito 10 attraverso il canale classico. I due bit ricevuti indicano a Bob quale operazione applicare al qubit b.`,
+    it`Bob applica Z al qubit b, che si trova nello stato Zψ. Poiché Z² è l’identità, si ottiene ψ, lo stato iniziale del qubit m.`,
   ];
   function show(k, t) {
     const apart = k === 0 ? t : 1;

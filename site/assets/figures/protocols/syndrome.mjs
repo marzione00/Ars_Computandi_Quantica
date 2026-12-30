@@ -47,10 +47,10 @@ export function figure() {
     const [left, right] = syndrome(flipped);
     const fixed = recovered([left, right]);
     if (!flipped.length)
-      return it`Nei due termini |000⟩ e |111⟩ le cifre adiacenti sono uguali. I controlli danno quindi la stessa sindrome 00 e conservano la sovrapposizione fra i due termini.`;
+      return it`Nei due termini |000⟩ e |111⟩ le cifre di ogni coppia adiacente coincidono. I controlli restituiscono la sindrome 00 in entrambi i casi e preservano la sovrapposizione dei due termini.`;
     if (flipped.length === 1)
       return it`L’inversione di q${flipped[0]} cambia la parità delle coppie che lo contengono. Se si ammette una sola inversione, la sindrome ${left}${right} identifica senza ambiguità il qubit q${fixed} da correggere.`;
-    return it`Invertendo q0 e q1 si ottiene la sindrome ${left}${right}, identica a quella di una sola inversione su q${fixed}. La correzione inverte anche il terzo qubit e scambia i due stati logici.`;
+    return it`L’inversione di q0 e q1 produce la sindrome ${left}${right}, identica a quella di un’inversione del solo q${fixed}. La correzione prevista per un errore singolo inverte quindi il terzo qubit e scambia i due stati logici.`;
   });
   function show(k, t) {
     const flipped = ERRORS[k];

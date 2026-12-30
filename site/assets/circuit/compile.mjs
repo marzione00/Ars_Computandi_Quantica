@@ -38,7 +38,7 @@ class Reader {
   /** Reads something that can contain another of its kind. */
   inside(read) {
     if (++this.depth > MAX_DEPTH)
-      this.fail(it`L’annidamento delle espressioni o dei blocchi supera il limite del laboratorio.`);
+      this.fail(it`Le espressioni o i blocchi sono annidati oltre il limite consentito dal laboratorio.`);
     const found = read();
     this.depth--;
     return found;
@@ -65,7 +65,7 @@ class Reader {
     throw new ProgramError(
       message,
       line,
-      text === ';' ? it`Il punto e virgola indica la fine dell’istruzione.` : '',
+      text === ';' ? it`Chiudi l’istruzione con un punto e virgola.` : '',
     );
   }
   name() {
@@ -387,7 +387,7 @@ class Compiler {
           : it`Il laboratorio ammette al massimo 32 bit classici.`,
         line,
         kind === 'qubit'
-          ? it`Per ogni qubit aggiunto raddoppia il numero di ampiezze da conservare in memoria.`
+          ? it`Ogni qubit aggiunto raddoppia il numero di ampiezze da conservare in memoria.`
           : '',
       );
     const register = { name, kind, size: count, start, alone: !size };
@@ -399,7 +399,7 @@ class Compiler {
     const { name, line } = operand;
     if (wires?.has(name)) {
       if (operand.index || operand.from || operand.set)
-        throw new ProgramError(it`Il parametro ${name} indica un singolo qubit e si usa senza indice.`, line);
+        throw new ProgramError(it`Usa il parametro ${name} senza indice, perché indica un solo qubit.`, line);
       return [wires.get(name)];
     }
     const register = this.byName.get(name);
@@ -407,7 +407,7 @@ class Compiler {
       throw new ProgramError(
         it`Il qubit ${name} non figura fra i parametri della porta.`,
         line,
-        it`Nel corpo della porta usa i nomi dei qubit indicati dopo gate.`,
+        it`Nel corpo della porta usa soltanto i nomi dei qubit dichiarati come parametri.`,
       );
     if (!register)
       throw new ProgramError(
@@ -420,8 +420,8 @@ class Compiler {
     if (register.kind !== kind)
       throw new ProgramError(
         kind === 'qubit'
-          ? it`${name} contiene bit classici, mentre l’operazione richiede un qubit.`
-          : it`${name} contiene qubit, mentre l’operazione richiede un bit classico.`,
+          ? it`Il registro ${name} contiene bit classici. Per questa operazione occorre un qubit.`
+          : it`Il registro ${name} contiene qubit. Per questa operazione occorre un bit classico.`,
         line,
       );
     let indices;
@@ -431,7 +431,7 @@ class Compiler {
     return indices.map(i => {
       if (i < 0 || i >= register.size)
         throw new ProgramError(
-          it`L’indice in ${name}[${i}] è fuori dai limiti del registro.`,
+          it`L’indice usato in ${name}[${i}] è fuori dall’intervallo ammesso.`,
           line,
           it`Gli indici di ${name} vanno da 0 a ${register.size - 1}.`,
         );
@@ -469,14 +469,17 @@ class Compiler {
     const lists = node.operands.map(one => this.places(one, 'qubit', scope, context.wires));
     const length = Math.max(...lists.map(one => one.length), 0);
     if (lists.some(one => one.length !== 1 && one.length !== length))
-      throw new ProgramError(it`I registri hanno lunghezze diverse.`, node.line);
+      throw new ProgramError(
+        it`Gli operandi che indicano più qubit devono avere tutti la stessa lunghezza.`,
+        node.line,
+      );
     for (let i = 0; i < length; i++) {
       const wires = lists.map(one => one[one.length === 1 ? 0 : i]);
       if (new Set(wires).size !== wires.length)
         throw new ProgramError(
           it`Lo stesso qubit compare più volte fra gli argomenti della porta.`,
           node.line,
-          it`Controllo e bersaglio devono essere qubit diversi.`,
+          it`Controlla i nomi e gli indici dei qubit passati alla porta.`,
         );
       const outer = wires.slice(0, controls).map((wire, k) => ({ wire, on: signs[k] }));
       for (let k = 0; k < times; k++) this.one(node, params, outer, wires.slice(controls), inverse, context);
@@ -489,7 +492,7 @@ class Compiler {
       throw new ProgramError(
         it`La porta ${name} non è definita.`,
         line,
-        it`Consulta l’elenco delle porte nella Guida oppure definisci la porta con gate.`,
+        it`Verifica il nome nell’elenco delle porte della Guida oppure definisci la porta con gate.`,
       );
     const wantedWires = defined ? defined.wires.length : arity(GATES[name]);
     const wantedParams = defined ? defined.params.length : (GATES[name].params ?? 0);
@@ -536,7 +539,7 @@ class Compiler {
   expand(defined, params, outer, wires, inverse, context, line) {
     if ((context.depth ?? 0) > 12)
       throw new ProgramError(
-        it`Le chiamate fra le porte definite nel programma superano il limite di annidamento.`,
+        it`Le chiamate fra le porte definite nel programma superano il limite di annidamento del laboratorio.`,
         line,
       );
     const scope = new Map([...this.constants, ...defined.params.map((name, i) => [name, params[i]])]);
@@ -572,7 +575,7 @@ class Compiler {
     const side = compared ? node.left : node;
     if (!side.name || !this.byName.has(side.name) || (node.sign && !compared))
       throw new ProgramError(
-        it`La condizione deve riferirsi a un bit o a un registro classico, come in if (c == 1).`,
+        it`Specifica nella condizione un bit o un registro classico, come in if (c == 1).`,
         node.line ?? this.line,
       );
     const bits = this.places(side.index ? side : { name: side.name, line: side.line }, 'bit', scope);
@@ -583,7 +586,7 @@ class Compiler {
       this.line = context.line ?? node.line;
       if (context.wires && !['gate', 'barrier', 'for'].includes(node.do))
         throw new ProgramError(
-          it`Nella definizione di una porta sono ammessi soltanto richiami ad altre porte, barriere e cicli for.`,
+          it`Nel corpo di una porta puoi richiamare altre porte, inserire barriere e usare cicli for.`,
           node.line,
         );
       const { line } = node;
@@ -595,14 +598,17 @@ class Compiler {
         this.constants.set(node.name, scope.get(node.name));
       } else if (node.do === 'define') {
         if (GATES[node.name] || this.definitions.has(node.name))
-          throw new ProgramError(it`La porta ${node.name} esiste già.`, line);
+          throw new ProgramError(it`Il nome ${node.name} identifica già una porta.`, line);
         this.definitions.set(node.name, node);
       } else if (node.do === 'for') {
         for (const value of this.range(node.values, scope))
           this.run(node.body, new Map([...scope, [node.name, value]]), context);
       } else if (node.do === 'if') {
         if (context.condition)
-          throw new ProgramError(it`Il laboratorio non ammette condizioni annidate.`, line);
+          throw new ProgramError(
+            it`Il laboratorio non consente di inserire una condizione all’interno di un’altra.`,
+            line,
+          );
         // Both arms share an id, fresh on each expansion of a loop.
         const condition = { ...this.test(node.test, scope), block: this.ops.length };
         this.run(node.yes, scope, { ...context, condition });
@@ -620,7 +626,7 @@ class Compiler {
     const bits = to ? this.places(to, 'bit', scope) : wires.map(() => null);
     if (bits.length !== wires.length)
       throw new ProgramError(
-        it`Nella misura il numero di qubit (${wires.length}) deve coincidere con il numero di bit di destinazione (${bits.length}).`,
+        it`Il numero di qubit da misurare (${wires.length}) deve coincidere con quello dei bit in cui registrare gli esiti (${bits.length}).`,
         line,
       );
     wires.forEach((wire, i) => this.add({ kind: 'measure', wire, bit: bits[i] }, { ...context, line }));

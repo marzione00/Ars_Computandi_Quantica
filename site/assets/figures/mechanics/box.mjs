@@ -26,8 +26,8 @@ export function scales() {
   );
   const most = LEVELS.at(-1) ** 2;
   const steps = [
-    it`Le frequenze dei primi quattro modi della corda sono multipli interi della fondamentale. Fra due colonne verdi successive la differenza di altezza è quindi costante.`,
-    it`Alle stesse forme d’onda corrispondono, nella buca, energie proporzionali al quadrato dell’indice del modo. La quarta colonna blu raggiunge sedici volte l’altezza della prima.`,
+    it`Le colonne verdi crescono a intervalli regolari perché le frequenze dei primi quattro modi della corda sono multipli interi della frequenza fondamentale.`,
+    it`Nella buca le stesse forme d’onda corrispondono a energie proporzionali al quadrato dell’indice del modo. L’altezza della quarta colonna blu è quindi sedici volte quella della prima.`,
   ];
   function show(k, t) {
     LEVELS.forEach((n, i) => {
@@ -65,9 +65,9 @@ export function grid() {
   scene.room([244, 40, 196]);
   const told = COUNTS.map(count => percent(sampled(LEVEL, count), 1));
   const steps = [
-    it`Con tre punti interni, la spezzata blu approssima grossolanamente le tre semionde della sinusoide. L’energia calcolata raggiunge il ${told[0]} del valore esatto.`,
-    it`Con sette punti interni l’energia sale all’${told[1]} del valore esatto. La matrice delle differenze seconde è la stessa che descrive l’accoppiamento fra le perline in A.7.`,
-    it`Con quindici punti interni la spezzata segue da vicino la sinusoide e l’energia calcolata raggiunge il ${told[2]} del valore esatto.`,
+    it`Con tre soli punti interni la spezzata blu si discosta sensibilmente dalle tre semionde della sinusoide. L’energia calcolata è il ${told[0]} del valore esatto.`,
+    it`Portando a sette il numero dei punti interni si ottiene l’${told[1]} dell’energia esatta. La matrice delle differenze seconde coincide con quella che nella lezione A.7 descrive l’accoppiamento fra le perline.`,
+    it`Con quindici punti interni la spezzata segue più da vicino il profilo della sinusoide e l’energia calcolata raggiunge il ${told[2]} del valore esatto.`,
   ];
   function show(k, t) {
     drawn.forEach((parts, i) => {
@@ -106,10 +106,10 @@ export function motion() {
   );
   const shares = [0, 0.25, 0.5, 1];
   const steps = [
-    it`Le due componenti della funzione d’onda interferiscono costruttivamente a sinistra e distruttivamente a destra. La posizione media dista dalla parete sinistra circa ${number(mean(0), 2)} volte la larghezza della buca.`,
-    it`Dopo un quarto di periodo il termine d’interferenza si annulla. La densità è la media delle densità dei due stati stazionari e la posizione media coincide con il centro della buca.`,
-    it`Dopo mezzo periodo il termine d’interferenza ha cambiato segno. La posizione media, ora nella metà destra, dista dalla parete sinistra circa ${number(mean(0.5), 2)} volte la larghezza della buca.`,
-    it`Dopo un periodo la fase relativa fra le due componenti è variata di un giro completo. La densità e la posizione media riprendono i valori iniziali.`,
+    it`La sovrapposizione delle due componenti dà interferenza costruttiva a sinistra e distruttiva a destra. La posizione media dista dalla parete sinistra circa ${number(mean(0), 2)} volte la larghezza della buca.`,
+    it`Dopo un quarto di periodo il termine d’interferenza si annulla e la densità si riduce alla media delle densità dei due stati stazionari. Per simmetria la posizione media coincide allora con il centro della buca.`,
+    it`Dopo mezzo periodo il termine d’interferenza ha cambiato segno e la densità è maggiore nella metà destra. La distanza della posizione media dalla parete sinistra è ora circa ${number(mean(0.5), 2)} volte la larghezza della buca.`,
+    it`Nel corso di un periodo la fase relativa fra le due componenti varia di 2π, per cui la densità e la posizione media tornano ai valori iniziali.`,
   ];
   function show(k, t) {
     const share = between(shares, k, t);

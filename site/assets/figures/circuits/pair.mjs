@@ -31,10 +31,10 @@ export function figure() {
   const packet = scene.packet('amber');
   scene.room([corner(0)[0], 60, TALL], [corner(3)[0] + 25, 60, TALL]);
   const steps = [
-    it`I due qubit sono preparati nello stato |00⟩. La prima colonna ha altezza uno e le altre tre ampiezze sono nulle.`,
+    it`Nello stato iniziale |00⟩ la sola ampiezza diversa da zero è quella della prima colonna, di altezza uno.`,
     it`La porta H applicata al primo qubit produce una sovrapposizione di |00⟩ e |10⟩, entrambi con ampiezza 1/√2.`,
-    it`La CNOT lascia invariato |00⟩ e trasforma |10⟩ in |11⟩. Nello stato di Bell così ottenuto una misura nella base di calcolo dà 00 oppure 11 con uguale probabilità.`,
-    it`In questa prova la misura del primo qubit ha dato 1 e ha proiettato la coppia su |11⟩. Misurando il secondo qubit nella stessa base si ottiene quindi 1 con certezza.`,
+    it`La CNOT conserva il termine |00⟩ e trasforma |10⟩ in |11⟩ senza modificare le rispettive ampiezze. Nello stato di Bell così ottenuto una misura nella base di calcolo dà 00 e 11 con uguale probabilità.`,
+    it`In questa prova la misura del primo qubit ha dato 1. Poiché a questo esito corrisponde il solo termine |11⟩, la misura del secondo qubit nella stessa base dà anch’essa 1 con certezza.`,
   ];
   function show(k, t) {
     const now = MOMENTS[k];

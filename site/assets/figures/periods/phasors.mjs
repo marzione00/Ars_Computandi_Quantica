@@ -26,10 +26,10 @@ export function figure() {
   scene.plate([centre(7)[0], 116, 0], [30, 40], it`Indice y`);
   const steps = INPUTS.map(x => {
     if (!x)
-      return it`Per l’ingresso x = 0 le otto ampiezze hanno fase nulla e modulo 1/√8. Le frecce sono quindi parallele e concordi.`;
+      return it`Per x = 0 le otto frecce sono parallele, concordi e di uguale lunghezza perché tutte le ampiezze hanno fase nulla e modulo 1/√8.`;
     const turn = number((360 * x) / Q, 0);
     return x === 1
-      ? it`Per x = 1 la fase aumenta di ${turn}° ogni volta che l’indice y cresce di uno. Includendo il passaggio dall’ultima freccia alla prima si completa un giro.`
+      ? it`Per x = 1 a ogni incremento unitario dell’indice y la fase aumenta di ${turn}°. Con il passaggio dall’ultima freccia alla prima si completa un giro.`
       : it`Per x = ${x} lo sfasamento fra frecce consecutive è di ${turn}°. Negli otto passaggi, compreso il ritorno alla prima freccia, la fase compie ${x} giri completi.`;
   });
   function show(k, t) {

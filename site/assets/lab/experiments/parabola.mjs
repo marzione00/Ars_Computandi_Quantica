@@ -107,7 +107,7 @@ export function mount(host) {
     el(
       'p',
       {},
-      it`Il primo grafico sovrappone la densità di probabilità al profilo parabolico del potenziale. Il punto indica la posizione della particella classica. Il secondo grafico riporta la probabilità di trovare l’oscillatore in ciascun livello, da 0 a ${LEVELS - 1}. Le unità di lunghezza e di quantità di moto sono rispettivamente √(ħ/mω) e √(ħmω).`,
+      it`Nel primo grafico la densità di probabilità è sovrapposta al profilo parabolico del potenziale e il punto indica la posizione della particella classica. Nel secondo si leggono le probabilità di occupazione dei livelli da 0 a ${LEVELS - 1}. Le lunghezze sono espresse in unità di √(ħ/mω) e le quantità di moto in unità di √(ħmω).`,
     ),
     svg(
       'svg',
@@ -163,7 +163,7 @@ export function mount(host) {
     el(
       'p',
       { class: 'aside' },
-      it`Il potenziale è indipendente dal tempo, perciò le probabilità di occupazione dei livelli restano costanti durante il moto. Se la larghezza iniziale coincide con quella dello stato fondamentale, il pacchetto è uno stato coerente e il numero di quanti segue la distribuzione di Poisson. Se la larghezza è diversa e lo spostamento iniziale è nullo, la simmetria della funzione d’onda esclude i livelli dispari.`,
+      it`Le probabilità di occupazione dei livelli restano costanti perché il potenziale è indipendente dal tempo. Se la larghezza iniziale coincide con quella dello stato fondamentale, il pacchetto è uno stato coerente e il numero di quanti segue la distribuzione di Poisson. Per una larghezza diversa, se il centro parte dalla posizione di equilibrio, la funzione d’onda è pari e contribuiscono soltanto i livelli pari.`,
     ),
   );
   begin();

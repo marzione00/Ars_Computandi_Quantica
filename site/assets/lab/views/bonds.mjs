@@ -104,7 +104,7 @@ export function bonds({ after }, program) {
       el(
         'p',
         { class: 'aside' },
-        it`Poiché lo stato dell’intero registro è puro, un qubit con entropia positiva è entangled con il resto del registro. Il numero accanto a ogni linea esprime in bit l’informazione mutua fra i due qubit collegati. Per due bit classici l’informazione mutua vale al massimo un bit, mentre per una coppia di Bell vale due bit.`,
+        it`Il numero accanto a ogni linea indica in bit l’informazione mutua fra i due qubit collegati. Per una coppia di Bell vale due bit, mentre per due bit classici può valere al più un bit. Poiché lo stato dell’intero registro è puro, un’entropia positiva indica che il singolo qubit è entangled con il resto del registro.`,
       ),
     ),
     update: still,

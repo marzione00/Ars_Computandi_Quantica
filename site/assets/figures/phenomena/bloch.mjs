@@ -30,9 +30,7 @@ export const arrows = () =>
   GATES.slice(1).reduce((all, { axis, angle }) => [...all, turned(all.at(-1), axis, angle)], [[0, 0, 1]]);
 
 export function figure() {
-  const scene = new Scene(
-    it`Evoluzione del vettore di Bloch di un qubit sotto la successione di porte H, S, S e H`,
-  );
+  const scene = new Scene(it`Traiettoria del vettore di Bloch per la successione di porte H, S, S e H`);
   scene.ball([0, 0, 0], EDGE, 'glass');
   for (const across of ['xy', 'xz', 'yz']) scene.wire(circle([0, 0, 0], R, { across }), 'axis');
   const axes = [
@@ -60,11 +58,11 @@ export function figure() {
   const places = arrows();
   const zero = k => percent((1 + places[k][2]) / 2, 0);
   const steps = [
-    it`Il polo nord della sfera di Bloch rappresenta lo stato |0⟩. Una misura nella base di calcolo dà zero con certezza.`,
+    it`Al polo nord della sfera di Bloch si trova lo stato |0⟩, per il quale una misura nella base di calcolo dà zero con certezza.`,
     it`La porta H fa ruotare il vettore di 180° intorno alla bisettrice fra gli assi x e z. Lo stato |+⟩ così ottenuto si trova sull’equatore e la probabilità di leggere zero è del ${zero(1)}.`,
-    it`La porta S aumenta di 90° la fase relativa fra le ampiezze. Il vettore ruota lungo l’equatore, perciò la probabilità di leggere zero rimane del ${zero(2)}.`,
-    it`Dopo la seconda applicazione di S, la fase relativa vale 180°. Lo stato |−⟩ è ortogonale a |+⟩, benché i due stati diano le stesse probabilità nella base di calcolo.`,
-    it`L’ultima porta H trasforma |−⟩ in |1⟩. Il vettore raggiunge il polo sud e una misura nella base di calcolo dà uno con certezza.`,
+    it`La porta S aumenta di 90° la fase relativa fra le ampiezze e fa ruotare il vettore lungo l’equatore. La probabilità di leggere zero rimane quindi del ${zero(2)}.`,
+    it`La seconda applicazione di S porta la fase relativa a 180° e trasforma |+⟩ nello stato ortogonale |−⟩. Nella base di calcolo i due stati danno le stesse probabilità per entrambi gli esiti.`,
+    it`L’ultima porta H trasforma |−⟩ in |1⟩ e porta il vettore al polo sud, dove la misura nella base di calcolo dà uno con certezza.`,
   ];
   function show(k, t) {
     const { axis, angle, state } = GATES[k];

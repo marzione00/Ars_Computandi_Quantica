@@ -1,13 +1,13 @@
-# 1.9.23 · Stato delle verifiche
+# 1.9.24 · Stato delle verifiche
 
-Il collaudo del 30 dicembre 2026 si è svolto su Linux con Node.js 24.24, Python 3.12, Playwright 1.62 e Chromium 131. Le prove hanno riguardato la versione 1.9.23 con le tappe 47, 48 e 49 della rilettura italiana. I sette gruppi di prove nel browser sono stati eseguiti in più sessioni sullo stesso insieme di file.
+Il collaudo del 30 dicembre 2026 si è svolto su Linux con Node.js 24.24, Python 3.12, Playwright 1.62 e Chromium 131. Le prove hanno riguardato la versione 1.9.24 con le tappe 50 e 51 della rilettura italiana. I sette gruppi di prove nel browser sono stati eseguiti in più sessioni sullo stesso insieme di file.
 
 ## Verifiche
 
 | Verifica | Esito e perimetro |
 |---|---|
 | Forma del codice | Prettier, ESLint e Ruff non hanno rilevato errori. |
-| Prove unitarie | Le 152 prove sono state superate. Riguardano il linguaggio, il simulatore, gli esperimenti, le figure, i contenuti delle due edizioni, i rimandi, le traduzioni e le dipendenze fra moduli. |
+| Prove unitarie | Le 154 prove sono state superate. Riguardano il linguaggio, il simulatore, gli esperimenti, le figure, i contenuti delle due edizioni, i rimandi, le traduzioni e le dipendenze fra moduli. |
 | Lezioni ed esempi | Per ciascuna lingua si sono verificati 103 programmi e 35 esercizi. Dove il testo riporta gli esiti, i valori coincidono con quelli calcolati. Per tre esempi con numerosi esiti si è controllata la sola esecuzione. Il correttore ha accettato le soluzioni e respinto i programmi iniziali e le risposte errate sottoposte alla prova. |
 | Laboratorio | In `laboratory.py` si sono aperte le 68 lezioni e si sono eseguiti i programmi dalle pagine. La prova comprende le cinque viste del circuito, l’editor, i file, i collegamenti, gli esercizi, 30 domande con risposta, 66 problemi con svolgimento e i comandi dei 19 esperimenti. |
 | Figure | In ciascuna lingua i 559 fotogrammi delle 142 figure rientrano nelle rispettive cornici. Si sono provati anche l’avvio, la pausa e la ripresa delle animazioni. |
@@ -18,6 +18,16 @@ Il collaudo del 30 dicembre 2026 si è svolto su Linux con Node.js 24.24, Python
 | Uso senza rete | Su un server HTTPS locale `offline.py` ha verificato la disponibilità dei 393 file memorizzati alla prima visita, il ripristino delle copie alterate o mancanti e il passaggio a una nuova versione. |
 | Sito pubblicato | Dopo la pubblicazione si confrontano con la versione locale le pagine iniziali, i crediti, il glossario e un campione di lezioni nelle due lingue. |
 | Integrità | Sono state verificate le impronte SHA-256 di 394 file e gli attributi di integrità di 98 risorse locali. |
+
+## Animazioni e laboratorio nella 1.9.24
+
+Rispetto alla 1.9.23 sono cambiati 72 dei 395 file del sito. Il confronto dei 65 moduli JavaScript delle [tappe 50 e 51](../rilettura-italiana.md#tappa-50--seconda-lettura-delle-animazioni-di-meccanica-e-dei-moduli-da-1-a-8) ha individuato 320 testi italiani modificati. Sono rimasti invariati i calcoli, le espressioni che inseriscono i valori numerici nelle frasi e i testi delle lezioni, degli esempi e del glossario. Nel dizionario inglese sono cambiati cinque messaggi.
+
+Nelle due lingue si sono controllate le percentuali dell’effetto Zenone nella figura e nello svolgimento della lezione M.9. Nel laboratorio si è verificato che il compilatore segnali la ripetizione di un qubit fra gli operandi di una porta e distingua le selezioni di lunghezze diverse all’interno di uno stesso registro. La prova della scheda **Ampiezze** controlla che, per 256 stati equiprobabili, la figura mostri 128 stati e attribuisca agli altri una probabilità complessiva del 50%.
+
+Per verificare l’aggiornamento della copia locale si sono aperti i crediti della 1.9.23 in due schede, una per lingua. Mentre le schede utilizzavano ancora la versione precedente, il browser ha completato il trasferimento della 1.9.24. Le due copie contenevano 393 file ciascuna. Chiuse entrambe le schede, si è riaperto il sito senza rete e si è verificato che rimanesse soltanto la 1.9.24. Le impronte dei 393 file coincidevano con quelle dei file locali. A 320 pixel di larghezza si sono controllati in entrambe le lingue il fotogramma con sedici misure dell’effetto Zenone, l’indicatore dei pendoli e il suggerimento per un qubit ripetuto fra gli operandi di `swap`.
+
+Per le verifiche di sicurezza e di uso senza rete si è impiegato il server del progetto. Per gli altri gruppi di prove si sono usate connessioni HTTP persistenti con memorizzazione locale, attendendo il caricamento dei caratteri nelle lezioni. Per le figure si sono eseguiti direttamente nella pagina i comandi di avanzamento e ritorno, confrontando i contatori e i testi nei due sensi e controllando la disposizione dei disegni con la funzione di `figures.py`.
 
 ## Guida, bibliografia e animazioni nella 1.9.23
 

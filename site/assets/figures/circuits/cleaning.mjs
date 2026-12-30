@@ -42,10 +42,10 @@ export function figure() {
   const packets = ROWS.map(() => scene.packet('blue'));
   scene.room([120, 30, 60]);
   const steps = [
-    it`Il primo registro contiene l’ingresso x. Il registro ausiliario e quello destinato al risultato sono inizialmente a zero.`,
+    it`All’ingresso del circuito il primo registro contiene x, mentre il registro ausiliario e quello destinato al risultato contengono entrambi zero.`,
     it`Il blocco C scrive nel registro ausiliario i dati g(x), che comprendono i risultati intermedi e il valore f(x) da trasferire al terzo registro.`,
-    it`La CNOT somma f(x) modulo due al contenuto del terzo registro. Poiché il registro era inizialmente a zero, ora contiene f(x), mentre gli ausiliari conservano g(x).`,
-    it`Il blocco C† ripercorre il circuito C a ritroso applicando l’inversa di ogni porta. Il registro ausiliario torna a zero, mentre il primo e il terzo registro conservano x e f(x).`,
+    it`La CNOT somma f(x) modulo due al contenuto del terzo registro, inizialmente nullo. Si ottiene così f(x) nel terzo registro senza modificare i dati g(x) conservati nel registro ausiliario.`,
+    it`Il blocco C† annulla una alla volta le operazioni di C, a partire dall’ultima. Il registro ausiliario torna così a zero e negli altri due registri rimangono x e f(x).`,
   ];
   const colours = { x: 'blue', 0: '', 'g(x)': 'red', 'f(x)': 'green' };
   function show(k, t) {

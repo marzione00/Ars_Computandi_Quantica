@@ -59,7 +59,7 @@ function discardEdits() {
   return (
     !lab.editor.changed ||
     window.confirm(
-      it`Se prosegui, perderai le modifiche al programma. Per conservarle, annulla questa operazione e scarica il file.`,
+      it`Se prosegui, perderai le modifiche al programma. Per salvarle, annulla l’operazione e scarica il file.`,
     )
   );
 }
