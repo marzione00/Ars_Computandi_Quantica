@@ -1,6 +1,6 @@
 # Struttura del progetto
 
-Il sito è costituito dai file statici di `site/`. Una volta aggiornati gli indici e le impronte delle risorse, la cartella può essere pubblicata direttamente su un server HTTP. Il browser riceve i moduli JavaScript con gli stessi nomi e commenti che hanno nel repository. L’organizzazione riprende quella di [Ars Programmandi](https://github.com/marzione00/Ars_Programmandi).
+La cartella `site/` contiene l’intero sito. Una volta rigenerati gli indici e calcolate le impronte delle risorse, la si può pubblicare direttamente su un server HTTP. Poiché il browser carica i moduli JavaScript con i nomi e i commenti dei sorgenti, a ciascun modulo aperto negli strumenti di sviluppo corrisponde il file omonimo nel repository. L’organizzazione delle cartelle riprende quella di [Ars Programmandi](https://github.com/marzione00/Ars_Programmandi).
 
 | File o cartella | Funzione |
 |---|---|
@@ -18,11 +18,11 @@ La [guida allo sviluppo](sviluppo.md) descrive i comandi da eseguire dopo una mo
 
 ## Il sito
 
-Le cinque pagine HTML nella cartella `site/` corrispondono alla pagina iniziale, al laboratorio, al glossario, alla bibliografia e ai crediti. Le pagine inglesi si trovano in `site/en/`. I testi delle lezioni, degli esempi, della guida e del glossario sono distribuiti fra `site/content/it/` e `site/content/en/`. In ciascuna lingua `lessons/` contiene una cartella per modulo ed `examples/` un file per modulo.
+In `site/` si trovano le cinque pagine italiane del volume, dedicate rispettivamente alla presentazione, al laboratorio, al glossario, alla bibliografia e ai crediti. A ciascuna corrisponde una pagina inglese in `site/en/`. I testi delle lezioni, degli esempi, della guida e del glossario seguono la stessa struttura in `site/content/it/` e in `site/content/en/`. Per ciascun modulo si trovano una cartella in `lessons/` e una raccolta di esempi in `examples/`.
 
-Il file `site/SHA256SUMS` elenca le impronte delle risorse pubblicate. Il *service worker* `site/sw.js` gestisce la copia per la consultazione senza rete e contiene la tabella delle impronte da verificare prima di conservare i file.
+Il file `site/SHA256SUMS` elenca le impronte delle risorse pubblicate. Per la consultazione senza rete, il *service worker* `site/sw.js` confronta l’impronta di ciascuna risorsa con il valore riportato nella propria tabella prima di salvarla nel browser.
 
-Il codice di `site/assets/` è ripartito in sei gruppi. La terza colonna elenca le altre cartelle dalle quali ciascun gruppo può importare moduli. Una [prova automatica](../tests/unit/modules.test.mjs) controlla queste dipendenze.
+Il codice di `site/assets/` si articola in sei gruppi di moduli. Per ciascun gruppo la terza colonna indica da quali altre cartelle sono ammesse le importazioni. Una [prova automatica](../tests/unit/modules.test.mjs) verifica il rispetto di questi vincoli.
 
 | Cartella | Responsabilità | Importazioni da altre cartelle |
 |---|---|---|
@@ -35,7 +35,7 @@ Il codice di `site/assets/` è ripartito in sei gruppi. La terza colonna elenca 
 
 ### `common/`
 
-I moduli `i18n.mjs` e `texts-en.mjs` gestiscono la lingua dell’interfaccia, mentre `numbers.mjs` adegua la rappresentazione dei numeri alle convenzioni della lingua scelta. La costruzione della pagina si avvale di `dom.mjs` per gli elementi, di `markdown.mjs` per i testi e di `math.mjs` per le formule. I fogli `theme.css` e `fonts.css` definiscono i colori e i caratteri.
+Il modulo `i18n.mjs` seleziona la lingua dell’interfaccia e, per l’edizione inglese, carica il dizionario `texts-en.mjs`. Il modulo `numbers.mjs` adegua la rappresentazione dei numeri alle convenzioni della lingua scelta. Alla composizione della pagina concorrono `dom.mjs` per gli elementi HTML, `markdown.mjs` per i testi e `math.mjs` per le formule. I fogli `theme.css` e `fonts.css` definiscono i colori e i caratteri.
 
 Il modulo `offline.mjs` registra il *service worker* e segnala lo stato della copia locale. Il file `guard.js` configura la politica Trusted Types nei browser che la supportano. Il modulo `portal.mjs` verifica in quali pagine sia ammessa l’apertura del laboratorio in una cornice.
 
@@ -67,7 +67,7 @@ Il modulo `offline.mjs` registra il *service worker* e segnala lo stato della co
 
 ### `glossary/`
 
-Il modulo `read.mjs` ricava le voci dal testo del glossario e gestisce l’ordinamento alfabetico e la ricerca indipendente dagli accenti. Il modulo `entry.mjs` compone ciascuna voce con la definizione e i rinvii, caricando la figura o il circuito quando la voce si avvicina alla parte visibile della pagina. Il modulo `glossary.mjs` coordina il glossario, l’indice analitico e l’indice dei nomi, applica i filtri e aggiorna l’indirizzo.
+Alla lettura del glossario, `read.mjs` ricava dal testo le singole voci e fornisce le funzioni per ordinarle alfabeticamente e cercarle anche senza digitare gli accenti. Per ciascuna voce `entry.mjs` compone la definizione e i rinvii. Il caricamento della figura o del circuito inizia quando la voce si avvicina alla parte visibile della pagina. Il modulo `glossary.mjs` coordina il glossario e i due indici, applica i filtri e aggiorna l’indirizzo.
 
 ### `lab/`
 
@@ -81,12 +81,11 @@ Il modulo `read.mjs` ricava le voci dal testo del glossario e gestisce l’ordin
 
 ## Esecuzione di un programma
 
-Il modulo `lab/page/run.mjs` passa il testo dell’editor a `compile()`. Se il programma contiene un errore, il compilatore indica la riga e, quando disponibile, suggerisce una correzione. Altrimenti restituisce i registri e le operazioni. A partire da questi dati il laboratorio prepara due descrizioni complementari dell’esecuzione.
+Il modulo `lab/page/run.mjs` passa il testo dell’editor a `compile()`. In presenza di un errore il laboratorio indica la riga e, quando dispone di un suggerimento, lo affianca alla diagnosi. Se la compilazione riesce, il programma restituito da `compile()` descrive i registri e la sequenza delle operazioni. Da questa descrizione `drawCircuit()` ricava il disegno del circuito.
 
-- **Singolo passo.** La funzione `record()` segue una sola sequenza di esiti. Quando conservare tutti i vettori di stato richiederebbe più di circa 16 MiB, il simulatore salva gli stati a intervalli regolari e ricostruisce i passi intermedi usando gli esiti e le decisioni già registrati. Le cinque viste e il commento di `lab/page/story.mjs` si riferiscono agli stessi stati prima e dopo l’operazione.
-- **Distribuzione dei risultati.** La funzione `outcomes()` calcola le probabilità degli esiti. Se una misura intermedia ammette due esiti, il calcolo prosegue su due rami, ciascuno con il proprio stato e la propria probabilità. La scheda **Risultati** confronta la distribuzione calcolata con le frequenze di un campione simulato.
+Per consentire al lettore di seguire una singola esecuzione, `record()` registra gli esiti delle misure e le decisioni prese all’ingresso nei blocchi condizionali. Quando la memoria necessaria per tutti i vettori di stato supera circa 16 MiB, il simulatore conserva i vettori a intervalli regolari. Per ricostruire gli stati intermedi riapplica le operazioni a partire dall’ultimo stato salvato, rispettando le decisioni e gli esiti registrati. Se si seleziona una porta nel disegno, le cinque viste e il commento di `lab/page/story.mjs` si riferiscono al medesimo passo.
 
-La funzione `drawCircuit()` rappresenta le operazioni del programma. Selezionando una porta nel circuito si raggiunge il passo corrispondente della sequenza registrata.
+Per la scheda **Risultati**, `outcomes()` calcola la distribuzione degli esiti dell’intero programma. A una misura intermedia con due esiti possibili corrispondono due rami, ciascuno con il proprio stato e la propria probabilità. La scheda confronta la distribuzione ottenuta sommando i contributi dei rami con le frequenze relative di un campione simulato. La [guida ai calcoli](laboratorio/calcoli.md#soglie-numeriche-e-arrotondamenti) precisa quali soglie si applichino al calcolo e alla visualizzazione delle probabilità.
 
 ## Le due lingue
 
@@ -98,7 +97,7 @@ Le edizioni italiana e inglese condividono il codice. Il trattamento delle tradu
 | Testi dell’interfaccia | Modelli contrassegnati da `` it`…` `` nel codice | `site/assets/common/texts-en.mjs` |
 | Lezioni, esempi, guida e glossario | `site/content/it/` | `site/content/en/`, con gli stessi nomi di file |
 
-Il selettore della lingua apre la pagina corrispondente e conserva la lezione scelta. Il laboratorio accetta in entrambe le lingue i parametri dell’indirizzo.
+Al cambio di lingua si apre la pagina corrispondente dell’altra edizione, conservando la lezione scelta. In entrambe le edizioni il laboratorio riconosce sia i nomi italiani sia quelli inglesi dei parametri dell’indirizzo.
 
 | Destinazione | Italiano | Inglese |
 |---|---|---|

@@ -1,18 +1,18 @@
 # Redazione delle lezioni
 
-Ogni lezione occupa un file Markdown nella cartella `site/content/it/lessons/`. Le sottocartelle da `0/` a `8/` corrispondono ai moduli numerati. Le parti Origini, Algebra e Meccanica si trovano rispettivamente in `fisica/`, `algebra/` e `meccanica/`. L’indice ordina le lezioni secondo il nome del file, che comincia con un numero di due cifre.
+A ciascuna lezione italiana corrisponde un file Markdown in `site/content/it/lessons/`. Le cartelle da `0/` a `8/` contengono i moduli numerati, mentre `fisica/`, `algebra/` e `meccanica/` raccolgono rispettivamente le lezioni di Origini, Algebra e Meccanica. Il numero di due cifre all’inizio del nome del file determina la posizione della lezione nell’indice del modulo.
 
 La [guida di stile](stile.md) descrive il registro della prosa, la struttura dell’argomentazione e le convenzioni matematiche. Qui si esamina come il laboratorio interpreta i file e quali elementi devono coincidere nelle due edizioni.
 
 ## Corrispondenza fra le edizioni
 
-Alla lezione italiana corrisponde un file con lo stesso nome e la stessa posizione in `site/content/en/lessons/`. La stessa convenzione vale per le raccolte di esempi. Si traducono i titoli, il testo, i commenti ai programmi e i messaggi rivolti al lettore. I nomi dei blocchi e degli attributi rimangono in italiano. Gli identificatori, per esempio `{#costante}`, collegano le due edizioni e rimangono invariati anche quando il titolo cambia.
+Per ogni lezione italiana si prepara in `site/content/en/lessons/` un file con lo stesso nome, nella cartella del modulo corrispondente. Si procede allo stesso modo per le raccolte di esempi. La traduzione comprende i titoli, il testo, i commenti ai programmi e i messaggi rivolti al lettore. I nomi dei blocchi e degli attributi rimangono in italiano. Poiché gli identificatori come `{#costante}` permettono di riconoscere la stessa sezione nelle due edizioni, si conservano anche quando cambia il titolo.
 
 Le [prove di corrispondenza](../tests/unit/i18n.test.mjs) confrontano il tipo e l’ordine dei blocchi, le istruzioni dei programmi, le probabilità dichiarate e i vincoli degli esercizi. Se si traduce il nome di una porta definita nel programma, occorre registrare la corrispondenza nella tabella `PAIRS` della prova.
 
 ## Intestazione
 
-L’intestazione è delimitata da due righe di tre trattini. Ogni campo occupa una riga. L’esempio riprende in forma abbreviata la [lezione 3.3](../site/content/it/lessons/3/03-deutsch.md).
+L’intestazione occupa le prime righe del file, fra due righe di tre trattini ciascuna. Ogni campo si scrive su una riga, come nell’esempio abbreviato tratto dalla [lezione 3.3](../site/content/it/lessons/3/03-deutsch.md).
 
 ```
 ---
@@ -24,15 +24,15 @@ fonti: D. Deutsch, R. Jozsa, Rapid Solution of Problems by Quantum Computation, 
 ---
 ```
 
-Il campo `simbolo` identifica un disegno in `site/assets/images/symbols.svg`. Il campo `slide` indica la prima pagina del PDF del modulo in cui si tratta l’argomento. Quando il corso non lo affronta, si omette l’intera riga. Nel campo `fonti` una barra verticale fra due spazi separa i riferimenti. Le raccolte di esempi richiedono soltanto `titolo` e `obiettivo`.
+Il campo `simbolo` identifica un disegno in `site/assets/images/symbols.svg`. Se il corso tratta l’argomento della lezione, nel campo `slide` si indica la pagina del PDF del modulo in cui comincia la trattazione. Negli altri casi si omette la riga. I riferimenti bibliografici del campo `fonti` si separano con una barra verticale fra due spazi. Per le raccolte di esempi bastano i campi `titolo` e `obiettivo`.
 
 ## Testo
 
-Un titolo di sezione ha la forma `## Titolo {#identificatore}`. Il testo può contenere grassetto, corsivo, elenchi, tabelle con un’intestazione per ogni colonna, citazioni e codice. Il lettore Markdown tratta come testo l’HTML e le indicazioni di collegamenti e immagini. Per inserire una figura interattiva si usa l’apposito blocco.
+Per i titoli di sezione si usa la forma `## Titolo {#identificatore}`. Nel corpo del testo il lettore Markdown riconosce il grassetto e il corsivo, gli elenchi, le tabelle con un’intestazione per colonna, le citazioni e il codice. Riproduce alla lettera i frammenti HTML e la sintassi Markdown dei collegamenti e delle immagini. Le figure interattive si inseriscono con il blocco `figura`.
 
 Le formule in linea si racchiudono fra due delimitatori `$`. Le formule isolate si dispongono su righe proprie fra delimitatori `$$`. Fra i comandi riconosciuti dal [lettore di formule](../site/assets/common/math.mjs) figurano `\ket{0}`, `\bra{0}`, `\braket{a}{b}` e `\pmatrix{a & b \\ c & d}`.
 
-Tre accenti gravi aprono e chiudono un blocco. Sulla prima riga, subito dopo gli accenti, si scrivono il nome del blocco e gli eventuali attributi. La riga di chiusura contiene soltanto i tre accenti.
+Ogni blocco si apre con tre accenti gravi seguiti, sulla stessa riga, dal nome del blocco e dagli eventuali attributi. Nella riga di chiusura si ripetono soltanto i tre accenti.
 
 | Blocco | Funzione |
 |---|---|
@@ -42,13 +42,13 @@ Tre accenti gravi aprono e chiudono un blocco. Sulla prima riga, subito dopo gli
 | `figura nome=macchina` | Carica la figura indicata nell’[elenco delle figure](../site/assets/figures/index.mjs) e usa il testo del blocco come didascalia. |
 | `esperimento nome=pendoli` | Mostra il comando **Apri l’esperimento** per l’attività indicata nell’[elenco degli esperimenti](../site/assets/lab/experiments/index.mjs). |
 
-Il blocco `uscita` riporta le probabilità calcolate nell’ordine della tabella dei risultati. Le frequenze osservate in una singola simulazione possono variare da un campione all’altro. Quando gli esiti sono troppo numerosi per una tabella leggibile, si può omettere il blocco. In questo caso la prova automatica esegue il programma senza confrontarne i risultati con valori dichiarati.
+Nel blocco `uscita` si riportano le [probabilità calcolate dal simulatore](laboratorio/calcoli.md#distribuzione-degli-esiti-e-singola-esecuzione) nell’ordine della tabella dei risultati. Le frequenze relative di un campione possono variare a ogni ripetizione del campionamento e perciò non si prestano a questo confronto. Quando il numero degli esiti renderebbe poco leggibile la tabella, si può omettere il blocco. In tal caso la prova automatica si limita a verificare che il programma venga eseguito.
 
 ## Commenti ai programmi
 
 Negli esempi delle lezioni, nelle raccolte e nei circuiti del glossario, il primo commento descrive lo scopo del programma. Una riga vuota lo separa dalle annotazioni delle singole istruzioni. Il commento di ciascuna istruzione la precede immediatamente e ne spiega l’effetto nello stato raggiunto dal circuito. Una riga che contiene soltanto la chiusura di un blocco può rimanere senza commento.
 
-Nel programma seguente il registro è composto da due qubit distinti. Dopo H, il qubit `a` è in sovrapposizione e `b` è ancora nello stato zero. Nell’ordine delle cifre `ab`, la CNOT trasforma la componente 10 in 11 e lascia invariata la componente 00. Il blocco `uscita` indica le probabilità che si otterrebbero misurando entrambi i qubit nella base di calcolo.
+L’esempio seguente dichiara prima il qubit `a` e poi il qubit `b`. In quest’ordine l’applicazione di H al primo qubit produce una sovrapposizione delle componenti 00 e 10 con ampiezze uguali. Poiché prima della CNOT il controllo vale 1 nella sola componente 10, la porta trasforma 10 in 11 e lascia invariata la componente 00. Il blocco `uscita` riporta le probabilità che si otterrebbero misurando entrambi i qubit nella base di calcolo.
 
 ````
 ```esempio vista=bonds
@@ -84,7 +84,7 @@ Un esercizio di programmazione si apre con `## Esercizio: Titolo {#nome}`, in in
 
 ### Criterio di confronto
 
-L’attributo `confronta` di `soluzione` stabilisce in quale senso il programma proposto debba equivalere alla soluzione. La scelta dipende dal risultato richiesto nella consegna. Per esempio, due stati possono dare le stesse probabilità nella base di calcolo e differire per le fasi relative delle componenti.
+Il criterio di equivalenza fra il programma proposto e la soluzione dipende dalla consegna e si specifica con l’attributo `confronta` del blocco `soluzione`. Per esempio, il circuito dell’esempio precedente e quello che si ottiene aggiungendo una Z sul primo qubit danno entrambi gli esiti 00 e 11 con probabilità 1/2 ciascuno. La Z cambia però il segno di una delle due ampiezze. Se la consegna riguarda la preparazione della coppia con una fase relativa assegnata, si sceglie quindi `stato`. Se richiede soltanto di riprodurre la distribuzione degli esiti, basta `uscita`.
 
 | Valore | Proprietà verificata |
 |---|---|
@@ -92,9 +92,11 @@ L’attributo `confronta` di `soluzione` stabilisce in quale senso il programma 
 | `uscita` | Per ogni esito classico, la probabilità coincide con quella prevista dalla soluzione. |
 | `trasformazione` | L’operazione coincide con quella della soluzione su ogni ingresso, a meno di una fase globale comune a tutti gli ingressi. |
 
+Per il confronto fra stati il correttore richiede un unico ramo di esecuzione. Se una misura intermedia o un’istruzione `reset` genera più rami, il confronto non è possibile neppure quando il qubit assume lo stesso valore finale in ciascuno di essi.
+
 ### Vincoli sul procedimento
 
-Quando la consegna specifica anche il procedimento, ciascun blocco `regola` descrive un vincolo. Il testo del blocco è il messaggio che si legge se il programma lo viola. Conviene indicare quale parte del procedimento va riesaminata.
+Se la consegna prescrive un procedimento, a ciascun vincolo si dedica un blocco `regola`. Il correttore ne mostra il testo quando il programma viola il vincolo. Nel messaggio conviene indicare quale parte del procedimento riesaminare.
 
 | Regola | Verifica |
 |---|---|
@@ -137,7 +139,7 @@ Il lettore può aprire la risposta dalla pagina della lezione. Il testo della do
 
 ## Esercizi teorici
 
-Il titolo comincia con `Problema:` in italiano e con `Problem:` in inglese. Un unico blocco `svolgimento` contiene la soluzione completa. Le formule isolate al suo interno restano prive di numero. Se si richiama una formula numerata nel testo principale, si può scrivere «la (3) della lezione».
+Il titolo si apre con `Problema:` in italiano e con `Problem:` in inglese. La soluzione completa si raccoglie in un unico blocco `svolgimento`. Poiché le formule isolate al suo interno sono prive di numero, i rinvii numerici si riferiscono al testo principale. La forma «la (3) della lezione» rende esplicito il riferimento.
 
 L’esempio sviluppa il caso dell’oscillatore armonico trattato nella [lezione M.1](../site/content/it/lessons/meccanica/01-stato.md).
 
@@ -157,7 +159,7 @@ Derivando rispetto a $E$ a frequenza angolare fissata si ottiene $2\pi/\omega$, 
 
 ## Raccolte di esempi
 
-Le raccolte si trovano in `site/content/it/examples/` e `site/content/en/examples/`, con un file per modulo in ciascuna lingua. Ogni esempio si apre con un titolo e un identificatore. Una breve introduzione indica quale risultato si intende riprodurre. Per il programma e le probabilità si applicano le convenzioni dei blocchi `esempio` e `uscita`.
+A ciascun modulo corrisponde una raccolta di esempi in `site/content/it/examples/` e una in `site/content/en/examples/`. Al titolo e all’identificatore di ogni esempio segue una breve introduzione al risultato che si intende riprodurre. Per il programma e le probabilità valgono le convenzioni dei blocchi `esempio` e `uscita`.
 
 ## Simboli delle lezioni
 
@@ -185,7 +187,7 @@ L’attributo `momento` seleziona il fotogramma iniziale contando da 1. Se si sc
 
 Il comando `node tools/glossary_index.mjs` genera l’indice analitico e l’indice dei nomi a partire dalle lezioni italiane e dalle forme registrate in [glossary_terms.json](../tools/glossary_terms.json). Per aggiungere un termine all’indice si specificano il nome nelle due lingue e le forme da cercare nel testo italiano.
 
-Per ciascuna voce l’indice conserva al massimo otto lezioni, con un solo riferimento per lezione. I rinvii espliciti del glossario hanno la precedenza. Per i posti rimanenti si scelgono le lezioni con il maggior numero di occorrenze e, all’interno di ciascuna, la sezione in cui il termine compare più spesso. L’elenco risultante segue l’ordine delle lezioni nel volume.
+A ciascuna voce dell’indice corrispondono al massimo otto lezioni, con un solo riferimento per lezione. Hanno la precedenza i rinvii espliciti del glossario. Fra le altre lezioni si scelgono quelle in cui il termine ricorre più spesso e, all’interno di ciascuna, si individua con lo stesso criterio il paragrafo a cui rinviare. I riferimenti così selezionati seguono l’ordine delle lezioni nel volume.
 
 ## Verifica delle modifiche
 

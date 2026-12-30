@@ -69,6 +69,7 @@ Le sigle O, A e M indicano rispettivamente le sezioni [Origini](../site/content/
 | 49 | Seconda lettura delle animazioni di Fondamenti, Origini, Algebra e glossario | Spiegazioni dei singoli fotogrammi, descrizioni accessibili e corrispondenza fra testo e disegno | Parziale |
 | 50 | Seconda lettura delle animazioni di Meccanica e dei moduli da 1 a 8 | Relazione fra grandezze fisiche e disegni, probabilità condizionate e arrotondamenti | Parziale |
 | 51 | Seconda lettura dei messaggi del laboratorio e delle istruzioni degli esperimenti | Diagnosi degli errori, interpretazione dei risultati e confronto fra grafici e valori numerici | Parziale |
+| 52 | Seconda lettura del README e della documentazione del progetto | Esempi e istruzioni, soglie numeriche, provenienza delle fonti e corrispondenza con i comandi del laboratorio | Parziale |
 
 ## Verifica e registro
 
@@ -854,3 +855,17 @@ In Chromium si sono verificati i comandi di tutti i 19 esperimenti. Per i 14 esp
 Le nuove prove riguardano la ripetizione di un qubit fra gli operandi, la selezione di intervalli di lunghezze diverse, i due casi di ripristino e la probabilità complessiva degli stati omessi. Nella lezione sul teletrasporto si sono seguite 11 operazioni in cinque viste, verificando anche la probabilità dell’esito alternativo della misura. Sono riuscite le 154 prove unitarie, le verifiche di stile e integrità e le prove di consultazione e aggiornamento della copia per l’uso senza rete.
 
 Le tappe 50 e 51 sono raccolte nella [versione 1.9.24](cronologia.md#1924).
+
+### Tappa 52 · Seconda lettura del README e della documentazione del progetto
+
+Si sono riletti i diciotto documenti della [tappa 30](#tappa-30--documentazione-del-progetto). Nella [guida ai calcoli](laboratorio/calcoli.md) conservano la formulazione precedente le cinque voci «Congruenze», «Sistemi disturbati», «BB84», «Reticolo» ed «Equazioni con errori».
+
+Il [README](../README.md) distingue le raccolte di esempi dagli esercizi di programmazione, dalle domande e dai problemi teorici. La prova che confronta le quantità dichiarate con il contenuto del volume comprende ora anche le domande, le voci del glossario e gli esperimenti. Nella [guida al linguaggio](laboratorio/linguaggio.md) due esempi illustrano come il compilatore associ i qubit di due intervalli della stessa lunghezza e come espanda una sequenza di CNOT con lo stesso controllo e bersagli diversi. Si sono confrontati con il compilatore i 28 nomi delle porte e dei loro sinonimi, le due espansioni e l’ordine delle cifre.
+
+La [guida di stile](stile.md) distingue su un medesimo campione il numero di occorrenze e la frequenza relativa di un esito. Le [istruzioni di redazione](scrivere-le-lezioni.md#criterio-di-confronto) riprendono il circuito che prepara una coppia di Bell per spiegare la scelta del criterio di correzione. Una Z sul primo qubit cambia la fase relativa fra le due componenti e conserva le probabilità nella base di calcolo. Le due versioni del programma soddisfano dunque la stessa consegna se si richiede la distribuzione degli esiti, mentre si distinguono se la consegna specifica lo stato da preparare.
+
+Nel confronto fra i testi della guida e il laboratorio si è osservato che, dopo una rotazione di 0,00002 radianti attorno all’asse y a partire da |0⟩, il commento presentava come certo l’esito 0. La probabilità di leggere 1 è circa 10⁻¹⁰, superiore alla soglia di 10⁻¹² usata nel calcolo della distribuzione e inferiore a quella di 10⁻⁹ richiesta per scegliere il ramo alternativo. Quando l’arrotondamento nasconde una probabilità positiva, il commento e la scheda **Risultati** indicano un limite. Si sono aggiornate la [guida italiana](../site/content/it/guida.md) e quella [inglese](../site/content/en/guida.md), conservando i calcoli e le soglie del simulatore.
+
+Le istruzioni per la consultazione, lo sviluppo e la pubblicazione distinguono i sorgenti dai file generati e indicano come controllare la versione che il browser conserva per l’uso senza rete. Le note sui dati e sulla sicurezza precisano come si salva e si riapre un programma condiviso. La nota sui componenti distingue le risorse distribuite con il sito dagli strumenti installati per lo sviluppo. Nelle note bibliografiche si distingue l’identificazione di un’opera dalla verifica di una singola affermazione nel testo. Le 90 righe delle tabelle sulle fonti, i riferimenti bibliografici e gli esiti delle verifiche precedenti rimangono invariati.
+
+Le verifiche hanno riguardato 93 collegamenti interni ai documenti, otto dei quali rimandano a singole sezioni. Le formule e i blocchi di esempio coincidono con quelli della versione 1.9.24. In Chromium si sono provate nelle due lingue la guida, la tabella e la rappresentazione grafica di 32 esiti a 320, 360, 390 e 1366 pixel di larghezza. Si sono controllati anche il passaggio al ramo alternativo, la misura con esito certo e i due campioni di cento misure della guida. Sono riuscite le 155 prove unitarie e le verifiche di stile e integrità.

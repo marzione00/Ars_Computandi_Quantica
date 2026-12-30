@@ -7,6 +7,8 @@ import { ROOT, SITE, read } from '../support/files.mjs';
 import { PAGES as ENGLISH, english, manifest } from '../../tools/english_pages.mjs';
 import { written } from '../../tools/version.mjs';
 import { readLesson } from '../../site/assets/lab/lessons/read.mjs';
+import { readGlossary } from '../../site/assets/glossary/read.mjs';
+import { EXPERIMENTS } from '../../site/assets/lab/experiments/index.mjs';
 import { MODULES } from '../../site/assets/lab/modules.mjs';
 
 const PAGES = [
@@ -123,13 +125,14 @@ test('autori e licenza sono gli stessi in ogni pagina e in ogni documento', () =
 });
 // The numbers on the first page and in the README are those of the contents.
 test('le quantità dichiarate sono quelle dei contenuti', () => {
-  const count = { lessons: 0, exercises: 0, examples: 0, worked: 0 };
+  const count = { lessons: 0, exercises: 0, examples: 0, worked: 0, questions: 0 };
   for (const name of all.filter(name => /^content\/it\/(?:lessons|examples)\/.*\.md$/.test(name))) {
     const { blocks } = readLesson(read(name));
     if (name.includes('/lessons/')) {
       count.lessons++;
       count.exercises += blocks.filter(block => block.kind === 'exercise').length;
       count.worked += blocks.filter(block => block.worked).length;
+      count.questions += blocks.filter(block => block.kind === 'question' && !block.worked).length;
     } else count.examples += blocks.filter(block => block.kind === 'example').length;
   }
   assert.ok(
@@ -137,12 +140,18 @@ test('le quantità dichiarate sono quelle dei contenuti', () => {
     String(count.lessons),
   );
   assert.equal(MODULES.filter(({ number }) => number !== null).length, 9);
-  assert.ok(
-    read('README.md').includes(
-      `${count.lessons} lezioni in nove moduli e tre parti introduttive, con ${count.exercises} esercizi e ${count.examples} esempi, ai quali si aggiungono ${count.worked} esercizi teorici`,
-    ),
-    JSON.stringify(count),
-  );
+  assert.equal(MODULES.filter(({ number }) => number === null).length, 3);
+  const introduction = read('README.md');
+  for (const fact of [
+    `${count.lessons} lezioni in nove moduli e tre parti introduttive`,
+    `${count.exercises} esercizi di programmazione`,
+    `${count.examples} esempi`,
+    `${count.worked} problemi teorici`,
+    `${count.questions} domande`,
+    `${readGlossary(read('content/it/glossario.md')).length} voci illustrate`,
+    `${Object.keys(EXPERIMENTS).length} esperimenti interattivi`,
+  ])
+    assert.ok(introduction.includes(fact), fact);
 });
 test('i moduli della pagina di ingresso sono quelli del laboratorio', () => {
   const html = read('index.html');

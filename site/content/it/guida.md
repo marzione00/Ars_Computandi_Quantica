@@ -6,7 +6,7 @@ Si consideri il programma `qubit q; bit c; h q; c = measure q;`. La porta di Had
 
 Con **Ripeti il campione** si ottiene una seconda serie di cento misure, nella quale l’esito 1 compare 51 volte. Il tratto verticale si sposta al 51%, mentre la lunghezza della barra rimane invariata perché la probabilità dipende dallo stato preparato dal circuito.
 
-Fino a 16 esiti i risultati sono raccolti in una tabella. Quando gli esiti possibili sono più numerosi, un grafico ne rappresenta la distribuzione e la didascalia elenca gli otto più probabili. Se il programma non registra esiti di misura, le probabilità si riferiscono a una misura di tutti i qubit al termine del calcolo.
+Fino a 16 esiti i risultati sono raccolti in una tabella. Nelle distribuzioni con più esiti, per le percentuali che si arrotonderebbero a 0% o a 100% la tabella indica rispettivamente un valore inferiore allo 0,01% o superiore al 99,99%. Oltre i 16 esiti, un grafico ne rappresenta la distribuzione e la didascalia elenca gli otto più probabili. Se il programma non registra esiti di misura, le probabilità si riferiscono a una misura di tutti i qubit al termine del calcolo.
 
 ## Evoluzione dello stato lungo il circuito
 
@@ -18,7 +18,7 @@ Per seguire una singola esecuzione si può avanzare di un’operazione alla volt
 - Per una porta che agisce su un massimo di tre qubit, inclusi quelli di controllo, la scheda **Matrice** riporta la matrice completa. Scelta la colonna dello stato in ingresso, lungo le righe si leggono le ampiezze dei singoli stati della base in uscita.
 - Per registri fino a otto qubit, la scheda **Legami** riporta l’entropia di ciascun qubit e l’informazione mutua per ogni coppia di qubit.
 
-A ogni misura il simulatore estrae un esito con le probabilità determinate dallo stato immediatamente precedente. Quando entrambi gli esiti sono possibili, si può esaminare anche il seguito del calcolo per l’esito alternativo. Se, per esempio, la misura ha dato 0, con **Segui l’esito 1** il calcolo riprende dallo stato che si sarebbe ottenuto leggendo 1. La scelta inversa è disponibile quando la misura ha dato 1.
+A ogni misura il simulatore estrae un esito secondo le probabilità determinate dallo stato immediatamente precedente. Se ciascuno dei due esiti ha probabilità almeno pari a un miliardesimo, si può seguire il calcolo anche nell’altro ramo. Per esempio, dopo aver ottenuto 0, con **Segui l’esito 1** si riprende il calcolo dallo stato che si sarebbe ottenuto leggendo 1. Dopo l’esito 1 è disponibile il comando **Segui l’esito 0**.
 
 ## Lezioni ed esercizi
 

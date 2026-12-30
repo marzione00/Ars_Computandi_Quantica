@@ -1,6 +1,6 @@
 # Sviluppo
 
-La [struttura del progetto](struttura.md) descrive le responsabilità dei moduli e le relazioni fra i file. Questa guida indica quali sorgenti modificare, come rigenerare le risorse che ne dipendono e quali prove eseguire.
+La [struttura del progetto](struttura.md) descrive i compiti dei singoli moduli e le loro dipendenze. Per ciascun tipo di modifica questa guida indica da quali sorgenti partire, quali risorse rigenerare e come verificare il risultato.
 
 ## Preparazione
 
@@ -10,7 +10,7 @@ Per consultare il sito in locale è sufficiente avviare un server HTTP dalla car
 python3 -m http.server 8000 --bind 127.0.0.1 --directory site
 ```
 
-Per lo sviluppo occorrono Node.js 22.22.2 o successivo e Python 3.12 o successivo. Il primo comando installa le dipendenze JavaScript, il secondo installa Ruff e Playwright con le rispettive dipendenze e il terzo prepara Chromium.
+Per modificare il progetto occorrono Node.js 22.22.2 o successivo e Python 3.12 o successivo. Dalla cartella principale installare le dipendenze JavaScript con `npm ci` e gli strumenti Python con `pip`. Il terzo comando installa la versione di Chromium prevista da Playwright e si può omettere se si dispone già di un eseguibile adatto.
 
 ```sh
 npm ci
@@ -18,7 +18,7 @@ python3 -m pip install -r tests/requirements.txt
 python3 -m playwright install chromium
 ```
 
-Le prove nel browser richiedono anche OpenSSL. Per utilizzare una copia di Chromium già installata si può assegnare alla variabile d’ambiente `CHROMIUM` il percorso dell’eseguibile.
+Per usare una copia di Chromium già installata, assegnare alla variabile d’ambiente `CHROMIUM` il percorso dell’eseguibile. Le prove nel browser richiedono anche OpenSSL, che il server locale usa per preparare il certificato temporaneo della prova senza rete.
 
 ## Comandi
 
@@ -33,7 +33,7 @@ Le prove nel browser richiedono anche OpenSSL. Per utilizzare una copia di Chrom
 
 ### Aggiornamento dei file generati
 
-Dopo le modifiche a `site/` eseguire `npm run format` prima di `npm run refresh`, in modo che le impronte corrispondano al contenuto definitivo dei file. Se una risorsa protetta dall’attributo `integrity` cambia senza che l’impronta venga aggiornata, il browser ne rifiuta il caricamento.
+Dopo una modifica a `site/`, eseguire `npm run format` prima di `npm run refresh`. Anche una variazione degli spazi o delle interruzioni di riga modifica l’impronta di un file. Se quella di uno script o di un foglio di stile differisce dal valore registrato nell’attributo `integrity`, il browser ne rifiuta il caricamento.
 
 Il comando `npm run refresh` esegue nell’ordine i sei strumenti indicati nella tabella. Ciascuno si può avviare anche separatamente.
 
@@ -52,11 +52,11 @@ Per rigenerare anche i simboli delle lezioni si usa separatamente `python3 tools
 
 ### Testi e pagine
 
-Per una frase generata dal codice, scrivere il testo italiano in un modello contrassegnato da `` it`…` ``. A ogni espressione `${…}` corrisponde, nell’ordine, un segnaposto `{0}`, `{1}` e così via nel dizionario `site/assets/common/texts-en.mjs`. La chiave è la frase italiana con i segnaposto. Nella traduzione inglese si può cambiare l’ordine dei valori mantenendo i rispettivi indici.
+Nel codice JavaScript le frasi italiane dell’interfaccia sono contrassegnate da `` it`…` ``. La chiave nel dizionario `site/assets/common/texts-en.mjs` si ricava dalla frase sostituendo le espressioni `${…}`, nell’ordine in cui compaiono, con i segnaposto `{0}`, `{1}` e così via. Se la sintassi inglese richiede un ordine diverso, si spostano i segnaposto conservandone gli indici.
 
-Per una pagina HTML, modificare il sorgente italiano e aggiornare le traduzioni in `tools/english_pages.json`. La politica di sicurezza delle pagine richiede che gli script e i fogli di stile siano caricati da file separati.
+Le pagine HTML inglesi si generano dai sorgenti italiani e dalle traduzioni in `tools/english_pages.json`. Per aggiornare entrambe le edizioni si interviene quindi sul file italiano e sul dizionario. La politica di sicurezza delle pagine richiede che gli script e i fogli di stile siano caricati da file separati.
 
-Per le lezioni e gli esempi, modificare i file corrispondenti in `site/content/it/` e `site/content/en/` secondo le [istruzioni di redazione](scrivere-le-lezioni.md). Per una nuova voce del glossario, aggiornare i due file `glossario.md` e inserire in `tools/glossary_terms.json` le [forme da cercare nelle lezioni](scrivere-le-lezioni.md#glossario-e-indici).
+Le lezioni e gli esempi hanno invece un sorgente per lingua. Modificare i file corrispondenti in `site/content/it/` e `site/content/en/` secondo le [istruzioni di redazione](scrivere-le-lezioni.md). Quando si aggiunge una voce del glossario, aggiornare i due file `glossario.md` e inserire in `tools/glossary_terms.json` le [forme da cercare nelle lezioni](scrivere-le-lezioni.md#glossario-e-indici).
 
 Per aggiungere un’opera alla bibliografia, inserire la scheda in `site/bibliografia.html` e la traduzione in `tools/english_pages.json`. L’attributo `data-year` contiene l’anno e `data-kind` specifica il genere dell’opera (`fonte`, `studio` o `manuale`). Le prove confrontano ogni riferimento con le fonti delle lezioni collegate e il totale delle opere con il numero dichiarato nella pagina iniziale.
 
@@ -64,19 +64,31 @@ Per aggiungere un’opera alla bibliografia, inserire la scheda in `site/bibliog
 
 I percorsi di questa sezione sono relativi a `site/assets/`, salvo dove è indicata la cartella principale.
 
-**Porte.** Per aggiungere una porta, definire in `GATES` di `circuit/gates.mjs` l’etichetta, i parametri angolari, i controlli, la matrice e la descrizione dell’operazione. Le prove sulle porte percorrono l’intero elenco. Aggiornare anche la [guida al linguaggio](laboratorio/linguaggio.md).
+#### Porte
 
-**Viste di un passo.** Ogni vista in `lab/views/` riceve il passo e il programma e restituisce `{ node, update }`. La pagina inserisce `node` nel pannello e chiama `update(quota)` con valori da 0 a 1 durante l’animazione. Registrare la vista in `VIEWS` sia in `lab/page/steps.mjs` sia in `lab/page/layout.mjs` e aggiungere la scheda e il pannello corrispondenti in `site/lab.html`.
+La definizione di una porta in `GATES`, nel file `circuit/gates.mjs`, comprende l’etichetta, i parametri angolari, i controlli, la matrice e la descrizione dell’operazione. Le prove sulle porte esaminano tutte le definizioni dell’elenco. Quando si aggiunge una porta occorre aggiornare anche la [guida al linguaggio](laboratorio/linguaggio.md).
 
-**Esperimenti.** Ogni file di esperimento in `lab/experiments/` esporta `title` e `mount(host)`. La funzione `mount` costruisce l’interfaccia nel contenitore ricevuto e può restituire la funzione da eseguire alla chiusura. Esportare separatamente i calcoli per consentire il confronto con le previsioni teoriche. Registrare il nome in `lab/experiments/index.mjs` e richiamarlo dalla lezione con il blocco `esperimento`.
+#### Viste di un passo
 
-**Figure.** Nella sottocartella di `figures/` dedicata al modulo, la funzione che costruisce la figura restituisce `{ scene, steps, show }`. La scena contiene il disegno, mentre `steps` raccoglie i testi dei fotogrammi. La funzione `show(k, t)` determina la configurazione del fotogramma `k` per valori di `t` da 0 a 1. Il risultato deve dipendere soltanto dagli argomenti, così da poter raggiungere lo stesso fotogramma procedendo in entrambe le direzioni. Esportare i calcoli per le prove unitarie, registrare il nome in `figures/index.mjs` e richiamarlo nella lezione con il blocco `figura`.
+Ogni vista in `lab/views/` riceve il passo e il programma e restituisce `{ node, update }`. La pagina inserisce `node` nel pannello e, durante l’animazione, chiama `update(quota)` con valori da 0 a 1. Per aggiungere una vista, associarne il nome alla funzione in `VIEWS` di `lab/page/steps.mjs` e inserire lo stesso nome nell’elenco `VIEWS` di `lab/page/layout.mjs`. La scheda e il pannello corrispondenti si definiscono in `site/lab.html`.
 
-**Moduli.** Aggiungere una voce in `lab/modules.mjs` con l’identificatore usato negli indirizzi e il numero del modulo (`null` per le parti senza numero). Preparare la cartella delle lezioni e la raccolta degli esempi in entrambe le lingue, quindi inserire la presentazione del modulo nella pagina iniziale.
+#### Esperimenti
+
+Il modulo di ciascun esperimento in `lab/experiments/` esporta il titolo `title` e la funzione `mount(host)`. Quest’ultima costruisce l’interfaccia all’interno di `host` e può restituire una funzione da eseguire alla chiusura, per esempio per arrestare un’animazione. Le funzioni di calcolo si esportano separatamente per consentire il confronto con le previsioni teoriche. Il nome registrato in `lab/experiments/index.mjs` è quello da richiamare nella lezione con il blocco `esperimento`.
+
+#### Figure
+
+Nella sottocartella di `figures/` dedicata al modulo, la funzione che costruisce la figura restituisce `{ scene, steps, show }`. Il primo elemento contiene il disegno e il secondo raccoglie i testi dei fotogrammi. La funzione `show(k, t)` determina la configurazione del fotogramma `k` per valori di `t` da 0 a 1. A parità di argomenti, il disegno deve essere lo stesso sia che si arrivi al fotogramma avanzando, sia che vi si torni indietro.
+
+Esportare le funzioni di calcolo per le prove unitarie e registrare il nome della figura in `figures/index.mjs`. Per inserirla nella lezione usare il blocco `figura`.
+
+#### Moduli
+
+Aggiungere una voce in `lab/modules.mjs` con l’identificatore usato negli indirizzi e il numero del modulo (`null` per le parti senza numero). Preparare la cartella delle lezioni e la raccolta degli esempi in entrambe le lingue, quindi inserire la presentazione del modulo nella pagina iniziale.
 
 ## Convenzioni
 
-I nomi del codice e i commenti sono in inglese. I messaggi degli strumenti, la documentazione e i testi di partenza dell’interfaccia sono in italiano. Ogni file si apre con un commento sulla sua funzione. I commenti successivi spiegano le ragioni delle scelte che il codice da solo non rende evidenti.
+Gli identificatori e i commenti del codice sono di norma in inglese. I messaggi degli strumenti, la documentazione e i testi di partenza dell’interfaccia sono in italiano. Ogni file si apre con un commento sulla sua funzione. I commenti successivi spiegano le ragioni delle scelte che il codice da solo non rende evidenti.
 
 L’avvio del laboratorio è affidato a `main.mjs`, che invoca una volta la funzione `connect()` di ciascun modulo responsabile dei comandi. L’uso di `await` al livello principale è riservato ai moduli di avvio e a `i18n.mjs` per il caricamento delle traduzioni.
 
@@ -96,7 +108,7 @@ Gli identificatori condivisi con i testi delle lezioni e con gli indirizzi mante
 
 ## Prove
 
-Le prove unitarie in `tests/unit/` usano Node.js. Le prove in `tests/browser/` aprono il sito in Chromium tramite un server locale. La cartella `tests/support/` contiene le funzioni comuni.
+Node.js esegue le prove unitarie raccolte in `tests/unit/`, mentre le prove in `tests/browser/` avviano un server locale e aprono il sito in Chromium. Le funzioni comuni alle prove unitarie si trovano in `tests/support/`.
 
 | Prove | Oggetto della verifica |
 |---|---|

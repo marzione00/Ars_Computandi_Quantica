@@ -169,6 +169,17 @@ def messages(page, base):
             page.fill('#editor', source)
             page.click('#run')
             expect(status).to_contain_text(english if en else italian)
+        for angle, rows, choices in [('0.000001', 1, 0), ('0.00002', 2, 0), ('0.0002', 2, 1)]:
+            page.fill('#editor', f'qubit q; bit c; ry({angle}) q; c = measure q;')
+            page.click('#run')
+            expect(page.locator('#panel-results tbody tr')).to_have_count(rows)
+            if rows == 2:
+                values = ['>99.99%', '<0.01%'] if en else ['>99,99%', '<0,01%']
+                expect(page.locator('#panel-results tbody td:first-of-type')).to_have_text(values)
+            page.click('#step')
+            page.click('#step')
+            expect(status).to_contain_text('at most 0.05%' if en else 'non superava lo 0,05%')
+            expect(status.locator('button')).to_have_count(choices)
         ready(
             page,
             base

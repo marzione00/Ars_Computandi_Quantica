@@ -1,6 +1,6 @@
 # Riscontri sulle fonti storiche
 
-Il controllo del 26 dicembre 2026 ha riguardato i moduli da 0 a 8 e la parte «Origini». Per identificare ciascuna opera si sono confrontati il titolo, il nome del primo autore e l’anno. La presenza di un riscontro bibliografico documenta l’esistenza della pubblicazione. Per stabilire se una specifica affermazione trovi conferma nel testo occorre un riscontro distinto, registrato nell’ultima tabella quando disponibile.
+Il 26 dicembre 2026 si sono confrontati il titolo, il nome del primo autore e l’anno delle opere citate nei moduli da 0 a 8 e nella parte «Origini» con i dati delle fonti bibliografiche disponibili. Le prime due tabelle registrano gli esiti di questo confronto. La terza documenta i casi in cui si è esaminato anche il contenuto di una fonte per verificare una specifica affermazione della lezione.
 
 ## Voci bibliografiche dei moduli da 0 a 8
 
@@ -22,7 +22,7 @@ Il controllo del 26 dicembre 2026 ha riguardato i moduli da 0 a 8 e la parte «O
 
 ## Riscontri su singole affermazioni
 
-Per ciascuna notizia la tabella indica la lezione interessata e il materiale effettivamente consultato. Quando il controllo si è basato su una fonte indiretta o sul riassunto di un articolo, la colonna dedicata alla fonte ne precisa la natura.
+Per ogni notizia si indicano la lezione interessata e il materiale effettivamente consultato, precisando i casi in cui il riscontro si limita a una testimonianza indiretta o al riassunto di un articolo.
 
 | Notizia | Dove si trova | Fonte |
 |---|---|---|
@@ -53,4 +53,4 @@ Per ciascuna notizia la tabella indica la lezione interessata e il materiale eff
 | Zalka; Gidney ed Ekerå; Gidney 2025; Eastin e Knill; Google 2024; Barenco e altri, nove autori | moduli 3, 5, 6, 7 | riassunti degli autori in arXiv |
 | Ozawa; Busch, Lahti e Werner; Steane; Bravyi, Gosset e König; Pusey, Barrett e Rudolph | O.7–O.9 | riassunti degli autori in arXiv |
 
-Per le altre notizie dei moduli, dal confronto con le date delle opere citate non sono emerse incongruenze cronologiche. Resta da verificare il fondamento di ciascuna affermazione nel testo della fonte.
+Per le altre notizie dei moduli si è potuta verificare la compatibilità cronologica con le opere citate. Resta da accertare, per ciascuna affermazione, quale passo della fonte la confermi.

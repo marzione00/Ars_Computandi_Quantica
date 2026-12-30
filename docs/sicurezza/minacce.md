@@ -2,9 +2,9 @@
 
 ## Ambito della verifica
 
-GitHub Pages distribuisce i file statici del sito e il browser esegue i programmi del laboratorio. Il progetto non dispone di server propri, di un sistema di autenticazione o di un archivio remoto per i dati di chi studia. Il codice non contiene segreti.
+Il browser scarica da GitHub Pages i file statici del sito ed esegue localmente i programmi del laboratorio. Il progetto non dispone di server propri, di un sistema di autenticazione o di un archivio remoto per i dati di chi studia. Il codice non contiene segreti.
 
-L’integrità delle pagine consultate e dei programmi eseguiti dipende sia dai controlli del browser sia dalla gestione dell’account GitHub con cui si pubblica il sito. La tabella distingue le [protezioni del laboratorio](protezioni.md) dalle condizioni che ne limitano l’efficacia.
+Per valutare l’integrità delle pagine e dei programmi occorre considerare sia i controlli eseguiti dal browser sia la gestione dell’account GitHub con cui si pubblica il sito. A ciascuna minaccia la tabella associa le [protezioni del laboratorio](protezioni.md) e le condizioni che ne limitano l’efficacia.
 
 | Minaccia | Controlli | Rischi residui |
 |---|---|---|
@@ -20,4 +20,4 @@ Nei browser privi di *Trusted Types* rimangono in vigore le altre direttive dell
 
 ## Prove
 
-Le prove in Chromium riguardano il [comportamento delle pagine](../../tests/browser/attacks.py) e la [consultazione senza rete](../../tests/browser/offline.py). Le prove unitarie verificano i [vincoli comuni alle pagine](../../tests/unit/pages.test.mjs) e la [gestione dei dati in ingresso](../../tests/unit/robustness.test.mjs). I risultati valgono per i casi esaminati e lasciano aperta la possibilità di difetti in condizioni diverse.
+Le prove unitarie verificano i [vincoli comuni alle pagine](../../tests/unit/pages.test.mjs) e la [gestione dei dati in ingresso](../../tests/unit/robustness.test.mjs). In Chromium si esaminano il [comportamento delle pagine](../../tests/browser/attacks.py) e la [consultazione senza rete](../../tests/browser/offline.py). I risultati riguardano le condizioni e i dati di prova descritti nei singoli controlli. In condizioni diverse possono manifestarsi difetti che il collaudo non ha rilevato.

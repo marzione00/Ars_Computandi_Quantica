@@ -2598,6 +2598,8 @@ export default {
     'The operation is skipped because the condition on the classical bits is not satisfied.',
   'La misura di {0} dà {1} con certezza e lascia invariato lo stato.':
     'Measuring {0} gives {1} with certainty and leaves the state unchanged.',
+  'La misura di {0} ha dato {1}. Prima della misura la probabilità di ottenere {2} non superava lo 0,05%.':
+    'Measuring {0} gave {1}. Before the measurement, the probability of obtaining {2} was at most 0.05%.',
   'La misura di {0} ha dato {1}, esito che aveva probabilità {2} subito prima della misura. Lo stato successivo si ottiene conservando le sole componenti compatibili con l’esito e normalizzando il vettore risultante.':
     'Measuring {0} gives {1}, an outcome whose probability before measurement was {2}. To obtain the new state, keep the components compatible with the outcome and normalise the resulting vector.',
   'Il reset riporta il qubit {0} nello stato |0⟩.': 'After the reset, qubit {0} is in state |0⟩.',

@@ -2,9 +2,11 @@
 
 ## Lettura dei programmi
 
-Il compilatore traduce il programma dell’editor in una sequenza di operazioni sul registro. Quando si apre un [collegamento condiviso](../privacy.md), il laboratorio inserisce il testo nell’editor e, se il programma è valido, disegna il circuito e prepara la sequenza di stati che si può esaminare con **Passo**. Con **Esegui** si calcola la distribuzione degli esiti.
+All’apertura di un [collegamento condiviso](../privacy.md), il laboratorio inserisce nell’editor il programma contenuto nel frammento dell’indirizzo. Se la compilazione riesce, il laboratorio disegna il circuito e prepara la sequenza di stati che si può esaminare con **Passo**. Con **Esegui** si calcola la distribuzione degli esiti.
 
-Il calcolo avviene nel browser. Il compilatore tratta il testo come sorgente nel linguaggio del laboratorio, senza interpretarlo come JavaScript o HTML né inviarlo in rete. Il numero di qubit e di operazioni, la profondità di annidamento e la lunghezza dei collegamenti sono soggetti a limiti. Se un limite viene superato, il laboratorio segnala il problema.
+Il compilatore opera nel browser e interpreta il testo secondo le regole del linguaggio del laboratorio, senza eseguirlo come JavaScript, trattarlo come HTML o trasmetterlo in rete. Il laboratorio limita il numero di qubit e di operazioni e la profondità di annidamento delle espressioni e dei blocchi.
+
+Se il programma è troppo lungo per essere incluso nell’indirizzo, **Copia collegamento** suggerisce di scaricarlo in un file. All’apertura di un indirizzo, se il frammento supera il limite consentito o non si può decodificare, il laboratorio carica il programma iniziale.
 
 ## Risorse e contenuti delle pagine
 
@@ -12,7 +14,7 @@ Tutte le pagine adottano la stessa *Content Security Policy*. Gli script, i fogl
 
 Nei browser che supportano *Trusted Types*, la direttiva `require-trusted-types-for 'script'` impone ulteriori vincoli alle funzioni che interpretano stringhe come codice o marcatura. La regola definita in [guard.js](../../site/assets/common/guard.js) ammette come indirizzo di script soltanto quello del service worker `sw.js` e consente di passare la marcatura al solo analizzatore `DOMParser`.
 
-Per visualizzare le lezioni, [dom.mjs](../../site/assets/common/dom.mjs) ricostruisce il testo a partire dagli elementi ammessi. Degli attributi presenti nel documento analizzato conserva soltanto quelli previsti per la composizione delle formule in MathML.
+Per comporre la pagina della lezione, [dom.mjs](../../site/assets/common/dom.mjs) ricostruisce il testo a partire dagli elementi ammessi e conserva soltanto gli attributi previsti per la composizione delle formule in MathML.
 
 ## Integrità dei file e copie locali
 
@@ -22,6 +24,6 @@ Il service worker [sw.js](../../site/sw.js) verifica l’impronta di ogni copia 
 
 ## Apertura all’interno di un’altra pagina
 
-Quando il laboratorio si apre in una cornice, [portal.mjs](../../site/assets/common/portal.mjs) ne consente l’avvio solo se la pagina che lo contiene direttamente è quella principale e risponde da una delle due origini ammesse per il sito personale di Marzio De Corato.
+Se un’altra pagina incorpora il laboratorio, [portal.mjs](../../site/assets/common/portal.mjs) ne consente l’avvio a due condizioni. La pagina che contiene direttamente il laboratorio deve essere quella principale e deve provenire da una delle due origini ammesse per il sito personale di Marzio De Corato.
 
 Il [modello delle minacce](minacce.md) riassume i limiti di queste protezioni. Le [istruzioni di configurazione](configurazione.md) descrivono gli interventi a carico di chi amministra il repository.
