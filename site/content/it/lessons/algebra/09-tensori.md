@@ -4,7 +4,7 @@ obiettivo: Costruire lo spazio degli stati di un sistema composto e stabilire, m
 simbolo: legami
 fonti: G. Zehfuss, Über eine gewisse Determinante, 1858 | E. Beltrami, Sulle funzioni bilineari, 1873 | C. Jordan, Mémoire sur les formes bilinéaires, 1874 | E. Schmidt, Zur Theorie der linearen und nichtlinearen Integralgleichungen, 1907 | J. von Neumann, Mathematische Grundlagen der Quantenmechanik, 1932 | E. Schrödinger, Discussion of Probability Relations between Separated Systems, 1935 | C. Eckart, G. Young, The Approximation of One Matrix by Another of Lower Rank, 1936 | H. V. Henderson, F. Pukelsheim, S. R. Searle, On the History of the Kronecker Product, 1983 | G. W. Stewart, On the Early History of the Singular Value Decomposition, 1993 | D. Loss, D. P. DiVincenzo, Quantum Computation with Quantum Dots, 1998 | R. Jozsa, N. Linden, On the Role of Entanglement in Quantum Computational Speed-Up, 2003 | G. Vidal, Efficient Classical Simulation of Slightly Entangled Quantum Computations, 2003 | J. R. Petta e altri, Coherent Manipulation of Coupled Electron Spins in Semiconductor Quantum Dots, 2005 | Lay, §§2.4, 7.4 | Zee, pp. 29, 98–99 | Wilde, §§3.5–3.8
 ---
-In meccanica classica lo stato di un sistema di $n$ particelle è determinato dalle posizioni e dalle quantità di moto delle $n$ particelle. Per due qubit, anche conoscendo le probabilità di tutte le misure eseguibili separatamente su ciascun qubit, possono rimanere indeterminate le correlazioni fra gli esiti. Lo spazio degli stati del sistema composto deve comprendere, oltre ai prodotti degli stati delle singole parti, tutte le loro combinazioni lineari.
+In meccanica classica per determinare lo stato di un sistema di $n$ particelle basta assegnare la posizione e la quantità di moto di ciascuna delle $n$ particelle. Per due qubit, le probabilità di tutte le misure che si possono eseguire su ciascuno di essi preso isolatamente lasciano in generale indeterminate le correlazioni fra gli esiti. Si vedrà come queste correlazioni dipendano dalle ampiezze con cui si combinano gli stati prodotto nello spazio del sistema composto.
 
 La costruzione di questo spazio conduce a un’operazione fra matrici di cui Georg Zehfuss studiò il determinante nel 1858. Il nome *prodotto di Kronecker* si diffuse in seguito, in relazione alle lezioni berlinesi di Leopold Kronecker. Nel 1873 Eugenio Beltrami e nel 1874 Camille Jordan dimostrarono che, scegliendo separatamente le basi nei due spazi, si può scrivere una forma bilineare in forma diagonale.
 
@@ -20,7 +20,9 @@ Poiché ciascun coefficiente è il prodotto di due coordinate, la (1) è lineare
 
 $$\left(\bra{\phi} \otimes \bra{\psi}\right)\left(\ket{\phi'} \otimes \ket{\psi'}\right) = \braket{\phi}{\phi'}\,\braket{\psi}{\psi'}.$$
 
-Per la (2), a ogni altra scelta delle due basi ortonormali corrispondono $mn$ vettori ortonormali nel prodotto tensoriale, dunque una nuova base dello stesso spazio. Se lo stato iniziale è un prodotto e si eseguono due misure locali nelle rispettive basi, il modulo al quadrato della (2) dà come probabilità congiunta il prodotto delle singole probabilità. Gli esiti sono pertanto indipendenti.
+Per la (2), comunque si scelgano le basi ortonormali dei due spazi, i prodotti dei loro vettori formano un sistema ortonormale di $mn$ elementi e quindi una base dello spazio composto.
+
+Si supponga ora che lo stato sia un prodotto e che su ciascuna parte si esegua una misura nella rispettiva base. Per la regola di Born la probabilità di una coppia di esiti è il quadrato del modulo del prodotto scalare fra il vettore della coppia e lo stato preparato. La (2) esprime questa probabilità come prodotto delle probabilità dei singoli esiti, che sono dunque indipendenti.
 
 Nel lancio di due dadi indipendenti, anche se diversamente truccati, la tabella delle probabilità congiunte si ottiene con la stessa regola. Al crescere del numero di dadi o di qubit il numero delle configurazioni cresce esponenzialmente. Per i dadi i coefficienti sono probabilità non negative, mentre per i qubit le ampiezze sono numeri complessi che possono interferire.
 
@@ -50,7 +52,9 @@ Nella base delle coppie uno stato puro del sistema composto ha lo sviluppo
 
 $$\ket{\Psi} = \sum_{j,k} C_{jk}\,\ket{jk},$$
 
-dove le ampiezze formano una matrice di $m$ righe e $n$ colonne. Per la (1) lo stato è un prodotto se e solo se $C_{jk} = \phi_j\psi_k$. In tal caso tutte le righe sono multiple di una stessa riga non nulla. Viceversa, se vale questa proprietà, i fattori di proporzionalità e gli elementi della riga scelta forniscono le coordinate dei due vettori. Per la (2) il prodotto delle loro norme è uno, per cui normalizzarli entrambi lascia invariato lo stato.
+dove le ampiezze formano una matrice di $m$ righe e $n$ colonne. Se lo stato è un prodotto, per la (1) si ha $C_{jk} = \phi_j\psi_k$ e ogni riga è un multiplo della stessa riga di coordinate del secondo fattore.
+
+Viceversa, si scelga una riga non nulla e si supponga che tutte le righe siano sue multiple. Si possono prendere come coordinate del primo vettore i fattori di proporzionalità e come coordinate del secondo gli elementi della riga scelta. Il prodotto dei due vettori così costruiti riproduce lo stato iniziale. Per la (2) le loro norme hanno prodotto uno, quindi si può normalizzare ciascun vettore senza alterare lo stato.
 
 La separabilità di uno stato puro equivale dunque alla condizione che la matrice delle ampiezze abbia rango uno. Per due qubit la condizione si riduce a $\det C = 0$, poiché la normalizzazione esclude la matrice nulla. Gli stati puri che non si possono scrivere come prodotti si dicono **entangled**.
 
@@ -68,9 +72,11 @@ che nella base di calcolo assegnano entrambi probabilità 1/4 a ogni coppia di c
 
 $$\ket{\Psi} = \sum_{k = 1}^{r} s_k\,\ket{u_k}\ket{w_k}, \quad s_k > 0, \quad \sum_k s_k^2 = 1.$$
 
-Per il teorema spettrale la matrice hermitiana $CC^\dagger$ ammette una base ortonormale di autovettori $\ket{u_k}$. Sviluppando lo stato rispetto a questa base si ottiene $\ket{\Psi} = \sum_k \ket{u_k}\ket{v_k}$. Le componenti di ciascun vettore $\ket{v_k}$ del secondo spazio sono i prodotti scalari dell’autovettore corrispondente, preso come primo argomento, con le colonne della matrice delle ampiezze.
+Per il teorema spettrale la matrice hermitiana $CC^\dagger$ ammette una base ortonormale di autovettori $\ket{u_k}$. Cambiando per ora la base del solo primo spazio si ottiene lo sviluppo $\ket{\Psi} = \sum_k \ket{u_k}\ket{v_k}$. Per calcolare le componenti di $\ket{v_k}$ nel secondo spazio si proietta ciascuna colonna della matrice delle ampiezze sull’autovettore di indice corrispondente. La coordinata cercata è il prodotto scalare in cui l’autovettore figura come primo argomento e la colonna come secondo.
 
-Si ricava così $\braket{v_j}{v_k} = \bra{u_k}CC^\dagger\ket{u_j}$. Per l’ortonormalità degli autovettori il prodotto scalare si annulla se $j \neq k$, mentre per $j = k$ coincide con il rispettivo autovalore. I vettori $\ket{v_k}$ sono quindi ortogonali e i quadrati delle loro norme sono gli autovalori della matrice hermitiana. Scartati i vettori nulli, si normalizzano i rimanenti e si completa, se necessario, il sistema ortonormale a una base del secondo spazio. Le norme che compaiono come coefficienti nella (7) sono positive e la somma dei loro quadrati vale uno per la normalizzazione dello stato.
+Calcolando i prodotti scalari nel secondo spazio si trova $\braket{v_j}{v_k} = \bra{u_k}CC^\dagger\ket{u_j}$. Per $j \neq k$ l’espressione si annulla, perché gli autovettori sono ortogonali, mentre per $j = k$ si ottiene l’autovalore corrispondente. I vettori $\ket{v_k}$ sono dunque a due a due ortogonali e i quadrati delle loro norme coincidono con gli autovalori della matrice hermitiana.
+
+Si omettano i vettori nulli e si divida ciascuno dei rimanenti per la propria norma. Le norme raccolte a fattor comune nei singoli termini sono i coefficienti positivi della (7). La somma dei loro quadrati vale uno per la normalizzazione dello stato. Se necessario, si completa il sistema ortonormale così ottenuto a una base del secondo spazio.
 
 Dai $mn$ coefficienti della (5) si passa così a un numero di termini al più uguale alla dimensione dello spazio minore. I **coefficienti di Schmidt** $s_k$, ordinati in senso non crescente, sono i valori singolari non nulli della matrice delle ampiezze. Una trasformazione unitaria locale modifica i vettori delle basi nella (7) preservandone l’ortonormalità e lascia quindi invariati i coefficienti. Il loro numero $r$, detto **rango di Schmidt**, coincide con il rango della matrice delle ampiezze e vale uno esattamente per gli stati prodotto.
 
@@ -88,7 +94,7 @@ Poiché la matrice delle ampiezze è reale e simmetrica, la si può diagonalizza
 Ruotando le due basi da 0° a 31,7° si annullano progressivamente le ampiezze fuori diagonale. Il colore ambra distingue l’ampiezza negativa. I valori assoluti dei due elementi diagonali finali sono i coefficienti di Schmidt dello stato (8).
 ```
 
-Nel circuito si mantiene fissa la base di calcolo e si agisce sullo stato. Una rotazione seguita da una porta CNOT prepara i due termini diagonali con il segno relativo della figura. Le due rotazioni locali successive riportano le ampiezze alla forma (8), per cui si osservano 00, 01 e 10 con probabilità 1/3 ciascuno.
+Nella figura si è giunti alla forma diagonale ruotando le basi e tenendo fisso lo stato. Il circuito parte dalla forma diagonale e agisce sullo stato mantenendo fissa la base di calcolo. Una rotazione seguita da una porta CNOT prepara i due termini diagonali con il segno relativo indicato nella figura. Le rotazioni locali dei due qubit producono quindi le ampiezze della (8), alle quali corrispondono i tre esiti 00, 01 e 10 con probabilità 1/3 ciascuno.
 
 ```esempio vista=bonds
 // Il circuito prepara lo stato (8) a partire dalle due ampiezze diagonali.
@@ -114,7 +120,9 @@ ry(arctan(2)) b;
 
 Per tre qubit la (7) si applica ancora a ogni suddivisione in due parti, per esempio al primo qubit e alla coppia degli altri due. Una decomposizione con uno stesso indice per tre basi ortonormali locali esiste per lo stato $(\ket{000} + \ket{111})/\sqrt{2}$, mentre lo stato con ampiezze uguali su $\ket{001}$, $\ket{010}$ e $\ket{100}$ ne è privo.
 
-Infatti, proiettando il primo qubit di quest’ultimo stato sui due vettori della base di calcolo si ottengono per gli altri due qubit, a meno di fattori numerici, rispettivamente la somma dei vettori 01 e 10 e il vettore 00. Il piano che essi generano contiene una sola direzione di tipo prodotto, quella di 00, poiché il determinante della matrice delle ampiezze è l’opposto del quadrato del coefficiente della somma. Una decomposizione in tre basi locali con indice comune richiederebbe invece due vettori prodotto indipendenti in quel piano.
+Proiettando il primo qubit di quest’ultimo stato sui due vettori della base di calcolo si ottengono per gli altri due qubit, a meno di fattori numerici, la somma dei vettori 01 e 10 e il vettore 00. Se esistesse una decomposizione con un indice comune alle tre basi, il piano generato da questi due vettori ammetterebbe una base di vettori prodotto.
+
+Si consideri una combinazione lineare dei due vettori. Il determinante della sua matrice delle ampiezze è l’opposto del quadrato del coefficiente che moltiplica la somma di 01 e 10. Si annulla quindi soltanto per i multipli di 00. Nel piano esiste quindi una sola direzione di tipo prodotto e manca la seconda direzione necessaria per formare la base.
 
 ## Approssimazione di una matrice a rango ridotto {#pochi_termini}
 
@@ -188,7 +196,7 @@ Si scriva $\ket{\Psi}$ nella forma (7) con i coefficienti in ordine non crescent
 
 $$|\bra{\Psi}(\ket{\phi} \otimes \ket{\chi})| = \left|\sum_k s_ka_kb_k\right| \leq s_1\sum_k |a_k|\,|b_k| \leq s_1.$$
 
-Nella prima disuguaglianza si è applicata la disuguaglianza triangolare e si è maggiorato ciascun $s_k$ con il maggiore dei coefficienti. La seconda segue dalla disuguaglianza di Cauchy e Schwarz, poiché le due successioni di moduli ristrette agli indici della somma hanno norma al più uno. Scegliendo $\ket{\phi} = \ket{u_1}$ e $\ket{\chi} = \ket{w_1}$ si raggiunge l’uguaglianza in entrambe le stime.
+Per ottenere la prima stima si applica la disuguaglianza triangolare e si sostituisce a ciascun $s_k$ il più grande dei coefficienti di Schmidt. Per la seconda si applica la disuguaglianza di Cauchy e Schwarz alle due successioni dei moduli. La restrizione agli indici presenti nella somma può soltanto ridurne la norma o lasciarla invariata, per cui entrambe hanno norma al più uno. Scegliendo $\ket{\phi} = \ket{u_1}$ e $\ket{\chi} = \ket{w_1}$ si raggiunge l’uguaglianza in entrambe le stime.
 
 Per lo stato (8) il massimo del modulo al quadrato è circa 0,873. Il prodotto $\ket{00}$ dà 1/3, mentre il prodotto ottimo si ottiene orientando entrambi i fattori a 31,7° rispetto al primo vettore della base di calcolo. Per lo stato di Bell i due coefficienti coincidono e il massimo vale 1/2. Lo si raggiunge scegliendo come primo fattore un qualsiasi vettore unitario e come secondo il vettore le cui coordinate nella base di calcolo sono le coniugate di quelle del primo.
 

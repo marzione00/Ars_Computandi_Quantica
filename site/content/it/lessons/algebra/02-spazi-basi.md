@@ -6,7 +6,7 @@ fonti: H. Grassmann, Die lineale Ausdehnungslehre, 1844 | G. Peano, Calcolo geom
 ---
 Le formule di Eulero permettono di scrivere un’oscillazione sinusoidale sia come combinazione di un seno e di un coseno sia come somma di due esponenziali complessi moltiplicati per opportuni coefficienti. Il passaggio da una rappresentazione all’altra è un esempio di cambiamento di base nello spazio delle soluzioni dell’equazione del moto.
 
-Nello studio dei moti di una corda vibrante e delle soluzioni dell’equazione di Schrödinger si incontrano esempi della stessa struttura algebrica, lo spazio vettoriale. Riprendendo il calcolo con grandezze geometriche in dimensione arbitraria introdotto da Hermann Grassmann nel 1844, Giuseppe Peano formulò nel 1888 gli assiomi degli spazi vettoriali in una forma prossima a quella attuale.
+La somma di due soluzioni e il prodotto di una soluzione per una costante sono ancora soluzioni sia per l’equazione delle piccole oscillazioni di una corda sia per l’equazione di Schrödinger a hamiltoniana fissata. In tutti questi casi le soluzioni formano uno spazio vettoriale. Nel 1844 Hermann Grassmann introdusse un calcolo con grandezze geometriche in dimensione arbitraria. Riprendendo quel lavoro, nel 1888 Giuseppe Peano formulò gli assiomi degli spazi vettoriali in una forma prossima a quella attuale.
 
 ## La sovrapposizione delle soluzioni di un’equazione lineare omogenea {#sovrapposizione}
 
@@ -14,7 +14,7 @@ Si consideri un oscillatore armonico di pulsazione $\omega$ positiva, la cui pos
 
 $$\frac{d^2u}{dt^2} = -\omega^2 u.$$
 
-Se $u$ e $w$ soddisfano la (1), anche $u + w$ la soddisfa, poiché la derivata seconda della somma è la somma delle derivate seconde. Per la stessa ragione, ogni multiplo $cu$ di una soluzione soddisfa l’equazione. Questa proprietà di sovrapposizione vale per tutte le equazioni **lineari e omogenee**, nelle quali si uguaglia a zero un’espressione lineare nella funzione incognita e nelle sue derivate.
+Se $u$ e $w$ soddisfano la (1), anche $u + w$ è una soluzione, poiché la derivata seconda della somma è la somma delle derivate seconde. Analogamente, moltiplicando una soluzione per una costante si ottiene ancora una soluzione $cu$. La proprietà di sovrapposizione vale per tutte le equazioni **lineari e omogenee**, nelle quali si uguaglia a zero un’espressione lineare nella funzione incognita e nelle sue derivate.
 
 Nel caso della (1), tutte le soluzioni si ottengono sommando opportuni multipli delle due funzioni $\cos\omega t$ e $\sin\omega t$. Per dimostrarlo si userà il fatto che la posizione e la velocità iniziali determinano univocamente il moto.
 
@@ -47,7 +47,7 @@ $$c_1\mathbf{b}_1 + c_2\mathbf{b}_2 + \cdots + c_m\mathbf{b}_m$$
 
 che si chiama **combinazione lineare** dei vettori assegnati. Si dice che quei vettori **generano** lo spazio se, al variare dei coefficienti, la (3) descrive ogni suo elemento. I vettori sono **linearmente indipendenti** se la (3) dà il vettore nullo soltanto quando tutti i coefficienti sono nulli. In caso contrario si può isolare un vettore con coefficiente diverso da zero ed esprimerlo come combinazione degli altri.
 
-Una famiglia ordinata di vettori linearmente indipendenti che generano lo spazio si chiama **base**. Ogni vettore ammette allora una sola rappresentazione nella forma (3). Se ne ammettesse due, sottraendole si otterrebbe il vettore nullo con almeno un coefficiente diverso da zero, in contraddizione con l’indipendenza. I coefficienti della rappresentazione sono le **coordinate** del vettore nella base scelta.
+Una famiglia ordinata di vettori linearmente indipendenti che generano lo spazio si chiama **base**. La proprietà di generare lo spazio assicura che ogni vettore si possa scrivere nella forma (3), mentre dall’indipendenza segue l’unicità di tale scrittura. Sottraendo due rappresentazioni distinte si otterrebbe infatti il vettore nullo con almeno un coefficiente diverso da zero. I coefficienti della rappresentazione sono le **coordinate** del vettore nella base scelta.
 
 Per l’oscillatore armonico, le soluzioni $\cos\omega t$ e $\sin\omega t$ sono indipendenti. Infatti, se $a\cos\omega t + b\sin\omega t$ si annulla a ogni istante, ponendo $t = 0$ si trova $a = 0$ e, dopo un quarto di periodo, per $t = \pi/2\omega$, si trova $b = 0$.
 
@@ -55,19 +55,19 @@ Per verificare che le due funzioni generino lo spazio, si consideri una soluzion
 
 ## Il teorema di sostituzione e la dimensione dello spazio {#dimensione}
 
-Le due basi ottenute per l’oscillatore hanno lo stesso numero di elementi. Per stabilire se questo numero dipenda dalla scelta della base in uno spazio generato da un numero finito di vettori, conviene confrontare una famiglia indipendente con un sistema di generatori.
+Per l’oscillatore armonico sono bastate due funzioni sia nella rappresentazione trigonometrica sia in quella esponenziale. L’uguaglianza del numero di elementi delle due basi è un caso particolare di un risultato che si dimostra confrontando una famiglia indipendente con un qualunque sistema finito di generatori.
 
 **Teorema.** Se $m$ vettori generano uno spazio, ogni famiglia di vettori linearmente indipendenti di quello spazio contiene al più $m$ elementi.
 
-Siano $\mathbf{g}_1, \ldots, \mathbf{g}_m$ i generatori e $\mathbf{w}_1, \mathbf{w}_2, \ldots$ i vettori indipendenti. Il vettore $\mathbf{w}_1$ è diverso da zero e, scrivendolo come combinazione dei generatori, si trova almeno un coefficiente non nullo. Si riordinino i generatori in modo che questo coefficiente sia quello di $\mathbf{g}_1$. Dividendo per tale coefficiente si esprime il primo generatore in funzione di $\mathbf{w}_1$ e degli altri generatori. La famiglia
+Siano $\mathbf{g}_1, \ldots, \mathbf{g}_m$ i generatori e $\mathbf{w}_1, \mathbf{w}_2, \ldots$ i vettori indipendenti. Poiché $\mathbf{w}_1$ è diverso da zero, nella sua espressione come combinazione dei generatori almeno un coefficiente è diverso da zero. Si riordinino i generatori in modo che tale coefficiente moltiplichi $\mathbf{g}_1$. Risolvendo l’uguaglianza rispetto al primo generatore, lo si esprime come combinazione di $\mathbf{w}_1$ e dei generatori rimasti. La famiglia
 
 $$\mathbf{w}_1, \mathbf{g}_2, \ldots, \mathbf{g}_m$$
 
 genera dunque lo stesso spazio. Si esprima ora $\mathbf{w}_2$ mediante la (4). Almeno uno dei coefficienti dei vettori $\mathbf{g}$ rimasti deve essere diverso da zero, altrimenti $\mathbf{w}_2$ sarebbe multiplo di $\mathbf{w}_1$. Si può quindi ripetere la sostituzione.
 
-A ogni passo, l’indipendenza dei vettori $\mathbf{w}$ assicura che il nuovo vettore non sia una combinazione dei soli vettori già introdotti. Si può perciò eliminare uno dei generatori $\mathbf{g}$ ancora presenti. Se si arriva a compiere $m$ sostituzioni, i vettori $\mathbf{w}_1, \ldots, \mathbf{w}_m$ generano l’intero spazio e ogni ulteriore vettore è una loro combinazione lineare.
+A ogni passo, se i coefficienti dei generatori originari ancora presenti fossero tutti nulli, il nuovo vettore dipenderebbe dai vettori $\mathbf{w}$ già introdotti. L’indipendenza garantisce dunque che si possa sostituire un altro dei generatori $\mathbf{g}$. Se si giunge a compiere $m$ sostituzioni, i vettori $\mathbf{w}_1, \ldots, \mathbf{w}_m$ generano da soli l’intero spazio. Un ulteriore vettore sarebbe una loro combinazione lineare e renderebbe la famiglia dipendente.
 
-Siano ora $m$ e $n$ i numeri di elementi di due basi. Usando ciascuna base prima come famiglia indipendente e poi come sistema di generatori, si ricavano le disuguaglianze $m \leq n$ e $n \leq m$. Il numero comune alle due basi si chiama **dimensione** dello spazio.
+Se due basi hanno rispettivamente $m$ e $n$ elementi, il teorema applicato alla prima come famiglia indipendente e alla seconda come sistema di generatori dà $m \leq n$. Scambiando i ruoli delle basi si ottiene $n \leq m$. Il numero di elementi, comune a tutte le basi, si chiama **dimensione** dello spazio.
 
 Le colonne con un solo 1 e zeri nelle altre posizioni costituiscono la base canonica di $\mathbb{C}^n$, che ha dunque dimensione $n$. Lo spazio delle soluzioni della (1) ha dimensione 2. Per i polinomi di grado al più $d$, le potenze consecutive della variabile a partire dalla costante 1 formano una base di $d + 1$ elementi.
 
@@ -97,7 +97,7 @@ le cui coordinate nella base di calcolo sono le colonne della matrice di Hadamar
 
 $$\frac{1}{\sqrt{2}}\left(\frac{3}{5} + \frac{4}{5}\right) = \frac{7}{5\sqrt{2}}, \quad \frac{1}{\sqrt{2}}\left(\frac{3}{5} - \frac{4}{5}\right) = -\frac{1}{5\sqrt{2}}.$$
 
-Il cambiamento di coordinate descritto dalla (7) lascia invariato lo stato. Nel circuito, invece, l’applicazione della porta H modifica lo stato in modo che le sue nuove ampiezze nella base $\ket{0}$, $\ket{1}$ coincidano con le coordinate appena calcolate. Misurare in questa base dopo la porta H equivale dunque a misurare lo stato iniziale nella base degli stati più e meno. I quadrati dei moduli nella (7) danno le probabilità $49/50$ e $1/50$.
+Nella (7) si è descritto lo stesso stato in due basi diverse. Nel circuito si tiene fissa la base $\ket{0}$, $\ket{1}$ e si applica la porta H allo stato preparato. Le ampiezze dello stato così ottenuto coincidono con le coordinate dello stato iniziale nella base degli stati più e meno. Misurare nella base di calcolo dopo la porta H equivale dunque a misurare lo stato preparato nella base degli stati più e meno. Le probabilità sono $49/50$ e $1/50$, i quadrati dei moduli dei coefficienti nella (7).
 
 ```esempio vista=amplitudes
 // Il circuito calcola le probabilità di una misura nella base degli stati più e meno.
@@ -122,7 +122,7 @@ Per un polinomio di grado al più due, scritto nella forma $q(x) = a_0 + a_1x + 
 
 $$\ell_1(x) = \frac{(x - x_2)(x - x_3)}{(x_1 - x_2)(x_1 - x_3)},$$
 
-dove i due fattori al numeratore assicurano gli zeri prescritti e il denominatore fissa il valore nel primo punto. Gli altri due polinomi si ottengono permutando gli indici. Se una combinazione dei tre polinomi è identicamente nulla, valutandola in $x_1$ si trova che il primo coefficiente è zero. La valutazione negli altri due punti mostra che anche i coefficienti rimanenti sono nulli.
+dove i due fattori al numeratore assicurano gli zeri prescritti e il denominatore fissa il valore nel primo punto. Permutando gli indici si ottengono gli altri due polinomi. Per provare l’indipendenza si supponga che una combinazione dei tre sia identicamente nulla. Nel punto $x_1$ il valore della combinazione coincide con il primo coefficiente, che deve quindi essere nullo. Le valutazioni nei due punti rimanenti danno allo stesso modo l’annullamento degli altri coefficienti.
 
 I tre polinomi sono dunque indipendenti e formano una base dello spazio di dimensione tre. La stessa valutazione, applicata allo sviluppo di $q$ nella **base di Lagrange**, mostra che le coordinate sono proprio $q(x_1)$, $q(x_2)$ e $q(x_3)$.
 
@@ -165,7 +165,7 @@ Lo stesso vincolo di parità si incontra nei codici correttori del modulo 7. Un 
 Si determini la dimensione dello spazio delle successioni che soddisfano la relazione $s_{n+2} = s_{n+1} + s_n$ e se ne costruisca una base di progressioni geometriche. Si usi questa base per esprimere il termine generale della successione di Fibonacci $0, 1, 1, 2, 3, 5, 8, \ldots$.
 
 ```svolgimento
-Poiché la relazione è lineare e omogenea, la somma di due soluzioni e ogni multiplo di una soluzione appartengono ancora allo spazio. I primi due termini si possono assegnare liberamente e determinano tutti i successivi. Le successioni che cominciano rispettivamente con $1, 0$ e con $0, 1$ sono dunque indipendenti e generano lo spazio, che ha dimensione due.
+La linearità e l’omogeneità della relazione assicurano che le soluzioni formino uno spazio vettoriale. Ogni successione è determinata dai primi due termini, che si possono assegnare liberamente. Le due soluzioni che iniziano rispettivamente con $1, 0$ e $0, 1$ formano perciò una base. Per ottenere una qualunque soluzione basta infatti prendere come coefficienti della combinazione lineare i suoi primi due termini, che sono anche gli unici coefficienti possibili. Lo spazio ha dunque dimensione due.
 
 Affinché la progressione geometrica $s_n = r^n$, con $r$ diverso da zero, soddisfi la relazione, deve valere $r^{n+2} = r^{n+1} + r^n$. Dividendo per la potenza di esponente minore si ottiene
 

@@ -6,7 +6,9 @@ fonti: L. Euler, Formulae generales pro translatione quacunque corporum rigidoru
 ---
 L’equazione scalare $u' = au$ ha per soluzione $e^{at}u(0)$. Per estendere questa formula a un sistema lineare a coefficienti costanti $\mathbf{u}' = A\mathbf{u}$ occorre dare un significato all’esponenziale di una matrice. Nel 1867 Edmond Laguerre lo definì mediante una serie di potenze. Giuseppe Peano giunse nel 1888 alla stessa serie come caso particolare di un metodo di integrazioni successive per sistemi lineari a coefficienti variabili.
 
-Negli stessi anni, nello studio dei gruppi continui, Sophus Lie indagava il rapporto fra una famiglia di trasformazioni a un parametro e il suo generatore infinitesimo. Per le trasformazioni unitarie che descrivono l’evoluzione di un sistema quantistico isolato con hamiltoniana costante, il generatore si ricava dalla derivata dell’evoluzione all’istante iniziale. Il teorema di Marshall Stone, annunciato nel 1930 e pubblicato nel 1932, precisa in quali condizioni il generatore determina l’intera evoluzione. In dimensione finita se ne può dare una dimostrazione diretta mediante la serie esponenziale.
+Negli stessi anni, studiando i gruppi continui, Sophus Lie esaminava il rapporto fra una famiglia di trasformazioni a un parametro e il suo generatore infinitesimo. Nel caso di un sistema quantistico isolato con hamiltoniana costante il parametro è il tempo. Si tratta di stabilire se, conoscendo la derivata dell’operatore di evoluzione all’istante iniziale, si possa ricostruire l’evoluzione a ogni istante.
+
+Il teorema che Marshall Stone annunciò nel 1930 e pubblicò nel 1932 precisa le condizioni in cui questa ricostruzione è possibile. In dimensione finita il risultato si dimostra direttamente mediante la serie esponenziale.
 
 ## Serie esponenziale e sistemi lineari a coefficienti costanti {#serie}
 
@@ -16,7 +18,7 @@ $$e^{tA} = I + tA + \frac{t^2A^2}{2!} + \frac{t^3A^3}{3!} + \ldots$$
 
 Sia $c$ la norma operatoriale di $A$, ossia il massimo della norma dell’immagine di un vettore unitario. Poiché la norma di $A^k$ è al più $c^k$, per tempi non negativi la serie delle norme è maggiorata termine a termine dalla serie di $e^{ct}$. Per tempi negativi vale la stessa stima sostituendo il tempo con il suo valore assoluto.
 
-La serie converge quindi assolutamente per ogni tempo e uniformemente su ogni intervallo limitato. Derivando termine a termine si ricava l’equazione differenziale dell’esponenziale. Moltiplicando due serie e raccogliendo i termini di pari grado mediante la formula del binomio si ottiene la legge di composizione. Le due identità sono rispettivamente
+Il confronto assicura la convergenza assoluta per ogni tempo e, su ciascun intervallo limitato, la convergenza uniforme. Come per le serie di potenze scalari, si può derivare termine a termine per ricavare l’equazione differenziale dell’esponenziale. La legge di composizione si ricava invece moltiplicando due serie e raccogliendo mediante la formula del binomio i termini di pari grado. Si ottengono rispettivamente le identità
 
 $$\frac{d}{dt}\,e^{tA} = A\,e^{tA}, \quad e^{sA}\,e^{tA} = e^{(s + t)A}.$$
 
@@ -40,11 +42,13 @@ Con ħ uguale a uno, i fattori di fase dei livelli di energia 1, 2 e 3,5 percorr
 
 Per l’ultimo problema della lezione A.7 ogni matrice unitaria $U$ ammette una base ortonormale di autovettori. Lo stesso risultato si ottiene riprendendo la dimostrazione per induzione del teorema spettrale. Se $U\ket{v} = \lambda\ket{v}$, la conservazione della norma implica $|\lambda| = 1$ e la conservazione del prodotto scalare garantisce che $U$ lasci invariante il complemento ortogonale di $\ket{v}$. La restrizione a questo sottospazio è ancora unitaria.
 
-Scrivendo gli autovalori nella forma $e^{-i\theta_k}$ si ottiene per la matrice la rappresentazione $e^{-iK}$, dove $K$ è la matrice hermitiana che nella stessa base ha per autovalori gli angoli $\theta_k$. A ciascuno di essi si può aggiungere un numero intero di giri, sicché una singola trasformazione ammette più di una scelta di $K$.
+Scritti gli autovalori nella forma $e^{-i\theta_k}$, la matrice si può rappresentare come $e^{-iK}$, dove $K$ è la matrice hermitiana che ha gli stessi autovettori e per autovalori i rispettivi angoli $\theta_k$. A ciascun angolo si può aggiungere un numero intero di giri senza modificare l’esponenziale. La conoscenza di una sola trasformazione è dunque compatibile con più scelte di $K$.
 
 Si consideri ora l’intera evoluzione di un sistema le cui leggi siano invarianti per traslazioni nel tempo. Un intervallo di durata $s$ seguito da un intervallo di durata $t$ equivale a un unico intervallo di durata $s + t$, da cui la legge di composizione $U(s + t) = U(t)U(s)$. Ponendo uguale a zero la durata del primo intervallo e usando l’invertibilità delle matrici unitarie si trova che all’istante iniziale l’evoluzione è l’identità.
 
-Se la famiglia è derivabile, derivando la legge di composizione rispetto a $s$ e ponendo $s = 0$ si ricava $U'(t) = U(t)\,U'(0)$, la cui soluzione è $U(t) = e^{tU'(0)}$. La derivata all’origine individua dunque un unico generatore. Inoltre, derivando $U^\dagger U = I$ all’istante iniziale, si trova che $U'(0)$ è l’opposto della propria aggiunta e si scrive quindi in modo univoco nella forma $-iH/\hbar$ con $H$ hermitiano.
+Per una famiglia derivabile si può differenziare la legge di composizione rispetto a $s$. Ponendo poi $s = 0$ si ottiene $U'(t) = U(t)\,U'(0)$, da cui per la (2) segue $U(t) = e^{tU'(0)}$. La derivata all’origine determina così l’intera evoluzione.
+
+Per stabilire quale forma debba avere il generatore si derivi $U^\dagger U = I$ all’istante iniziale. Poiché a tempo zero l’evoluzione è l’identità, si trova che $U'(0)$ coincide con l’opposto della propria aggiunta e si scrive quindi in modo univoco nella forma $-iH/\hbar$ con $H$ hermitiano.
 
 **Teorema di Stone in dimensione finita.** Per ogni famiglia derivabile di trasformazioni unitarie $U(t)$ che si compongono per addizione dei tempi esiste un unico operatore hermitiano $H$ tale che $U(t) = e^{-iHt/\hbar}$.
 
@@ -62,7 +66,9 @@ La (5) si applica a ciascuna delle tre matrici di Pauli e, più in generale, all
 
 $$(\mathbf{a} \cdot \boldsymbol{\sigma})(\mathbf{b} \cdot \boldsymbol{\sigma}) = (\mathbf{a} \cdot \mathbf{b})\,I + i\,(\mathbf{a} \times \mathbf{b}) \cdot \boldsymbol{\sigma}.$$
 
-Per interpretare geometricamente il parametro $\theta$, si consideri la matrice $\mathbf{r} \cdot \boldsymbol{\sigma}$ associata a un vettore reale. Per effetto della coniugazione con $U = e^{-i\theta\,\mathbf{n} \cdot \boldsymbol{\sigma}/2}$ la matrice diventa $U(\mathbf{r} \cdot \boldsymbol{\sigma})U^\dagger$. Nella derivata rispetto a $\theta$ compare il commutatore di $\mathbf{n} \cdot \boldsymbol{\sigma}$ con la matrice trasformata. Se si indica la matrice trasformata con $\mathbf{r} \cdot \boldsymbol{\sigma}$ e si applica la (6) ai due prodotti del commutatore, i termini contenenti il prodotto scalare si cancellano e quelli contenenti il prodotto vettoriale si sommano. Per il vettore corrispondente si ottiene così
+Per interpretare geometricamente il parametro $\theta$ si consideri la matrice $\mathbf{r} \cdot \boldsymbol{\sigma}$ associata a un vettore reale. Coniugandola con $U = e^{-i\theta\,\mathbf{n} \cdot \boldsymbol{\sigma}/2}$ si ottiene $U(\mathbf{r} \cdot \boldsymbol{\sigma})U^\dagger$.
+
+La derivata rispetto a $\theta$ contiene il commutatore di $\mathbf{n} \cdot \boldsymbol{\sigma}$ con la matrice trasformata. Scrivendo quest’ultima nella forma $\mathbf{r} \cdot \boldsymbol{\sigma}$ e applicando la (6) ai due prodotti del commutatore, si vede che i termini contenenti il prodotto scalare si cancellano e quelli contenenti il prodotto vettoriale si sommano. Il vettore corrispondente soddisfa quindi l’equazione
 
 $$\frac{d\mathbf{r}}{d\theta} = \mathbf{n} \times \mathbf{r}.$$
 
@@ -80,7 +86,7 @@ Dopo un giro completo il vettore di Bloch $\mathbf{r}$ torna alla posizione iniz
 
 Per due matrici $A$ e $B$ che commutano vale la relazione $e^{A + B} = e^Ae^B$. In generale il primo termine dello scarto fra il prodotto $e^{hA}e^{hB}$ e l’esponenziale $e^{h(A+B)}$ si ottiene sviluppando le due espressioni fino al secondo ordine. Sottraendo la seconda dalla prima si trova $\frac{1}{2}h^2[A, B]$ più termini di ordine almeno $h^3$.
 
-Se si divide un intervallo di tempo fissato in $n$ parti uguali, l’errore locale è dunque dell’ordine di $1/n^2$. Nel caso unitario le trasformazioni successive conservano la norma, per cui dopo $n$ passi l’errore complessivo è al più dell’ordine di $1/n$. Passando al limite si ottiene per le matrici la formula di Lie e Trotter
+Dividendo un intervallo di tempo fissato in $n$ parti uguali, si commette a ogni passo un errore dell’ordine di $1/n^2$. Nel caso unitario le operazioni successive conservano la norma di ciascun errore. Per la disuguaglianza triangolare, dopo $n$ passi l’errore complessivo è al più dell’ordine di $1/n$ e tende quindi a zero. Si ottiene così, nel caso considerato, la formula di Lie e Trotter
 
 $$e^{-i(A + B)t} = \lim_{n \to \infty}\left(e^{-iAt/n}\,e^{-iBt/n}\right)^n.$$
 
@@ -88,7 +94,7 @@ Nel 1959 Hale Trotter estese la formula, sotto opportune ipotesi, a generatori i
 
 $$\Vert e^{-i(A + B)t} - \left(e^{-iAt/n}\,e^{-iBt/n}\right)^n\Vert \leq \frac{t^2}{2n}\,\Vert [A, B]\Vert.$$
 
-Per garantire una precisione assegnata è sufficiente scegliere il numero di passi in modo che il secondo membro della (9) sia inferiore alla tolleranza richiesta. Poiché si tratta di una maggiorazione, anche un numero minore di passi può dare la stessa precisione.
+Scegliendo il numero di passi in modo che il secondo membro della (9) sia inferiore alla tolleranza assegnata si ha la garanzia di ottenere la precisione richiesta. Può tuttavia bastare un numero minore di passi, come si vede confrontando la distanza effettiva con la sua maggiorazione nelle ultime due colonne della tabella.
 
 Per approssimare la rotazione associata alla porta H si alternano una rotazione attorno a $z$ e una attorno a $x$. L’angolo di ciascuna rotazione, $\pi/\sqrt{2}n$, si ottiene dividendo mezzo giro per il prodotto della radice quadrata di due e del numero di passi. Con due passi il programma restituisce 0 con probabilità circa 0,420, mentre per la rotazione esatta la probabilità è 1/2. Per ogni numero di passi la tabella riporta, accanto alla probabilità di 0, la distanza fra i due operatori e la maggiorazione fornita dalla (9).
 
@@ -138,11 +144,13 @@ Per un registro di $n$ qubit la matrice dell’evoluzione ha ordine $2^n$. Anche
 
 Il metodo di simulazione proposto nel 1996 da Seth Lloyd presuppone che i termini locali abbiano norme limitate e che si possano realizzare efficientemente le rispettive evoluzioni. Se anche il numero di termini cresce al più come un polinomio nel numero delle particelle, a precisione fissata il numero di porte è polinomiale nel numero delle particelle e nel tempo di evoluzione. Nel 2021 Andrew Childs e collaboratori hanno ricavato stime dell’errore per formule di prodotto di ordine arbitrario mediante commutatori annidati, che generalizzano il commutatore della (9).
 
-Per le macchine probabilistiche della lezione A.7 si possono considerare anche modelli a tempo continuo. Il generatore di una catena di Markov a tempo continuo è una matrice $Q$ con elementi non negativi fuori diagonale e colonne a somma nulla. Ne segue che $e^{Qt}$ è una matrice stocastica per ogni $t \geq 0$. Infatti, sommando all’identità la matrice generatrice moltiplicata per un intervallo di tempo sufficientemente breve si ottiene una matrice stocastica. Il prodotto di queste matrici per intervalli uguali converge all’esponenziale quando la durata degli intervalli tende a zero a tempo totale fissato.
+Per descrivere in tempo continuo le macchine probabilistiche della lezione A.7 si introduce il generatore della catena di Markov, una matrice $Q$ con elementi non negativi fuori diagonale e colonne di somma nulla. Da queste proprietà segue che $e^{Qt}$ è una matrice stocastica per ogni $t \geq 0$.
+
+Si moltiplichi infatti il generatore per la durata di un breve intervallo e si sommi il risultato all’identità. Le colonne hanno somma uno e, per intervalli abbastanza brevi, anche gli elementi diagonali sono non negativi. Suddividendo il tempo totale in intervalli uguali di durata via via minore, il prodotto delle matrici stocastiche così ottenute converge all’esponenziale, che ne conserva le proprietà.
 
 Gli autovalori di $Q$ hanno parte reale non positiva, poiché i loro esponenziali appartengono allo spettro di una matrice stocastica e hanno quindi modulo al più uno. I modi con parte reale strettamente negativa si attenuano, mentre le distribuzioni stazionarie appartengono al nucleo del generatore. L’inversa dell’evoluzione in generale non è stocastica. Nel caso quantistico gli autovalori di $-iH$ sono puramente immaginari e l’inversa di $U(t)$ è ancora unitaria, essendo uguale a $U(-t)$.
 
-## Problema: Dall’errore di un passo all’errore complessivo {#passo_singolo}
+## Problema: Stima dell’errore nella formula di Lie e Trotter {#passo_singolo}
 
 Per due matrici hermitiane si dimostri che in un passo di durata $h$ non negativa l’errore in norma operatoriale è al più $\frac{1}{2}h^2\Vert [A, B]\Vert$. Si deduca la (9) confrontando l’errore dopo $n$ passi con la somma degli errori dei singoli passi.
 

@@ -4,13 +4,13 @@ obiettivo: Interpretare una serie di funzioni come limite in norma e stabilire s
 simbolo: spettro
 fonti: F. Riesz, Sur les systèmes orthogonaux de fonctions, 1907 | E. Fischer, Sur la convergence en moyenne, 1907 | E. Schmidt, Über die Auflösung linearer Gleichungen mit unendlich vielen Unbekannten, 1908 | P. A. M. Dirac, The Physical Interpretation of the Quantum Dynamics, 1927 | J. von Neumann, Mathematische Begründung der Quantenmechanik, 1927 | J. von Neumann, Mathematische Grundlagen der Quantenmechanik, 1932 | L. Schwartz, Théorie des distributions, 1950 | R. Bellman, Dynamic Programming, 1957 | F. Kronz, T. Lupher, Quantum Theory and Mathematical Rigor, Stanford Encyclopedia of Philosophy | Lay, §§4.1, 6.7
 ---
-In uno spazio di dimensione finita si ricostruisce un vettore moltiplicando ciascun vettore di base per la coordinata corrispondente e sommando i risultati. Per una funzione d’onda sulla retta lo sviluppo in una base ortonormale richiede in generale una serie infinita. Occorre allora precisare in quale senso le somme parziali convergano alla funzione, come già per la serie di Fourier della lezione A.4.
+Nella lezione A.4 ogni somma parziale della serie di Fourier era la proiezione della funzione assegnata su un sottospazio di dimensione finita. Per estendere il procedimento a una funzione d’onda sulla retta occorre precisare a quali condizioni le somme parziali convergano e in quale senso il loro limite rappresenti la funzione iniziale.
 
 All’inizio del Novecento David Hilbert si servì delle successioni a quadrato sommabile nello studio delle equazioni integrali. Nel 1907 Frigyes Riesz ed Ernst Fischer dimostrarono indipendentemente che i termini di ciascuna di queste successioni sono i coefficienti di Fourier di una funzione a quadrato integrabile. L’anno seguente Erhard Schmidt introdusse nello spazio delle successioni le nozioni di lunghezza e di angolo.
 
 Vent’anni più tardi, studiando il rapporto fra la meccanica delle matrici di Heisenberg e la meccanica ondulatoria di Schrödinger, John von Neumann interpretò successioni e funzioni come due rappresentazioni dei vettori di uno stesso spazio astratto.
 
-## Dalle probabilità su una griglia alla densità di probabilità {#lista}
+## Ampiezze su una griglia e densità di probabilità {#lista}
 
 Si divida un segmento di lunghezza $L$ in $N$ intervalli di uguale ampiezza $a = L/N$. In un modello discreto con una posizione per intervallo, lo stato della particella è rappresentato da $N$ ampiezze complesse $c_j$ e la probabilità di trovarla nell’intervallo di indice $j$ è $|c_j|^2$. Se si raddoppia $N$, la larghezza di ciascun intervallo si dimezza. Nelle regioni in cui la probabilità è distribuita quasi uniformemente, anche la probabilità di ciascun intervallo si riduce a circa la metà. Per descrivere il rapporto fra le due grandezze si introduce una funzione definita nei centri degli intervalli ponendo
 
@@ -24,7 +24,7 @@ $$\braket{\phi}{\psi} = \int \phi(x)^*\,\psi(x)\,dx.$$
 Per ciascuna delle suddivisioni in 8, 16 e 64 intervalli, l’altezza di una colonna è la densità media nell’intervallo corrispondente. Moltiplicandola per la larghezza dell’intervallo si ritrova la probabilità di osservare la particella in quel tratto.
 ```
 
-La definizione del prodotto scalare mediante la (2) si estende alle funzioni misurabili dell’intervallo o dell’intera retta per le quali l’integrale del quadrato del modulo è finito. Per la disuguaglianza di Cauchy e Schwarz il prodotto di una di queste funzioni per la coniugata di un’altra è integrabile. Anche la loro somma è a quadrato integrabile, come si vede sviluppando il quadrato del modulo.
+La (2) si estende alle funzioni misurabili su un intervallo o sull’intera retta per le quali l’integrale del quadrato del modulo è finito. Per la disuguaglianza di Cauchy e Schwarz, il prodotto di una di queste funzioni per la coniugata di un’altra è integrabile. Ne segue che anche la somma delle due funzioni è a quadrato integrabile, perché nello sviluppo del quadrato del suo modulo sono integrabili sia i due quadrati sia i termini misti.
 
 Nello spazio $L^2$ si identificano due funzioni che coincidono quasi ovunque, ossia fuori di un insieme di misura nulla. Se si modifica il valore di una funzione in un solo punto, per esempio, l’integrale di $|\psi|^2$ su qualunque intervallo rimane invariato. Con questa identificazione la norma della differenza si annulla soltanto quando le due funzioni rappresentano lo stesso vettore.
 
@@ -36,9 +36,9 @@ La norma indotta dal prodotto scalare (2) permette di precisare il significato d
 
 $$\int |\psi_N(x) - \psi(x)|^2\,dx \rightarrow 0,$$
 
-ossia se la distanza fra la somma parziale e il limite tende a zero. La serie di seni della funzione costante uguale a 1, studiata nella lezione A.4, soddisfa la (3) benché agli estremi tutte le somme parziali siano nulle. La convergenza in norma lascia quindi indeterminato il comportamento della successione in singoli punti.
+ossia se la distanza fra la somma parziale e il limite tende a zero. La serie di seni della funzione costante uguale a 1, studiata nella lezione A.4, mostra quale libertà lasci questa definizione nei singoli punti. Agli estremi dell’intervallo ogni somma parziale vale zero e lo scarto dalla costante rimane uguale a 1, benché la (3) sia soddisfatta.
 
-Per una successione ortonormale $e_1, e_2, \ldots$, il teorema di Pitagora esprime il quadrato della norma di una somma parziale $\sum c_ne_n$ come somma dei corrispondenti $|c_n|^2$. La differenza fra due somme parziali si calcola cancellando i termini comuni. Per stimare la distanza fra le somme bastano quindi i coefficienti della parte di serie compresa fra i due indici.
+Se le funzioni $e_1, e_2, \ldots$ sono ortonormali, il teorema di Pitagora esprime il quadrato della norma di una somma parziale $\sum c_ne_n$ come somma dei corrispondenti $|c_n|^2$. Lo stesso calcolo si applica alla differenza di due somme parziali. Cancellati i termini comuni, alla distanza fra le due somme contribuiscono soltanto i coefficienti compresi fra i due indici, escluso il minore.
 
 Se la serie dei quadrati dei moduli converge, la distanza fra due somme parziali si può rendere arbitrariamente piccola purché entrambi gli indici siano abbastanza grandi. Le somme parziali formano allora una **successione di Cauchy** e il teorema di Riesz e Fischer ne garantisce la convergenza in media quadratica. Si ha dunque
 
@@ -48,7 +48,9 @@ Uno spazio si dice **completo** se ogni sua successione di Cauchy converge a un 
 
 Uno **spazio di Hilbert** è uno spazio con prodotto scalare, completo rispetto alla norma che ne deriva. In dimensione finita basta osservare che le coordinate di una successione di Cauchy in una base ortonormale sono a loro volta successioni di Cauchy nei reali o nei complessi. I rispettivi limiti sono le coordinate del vettore limite.
 
-Una successione ortonormale $e_n$ è una **base ortonormale** se il solo vettore ortogonale a tutti i suoi elementi è il vettore nullo. Per ricostruire una funzione si prendono come coefficienti i prodotti scalari con i vettori della base. Per il teorema di Pitagora, la somma dei quadrati dei moduli dei primi coefficienti è limitata dal quadrato della norma della funzione, qualunque sia il numero di termini considerati. La (4) assicura quindi che la serie converge. Poiché la differenza fra la funzione e la somma è ortogonale a ogni elemento della base, essa è nulla.
+Una successione ortonormale $e_n$ è una **base ortonormale** se il solo vettore ortogonale a tutti i suoi elementi è il vettore nullo. Si scelgano come coefficienti dello sviluppo di una funzione i suoi prodotti scalari con i vettori della base. Le somme parziali dei quadrati dei moduli dei coefficienti sono non decrescenti e, per il teorema di Pitagora, limitate superiormente dal quadrato della norma della funzione. La serie numerica converge dunque e, per la (4), converge in norma anche la serie di funzioni.
+
+Per identificarne la somma basta osservarne la proiezione su un qualunque vettore della base. Dal momento in cui quel vettore compare nello sviluppo, tutte le somme parziali hanno su di esso la stessa proiezione della funzione iniziale. La proprietà si conserva al limite, per cui la differenza fra la funzione e la somma della serie è ortogonale a tutti gli elementi della base e deve essere nulla.
 
 Si ottiene così una corrispondenza biunivoca fra gli elementi di $L^2$ e le successioni di coefficienti a quadrato sommabile. Passando al limite nelle identità valide per le somme finite si verifica che la corrispondenza conserva i prodotti scalari.
 
@@ -66,7 +68,7 @@ dove il secondo membro dipende soltanto dai valori al bordo. Se questo termine �
 
 Sulla retta, il dominio naturale della posizione è formato dalle funzioni a quadrato integrabile che restano tali dopo la moltiplicazione per la variabile. Per la quantità di moto si richiede che la funzione ammetta un rappresentante assolutamente continuo su ogni intervallo limitato e abbia derivata a quadrato integrabile. Per tali funzioni il termine al bordo si annulla all’infinito.
 
-Per calcolare il commutatore occorre poter applicare entrambi i prodotti di operatori, come accade per una funzione liscia e nulla fuori di un intervallo limitato. La regola di derivazione del prodotto dà allora
+Per calcolare il commutatore su una funzione occorre che essa appartenga al dominio di entrambi gli operatori e che il risultato di ciascuna operazione appartenga al dominio dell’altra. Se la funzione è liscia e nulla fuori di un intervallo limitato, sia la derivazione sia la moltiplicazione per la variabile conservano queste proprietà. La regola di derivazione del prodotto dà allora
 
 $$[X, P]\,\psi = -i\hbar\left(x\,\frac{d\psi}{dx} - \frac{d(x\psi)}{dx}\right) = i\hbar\,\psi.$$
 
@@ -116,7 +118,7 @@ Le linee tratteggiate delimitano l’intervallo fra 0,1 e 0,4. L’area sotto la
 
 Un registro di $n$ qubit rappresenta $N = 2^n$ posizioni su una griglia periodica. Le onde discrete della lezione A.4 formano una base ortonormale nella quale l’indice di ciascuna onda specifica il numero di giri di fase lungo la griglia.
 
-Nel programma le porte H preparano una sovrapposizione uniforme di otto posizioni. Le tre porte di fase introducono fra posizioni consecutive uno sfasamento di tre ottavi di giro, senza modificare le probabilità. Poiché la fase compie tre giri lungo il registro, dopo la trasformata quantistica inversa si legge con certezza la stringa 011. Il numero 3 è l’indice dell’onda. Per convertirlo in una quantità di moto occorre conoscere anche la lunghezza dell’intervallo.
+Nel programma le porte H preparano una sovrapposizione uniforme di otto posizioni. Le tre porte di fase introducono fra posizioni consecutive uno sfasamento di tre ottavi di giro, lasciando invariate le probabilità. Su un periodo della griglia la fase compie quindi tre giri. La trasformata quantistica inversa identifica l’onda di indice 3 e alla lettura si ottiene con certezza la stringa 011. Per risalire dall’indice alla quantità di moto occorre conoscere anche la lunghezza dell’intervallo.
 
 ```esempio vista=amplitudes
 // Il circuito identifica l’indice di un’onda sulla griglia periodica.
@@ -154,7 +156,7 @@ Su un registro finito il commutatore delle matrici che rappresentano $X$ e $P$ h
 
 ## La proiezione su un sottospazio e il metodo di Galërkin {#classico}
 
-Se si conosce la funzione da approssimare, per il teorema della lezione A.3 la sua proiezione ortogonale su un sottospazio di dimensione finita rende minima la distanza dalla funzione stessa. Quando si cerca la soluzione di un’equazione differenziale, si può valutare il residuo dell’equazione, ossia la differenza fra i due membri dopo avervi sostituito la funzione approssimante.
+Il teorema della lezione A.3 permette di approssimare una funzione nota mediante la sua proiezione ortogonale su un sottospazio di dimensione finita. Se invece la funzione è data implicitamente da un’equazione differenziale, in generale non se ne possono calcolare direttamente le proiezioni. Si può però sostituire nell’equazione la funzione approssimante e calcolare la differenza fra i due membri, detta residuo dell’equazione.
 
 Nel metodo pubblicato nel 1915 da Boris Galërkin, preceduto da un procedimento affine di Ivan Bubnov, si impone l’ortogonalità del residuo a ciascun elemento della base scelta, ottenendo un sistema di equazioni per i coefficienti dell’approssimazione. Nel metodo degli elementi finiti si usano spesso a questo scopo funzioni polinomiali a tratti, ciascuna diversa da zero soltanto in una piccola regione.
 
@@ -199,7 +201,7 @@ Nel secondo caso l’equazione differenziale ha ancora soluzioni esponenziali. I
 
 Per confrontare i domini si usa il risultato, qui assunto senza dimostrazione, che le funzioni del dominio dell’aggiunto sono assolutamente continue e hanno derivata a quadrato integrabile. Dalla (6) si ricavano allora le condizioni che la prima funzione deve soddisfare affinché il termine al bordo si annulli per ogni scelta della seconda nel dominio assegnato.
 
-Nel primo caso il valore iniziale della seconda funzione è arbitrario. Raccogliendolo a fattor comune, si ricava per la prima funzione la stessa condizione di fase. I due domini coincidono e si ha **autoaggiunzione**. Nel secondo caso la seconda funzione si annulla a entrambi gli estremi, per cui il termine al bordo è nullo quali che siano i valori della prima. L’aggiunto ha quindi dominio più ampio.
+Quando i valori agli estremi sono legati dalla condizione di fase, il valore iniziale della seconda funzione rimane arbitrario. Il suo coefficiente nel termine al bordo deve quindi annullarsi, il che impone alla prima funzione la medesima condizione di fase. I due domini coincidono e si ha **autoaggiunzione**. Se invece la seconda funzione è nulla a entrambi gli estremi, il termine al bordo si annulla qualunque sia la prima funzione. Il dominio dell’aggiunto è in questo caso più ampio.
 
 Per la particella confinata fra due pareti, l’equazione dell’energia contiene una derivata seconda e ammette soluzioni non nulle che si annullano a entrambi gli estremi. La lezione M.7 ne ricaverà i livelli energetici.
 ```

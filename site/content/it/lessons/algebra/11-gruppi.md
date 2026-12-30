@@ -10,11 +10,11 @@ La definizione generale che comprende questi casi particolari si affermò lentam
 
 ## Congruenze e operazioni sulle classi di resto {#resti}
 
-Due interi si dicono **congrui modulo** $N$, con $N$ intero positivo, se, divisi per il modulo, danno lo stesso resto. Sottraendo le due uguaglianze della divisione con resto si ricava la condizione equivalente
+Due interi si dicono **congrui modulo** $N$ se le divisioni per l’intero positivo $N$ danno lo stesso resto. Sottraendo membro a membro le due uguaglianze che esprimono la divisione con resto si ricava la condizione equivalente
 
 $$a \equiv b \pmod{N} \quad \text{se} \quad N \text{ divide } a - b.$$
 
-Ogni classe di congruenza ha un unico rappresentante fra 0 e $N - 1$. Per definire la somma e il prodotto di due classi occorre verificare che la classe del risultato sia indipendente dai rappresentanti scelti. Se $a \equiv a'$ e $b \equiv b'$, entrambe le differenze $(a + b) - (a' + b')$ e $ab - a'b' = a(b - b') + b'(a - a')$ sono multiple di $N$. Si può dunque sostituire ciascun intero con il proprio resto prima di sommare o moltiplicare. L’insieme delle classi di resto con queste operazioni si indica con $\mathbb{Z}_N$.
+Ogni classe di congruenza ha un unico rappresentante fra 0 e $N - 1$. Per sommare o moltiplicare due classi si opera su un rappresentante di ciascuna e si prende la classe del risultato. La definizione richiede che questa classe rimanga la stessa qualunque sia la scelta dei rappresentanti. Se $a \equiv a'$ e $b \equiv b'$, le differenze $(a + b) - (a' + b')$ e $ab - a'b' = a(b - b') + b'(a - a')$ sono entrambe multiple di $N$. Si può dunque sostituire ciascun intero con il proprio resto prima di eseguire le operazioni. L’insieme delle classi così munito di somma e prodotto si indica con $\mathbb{Z}_N$.
 
 La cancellazione di un fattore comune richiede invece un’ipotesi ulteriore. Per esempio, dalla congruenza $3 \cdot 1 \equiv 3 \cdot 8 \pmod{21}$ non segue che 1 e 8 siano congrui modulo 21. Una classe $a$ ammette un inverso moltiplicativo se esiste $b$ tale che $ab \equiv 1$, ossia se per opportuni interi vale $ab + kN = 1$. Ogni divisore comune di $a$ e $N$ deve allora dividere anche 1.
 
@@ -24,9 +24,11 @@ Il numero delle divisioni richieste dall’algoritmo di Euclide è al più cinqu
 
 ## Gruppi, sottogruppi e ordine di un elemento {#gruppi}
 
-Un **gruppo** è un insieme con un’operazione binaria interna e associativa, per la quale esiste un elemento neutro e ogni elemento ammette un inverso. Se il risultato dell’operazione è indipendente dall’ordine dei due operandi, il gruppo si dice **commutativo** o *abeliano*.
+Un **gruppo** è un insieme dotato di un’operazione associativa che a ogni coppia di elementi associa un elemento dello stesso insieme. Si richiede inoltre che esista un elemento neutro e che ciascun elemento ammetta un inverso. Se scambiando i due operandi il risultato rimane invariato, il gruppo si dice **commutativo** o *abeliano*.
 
-Le classi di resto $\mathbb{Z}_N$ formano rispetto alla somma un gruppo di $N$ elementi. Le classi invertibili formano a loro volta un gruppo rispetto al prodotto. Lo si indica con $\mathbb{Z}_N^*$ e il numero $\phi(N)$ dei suoi elementi definisce la funzione di Eulero. Le stringhe di $n$ bit con lo XOR costituiscono un gruppo commutativo di $2^n$ elementi, ciascuno dei quali è inverso di sé stesso. Il gruppo delle matrici unitarie di ordine $N$ con il prodotto di matrici è invece infinito e, per $N > 1$, non commutativo.
+Le classi di resto $\mathbb{Z}_N$ formano rispetto alla somma un gruppo di $N$ elementi. Per il prodotto si considerano soltanto le classi invertibili. Il gruppo che esse formano si indica con $\mathbb{Z}_N^*$ e il numero $\phi(N)$ dei suoi elementi definisce la funzione di Eulero.
+
+Un altro esempio di gruppo commutativo è dato dalle stringhe di $n$ bit con l’operazione XOR. Ciascuno dei $2^n$ elementi coincide con il proprio inverso, perché lo XOR di una stringa con sé stessa dà la stringa nulla. Le matrici unitarie di ordine $N$ formano invece, rispetto al prodotto di matrici, un gruppo infinito che per $N > 1$ non è commutativo.
 
 Un **sottogruppo** è un sottoinsieme che forma a sua volta un gruppo rispetto alla stessa operazione. In un gruppo finito, fra le potenze successive di un elemento $a$ ve ne sono necessariamente due uguali. Moltiplicando entrambi i membri dell’uguaglianza per l’inverso della potenza di esponente minore si trova che una potenza positiva di $a$ coincide con l’elemento neutro.
 
@@ -40,7 +42,7 @@ Sulla circonferenza sono evidenziate le dodici classi invertibili modulo 21. La 
 
 **Teorema di Lagrange.** Il numero di elementi di un sottogruppo $H$ divide il numero di elementi del gruppo finito $G$.
 
-Per ogni elemento $g$ del gruppo si definisce **classe laterale sinistra** $gH$ l’insieme dei prodotti di $g$ per gli elementi di $H$. Tale classe ha la stessa cardinalità di $H$, poiché la moltiplicazione a sinistra è iniettiva. Da $gh = gh'$ segue infatti $h = h'$.
+Fissato un elemento $g$ del gruppo, la **classe laterale sinistra** $gH$ è l’insieme dei prodotti di $g$ per gli elementi di $H$. La moltiplicazione a sinistra stabilisce una corrispondenza biunivoca fra $H$ e questa classe. Ogni elemento della classe si ottiene infatti per definizione come uno di tali prodotti e la cancellazione del fattore comune mostra che da $gh = gh'$ segue $h = h'$.
 
 Due classi laterali con un elemento in comune coincidono. Se $gh = g'h'$, allora $g = g'h'h^{-1}$, per cui ogni prodotto $gk$ con il secondo fattore nel sottogruppo appartiene a $g'H$. Scambiando i ruoli delle due classi si ottiene l’inclusione inversa. Poiché ogni elemento appartiene alla propria classe laterale, le classi distinte formano una partizione di $G$ in insiemi della stessa cardinalità. Si ha pertanto
 

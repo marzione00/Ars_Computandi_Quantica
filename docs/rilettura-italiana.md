@@ -51,6 +51,7 @@ Le sigle O, A e M indicano rispettivamente le sezioni [Origini](../site/content/
 | 31 | Rilettura trasversale e collaudo | Raccordi fra le lezioni, indice dei titoli, terminologia comune e riscontro sul sito | Parziale |
 | 32 | Seconda lettura dei Fondamenti classici | Rapporto fra le dimostrazioni, i circuiti e le tabelle dei risultati nelle lezioni 0.1–0.5 e nei due esempi | Parziale |
 | 33 | Seconda lettura di Origini | Dati sperimentali, interpretazioni storiche e formulazioni moderne nelle lezioni O.1–O.10 e nei tre esempi | Parziale |
+| 34 | Seconda lettura di Algebra | Ipotesi e passaggi delle dimostrazioni, interpretazione delle figure e dei risultati dei circuiti nelle lezioni A.1–A.12 e nei tre esempi | Parziale |
 
 ## Verifica e registro
 
@@ -553,4 +554,22 @@ Si sono rivisti i titoli di due domande e di una sezione. Rispetto alla tappa 32
 
 Sono state superate 152 prove unitarie e le verifiche di stile e integrità. In Chromium, a 320 e 1366 pixel di larghezza, si sono aperte le dieci lezioni e la raccolta, mostrate e richiuse le 30 risposte commentate e controllate le distribuzioni di probabilità dei quattro programmi delle lezioni e dei tre esempi.
 
-Le tappe 32 e 33 sono raccolte nella [versione 1.9.17](cronologia.md#1917).
+Le tappe 32 e 33 sono confluite nella [versione 1.9.17](https://github.com/marzione00/Ars_Computandi_Quantica/pull/14).
+
+### Tappa 34 · Seconda lettura di Algebra
+
+La rilettura delle dodici lezioni di [Algebra](../site/content/it/lessons/algebra) e dei [tre esempi](../site/content/it/examples/algebra.md) ha riguardato soprattutto i passaggi in cui la dimostrazione di un risultato generale si intreccia con la discussione di un esempio. La tappa rimane parziale. In A.2, A.11 e A.12 i brani sulle applicazioni crittografiche conservano la formulazione precedente.
+
+In [A.1](../site/content/it/lessons/algebra/01-complessi.md) la regola per il modulo del prodotto permette di esprimere il prodotto di due somme di quadrati come somma di due quadrati. In [A.2](../site/content/it/lessons/algebra/02-spazi-basi.md) si distingue il ruolo delle due ipotesi nella definizione di base. La proprietà di generare lo spazio assicura l’esistenza delle coordinate, l’indipendenza dei vettori ne garantisce l’unicità. In [A.3](../site/content/it/lessons/algebra/03-proiezioni.md) l’ortogonalità del residuo interviene sia nella dimostrazione del teorema di proiezione sia nel calcolo della retta dei minimi quadrati.
+
+La funzione costante studiata in [A.4](../site/content/it/lessons/algebra/04-fourier.md) ricompare in [A.6](../site/content/it/lessons/algebra/06-funzioni.md). L’errore quadratico medio delle somme parziali della serie di seni tende a zero, benché lo scarto agli estremi dell’intervallo resti uguale a uno. Il calcolo della proiezione su ciascun vettore di una base ortonormale spiega in quale senso la somma della serie coincida con la funzione assegnata.
+
+In [A.5](../site/content/it/lessons/algebra/05-applicazioni.md) si confrontano l’ordine delle porte nel circuito e quello dei fattori nel prodotto di matrici. La dimostrazione per induzione del teorema spettrale in [A.7](../site/content/it/lessons/algebra/07-autovalori.md) precisa perché si possa restringere l’operatore al complemento ortogonale di un autovettore. Nella tabella di [A.8](../site/content/it/lessons/algebra/08-esponenziale.md), il confronto fra la distanza degli operatori e la sua maggiorazione chiarisce perché il numero di passi sufficiente a garantire una data precisione possa essere superiore al minimo necessario.
+
+In [A.9](../site/content/it/lessons/algebra/09-tensori.md) la figura mostra come si scelgono le due basi di Schmidt per uno stato assegnato. Nel circuito si tiene fissa la base di calcolo e si prepara lo stato a partire dalle due ampiezze diagonali. In [A.10](../site/content/it/lessons/algebra/10-densita.md) la stessa decomposizione permette di confrontare gli spettri delle due matrici densità ridotte. In [A.11](../site/content/it/lessons/algebra/11-gruppi.md) si esplicita la corrispondenza fra un sottogruppo e una sua classe laterale. In [A.12](../site/content/it/lessons/algebra/12-bit.md) la stringa 110, ortogonale a sé stessa, illustra la differenza fra la forma bilineare sui bit e il prodotto scalare reale.
+
+Sono cambiati tre titoli di sezione e due di problema. Rispetto alla versione 1.9.17 restano invariati i 121 identificatori, le 1670 espressioni matematiche in linea, le 194 formule isolate, le tabelle, le fonti, i programmi e i risultati attesi. I rimandi dell’indice analitico conservano le destinazioni precedenti in entrambe le lingue.
+
+Sono state superate 152 prove unitarie e le verifiche di stile e integrità. In Chromium, a 320 e 1366 pixel di larghezza, si sono aperte le dodici lezioni e la raccolta, mostrati e richiusi i 36 svolgimenti e confrontate con i valori attesi le probabilità dei dodici programmi delle lezioni e dei tre esempi.
+
+Nella vista Ampiezze si sono eseguiti anche i quattro passi del primo esempio e i sei del secondo. Nel primo, la seconda porta Z cambia il segno di una delle due ampiezze e lascia equiprobabili i due esiti. Nel secondo, dopo quattro passi si osservano tutte le stringhe di due bit. Al sesto passo si ritrovano le probabilità del secondo, 75% per 00 e 25% per 11.
