@@ -2,6 +2,14 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 1.9.17
+
+Le [tappe 32 e 33 della rilettura italiana](rilettura-italiana.md#tappa-32--seconda-lettura-dei-fondamenti-classici) riguardano le quindici lezioni dei Fondamenti classici e di Origini e le due raccolte di esempi. In 0.2 si segue il contenuto del registro fra una misura e la successiva. In O.9 il qubit che rappresenta la memoria torna a zero in due esperimenti diversi. Per distinguerli occorre osservare anche il qubit sul quale si è eseguita la prima operazione.
+
+Nelle lezioni di storia della fisica si è precisato quali conclusioni si potessero trarre dai dati disponibili all’epoca. In O.4 il confronto fra le leggi della radiazione comincia dalle misure di Rubens e Kurlbaum nell’infrarosso. In O.5 la verifica della legge dell’effetto fotoelettrico si accompagna alle riserve di Millikan sull’ipotesi dei quanti di luce.
+
+L’indice analitico rinvia a otto lezioni per la simulazione classica. Fra queste figura la 0.4, ora intitolata *Tempo di calcolo e classi di complessità*.
+
 ## 1.9.16
 
 La [tappa 31 della rilettura italiana](rilettura-italiana.md#tappa-31--raccordi-titoli-e-terminologia) riguarda i passaggi fra le lezioni e i termini che ricorrono in più parti del corso. Il termine «stato», per esempio, assume un significato diverso a seconda del sistema descritto. All’automa della lezione 0.2 basta un bit per ricordare se ha letto un numero pari o dispari di cifre 1. Per prevedere il moto del pendolo in O.1 occorrono l’angolo e la velocità angolare. In 1.2 due stati del qubit che assegnano le stesse probabilità ai cammini di un interferometro si distinguono con una misura all’uscita, dopo la ricombinazione dei fasci.

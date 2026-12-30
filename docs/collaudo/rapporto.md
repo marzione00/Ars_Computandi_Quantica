@@ -1,13 +1,13 @@
-# 1.9.16 · Stato delle verifiche
+# 1.9.17 · Stato delle verifiche
 
-Il collaudo del 29 dicembre 2026 si è svolto su Linux con Node.js 24.24, Python 3.12, Playwright 1.62 e Chromium 131. Sul ramo editoriale si sono eseguiti in più sessioni i sette gruppi di prove in Chromium. Il confronto dei file prima e dopo l’aggiornamento del numero di versione ha rilevato modifiche nel sito soltanto nei crediti delle due lingue, nel *service worker* e nel file delle impronte. Sulla versione 1.9.16 si sono ripetuti i controlli di stile e integrità, le prove unitarie e quelle per l’uso senza rete.
+Il collaudo del 30 dicembre 2026 si è svolto su Linux con Node.js 24.24, Python 3.12, Playwright 1.62 e Chromium 131. Le prove hanno riguardato la versione 1.9.17 con le tappe 32 e 33 della rilettura italiana. I sette gruppi di prove nel browser sono stati eseguiti in più sessioni sullo stesso insieme di file.
 
 ## Verifiche
 
 | Verifica | Esito e perimetro |
 |---|---|
 | Forma del codice | Prettier, ESLint e Ruff non hanno rilevato errori. |
-| Prove unitarie | Le 151 prove sono state superate. Riguardano il linguaggio, il simulatore, gli esperimenti, le figure, i contenuti delle due edizioni, i rimandi, le traduzioni e le dipendenze fra moduli. |
+| Prove unitarie | Le 152 prove sono state superate. Riguardano il linguaggio, il simulatore, gli esperimenti, le figure, i contenuti delle due edizioni, i rimandi, le traduzioni e le dipendenze fra moduli. |
 | Lezioni ed esempi | Per ciascuna lingua si sono verificati 103 programmi e 35 esercizi. Dove il testo riporta gli esiti, i valori coincidono con quelli calcolati. Per tre esempi con numerosi esiti si è controllata la sola esecuzione. Il correttore ha accettato le soluzioni e respinto i programmi iniziali e le risposte errate sottoposte alla prova. |
 | Laboratorio | In `laboratory.py` si sono aperte le 68 lezioni e si sono eseguiti i programmi dalle pagine. La prova comprende le cinque viste del circuito, l’editor, i file, i collegamenti, gli esercizi, 30 domande con risposta, 66 problemi con svolgimento e i comandi dei 19 esperimenti. |
 | Figure | Per ciascuna lingua `figures.py` ha verificato che i 559 fotogrammi delle 142 figure rientrassero nelle rispettive cornici. Si sono provati anche l’avvio, la pausa e la ripresa delle animazioni. |
@@ -18,6 +18,12 @@ Il collaudo del 29 dicembre 2026 si è svolto su Linux con Node.js 24.24, Python
 | Uso senza rete | Su un server HTTPS locale `offline.py` ha verificato la disponibilità dei 393 file memorizzati alla prima visita, il ripristino delle copie alterate o mancanti e il passaggio a una nuova versione. |
 | Sito pubblicato | Dopo la pubblicazione si confrontano con la versione locale le pagine iniziali, i crediti e le lezioni nelle due lingue. |
 | Integrità | Sono state verificate le impronte SHA-256 di 394 file e gli attributi di integrità di 98 risorse locali. |
+
+## Fondamenti classici e Origini nella 1.9.17
+
+Le [tappe 32 e 33](../rilettura-italiana.md#tappa-32--seconda-lettura-dei-fondamenti-classici) hanno interessato quindici lezioni e cinque esempi. Nelle due lingue una prova unitaria controlla i rimandi dell’indice analitico alle lezioni 0.1, 0.4, 1.4 e 3.1. La prova in Chromium ha verificato anche l’apertura delle 30 risposte commentate di Origini.
+
+Per simulare l’aggiornamento si sono aperte due schede della versione 1.9.16, una per lingua. I crediti indicavano ancora la 1.9.16 quando il browser aveva già scaricato tutti i 393 file della 1.9.17. Dopo la chiusura di entrambe le schede è rimasta soltanto la copia nuova. Senza rete si sono verificati i crediti nelle due lingue e, a 320 pixel di larghezza, il titolo e la larghezza delle lezioni italiane 0.4, O.4 e O.9.
 
 ## Rinvii fra le lezioni e indice analitico nella 1.9.16
 

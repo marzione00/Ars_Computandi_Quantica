@@ -552,3 +552,5 @@ Nella discussione delle prove di Bell in [O.8](../site/content/it/lessons/fisica
 Si sono rivisti i titoli di due domande e di una sezione. Rispetto alla tappa 32 restano invariati i 94 identificatori, le 242 espressioni matematiche in linea, le 41 formule isolate, le tabelle, le fonti, i programmi e i risultati attesi. Il confronto degli indici italiano e inglese conferma che tutti i rimandi alle lezioni conservano le destinazioni precedenti.
 
 Sono state superate 152 prove unitarie e le verifiche di stile e integrità. In Chromium, a 320 e 1366 pixel di larghezza, si sono aperte le dieci lezioni e la raccolta, mostrate e richiuse le 30 risposte commentate e controllate le distribuzioni di probabilità dei quattro programmi delle lezioni e dei tre esempi.
+
+Le tappe 32 e 33 sono raccolte nella [versione 1.9.17](cronologia.md#1917).
