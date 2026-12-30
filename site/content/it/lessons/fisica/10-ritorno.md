@@ -4,7 +4,9 @@ obiettivo: Precisare in quali condizioni le previsioni quantistiche si approssim
 simbolo: crescita
 fonti: P. Ehrenfest, Bemerkung über die angenäherte Gültigkeit der klassischen Mechanik innerhalb der Quantenmechanik, 1927 | G. Bachelard, La philosophie du non, 1940 | T. S. Kuhn, The Structure of Scientific Revolutions, 1962 | H. D. Zeh, On the Interpretation of Measurement in Quantum Theory, 1970 | H. R. Post, Correspondence, Invariance and Heuristics, 1971 | R. P. Feynman, Simulating Physics with Computers, 1982 | W. K. Wootters, W. H. Zurek, A Single Quantum Cannot Be Cloned, 1982 | S. Wiesner, Conjugate Coding, 1983 | D. Deutsch, Quantum Theory, the Church-Turing Principle and the Universal Quantum Computer, 1985 | W. H. Zurek, Decoherence and the Transition from Quantum to Classical, 1991 | N. P. Landsman, Between Classical and Quantum, 2007 | D. Kaiser, How the Hippies Saved Physics, 2011
 ---
-Nella descrizione quantistica della misura, l’interazione con il sistema osservato può lasciare l’indice dello strumento in una sovrapposizione di stati localizzati in posizioni diverse. Nella descrizione classica, una volta assegnate la posizione e la velocità iniziali, le forze applicate all’indice ne determinano la traiettoria. Per stabilire quando sia giustificata questa seconda descrizione occorre esaminare come si muova ciascun pacchetto d’onda e in quali condizioni si possa osservare l’interferenza fra pacchetti distinti.
+Nella lezione O.9 l’indice di uno strumento può trovarsi, dopo l’interazione con il sistema osservato, in una sovrapposizione di stati localizzati in posizioni diverse. Nella meccanica classica, invece, le forze applicate all’indice ne determinano la traiettoria una volta assegnate la posizione e la velocità iniziali.
+
+Per stabilire entro quali limiti si possa descrivere il moto dell’indice mediante una traiettoria occorre esaminare il moto del centro di ciascun pacchetto d’onda. Una questione distinta riguarda la possibilità di osservare l’interferenza fra pacchetti localizzati in posizioni diverse.
 
 ## Il teorema di Ehrenfest e il moto di un pacchetto d’onda {#limite}
 
@@ -14,33 +16,35 @@ Per approssimare il moto di un pacchetto d’onda con una traiettoria occorre in
 
 $$\frac{d\langle p \rangle}{dt} = \langle F(q) \rangle,$$
 
-dove il secondo membro è la media della forza sulla distribuzione delle posizioni. Se il centro del pacchetto seguisse la legge di Newton, al secondo membro comparirebbe $F(\langle q \rangle)$, la forza valutata nella posizione media. Per una forza lineare, come quella di richiamo di una molla ideale, le due espressioni coincidono qualunque sia la larghezza del pacchetto. Per una forza non lineare l’accordo è in genere approssimato e dipende da quanto la forza si discosta dall’andamento lineare nella regione occupata dal pacchetto.
+dove al secondo membro si calcola la media della forza sulla distribuzione delle posizioni. Applicando la legge di Newton al centro del pacchetto si otterrebbe invece $F(\langle q \rangle)$, la forza nella posizione media. Le due operazioni, calcolare la media e valutare la forza, si possono scambiare per una forza lineare, come quella di richiamo di una molla ideale, qualunque sia la larghezza del pacchetto. Negli altri casi l’approssimazione dipende da quanto la forza si discosta dall’andamento lineare nella regione occupata dal pacchetto.
 
-L’instabilità del moto classico, discussa nella prima lezione, può limitare la durata di questa approssimazione. Quando le traiettorie vicine si separano esponenzialmente, un pacchetto inizialmente stretto può estendersi in breve tempo a regioni nelle quali la linearizzazione della forza è inadeguata. In una stima semiclassica per un sistema caotico, se si esprime la costante di Planck in unità dell’azione caratteristica del sistema, il tempo di validità cresce soltanto come il logaritmo di $1/h$.
+L’instabilità del moto classico, discussa nella lezione O.1, può limitare la durata di questa approssimazione. Quando le traiettorie vicine si separano esponenzialmente, un pacchetto inizialmente stretto può estendersi in breve tempo a regioni nelle quali la linearizzazione della forza è inadeguata. In una stima semiclassica per un sistema caotico, se si esprime la costante di Planck in unità dell’azione caratteristica del sistema, il tempo di validità cresce soltanto come il logaritmo di $1/h$.
 
-Per l’oscillatore armonico, l’accordo esatto fra le equazioni del moto dei valori medi lascia aperto il confronto fra le distribuzioni delle posizioni. In uno stato stazionario la posizione media coincide con il centro di oscillazione. La stessa media si ottiene osservando l’oscillatore classico a un istante scelto uniformemente nel periodo, benché si abbia maggiore probabilità di trovarlo vicino agli estremi, dove si muove più lentamente.
+Per l’oscillatore armonico l’equazione del moto della posizione media coincide esattamente con quella classica. Il confronto fra le distribuzioni delle posizioni richiede però di precisare come si esegue l’osservazione. In uno stato stazionario quantistico la posizione media coincide con il centro di oscillazione. La stessa media si ottiene osservando l’oscillatore classico a un istante scelto uniformemente nel periodo, benché sia più probabile trovarlo vicino agli estremi, dove si muove più lentamente.
 
 ```figura nome=limite
 L’ascissa è la posizione divisa per l’ampiezza dell’oscillazione classica alla stessa energia. Gli estremi del moto classico corrispondono a −1 e +1. La curva azzurra mostra la densità di probabilità quantistica per i livelli 1, 6 e 40, quella color ambra la densità classica.
 ```
 
-La probabilità che lo strumento registri una posizione in un dato intervallo è l’area sotto la curva fra i due estremi dell’intervallo. Ai livelli più alti la densità quantistica presenta ancora massimi e minimi pronunciati, che si susseguono però a distanze sempre minori. Quando nell’intervallo risolto dallo strumento cadono molte oscillazioni, le aree sotto le due curve diventano prossime anche se le altezze in un singolo punto differiscono sensibilmente.
+A ciascun intervallo di posizioni che lo strumento distingue dai vicini corrisponde una probabilità, data dall’area sotto la curva fra gli estremi dell’intervallo. Ai livelli più alti la densità quantistica presenta ancora massimi e minimi pronunciati, che si susseguono però a distanze sempre minori. Quando in un intervallo cadono molte oscillazioni, le aree sotto le due curve diventano prossime anche se le altezze in un singolo punto differiscono sensibilmente.
 
 ## La decoerenza di una sovrapposizione di posizioni {#ambiente}
 
-Anche disponendo di uno strumento capace di risolvere le singole frange, si può perdere la possibilità di osservare l’interferenza fra due pacchetti d’onda. Nella teoria della decoerenza, alla quale contribuirono Dieter Zeh nel 1970 e Wojciech Zurek a partire dal 1981, questa perdita dipende dall’interazione con l’ambiente. La luce diffusa da un corpo e le molecole che lo urtano conservano informazioni sulla sua posizione. Quanto meglio le tracce lasciate nell’ambiente permettono di distinguere le due posizioni, tanto minore è il contrasto delle frange osservabili sul solo corpo. Il terzo esempio di Origini permette di seguire questa diminuzione dopo tre interazioni successive.
+Nel confronto fra le due distribuzioni si è tenuto conto della risoluzione dello strumento. Anche con una risoluzione sufficiente a distinguere le frange, l’interferenza fra due pacchetti d’onda può risultare inosservabile per effetto dell’interazione con l’ambiente.
+
+Nella teoria della decoerenza, alla quale contribuirono Dieter Zeh nel 1970 e Wojciech Zurek a partire dal 1981, la luce diffusa da un corpo e le molecole che lo urtano conservano informazioni sulla sua posizione. Quanto meglio le tracce lasciate nell’ambiente permettono di distinguere le due posizioni, tanto minore è il contrasto delle frange osservabili sul solo corpo. Il terzo esempio di Origini permette di seguire questa diminuzione dopo tre interazioni successive.
 
 In un modello di moto browniano quantistico ad alta temperatura, Zurek stima il tempo di decoerenza moltiplicando il tempo di smorzamento del moto per il fattore $(\lambda_T / \Delta x)^2$, dove $\Delta x$ è la distanza fra le due posizioni e $\lambda_T$ la lunghezza d’onda termica del corpo. Per una massa di un grammo a temperatura ambiente e una distanza di un centimetro, il fattore è dell’ordine di $10^{-41}$. Anche assumendo per lo smorzamento un tempo dell’ordine di $10^{17}$ secondi, paragonabile all’età dell’universo, la formula darebbe per la decoerenza meno di $10^{-23}$ secondi.
 
-Il valore numerico è un’estrapolazione del modello. Il confronto fra i due tempi mostra come si possa perdere quasi tutta la visibilità dell’interferenza prima che il moto risenta in misura apprezzabile dello smorzamento. In un circuito superconduttore si cerca di ridurre proprio l’interazione fra l’ambiente e le grandezze che distinguono gli stati del circuito, così da conservarne la coerenza per la durata del calcolo.
+Il valore numerico risulta da un’estrapolazione del modello. Il confronto fra le due scale di tempo indica che l’interferenza può diventare quasi inosservabile prima che lo smorzamento modifichi sensibilmente il moto. In un circuito superconduttore si cerca di ridurre proprio l’interazione fra l’ambiente e le grandezze che distinguono gli stati del circuito, così da conservarne la coerenza per la durata del calcolo.
 
 ## La corrispondenza fra teorie e il mutamento dei concetti fisici {#rivoluzione}
 
 Il teorema di Ehrenfest permette di precisare una difficoltà che Thomas Kuhn discusse nel 1962 a proposito del rapporto fra la meccanica di Newton e la relatività. Nella terminologia di Kuhn, un **paradigma** comprende gli esempi di soluzione dei problemi e i criteri di ricerca condivisi da una comunità scientifica. Due paradigmi possono risultare **incommensurabili** quando il mutamento dei concetti impedisce di tradurre senza residui gli enunciati dell’uno nei termini dell’altro.
 
-Secondo Kuhn, anche quando si ritrova la forma delle equazioni newtoniane nel limite delle piccole velocità, le nozioni relativistiche di massa e di tempo conservano il significato acquisito nella nuova teoria. Nel caso della (1), l’analogia riguarda la posizione. La coordinata che soddisfa l’equazione classica per l’oscillatore è una media su molte preparazioni. Attribuire quella posizione a ogni singolo oscillatore darebbe una previsione errata perfino nei casi in cui l’equazione per la media è esatta.
+Secondo Kuhn, anche quando si ritrova la forma delle equazioni newtoniane nel limite delle piccole velocità, le nozioni relativistiche di massa e di tempo conservano il significato acquisito nella nuova teoria. La (1) offre un esempio analogo per la posizione. Nel caso dell’oscillatore armonico la grandezza che soddisfa l’equazione classica è una media su molte preparazioni. Attribuire quella posizione a ogni singolo oscillatore darebbe una previsione errata perfino nei casi in cui l’equazione per la media è esatta.
 
-Nel 1971 Heinz Post chiamò principio di corrispondenza generalizzato il requisito che una nuova teoria renda conto dei successi della precedente entro il dominio in cui questa era stata confermata. La corrispondenza di Bohr, esaminata nella quinta lezione, riguardava più specificamente il rapporto fra le transizioni atomiche e le componenti del moto classico.
+Nel 1971 Heinz Post chiamò principio di corrispondenza generalizzato il requisito che una nuova teoria renda conto dei successi della precedente entro il dominio in cui questa era stata confermata. La corrispondenza di Bohr, esaminata nella lezione O.5, riguardava più specificamente il rapporto fra le transizioni atomiche e le componenti del moto classico.
 
 Nella *Filosofia del no* del 1940 Gaston Bachelard aveva studiato come una teoria più generale possa circoscrivere il campo di validità di una nozione prima considerata evidente. Nel passaggio alla meccanica quantistica si può riconoscere una **rottura** di questo genere nell’abbandono dell’idea che lo stato assegni simultaneamente un valore a ogni grandezza.
 
@@ -57,7 +61,7 @@ Il confronto fra le due meccaniche assume dunque forme diverse a seconda che si 
 
 Nel prodotto cartesiano, specificare un punto per ciascuna delle parti equivale a specificare un punto per il sistema composto. Per due qubit in uno stato entangled, invece, le distribuzioni degli esiti locali, anche se note per tutte le basi di misura, non bastano a ricostruire le correlazioni fra i due. La descrizione di queste correlazioni contribuisce al costo della simulazione di un sistema quantistico.
 
-## Dalla preparazione degli stati alla simulazione quantistica {#risorsa}
+## Preparazione degli stati, non clonazione e simulazione quantistica {#risorsa}
 
 Intorno al 1970 Stephen Wiesner propose di autenticare una banconota mediante una sequenza di sistemi quantistici. Per ciascuno di essi l’emittente avrebbe annotato sia lo stato preparato sia la base in cui verificarlo. Chi conosce la base può ripetere la verifica, mentre una lettura in una base incompatibile può alterare gli esiti delle verifiche successive. Il lavoro di Wiesner apparve soltanto nel 1983. Charles Bennett, che ne conosceva già il contenuto, riprese con Gilles Brassard l’idea di impiegare basi diverse per la distribuzione di una chiave nel protocollo BB84.
 
@@ -78,7 +82,7 @@ Nel maggio 1981, in una relazione al Massachusetts Institute of Technology pubbl
 Feynman propose di riprodurre l’evoluzione di un sistema quantistico mediante le interazioni controllate di un altro. Nel 1985 David Deutsch definì un calcolatore quantistico universale e formulò un principio fisico ispirato alla tesi di Church e Turing. Secondo tale principio, ogni sistema fisico realizzabile con mezzi finiti ammette una simulazione perfetta da parte di una macchina universale che operi con mezzi finiti. La portata di questa congettura dipende dalle leggi fisiche che governano tanto il sistema quanto il simulatore.
 
 ```figura nome=passaggio
-Gli otto gradini ripercorrono le tappe della lezione, dai Principia di Newton del 1687 al modello di calcolo quantistico di Deutsch del 1985. Le date permettono di confrontare gli intervalli di tempo fra un risultato e l’altro, poiché i gradini sono equidistanti.
+Gli otto gradini della cronologia sono equidistanti. Per confrontare gli intervalli di tempo fra un risultato e l’altro occorre leggere le date, dai Principia di Newton del 1687 al modello di calcolo quantistico di Deutsch del 1985.
 ```
 
 ## Calcolabilità e costo della simulazione {#classico}
@@ -96,7 +100,7 @@ Quando più cammini indistinguibili conducono allo stesso esito, per calcolarne 
 Si valuti l’affermazione secondo cui la meccanica classica sarebbe un caso particolare della meccanica quantistica. Si distinguano, per l’oscillatore armonico, l’equazione del moto della posizione media e la distribuzione degli esiti di una misura di posizione.
 
 ```risposta
-Nell’oscillatore armonico la forza è proporzionale allo spostamento dal punto di equilibrio. Poiché la media degli spostamenti è lo spostamento della posizione media, il teorema di Ehrenfest dà per quest’ultima esattamente l’equazione classica. Ciò vale anche per il primo stato eccitato, nel quale la posizione media coincide con il centro di oscillazione, proprio dove la densità di probabilità si annulla.
+Nell’oscillatore armonico la forza è proporzionale allo spostamento dal punto di equilibrio. Poiché la media degli spostamenti è lo spostamento della posizione media, il teorema di Ehrenfest dà per quest’ultima esattamente l’equazione classica. Nel primo stato eccitato, per esempio, la posizione media coincide con il centro di oscillazione, dove la densità di probabilità si annulla.
 
 Per confrontare le probabilità occorre specificare l’energia e la risoluzione della misura. A energia elevata, per intervalli che comprendano molte oscillazioni della densità quantistica, si ritrovano con buona approssimazione le frequenze relative con cui l’oscillatore classico visita gli stessi intervalli. In questo confronto la costante $h$ conserva il proprio valore.
 
@@ -110,7 +114,7 @@ Si confrontino due ricostruzioni del passaggio dalla teoria dei quanti di Bohr a
 ```risposta
 In una ricostruzione ispirata a Kuhn, le difficoltà incontrate nell’estendere all’elio il calcolo dello spettro dell’idrogeno assumono rilievo quando mettono in discussione la funzione esemplare del modello di Bohr. Heisenberg modificò l’impostazione del problema prendendo come punto di partenza del calcolo le transizioni fra coppie di stati stazionari al posto delle orbite dell’elettrone.
 
-Secondo i criteri di Lakatos, per giudicare il programma successivo si dovrebbe stabilire quali risultati del precedente esso abbia conservato e quali nuove previsioni abbiano ricevuto conferma. La derivazione dello spettro dell’idrogeno nella meccanica delle matrici documenta il recupero di un successo precedente. Da sola è insufficiente a stabilire il carattere progressivo del nuovo programma.
+Secondo i criteri di Lakatos, per giudicare la meccanica delle matrici come programma di ricerca occorre stabilire quali risultati della teoria di Bohr essa abbia conservato e quali nuove previsioni abbiano ricevuto conferma. La derivazione dello spettro dell’idrogeno documenta il recupero di un successo della teoria precedente. Il giudizio sul carattere progressivo del programma dipende anche dalle verifiche delle nuove previsioni.
 
 Il principio di corrispondenza interessa entrambe le ricostruzioni. Aveva guidato la ricerca sulle orbite e suggerì a Heisenberg le relazioni fra le ampiezze di transizione. La continuità di questo procedimento si può così documentare anche dove cambia il significato delle grandezze che entrano nel calcolo.
 ```

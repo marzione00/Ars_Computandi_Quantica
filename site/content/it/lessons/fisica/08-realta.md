@@ -4,25 +4,27 @@ obiettivo: Distinguere le ipotesi del teorema di Kochen e Specker da quelle del 
 simbolo: legami
 fonti: J. von Neumann, Mathematische Grundlagen der Quantenmechanik, 1932 | A. Einstein, B. Podolsky, N. Rosen, Can Quantum-Mechanical Description of Physical Reality Be Considered Complete?, 1935 | N. Bohr, Can Quantum-Mechanical Description of Physical Reality Be Considered Complete?, 1935 | G. Hermann, Die naturphilosophischen Grundlagen der Quantenmechanik, 1935 | D. Bohm, A Suggested Interpretation of the Quantum Theory in Terms of “Hidden” Variables, 1952 | J. S. Bell, On the Einstein Podolsky Rosen Paradox, 1964 | J. S. Bell, On the Problem of Hidden Variables in Quantum Mechanics, 1966 | S. Kochen, E. P. Specker, The Problem of Hidden Variables in Quantum Mechanics, 1967 | J. F. Clauser, M. A. Horne, A. Shimony, R. A. Holt, Proposed Experiment to Test Local Hidden-Variable Theories, 1969 | N. D. Mermin, Simple Unified Form for the Major No-Hidden-Variables Theorems, 1990 | B. Hensen e altri, Loophole-free Bell Inequality Violation Using Electron Spins Separated by 1.3 Kilometres, 2015 | S. Bravyi, D. Gosset, R. König, Quantum Advantage with Shallow Circuits, 2018
 ---
-Nell’esperimento discusso con Bohr, Einstein si proponeva di risalire al cammino di una particella misurando il rinculo del diaframma. Nel 1935, in un articolo scritto con Boris Podolsky e Nathan Rosen, esaminò la possibilità di prevedere a scelta la posizione o la quantità di moto di una particella senza intervenire su di essa. I tre autori intendevano stabilire se a ogni proprietà fisica così individuata corrispondesse un elemento della descrizione quantistica.
+Nella discussione con Bohr, Einstein aveva proposto di risalire al cammino di una particella misurando il rinculo del diaframma che essa aveva attraversato. In un articolo del 1935, scritto con Boris Podolsky e Nathan Rosen, considerò due particelle che si erano allontanate dopo aver interagito. A seconda della misura eseguita sulla prima si poteva prevedere la posizione oppure la quantità di moto della seconda senza intervenire su di essa. I tre autori si servirono di questa possibilità per esaminare la completezza della descrizione quantistica.
 
 ## Il criterio di realtà di Einstein, Podolsky e Rosen {#epr}
 
-L’argomento di Einstein, Podolsky e Rosen, noto con la sigla EPR, riguarda due particelle che si allontanano l’una dall’altra dopo aver interagito. Nel 1951 David Bohm ne propose una versione in cui si misurano le componenti dello spin di due particelle in uno stato di singoletto, ottenendo esiti opposti ogni volta che gli strumenti sono orientati lungo lo stesso asse. Ai fini dell’argomento è equivalente usare una coppia di qubit per la quale gli esiti concordino nelle due basi considerate, come risulta dalle due scritture dello stato
+L’argomento di Einstein, Podolsky e Rosen, noto con la sigla EPR, ammette una formulazione particolarmente semplice per lo spin. Nella versione proposta nel 1951 da David Bohm, due particelle preparate in uno stato di singoletto danno esiti opposti ogni volta che gli strumenti sono orientati lungo lo stesso asse. Ai fini dell’argomento conta la possibilità di prevedere l’esito di una misura conoscendo quello dell’altra. Si può quindi usare anche una coppia di qubit i cui esiti concordino nelle due basi considerate, come risulta dalle due scritture dello stato
 
 $$\ket{\Phi} = \frac{\ket{00} + \ket{11}}{\sqrt{2}} = \frac{\ket{++} + \ket{--}}{\sqrt{2}}.$$
 
-Dalla prima espressione segue che il risultato di una misura di Z sul primo qubit consente di prevedere con certezza l’esito di una misura di Z sul secondo. La seconda espressione consente la stessa previsione per X. In ciascuna prova si sceglie quale delle due misure eseguire sul primo qubit.
+Nella prima base, misurando Z sul primo qubit si può prevedere con certezza il risultato di una misura di Z sul secondo. Nella seconda base vale la stessa conclusione per X. Le due previsioni si riferiscono a prove alternative, poiché in ciascuna prova si sceglie quale delle due misure eseguire sul primo qubit.
 
 Secondo il **criterio di realtà** proposto da EPR, se si può prevedere con certezza il valore di una grandezza senza perturbare il sistema, a quella grandezza corrisponde un elemento della realtà fisica. Gli autori assumono inoltre che, una volta separati i sistemi, la scelta della misura sul primo lasci inalterata la realtà fisica del secondo. Da questa ipotesi di **località** dipende il passaggio dalle due previsioni alternative all’attribuzione simultanea di entrambi i valori al secondo qubit.
 
-Poiché nessuno stato del qubit assegna valori certi sia a X sia a Z, dalle premesse di EPR segue che la descrizione quantistica è incompleta, anche se tutte le sue previsioni sono corrette. Nella risposta del 1935 Bohr contestò il significato che EPR attribuivano all’espressione «senza perturbare il sistema». Pur escludendo un’azione meccanica sulla seconda particella, Bohr riteneva che la disposizione sperimentale scelta per la prima definisse le condizioni stesse della previsione. A suo giudizio mancava dunque il fondamento per attribuire alla seconda particella, indipendentemente da quella scelta, entrambe le proprietà.
+Poiché nessuno stato del qubit assegna valori certi sia a X sia a Z, dalle premesse di EPR segue che la descrizione quantistica è incompleta anche qualora tutte le sue previsioni siano corrette.
+
+Nella risposta del 1935 Bohr contestò il significato attribuito da EPR all’espressione «senza perturbare il sistema». Pur escludendo un’azione meccanica sulla seconda particella, Bohr riteneva che la scelta dell’apparato per la prima stabilisse le condizioni in cui era possibile formulare la previsione. A suo giudizio mancava dunque il fondamento per attribuire alla seconda particella, indipendentemente da quella scelta, entrambe le proprietà.
 
 ## L’additività dei valori medi nel teorema di von Neumann {#von_neumann}
 
 Una teoria che completasse la descrizione quantistica mediante **variabili nascoste** dovrebbe riprodurre le medie osservate quando si ignora il valore di tali variabili. Nel 1932 John von Neumann aveva dimostrato che, sotto le ipotesi del suo trattato, quelle medie non si possono ottenere mescolando stati nei quali ogni osservabile ha un valore determinato. Una delle ipotesi riguarda l’additività dei valori medi, che vale in meccanica quantistica anche per osservabili incompatibili.
 
-Si consideri la misura di $X + Z$, i cui possibili esiti sono $\pm\sqrt{2}$. Misurando separatamente $X$ e $Z$ su due insiemi di qubit preparati allo stesso modo, si ottengono in entrambi i casi soltanto i valori $\pm 1$. La somma delle due medie coincide con la media della prima misura, benché nessuna somma di due numeri scelti fra $\pm 1$ possa dare $\sqrt{2}$.
+Si consideri la misura di $X + Z$, i cui possibili esiti sono $\pm\sqrt{2}$. Si misurino poi separatamente $X$ e $Z$ su due nuovi campioni preparati nello stesso stato. In entrambi i campioni i soli esiti possibili sono $\pm 1$. L’additività stabilisce che la somma dei due valori medi coincide con il valore medio della prima osservabile. Per i singoli esiti la stessa relazione è impossibile, poiché nessuna somma di due numeri scelti fra $\pm 1$ può dare $\sqrt{2}$.
 
 Come osservarono Grete Hermann nel 1935 e John Bell in un articolo pubblicato nel 1966, estendere l’additività a ogni stato ipotetico in cui i valori siano già determinati equivale a imporla ai singoli valori. Per grandezze che richiedono apparati diversi, l’accordo fra le medie sperimentali non giustifica questa estensione.
 
@@ -42,7 +44,9 @@ Le tre osservabili di una riga commutano fra loro, come pure quelle di una colon
 
 $$XX \cdot ZZ \cdot YY = -I,$$
 
-poiché nel prodotto dei primi due operatori la relazione $XZ = -iY$ interviene una volta per qubit. Se si attribuisce a ogni casella un valore $\pm 1$ comune ai due contesti, moltiplicando fra loro i prodotti delle righe si ottiene $+1$, mentre dai prodotti delle colonne si ricava $-1$. Poiché i nove fattori sono gli stessi nei due calcoli, nessuna delle 512 assegnazioni rispetta tutte le condizioni. La dimostrazione vale per qualunque stato iniziale dei due qubit.
+poiché nel prodotto dei primi due operatori la relazione $XZ = -iY$ interviene una volta per qubit.
+
+Si attribuisca a ogni casella un valore $\pm 1$ che rimanga lo stesso sia nella riga sia nella colonna. Moltiplicando i nove valori per righe si dovrebbe ottenere $+1$ e moltiplicandoli per colonne si dovrebbe ottenere $-1$. I due calcoli differiscono soltanto per l’ordine dei fattori, per cui nessuna delle 512 assegnazioni può rispettare tutte le condizioni. La dimostrazione vale per qualunque stato iniziale dei due qubit.
 
 Il programma prepara lo stato $\ket{0}\ket{+}$ e registra su tre qubit ausiliari le parità corrispondenti a XX, ZZ e YY, nell’ordine in cui si leggono i bit da sinistra a destra. Il bit 0 rappresenta l’autovalore $+1$ e il bit 1 l’autovalore $-1$. Per la (2), una volta letti i primi due bit si può prevedere il terzo, poiché il numero complessivo di 1 deve essere dispari.
 
@@ -87,7 +91,9 @@ c = measure a;
 111 1/4
 ```
 
-Per la preparazione scelta, ciascuna delle quattro combinazioni dei primi due bit ha probabilità un quarto. Per esempio, alla coppia 11 corrisponde necessariamente la stringa 111, mentre alla coppia 10 corrisponde 100. La previsione riguarda la misura della terza colonna. Per passare alla prima riga occorrerebbe misurare XX insieme a XI e IX, cambiando la disposizione sperimentale. Una teoria contestuale ammette che da tale cambiamento dipenda anche l’esito attribuito a XX.
+Nello stato preparato dal programma ciascuna coppia di valori dei primi due bit ha probabilità un quarto. Alla coppia 11, per esempio, corrisponde necessariamente la stringa 111, mentre alla coppia 10 corrisponde 100.
+
+Le tre parità così registrate appartengono alla terza colonna. Per misurare le osservabili della prima riga occorrerebbe associare a XX le misure di XI e IX, cambiando la disposizione sperimentale. In una teoria contestuale, anche il valore attribuito a XX può dipendere da questa scelta.
 
 ## La località di Bell e la disuguaglianza CHSH {#bell}
 
@@ -97,7 +103,7 @@ In ciascun laboratorio si sceglie fra due misure, ciascuna con esito +1 o −1. 
 
 $$P(A, B \mid a, b, \lambda) = P(A \mid a, \lambda)\, P(B \mid b, \lambda).$$
 
-L’**indipendenza delle scelte** richiede che la distribuzione di $\lambda$ sia la stessa per tutte le combinazioni di $a$ e $b$. Dalle due ipotesi segue la disuguaglianza CHSH, che limita all’intervallo fra $-2$ e $2$ la quantità $S$ ricavata da quattro medie. A ciascuna delle quattro coppie di misure, ottenute combinando due scelte di $a$ con due di $b$, corrisponde una media del prodotto degli esiti. Si sommano tre di queste medie e si sottrae la quarta. Il modulo 2 presenta la derivazione della disuguaglianza e il calcolo per lo stato (1).
+L’**indipendenza delle scelte** richiede che la distribuzione di $\lambda$ sia la stessa per tutte le combinazioni di $a$ e $b$. Dall’indipendenza delle scelte e dalla località segue la disuguaglianza CHSH. I suoi due estremi, $-2$ e $2$, delimitano i valori possibili di una quantità $S$ che si ricava dalle correlazioni fra gli esiti dei due laboratori. Per ciascuna delle quattro coppie di misure, ottenute combinando due scelte di $a$ con due di $b$, si calcola la media del prodotto degli esiti. Si sommano tre di queste medie e si sottrae la quarta. Il modulo 2 presenta la derivazione della disuguaglianza e il calcolo per lo stato (1).
 
 ```figura nome=piani
 Le sedici colonne a sinistra rappresentano i valori di S per le possibili assegnazioni di quattro risposte, due per laboratorio. Le linee tratteggiate delimitano l’intervallo delle medie. La colonna a destra indica la previsione quantistica per le direzioni di misura scelte nel modulo 2.
@@ -111,7 +117,9 @@ Nel 1972 Stuart Freedman e Clauser osservarono una violazione di una disuguaglia
 
 Nel 2015 tre esperimenti indipendenti soddisfecero entrambe le condizioni. A Delft, dove si misuravano gli spin di due elettroni in diamanti distanti 1,3 chilometri, Bas Hensen e i suoi collaboratori ottennero $S = 2{,}42 \pm 0{,}20$ su 245 prove. Per gli esperimenti con particelle entangled, le violazioni delle disuguaglianze di Bell e i contributi all’informazione quantistica, Aspect, Clauser e Anton Zeilinger ricevettero il premio Nobel nel 2022.
 
-La disuguaglianza riguarda le medie teoriche. Su un campione finito anche un modello locale può dare una stima superiore a 2, per cui occorre valutare la probabilità di uno scostamento almeno pari a quello osservato. I dati raccolti in queste prove risultano statisticamente incompatibili con i modelli che soddisfano congiuntamente la (3) e l’indipendenza delle scelte. Come nella discussione di Duhem sulle ipotesi sottoposte a verifica, resta da stabilire a quale premessa rinunciare.
+Il limite di 2 riguarda le medie teoriche. Anche per un modello locale, la stima ricavata da un campione finito può superarlo. Per giudicare il significato di una violazione occorre quindi valutare, nelle ipotesi del modello, la probabilità di uno scostamento almeno pari a quello osservato.
+
+I dati raccolti in queste prove risultano statisticamente incompatibili con i modelli che soddisfano congiuntamente la (3) e l’indipendenza delle scelte. Come nell’esempio discusso da Duhem nella lezione O.2, l’esperimento mette alla prova le due premesse insieme e lascia aperta la scelta di quella a cui rinunciare.
 
 La meccanica quantistica ammette correlazioni che violano la (3) pur lasciando inalterata la distribuzione degli esiti locali al variare della misura lontana. Per riconoscere la correlazione occorre confrontare le registrazioni dei due laboratori, il che impedisce di servirsene per trasmettere segnali istantanei. Nel **superdeterminismo** si rinuncia invece all’indipendenza delle scelte, ammettendo cause comuni alla preparazione della coppia e alla selezione delle misure.
 
@@ -127,7 +135,7 @@ Se i giocatori condividono due coppie di Bell, ciascuno può misurare sui propri
 
 Nel 2018 Sergey Bravyi, David Gosset e Robert König impiegarono correlazioni di questo genere nello studio della profondità dei circuiti. Per il problema di individuare una funzione lineare nascosta su una griglia bidimensionale costruirono un circuito quantistico di profondità costante. Dimostrarono inoltre che, per riuscire con probabilità elevata, un circuito classico probabilistico con un numero limitato di ingressi per porta richiede una profondità almeno logaritmica nella dimensione dell’ingresso.
 
-## Domanda: Le conclusioni di una prova di Bell {#localita_realismo}
+## Domanda: Località e realismo nelle prove di Bell {#localita_realismo}
 
 Si valuti la tesi secondo cui la violazione di una disuguaglianza di Bell dimostrerebbe che la realtà fisica dipende dall’osservazione. Si illustri la risposta con la teoria di de Broglie e Bohm.
 
@@ -158,5 +166,5 @@ Si confronti il ruolo dell’apparato nella misura di XX per riga e per colonna 
 ```risposta
 Nel primo contesto si misura X su ciascun qubit e si ricava XX dal prodotto degli esiti di XI e IX. Nel secondo si misurano congiuntamente XX, ZZ e YY, come nel programma. Una teoria che specifichi l’interazione dei qubit con l’apparato può far dipendere l’esito di XX dalla diversa disposizione degli strumenti nello stesso laboratorio.
 
-Nella prova CHSH la scelta che si fa variare avviene invece in un altro laboratorio. Se fra quella scelta e la registrazione locale neppure un segnale luminoso può coprire la distanza fra le stazioni, esiste una ragione fisica per esaminare la condizione di località. La (3) ne precisa il contenuto probabilistico, che è più restrittivo della sola impossibilità di comunicare mediante la scelta della misura.
+Nella prova CHSH si fa variare la misura eseguita nell’altro laboratorio. La distanza fra le stazioni e l’intervallo fra la scelta lontana e la registrazione locale possono essere tali da escludere che un segnale luminoso giunga in tempo per influire sull’esito. Questa circostanza motiva l’esame della condizione di località espressa dalla (3), che impone alle probabilità un vincolo più restrittivo della sola impossibilità di comunicare mediante la scelta della misura.
 ```

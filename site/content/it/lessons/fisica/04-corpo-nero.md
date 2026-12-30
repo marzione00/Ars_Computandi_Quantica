@@ -4,9 +4,9 @@ obiettivo: Ricostruire la derivazione della legge di Planck e confrontare i crit
 simbolo: spettro
 fonti: G. Kirchhoff, Über das Verhältniss zwischen dem Emissionsvermögen und dem Absorptionsvermögen der Körper für Wärme und Licht, 1860 | Lord Rayleigh, Remarks upon the Law of Complete Radiation, 1900 | M. Planck, Zur Theorie des Gesetzes der Energieverteilung im Normalspectrum, 1900 | H. Rubens, F. Kurlbaum, On the Heat-Radiation of Long Wave-Length Emitted by Black Bodies at Different Temperatures, 1901 | A. Einstein, Zur Theorie der Lichterzeugung und Lichtabsorption, 1906 | M. J. Klein, Max Planck and the Beginnings of the Quantum Theory, 1962 | T. S. Kuhn, Historical Structure of Scientific Discovery, 1962 | T. S. Kuhn, Black-Body Theory and the Quantum Discontinuity, 1978 | J. D. Norton, The Logical Inconsistency of the Old Quantum Theory of Black Body Radiation, 1987 | J. D. Norton, The Determination of Theory by Evidence, 1993 | O. Darrigol, The Historians’ Disagreements over the Meaning of Planck’s Quantum, 2001 | D. Hoffmann, On the Experimental Context of Planck’s Foundation of Quantum Theory, 2001 | A. Duncan, M. Janssen, Quantization Conditions, 2020
 ---
-La radiazione in equilibrio con le pareti di una cavità a temperatura uniforme ha energia finita. Il teorema di equipartizione discusso nella lezione O.3 attribuisce però a ciascuno degli infiniti modi del campo la stessa energia media, per cui a ogni temperatura superiore allo zero assoluto la somma diverge. Misurando come l’energia si distribuisce fra le diverse frequenze si può stabilire in quale regione dello spettro la previsione classica cominci a discostarsi dai dati.
+Nella lezione O.3 si è applicato il teorema di equipartizione alla radiazione in equilibrio con le pareti di una cavità. A ogni temperatura superiore allo zero assoluto il teorema assegna la stessa energia media positiva a ciascuno degli infiniti modi del campo. La somma diverge, mentre l’energia che si misura nella cavità è finita. Per individuare l’origine della discrepanza occorre esaminare la distribuzione dell’energia fra le diverse frequenze.
 
-Quando Max Planck propose la sua legge, nell’ottobre del 1900, il problema sperimentale si presentava in termini diversi. Le misure nell’infrarosso lontano avevano rivelato scarti sistematici da una legge che alle alte frequenze descriveva lo spettro con grande precisione.
+Quando Max Planck propose la sua legge, nell’ottobre del 1900, il dato sperimentale che richiedeva una spiegazione era lo scarto dalla legge di Wien. Questa legge descriveva lo spettro con grande precisione alle alte frequenze, ma le misure nell’infrarosso lontano rivelavano deviazioni sistematiche.
 
 ## Lo spettro del corpo nero e la legge di spostamento di Wien {#universale}
 
@@ -16,7 +16,9 @@ Fissate la direzione di propagazione e la polarizzazione, il rapporto dipende du
 
 Per un **corpo nero**, che assorbe tutta la radiazione incidente, il potere emissivo coincide con la funzione universale di Kirchhoff. La radiazione in equilibrio con il corpo nero si descrive mediante la densità spettrale di energia $u(\nu, T)$, il cui integrale su un intervallo di frequenze dà l’energia per unità di volume contenuta in quella banda.
 
-Nel 1879 Josef Stefan ricavò dalle misure che l’emissione totale cresce con la quarta potenza della temperatura assoluta. Cinque anni dopo Ludwig Boltzmann dedusse la medesima dipendenza dalla termodinamica della radiazione. Un vincolo sulla distribuzione dell’energia fra le frequenze si deve a Wilhelm Wien, che nel 1893 ricondusse la determinazione dello spettro a quella di una funzione $F$ di una sola variabile, secondo la legge di spostamento
+Nel 1879 Josef Stefan ricavò dalle misure che l’emissione totale cresce con la quarta potenza della temperatura assoluta. Cinque anni dopo Ludwig Boltzmann dedusse la stessa dipendenza dalla termodinamica della radiazione.
+
+La legge di Stefan e Boltzmann fissa l’emissione complessiva a ciascuna temperatura e lascia da determinare come essa si ripartisca fra le frequenze. A porre un vincolo sulla forma dello spettro fu Wilhelm Wien, che nel 1893 ricondusse il problema alla determinazione di una funzione $F$ di una sola variabile mediante la legge di spostamento
 
 $$u(\nu, T) = \nu^3\, F\!\left(\frac{\nu}{T}\right).$$
 
@@ -44,11 +46,11 @@ $$u(\nu, T) = \frac{8\pi\nu^2}{c^3}\, U(\nu, T),$$
 
 che permette di calcolare la densità spettrale una volta nota l’energia media dei risonatori della frequenza considerata.
 
-Il 18 maggio 1899 Planck presentò una derivazione della (2) e una stima delle due costanti. Per la costante che oggi porta il suo nome e che allora indicava con $b$ ottenne $6{,}885 \cdot 10^{-27}$ erg·s. Già allora propose di fondare un sistema di unità naturali sulle costanti della radiazione, sulla velocità della luce e sulla costante di gravitazione. Per stimare il parametro nella legge di Wien non occorreva formulare alcuna ipotesi sulla divisibilità dell’energia.
+Il 18 maggio 1899 Planck presentò una derivazione della (2) e una stima delle due costanti. Per quella che oggi porta il suo nome e che allora indicava con $b$ ottenne $6{,}885 \cdot 10^{-27}$ erg·s. Propose inoltre di fondare un sistema di unità naturali sulle costanti della radiazione, sulla velocità della luce e sulla costante di gravitazione. A questo stadio dell’indagine la costante di Planck figurava come parametro della legge di Wien e la sua determinazione lasciava aperta la questione della divisibilità dell’energia.
 
 Nel corso del 1899 Lummer ed Ernst Pringsheim riscontrarono scarti sistematici dalla (2) alle maggiori lunghezze d’onda. Nell’autunno del 1900 Heinrich Rubens e Ferdinand Kurlbaum riuscirono a isolare, mediante riflessioni successive su cristalli di salgemma, una banda intorno a 51,2 micrometri. Tenendo fissa la lunghezza d’onda, misurarono come variava l’intensità della radiazione al crescere della temperatura della sorgente, fino a 1500 °C.
 
-La tabella riproduce parte del confronto che Rubens e Kurlbaum pubblicarono dopo la presentazione della formula di Planck. La deviazione dello strumento, in millimetri, è riferita alla lettura a 20 °C. Poiché gli autori adattarono tutte e quattro le formule alla misura a 1000 °C, per valutarne l’accordo con l’esperienza occorre confrontare le altre righe della tabella.
+La tabella riproduce parte del confronto pubblicato da Rubens e Kurlbaum dopo la presentazione della formula di Planck. La deviazione dello strumento, espressa in millimetri, è riferita alla lettura a 20 °C. A 1000 °C le quattro formule danno tutte lo stesso valore perché gli autori le adattarono alla misura eseguita a quella temperatura. La loro capacità di riprodurre le osservazioni si giudica quindi dalle altre righe della tabella.
 
 | Temperatura | Deviazione osservata | Wien | Rayleigh | Lummer e Jahnke | Planck |
 |---|---|---|---|---|---|
@@ -58,7 +60,7 @@ La tabella riproduce parte del confronto che Rubens e Kurlbaum pubblicarono dopo
 | 1000 °C | 132 | 132 | 132 | 132 | 132 |
 | 1500 °C | 196,8 | 147,5 | 202 | 198 | 200 |
 
-A 250 °C la legge di Wien prevede una deviazione più che doppia di quella osservata, mentre a 1500 °C il valore calcolato è inferiore di quasi 50 mm alla misura. Lo scarto cambia segno perché, al crescere della temperatura, la (2) tende a un valore limite e la deviazione misurata continua a crescere con andamento pressoché lineare.
+A 250 °C la legge di Wien dà 63,5 mm contro i 31,0 mm osservati. A 1500 °C lo scarto ha segno opposto e la previsione è inferiore di quasi 50 mm alla misura. Nella (2), a frequenza fissa, il fattore esponenziale si avvicina all’unità al crescere della temperatura. La densità spettrale tende quindi a un valore finito, mentre la deviazione misurata continua a crescere con andamento pressoché lineare.
 
 ```figura nome=isocromatica
 I punti indicano le deviazioni misurate a 51,2 micrometri fra 20 e 1500 °C. Le curve di Wien, Rayleigh e Planck sono ricalcolate con i valori odierni delle costanti e differiscono di pochi millimetri dai valori della tabella.
@@ -66,7 +68,7 @@ I punti indicano le deviazioni misurate a 51,2 micrometri fra 20 e 1500 °C. Le 
 
 ## L’interpolazione di Planck dell’ottobre 1900 {#ottobre}
 
-Georg Hettner riferisce che il suo maestro Rubens comunicò a Planck i risultati delle misure il 7 ottobre 1900. Il 19 ottobre, nella stessa seduta in cui Kurlbaum ne diede notizia, Planck presentò una formula che raccordava l’andamento osservato nell’infrarosso lontano con quello già noto alle frequenze più alte.
+Secondo la testimonianza di Georg Hettner, il suo maestro Rubens comunicò a Planck i risultati delle misure il 7 ottobre 1900. Il 19 ottobre, nella stessa seduta in cui Kurlbaum ne diede notizia, Planck presentò una formula che raccordava l’andamento osservato nell’infrarosso lontano con quello già noto alle frequenze più alte.
 
 Per costruire l’interpolazione Planck studiò la variazione dell’entropia $S$ di un risonatore con l’energia media. Dalla relazione $dS/dU = 1/T$ segue che la derivata seconda dell’entropia si ottiene derivando l’inverso della temperatura rispetto all’energia. In entrambi i regimi la derivata seconda è negativa. Il suo valore assoluto è inversamente proporzionale a $U$ nel regime di validità della (2) e a $U^2$ alle grandi lunghezze d’onda, dove l’energia media cresce in proporzione alla temperatura assoluta. Planck propose per la derivata seconda l’espressione
 
@@ -80,7 +82,7 @@ $$U = \frac{h\nu}{e^{h\nu/kT} - 1}, \quad u(\nu, T) = \frac{8\pi h\nu^3}{c^3}\, 
 In ascissa figura il rapporto hν/kT, in ordinata la densità per unità di frequenza espressa in unità proporzionali al cubo della temperatura. Per piccoli valori del rapporto la curva di Planck si avvicina a quella dell’equipartizione, per valori grandi a quella di Wien.
 ```
 
-A 500 °C, per una deviazione osservata di 64,5 mm, la formula di Planck dà 63,8 mm e quella di Lummer ed Eugen Jahnke 65,5 mm. Anche alle altre temperature le due formule descrivono i dati con precisione comparabile. Rubens e Kurlbaum motivarono la preferenza per quella di Planck con la sua maggiore semplicità.
+A 500 °C, contro i 64,5 mm osservati, la formula di Planck dà 63,8 mm e quella di Lummer ed Eugen Jahnke 65,5 mm. Lo scarto è dunque minore per la formula di Planck, ma il confronto si inverte all’ultima riga della tabella. Considerate nel loro insieme, le misure consentivano di attribuire alle due formule una precisione comparabile. Rubens e Kurlbaum motivarono la preferenza per quella di Planck con la sua maggiore semplicità.
 
 Questa situazione, in cui le misure disponibili lasciano aperta la scelta fra più leggi, prende il nome di *sottodeterminazione*. Per discriminare fra le due formule si potevano estendere le misure ad altre regioni dello spettro oppure cercare, per una delle due, una giustificazione teorica che consentisse verifiche indipendenti.
 
@@ -93,7 +95,9 @@ Nell’esperimento la densità spettrale è espressa per unità di lunghezza d�
 
 Per dare un fondamento teorico alla (5), Planck riprese il metodo statistico di Boltzmann. Se $W$ è il numero di configurazioni microscopiche compatibili con un dato macrostato, l’entropia di quest’ultimo vale $S = k \ln W$. Per contare le configurazioni, Boltzmann aveva talvolta suddiviso l’energia in parti uguali, facendo poi tendere a zero l’energia di ciascuna parte.
 
-Nella comunicazione del 14 dicembre 1900 Planck considera $N$ risonatori della stessa frequenza e ne suddivide l’energia complessiva in $P$ elementi uguali di energia $\varepsilon$. Il numero di elementi assegnati a ciascun risonatore determina una **complessione**. Per rappresentarla si dispongono gli elementi in fila e si inserisce un separatore a ogni passaggio da un risonatore al successivo. Sono ammessi separatori consecutivi o agli estremi della fila, poiché un risonatore può anche non ricevere alcun elemento. Il numero di complessioni è dunque pari al numero di modi in cui si possono scegliere le posizioni dei separatori nella fila così formata,
+Nella comunicazione del 14 dicembre 1900 Planck considera $N$ risonatori della stessa frequenza e ne suddivide l’energia complessiva in $P$ elementi uguali di energia $\varepsilon$. Una **complessione** è una ripartizione degli elementi fra i risonatori, specificata dal numero di elementi che ciascuno riceve.
+
+Per rappresentare una ripartizione si dispongono gli elementi in fila e si inserisce un separatore a ogni passaggio da un risonatore al successivo. Due separatori consecutivi indicano che al risonatore intermedio non spetta alcun elemento. Per lo stesso motivo è ammesso un separatore all’inizio o alla fine della fila. Il numero di complessioni coincide quindi con il numero di modi in cui si possono scegliere le posizioni dei separatori,
 
 $$W = \frac{(N + P - 1)!}{P!\,(N - 1)!}.$$
 
@@ -127,7 +131,7 @@ La costante di Faraday misura la carica trasferita nell’elettrolisi per mole d
 
 ## Il significato fisico degli elementi di energia {#scoperta}
 
-Si usa datare l’inizio della teoria quantistica al 14 dicembre 1900, giorno in cui Planck presentò il calcolo delle complessioni. Gli storici discutono se Planck già allora ritenesse che un singolo risonatore potesse assumere soltanto energie multiple di $h\nu$.
+Il 14 dicembre 1900, giorno in cui Planck presentò il calcolo delle complessioni, segna per convenzione l’inizio della teoria quantistica. Gli storici discutono se Planck già allora ritenesse che un singolo risonatore potesse assumere soltanto energie multiple di $h\nu$.
 
 Nel descrivere il procedimento Planck insiste sulla necessità di introdurre elementi finiti. Aggiunge però che, se il quoziente fra l’energia totale ed $\varepsilon$ non è intero, si può assumere per $P$ un intero vicino. La possibilità di arrotondare il quoziente ha indotto alcuni storici a distinguere la suddivisione adottata per il conteggio da un vincolo fisico sui valori dell’energia.
 
@@ -148,7 +152,9 @@ Nel 1905 Albert Einstein attribuì alla radiazione stessa una struttura discreta
 
 Fra il 1911 e il 1912 Ehrenfest e Poincaré esaminarono indipendentemente il problema inverso. Anziché assumere una distribuzione delle energie per dedurne lo spettro, cercarono di stabilire quali distribuzioni fossero compatibili con la legge di Planck. Nelle ipotesi statistiche dei loro calcoli, per riprodurre la legge a tutte le frequenze occorreva ammettere valori discreti dell’energia.
 
-Anche la divergenza che si ricava dall’equipartizione, nota come «catastrofe ultravioletta», acquistò rilievo dopo il 1900. Nella nota del giugno di quell’anno Lord Rayleigh aveva introdotto un fattore esponenziale che rendeva finita l’energia totale. La previsione classica completa si deve ai lavori di Rayleigh, James Jeans ed Einstein del 1905. L’espressione «catastrofe ultravioletta» risale a Ehrenfest nel 1911. Il confronto con l’equipartizione chiarisce il comportamento della (5) alle alte frequenze, mentre furono le misure alle basse frequenze a indurre Planck a modificare la legge di Wien.
+La divergenza che si ricava dal teorema di equipartizione acquistò rilievo dopo il 1900. Nella nota del giugno di quell’anno Lord Rayleigh aveva introdotto un fattore esponenziale che rendeva finita l’energia totale. La previsione classica completa si deve ai lavori di Rayleigh, James Jeans ed Einstein del 1905 e l’espressione «catastrofe ultravioletta» risale a Ehrenfest nel 1911.
+
+Il confronto fra la (5) e la previsione dell’equipartizione chiarisce perché alle alte frequenze il contributo dei singoli modi decresca abbastanza rapidamente da rendere finita l’energia totale. A indurre Planck a modificare la legge di Wien erano state invece le misure alle basse frequenze, nell’infrarosso lontano.
 
 ## La codifica delle complessioni e l’entropia {#classico}
 
@@ -186,7 +192,7 @@ Il calcolo di dicembre mise in relazione una delle costanti ricavate dallo spett
 
 ## Domanda: La continuità dell’energia e il conteggio di Planck {#contrasto}
 
-Si individuino nella derivazione della legge di Planck i passaggi in cui intervengono l’elettromagnetismo classico e il conteggio statistico. Se si attribuisce agli elementi di energia un significato fisico, quali ipotesi risultano incompatibili e quali relazioni si possono conservare?
+Si individuino nella derivazione della legge di Planck i passaggi in cui intervengono l’elettromagnetismo classico e il conteggio statistico. Attribuendo agli elementi di energia un significato fisico, si stabilisca quali ipotesi diventino incompatibili e quali relazioni conservino la loro validità.
 
 ```risposta
 Nell’elettromagnetismo da cui si deduce la (3) il risonatore può acquistare o cedere energia con continuità. Se alle complessioni della (6) si fanno corrispondere tutti e soli gli stati fisicamente accessibili, l’energia di ciascun risonatore può variare soltanto per multipli dell’elemento di energia. Le due descrizioni della dinamica sono dunque incompatibili.

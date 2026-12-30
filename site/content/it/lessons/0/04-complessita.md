@@ -1,12 +1,12 @@
 ---
-titolo: La complessità del calcolo
+titolo: Tempo di calcolo e classi di complessità
 obiettivo: Confrontare il costo della ricerca di una soluzione con quello della sua verifica e definire le classi P e NP.
 simbolo: crescita
 fonti: J. Hartmanis, R. E. Stearns, On the Computational Complexity of Algorithms, 1965 | J. Edmonds, Paths, Trees, and Flowers, 1965 | S. A. Cook, The Complexity of Theorem-Proving Procedures, 1971 | R. M. Karp, Reducibility Among Combinatorial Problems, 1972 | J. Gill, Computational Complexity of Probabilistic Turing Machines, 1977
 ---
-Il circuito per la parità impiega una porta XOR per ogni cifra della parola da esaminare. Il numero di porte cresce dunque linearmente con la lunghezza della parola. Anche per un algoritmo eseguito da una macchina di Turing si esprime il costo del calcolo in funzione della lunghezza dell’ingresso, contando in questo caso i passi che la macchina compie prima di arrestarsi.
+Nel circuito per la parità della lezione 0.3 il numero di porte cresce linearmente con la lunghezza dell’ingresso, poiché a ogni cifra della parola corrisponde una porta XOR. Anche il tempo di esecuzione di un algoritmo su una macchina di Turing si esprime in funzione della lunghezza dell’ingresso, contando i passi che la macchina compie prima di arrestarsi.
 
-In una lettera del 1956 a John von Neumann, Kurt Gödel considerò il tempo necessario per stabilire se una formula ammetta una dimostrazione di lunghezza non superiore a un limite assegnato. Per ogni limite fissato le sequenze di simboli da esaminare sono in numero finito, ma la possibilità di affidare a una macchina questa parte del lavoro del matematico dipende da quanto rapidamente cresca il tempo di ricerca quando si aumenta il limite. La lettera rimase sconosciuta per decenni e la teoria della complessità computazionale si sviluppò per via indipendente negli anni Sessanta.
+In una lettera del 1956 a John von Neumann, Kurt Gödel considerò il tempo necessario per stabilire se una formula ammetta una dimostrazione di lunghezza non superiore a un limite assegnato. Per ogni limite fissato le sequenze di simboli da esaminare sono in numero finito. La possibilità pratica di affidare a una macchina questa parte del lavoro del matematico dipende però dalla rapidità con cui aumenta il tempo di ricerca al crescere del limite. La lettera rimase sconosciuta per decenni e la teoria della complessità computazionale si sviluppò per via indipendente negli anni Sessanta.
 
 ## Il tempo di esecuzione e la classe P {#tempo}
 
@@ -16,7 +16,9 @@ Poiché il valore esatto di $T(n)$ dipende anche dal modello di macchina, nel co
 
 $$T(n) \leq c\,g(n) \quad \text{per ogni}\; n \geq n_0.$$
 
-La classe **P** comprende i problemi di decisione che una macchina di Turing deterministica risolve in tempo polinomiale, ossia in tempo $O(n^k)$ per qualche esponente $k$ fissato. Il criterio di trattabilità proposto da Alan Cobham e Jack Edmonds si presta al confronto fra modelli classici di calcolo, poiché due modelli che si simulano a vicenda con un aumento al più polinomiale del tempo individuano la stessa classe P. Anche la composizione di due algoritmi polinomiali richiede un tempo polinomiale nella lunghezza dell’ingresso iniziale. In pratica, il grado del polinomio e le costanti trascurate nella stima asintotica possono rendere proibitivo anche il costo di un algoritmo polinomiale.
+La classe **P** comprende i problemi di decisione che una macchina di Turing deterministica risolve in tempo polinomiale, ossia in tempo $O(n^k)$ per qualche esponente $k$ fissato. Il criterio di trattabilità proposto da Alan Cobham e Jack Edmonds consente di confrontare modelli classici di calcolo diversi. Quando due modelli si simulano a vicenda con un aumento al più polinomiale del tempo, ogni algoritmo polinomiale per l’uno si traduce in un algoritmo polinomiale per l’altro. I due modelli individuano perciò la stessa classe P.
+
+Anche la composizione di due algoritmi polinomiali richiede un tempo polinomiale, poiché il tempo impiegato dal primo limita la lunghezza dei dati che esso può fornire al secondo. Per valutare il costo effettivo dell’esecuzione occorre però tener conto anche del grado del polinomio e delle costanti trascurate nella stima asintotica.
 
 ```figura nome=crescita
 Le tre file di colonne indicano, sulla stessa scala, il numero di operazioni richieste per ingressi di lunghezza crescente. Per una lunghezza pari a 8 si contano 8 operazioni nel caso lineare, 64 in quello quadratico e 256 in quello esponenziale.
@@ -42,7 +44,7 @@ PSPACE comprende i problemi decidibili con memoria polinomiale ed EXP quelli dec
 
 La posizione del calcolo quantistico rispetto a queste classi è nota solo in parte. Per la fattorizzazione degli interi si dispone dell’algoritmo quantistico di Shor, che opera in tempo polinomiale. La versione decisionale del problema appartiene a NP e si ritiene che non sia NP-completa. Per i problemi NP-completi in generale non si conosce un algoritmo quantistico polinomiale e la ricerca con l’algoritmo di Grover offre un vantaggio quadratico rispetto all’esame di tutti i certificati.
 
-## Algoritmi probabilistici e amplificazione {#caso}
+## La classe BPP e la decisione a maggioranza {#caso}
 
 Fra i primi esempi di algoritmi probabilistici di tempo polinomiale figurano i test di primalità proposti negli anni Settanta da Robert Solovay e Volker Strassen e, indipendentemente, da Michael Rabin. Con questi procedimenti era possibile rendere la probabilità di errore piccola a piacere, mentre il primo algoritmo deterministico polinomiale per la primalità sarebbe stato presentato soltanto nel 2002.
 
@@ -54,7 +56,7 @@ $$P_{\text{errore}} \leq \left(\frac{8}{9}\right)^{m/2},$$
 
 il cui secondo membro decresce esponenzialmente con $m$.
 
-Si consideri ora l’impiego di scelte casuali nella ricerca di un’assegnazione che renda vera la formula $(x_2 \vee x_1) \wedge \neg x_0$. Le porte H preparano una sovrapposizione uniforme delle otto assegnazioni, sulle quali le porte successive eseguono la verifica. La misura del solo qubit che contiene il valore della formula dà la stessa distribuzione di esiti che si otterrebbe scegliendo i valori delle variabili con tre lanci indipendenti di una moneta equa.
+Si consideri ora la formula $(x_2 \vee x_1) \wedge \neg x_0$. Se si assegna un valore a ciascuna delle tre variabili con un lancio indipendente di una moneta equa, le otto assegnazioni sono equiprobabili. Nel circuito seguente le porte H preparano una sovrapposizione uniforme delle otto assegnazioni e le porte successive calcolano il valore della formula. Misurando soltanto il qubit che contiene questo valore si ottiene la stessa distribuzione di esiti che nel procedimento classico.
 
 ```esempio vista=results
 // Il circuito valuta la formula (x2 OR x1) AND NOT x0 sulle otto assegnazioni possibili.
@@ -91,7 +93,9 @@ c = measure v;
 1 3/8
 ```
 
-Perché la formula sia vera, l’ultima variabile deve valere 0 e almeno una delle prime due deve valere 1. Ciò accade in tre delle otto assegnazioni, da cui la probabilità 3/8 di leggere 1. Nel procedimento classico il primo esito favorevole conclude la ricerca, mentre un esito negativo esclude soltanto l’assegnazione appena esaminata.
+La formula è vera quando l’ultima variabile vale 0 e almeno una delle prime due vale 1. Tre delle otto assegnazioni soddisfano entrambe le condizioni, da cui la probabilità 3/8 di leggere 1.
+
+Nel procedimento classico, se la verifica ha esito favorevole, l’assegnazione estratta è già una soluzione. Nel circuito, dopo aver letto 1 sul qubit di verifica, per conoscere una delle tre soluzioni occorrerebbe misurare anche il registro delle variabili.
 
 Se la frazione di assegnazioni favorevoli è $M/N$ e vi è almeno una soluzione, il numero medio di estrazioni indipendenti necessarie per trovarne una è $N/M$. Nel modulo 6 si vedrà come, utilizzando lo stesso circuito di verifica, l’algoritmo di Grover riduca il numero di applicazioni del circuito a un multiplo di $\sqrt{N/M}$.
 

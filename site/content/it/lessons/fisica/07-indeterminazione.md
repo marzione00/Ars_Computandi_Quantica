@@ -4,21 +4,21 @@ obiettivo: Distinguere i significati del principio di Heisenberg e definire la c
 simbolo: onda
 fonti: W. Heisenberg, Über den anschaulichen Inhalt der quantentheoretischen Kinematik und Mechanik, 1927 | E. H. Kennard, Zur Quantenmechanik einfacher Bewegungstypen, 1927 | N. Bohr, The Quantum Postulate and the Recent Development of Atomic Theory, 1928 | H. P. Robertson, The Uncertainty Principle, 1929 | W. Heisenberg, Physics and Philosophy, 1958 | W. K. Wootters, W. H. Zurek, Complementarity in the Double-Slit Experiment, 1979 | B.-G. Englert, Fringe Visibility and Which-Way Information, 1996 | M. Ozawa, Universally Valid Reformulation of the Heisenberg Uncertainty Principle, 2003 | D. Howard, Who Invented the “Copenhagen Interpretation”?, 2004 | G. Bacciagaluppi, A. Valentini, Quantum Theory at the Crossroads, 2009 | P. Busch, P. Lahti, R. F. Werner, Proof of Heisenberg’s Error-Disturbance Relation, 2013 | J. Hilgevoord, J. Uffink, The Uncertainty Principle, Stanford Encyclopedia of Philosophy
 ---
-Per ricostruire il moto di un elettrone si vorrebbero conoscere, a un dato istante, la sua posizione e la sua quantità di moto. Nel 1927 Werner Heisenberg esaminò con quale precisione, una volta localizzato l’elettrone al microscopio, si potesse risalire alla quantità di moto che possedeva prima dell’osservazione.
+Per ricostruire il moto di un elettrone si vorrebbero conoscere, a uno stesso istante, la sua posizione e la sua quantità di moto. Nel 1927 Werner Heisenberg esaminò il caso di un elettrone osservato al microscopio. La luce impiegata per localizzarlo ne modifica la quantità di moto, per cui la precisione con cui si può risalire al valore iniziale dipende da quanto si riesce a sapere del rinculo.
 
-Nello stesso anno Earle Kennard studiò la dispersione dei risultati di misure eseguite su due campioni distinti, preparati nello stesso stato. Benché in entrambi i lavori compaia un prodotto di due incertezze, per confrontarne le conclusioni occorre precisare a quali operazioni sperimentali si riferisca ciascuna incertezza.
+Nello stesso anno Earle Kennard studiò la dispersione dei risultati di misure eseguite su due campioni distinti, preparati nello stesso stato. In entrambi i lavori compare un prodotto di due incertezze. Per interpretarlo occorre precisare quali misure si eseguano sullo stesso elettrone e quali su elettroni diversi.
 
 ## Risoluzione e rinculo nel microscopio di Heisenberg {#microscopio}
 
 Nel lavoro del marzo 1927 Heisenberg immagina di illuminare un elettrone e di raccogliere con un obiettivo la luce diffusa. A parità di apertura dell’obiettivo, la distanza minima $\Delta q$ alla quale si distinguono due punti è proporzionale alla lunghezza d’onda della luce impiegata.
 
-A una lunghezza d’onda più breve corrisponde, per la relazione di de Broglie, una maggiore quantità di moto del fotone. La quantità di moto trasferita all’elettrone nell’urto dipende dalla direzione del fotone diffuso. L’obiettivo accoglie però luce da un intero cono di direzioni. Dall’immagine si può dunque risalire alla componente del rinculo lungo l’asse sul quale si misura la posizione solo con un’incertezza dell’ordine di $h/\Delta q$. Indicando tale incertezza con Δp, si ottiene la stima
+A una lunghezza d’onda più breve corrisponde, per la relazione di de Broglie, una maggiore quantità di moto del fotone. Per calcolare quanta ne abbia trasferita all’elettrone occorrerebbe conoscere la direzione del fotone dopo l’urto. L’immagine permette soltanto di stabilire che il fotone è entrato nell’obiettivo lungo una delle direzioni comprese nel suo cono di apertura. Sulla componente del rinculo lungo l’asse di misura della posizione rimane quindi un’incertezza dell’ordine di $h/\Delta q$. Indicando tale incertezza con Δp, si ottiene la stima
 
 $$\Delta q\, \Delta p \sim h.$$
 
 Heisenberg collegò la (1) alla mancata commutazione delle matrici di posizione e quantità di moto e ne trasse una conseguenza per la concezione della causalità discussa nella lezione O.1. La previsione di tutto il moto futuro a partire dallo stato presente, quale l’aveva concepita Laplace, presuppone che si possano determinare esattamente i dati iniziali. Secondo Heisenberg le leggi stesse della fisica impediscono di soddisfare questa premessa.
 
-Nella prima formulazione dell’argomento Heisenberg aveva insistito sulla discontinuità dell’urto. Come riconobbe in un’aggiunta alle bozze, Niels Bohr gli fece osservare che, se si conoscesse con esattezza la quantità di moto trasferita, se ne potrebbe calcolare l’effetto. Il limite alla precisione dipende anche dalle proprietà ondulatorie della luce. Restringendo l’apertura si riduce l’incertezza sulla direzione del fotone, ma per effetto della diffrazione peggiora la risoluzione dell’immagine.
+Nella prima formulazione dell’argomento Heisenberg aveva insistito sulla discontinuità dell’urto. Niels Bohr gli obiettò che, conoscendo con esattezza la quantità di moto trasferita, si sarebbe potuto calcolare l’effetto dell’urto. In un’aggiunta alle bozze Heisenberg accolse l’obiezione e precisò il ruolo della diffrazione. Restringendo l’apertura dell’obiettivo si riduce l’incertezza sulla direzione del fotone a spese della risoluzione dell’immagine.
 
 ## La disuguaglianza di Kennard e il disturbo della misura {#significati}
 
@@ -40,7 +40,7 @@ Mentre l’incertezza sul rinculo nella (1) dipende dal modo in cui si osserva l
 | Misura e disturbo | Errore nella misura della posizione e alterazione della quantità di moto | La relazione dipende da come si definiscono errore e disturbo. |
 | Attribuzione di valori | Posizione e quantità di moto attribuite alla particella prima della misura | La possibilità di assegnare valori simultanei dipende dall’interpretazione della teoria. |
 
-Una prima distinzione riguarda la scelta degli stati su cui si valuta uno strumento. Nel 2003 Masanao Ozawa formulò per uno stato assegnato una disuguaglianza in cui, accanto all’errore della misura e al disturbo, intervengono le dispersioni iniziali. Con le sue definizioni il solo prodotto dell’errore per il disturbo può scendere sotto il limite numerico della (2).
+Per valutare le prestazioni di uno strumento occorre specificare su quali stati lo si mette alla prova. Nel 2003 Masanao Ozawa formulò per uno stato assegnato una disuguaglianza in cui, accanto all’errore della misura e al disturbo, intervengono le dispersioni iniziali. Con le sue definizioni il solo prodotto dell’errore per il disturbo può scendere sotto il limite numerico della (2).
 
 Nel 2013 Paul Busch, Pekka Lahti e Reinhard Werner confrontarono le distribuzioni prodotte da una misura congiunta approssimata di posizione e quantità di moto con quelle delle corrispondenti misure ideali. Valutando per ciascuna grandezza l’estremo superiore dello scarto al variare dello stato iniziale, ottennero un limite inferiore per il prodotto dei due errori. Il limite così stabilito riguarda le prestazioni dell’apparecchio sull’insieme degli stati possibili.
 
@@ -56,13 +56,15 @@ A Como Bohr discusse in particolare il rapporto fra la localizzazione di un even
 
 Nella concezione di Bohr la funzione $\psi$ ha un significato simbolico. L’esigenza di descrivere gli strumenti in termini classici riguarda la comunicazione dei risultati e non implica che la coscienza dell’osservatore provochi la riduzione del pacchetto d’onda. Heisenberg descrisse la misura come un passaggio dal possibile all’attuale, soffermandosi sul ruolo della registrazione di un risultato.
 
-La denominazione *interpretazione di Copenaghen* si diffuse negli anni Cinquanta. Secondo lo storico Don Howard, gli scritti di Heisenberg del 1955 e del 1958 contribuirono a presentare come una dottrina unitaria posizioni fra loro diverse. Dagli atti del quinto congresso Solvay, tenuto a Bruxelles nell’ottobre del 1927, emerge una discussione ancora aperta. Guido Bacciagaluppi e Antony Valentini vi hanno ricostruito il confronto fra l’onda pilota di de Broglie, la meccanica ondulatoria di Schrödinger e la formulazione di Born e Heisenberg.
+La denominazione *interpretazione di Copenaghen* si diffuse negli anni Cinquanta. Secondo lo storico Don Howard, gli scritti di Heisenberg del 1955 e del 1958 contribuirono a presentare come una dottrina unitaria posizioni fra loro diverse.
+
+Per ricostruire i termini del dibattito all’epoca del quinto congresso Solvay, tenuto a Bruxelles nell’ottobre del 1927, Guido Bacciagaluppi e Antony Valentini ne hanno esaminato gli atti. Vi si confrontano ancora l’onda pilota di de Broglie, la meccanica ondulatoria di Schrödinger e la formulazione di Born e Heisenberg.
 
 ## Il rinculo del diaframma e l’interferenza fra due cammini {#fenditure}
 
 Nel resoconto che Bohr diede delle discussioni con Einstein a Bruxelles, una particella attraversa una fenditura praticata in un diaframma prima di raggiungere uno schermo con due fenditure. Su una lastra posta oltre lo schermo si registrano, dopo molti passaggi, le frange di interferenza. Se si sospende il primo diaframma a molle, dal suo rinculo si può tentare di dedurre verso quale delle due fenditure sia stata deviata la particella.
 
-Per distinguere le due direzioni occorre conoscere con sufficiente precisione la quantità di moto del diaframma prima e dopo il passaggio della particella. Bohr applicò la (2) al diaframma stesso. Per ottenere la precisione richiesta sul rinculo, la dispersione della posizione della prima fenditura deve essere tanto grande da rendere incerta la posizione delle frange sulla lastra. Sovrapponendo le registrazioni di molte particelle, i massimi e i minimi finiscono per confondersi.
+Per distinguere le due direzioni occorre conoscere con sufficiente precisione la quantità di moto del diaframma prima e dopo il passaggio della particella. Applicando la (2) al diaframma, Bohr osservò che la precisione richiesta sul rinculo comporta una dispersione nella posizione della prima fenditura. A posizioni diverse della fenditura corrispondono posizioni diverse delle frange sulla lastra. Quando la precisione sul rinculo è sufficiente a distinguere i cammini, lo spostamento delle frange è tale che, sovrapponendo molte registrazioni, i massimi e i minimi si confondono.
 
 Con il diaframma fissato al sostegno, la prima fenditura serve da riferimento per determinare la geometria dell’esperimento. Quando se ne studia il rinculo, il diaframma entra a far parte del sistema descritto quantisticamente e per misurarne il moto occorre un altro riferimento. Il confine fra sistema e apparecchio, che Heisenberg chiamò *Schnitt*, «taglio», dipende dunque dalla funzione assegnata a ciascuna parte del dispositivo.
 
@@ -107,9 +109,9 @@ c = measure q;
 1 0.2
 ```
 
-Le probabilità delle uscite 0 e 1 sono rispettivamente 0,8 e 0,2. Poiché il prodotto scalare è reale e positivo, con la fase scelta nel circuito si ottengono alle due uscite il massimo e il minimo che si osserverebbero variando la fase a una sola uscita. Dividendo la differenza per la somma si ritrova $V = 3/5$.
+Nel circuito la probabilità di ottenere 0 è 0,8 e quella di ottenere 1 è 0,2. Poiché il prodotto scalare è reale e positivo, la fase scelta realizza il massimo della probabilità all’uscita 0 e il minimo all’uscita 1. Variando la fase si osserverebbero gli stessi due valori estremi a ciascuna uscita. Il rapporto fra la loro differenza e la loro somma dà quindi $V = 3/5$.
 
-Per la distinguibilità prevista, una misura ottimale sul marcatore `m` consentirebbe di identificare il cammino con una probabilità di successo del 90%. Il circuito calcola le probabilità alle uscite senza eseguire tale misura. Il contrasto diminuisce per effetto della correlazione fra il cammino e lo stato del marcatore, anche se quest’ultimo non viene letto.
+Una misura ottimale sul marcatore `m` permetterebbe di identificare il cammino con una probabilità di successo del 90%. Nel circuito si misura soltanto il qubit che rappresenta i due cammini. La correlazione fra i due qubit riduce il contrasto delle frange anche in assenza di una lettura del marcatore.
 
 ## Indeterminazione di Fourier e complementarità delle basi di un qubit {#classico}
 
@@ -128,7 +130,7 @@ Si confrontino il microscopio di Heisenberg e le misure di posizione e quantità
 ```risposta
 Nel microscopio, per risalire dalla quantità di moto finale dell’elettrone a quella iniziale occorrerebbe conoscere il rinculo. Anche conoscendo la lunghezza d’onda della luce incidente, l’immagine lascia incerta la direzione del fotone diffuso entro l’apertura dell’obiettivo. Riducendo l’apertura si perde risoluzione nella misura della posizione.
 
-Nella prova della relazione di Kennard gli elettroni su cui si misura la quantità di moto non sono stati sottoposti a una precedente misura della posizione. Il rinculo prodotto da quest’ultima misura non può quindi spiegare la dispersione osservata nel secondo campione. Il vincolo della (2) riguarda lo stato comune alle due preparazioni.
+Nella prova della relazione di Kennard si misura la posizione sugli elettroni del primo campione e la quantità di moto su quelli del secondo. Nessun elettrone del secondo campione ha quindi subito il rinculo dovuto alla misura della posizione. Il vincolo della (2) sulle due dispersioni riguarda lo stato comune alle due preparazioni.
 
 Nel circuito la rotazione controllata correla il cammino al qubit `m`. Per calcolare il contrasto delle frange basta conoscere il prodotto scalare fra i due stati del marcatore. Il circuito riproduce dunque l’effetto di una registrazione parziale del cammino sull’interferenza, senza formulare ipotesi sulla dinamica del rinculo.
 ```
@@ -150,7 +152,7 @@ Resta da spiegare per quale processo fisico l’interazione con lo strumento dia
 Un commento al congresso Solvay del 1927 attribuisce alla scuola di Copenaghen la tesi che la coscienza dell’osservatore provochi la riduzione della funzione d’onda. Si esamini l’attribuzione alla luce degli atti del congresso e degli scritti successivi sulla misura.
 
 ```risposta
-Gli atti documentano il confronto fra più programmi di ricerca. Per attribuire una tesi comune a Bohr e a Heisenberg occorre quindi individuarla negli scritti di entrambi. L’uso dell’espressione «interpretazione di Copenaghen», diffusasi quasi trent’anni dopo il congresso, non costituisce di per sé una prova di tale accordo.
+Gli atti del congresso documentano il confronto fra più programmi di ricerca. L’espressione «interpretazione di Copenaghen» si diffuse quasi trent’anni dopo e il suo uso retrospettivo rischia di attribuire ai partecipanti un accordo più ampio di quello documentato. Per stabilire se Bohr e Heisenberg condividessero la tesi in esame occorre cercarne riscontro negli scritti di entrambi.
 
 Bohr insisteva sulla necessità di descrivere le condizioni sperimentali e di comunicare il risultato in termini classici. Heisenberg discusse il passaggio dalle possibilità di esito alla registrazione di un evento. Da nessuna delle due affermazioni segue che la coscienza produca un cambiamento fisico nello stato del sistema.
 

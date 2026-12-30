@@ -4,9 +4,9 @@ obiettivo: Quantificare l’informazione di una sorgente e distinguere i requisi
 simbolo: chiave
 fonti: C. E. Shannon, A Mathematical Theory of Communication, 1948 | C. E. Shannon, Communication Theory of Secrecy Systems, 1949 | W. Diffie, M. E. Hellman, New Directions in Cryptography, 1976 | Wilde, §§2.1, 2.2, 10.1
 ---
-Nella lezione 0.4 si è visto che la probabilità di errore di un algoritmo probabilistico si può ridurre ripetendo il calcolo con scelte casuali indipendenti e adottando la risposta di maggioranza. Lo stesso criterio si applica alla trasmissione di un bit su un canale rumoroso. Se si inviano tre copie del bit, la maggioranza restituisce il valore iniziale anche quando il canale ne altera una. A parità di durata di ciascun invio, il tempo necessario a trasmettere il messaggio si triplica.
+La regola di maggioranza impiegata nella lezione 0.4 per ridurre la probabilità di errore di un algoritmo si applica anche alla trasmissione di un bit su un canale rumoroso. Se si inviano tre copie del bit, il destinatario può ricostruirne il valore anche quando il canale altera una delle copie. A parità di durata di ciascun invio, questa protezione triplica il tempo di trasmissione del messaggio.
 
-Il rapporto fra quantità di informazione, velocità di trasmissione e probabilità di errore fu uno dei problemi che Claude Shannon affrontò nel 1948 nella sua teoria matematica della comunicazione. Nel suo modello la sorgente sceglie un messaggio fra più alternative, a ciascuna delle quali è assegnata una probabilità. Dalla distribuzione di queste probabilità si ricava una misura dell’informazione fornita dalla sorgente, indipendente dal significato dei messaggi.
+Nella teoria matematica della comunicazione pubblicata nel 1948, Claude Shannon studiò la relazione fra la velocità con cui si trasmette l’informazione e la probabilità di errore. Per misurare la quantità di informazione fornita da una sorgente, Shannon considerò l’insieme dei messaggi che la sorgente può emettere e la probabilità di ciascuno, prescindendo dal loro significato.
 
 ## L’entropia di Shannon {#entropia}
 
@@ -20,17 +20,19 @@ nella quale la base due del logaritmo determina l’unità di misura, il bit. Pe
 Ogni lancio della moneta produce uno dei due simboli, testa o croce. L’altezza della colonna indica l’entropia in bit per lancio al variare della probabilità di ottenere testa.
 ```
 
-Il primo teorema di Shannon stabilisce in quale misura sia possibile comprimere i dati prodotti da una sorgente. Per codificare senza perdita un blocco di $N$ simboli indipendenti con la stessa distribuzione occorrono in media almeno $N H(X)$ bit. All’aumentare della lunghezza dei blocchi si possono scegliere codici per i quali il numero medio di bit per simbolo si avvicina quanto si vuole all’entropia della sorgente.
+Per il primo teorema di Shannon, la codifica senza perdita di un blocco di $N$ simboli indipendenti con la stessa distribuzione richiede in media almeno $N H(X)$ bit. Dividendo per la lunghezza del blocco si vede che il numero medio di bit per simbolo è almeno pari all’entropia della sorgente. Il teorema assicura inoltre che, scegliendo opportunamente il codice e impiegando blocchi abbastanza lunghi, ci si può avvicinare a questo limite quanto si vuole.
 
 L’analogo dell’entropia di Shannon per gli stati quantistici era stato introdotto da John von Neumann nel 1927. La lezione A.10 ne presenta la definizione e i moduli 2 e 7 ne illustrano le applicazioni.
 
 ## Il codice a ripetizione e la capacità del canale {#canale}
 
-Mentre la compressione riduce il numero di bit da trasmettere, la protezione del messaggio dai disturbi del canale richiede una certa ridondanza, di cui il destinatario si serve per correggere gli errori. Nel codice a ripetizione con tre copie la decisione a maggioranza è errata se il canale altera esattamente due copie oppure tutte e tre. Supponendo che ciascuna copia abbia una probabilità positiva $p$ di essere alterata e che le alterazioni siano indipendenti, si ottiene, sommando le probabilità dei due casi,
+La compressione riduce il numero di bit necessari a rappresentare un messaggio. Per proteggerlo dai disturbi del canale si introduce poi una ridondanza che permetta al destinatario di correggere gli errori.
+
+Nel codice a ripetizione con tre copie la decisione a maggioranza è errata se il canale altera esattamente due copie oppure tutte e tre. Il primo caso si può verificare in tre modi, a seconda di quale copia rimanga intatta. Se le alterazioni sono indipendenti e ciascuna copia ha una probabilità positiva $p$ di essere alterata, la somma delle probabilità dei due casi dà
 
 $$p' = 3p^2(1 - p) + p^3,$$
 
-un valore inferiore a $p$ quando $p < 1/2$. Poiché occorrono tre usi del canale per ogni bit del messaggio, la velocità di trasmissione dei dati utili si riduce a un terzo.
+un valore inferiore a $p$ quando $p < 1/2$. Ogni bit del messaggio richiede però tre usi del canale, per cui la velocità di trasmissione dei dati utili si riduce a un terzo.
 
 ```figura nome=canale
 Il codificatore trasmette 111 e il canale altera la seconda cifra. Dalla sequenza ricevuta, 101, il decodificatore ricostruisce il bit 1 scegliendo il valore che compare due volte.

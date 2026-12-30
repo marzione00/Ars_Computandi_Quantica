@@ -4,9 +4,9 @@ obiettivo: Confrontare una miscela con una sovrapposizione e calcolare come la r
 ---
 ## Le statistiche di una miscela e di una sovrapposizione {#moneta}
 
-Il programma prepara due qubit nello stato $\ket{+}$ e misura soltanto il primo nella base computazionale. Per chi ignora l’esito di questa misura, il primo qubit è descritto da una miscela in parti uguali degli stati 0 e 1. Se si misurassero ora entrambi i qubit nella base computazionale, per ciascuno si troverebbero 0 e 1 con uguale probabilità.
+Il programma prepara i qubit `m` e `q` nello stato $\ket{+}$ e misura soltanto `m` nella base computazionale. Per chi ignora l’esito di questa misura, `m` è descritto da una miscela in parti uguali degli stati 0 e 1, mentre `q` conserva la sovrapposizione iniziale. Una lettura diretta nella base computazionale darebbe per ciascun qubit i due esiti con uguale probabilità.
 
-Per distinguere le due preparazioni si applica invece a ciascun qubit una porta H prima della lettura. Nelle stringhe dei risultati, la cifra a sinistra riporta l’esito della misura iniziale e quella al centro la seconda lettura dello stesso qubit. A ciascun valore della prima cifra corrispondono con uguale probabilità i due valori della seconda. La cifra a destra, che riguarda il qubit rimasto in sovrapposizione, vale sempre 0 perché le due ampiezze che contribuirebbero all’esito 1 si annullano.
+Per distinguere le due preparazioni si applica a ciascun qubit una porta H prima della lettura. Le prime due cifre di ogni stringa, da sinistra, indicano i risultati delle due misure successive di `m`. Sia nelle prove in cui la prima cifra vale 0 sia in quelle in cui vale 1, la seconda assume i due valori con uguale probabilità. La cifra di destra registra la misura di `q` e vale sempre 0, poiché le due ampiezze che contribuirebbero all’esito 1 si annullano.
 
 ```esempio vista=results
 // Il circuito confronta due preparazioni mediante la stessa misura finale.
@@ -41,9 +41,11 @@ c[0] = measure q;
 
 ## L’interferenza nelle correlazioni fra marcatore e uscita {#cancellatore}
 
-Nel secondo programma il qubit m funge da marcatore dei due cammini rappresentati dal qubit q. Dopo la porta CNOT, una misura di m nella base computazionale permetterebbe di distinguere i cammini. Il programma misura invece il marcatore nella base degli stati più e meno, in cui ciascun esito è ugualmente probabile per entrambi i cammini.
+Nel secondo programma il qubit `m` funge da marcatore dei due cammini rappresentati dal qubit `q`. Dopo la porta CNOT, una misura di `m` nella base computazionale permetterebbe di distinguere i cammini. Il programma misura invece il marcatore nella base degli stati più e meno, in cui ciascun esito è ugualmente probabile per entrambi i cammini.
 
-Per osservare l’effetto di questa scelta, detta cancellazione quantistica, si confrontino le due cifre di ogni stringa. Considerando soltanto la cifra a destra si trovano due uscite equiprobabili. Separando le prove secondo l’esito del marcatore, riportato a sinistra, si riconoscono due distribuzioni complementari. Quando il marcatore dà il risultato più, le ampiezze interferiscono costruttivamente all’uscita 0 e si annullano all’uscita 1. Per il risultato meno le due uscite si scambiano, cosicché le sole stringhe osservate sono 00 e 11.
+L’effetto di questa scelta, detta cancellazione quantistica, si riconosce confrontando le due cifre di ciascuna stringa. La cifra di destra, considerata da sola, indica che le due uscite sono equiprobabili. Se si raggruppano le prove secondo il valore della cifra di sinistra, che registra la misura del marcatore, le due distribuzioni risultano invece complementari.
+
+Quando il marcatore dà il risultato più, le ampiezze interferiscono costruttivamente all’uscita 0 e si annullano all’uscita 1. Per il risultato meno le due uscite si scambiano. Al primo gruppo appartiene perciò la sola stringa 00 e al secondo la sola stringa 11.
 
 ```esempio vista=results
 // Il circuito mette in relazione la lettura del marcatore con l’uscita dell’interferometro.
@@ -74,7 +76,7 @@ c[0] = measure q;
 
 ## Il contrasto delle frange dopo interazioni successive con l’ambiente {#ambiente}
 
-Nel terzo programma ciascuno dei tre qubit dell’ambiente interagisce una sola volta con il sistema. Al cammino 0 corrisponde lo stato iniziale del qubit d’ambiente, al cammino 1 lo stato ottenuto con una rotazione di 60 gradi. Il grado di sovrapposizione fra questi due stati determina quanto si riduce il contrasto delle frange. Per ogni qubit che si lascia inosservato, il contrasto si moltiplica per il prodotto scalare fra i due stati, pari in questo caso a $\cos 30° \approx 0{,}866$.
+Nel terzo programma il qubit `q` interagisce in successione con tre qubit che rappresentano l’ambiente. Per ciascuno di essi il cammino 0 lascia inalterato lo stato iniziale e il cammino 1 produce una rotazione di 60 gradi. Ogni volta che si lascia inosservato uno di questi qubit, il contrasto delle frange si riduce di un fattore pari al prodotto scalare fra i due stati che gli corrispondono sui due cammini, in questo caso $\cos 30° \approx 0{,}866$.
 
 Poiché i tre qubit sono preparati indipendentemente, dopo la terza interazione il contrasto è $0{,}866^3 \approx 0{,}650$. Con le fasi scelte nel circuito, la probabilità di osservare 0 è la semisomma di uno e del contrasto, cioè $(1 + 0{,}650)/2 \approx 0{,}825$. Il simulatore, che conserva più cifre nei calcoli intermedi, indica per questa uscita l’82,48%. Con cento interazioni dello stesso tipo il contrasto scenderebbe sotto un milionesimo e le due uscite sarebbero quasi equiprobabili.
 

@@ -4,7 +4,7 @@ obiettivo: Descrivere un calcolo mediante porte logiche e valutarne il costo fis
 simbolo: reversibile
 fonti: H. M. Sheffer, A Set of Five Independent Postulates for Boolean Algebras, 1913 | C. E. Shannon, A Symbolic Analysis of Relay and Switching Circuits, 1938 | R. Landauer, Irreversibility and Heat Generation in the Computing Process, 1961 | C. H. Bennett, Logical Reversibility of Computation, 1973 | T. Toffoli, Reversible Computing, 1980
 ---
-Nell’esercizio della lezione 0.2 l’automa per la parità conserva un solo bit di memoria. A ogni passo lo sostituisce con lo XOR fra il valore precedente e la cifra appena letta. Se si fissa in anticipo la lunghezza della parola, a ciascun passo dell’automa si può far corrispondere una porta logica. Per una parola di tre cifre si ottiene così un circuito di tre porte collegate in successione.
+A ogni cifra letta, l’automa per la parità della lezione 0.2 aggiorna il suo unico bit di memoria calcolando lo XOR fra il valore precedente e la nuova cifra. Fissata la lunghezza della parola, si può assegnare una porta XOR a ciascun passo dell’automa. Per una parola di tre cifre si ottiene un circuito di tre porte in cui l’uscita di ciascuna delle prime due fornisce uno degli ingressi della successiva.
 
 Nella tesi presentata nel 1937 e pubblicata l’anno successivo, Claude Shannon applicò alle reti di interruttori l’algebra della logica elaborata da George Boole a metà dell’Ottocento. La corrispondenza fra i due stati di un interruttore e i valori di verità di una proposizione gli consentì di esprimere con una formula le condizioni in cui la rete conduce corrente. Semplificando l’espressione si ottiene, in molti casi, una rete equivalente con un minor numero di componenti.
 
@@ -12,7 +12,7 @@ Nella tesi presentata nel 1937 e pubblicata l’anno successivo, Claude Shannon 
 
 Un **circuito booleano** è una rete priva di cicli in cui ogni porta calcola una funzione dei bit che riceve in ingresso. Le porte AND e OR calcolano rispettivamente la congiunzione e la disgiunzione di due bit, mentre la porta NOT nega il valore di un bit.
 
-Per realizzare con questi tre tipi di porta una funzione $f$ da $n$ bit a un bit, si considerino nella tavola di verità gli ingressi $x$ per i quali $f(x) = 1$. Per ciascuno si forma la congiunzione di tutte le variabili, negando quelle che valgono 0 nell’ingresso considerato. Poiché ogni congiunzione vale 1 soltanto in corrispondenza del proprio ingresso $x$, la disgiunzione dei termini così ottenuti riproduce la funzione assegnata.
+Per realizzare con questi tre tipi di porta una funzione $f$ da $n$ bit a un bit si scelgono nella tavola di verità le righe corrispondenti agli ingressi $x$ per i quali $f(x) = 1$. A ciascuna riga si associa la congiunzione di tutte le variabili, negando quelle che in quella riga valgono 0. Poiché ciascuna congiunzione vale 1 soltanto per l’ingresso $x$ che le corrisponde, la disgiunzione dei termini ottenuti riproduce la funzione assegnata.
 
 Un insieme di porte con cui si può realizzare ogni funzione booleana si dice **universale**. Nel 1913 Henry Sheffer mostrò che si può costruire qualsiasi circuito booleano usando esclusivamente porte NAND, che negano il risultato dell’AND, oppure esclusivamente porte NOR, che negano quello dell’OR. Charles Sanders Peirce era giunto alla stessa conclusione nel 1880, in uno scritto pubblicato soltanto nel 1933.
 
@@ -20,7 +20,7 @@ Un insieme di porte con cui si può realizzare ogni funzione booleana si dice **
 Nel semisommatore lo XOR dà la cifra delle unità della somma, mentre l’AND dà il riporto. Quando entrambi gli addendi valgono 1, la cifra delle unità è 0 e il riporto è 1.
 ```
 
-Il numero di porte richieste dalla costruzione a partire dalla tavola di verità può crescere esponenzialmente con il numero $n$ delle variabili. Per valutare in che misura la scelta del circuito possa ridurre tale costo, Shannon confrontò il numero delle funzioni booleane con quello dei circuiti di dimensione assegnata. A ogni riga della tavola di verità si può assegnare indipendentemente uno dei due valori di uscita, per cui il numero delle funzioni da $n$ bit a un bit è
+Il numero di porte richieste dalla costruzione a partire dalla tavola di verità può crescere esponenzialmente con il numero $n$ delle variabili. Per stabilire in che misura tale crescita dipendesse dalla costruzione scelta, Shannon confrontò il numero delle funzioni booleane con quello dei circuiti di dimensione assegnata. Poiché per ciascuna riga della tavola si può scegliere indipendentemente uno dei due valori di uscita, il numero delle funzioni da $n$ bit a un bit è
 
 $$2^{2^n},$$
 
@@ -28,11 +28,11 @@ mentre il numero dei circuiti con $g$ porte è al più dell’ordine di $(c\,g)^
 
 Dal confronto segue che, per rappresentare tutte le funzioni, occorrono circuiti in cui il numero $g$ delle porte sia almeno dell’ordine di $2^n / n$. Al crescere del numero di variabili, la frazione di funzioni che richiedono circuiti di dimensione esponenziale tende a uno. Poiché il conteggio non identifica le singole funzioni, dimostrare un limite inferiore di questa entità per una funzione assegnata richiede un altro argomento.
 
-La regola di transizione dell’automa per la parità vale per parole di qualunque lunghezza. Il circuito che ne riproduce il calcolo ha invece un numero di ingressi fissato una volta per tutte. A un algoritmo corrisponde dunque una famiglia di circuiti, uno per ciascuna lunghezza $n$ dell’ingresso. Per i circuiti classici come per quelli quantistici si richiede che la famiglia sia **uniforme**, ossia che un unico procedimento efficiente permetta di costruire il circuito per la lunghezza assegnata.
+Nel caso della parità, la costruzione descritta all’inizio della lezione richiede una sola porta XOR per cifra. Mentre la stessa regola di transizione dell’automa si applica a parole di qualunque lunghezza, il circuito che ne riproduce il calcolo ha un numero fisso di ingressi. A un algoritmo corrisponde dunque una famiglia di circuiti, uno per ciascuna lunghezza $n$ dell’ingresso. Per i circuiti classici come per quelli quantistici si richiede che la famiglia sia **uniforme**, ossia che un unico procedimento efficiente permetta di costruire il circuito per la lunghezza assegnata.
 
 ## La cancellazione di un bit e il limite di Landauer {#landauer}
 
-Quando una porta AND restituisce 0, la coppia di bit in ingresso può essere 00, 01 oppure 10. Conservando la sola uscita si perde la possibilità di distinguere i tre casi, come accade per una porta OR quando l’uscita vale 1.
+Una porta AND restituisce 0 per le tre coppie 00, 01 e 10. Conservando la sola uscita si perde l’informazione che permetteva di distinguere i tre ingressi, come accade per una porta OR quando l’uscita vale 1.
 
 Nel 1961 Rolf Landauer mise in relazione questa perdita di informazione con il costo termodinamico della cancellazione. Se i due valori iniziali di un bit sono equiprobabili, riportare la memoria a un valore prestabilito ne riduce l’entropia di $k \ln 2$. Poiché l’entropia complessiva non può diminuire, quella dell’ambiente deve aumentare almeno della stessa quantità. A temperatura costante il calore ceduto all’ambiente soddisfa quindi la disuguaglianza
 
@@ -46,15 +46,15 @@ Il bit indica in quale metà della scatola si trova la particella. Rimosso il se
 
 ## Il calcolo reversibile e la porta di Toffoli {#reversibile}
 
-Un calcolo si dice reversibile se da ciascuna configurazione si può risalire a quella che la precede. Nel 1973 Charles Bennett dimostrò che una macchina reversibile può simulare qualunque macchina di Turing registrando su un nastro ausiliario le informazioni necessarie per ricostruire i passi compiuti. Una volta copiato il risultato su un nastro separato, la macchina ripercorre il calcolo a ritroso e riporta il nastro ausiliario allo stato iniziale senza doverne cancellare il contenuto.
+Un calcolo è reversibile se da ciascuna configurazione si può risalire alla precedente. Nel 1973 Charles Bennett dimostrò che una macchina reversibile può simulare qualunque macchina di Turing registrando su un nastro ausiliario le informazioni necessarie per ricostruire i passi compiuti. Dopo aver copiato il risultato su un nastro separato, la macchina esegue in ordine inverso le operazioni che l’hanno prodotto, ripristinando a ogni passo la porzione di nastro ausiliario utilizzata nell’operazione corrispondente.
 
 Anche in un circuito si possono conservare gli ingressi destinando un bit ausiliario al risultato di un’operazione logica. La porta reversibile introdotta da Tommaso Toffoli lascia invariati i primi due bit e inverte il terzo quando entrambi valgono 1, secondo la trasformazione
 
 $$(a, b, c) \mapsto (a,\; b,\; c \oplus ab).$$
 
-Ponendo $c = 0$ si ottiene sul terzo bit il risultato dell’AND, mentre per $c = 1$ si ottiene quello della porta NAND. Dall’universalità di quest’ultima segue che, con porte di Toffoli e bit ausiliari opportunamente inizializzati, si può realizzare qualunque funzione booleana.
+Ponendo $c = 0$ si ottiene sul terzo bit il risultato dell’AND, mentre per $c = 1$ si ottiene quello della NAND. L’universalità della NAND garantisce quindi che con porte di Toffoli e bit ausiliari opportunamente inizializzati si possa calcolare qualsiasi funzione booleana.
 
-Poiché il calcolo del riporto richiede i valori iniziali di entrambi gli addendi, nel semisommatore reversibile la porta di Toffoli precede la porta CNOT, che sostituisce il secondo addendo $b$ con la cifra delle unità della somma.
+Nel semisommatore reversibile si calcola per primo il riporto. La porta di Toffoli può così agire sui valori iniziali dei due addendi prima che la porta CNOT sostituisca il secondo addendo $b$ con la cifra delle unità della somma.
 
 ```esempio vista=matrix
 // Il circuito calcola la somma binaria di 1 e 1.
@@ -86,7 +86,7 @@ c[0] = measure r;
 101 1
 ```
 
-Nella sequenza 101 il bit di sinistra riproduce il primo addendo, quello centrale dà la cifra delle unità e quello di destra il riporto. Per leggere la somma nella consueta notazione binaria si scrive il riporto prima delle unità, ottenendo 10.
+Nella sequenza 101 la prima cifra riproduce il primo addendo, mentre le altre due danno, nell’ordine, le unità e il riporto. Per leggere la somma nella consueta notazione binaria si antepone il riporto alle unità e si ottiene 10, ossia 2 in base dieci.
 
 Anche nel calcolo quantistico le porte sono reversibili, poiché l’evoluzione di un sistema isolato è descritta da operatori unitari e dunque invertibili. Sugli stati di base le porte di Toffoli e CNOT eseguono le operazioni classiche appena descritte, dalle quali si ricava per linearità la loro azione sulle sovrapposizioni. Il modulo 3 svilupperà questa costruzione per una funzione booleana qualunque.
 
