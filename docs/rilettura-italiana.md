@@ -62,6 +62,7 @@ Le sigle O, A e M indicano rispettivamente le sezioni [Origini](../site/content/
 | 42 | Seconda lettura di Protocolli | Sezioni di 7.1 sulla non clonazione, la trasmissione ideale e le ipotesi di sicurezza, lezioni 7.2–7.5 e tre esempi | Parziale |
 | 43 | Seconda lettura del modulo 8 | Tempi di migrazione in 8.1, dati trasmessi con ML-KEM in 8.3, calcolabilità e costo della simulazione in 8.4 | Parziale |
 | 44 | Seconda lettura del glossario, voci 1–49 | Dai fondamenti classici all’algebra, con particolare attenzione alle ipotesi e agli esempi numerici | Completata |
+| 45 | Seconda lettura del glossario, voci 50–101 | Dall’hamiltoniana all’algoritmo di Deutsch–Jozsa, con le didascalie delle figure e dei circuiti | Completata |
 
 ## Verifica e registro
 
@@ -743,5 +744,21 @@ Nella figura di meccanica statistica il 50% indica la classe che raggruppa le co
 Nella voce Delta di Dirac si confrontano le medie della stessa funzione calcolate con pesi gaussiani di area unitaria. Dimezzando due volte la deviazione standard, da 0,2 a 0,1 e poi a 0,05, si ottengono rispettivamente 0,66, 0,54 e 0,51. Nello stato a prodotto di matrici si ricavano dai ranghi dei sette tagli le dimensioni delle matrici. Il conteggio dà 128 elementi per i quattro qubit centrali e 40 per i restanti quattro.
 
 Il confronto con la versione 1.9.21 conferma che nelle prime 49 voci sono invariati i titoli, gli identificatori, le 70 espressioni matematiche, i 96 rinvii alle lezioni, i 125 collegamenti fra voci e il programma. In Chromium si sono verificati i titoli, i testi delle didascalie e le destinazioni dei collegamenti a 320, 360, 390 e 1366 pixel di larghezza. Si sono controllati i 185 fotogrammi delle 48 figure e, nel laboratorio, il programma originale e la variante con i controlli a uno.
+
+Sono state superate le 152 prove unitarie e le verifiche di stile e integrità.
+
+### Tappa 45 · Seconda lettura del glossario dalla meccanica agli algoritmi
+
+Si sono riviste le 52 definizioni da [Hamiltoniana](../site/content/it/glossario.md#hamiltoniana) ad [Algoritmo di Deutsch–Jozsa](../site/content/it/glossario.md#deutsch-jozsa) e le didascalie di 41 figure e undici circuiti.
+
+Nella voce sul principio di Fermat la condizione di stazionarietà del tempo di percorrenza precede il caso particolare del passaggio dall’aria all’acqua. Nella figura il tratto in acqua si accorcia e il tempo di percorrenza scende da 9,729 a 9,674 nanosecondi. Nella voce sulla corrente di probabilità si spiega come, all’istante iniziale, la particella possa avere maggiore probabilità di trovarsi a sinistra anche se la corrente è nulla in ogni punto della buca.
+
+Nella voce Sovrapposizione il confronto con una miscela a pesi uguali riguarda due basi di misura. Per verificare la didascalia si sono aggiunte due letture alla fine del circuito. Conservando anche il bit della misura intermedia si ottengono quattro stringhe equiprobabili, nelle quali il qubit q dà sempre zero.
+
+Nel circuito della voce Porta CNOT l’ingresso 00 da solo non consente di riconoscere quale qubit agisca da controllo. Si sono provati anche gli ingressi 01 e 10, che danno rispettivamente 11 e 10. Per le matrici di Pauli e le porte di fase si sono controllate le fasi relative completando i circuiti con altre porte prima della misura.
+
+Sono rimasti invariati i titoli, gli identificatori, le 77 espressioni matematiche, i 132 rinvii alle lezioni, i 139 collegamenti fra voci e gli undici programmi. In Chromium, a 320, 360, 390 e 1366 pixel di larghezza, si sono controllati la disposizione del testo, le formule, le didascalie e i collegamenti. Si sono esaminati i 155 fotogrammi delle figure e si sono confrontati gli esiti degli undici programmi e delle cinque varianti con le rispettive previsioni.
+
+Nella prima esecuzione in parallelo uno dei casi della prova sull’interruzione dei programmi di lunghezza eccessiva ha superato il limite di 1,5 secondi. Alla ripetizione in serie la prova è riuscita con lo stesso limite.
 
 Sono state superate le 152 prove unitarie e le verifiche di stile e integrità.

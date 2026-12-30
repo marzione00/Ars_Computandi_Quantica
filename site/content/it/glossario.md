@@ -505,197 +505,197 @@ Le parole 000 e 111 del codice a ripetizione distano tre posizioni l’una dall�
 rinvii: meccanica/01-stato#energia | meccanica/04-schroedinger#generale
 vedi: spazio-fasi | schroedinger | commutatore
 
-Nella meccanica classica l’hamiltoniana è una funzione delle coordinate, dei momenti coniugati e, in generale, del tempo. Nelle equazioni di Hamilton la derivata rispetto a un momento dà la velocità della coordinata coniugata, mentre la derivata rispetto alla coordinata, cambiata di segno, dà la variazione del momento per unità di tempo. Nella meccanica quantistica l’hamiltoniana è l’operatore autoaggiunto che rappresenta l’energia e governa l’evoluzione dello stato secondo l’equazione di Schrödinger. Ai suoi autovalori corrispondono gli stati di energia definita.
+In meccanica classica l’hamiltoniana è una funzione delle coordinate, dei momenti coniugati e, in generale, del tempo. Nelle equazioni di Hamilton la derivata parziale rispetto a un momento dà la velocità della coordinata coniugata, mentre la derivata rispetto alla coordinata, cambiata di segno, dà la variazione del momento per unità di tempo. In meccanica quantistica l’hamiltoniana è l’operatore autoaggiunto che rappresenta l’energia e determina l’evoluzione dello stato secondo l’equazione di Schrödinger. I suoi autovettori rappresentano stati di energia definita.
 
 ```figura nome=paesaggio momento=2
-Al di sotto della barriera, a una stessa energia corrispondono due orbite distinte, ciascuna attorno a uno dei minimi del potenziale.
+Se l’energia della particella è inferiore a quella necessaria per superare la barriera, nel piano delle fasi si distinguono due orbite di uguale energia. La particella percorre l’una o l’altra a seconda del lato della barriera in cui si trova inizialmente.
 ```
 
 ## Teorema di Liouville {#liouville}
 rinvii: meccanica/01-stato#area | meccanica/05-indeterminazione#classico_nuvola
 vedi: spazio-fasi | hamiltoniana | reversibile
 
-Il flusso generato dalle equazioni di Hamilton conserva il volume di ogni regione dello spazio delle fasi. Per un sistema con un solo grado di libertà, come il pendolo, il volume si riduce all’area nel piano delle coordinate e dei momenti. Se si seguono gli stati che occupano inizialmente una piccola regione, si osserva che questa può allungarsi in una direzione purché si restringa in un’altra in misura tale da conservare l’area.
+Secondo il teorema di Liouville, una regione dello spazio delle fasi conserva il proprio volume quando ciascuno dei suoi punti si muove secondo le equazioni di Hamilton. Per un sistema con un solo grado di libertà, come il pendolo, il volume si riduce all’area nel piano della coordinata e del momento coniugato. L’allungamento di una piccola regione in una direzione è allora compensato dal suo restringimento nell’altra.
 
 ```figura nome=area momento=3
-Nel pendolo le oscillazioni di minore ampiezza hanno periodo più breve. Il bordo interno della regione sopravanza quello esterno e l’area resta pari a 0,69.
+Nel pendolo le oscillazioni di minore ampiezza hanno periodo più breve. Il bordo interno della regione avanza quindi più rapidamente di quello esterno e la regione si deforma, pur conservando un’area pari a 0,69.
 ```
 
 ## Modo normale {#modo}
 rinvii: meccanica/02-onde#stazionari | algebra/07-autovalori#perle | meccanica/07-buca#corda
 vedi: autovettore | fourier | stato-stazionario
 
-Nelle piccole oscillazioni di un sistema a più gradi di libertà si chiama modo normale un moto in cui tutti gli spostamenti dall’equilibrio variano secondo la stessa legge sinusoidale, con rapporti di ampiezza costanti. Quando le equazioni del moto sono lineari, la loro soluzione generale si ottiene per sovrapposizione dei modi normali. In una corda ideale fissata agli estremi, i profili dei modi sono sinusoidi e le loro frequenze sono multipli interi della fondamentale.
+Nello studio delle piccole oscillazioni di un sistema a più gradi di libertà si chiama modo normale un moto in cui gli spostamenti dall’equilibrio sono multipli costanti di una stessa funzione sinusoidale del tempo. La linearità delle equazioni permette di ricostruire il moto generale sovrapponendo i modi normali. Nel caso di una corda ideale fissata agli estremi, ciascun modo ha un profilo sinusoidale e una frequenza pari a un multiplo intero della frequenza fondamentale.
 
 ```figura nome=pizzico momento=2
-La sovrapposizione dei modi riproduce il profilo della corda pizzicata. Dal punto in cui la corda è stata lasciata libera si allontanano due spigoli.
+La sovrapposizione dei modi riproduce il profilo iniziale della corda pizzicata. Quando si lascia libera la corda, dal punto in cui era trattenuta si allontanano in versi opposti due spigoli del profilo.
 ```
 
 ## Velocità di gruppo {#velocita-gruppo}
 rinvii: meccanica/02-onde#gruppo | meccanica/02-onde#dispersione
 vedi: pacchetto | campo
 
-In un pacchetto di onde con numeri d’onda prossimi a un valore comune, l’inviluppo si propaga, in prima approssimazione, alla velocità di gruppo $d\omega/dk$, calcolata in quel valore. Qui ω è la pulsazione e k il numero d’onda. La velocità di fase $\omega/k$ descrive invece lo spostamento delle creste di una singola componente. Il rapporto fra le due velocità dipende dalla legge di dispersione. Per le onde di gravità in acqua profonda la velocità di gruppo è metà di quella di fase, mentre per un elettrone libero non relativistico è il doppio e coincide con la velocità dell’elettrone.
+Se i numeri d’onda delle componenti di un pacchetto sono concentrati attorno a un valore centrale, la velocità dell’inviluppo è approssimata dalla velocità di gruppo $d\omega/dk$, calcolata in quel valore. La relazione fra la pulsazione ω e il numero d’onda k, detta legge di dispersione, determina anche la velocità di fase $\omega/k$ con cui avanzano le creste di una singola componente. Per le onde di gravità in acqua profonda la velocità di gruppo è metà di quella di fase. Per un elettrone libero non relativistico è il doppio e coincide con la velocità dell’elettrone.
 
 ```figura nome=gruppo momento=1
-La cresta contrassegnata si trova inizialmente due lunghezze d’onda dietro il centro del pacchetto. La variazione di questa distanza rivela la differenza fra le due velocità.
+Inizialmente la cresta contrassegnata si trova due lunghezze d’onda dietro il centro del pacchetto. Per confrontare la velocità di fase con quella di gruppo si segue lo spostamento della cresta rispetto al centro.
 ```
 
 ## Principio di Fermat {#fermat}
 rinvii: meccanica/03-ottica#fermat | meccanica/03-ottica#stazionario | meccanica/03-ottica#maupertuis
 vedi: interferenza | hamiltoniana
 
-Fra due punti fissati il raggio luminoso segue un cammino lungo il quale il tempo di percorrenza è stazionario, ossia la sua variazione al primo ordine si annulla per piccoli spostamenti del cammino a estremi fissi. Nel passaggio dall’aria all’acqua si può scegliere come variabile il punto in cui il raggio incontra la superficie. Poiché la luce si propaga più lentamente nell’acqua, il tempo minimo si ottiene abbreviando il tratto sommerso a spese di quello in aria, secondo la legge della rifrazione.
+Secondo il principio di Fermat, fra due punti assegnati la luce segue un cammino lungo il quale il tempo di percorrenza è stazionario. Una piccola variazione del cammino a estremi fissi lascia dunque invariato, al primo ordine, il tempo di percorrenza. Nel passaggio dall’aria all’acqua si può far variare il punto in cui il raggio incontra la superficie. Poiché nell’acqua la velocità della luce è minore, il cammino di tempo minimo ha un tratto sommerso più breve di quello del segmento rettilineo che unisce i due punti. La condizione di stazionarietà dà la legge della rifrazione.
 
 ```figura nome=rifrazione momento=2
-Sul segmento rettilineo la luce impiega 9,729 nanosecondi. L’ultimo percorso, più lungo ma con un tratto minore in acqua, richiede 9,674 nanosecondi.
+Sul segmento rettilineo la luce impiega 9,729 nanosecondi. Nell’ultimo percorso il tempo guadagnato abbreviando il tratto in acqua supera quello richiesto dal tratto aggiuntivo in aria, per cui il tempo totale scende a 9,674 nanosecondi.
 ```
 
 ## Equazione di Schrödinger {#schroedinger}
 rinvii: meccanica/04-schroedinger#costruzione | meccanica/04-schroedinger#generale | fisica/06-matrici-onde#schroedinger
 vedi: hamiltoniana | stato-stazionario | esponenziale
 
-L’equazione pubblicata da Erwin Schrödinger nel 1926, $i\hbar\,d\ket{\psi}/dt = H\ket{\psi}$, descrive l’evoluzione dello stato di un sistema quantistico isolato con hamiltoniana $H$. Poiché l’equazione è del primo ordine nel tempo, una volta assegnata l’hamiltoniana basta conoscere lo stato a un istante per determinarne l’evoluzione. La linearità dell’equazione consente di sovrapporre soluzioni, mentre dal carattere autoaggiunto di $H$ segue la conservazione della norma e quindi della probabilità totale. Per una particella su una retta si può scrivere l’equazione in termini della funzione d’onda.
+Nella notazione dei vettori di stato, l’equazione pubblicata da Erwin Schrödinger nel 1926 si scrive $i\hbar\,d\ket{\psi}/dt = H\ket{\psi}$, dove $H$ è l’hamiltoniana del sistema isolato. Poiché la derivata rispetto al tempo è del primo ordine, assegnata l’hamiltoniana basta conoscere lo stato a un istante per determinarne l’evoluzione. La linearità dell’equazione consente di sovrapporre soluzioni, mentre dal carattere autoaggiunto di $H$ segue la conservazione della norma e quindi della probabilità totale. Per una particella sulla retta si può rappresentare lo stato mediante la funzione d’onda.
 
 ```figura nome=elica momento=2
-Invertendo la quantità di moto si inverte il senso di avvolgimento dell’elica. La distanza dall’asse rimane invariata e con essa la densità di probabilità.
+Invertendo la quantità di moto si inverte il senso di avvolgimento dell’elica. La distanza dall’asse, che rappresenta il modulo della funzione d’onda, rimane invariata e con essa la densità di probabilità.
 ```
 
 ## Corrente di probabilità {#corrente}
 rinvii: meccanica/04-schroedinger#probabilita | meccanica/06-barriera#gradino
 vedi: schroedinger | tunnel
 
-Per una particella di massa m in un potenziale scalare reale, la corrente di probabilità in un punto della retta è $\frac{\hbar}{m}\text{Im}(\psi^*\psi')$, dove ψ è la funzione d’onda e l’apice indica la derivata rispetto alla posizione. Il segno della corrente specifica il verso del flusso. Per l’equazione di continuità, la derivata temporale della probabilità di trovare la particella in un intervallo è uguale alla corrente all’estremo sinistro meno quella all’estremo destro. Nello studio di una barriera il rapporto fra la corrente trasmessa e quella incidente dà il coefficiente di trasmissione.
+Per una particella di massa m in un potenziale scalare reale, la corrente di probabilità in un punto della retta è $\frac{\hbar}{m}\text{Im}(\psi^*\psi')$, dove ψ è la funzione d’onda e l’apice indica la derivata rispetto alla posizione. Il verso positivo è quello delle coordinate crescenti. Per l’equazione di continuità, la probabilità di trovare la particella in un dato intervallo ha per derivata temporale la corrente all’estremo sinistro meno quella all’estremo destro. Nello studio di una barriera il rapporto fra la corrente trasmessa e quella incidente dà il coefficiente di trasmissione.
 
 ```figura nome=corrente momento=1
-All’istante iniziale la densità di probabilità è maggiore a sinistra, benché la corrente sia nulla in ogni punto fra le pareti.
+All’istante iniziale la densità di probabilità è maggiore a sinistra. La corrente è però nulla in ogni punto fra le pareti e in quell’istante la probabilità di trovare la particella in ciascuna metà della buca ha derivata temporale nulla.
 ```
 
 ## Stato stazionario e livelli di energia {#stato-stazionario}
 rinvii: meccanica/04-schroedinger#stazionari | meccanica/07-buca#pareti | meccanica/07-buca#finita
 vedi: schroedinger | quanto | modello-bohr
 
-Per un’hamiltoniana indipendente dal tempo, uno stato di energia definita è stazionario. Essendo un autovettore dell’hamiltoniana, acquista nel corso dell’evoluzione una fase globale che lascia invariate le probabilità degli esiti di ogni misura fissata. Nel caso di una particella legata, le condizioni imposte alla funzione d’onda selezionano una successione discreta di energie ammesse, dette livelli. Se la particella passa a un livello inferiore emettendo un fotone, la frequenza di quest’ultimo è pari alla differenza fra le due energie divisa per la costante di Planck $h$.
+Per un’hamiltoniana indipendente dal tempo, uno stato di energia definita è stazionario. Il vettore che lo rappresenta è un autovettore dell’hamiltoniana e nell’evoluzione acquista soltanto una fase globale. Restano quindi costanti le probabilità degli esiti di qualunque misura fissata. Nel caso di una particella legata, le condizioni imposte alla funzione d’onda selezionano una successione discreta di energie ammesse, dette livelli. Se la particella passa a un livello inferiore emettendo un fotone, la frequenza della radiazione emessa è pari alla differenza fra le due energie divisa per la costante di Planck $h$.
 
 ```figura nome=pareti momento=1
-Con pareti di 2 elettronvolt, l’energia dello stato fondamentale è di 0,229 elettronvolt. La funzione d’onda si estende anche oltre i bordi della buca.
+Con pareti alte 2 elettronvolt, lo stato fondamentale ha energia pari a 0,229 elettronvolt. Ai bordi della buca la funzione d’onda ha ancora un valore diverso da zero e si prolunga nelle regioni esterne.
 ```
 
 ## Pacchetto d’onda {#pacchetto}
 rinvii: meccanica/05-indeterminazione#libera | meccanica/02-onde#gruppo
 vedi: velocita-gruppo | indeterminazione | coerente
 
-Un pacchetto d’onda si ottiene sovrapponendo onde di diversa quantità di moto con ampiezze e fasi tali da concentrare la probabilità in una regione dello spazio. Per una particella libera non relativistica il centro del pacchetto si muove alla velocità media della particella. Le componenti con quantità di moto diverse si propagano con velocità diverse, per cui un pacchetto gaussiano di minima indeterminazione si allarga nel tempo. A parità di massa, quanto più è stretto inizialmente, tanto maggiore è la dispersione delle velocità.
+Un pacchetto d’onda è una sovrapposizione di onde con quantità di moto diverse, le cui ampiezze e fasi concentrano la probabilità di trovare la particella in una regione dello spazio. Per una particella libera non relativistica il centro del pacchetto si sposta alla velocità media della particella. La dispersione delle velocità delle componenti provoca l’allargamento di un pacchetto gaussiano di minima indeterminazione. A parità di massa, quanto più il pacchetto è localizzato inizialmente, tanto maggiore è la dispersione delle velocità.
 
 ```figura nome=allargamento momento=3
-I due pacchetti hanno la stessa velocità media. All’istante 6 le loro larghezze coincidono e da allora il pacchetto inizialmente più stretto è il più largo.
+I centri dei due pacchetti si muovono alla stessa velocità. Il pacchetto inizialmente più stretto si allarga più rapidamente dell’altro, ne raggiunge la larghezza all’istante 6 e la supera negli istanti successivi.
 ```
 
 ## Effetto tunnel {#tunnel}
 rinvii: meccanica/06-barriera#barriera | meccanica/06-barriera#forma | meccanica/07-buca#doppia
 vedi: corrente | stato-stazionario | superconduttori
 
-Una particella può attraversare una barriera di potenziale di spessore finito anche quando la sua energia è inferiore all’altezza della barriera. In questa regione, inaccessibile al moto classico, la funzione d’onda si raccorda ai due bordi con le onde esterne. Per una barriera rettangolare sufficientemente spessa la probabilità di trasmissione decresce esponenzialmente con lo spessore, tanto più rapidamente quanto maggiori sono la massa e la differenza fra l’altezza della barriera e l’energia della particella. Da questa dipendenza deriva la sensibilità del microscopio a effetto tunnel alla distanza fra punta e campione.
+Si ha effetto tunnel quando una particella attraversa una barriera di potenziale di spessore finito pur avendo energia inferiore all’altezza della barriera. Nella regione che sarebbe inaccessibile al moto classico, la funzione d’onda si raccorda ai due bordi con le soluzioni esterne. Per una barriera rettangolare sufficientemente spessa la probabilità di trasmissione decresce esponenzialmente con lo spessore. A parità di energia della particella, il decadimento è tanto più rapido quanto maggiori sono la massa della particella e l’altezza della barriera. Da questa dipendenza deriva la sensibilità del microscopio a effetto tunnel a piccole variazioni della distanza fra punta e campione.
 
 ```figura nome=urto momento=3
-A 19 femtosecondi l’onda riflessa interferisce con quella incidente a sinistra della barriera. A destra si distingue il pacchetto trasmesso.
+A 19 femtosecondi, le frange a sinistra della barriera sono dovute all’interferenza fra l’onda incidente e quella riflessa. A destra si distingue già il pacchetto trasmesso.
 ```
 
 ## Oscillatore armonico {#oscillatore}
 rinvii: meccanica/08-oscillatore#operatori | meccanica/08-oscillatore#funzioni | meccanica/01-stato#oscillatore
 vedi: coerente | quanto | superconduttori
 
-Un oscillatore armonico è un sistema soggetto a una forza di richiamo proporzionale allo spostamento dall’equilibrio. Se la pulsazione è ω, le energie ammesse dalla meccanica quantistica sono $E_n = \hbar\omega(n + \frac{1}{2})$, con n intero a partire da zero. L’energia dello stato fondamentale è dunque pari a metà dell’intervallo fra due livelli consecutivi. Poiché a tutte le transizioni fra livelli adiacenti corrisponde la stessa frequenza, con la sola scelta della frequenza di un impulso non si può isolare la prima transizione per utilizzare i due livelli più bassi come qubit.
+Nell’oscillatore armonico la forza di richiamo è diretta verso la posizione di equilibrio e ha intensità proporzionale alla distanza da essa. Per un oscillatore quantistico di pulsazione ω, i livelli di energia sono dati da $E_n = \hbar\omega(n + \frac{1}{2})$, con n intero a partire da zero. L’energia dello stato fondamentale è quindi metà della distanza in energia fra due livelli consecutivi. Poiché questa distanza è la stessa per tutte le coppie di livelli adiacenti, un impulso risonante con la prima transizione lo è anche con le successive. La sola scelta della frequenza non permette dunque di isolare i due livelli più bassi per usarli come qubit.
 
 ```figura nome=livelli momento=3
-La funzione d’onda del secondo stato eccitato ha due nodi. Nei quattro stati raffigurati ogni quanto aggiunto introduce un nodo in più.
+I due nodi della funzione d’onda individuano il secondo stato eccitato. Confrontando i quattro stati si osserva che a ogni incremento di un quanto di energia il numero dei nodi aumenta di uno.
 ```
 
 ## Stato coerente {#coerente}
 rinvii: meccanica/08-oscillatore#moto
 vedi: oscillatore | pacchetto
 
-Uno stato coerente dell’oscillatore armonico è un autovettore dell’operatore di distruzione. La densità di probabilità della posizione ha un profilo gaussiano il cui centro segue il moto dell’oscillatore classico, mentre la larghezza rimane pari a quella dello stato fondamentale. Se si misura il numero di quanti, i risultati seguono una distribuzione di Poisson. Roy Glauber introdusse il termine nel 1963 nello studio del campo elettromagnetico. Per un singolo modo del campo, gli stati coerenti descrivono oscillazioni prossime a quelle di un’onda classica.
+Uno stato coerente dell’oscillatore armonico è un autovettore dell’operatore di distruzione. La densità di probabilità della posizione ha un profilo gaussiano il cui centro segue il moto dell’oscillatore classico, mentre la larghezza rimane pari a quella dello stato fondamentale. La misura del numero di quanti dà esiti distribuiti secondo una legge di Poisson. Roy Glauber introdusse il termine nel 1963 per descrivere, nel caso di un singolo modo del campo elettromagnetico, stati quantistici con proprietà prossime a quelle di un’onda classica.
 
 ```figura nome=coerente momento=1
-I centri dei due pacchetti partono da fermi nella stessa posizione. Durante l’oscillazione la larghezza del pacchetto inizialmente più stretto varia, quella dello stato coerente rimane costante.
+I centri dei due pacchetti partono da fermi nella stessa posizione e compiono la stessa oscillazione. I profili si distinguono per la larghezza, che rimane costante per lo stato coerente e varia nel tempo per il pacchetto inizialmente più stretto.
 ```
 
 ## Teorema di Gleason {#gleason}
 rinvii: meccanica/09-postulati#gleason
 vedi: born | contestualita
 
-Si assegni a ogni proiettore una probabilità che dipenda soltanto dal proiettore e che, sommata a quelle degli altri esiti di qualunque misura proiettiva completa a cui appartiene, dia uno. Nel 1957 Andrew Gleason dimostrò che, in uno spazio di Hilbert di dimensione finita maggiore o uguale a tre, ogni assegnazione di questo tipo si ottiene applicando la regola di Born a un unico operatore densità. Per un singolo qubit le stesse ipotesi ammettono anche assegnazioni diverse.
+Si assegni a ciascun proiettore una probabilità, indipendente dalla scelta degli altri proiettori che intervengono nella stessa misura. Si richiede che per ogni misura proiettiva completa le probabilità degli esiti abbiano somma uno. Nel 1957 Andrew Gleason dimostrò che, in uno spazio di Hilbert di dimensione finita almeno pari a tre, ogni assegnazione che soddisfi queste condizioni per tutte le misure proiettive si ottiene applicando la regola di Born a un unico operatore densità. Per un singolo qubit, in dimensione due, le stesse condizioni ammettono anche assegnazioni di altra forma.
 
 ```figura nome=terna momento=2
-Dopo la rotazione le probabilità, arrotondate ai centesimi, sono 0, 0,22 e 0,78. Il primo asse è quasi perpendicolare al vettore di stato e il quadrato della proiezione su di esso vale circa 0,0025.
+Dopo la rotazione il primo asse è quasi perpendicolare al vettore di stato. Il quadrato della proiezione su quell’asse vale circa 0,0025, che arrotondato ai centesimi dà lo zero indicato nella figura. Le probabilità degli altri due esiti sono circa 0,22 e 0,78.
 ```
 
 ## Effetto Zenone quantistico {#zenone}
 rinvii: meccanica/09-postulati#zenone
 vedi: misura | problema-misura | decoerenza
 
-Si ha effetto Zenone quantistico quando misure ripetute a brevi intervalli inibiscono la transizione di un sistema dallo stato iniziale a uno stato ortogonale. Nel sistema a due livelli sottoposto a un impulso risonante, la probabilità di transizione cresce inizialmente con il quadrato del tempo trascorso. Se si eseguono $n$ misure a intervalli uguali durante un impulso di durata fissata, per un numero elevato di misure la probabilità di osservare almeno una volta il passaggio all’altro livello decresce in proporzione a $1/n$. Nel 1990 Wayne Itano e collaboratori osservarono questa inibizione delle transizioni in un insieme di ioni di berillio.
+Si parla di effetto Zenone quantistico quando misure ripetute a brevi intervalli inibiscono la transizione da uno stato a un altro. In un sistema a due livelli sottoposto a un impulso risonante, la probabilità di passare dal livello iniziale all’altro cresce dapprima con il quadrato del tempo trascorso. Se si suddivide la durata dell’impulso in $n$ intervalli uguali e si misura il livello al termine di ciascuno, per un numero elevato di misure la probabilità di osservare almeno una volta l’altro livello decresce in proporzione a $1/n$. Nel 1990 Wayne Itano e collaboratori osservarono questa inibizione in un insieme di ioni di berillio.
 
 ```figura nome=zenone momento=2
-Misurando a metà e al termine dell’impulso, la probabilità di ottenere zero entrambe le volte è del 25%. Ogni curva indica la probabilità che tutti gli esiti siano zero.
+Ogni curva indica la probabilità che tutte le misure eseguite fino a un dato istante abbiano dato zero. Con due misure, una a metà e una al termine dell’impulso, la probabilità di ottenere zero in entrambe è il 25%.
 ```
 
 ## Spin {#spin}
 rinvii: meccanica/10-spin#due_valori | meccanica/10-spin#precessione | meccanica/10-spin#due_giri
 vedi: pauli | bloch | rabi
 
-Lo spin è il momento angolare intrinseco di una particella. Per un elettrone, un protone o un neutrone, la misura della componente dello spin lungo un asse qualsiasi dà uno dei due valori $\pm\hbar/2$. Gli operatori associati ai tre assi cartesiani si ottengono moltiplicando le matrici di Pauli per $\hbar/2$. In un campo magnetico uniforme e costante, il vettore formato dai valori medi delle tre componenti compie un moto di precessione attorno alla direzione del campo. Una rotazione di un giro cambia il segno dello spinore, lasciando invariate le probabilità di misura.
+Lo spin è il momento angolare intrinseco di una particella. Per un elettrone, un protone o un neutrone, la misura della componente dello spin lungo un asse qualsiasi dà uno dei due valori $\pm\hbar/2$. Gli operatori che rappresentano le tre componenti cartesiane si ottengono moltiplicando le matrici di Pauli per $\hbar/2$. In un campo magnetico uniforme e costante, i valori medi delle tre componenti definiscono un vettore che compie un moto di precessione attorno alla direzione del campo. Dopo una rotazione di un giro lo spinore cambia segno, mentre le probabilità di misura rimangono invariate.
 
 ```figura nome=precessione momento=1
-Con il vettore inclinato di 60° rispetto al campo, la probabilità di misurare la componente positiva lungo il campo è del 75% e rimane costante durante la precessione.
+Durante la precessione il vettore forma un angolo costante di 60° con il campo. Anche la probabilità di ottenere la componente positiva dello spin lungo la direzione del campo rimane costante e vale il 75%.
 ```
 
 ## Ampiezza di probabilità {#ampiezza}
 rinvii: 1/01-cammini#regola | 1/02-qubit#ampiezze | 2/01-vettori#born
 vedi: born | interferenza | fase
 
-L’ampiezza di probabilità associata a un esito è un numero complesso il cui modulo al quadrato dà la probabilità di quell’esito. Se allo stesso esito concorrono più cammini e nessun grado di libertà consente di distinguerli, l’ampiezza complessiva è la somma delle ampiezze dei singoli cammini. Il modulo di questa somma dipende dalle fasi relative dei contributi, che si possono quindi determinare mediante esperimenti di interferenza.
+Nello sviluppo di uno stato puro in una base ortonormale, ciascun coefficiente complesso è l’ampiezza di probabilità dell’esito corrispondente. Il quadrato del suo modulo dà la probabilità di osservare quell’esito. Se più cammini conducono allo stesso esito e nessun grado di libertà consente di distinguerli, si sommano le loro ampiezze prima di calcolare il quadrato del modulo. Poiché il risultato dipende dalle fasi relative dei contributi, gli esperimenti di interferenza permettono di ricavare informazioni su queste fasi.
 
 ```figura nome=ampiezza momento=2
-Ruotando la freccia di 120° cambia la fase dell’ampiezza. Il modulo rimane pari a 0,8 e la probabilità al 64%.
+La rotazione di 120° cambia la fase dell’ampiezza e conserva la lunghezza della freccia. Il modulo resta quindi pari a 0,8 e il suo quadrato, che dà la probabilità dell’esito, vale 0,64.
 ```
 
 ## Interferenza {#interferenza}
 rinvii: 1/01-cammini#interferometro | 1/01-cammini#regola | 5/01-fourier#frequenza
 vedi: ampiezza | fenditure | decoerenza
 
-Quando più cammini indistinguibili conducono allo stesso esito, la probabilità che si osservi quell’esito dipende dalle differenze di fase fra le ampiezze dei cammini. Si parla di interferenza costruttiva se la probabilità supera la somma delle probabilità dei cammini presi separatamente, distruttiva se le è inferiore. In un interferometro a due cammini, due contributi di uguale modulo e fase opposta si cancellano. Se l’ambiente registra in stati ortogonali il cammino percorso, l’interferenza scompare dalle statistiche alle uscite.
+Quando più cammini indistinguibili conducono allo stesso esito, le fasi relative delle ampiezze influiscono sulla probabilità di osservarlo. Per valutare l’interferenza si confronta questa probabilità con la somma delle probabilità dei cammini presi separatamente. L’interferenza è costruttiva se la probabilità supera tale somma e distruttiva se le è inferiore. In un interferometro a due cammini la cancellazione è completa per contributi di uguale modulo e fase opposta. Se ai due cammini corrispondono stati ortogonali dell’ambiente, l’interferenza scompare dalle statistiche alle uscite.
 
 ```figura nome=interferometro momento=2
-In assenza di sfasamento i contributi all’uscita 1 si cancellano e tutte le particelle raggiungono l’uscita 0.
+In assenza di sfasamento, le due ampiezze che contribuiscono all’uscita 1 hanno segno opposto e si cancellano. Tutte le particelle raggiungono quindi l’uscita 0.
 ```
 
 ## Esperimento delle due fenditure {#fenditure}
 rinvii: 1/01-cammini#storia | 1/01-cammini#classico
 vedi: interferenza | decoerenza
 
-Nell’esperimento delle due fenditure si inviano particelle, anche una alla volta, verso una parete con due aperture e si registra su uno schermo la posizione di ciascun arrivo. Quando le due aperture sono illuminate in modo coerente, la distribuzione degli arrivi presenta frange dovute all’interferenza fra le ampiezze associate alle fenditure. La distanza fra le frange dipende dalla lunghezza d’onda e dalla geometria dell’apparato. Se un rivelatore consente di distinguere con certezza la fenditura attraversata, le frange scompaiono.
+Nell’esperimento delle due fenditure si registra sullo schermo la posizione di arrivo di ciascuna particella inviata verso una parete con due aperture. Se le fenditure sono illuminate in modo coerente, le ampiezze associate ai due cammini interferiscono e nella distribuzione degli arrivi si formano frange, anche quando si invia una particella alla volta. La distanza fra le frange dipende dalla lunghezza d’onda e dalla geometria dell’apparato. Le frange scompaiono se un rivelatore permette di distinguere con certezza la fenditura attraversata.
 
 ```figura nome=frange momento=4
-Dopo 1.200 arrivi le zone in cui i punti si addensano corrispondono ai massimi della distribuzione di probabilità tracciata accanto allo schermo.
+Dopo 1.200 arrivi si distinguono sullo schermo fasce in cui i punti sono più fitti. Le loro posizioni corrispondono ai massimi della distribuzione di probabilità tracciata accanto allo schermo.
 ```
 
 ## Qubit {#qubit}
 rinvii: 1/02-qubit#ampiezze | 1/03-realizzazione#requisiti
 vedi: ampiezza | bloch | misura
 
-Un qubit è un sistema quantistico a due livelli. Il termine, nato in una conversazione fra Benjamin Schumacher e William Wootters, si diffuse con il lavoro di Schumacher del 1995 sulla codifica quantistica. Scelti due stati ortogonali $\ket{0}$ e $\ket{1}$ come base di calcolo, ogni stato puro del qubit si può scrivere nella forma $\alpha\ket{0} + \beta\ket{1}$, con ampiezze complesse che soddisfano la condizione $|\alpha|^2 + |\beta|^2 = 1$. Una misura in questa base restituisce un bit. Ripetendo la misura su molte copie dello stato si possono stimare i moduli delle due ampiezze, mentre per determinarne la fase relativa occorre ricorrere anche ad altre basi di misura.
+Un qubit è un sistema quantistico a due livelli. Scelti due stati ortogonali $\ket{0}$ e $\ket{1}$ come base di calcolo, ogni stato puro del qubit si scrive nella forma $\alpha\ket{0} + \beta\ket{1}$, dove le ampiezze complesse soddisfano la condizione $|\alpha|^2 + |\beta|^2 = 1$. Ogni misura nella base di calcolo restituisce un bit. Ripetendo la misura su molte copie dello stato si possono stimare i moduli delle ampiezze, mentre per determinarne la fase relativa, quando entrambe sono diverse da zero, occorrono misure anche in altre basi. Il termine qubit, nato in una conversazione fra Benjamin Schumacher e William Wootters, si diffuse con il lavoro di Schumacher del 1995 sulla codifica quantistica.
 
 ```figura nome=bit momento=3
-Le due componenti della freccia valgono 3/5 e 4/5. Elevandole al quadrato si ottengono le probabilità di leggere 0 e 1, rispettivamente del 36% e del 64%.
+Alle due componenti della freccia, di valore 3/5 e 4/5, corrispondono le probabilità di leggere 0 e 1. I quadrati delle componenti valgono rispettivamente 9/25 e 16/25, ossia il 36% e il 64%.
 ```
 
 ## Sovrapposizione {#sovrapposizione}
 rinvii: 1/02-qubit#ampiezze | 1/02-qubit#classico | 4/01-oracoli#interrogazioni | algebra/02-spazi-basi#sovrapposizione
 vedi: qubit | hadamard | misura
 
-Uno stato puro è in sovrapposizione rispetto a una base quando il suo sviluppo in quella base contiene più coefficienti diversi da zero. Per esempio, nello stato $(\ket{0} + \ket{1})/\sqrt{2}$ i due esiti della misura nella base di calcolo sono equiprobabili. Se prima della misura si applica una porta H, per interferenza si ottiene con certezza $\ket{0}$. Questa proprietà permette di distinguere la sovrapposizione da una miscela in parti uguali dei due stati della base di calcolo. Rispetto alla base formata da $\ket{+}$ e $\ket{-}$ lo stato iniziale coincide con il primo vettore.
+Uno stato puro è in sovrapposizione rispetto a una base se nel suo sviluppo in quella base compare più di un coefficiente diverso da zero. Lo stato $(\ket{0} + \ket{1})/\sqrt{2}$ e la miscela in parti uguali dei due stati della base di calcolo danno entrambi esiti equiprobabili in questa base. Se si applica una porta H prima della misura, la sovrapposizione si trasforma per interferenza in $\ket{0}$, mentre per la miscela le probabilità rimangono uguali. Rispetto alla base formata da $\ket{+}$ e $\ket{-}$ lo stato puro iniziale coincide con il primo vettore.
 
 ```circuito
 // Confronta l’effetto di due porte H con e senza una misura intermedia.
@@ -717,144 +717,144 @@ h q;
 // Su m la seconda H rende equiprobabili gli esiti di una successiva lettura.
 h m;
 ---
-Il bit k registra la misura intermedia di m. Aggiungendo due letture finali si ottiene sempre zero per q e si osservano due esiti equiprobabili per m.
+Il bit k conserva l’esito della misura intermedia di m. Se si leggono anche i due qubit alla fine del circuito, per q si ottiene sempre zero e per m si osservano due esiti equiprobabili.
 ```
 
 ## Sfera di Bloch {#bloch}
 rinvii: 1/02-qubit#sfera | 2/04-misura#atteso | 1/04-ambiente#traccia
 vedi: qubit | fase | misto
 
-A ogni stato puro di un qubit corrisponde un punto sulla superficie della sfera di Bloch, indipendentemente dalla fase globale del vettore di stato. I poli rappresentano $\ket{0}$ e $\ket{1}$. La quota del punto determina le probabilità dei due esiti nella base di calcolo e, fuori dai poli, la longitudine dà la fase relativa delle ampiezze. Le trasformazioni unitarie agiscono sulla sfera come rotazioni. I punti interni rappresentano gli stati misti, fra i quali lo stato massimamente misto occupa il centro.
+Sulla superficie della sfera di Bloch ogni punto rappresenta uno stato puro di un qubit. Vettori di stato che differiscono soltanto per una fase globale corrispondono allo stesso punto. I poli rappresentano $\ket{0}$ e $\ket{1}$. La quota rispetto al piano equatoriale determina le probabilità dei due esiti nella base di calcolo e, fuori dai poli, la longitudine dà la fase relativa delle ampiezze. Una trasformazione unitaria del qubit induce una rotazione della sfera. Gli stati misti corrispondono ai punti interni e lo stato massimamente misto al centro.
 
 ```figura nome=sfera momento=2
-Per effetto della porta H il vettore di Bloch ruota di mezzo giro attorno a un asse obliquo e raggiunge l’equatore, dove i due esiti sono equiprobabili.
+Per effetto della porta H il vettore di Bloch compie mezzo giro attorno a un asse obliquo. Il suo estremo passa dal polo nord all’equatore, dove la probabilità di ciascun esito nella base di calcolo è 1/2.
 ```
 
 ## Fase globale e fase relativa {#fase}
 rinvii: 1/02-qubit#equatore | 1/02-qubit#sfera | 3/01-leggere#versi
 vedi: ampiezza | interferenza | ritorno
 
-Moltiplicando tutte le ampiezze di uno stato per uno stesso numero complesso di modulo uno si cambia la fase globale, che lascia invariate le probabilità di qualunque misura. La fase relativa di due ampiezze non nulle è la differenza fra i loro argomenti. Una sua variazione conserva le probabilità di misura nella base in cui sono espresse le ampiezze, ma può modificare quelle in un’altra base. La porta di Hadamard consente di osservare questa dipendenza facendo interferire le due componenti del qubit.
+Per cambiare la fase globale di uno stato si moltiplicano tutte le sue ampiezze per lo stesso numero complesso di modulo uno. Le probabilità degli esiti di qualunque misura restano invariate. La fase relativa di due ampiezze diverse da zero è la differenza fra i loro argomenti. Se si varia questa differenza mantenendo fissi i moduli, le probabilità nella base scelta si conservano, mentre quelle in un’altra base possono cambiare. Per un qubit si può osservare questa dipendenza facendo interferire le due componenti mediante una porta di Hadamard.
 
 ```figura nome=fasi momento=3
-Le due frecce di uguale lunghezza hanno versi opposti. Dopo la porta H la loro somma nulla rende impossibile l’esito 0.
+Le due frecce hanno la stessa lunghezza e versi opposti. Dopo la porta H l’ampiezza dell’esito 0 è proporzionale alla somma delle due ampiezze iniziali, che si annullano a vicenda.
 ```
 
 ## Misura {#misura}
 rinvii: 1/02-qubit#ampiezze | 2/03-osservabili#successione | 2/01-vettori#born
 vedi: born | osservabile | valore-atteso
 
-Una misura quantistica associa allo stato del sistema un esito classico, con probabilità determinata dalla regola di Born. In una misura proiettiva ideale, dato l’esito ottenuto, lo stato successivo è la proiezione dello stato iniziale sul sottospazio corrispondente, normalizzata a uno. Una ripetizione immediata della stessa misura dà quindi lo stesso esito. Nei circuiti si può scegliere la base di misura applicando ai qubit un’opportuna trasformazione unitaria prima della lettura nella base di calcolo.
+Una misura quantistica produce un esito classico, la cui probabilità dipende dallo stato del sistema secondo la regola di Born. In una misura proiettiva ideale, una volta noto l’esito si ottiene lo stato successivo proiettando il vettore di stato iniziale sul sottospazio corrispondente e normalizzando la proiezione. Poiché il nuovo vettore appartiene a quel sottospazio, una ripetizione immediata della misura dà lo stesso esito. Nei circuiti si può scegliere la base di misura applicando ai qubit un’opportuna trasformazione unitaria prima della lettura nella base di calcolo.
 
 ```figura nome=lettura momento=2
-Dopo una misura con esito 1 il qubit si trova nel secondo stato della base di calcolo. Una nuova lettura nella stessa base dà 1 con probabilità del 100%.
+Se la prima lettura dà 1, il qubit si trova nel secondo stato della base di calcolo. Se si ripete subito la lettura nella stessa base, si ottiene di nuovo 1 con certezza.
 ```
 
 ## Decoerenza {#decoerenza}
 rinvii: 1/04-ambiente#registro | 1/04-ambiente#traccia | 1/04-ambiente#molte
 vedi: interferenza | coerenza | correzione
 
-La decoerenza consiste nell’attenuazione dell’interferenza fra le componenti di una sovrapposizione per effetto dell’interazione con l’ambiente. In un interferometro a due cammini, ciascun cammino lascia l’ambiente in uno stato diverso. Se questi stati sono puri, il modulo del loro prodotto scalare indica quale frazione del contrasto iniziale si conserva. Quando i due stati sono ortogonali, l’ambiente contiene informazioni sufficienti a distinguere i cammini con certezza e le frange scompaiono anche in assenza di una lettura dell’ambiente.
+La decoerenza è l’attenuazione dell’interferenza fra le componenti di una sovrapposizione dovuta all’interazione del sistema con l’ambiente. In un interferometro a due cammini, il passaggio della particella può lasciare l’ambiente in stati diversi a seconda del cammino. Se questi stati sono puri, il modulo del loro prodotto scalare dà la frazione del contrasto iniziale che si conserva. Per stati ortogonali il prodotto scalare si annulla e le frange scompaiono. In tal caso l’ambiente contiene informazioni sufficienti a distinguere i cammini con certezza, anche se nessuno le raccoglie.
 
 ```figura nome=ambiente momento=3
-Ogni incontro conserva tre quarti del contrasto precedente. Dopo due incontri rimangono nove sedicesimi del contrasto iniziale, circa il 56%.
+A ogni incontro il contrasto delle frange si riduce a tre quarti del valore precedente. Dopo il secondo incontro rimangono quindi nove sedicesimi del contrasto iniziale, circa il 56%.
 ```
 
 ## Tempi di coerenza {#coerenza}
 rinvii: 1/03-realizzazione#requisiti | 1/04-ambiente#molte
 vedi: decoerenza | profondita
 
-Il tempo di rilassamento $T_1$ caratterizza il ritorno della popolazione del livello eccitato al valore di equilibrio. A temperatura sufficientemente bassa il processo prevalente è il passaggio da $\ket{1}$ a $\ket{0}$. Il tempo $T_2$ caratterizza invece il decadimento della coerenza fra i due livelli, misurabile attraverso il contrasto delle frange di interferenza. Se il decadimento è esponenziale, dopo un intervallo pari a $T_2$ il contrasto si riduce a circa il 37% del valore iniziale.
+Il tempo di rilassamento $T_1$ caratterizza il ritorno della popolazione del livello eccitato al valore di equilibrio. A temperatura sufficientemente bassa prevale la transizione da $\ket{1}$ a $\ket{0}$. Per seguire la perdita di coerenza fra i due livelli si misura il contrasto delle frange di interferenza, che decresce con un tempo caratteristico $T_2$. Se il decadimento è esponenziale, dopo un intervallo pari a $T_2$ il contrasto è circa il 37% di quello iniziale.
 
 ```figura nome=tempi momento=3
-Al tempo di rilassamento di 100 microsecondi la probabilità di ritrovare il qubit nel livello eccitato è del 37%. Nello stesso intervallo il contrasto è sceso al 19%.
+Nell’esempio il tempo di rilassamento è di 100 microsecondi. Dopo questo intervallo la probabilità di ritrovare il qubit nel livello eccitato è circa il 37%, mentre il contrasto delle frange si è ridotto al 19% del valore iniziale.
 ```
 
 ## Oscillazioni di Rabi {#rabi}
 rinvii: 1/03-realizzazione#rabi | meccanica/10-spin#risonanza
 vedi: qubit | bloch
 
-Un campo risonante di ampiezza costante induce oscillazioni periodiche fra le popolazioni dei due livelli di un qubit. Se il sistema parte dal livello inferiore e si trascurano gli effetti della decoerenza, la probabilità di trovarlo nel livello superiore dopo un impulso di durata t è $P(1) = \sin^2(\Omega t/2)$, dove Ω è la pulsazione di Rabi. Sulla sfera di Bloch il prodotto della pulsazione per la durata dà l’angolo di rotazione, mentre la fase del campo determina l’asse nel piano equatoriale.
+In un qubit sottoposto a un campo risonante di ampiezza costante le popolazioni dei due livelli oscillano periodicamente. Se il qubit parte dal livello inferiore e si trascura la decoerenza, la probabilità di trovarlo nel livello superiore dopo un impulso di durata t è $P(1) = \sin^2(\Omega t/2)$, dove Ω è la pulsazione di Rabi. Il prodotto della pulsazione per la durata dell’impulso, detto area dell’impulso, dà l’angolo di rotazione sulla sfera di Bloch. La fase del campo determina la direzione dell’asse di rotazione nel piano equatoriale.
 
 ```figura nome=impulso momento=3
-Con un impulso di area π la probabilità di trovare il qubit nel livello superiore raggiunge il 100%. Prolungando l’impulso fino a 2π si ritorna al livello iniziale.
+Un impulso di area π porta il qubit dal livello inferiore a quello superiore con probabilità uno. Se, a parità di ampiezza, si raddoppia la durata dell’impulso, l’area raggiunge 2π e il qubit ritorna al livello iniziale.
 ```
 
 ## Qubit superconduttore {#superconduttori}
 rinvii: 1/03-realizzazione#superconduttori | meccanica/08-oscillatore#circuito
 vedi: rabi | coerenza | ioni
 
-In un qubit superconduttore i due stati della base di calcolo corrispondono in genere ai due livelli di energia più bassi di un circuito superconduttore. La non linearità di una giunzione Josephson rende disuguali gli intervalli fra livelli consecutivi. Un impulso a microonde con frequenza e durata opportune può così indurre la transizione fra i primi due livelli limitando l’eccitazione dei successivi. Per ridurre le eccitazioni termiche si mantiene il circuito a una temperatura dell’ordine delle decine di millikelvin mediante un refrigeratore a diluizione.
+In un circuito superconduttore si scelgono in genere come stati della base di calcolo del qubit i due stati di energia più bassa. Per effetto della non linearità di una giunzione Josephson, gli intervalli fra livelli consecutivi sono disuguali. Un impulso a microonde di frequenza e durata opportune permette quindi di indurre la transizione fra i primi due livelli limitando l’eccitazione dei successivi. Per ridurre le eccitazioni termiche si mantiene il circuito a una temperatura dell’ordine delle decine di millikelvin mediante un refrigeratore a diluizione.
 
 ```figura nome=criostato momento=6
-Il processore è collegato allo stadio più freddo del refrigeratore, a circa 15 millikelvin. A questa temperatura l’eccitazione termica di un qubit da 5 gigahertz è poco probabile.
+Il processore è collegato allo stadio più freddo del refrigeratore. Alla temperatura indicata, circa 15 millikelvin, è poco probabile che un qubit da 5 gigahertz si ecciti per effetto dell’agitazione termica.
 ```
 
 ## Ioni intrappolati {#ioni}
 rinvii: 1/03-realizzazione#altre | 1/03-realizzazione#requisiti
 vedi: superconduttori | coerenza
 
-In un calcolatore a ioni intrappolati, due livelli interni di ciascuno ione rappresentano i due stati della base di calcolo. Campi elettrici confinano gli ioni nel vuoto, mentre la repulsione elettrostatica accoppia le loro oscillazioni attorno alle posizioni di equilibrio. Si può quindi realizzare una porta a due qubit accoppiando gli stati interni di due ioni a un modo di vibrazione comune, come proposero Ignacio Cirac e Peter Zoller nel 1995.
+In un calcolatore a ioni intrappolati si usano due livelli interni di ciascuno ione per rappresentare gli stati della base di calcolo di un qubit. Campi elettrici confinano gli ioni nel vuoto. Per effetto della repulsione elettrostatica, le oscillazioni degli ioni attorno alle posizioni di equilibrio sono accoppiate e danno luogo a modi di vibrazione collettivi. Nel 1995 Ignacio Cirac e Peter Zoller proposero di realizzare una porta a due qubit accoppiando gli stati interni di due ioni a uno stesso modo di vibrazione.
 
 ```figura nome=ioni momento=3
-I due impulsi laser agiscono su ioni diversi. Il moto collettivo della catena permette di accoppiare gli stati interni dei due ioni.
+I due impulsi laser agiscono su ioni diversi della catena. Il modo di vibrazione a cui partecipano entrambi permette di accoppiare i loro stati interni.
 ```
 
 ## Ket e bra {#ket}
 rinvii: 2/01-vettori#ket
 vedi: prodotto-scalare | base
 
-Nella notazione introdotta da Paul Dirac nel 1939, il ket $\ket{\psi}$ rappresenta un vettore dello spazio degli stati e il bra $\bra{\psi}$ il funzionale lineare a esso associato mediante il prodotto scalare. In una base ortonormale il ket si scrive come una colonna e il bra come la riga dei coefficienti complessi coniugati. Il prodotto $\braket{\phi}{\psi}$ è uno scalare, mentre $\ket{\psi}\bra{\phi}$ è un operatore la cui immagine è la retta generata dal ket se i due vettori sono non nulli. Per un vettore di stato normalizzato vale $\braket{\psi}{\psi} = 1$.
+Nella notazione introdotta da Paul Dirac nel 1939, il ket $\ket{\psi}$ rappresenta un vettore dello spazio degli stati e il bra $\bra{\psi}$ il funzionale lineare che gli corrisponde mediante il prodotto scalare. In una base ortonormale il ket si scrive come una colonna, dalla quale si ricava il bra trasponendola e coniugandone i coefficienti. Il prodotto $\braket{\phi}{\psi}$ è uno scalare. Invertendo l’ordine dei fattori si ottiene l’operatore $\ket{\psi}\bra{\phi}$, la cui immagine, per due vettori diversi da zero, è la retta generata dal ket. Per un vettore di stato normalizzato vale $\braket{\psi}{\psi} = 1$.
 
 ```figura nome=braket momento=4
-Nel bra il coefficiente 4i/5 del ket diventa −4i/5. I due contributi al prodotto scalare sono 9/25 e 16/25, la cui somma è uno.
+Al coefficiente 4i/5 del ket corrisponde nel bra il suo complesso coniugato −4i/5. Il loro prodotto vale 16/25 e, sommato al contributo 9/25 della prima componente, dà uno.
 ```
 
 ## Base {#base}
 rinvii: 2/01-vettori#ket | 2/01-vettori#base | algebra/02-spazi-basi#cambio
 vedi: ket | misura | hadamard
 
-Una base di uno spazio vettoriale è una famiglia di vettori che permette di esprimere ogni vettore dello spazio in modo unico come loro combinazione lineare. Se i vettori della base sono a due a due ortogonali e hanno norma uno, la base è ortonormale e definisce una misura proiettiva. Per un qubit, la base di calcolo è formata da $\ket{0}$ e $\ket{1}$, quella di Hadamard da $\ket{+}$ e $\ket{-}$. Ciascun vettore di una delle due basi dà esiti equiprobabili se misurato nell’altra.
+Una famiglia di vettori costituisce una base se ogni vettore dello spazio si può esprimere in modo unico come combinazione lineare finita degli elementi della famiglia. Quando questi hanno norma uno e sono a due a due ortogonali, la base è ortonormale e definisce una misura proiettiva. Per un qubit, la base di calcolo è formata da $\ket{0}$ e $\ket{1}$, quella di Hadamard da $\ket{+}$ e $\ket{-}$. Per ogni stato di una base, la misura nell’altra dà esiti equiprobabili.
 
 ```figura nome=basi momento=2
-Nella base di Hadamard i quadrati dei moduli delle due proiezioni dello stesso vettore di stato danno probabilità del 98% e del 2%.
+Cambiando base restano invariati lo stato e la lunghezza del vettore che lo rappresenta. Nella base di Hadamard i quadrati dei moduli delle componenti danno per i due esiti probabilità del 98% e del 2%.
 ```
 
 ## Regola di Born {#born}
 rinvii: 2/01-vettori#born | 1/01-cammini#storia | algebra/03-proiezioni#misura
 vedi: ampiezza | misura
 
-Nel 1926, in una nota aggiunta alle bozze del suo lavoro sulla diffusione di particelle, Max Born precisò che la probabilità è proporzionale al quadrato del modulo dell’ampiezza. Se i vettori $\ket{e_k}$ formano una base ortonormale e lo stato è normalizzato, la probabilità dell’esito $k$ è $|\braket{e_k}{\psi}|^2$. La somma delle probabilità vale uno perché la somma dei quadrati dei moduli delle componenti coincide con il quadrato della norma dello stato. Quando a un esito corrispondono più vettori della base, si sommano le probabilità relative a quei vettori.
+Nel 1926, in una nota aggiunta alle bozze del suo lavoro sulla diffusione di particelle, Max Born precisò che la probabilità è proporzionale al quadrato del modulo dell’ampiezza. Per uno stato normalizzato e una misura nella base ortonormale formata dai vettori $\ket{e_k}$, la probabilità dell’esito $k$ è $|\braket{e_k}{\psi}|^2$. Sommando su tutti i vettori della base si ottiene il quadrato della norma dello stato, pari a uno. Se più vettori della base corrispondono allo stesso esito, la probabilità di quell’esito è la somma dei rispettivi contributi.
 
 ```figura nome=quadrati momento=2
-Le due proiezioni hanno uguale lunghezza. Ciascuno dei quadrati costruiti su di esse ha area 0,5, pari alla probabilità del rispettivo esito.
+Le proiezioni del vettore di stato sui due assi hanno uguale lunghezza. I quadrati costruiti su di esse hanno quindi la stessa area, pari a 0,5, che rappresenta la probabilità di ciascun esito.
 ```
 
 ## Prodotto scalare e distinguibilità {#prodotto-scalare}
 rinvii: 2/01-vettori#ket | 2/01-vettori#distinguibilita | algebra/03-proiezioni#prodotto
 vedi: ket | clonazione | bb84
 
-Per due stati puri normalizzati, il modulo al quadrato del prodotto scalare $\braket{\phi}{\psi}$ è la probabilità di ottenere il primo stato proiettando su di esso il secondo. Se il prodotto scalare è nullo, i due vettori sono ortogonali e una misura in una base che li contenga entrambi permette di distinguerli con certezza. Se il modulo vale uno, i vettori rappresentano lo stesso stato fisico. Per valori intermedi, qualunque misura che debba identificare lo stato a partire da una sola copia comporta una probabilità di errore.
+Siano φ e ψ due vettori di stato normalizzati. Se si prepara il sistema nello stato ψ e si misura il proiettore su φ, la probabilità di ottenere uno è il quadrato del modulo del prodotto scalare $\braket{\phi}{\psi}$. Se il prodotto scalare è nullo, i due vettori sono ortogonali e una misura in una base che li contenga entrambi permette di distinguerli con certezza. Se il modulo vale uno, i vettori rappresentano lo stesso stato fisico. Per valori intermedi, se entrambe le preparazioni sono possibili, ogni misura che debba identificarne una a partire da una sola copia comporta una probabilità di errore.
 
 ```figura nome=distinguere momento=2
-Con due preparazioni equiprobabili e un angolo di 45° fra i vettori, la misura ottimale identifica correttamente lo stato in circa l’85% delle prove.
+I vettori dei due stati formano un angolo di 45°. Se i due stati sono preparati con uguale probabilità, la misura ottimale permette di identificarli correttamente in circa l’85% delle prove.
 ```
 
 ## Operatore unitario {#unitario}
 rinvii: 2/02-porte#unitarieta | 2/02-porte#linearita | 2/02-porte#comporre | algebra/08-esponenziale#unitarie
 vedi: hadamard | circuito | reversibile
 
-In uno spazio di dimensione finita un operatore lineare $U$ è unitario se $U^\dagger U = I$, dove $U^\dagger$ indica l’operatore aggiunto, rappresentato in una base ortonormale dalla matrice trasposta e coniugata. L’aggiunto coincide allora con l’inverso. Poiché l’operatore conserva i prodotti scalari, le immagini dei vettori di una base ortonormale costituiscono a loro volta una base ortonormale e formano le colonne della sua matrice. Le porte ideali di un circuito quantistico agiscono sul registro mediante operatori unitari.
+In dimensione finita un operatore lineare $U$ è unitario se $U^\dagger U = I$, dove $U^\dagger$ indica l’operatore aggiunto. In una base ortonormale la matrice dell’aggiunto si ottiene trasponendo la matrice dell’operatore e coniugandone gli elementi. Per un operatore unitario l’aggiunto coincide con l’inverso. Poiché l’operatore conserva i prodotti scalari, le immagini dei vettori di una base ortonormale costituiscono a loro volta una base ortonormale e formano le colonne della sua matrice. Le porte ideali di un circuito quantistico agiscono sul registro mediante operatori unitari.
 
 ```figura nome=prodotto momento=3
-Nella prima riga della matrice di Hadamard i due contributi si sommano, nella seconda si cancellano. Le ampiezze in uscita sono quindi 1 e 0.
+Applicando la matrice di Hadamard al vettore raffigurato, i due contributi della prima riga si sommano e quelli della seconda si cancellano. Le ampiezze risultanti sono rispettivamente 1 e 0.
 ```
 
 ## Porta di Hadamard {#hadamard}
 rinvii: 2/02-porte#linearita | 1/02-qubit#equatore | 4/02-bernstein#circuito
 vedi: base | unitario | qft
 
-La porta di Hadamard, indicata con H, trasforma $\ket{0}$ in $\ket{+}$ e $\ket{1}$ in $\ket{-}$. Poiché è la propria inversa, consente di passare dalla base di calcolo a quella di Hadamard e viceversa. Applicata a ogni qubit di un registro preparato in $\ket{0 \ldots 0}$, produce una sovrapposizione di tutte le stringhe della base di calcolo con ampiezze uguali. Una seconda applicazione, dopo che si sono modificate le fasi relative, fa interferire i contributi e può così cambiare la distribuzione degli esiti.
+La porta di Hadamard, indicata con H, trasforma $\ket{0}$ in $\ket{+}$ e $\ket{1}$ in $\ket{-}$. Poiché H coincide con la propria inversa, la stessa porta permette di passare dalla base di calcolo a quella di Hadamard e di compiere il passaggio inverso. Applicando H a ciascun qubit di un registro preparato in $\ket{0 \ldots 0}$ si ottiene una sovrapposizione di tutte le stringhe della base di calcolo con ampiezze uguali. Se fra due applicazioni di H si modificano le fasi relative, l’interferenza può cambiare la distribuzione degli esiti di misura.
 
 ```circuito
 // La sequenza HZH equivale alla porta X.
@@ -868,14 +868,14 @@ z q;
 // Dopo H i contributi all’esito zero si cancellano.
 h q;
 ---
-La prima H prepara due ampiezze uguali e Z cambia il segno della seconda. Dopo l’ultima H si legge 1 con certezza, in accordo con l’identità HZH = X.
+La prima H prepara due ampiezze uguali e Z cambia il segno della seconda. Con l’ultima H i contributi all’esito 0 si cancellano e si legge 1 con certezza, in accordo con l’identità HZH = X.
 ```
 
 ## Matrici di Pauli {#pauli}
 rinvii: 2/03-osservabili#hermitiani | 7/05-codici#errori
 vedi: osservabile | stabilizzatore | sindrome
 
-Le matrici di Pauli X, Y e Z sono hermitiane e unitarie. Insieme all’identità formano una base dello spazio degli operatori su un qubit. Nella base di calcolo X scambia $\ket{0}$ e $\ket{1}$, mentre Z cambia il segno di $\ket{1}$. La matrice Y si ottiene moltiplicando il prodotto XZ per l’unità immaginaria. Come osservabili, le tre matrici hanno autovalori $\pm 1$. Come porte, inducono sulla sfera di Bloch rotazioni di mezzo giro attorno ai rispettivi assi. Due matrici di Pauli distinte anticommutano.
+Le matrici di Pauli X, Y e Z sono hermitiane e unitarie e, insieme all’identità, formano una base dello spazio degli operatori su un qubit. Nella base di calcolo X scambia $\ket{0}$ e $\ket{1}$, mentre Z cambia il segno di $\ket{1}$. Moltiplicando il prodotto XZ per l’unità immaginaria si ottiene Y. Due matrici di Pauli distinte anticommutano. Considerate come osservabili, le tre matrici hanno autovalori $\pm 1$. Ciascuna agisce come una porta che sulla sfera di Bloch induce una rotazione di mezzo giro attorno all’asse corrispondente.
 
 ```circuito
 // Confronta l’azione delle tre porte di Pauli sullo stesso stato iniziale.
@@ -891,34 +891,34 @@ y q[1];
 // La porta Z produce lo stato |−⟩.
 z q[0];
 ---
-Dei tre qubit preparati nello stesso stato, quello a cui si applica X rimane invariato. Y e Z producono lo stesso stato fisico a meno di una fase globale.
+I tre qubit sono preparati nello stesso stato, che la porta X lascia invariato. Applicando Y al secondo e Z al terzo si ottengono due vettori che differiscono per una fase globale e rappresentano quindi lo stesso stato fisico.
 ```
 
 ## Autovettore e autovalore {#autovettore}
 rinvii: 2/03-osservabili#autovalori | 5/01-fourier#frequenza | algebra/07-autovalori#hermitiane
 vedi: osservabile | stima-fase
 
-Un vettore non nullo è un autovettore di un operatore se l’azione dell’operatore equivale a moltiplicare il vettore per uno scalare, detto autovalore. Nella relazione $A\ket{a} = a\ket{a}$ la lettera a indica sia l’autovalore sia, entro il ket, l’etichetta dell’autovettore corrispondente. Se l’operatore rappresenta un’osservabile, la misura su un suo autovettore normalizzato restituisce con certezza l’autovalore associato. Per un operatore unitario la conservazione della norma impone che ogni autovalore abbia modulo uno.
+Un vettore diverso da zero è un autovettore di un operatore lineare se l’operatore lo trasforma in un suo multiplo. Il fattore di proporzionalità si chiama autovalore. Nella scrittura $A\ket{a} = a\ket{a}$ la lettera a indica l’autovalore e, all’interno del ket, identifica il corrispondente autovettore. Se l’operatore rappresenta un’osservabile e si prepara il sistema in un suo autostato, la misura restituisce con certezza l’autovalore associato. Per un operatore unitario, poiché la norma di ogni vettore si conserva, tutti gli autovalori hanno modulo uno.
 
 ```figura nome=autovettori momento=3
-La porta X scambia le due coordinate del vettore. Sulla bisettrice a 45° le coordinate sono uguali e il vettore è un autovettore di X con autovalore +1.
+La porta X scambia le coordinate del vettore. Sulla bisettrice a 45° le due coordinate coincidono, perciò X lascia invariato il vettore e l’autovalore corrispondente è +1.
 ```
 
 ## Osservabile {#osservabile}
 rinvii: 2/03-osservabili#hermitiani | 2/03-osservabili#successione
 vedi: autovettore | valore-atteso | indeterminazione
 
-Un’osservabile è una grandezza fisica misurabile che, in dimensione finita, si rappresenta mediante un operatore hermitiano. I possibili esiti della misura sono gli autovalori dell’operatore, tutti reali. A ciascun esito corrisponde un autospazio, che può avere dimensione maggiore di uno. Una misura proiettiva ideale lascia il sistema nell’autospazio associato all’esito ottenuto. Per un qubit, la lettura nella base di calcolo equivale a misurare Z, associando l’autovalore $+1$ al bit 0 e $-1$ al bit 1.
+Un’osservabile è una grandezza fisica misurabile. In dimensione finita la si rappresenta con un operatore hermitiano, i cui autovalori reali sono i possibili esiti della misura. A ogni autovalore corrisponde un autospazio, che può avere dimensione maggiore di uno. Dopo una misura proiettiva ideale, il vettore di stato appartiene all’autospazio associato all’esito osservato. Per un qubit, la lettura nella base di calcolo equivale a misurare Z e a registrare il bit 0 per l’autovalore $+1$ e il bit 1 per $-1$.
 
 ```figura nome=magneti momento=3
-Il primo magnete seleziona una componente definita dello spin lungo z. Il magnete orientato lungo x divide il fascio selezionato in due parti di uguale intensità.
+Il primo magnete permette di selezionare un fascio con componente dello spin definita lungo z. Quando il fascio attraversa il secondo magnete, orientato lungo x, si divide in due parti di uguale intensità.
 ```
 
 ## Osservabili compatibili e indeterminazione {#indeterminazione}
 rinvii: 2/03-osservabili#compatibili | 2/04-misura#indeterminazione | fisica/07-indeterminazione#significati | meccanica/05-indeterminazione#robertson
 vedi: osservabile | stabilizzatore
 
-In dimensione finita due osservabili sono compatibili se ammettono una base comune di autovettori o, equivalentemente, se i loro operatori commutano. Le deviazioni standard dei risultati di due misure effettuate su copie dello stesso stato soddisfano la relazione $\Delta A\,\Delta B \geq |\langle AB - BA \rangle|/2$. Il limite inferiore dipende dallo stato e può annullarsi anche per osservabili incompatibili. Per esempio, le matrici X e Z di un qubit anticommutano, mentre su due qubit i prodotti $X \otimes X$ e $Z \otimes Z$ commutano perché lo scambio dei fattori introduce due cambi di segno.
+In dimensione finita due osservabili sono compatibili se ammettono una base comune di autovettori, condizione equivalente alla commutazione dei rispettivi operatori. Misurando le due osservabili su copie dello stesso stato si ottengono due distribuzioni di esiti le cui deviazioni standard soddisfano la relazione $\Delta A\,\Delta B \geq |\langle AB - BA \rangle|/2$. Il secondo membro dipende dallo stato e può annullarsi anche per osservabili incompatibili. Su un qubit le matrici X e Z anticommutano. Su due qubit, invece, i prodotti $X \otimes X$ e $Z \otimes Z$ commutano perché invertendone l’ordine si introduce un cambiamento di segno su ciascun qubit e i due segni si compensano.
 
 ```circuito
 // Confronta le sequenze X seguita da Z e Z seguita da X.
@@ -936,64 +936,64 @@ z a;
 // X porta b nello stesso stato fisico di a.
 x b;
 ---
-Invertendo l’ordine di X e Z si ottengono vettori di segno opposto. La differenza è una fase globale, perciò la lettura dà 1 su entrambi i qubit.
+Applicando X e Z nei due ordini possibili si ottengono vettori di segno opposto. Poiché i due vettori differiscono soltanto per una fase globale, si legge 1 in entrambi i casi.
 ```
 
 ## Valore atteso {#valore-atteso}
 rinvii: 2/04-misura#atteso | 2/04-misura#precisione
 vedi: osservabile | amplificazione
 
-Il valore atteso di un’osservabile è la media dei suoi autovalori ponderata con le rispettive probabilità. Per uno stato puro normalizzato vale $\langle A \rangle = \bra{\psi}A\ket{\psi}$. Il valore atteso può essere diverso da tutti gli esiti di una singola misura. Per stimarlo si calcola la media dei risultati su copie preparate indipendentemente nello stesso stato. La deviazione standard di questa media è inversamente proporzionale alla radice quadrata del numero di prove, per cui ridurla di un fattore dieci richiede cento volte più misure.
+Il valore atteso di un’osservabile è la media dei suoi autovalori ponderata con le rispettive probabilità. Per uno stato puro normalizzato si calcola mediante la relazione $\langle A \rangle = \bra{\psi}A\ket{\psi}$. Anche quando il valore atteso non coincide con alcun esito possibile, si può stimarlo mediante la media dei risultati ottenuti su copie preparate indipendentemente nello stesso stato. Poiché la deviazione standard di questa media è inversamente proporzionale alla radice quadrata del numero di prove, per ridurla di un fattore dieci occorre moltiplicare per cento il numero delle misure.
 
 ```figura nome=medie momento=3
-Dopo 100 misure la media osservata è −0,52. La deviazione standard della media, pari a 0,096, si riduce a un decimo passando a 10.000 misure.
+Dopo 100 misure la media osservata vale −0,52. Portando il numero delle misure a 10.000, la deviazione standard della media scende da 0,096 a 0,0096.
 ```
 
 ## Prodotto tensoriale {#tensore}
 rinvii: 2/05-tensore#prodotto | 2/05-tensore#criterio | algebra/09-tensori#costruzione
 vedi: entanglement | circuito
 
-Lo spazio degli stati di un sistema composto è il prodotto tensoriale degli spazi dei sottosistemi. Se due qubit vengono preparati indipendentemente in stati puri di ampiezze $(a_0, a_1)$ e $(b_0, b_1)$, le ampiezze dello stato congiunto nella base di calcolo sono i quattro prodotti $a_i b_j$. Combinando in questo modo i vettori di base dei singoli qubit si ottiene una base dello spazio di un registro di $n$ qubit, che ha dimensione $2^n$. Le combinazioni lineari dei vettori di questa base comprendono anche stati che non si possono fattorizzare.
+Lo spazio degli stati di un sistema composto è il prodotto tensoriale degli spazi dei sottosistemi. Se due qubit sono preparati indipendentemente in stati puri di ampiezze $(a_0, a_1)$ e $(b_0, b_1)$, le quattro ampiezze dello stato congiunto nella base di calcolo sono i prodotti $a_i b_j$. Per un registro di $n$ qubit, i prodotti tensoriali dei vettori delle singole basi formano una base dello spazio degli stati, di dimensione $2^n$. Combinando linearmente questi vettori si ottengono anche stati che non si possono esprimere come prodotto di stati dei singoli qubit.
 
 ```figura nome=tensore momento=2
-Le due ampiezze del secondo qubit sono uguali, perciò le due colonne coincidono. In ciascuna si leggono, con due cifre decimali, 0,42 e 0,57.
+Le colonne della tabella coincidono perché le due ampiezze del secondo qubit sono uguali. In entrambe le colonne si leggono i valori 0,42 e 0,57, arrotondati ai centesimi.
 ```
 
 ## Entanglement {#entanglement}
 rinvii: 2/05-tensore#criterio | 2/05-tensore#correlazione | 3/01-leggere#coppia
 vedi: tensore | stati-di-bell | disuguaglianza
 
-Nel 1935 Erwin Schrödinger introdusse il termine tedesco *Verschränkung*, che tradusse in inglese con *entanglement*. Uno stato puro di due sistemi presenta questa proprietà se il suo vettore di stato non si può scrivere come prodotto tensoriale di due vettori, uno per ciascun sistema. In tal caso ciascun sistema considerato separatamente si trova in uno stato misto. Più in generale, uno stato misto è entangled quando non ammette alcuna decomposizione in una miscela statistica di stati prodotto. Le correlazioni fra le misure sui due sistemi possono violare una disuguaglianza di Bell, pur senza consentire la trasmissione di segnali fra i due osservatori.
+Due sistemi in uno stato puro presentano entanglement se il loro vettore di stato non si può scrivere come prodotto tensoriale di due vettori, uno per ciascun sistema. In tal caso ciascun sistema, considerato separatamente, si trova in uno stato misto. Se lo stato complessivo è misto, si ha entanglement quando nessuna miscela statistica di stati prodotto lo rappresenta. Le correlazioni fra le misure sui due sistemi possono violare una disuguaglianza di Bell, pur senza consentire la trasmissione di segnali fra i due osservatori. Nel 1935 Erwin Schrödinger introdusse il termine tedesco *Verschränkung*, che tradusse in inglese con *entanglement*.
 
 ```figura nome=coppia momento=3
-La CNOT trasferisce a 11 l’ampiezza di 10 e lascia invariata quella di 00. Nello stato di Bell così ottenuto le misure dei due qubit nella base di calcolo danno sempre lo stesso esito.
+La CNOT lascia invariata l’ampiezza di 00 e trasferisce a 11 quella di 10. Nello stato di Bell che ne risulta, le misure nella base di calcolo danno con uguale probabilità 00 o 11. I due bit coincidono dunque in ogni prova.
 ```
 
 ## Disuguaglianza di Bell {#disuguaglianza}
 rinvii: 2/05-tensore#bell | 2/05-tensore#classico
 vedi: entanglement | stati-di-bell
 
-Una disuguaglianza di Bell pone un vincolo alle correlazioni fra le misure di due osservatori in un modello locale in cui le variabili condivise sono statisticamente indipendenti dalla scelta delle misure. Nella versione di Clauser, Horne, Shimony e Holt ciascun osservatore sceglie fra due misure con esiti +1 e −1. Sommando tre delle quattro correlazioni e sottraendo la quarta si ottiene una quantità il cui valore assoluto non può superare 2. Per una coppia di Bell, con una scelta opportuna degli assi di misura, la teoria quantistica prevede $2\sqrt{2}$.
+Una disuguaglianza di Bell limita le correlazioni fra gli esiti delle misure di due osservatori, nell’ipotesi che il modello sia locale e che le variabili condivise siano statisticamente indipendenti dalle scelte di misura. Nella versione di Clauser, Horne, Shimony e Holt ciascun osservatore sceglie fra due misure con esiti +1 e −1. Alle quattro coppie di misure corrispondono quattro correlazioni. Sommando tre correlazioni e sottraendo la quarta si ottiene un valore compreso fra −2 e 2. Per una coppia di Bell, scegliendo opportunamente gli assi di misura, la teoria quantistica prevede $2\sqrt{2}$.
 
 ```figura nome=disuguaglianza momento=2
-Tenuto conto del segno meno davanti alla quarta correlazione, ciascun termine contribuisce per circa 0,707. La somma raggiunge 2,83 e supera il limite locale di 2.
+La quarta correlazione è negativa e compare nella somma con segno meno. I quattro contributi valgono quindi circa 0,707 ciascuno e la somma, pari a circa 2,83, supera il limite locale di 2.
 ```
 
 ## Stato misto ed entropia di von Neumann {#misto}
 rinvii: 7/02-superdensa#entropia | 1/04-ambiente#traccia | 2/05-tensore#criterio | algebra/10-densita#incerte | algebra/10-densita#entropia
 vedi: bloch | entropia | entanglement
 
-Uno stato è misto quando il suo operatore densità ha più di un autovalore non nullo. Ciò accade, per esempio, se si prepara uno fra più stati puri distinti con probabilità assegnate, oppure se si considera una sola parte di una coppia di Bell. L’entropia di von Neumann si calcola applicando agli autovalori dell’operatore densità la formula dell’entropia di Shannon. Per la coppia di Bell, che si trova in uno stato puro, l’entropia è nulla, mentre ciascun qubit preso separatamente ha entropia pari a un bit.
+Uno stato è misto se il suo operatore densità ha più di un autovalore non nullo. Se si sceglie a caso fra più preparazioni pure distinte, chi ignora quale sia stata eseguita descrive il sistema con uno stato misto. Anche il singolo qubit di una coppia di Bell si trova in uno stato misto. Per calcolare l’entropia di von Neumann si applica agli autovalori dell’operatore densità la formula dell’entropia di Shannon. La coppia di Bell nel suo insieme è in uno stato puro e ha entropia nulla, mentre ciascun qubit preso separatamente ha entropia pari a un bit.
 
 ```figura nome=misto momento=2
-A un vettore di Bloch di lunghezza 0,6 corrispondono gli autovalori 0,8 e 0,2. L’entropia del qubit è quindi di circa 0,72 bit.
+Se il vettore di Bloch ha lunghezza 0,6, gli autovalori dell’operatore densità sono 0,8 e 0,2. Con questi due valori si ottiene per il qubit un’entropia di circa 0,72 bit.
 ```
 
 ## Circuito quantistico {#circuito}
 rinvii: 3/01-leggere#lettura | 3/01-leggere#coppia
 vedi: unitario | universale | circuito-booleano
 
-Un circuito quantistico descrive una sequenza di operazioni su un registro di qubit. Nel diagramma ogni linea orizzontale rappresenta un qubit e le porte si leggono da sinistra a destra. Nel prodotto delle matrici corrispondenti, la matrice della prima porta occupa il posto più a destra perché agisce per prima sul vettore di stato. Il circuito può includere misure, i cui esiti si registrano in bit classici e possono determinare la scelta delle operazioni successive.
+Un circuito quantistico specifica quali operazioni eseguire su un registro di qubit e in quale ordine. Nel diagramma ogni linea orizzontale rappresenta un qubit e le porte si leggono da sinistra a destra. Nel prodotto delle matrici che rappresentano le porte unitarie, la matrice della prima porta compare all’estrema destra perché agisce per prima sul vettore di stato. Il circuito può comprendere anche misure, i cui esiti, registrati in bit classici, possono determinare la scelta delle operazioni successive.
 
 ```circuito
 // Misura nella base di calcolo una coppia di Bell.
@@ -1009,14 +1009,14 @@ cx q[1], q[0];
 // Le due cifre di c coincidono in ogni prova.
 c = measure q;
 ---
-La porta H e la CNOT preparano una coppia di Bell. Misurando i due qubit si registrano nel registro classico le stringhe 00 e 11 con uguale probabilità.
+La porta H seguita dalla CNOT prepara una coppia di Bell. Misurando i due qubit si ottiene nel registro classico, con uguale probabilità, la stringa 00 oppure la stringa 11.
 ```
 
 ## Porta CNOT {#cnot}
 rinvii: 3/01-leggere#coppia | 3/01-leggere#versi | 1/04-ambiente#registro
 vedi: toffoli | entanglement | ritorno
 
-Nella base di calcolo la porta CNOT lascia invariato il bit di controllo e somma al bersaglio, modulo due, il valore del controllo. Per linearità la stessa regola si applica a ciascun termine di una sovrapposizione. Se il controllo ha due ampiezze non nulle e il bersaglio parte da zero, si ottiene uno stato entangled. Se invece il bersaglio è un autovettore di X, i due qubit restano separabili. Applicare H a entrambi i qubit prima e dopo la CNOT equivale a scambiarne i ruoli.
+Nella base di calcolo la porta CNOT lascia invariato il bit di controllo e ne somma il valore modulo due a quello del bersaglio. Per linearità, su una sovrapposizione si applica questa regola a ciascun termine. Se il controllo ha due ampiezze diverse da zero e il bersaglio parte da zero, la CNOT produce uno stato entangled. Se il bersaglio è preparato in un autostato di X, i due qubit rimangono separabili. Applicando H a entrambi i qubit prima e dopo la CNOT si ottiene l’azione di una CNOT con i ruoli di controllo e bersaglio scambiati.
 
 ```circuito
 // Le quattro porte H invertono i ruoli dei qubit nella CNOT.
@@ -1036,14 +1036,14 @@ h a;
 // Con l’ultima H il circuito equivale a una CNOT da b verso a.
 h b;
 ---
-Con l’ingresso 00 si legge ancora 00. Inserendo all’inizio una X su b si prepara 01 e si ottiene 11, come in una CNOT con controllo b e bersaglio a.
+L’ingresso 00 rimane invariato con entrambe le scelte del controllo. Per distinguere i due casi si inserisca una X su b subito dopo le dichiarazioni. L’ingresso 01 diventa 11, come per una CNOT con controllo b e bersaglio a.
 ```
 
 ## Porta di Toffoli {#toffoli}
 rinvii: 0/03-circuiti#reversibile | 3/02-reversibile#ausiliari
 vedi: reversibile | cnot | ausiliario
 
-La porta di Toffoli ha due qubit di controllo e un bersaglio. Nella base di calcolo la sua azione si scrive $(a, b, c) \mapsto (a, b, c \oplus ab)$, dove il prodotto dei primi due bit ne rappresenta la congiunzione e il simbolo ⊕ indica la somma modulo due. Se il bersaglio parte da zero vi si ottiene la funzione AND dei controlli. Con il bersaglio a uno si ottiene invece la funzione NAND. Poiché i controlli si conservano, una seconda applicazione della stessa porta ripristina i tre valori iniziali.
+La porta di Toffoli inverte il bit bersaglio quando entrambi i bit di controllo valgono uno. Nella base di calcolo la sua azione si scrive $(a, b, c) \mapsto (a, b, c \oplus ab)$, dove il prodotto dei primi due bit ne rappresenta la congiunzione e il simbolo ⊕ indica la somma modulo due. A seconda che il bersaglio parta da zero o da uno, vi si ottiene rispettivamente la funzione AND o la funzione NAND dei controlli. Poiché i controlli restano invariati, una seconda applicazione della stessa porta ripristina i tre valori iniziali.
 
 ```circuito
 // Calcola la congiunzione dei due bit di controllo.
@@ -1061,14 +1061,14 @@ x b;
 // Con entrambi i controlli a uno, la Toffoli inverte r.
 ccx a, b, r;
 ---
-Le due porte X preparano i controlli a 1. La porta di Toffoli porta il bersaglio da 0 a 1, per cui la lettura restituisce 111.
+Le due porte X preparano entrambi i controlli a 1. La Toffoli inverte quindi il bersaglio da 0 a 1 e la lettura restituisce 111.
 ```
 
 ## Porte di fase S, T e P {#porta-di-fase}
 rinvii: 1/02-qubit#equatore | 3/01-leggere#universalita | 5/01-fourier#quantistica
 vedi: fase | universale | qft
 
-Una porta di fase moltiplica l’ampiezza di $\ket{1}$ per un numero complesso di modulo uno e lascia invariata quella di $\ket{0}$. L’argomento del fattore vale $\pi$ per Z, $\pi/2$ per S e $\pi/4$ per T, mentre per P si specifica l’angolo desiderato. Sulla sfera di Bloch la porta induce una rotazione dello stesso angolo attorno all’asse verticale. Poiché nella composizione gli angoli si sommano, si possono ottenere le porte S e Z mediante applicazioni successive di T.
+Una porta di fase moltiplica l’ampiezza di $\ket{1}$ per un numero complesso di modulo uno e lascia invariata l’ampiezza di $\ket{0}$. L’argomento del fattore è $\pi$ per Z, $\pi/2$ per S e $\pi/4$ per T. Per la porta P si specifica l’angolo desiderato, che determina l’ampiezza della rotazione attorno all’asse verticale della sfera di Bloch. Poiché nella composizione gli angoli si sommano, due applicazioni di T equivalgono a S e quattro a Z.
 
 ```circuito
 // Confronta gli sfasamenti prodotti da due S e da due T.
@@ -1086,14 +1086,14 @@ t q[0];
 // La seconda T porta lo sfasamento a 90°.
 t q[0];
 ---
-Sul primo qubit le due S introducono uno sfasamento di 180°, come Z. Sul secondo le due T introducono uno sfasamento di 90°, come S.
+Le due S sul primo qubit producono lo stesso sfasamento di una Z, pari a 180°. Sul secondo qubit la coppia di T equivale a una S e introduce uno sfasamento di 90°.
 ```
 
 ## Insieme universale di porte {#universale}
 rinvii: 3/01-leggere#universalita | 0/03-circuiti#porte
 vedi: porta-di-fase | cnot | gottesman-knill
 
-Un insieme di porte è universale se permette di approssimare con precisione arbitraria ogni trasformazione unitaria su un registro di qubit, a meno di una fase globale. Con tutte le porte a un qubit e la CNOT si ottiene una decomposizione esatta. Per l’insieme finito formato da H, T e CNOT, il teorema di Solovay–Kitaev garantisce, a dimensione fissata, che il numero di porte necessario per l’approssimazione cresce al più come una potenza del logaritmo dell’inverso dell’errore ammesso.
+Un insieme di porte è universale se, componendo porte dell’insieme, si può approssimare con precisione arbitraria ogni trasformazione unitaria su un registro di qubit, a meno di una fase globale. Disponendo della CNOT e di tutte le porte a un qubit si può ottenere una decomposizione esatta. Con l’insieme finito formato da H, T e CNOT, il teorema di Solovay–Kitaev permette di stimare il costo dell’approssimazione. A dimensione fissata, il numero di porte necessarie cresce al più come una potenza del logaritmo dell’inverso dell’errore ammesso.
 
 ```circuito
 // Combina H, T e CNOT in un circuito a due qubit.
@@ -1113,14 +1113,14 @@ cx q[1], q[0];
 // Dopo H i termini 00 e 10 hanno la stessa probabilità.
 h q[1];
 ---
-La seconda CNOT riporta il secondo qubit a zero. Sul primo i due sfasamenti di 45° si sommano e, dopo H, gli esiti 00 e 10 sono equiprobabili.
+La seconda CNOT ripristina lo zero sul secondo qubit, mentre sul primo si sommano due sfasamenti di 45°. Applicando infine H al primo qubit, si ottengono 00 e 10 con uguale probabilità.
 ```
 
 ## Dimensione e profondità {#profondita}
 rinvii: 3/01-leggere#universalita
 vedi: circuito | coerenza
 
-La dimensione di un circuito è il numero complessivo delle porte che lo compongono. La profondità è il numero minimo di passi necessari per eseguirle rispettando le dipendenze fra le operazioni, se si assegna a ogni porta la durata di un passo. Le porte che agiscono su insiemi disgiunti di qubit possono essere eseguite nello stesso passo. Per risalire dalla profondità al tempo di esecuzione su un dispositivo occorre tener conto anche della durata delle singole porte e delle connessioni disponibili fra i qubit.
+La dimensione di un circuito è il numero complessivo delle sue porte. Per definirne la profondità si assegna a ciascuna porta la durata di un passo e si ammette l’esecuzione simultanea di porte che agiscono su insiemi disgiunti di qubit. La profondità è il minimo numero di passi in cui si può eseguire il circuito rispettando le dipendenze fra le operazioni. Per stimare il tempo di esecuzione su un dispositivo occorre conoscere anche la durata delle singole porte e le connessioni disponibili fra i qubit.
 
 ```circuito
 // Prepara una sovrapposizione di 0000 e 1111 in tre passi.
@@ -1136,34 +1136,34 @@ cx q[2], q[3];
 // Nello stesso passo il qubit 1 controlla l’inversione del qubit 0.
 cx q[1], q[0];
 ---
-La porta H e la prima CNOT richiedono due passi. Le ultime due CNOT agiscono su coppie disgiunte e occupano insieme il terzo passo, per un totale di quattro porte.
+La porta H e la prima CNOT hanno un qubit in comune e richiedono due passi successivi. Le ultime due CNOT agiscono su coppie disgiunte e occupano insieme il terzo passo. Il circuito ha quindi dimensione quattro e profondità tre.
 ```
 
 ## Ritorno di fase {#ritorno}
 rinvii: 3/01-leggere#versi | 3/03-deutsch#deutsch | 6/01-quattro#operazioni
 vedi: fase | oracolo | deutsch-jozsa
 
-Se il bersaglio di una porta controllata è un autovettore dell’operazione applicata, il suo stato rimane invariato e l’autovalore moltiplica l’ampiezza del termine in cui il controllo vale uno. Quando il controllo è in sovrapposizione, questo fattore può modificarne la fase relativa. Per esempio, lo stato $\ket{-}$ è un autovettore di X con autovalore $-1$. Con il bersaglio in questo stato, l’oracolo di una funzione booleana cambia il segno delle ampiezze degli ingressi per i quali la funzione vale uno.
+Se il bersaglio di una porta controllata è un autovettore dell’operazione applicata, il suo stato rimane invariato e l’autovalore moltiplica l’ampiezza del termine in cui il controllo vale uno. Se il controllo è in sovrapposizione, l’argomento dell’autovalore si aggiunge quindi alla fase relativa delle sue due ampiezze. Per esempio, lo stato $\ket{-}$ è un autovettore di X con autovalore $-1$. Con il bersaglio in questo stato, l’oracolo di una funzione booleana cambia il segno delle ampiezze associate agli ingressi per cui la funzione vale uno.
 
 ```figura nome=deutsch momento=2
-Se la funzione vale sempre 1, entrambe le ampiezze cambiano segno. Dopo H l’ampiezza dell’esito 0 vale −1 e la probabilità di riconoscere la funzione costante è uno.
+Poiché la funzione vale 1 per entrambi gli ingressi, le due ampiezze cambiano segno insieme. Dopo H l’ampiezza dell’esito 0 vale −1 e il suo modulo al quadrato vale uno. Si riconosce quindi con certezza la funzione costante.
 ```
 
 ## Qubit ausiliario {#ausiliario}
 rinvii: 3/02-reversibile#ausiliari | 3/02-reversibile#pulire
 vedi: reversibile | decoerenza | oracolo
 
-Un qubit ausiliario fornisce spazio di lavoro per un calcolo e viene spesso preparato nello stato $\ket{0}$. Se al termine conserva informazioni che distinguono fra loro gli ingressi di una sovrapposizione, può ridurre l’interferenza fra i termini corrispondenti. Per ripristinare gli ausiliari senza perdere il risultato, il procedimento di Bennett somma il valore della funzione, bit per bit modulo due, a un registro separato inizialmente a zero. Percorre quindi la sequenza a ritroso applicando l’inversa di ogni porta.
+Un qubit ausiliario, spesso preparato nello stato $\ket{0}$, serve a conservare un risultato intermedio. Se alla fine del calcolo il suo stato permette di distinguere gli ingressi di una sovrapposizione, l’interferenza fra i termini corrispondenti può ridursi. Per ripristinare gli ausiliari, il procedimento di Bennett prevede che si sommi il valore della funzione, bit per bit modulo due, a un registro separato inizialmente a zero. Si ripercorre quindi il calcolo a ritroso applicando l’inversa di ogni porta, senza agire sul registro che conserva il risultato.
 
 ```figura nome=pulizia momento=4
-Dopo la scrittura del risultato mediante XOR, il blocco inverso riporta gli ausiliari a zero lasciando invariati l’ingresso e il registro del risultato.
+L’operazione XOR scrive il risultato in un registro separato. Il blocco inverso riporta gli ausiliari a zero e lascia invariati sia l’ingresso sia il risultato.
 ```
 
 ## Algoritmo di Deutsch–Jozsa {#deutsch-jozsa}
 rinvii: 3/03-deutsch#jozsa | 3/03-deutsch#deutsch | 3/03-deutsch#confronto
 vedi: ritorno | oracolo | bernstein-vazirani
 
-Si consideri una funzione booleana di $n$ bit che si sa essere costante oppure bilanciata. Nel secondo caso la funzione vale uno per metà degli ingressi e zero per l’altra metà. Il problema, formulato nel 1985 da David Deutsch per un solo bit, fu esteso a più bit da Deutsch e Richard Jozsa nel 1992. L’algoritmo distingue i due casi con una sola interrogazione dell’oracolo. Dopo le porte di Hadamard finali, l’ampiezza della stringa di soli zeri è la media dei segni associati ai valori della funzione. Il suo modulo vale uno per una funzione costante e zero per una bilanciata. Un algoritmo classico deterministico ed esatto richiede nel caso peggiore $2^{n-1} + 1$ valutazioni.
+Data una funzione booleana di $n$ bit che si sa essere costante oppure bilanciata, l’algoritmo di Deutsch–Jozsa distingue i due casi con una sola interrogazione dell’oracolo. Nel caso bilanciato la funzione vale uno per metà degli ingressi e zero per l’altra metà. Dopo le porte di Hadamard finali, l’ampiezza della stringa di soli zeri è la media dei segni associati ai valori della funzione. Il suo modulo vale uno nel caso costante e zero in quello bilanciato. Per decidere con certezza, un algoritmo classico deterministico richiede nel caso peggiore $2^{n-1} + 1$ valutazioni. David Deutsch formulò il problema per un bit nel 1985 e con Richard Jozsa lo estese a più bit nel 1992.
 
 ```circuito
 // Applica l’algoritmo di Deutsch–Jozsa alla funzione XOR di due bit.
@@ -1189,7 +1189,7 @@ h a;
 // La lettura restituisce 11 e identifica la funzione come bilanciata.
 c = measure a;
 ---
-Per la funzione XOR di due bit l’oracolo cambia il segno dei termini 01 e 10. Dopo le due H finali si legge sempre 11, che identifica la funzione come bilanciata.
+Per la funzione XOR di due bit l’oracolo cambia il segno delle ampiezze di 01 e 10. Dopo le due H finali si legge sempre 11. Per riconoscere che la funzione è bilanciata basta che l’esito sia diverso da 00.
 ```
 
 ## Oracolo e interrogazioni {#oracolo}
