@@ -6,7 +6,7 @@ fonti: W. Heisenberg, Über quantentheoretische Umdeutung kinematischer und mech
 ---
 Nella teoria di Bohr, una volta note le energie di due stati stazionari, la loro differenza determina la frequenza della luce emessa nella transizione. Rimaneva da spiegare come calcolare le energie ammesse e le intensità delle righe senza introdurre regole di quantizzazione particolari per ciascun sistema atomico.
 
-Fra il 1925 e il 1926 Werner Heisenberg affrontò il problema a partire dalle frequenze delle transizioni, mentre Erwin Schrödinger cercò un’equazione per le onde di materia. Poiché con entrambi i metodi si ricavavano gli stessi livelli di energia dell’idrogeno, si pose la questione di stabilire in quale senso le due formulazioni fossero equivalenti.
+Fra il 1925 e il 1926 Werner Heisenberg prese come punto di partenza le frequenze delle transizioni, mentre Erwin Schrödinger cercò un’equazione per le onde di materia. Entrambi i metodi davano gli stessi livelli di energia per l’atomo di idrogeno. Per stabilire fin dove si estendesse l’accordo occorreva confrontare le operazioni eseguite sulle matrici di Heisenberg con quelle eseguite sulle funzioni d’onda di Schrödinger.
 
 ## Le ampiezze di transizione e il prodotto di matrici {#heisenberg}
 
@@ -14,11 +14,11 @@ Le frequenze e le intensità delle righe si misurano con uno spettroscopio, ment
 
 Nella descrizione classica di un moto periodico, lo sviluppo della posizione dell’elettrone in una serie di oscillazioni armoniche associa un’ampiezza a ciascun multiplo della frequenza fondamentale. Poiché nella teoria di Bohr la frequenza $\nu(n, m)$ di una transizione dipende dagli stati iniziale e finale, Heisenberg associò un’ampiezza $q(n, m)$ a ciascuna coppia di stati. La posizione risultava così rappresentata da una tabella a due indici.
 
-Per impiegare queste tabelle nelle equazioni del moto occorreva definire il prodotto di due grandezze. Nel prodotto di due oscillazioni espresse mediante esponenziali complessi le frequenze si sommano. Per le frequenze delle transizioni vale la regola di combinazione enunciata da Walther Ritz nel 1908,
+Per esprimere il quadrato di una coordinata nelle equazioni del moto occorreva dunque stabilire come moltiplicare due tabelle. Nel prodotto di due oscillazioni espresse mediante esponenziali complessi le frequenze si sommano. Nel caso delle transizioni atomiche la somma è regolata dalla legge di combinazione enunciata da Walther Ritz nel 1908,
 
 $$\nu(n, m) = \nu(n, k) + \nu(k, m),$$
 
-dove le frequenze si intendono con il loro segno. Per ottenere la frequenza della transizione da *n* a *m* si possono quindi combinare due termini con un indice intermedio *k* comune. Sommando su tutti i valori di questo indice, per il prodotto della posizione *q* e della quantità di moto *p* si ottiene
+dove le frequenze si intendono con il loro segno. Alla frequenza della transizione da *n* a *m* contribuiscono dunque tutte le coppie di termini in cui l’indice finale del primo coincide con l’indice iniziale del secondo. Indicando con *k* questo indice comune e sommando su tutti i suoi valori, per il prodotto della posizione *q* e della quantità di moto *p* si ottiene
 
 $$(qp)(n, m) = \sum_k q(n, k)\, p(k, m).$$
 
@@ -32,13 +32,15 @@ dove $I$ è la matrice identità e la differenza a primo membro è il **commutat
 Le colonne indicano gli elementi diagonali di qp − pq, in unità di ih/2π, quando si conservano i primi quattro, sei oppure otto livelli dell’oscillatore. L’ultima colonna, rivolta verso il basso, compensa la somma di tutte le precedenti.
 ```
 
-Quando si conservano soltanto quattro livelli dell’oscillatore, i primi tre elementi diagonali del commutatore valgono uno, nelle unità della figura, e il quarto vale meno tre. La somma degli elementi diagonali, detta *traccia*, è dunque nulla.
+Quando si conservano soltanto quattro livelli dell’oscillatore, nelle unità della figura i primi tre elementi diagonali del commutatore valgono uno, come richiede la (3). Il quarto vale meno tre e porta a zero la somma degli elementi diagonali, detta *traccia*.
 
-Per due matrici quadrate finite dello stesso ordine, la traccia di $AB$ è uguale a quella di $BA$, perché le due somme contengono gli stessi prodotti con gli indici scambiati. Il commutatore ha quindi traccia nulla, mentre la traccia del secondo membro della (3) è diversa da zero. Ne segue che in un registro finito di qubit si possono rappresentare la posizione e la quantità di moto di una particella solo in modo approssimato.
+La cancellazione si spiega con una proprietà di tutte le matrici quadrate finite dello stesso ordine. La traccia di $AB$ è uguale a quella di $BA$, perché le due somme contengono gli stessi prodotti con gli indici scambiati. Di conseguenza il commutatore ha traccia nulla, mentre il secondo membro della (3) ha traccia diversa da zero. In un registro finito di qubit la posizione e la quantità di moto di una particella si possono quindi rappresentare soltanto in modo approssimato.
 
 Per osservare come l’ordine delle operazioni influisca sul risultato di un calcolo, si considerino le matrici di Pauli X e Z, per le quali $XZ = -ZX$. Nella sequenza Z, X, Z, X lo scambio delle due operazioni centrali introduce un fattore meno uno e accosta le porte uguali. Poiché ciascuna porta applicata due volte dà l’identità, il prodotto iniziale è l’opposto dell’identità.
 
-Il segno comune a tutte le ampiezze di uno stato è inosservabile. Nel programma si prepara perciò un qubit di controllo in una sovrapposizione di 0 e 1 e si eseguono le quattro operazioni sul bersaglio soltanto nella componente in cui il controllo vale 1. Il bersaglio ritorna allo stato iniziale, mentre le due componenti del controllo acquistano segno opposto. Dopo l’ultima porta H, l’interferenza annulla l’ampiezza dell’esito 0 e si misura 1 con certezza. Se X e Z commutassero, le due componenti conserverebbero lo stesso segno e la misura darebbe sempre 0.
+Se si applicassero le quattro porte al solo qubit bersaglio, il segno comune a tutte le ampiezze sarebbe inosservabile. Nel programma la prima porta H prepara in una sovrapposizione di 0 e 1 un secondo qubit che controlla l’intera sequenza. Nella componente in cui il controllo vale 0 il bersaglio rimane inalterato, mentre in quella in cui vale 1 ritorna allo stato iniziale con il segno opposto.
+
+L’ultima porta H fa interferire le due componenti del controllo. L’ampiezza dell’esito 0 si annulla e si misura 1 con certezza. Se X e Z commutassero, le due componenti conserverebbero lo stesso segno e la misura darebbe sempre 0.
 
 ```esempio vista=interference
 // Il circuito rivela il segno relativo introdotto dal prodotto delle quattro porte controllate.
@@ -72,7 +74,7 @@ Nel lavoro del gennaio 1926 sullo spettro dell’idrogeno, Wolfgang Pauli mostr�
 
 ## L’equazione di Schrödinger e gli stati stazionari {#schroedinger}
 
-Sempre nel gennaio del 1926 Schrödinger inviò agli *Annalen der Physik* la prima delle quattro memorie sulla quantizzazione come problema agli autovalori. Riprendendo l’analogia di Hamilton fra meccanica e ottica, considerò la possibilità che la meccanica classica approssimasse una teoria ondulatoria fondata sull’ipotesi di de Broglie, così come l’ottica dei raggi approssima l’ottica ondulatoria nel limite delle piccole lunghezze d’onda.
+Sempre nel gennaio del 1926 Schrödinger inviò agli *Annalen der Physik* la prima delle quattro memorie sulla quantizzazione come problema agli autovalori. Riprese l’analogia di Hamilton fra meccanica e ottica alla luce dell’ipotesi di de Broglie. Come l’ottica dei raggi approssima l’ottica ondulatoria nel limite delle piccole lunghezze d’onda, così la meccanica classica avrebbe potuto approssimare una teoria delle onde di materia.
 
 Nella prima memoria, pubblicata in marzo, Schrödinger cercò i valori dell’energia per i quali l’equazione d’onda dell’atomo di idrogeno ammette soluzioni fisicamente accettabili. Nella quarta, inviata in giugno, introdusse l’equazione che descrive l’evoluzione temporale della funzione d’onda e che in notazione moderna si scrive
 
@@ -94,9 +96,9 @@ Per due particelle la funzione d’onda dipende dalle sei coordinate che ne spec
 
 ## La regola di Born per la diffusione di una particella {#born}
 
-Nel giugno del 1926 Max Born applicò l’equazione di Schrödinger alla diffusione di una particella da parte di un atomo. Benché a grande distanza dall’atomo la soluzione assegni un’ampiezza a un insieme continuo di direzioni, in ciascuna prova si registra la particella in un solo rivelatore.
+Nel giugno del 1926 Max Born applicò l’equazione di Schrödinger alla diffusione di una particella da parte di un atomo. A grande distanza dall’atomo la soluzione assegna un’ampiezza a un insieme continuo di direzioni. In ciascuna prova si registra invece un unico evento, localizzato in uno dei rivelatori.
 
-Born propose di collegare le ampiezze alle frequenze relative con cui, ripetendo l’esperimento nelle stesse condizioni, si ottengono i diversi esiti. In una nota aggiunta durante la correzione delle bozze precisò che la probabilità è proporzionale al quadrato del modulo dell’ampiezza, secondo la regola che nel modulo 1 si applica alla misura di un qubit.
+Born cercò il significato delle ampiezze nelle frequenze relative con cui si attivano i diversi rivelatori quando si ripete l’esperimento nelle stesse condizioni. In una nota aggiunta durante la correzione delle bozze precisò che la probabilità è proporzionale al quadrato del modulo dell’ampiezza, secondo la regola che nel modulo 1 si applica alla misura di un qubit.
 
 La funzione d’onda evolve in modo deterministico, ma dalla conoscenza dello stato iniziale si ricava soltanto la distribuzione degli esiti dell’urto. La differenza rispetto alle distribuzioni classiche della lezione O.3 emerge quando più processi indistinguibili contribuiscono allo stesso esito. Poiché in tal caso si sommano le ampiezze prima di calcolare il quadrato del modulo, nella probabilità compaiono termini di interferenza.
 
@@ -104,7 +106,7 @@ Born si dichiarò incline a rinunciare al determinismo per i singoli processi at
 
 ## La dimostrazione di Schrödinger e l’equivalenza delle due meccaniche {#equivalenza}
 
-Nel marzo del 1926 Schrödinger mostrò come ricavare le matrici di Heisenberg dalle soluzioni dell’equazione d’onda. In termini moderni, se si sceglie una base ortonormale completa di funzioni $\psi_n$ e si applica un operatore a una di esse, i coefficienti dello sviluppo del risultato nella stessa base formano una colonna della matrice dell’operatore. Applicando in successione due operatori si ritrova per i coefficienti la regola di moltiplicazione (2).
+Nel marzo del 1926 Schrödinger mostrò come ricavare le matrici di Heisenberg dalle soluzioni dell’equazione d’onda. Per esporre la costruzione in termini moderni si scelga una base ortonormale completa di funzioni $\psi_n$. Applicando un operatore alla prima funzione e sviluppando il risultato nella stessa base, si ottengono i coefficienti che formano la prima colonna della matrice dell’operatore. A ciascuna delle altre funzioni corrisponde nello stesso modo una colonna. Se si applicano due operatori in successione, i coefficienti si combinano secondo la regola di moltiplicazione (2).
 
 Carl Eckart e Pauli giunsero indipendentemente a risultati analoghi. La costruzione consentiva di confrontare le previsioni delle due meccaniche per gli stati stazionari, ma sulla portata della dimostrazione gli storici hanno espresso giudizi diversi.
 
@@ -118,9 +120,9 @@ L’accordo fra i livelli di energia calcolati per l’idrogeno costituisce quin
 
 Alla meccanica delle matrici Schrödinger rimproverava la mancanza di *Anschaulichkeit*, ossia della possibilità di rappresentare intuitivamente un processo nello spazio e nel tempo. Mentre Schrödinger sperava di ricondurre le transizioni fra stati stazionari all’evoluzione continua delle onde, Heisenberg ne considerava essenziale la discontinuità ed espresse in una lettera a Pauli forti riserve sull’interpretazione fisica della meccanica ondulatoria.
 
-Nelle memorie pubblicate nel 1969 Heisenberg riferisce di aver discusso con Einstein a Berlino, nella primavera del 1926, il criterio di osservabilità da cui era partito. A Heisenberg, che invocava come precedente l’abbandono del tempo assoluto nella relatività, Einstein avrebbe obiettato che per stabilire quali grandezze si possano osservare occorre già disporre di una teoria.
+Nelle memorie pubblicate nel 1969 Heisenberg fa risalire alla primavera del 1926 una discussione con Einstein a Berlino sul criterio di osservabilità. Secondo il suo racconto, Heisenberg aveva invocato come precedente l’abbandono del tempo assoluto nella relatività. Einstein gli avrebbe obiettato che per stabilire quali grandezze si possano osservare occorre già disporre di una teoria.
 
-Nella fotografia scattata in una camera a nebbia, per esempio, si vede una successione di goccioline. Per inferirne il percorso di un elettrone occorre sapere come una particella carica ionizzi il gas lungo la traiettoria e come la ionizzazione favorisca la condensazione del vapore.
+In una fotografia scattata in una camera a nebbia, per esempio, si distingue una successione di goccioline. Per riconoscervi la traccia di un elettrone occorre sapere come una particella carica ionizzi il gas lungo il percorso e come la ionizzazione favorisca la condensazione del vapore.
 
 Heisenberg attribuì al ricordo di quella conversazione la scelta di affrontare, all’inizio del 1927, il problema della precisione con cui la meccanica quantistica consente di determinare insieme posizione e quantità di moto.
 
@@ -146,7 +148,7 @@ Gli esperimenti di interferenza permettono di risalire alle fasi relative. Con u
 Se si richiedesse che ogni simbolo della teoria rappresentasse il risultato di una singola misura, si dovrebbe escludere la funzione d’onda. Un criterio meno restrittivo consiste nell’identificare due descrizioni quando ogni esperimento possibile dà le stesse probabilità per entrambe. È in questo senso che due vettori diversi soltanto per una fase globale rappresentano lo stesso stato.
 ```
 
-## Domanda: La portata della dimostrazione del 1926 {#due_o_una}
+## Domanda: L’equivalenza delle due meccaniche nella dimostrazione del 1926 {#due_o_una}
 
 Un manuale attribuisce a Schrödinger la dimostrazione, nel 1926, dell’identità fra meccanica delle matrici e meccanica ondulatoria. Si riformuli il passo precisando il risultato della costruzione di Schrödinger e il punto sul quale divergono le letture di Muller e Perovic.
 

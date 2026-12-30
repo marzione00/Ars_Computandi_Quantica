@@ -8,7 +8,9 @@ Per assegnare lo stato del pendolo a un dato istante bastano l’angolo del filo
 
 ## Le teorie della luce e il principio di interferenza {#controversia}
 
-Nel 1678 Christiaan Huygens presentò all’Accademia delle Scienze di Parigi una teoria della luce che pubblicò nel 1690. Secondo Huygens la perturbazione luminosa si propagava in un mezzo sottile, l’etere, in modo analogo al suono nell’aria. Nell’*Opticks* del 1704 Isaac Newton espose le ragioni che lo inducevano a preferire una teoria corpuscolare. Fra i fenomeni da spiegare vi era la nettezza dell’ombra proiettata da un corpo opaco, difficile da conciliare con la capacità delle onde di aggirare gli ostacoli. Per gran parte del Settecento il prestigio di Newton e i limiti delle previsioni quantitative della teoria ondulatoria favorirono la diffusione della concezione corpuscolare.
+Nel 1678 Christiaan Huygens presentò all’Accademia delle Scienze di Parigi una teoria della luce che pubblicò nel 1690. Secondo Huygens la perturbazione luminosa si propagava in un mezzo sottile, l’etere, come il suono nell’aria. Nel caso della luce, però, la nettezza dell’ombra proiettata da un corpo opaco mal si conciliava con la capacità delle onde di aggirare gli ostacoli.
+
+Nell’*Opticks* del 1704 Isaac Newton espose le ragioni che lo inducevano a preferire una teoria corpuscolare. Per gran parte del Settecento il prestigio di Newton e i limiti delle previsioni quantitative della teoria ondulatoria favorirono la diffusione della concezione corpuscolare.
 
 Fra il 1801 e il 1803 Thomas Young formulò il principio di **interferenza**. Nel punto in cui si sovrappongono due onde, le oscillazioni si sommano tenendo conto del segno che ciascuna ha in quell’istante. Per due onde della stessa frequenza e con la stessa polarizzazione, se $\varphi$ è la differenza di fase e ciascuna onda produce da sola un’intensità $I_0$, l’intensità risultante è
 
@@ -24,11 +26,15 @@ La dipendenza dell’intensità dallo sfasamento è espressa dal termine di inte
 
 ## La diffrazione e la macchia di Poisson {#macchia}
 
-Nel marzo del 1817 l’Accademia delle Scienze di Parigi scelse per il premio di fisica del 1819 il tema della diffrazione, ossia della deviazione della luce in prossimità dei bordi di un ostacolo. Nella memoria presentata nel 1818 Augustin Fresnel combinò il principio di Huygens con quello di interferenza di Young. A ogni punto del fronte d’onda attribuì il ruolo di sorgente di un’onda secondaria. Per calcolare l’intensità in un punto dello schermo occorreva sommare i contributi di queste onde tenendo conto delle rispettive fasi.
+Nel marzo del 1817 l’Accademia delle Scienze di Parigi scelse per il premio di fisica del 1819 il tema della diffrazione, ossia della deviazione della luce in prossimità dei bordi di un ostacolo. Nella memoria presentata nel 1818 Augustin Fresnel combinò il principio di Huygens con quello di interferenza di Young. Considerò ogni punto del fronte d’onda come sorgente di un’onda secondaria e calcolò l’intensità sullo schermo sommando i contributi delle singole onde con le rispettive fasi.
 
-Siméon-Denis Poisson, membro della commissione e sostenitore della teoria corpuscolare, esaminò il caso di un disco opaco. Se un’onda piana incide perpendicolarmente sul disco, tutti i punti del bordo oscillano in fase. Le onde secondarie che ne provengono giungono ancora in fase in ogni punto dell’asse, perché per raggiungerlo percorrono distanze uguali. Dalle formule di Fresnel, Poisson dedusse che al centro dell’ombra si sarebbe dovuta osservare una macchia luminosa con la stessa intensità che si sarebbe misurata in assenza del disco. François Arago eseguì la prova e osservò la macchia. Nel 1819 l’Accademia assegnò il premio a Fresnel.
+Siméon-Denis Poisson, membro della commissione e sostenitore della teoria corpuscolare, esaminò il caso di un’onda piana che incide perpendicolarmente su un disco opaco. Tutti i punti del bordo oscillano in fase e sono equidistanti dal centro dell’ombra sullo schermo. Anche all’arrivo in quel punto le onde secondarie provenienti dal bordo sono quindi in fase.
 
-Secondo una lettura ispirata alla filosofia di Karl Popper, l’esperimento avrebbe corroborato la teoria ondulatoria proprio perché la presenza di luce al centro dell’ombra appariva così improbabile in base alle conoscenze dell’epoca. Nella relazione letta all’Accademia nel marzo del 1819 Arago dedicò alla macchia poche righe. Si soffermò soprattutto sulla precisione delle misure e sul loro accordo con la formula di Fresnel, lasciando aperta la questione della natura della luce. Nel decennio successivo il consenso a favore della teoria ondulatoria si consolidò soprattutto grazie agli studi sulla polarizzazione, che la teoria corpuscolare riusciva a spiegare soltanto con ipotesi supplementari.
+Dalle formule di Fresnel, Poisson dedusse che al centro dell’ombra si sarebbe dovuta osservare una macchia luminosa di intensità pari a quella che si sarebbe misurata in assenza del disco. François Arago eseguì la prova e osservò la macchia. Nel 1819 l’Accademia assegnò il premio a Fresnel.
+
+Nella relazione letta all’Accademia nel marzo del 1819 Arago dedicò alla macchia poche righe. Nel motivare il giudizio della commissione insistette sulla precisione delle misure e sul loro accordo con la formula di Fresnel, lasciando aperta la questione della natura della luce. Nel decennio successivo il consenso a favore della teoria ondulatoria si consolidò soprattutto grazie agli studi sulla polarizzazione, che la teoria corpuscolare riusciva a spiegare soltanto con ipotesi supplementari.
+
+La macchia assume particolare rilievo in una lettura successiva dell’episodio, ispirata alla filosofia di Karl Popper. Secondo questa lettura, la teoria ondulatoria ricevette una conferma tanto più significativa quanto meno probabile appariva, alla luce delle conoscenze dell’epoca, la presenza di luce al centro dell’ombra.
 
 ## L’esperimento di Foucault e la critica di Duhem {#cruciale}
 
@@ -36,17 +42,17 @@ Le due spiegazioni della rifrazione davano previsioni opposte sulla velocità de
 
 Nel 1838 Arago propose di misurare la velocità della luce nei due mezzi, ritenendo che il confronto avrebbe consentito di decidere fra le due teorie. Nell’aprile del 1850 Léon Foucault, servendosi di uno specchio rotante, trovò che la velocità nell’acqua era minore di quella nell’aria.
 
-Nel 1906 Pierre Duhem si servì della misura di Foucault per esaminare la nozione di esperimento cruciale, ossia di una prova capace di decidere fra due teorie rivali. La previsione di una velocità maggiore nell’acqua dipendeva dall’ipotesi corpuscolare, dalla legge di attrazione fra la materia e i corpuscoli e dalle assunzioni sul funzionamento dello strumento. Il disaccordo con la misura indicava che almeno una delle premesse andava riveduta, senza stabilire quale.
+Nel 1906 Pierre Duhem riprese l’esperimento di Foucault per discutere in quali condizioni una misura potesse decidere fra due teorie rivali e costituire così un esperimento cruciale. La previsione di una velocità maggiore nell’acqua presupponeva, insieme con l’ipotesi corpuscolare, una particolare legge di attrazione fra la materia e i corpuscoli. Per confrontarla con la misura occorreva inoltre ammettere che lo strumento funzionasse nel modo previsto. Il disaccordo indicava che almeno una delle premesse andava riveduta, senza stabilire quale.
 
 Anche ammettendo di poter escludere la teoria di Newton, per dedurne la validità della teoria ondulatoria si sarebbe dovuto dimostrare che le due teorie esaurivano le alternative possibili. Secondo Duhem, proprio questa condizione, sulla quale il geometra può fondare una dimostrazione per assurdo, sfugge in generale al controllo del fisico.
 
-L’anno prima della pubblicazione del libro di Duhem, Albert Einstein aveva proposto che la luce scambiasse energia con la materia per quantità discrete. Nei due decenni successivi la teoria quantistica avrebbe modificato il significato stesso dei termini onda e corpuscolo. Il risultato di Foucault restava incompatibile con la previsione del modello newtoniano e lasciava aperta la questione della continuità degli scambi di energia.
+L’anno prima della pubblicazione del libro di Duhem, Albert Einstein aveva proposto che la luce scambiasse energia con la materia in quantità discrete. La misura di Foucault, incompatibile con la previsione del modello newtoniano, lasciava aperta la questione della continuità di questi scambi. Nei due decenni successivi la teoria quantistica avrebbe modificato il significato stesso dei termini onda e corpuscolo.
 
 La tesi secondo cui il controllo sperimentale riguarda un insieme di ipotesi tra loro connesse è associata anche al nome di Willard Van Orman Quine, che nel 1951 ne estese la portata all’intera conoscenza.
 
 ## Il campo elettromagnetico e la velocità della luce {#campo}
 
-Michael Faraday rappresentava le azioni elettriche e magnetiche mediante linee di forza alle quali attribuiva una realtà fisica nello spazio fra i corpi. Nelle tre memorie pubblicate fra il 1856 e il 1865 James Clerk Maxwell tradusse questa concezione in un sistema di equazioni. Mentre nella seconda memoria ricorse a un modello meccanico di vortici fra i quali rotolavano piccole sfere, nella terza formulò le equazioni indipendentemente da quel particolare meccanismo e attribuì al campo, definito in ogni punto dello spazio, un’energia propria.
+Michael Faraday rappresentava le azioni elettriche e magnetiche mediante linee di forza alle quali attribuiva una realtà fisica nello spazio fra i corpi. Nelle tre memorie pubblicate fra il 1856 e il 1865 James Clerk Maxwell tradusse questa concezione in un sistema di equazioni. Nella seconda memoria ricorse a un modello meccanico di vortici fra i quali rotolavano piccole sfere. Nella terza riuscì a formulare le equazioni indipendentemente da quel particolare meccanismo e attribuì un’energia propria al campo, definito in ogni punto dello spazio.
 
 Accoppiando le variazioni del campo elettrico a quelle del campo magnetico, le equazioni di Maxwell ammettono soluzioni in cui una perturbazione si propaga nel vuoto con velocità
 
@@ -58,15 +64,15 @@ dove $\varepsilon_0$ e $\mu_0$ sono costanti che si possono determinare mediante
 In ogni punto dell’asse le due frecce rappresentano il campo elettrico e quello magnetico. Entrambi sono perpendicolari alla direzione di propagazione dell’onda e perpendicolari fra loro.
 ```
 
-Fra il 1886 e il 1888 Heinrich Hertz produsse e rivelò in laboratorio onde elettromagnetiche. Alla concordanza fra due determinazioni indipendenti della velocità di propagazione si aggiungeva così la possibilità di studiare direttamente le onde previste dalle equazioni di Maxwell. Un altro confronto fra misure indipendenti avrà rilievo nella lezione O.4, a proposito delle costanti ricavate da Planck.
+Fra il 1886 e il 1888 Heinrich Hertz produsse e rivelò in laboratorio onde elettromagnetiche. Si poteva così studiare direttamente la propagazione delle onde di cui Maxwell aveva calcolato la velocità per via indiretta. Anche nella lezione O.4, a proposito delle costanti ricavate da Planck, si confronteranno i valori ottenuti da esperimenti indipendenti.
 
-Durante le stesse ricerche Hertz osservò che la luce ultravioletta facilitava lo scoccare di una scintilla fra due conduttori. Annotò il fenomeno senza darne una spiegazione. Come si vedrà nella lezione O.5, il successivo studio dell’effetto fotoelettrico mise in evidenza i limiti della teoria ondulatoria nella descrizione degli scambi di energia fra luce e materia.
+Durante le stesse ricerche Hertz osservò che la luce ultravioletta facilitava lo scoccare di una scintilla fra due conduttori e registrò il fenomeno senza proporne una spiegazione. Lo studio dell’effetto fotoelettrico, ripreso nella lezione O.5, avrebbe rivelato i limiti della teoria ondulatoria nella descrizione degli scambi di energia fra luce e materia.
 
 ## L’ipotesi dell’etere e il realismo strutturale {#etere}
 
 Per Maxwell e per molti fisici dell’Ottocento, descrivere la luce come un’onda comportava l’esistenza di un mezzo di cui l’onda fosse una perturbazione. Nell’ipotesi di un etere immobile, il moto orbitale della Terra avrebbe dovuto produrre una differenza fra i tempi impiegati dalla luce per percorrere, nei due sensi, tratti di uguale lunghezza orientati in direzioni diverse. Albert Michelson, da solo nel 1881 e insieme a Edward Morley nel 1887, confrontò questi tempi lungo due bracci perpendicolari di un interferometro. La differenza osservata era molto inferiore a quella prevista.
 
-La separazione dei due cammini e la successiva ricombinazione dei fasci si possono studiare anche con un singolo fotone. Il circuito corrispondente comprende due porte H fra le quali si introduce una differenza di fase.
+Nel circuito che descrive il passaggio di un singolo fotone attraverso l’interferometro, la prima delle due porte H separa i cammini e la seconda ne ricombina le ampiezze dopo che si è introdotta fra loro una differenza di fase.
 
 Nel 1905 Einstein fondò la cinematica sull’equivalenza dei sistemi di riferimento inerziali e sulla costanza della velocità della luce nel vuoto. La nuova formulazione consentiva di descrivere la propagazione del campo elettromagnetico senza postulare un mezzo materiale. Le equazioni di Maxwell conservavano la loro validità, mentre cambiava l’interpretazione fisica delle grandezze che vi compaiono.
 
@@ -125,7 +131,7 @@ La macchia luminosa al centro dell’ombra di un disco era già stata osservata 
 ```risposta
 Se si attribuisce valore di conferma alla novità cronologica di una previsione, occorre stabilire se il fenomeno fosse già stato osservato quando la previsione fu formulata. Secondo questo criterio, i resoconti degli astronomi francesi riducono la forza probatoria dell’esperimento di Arago.
 
-Un criterio diverso riguarda l’uso che si è fatto dei dati nella costruzione della teoria. Fresnel aveva determinato le sue formule studiando la diffrazione in prossimità di bordi rettilinei. Poisson ne dedusse la presenza di luce al centro dell’ombra di un disco senza che il fenomeno fosse intervenuto nella determinazione delle formule. Rispetto a questo secondo criterio la prova di Arago conserva il suo valore anche se altri avevano già osservato la macchia.
+Un secondo criterio di conferma prende in esame i dati impiegati per costruire la teoria. Fresnel aveva ricavato le sue formule studiando la diffrazione in prossimità di bordi rettilinei. Poisson poté dedurne la presenza di luce al centro dell’ombra di un disco benché Fresnel non avesse utilizzato le osservazioni di quel fenomeno. Secondo questo criterio, l’esperimento di Arago conserva il suo valore anche se altri avevano già osservato la macchia.
 
 La distinzione si ritrova nello studio dello spettro del corpo nero. Planck costruì la sua formula tenendo conto delle misure dello spettro. Un controllo indipendente venne dal confronto fra il valore della carica elementare ricavato per quella via e i valori ottenuti con altri procedimenti.
 ```

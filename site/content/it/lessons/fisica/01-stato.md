@@ -4,7 +4,7 @@ obiettivo: Definire lo stato di un sistema classico e distinguere l’unicità d
 simbolo: moto
 fonti: I. Newton, Philosophiae Naturalis Principia Mathematica, 1687 | J.-L. Lagrange, Méchanique analitique, 1788 | P.-S. Laplace, Essai philosophique sur les probabilités, 1814 | W. R. Hamilton, On a General Method in Dynamics, 1834 | H. Poincaré, Science et méthode, 1908 | K. R. Popper, The Open Universe, 1982 | J. Earman, A Primer on Determinism, 1986 | J. D. Norton, Causation as Folk Science, 2003 | C. Hoefer, Causal Determinism, Stanford Encyclopedia of Philosophy
 ---
-Nel corso di un’oscillazione il pendolo passa due volte per la verticale. Per prevedere da quale parte risalirà e fino a quale altezza occorre conoscere, all’istante del passaggio, il verso e il valore della velocità. In generale è la legge del moto a indicare quali dati iniziali determinino la traiettoria. Dalla precisione con cui li si misura dipende anche per quanto tempo la previsione rimanga attendibile.
+In un’oscillazione completa il pendolo passa due volte per la verticale. Per prevedere da quale parte risalirà occorre conoscere il verso della velocità al passaggio, mentre l’altezza che raggiungerà dipende dal modulo della velocità. In generale, la legge del moto indica quali dati determinino la traiettoria. La precisione con cui li si misura contribuisce a stabilire per quanto tempo la previsione rimanga attendibile.
 
 ## Le equazioni di Newton e le condizioni iniziali {#leggi}
 
@@ -14,7 +14,7 @@ $$m\,\frac{d^2 q}{dt^2} = F(q),$$
 
 dove $q$ indica la posizione. Nella meccanica newtoniana un corpo sul quale la forza risultante è nulla conserva la propria velocità. La forza interviene dunque nella spiegazione delle variazioni di velocità, a differenza di quanto avveniva nella fisica aristotelica, che richiedeva una causa persistente anche per il mantenimento del moto forzato.
 
-Poiché la (1) determina la derivata seconda della posizione, per integrarla occorre assegnare la posizione e la velocità a uno stesso istante. L’accelerazione iniziale si ricava allora dalla legge del moto.
+Per integrare la (1), che determina la derivata seconda della posizione, occorre assegnare la posizione e la velocità a uno stesso istante. Da questi dati e dalla legge del moto si ricava anche l’accelerazione iniziale.
 
 Lo **stato** del sistema a un certo istante comprende i dati necessari per studiarne l’evoluzione senza ricostruire il moto precedente. Nel caso del pendolo basta specificare l’angolo che il filo forma con la verticale e la velocità angolare. Il segno di quest’ultima distingue i due passaggi per la verticale nel corso di un’oscillazione.
 
@@ -22,9 +22,9 @@ La formulazione analitica che Joseph-Louis Lagrange diede alla meccanica nel 178
 
 $$\frac{dq}{dt} = \frac{\partial H}{\partial p}, \quad \frac{dp}{dt} = -\frac{\partial H}{\partial q}.$$
 
-A differenza della (1), ciascuna delle due equazioni è del primo ordine. Assegnata la coppia $(q, p)$, le derivate parziali dell’hamiltoniana determinano le variazioni istantanee di entrambe le grandezze.
+Le due equazioni del primo ordine descrivono l’evoluzione delle stesse grandezze che si devono assegnare come dati iniziali. Nota la coppia $(q, p)$, le derivate parziali dell’hamiltoniana determinano le variazioni istantanee di entrambe le grandezze.
 
-Hamilton giunse a questa formulazione studiando l’analogia fra la traiettoria di un corpo e il percorso di un raggio di luce. La lezione M.3 ricostruisce l’argomento che Erwin Schrödinger riprese nel 1926. Nella teoria quantistica il ruolo della funzione $H$ è assunto dall’operatore hamiltoniano, dal quale dipende anche l’evoluzione dei qubit.
+A questa formulazione Hamilton giunse studiando l’analogia fra la traiettoria di un corpo e il percorso di un raggio di luce. La lezione M.3 ricostruisce l’argomento che Erwin Schrödinger riprese nel 1926. Nella teoria quantistica il ruolo della funzione $H$ è assunto dall’operatore hamiltoniano, che governa anche l’evoluzione dei qubit.
 
 ## Lo spazio delle fasi {#fasi}
 
@@ -36,7 +36,7 @@ Anche per un sistema di molte particelle, a ogni istante lo stato è rappresenta
 Le quattro curve rappresentano altrettanti valori dell’energia del pendolo senza attrito. La linea tratteggiata separa le traiettorie chiuse delle oscillazioni da quelle delle rotazioni complete.
 ```
 
-Due traiettorie distinte del pendolo non possono intersecarsi nel piano delle fasi, perché al punto d’intersezione corrisponderebbero due evoluzioni diverse dello stesso stato iniziale. Il moto hamiltoniano ha inoltre una proprietà che riguarda intere regioni dello spazio delle fasi. Se si seguono nel tempo tutti i punti di una regione, la forma della regione può cambiare, mentre il suo volume si conserva per un teorema che Joseph Liouville dimostrò nel 1838 in un contesto matematico più generale.
+Due traiettorie distinte del pendolo non possono intersecarsi nel piano delle fasi, perché al punto d’intersezione corrisponderebbero due evoluzioni diverse dello stesso stato iniziale. Si considerino ora tutti gli stati che all’istante iniziale occupano una data regione dello spazio delle fasi. Nel corso del moto hamiltoniano la regione può deformarsi, ma il suo volume si conserva. Questa proprietà discende da un teorema che Joseph Liouville dimostrò nel 1838 in un contesto matematico più generale.
 
 Per applicare il teorema a una macchina che dissipa energia per attrito occorre includere nella descrizione hamiltoniana anche i gradi di libertà delle molecole che assorbono l’energia dissipata.
 
@@ -46,9 +46,9 @@ Nella meccanica classica una grandezza osservabile, come l’energia o il moment
 
 Nel 1814 Pierre-Simon Laplace aprì il suo saggio sulle probabilità con l’ipotesi di un’intelligenza che conoscesse, a un dato istante, tutte le forze della natura e la posizione di ciascun corpo. Se avesse avuto anche i mezzi per sottoporre all’analisi una tale quantità di dati, quell’intelligenza avrebbe potuto ricostruire il passato e prevedere il futuro, dal moto degli astri a quello del più leggero degli atomi.
 
-Laplace si servì di questa ipotesi per chiarire il significato che attribuiva alla probabilità. Per quanto le leggi determinino il corso degli eventi, chi conosce solo in parte le condizioni iniziali deve considerare diversi esiti possibili e valutarne la probabilità sulla base delle informazioni disponibili.
+L’ipotesi di Laplace chiarisce il posto che la probabilità occupa in una concezione deterministica della natura. Chi conosce solo in parte le condizioni iniziali deve considerare tutte le evoluzioni compatibili con le informazioni di cui dispone e valutare su questa base la probabilità dei diversi esiti.
 
-Per valutare la portata dell’argomento conviene distinguere le condizioni che riguardano le leggi del moto da quelle richieste per formulare una previsione o per spiegare un evento.
+Nella descrizione di Laplace l’intelligenza ideale conosce tutti i dati e dispone dei mezzi per elaborarli. Per valutare la portata dell’argomento conviene distinguere queste due condizioni dall’ipotesi che le leggi del moto determinino univocamente l’evoluzione.
 
 | Concetto | Ambito | Condizione |
 |---|---|---|
@@ -56,7 +56,9 @@ Per valutare la portata dell’argomento conviene distinguere le condizioni che 
 | **Prevedibilità** | Misura e calcolo | Dai dati disponibili si può calcolare lo stato futuro con la precisione richiesta. |
 | **Causalità** | Spiegazione degli eventi | Nella concezione qui considerata, ogni evento ha una causa che lo precede. |
 
-Per accertare se un modello sia deterministico si studiano l’esistenza e l’unicità delle soluzioni delle equazioni del moto. Per giudicare l’attendibilità di una previsione occorre inoltre conoscere l’incertezza delle misure iniziali e seguire il modo in cui si propaga durante il calcolo. Karl Popper, in un’opera pubblicata nel 1982, incluse nella definizione di determinismo la possibilità di prevedere l’evoluzione con una precisione prefissata. Nell’esempio seguente la regola di evoluzione è univoca, eppure a ogni passo si perde una cifra della precisione con cui si conosceva lo stato iniziale.
+L’esistenza e l’unicità delle soluzioni delle equazioni del moto permettono di stabilire se un modello sia deterministico. Per giudicare l’attendibilità di una previsione occorre inoltre sapere con quale precisione si siano misurati i dati iniziali e come l’incertezza si propaghi nel corso del calcolo.
+
+La distinzione fra i due concetti dipende anche dall’uso dei termini. In un’opera pubblicata nel 1982 Karl Popper incluse nella definizione di determinismo la possibilità di prevedere l’evoluzione con una precisione prefissata. Nell’esempio seguente si può calcolare esattamente quanta precisione si perda a ogni passo di un’evoluzione univocamente determinata.
 
 ## La sensibilità alle condizioni iniziali {#previsione}
 
@@ -74,7 +76,7 @@ $$n = \log_2 \frac{\Delta}{\delta}.$$
 
 La sensibilità alle condizioni iniziali caratteristica di un regime **caotico** limita così la durata della previsione. Nell’esempio della (3) l’effetto di un miglioramento della misura è soltanto logaritmico, poiché per guadagnare circa dieci passi occorre ridurre l’incertezza iniziale di un fattore mille.
 
-Henri Poincaré incontrò il problema della sensibilità alle condizioni iniziali studiando il moto di tre corpi soggetti alla gravitazione. Durante la stampa della memoria con cui nel 1889 aveva vinto il premio istituito dal re Oscar II di Svezia emerse un errore. Nel correggerlo, Poincaré riconobbe nelle traiettorie una struttura tanto complessa da rinunciare a rappresentarla graficamente.
+Studiando il moto di tre corpi soggetti alla gravitazione, Henri Poincaré incontrò una forma di sensibilità alle condizioni iniziali. L’occasione fu la correzione di un errore emerso durante la stampa della memoria con cui nel 1889 aveva vinto il premio istituito dal re Oscar II di Svezia. Nel rivedere la dimostrazione, Poincaré riconobbe nelle traiettorie una struttura tanto complessa da rinunciare a rappresentarla graficamente.
 
 In *Science et méthode*, pubblicato nel 1908, Poincaré osservò che una differenza iniziale troppo piccola per essere rilevata può produrre effetti tanto grandi da indurre ad attribuirli al caso. L’incertezza sull’esito del lancio di un dado o sull’evoluzione del tempo atmosferico è dunque compatibile con il carattere deterministico delle leggi del moto.
 
@@ -85,7 +87,7 @@ Anche il pendolo, se sottoposto a una forza periodica di ampiezza e frequenza op
 
 ## La non unicità delle soluzioni nel modello di Norton {#cupola}
 
-Nei due esempi precedenti l’incertezza riguarda la conoscenza delle condizioni iniziali. Nel modello proposto da John Norton nel 2003, anche assegnando esattamente la posizione e la velocità iniziali si ottengono più soluzioni delle equazioni di Newton.
+Nei due esempi precedenti, a ciascuno degli stati iniziali compatibili con la misura corrisponde una sola evoluzione. Nel modello proposto da John Norton nel 2003 più soluzioni delle equazioni di Newton corrispondono alla medesima posizione e alla medesima velocità iniziali, anche quando entrambe sono note esattamente.
 
 Un punto materiale è posto in quiete alla sommità di una cupola priva di attrito. Il profilo della cupola è scelto in modo che, alla distanza $r$ dalla cima misurata lungo la superficie, l’accelerazione tangenziale sia pari a $\sqrt{r}$ in unità opportune. L’equazione del moto
 
@@ -107,7 +109,7 @@ Nella macchina di Turing descritta nel modulo 0 i dati necessari per proseguire 
 
 Il confronto fra due configurazioni iniziali distinte permette di precisare la differenza fra determinismo e reversibilità. Una macchina deterministica che sovrascriva un simbolo può far coincidere due configurazioni che differivano soltanto per quel simbolo. Il moto hamiltoniano conserva invece la distinzione fra gli stati, come avviene per le macchine reversibili studiate da Rolf Landauer e Charles Bennett e per le porte dei circuiti quantistici.
 
-Nel caso del pendolo caotico, una misura più precisa delle condizioni iniziali può prolungare l’intervallo in cui la previsione rimane attendibile. Il problema dell’arresto discusso nella lezione 0.1 presenta una difficoltà di natura diversa. Anche se si conoscono esattamente le istruzioni della macchina e la sua configurazione iniziale, il teorema di Alan Turing del 1936 esclude che un unico algoritmo possa decidere per ogni macchina e ogni ingresso se il calcolo avrà termine.
+Nel caso del pendolo caotico, una misura più precisa delle condizioni iniziali può prolungare l’intervallo in cui la previsione rimane attendibile. Nel problema dell’arresto discusso nella lezione 0.1, invece, si conoscono per ipotesi sia le istruzioni della macchina sia la configurazione iniziale. Il risultato di Alan Turing del 1936 esclude tuttavia l’esistenza di un unico algoritmo che stabilisca per ogni macchina e ogni ingresso se il calcolo avrà termine.
 
 ## Domanda: Il determinismo di Laplace {#laplace}
 
@@ -126,7 +128,7 @@ A ogni interpretazione spetta dunque precisare in quale senso lo stato quantisti
 Un corpo in moto in un fluido risente anche della scia che ha prodotto nei tratti già percorsi. Si stabilisca se la posizione e la velocità del corpo a un dato istante siano sufficienti a determinarne l’evoluzione.
 
 ```risposta
-Si considerino due moti nei quali, a un dato istante, il corpo abbia la stessa posizione e la stessa velocità, ma le scie siano diverse. Poiché la forza esercitata dal fluido può differire nei due casi, anche le accelerazioni successive possono differire.
+Si confrontino due moti nei quali il corpo abbia, allo stesso istante, la medesima posizione e la medesima velocità, ma abbia prodotto scie diverse. Poiché la forza esercitata dal fluido dipende anche dalla scia, ai due moti possono corrispondere accelerazioni diverse.
 
 La scia prodotta dal moto precedente è ancora presente nel fluido all’istante considerato. Descrivendo insieme il corpo e il fluido, si possono includere fra i dati iniziali i valori della velocità e della pressione del fluido in ogni punto. La dipendenza apparente dalla storia del moto deriva in questo caso dalla scelta di descrivere soltanto il corpo.
 

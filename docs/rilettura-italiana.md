@@ -50,6 +50,7 @@ Le sigle O, A e M indicano rispettivamente le sezioni [Origini](../site/content/
 | 30 | README, documentazione in `docs` e altre istruzioni italiane del repository | Corrispondenza con i nomi dell’interfaccia, chiarezza delle istruzioni e integrità delle citazioni | Parziale |
 | 31 | Rilettura trasversale e collaudo | Raccordi fra le lezioni, indice dei titoli, terminologia comune e riscontro sul sito | Parziale |
 | 32 | Seconda lettura dei Fondamenti classici | Rapporto fra le dimostrazioni, i circuiti e le tabelle dei risultati nelle lezioni 0.1–0.5 e nei due esempi | Parziale |
+| 33 | Seconda lettura di Origini | Dati sperimentali, interpretazioni storiche e formulazioni moderne nelle lezioni O.1–O.10 e nei tre esempi | Parziale |
 
 ## Verifica e registro
 
@@ -539,3 +540,15 @@ Si sono rivisti anche quattro titoli di sezione. L’indice analitico riconosce 
 Rispetto alla versione 1.9.16 sono rimasti invariati i 25 identificatori di sezione, le 100 espressioni matematiche in linea, le 15 formule isolate, le fonti, i programmi e i risultati attesi. La bibliografia conserva i 261 indirizzi. Sono state superate 152 prove unitarie e le verifiche di stile e integrità.
 
 In Chromium si sono aperte le cinque lezioni e la raccolta a 320 e 1366 pixel di larghezza. A entrambe le larghezze si sono verificati gli esiti dei quattro programmi delle lezioni 0.1–0.4 e dei due esempi della raccolta. A 1366 pixel il correttore ha respinto i quattro programmi iniziali degli esercizi e accettato le rispettive soluzioni. Si sono seguiti il collegamento dalla bibliografia a 0.4 e, nelle due lingue, i quattro rimandi dell’indice sottoposti alla prova automatica.
+
+### Tappa 33 · Seconda lettura di Origini
+
+Nelle dieci lezioni di [Origini](../site/content/it/lessons/fisica) la rilettura ha riguardato soprattutto il rapporto fra i risultati degli esperimenti e le conclusioni che ne trassero i fisici dell’epoca. La tappa rimane parziale perché in O.7 e O.10 i passi relativi a BB84 e alla crittografia conservano la formulazione precedente.
+
+In [O.2](../site/content/it/lessons/fisica/02-campo.md) la relazione di Arago permette di valutare quale peso avesse avuto la macchia di Poisson nell’assegnazione del premio a Fresnel. La lettura dell’episodio alla luce della filosofia di Popper è presentata a parte. In [O.4](../site/content/it/lessons/fisica/04-corpo-nero.md) si distinguono le misure che indussero Planck a modificare la legge di Wien nell’ottobre del 1900 dal problema che affrontò in dicembre, quando cercò di giustificare la nuova formula mediante il conteggio delle complessioni. In [O.5](../site/content/it/lessons/fisica/05-quanti.md) si spiegano le ragioni per cui Millikan, pur avendo verificato la legge dell’effetto fotoelettrico, conservava le sue riserve sull’ipotesi dei quanti di luce.
+
+Nella discussione delle prove di Bell in [O.8](../site/content/it/lessons/fisica/08-realta.md) si distingue il limite sulle medie teoriche dalla stima ricavata da un campione finito. In [O.9](../site/content/it/lessons/fisica/09-interpretazioni.md) la lettura finale del qubit permette di stabilire se, dopo aver riportato a zero la memoria dello strumento, si sia recuperata la sovrapposizione iniziale. Nei [tre esempi](../site/content/it/examples/fisica.md) si spiega come leggere le cifre restituite dal simulatore e come ricavare dal contrasto delle frange la probabilità di ciascun esito.
+
+Si sono rivisti i titoli di due domande e di una sezione. Rispetto alla tappa 32 restano invariati i 94 identificatori, le 242 espressioni matematiche in linea, le 41 formule isolate, le tabelle, le fonti, i programmi e i risultati attesi. Il confronto degli indici italiano e inglese conferma che tutti i rimandi alle lezioni conservano le destinazioni precedenti.
+
+Sono state superate 152 prove unitarie e le verifiche di stile e integrità. In Chromium, a 320 e 1366 pixel di larghezza, si sono aperte le dieci lezioni e la raccolta, mostrate e richiuse le 30 risposte commentate e controllate le distribuzioni di probabilità dei quattro programmi delle lezioni e dei tre esempi.
