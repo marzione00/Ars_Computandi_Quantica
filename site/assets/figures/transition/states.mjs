@@ -39,8 +39,8 @@ export function pendulum() {
   const packet = scene.packet('teal');
   const routes = [slow.slice(0, 1), slow, wide, turning];
   const steps = [
-    it`L’angolo e il momento coniugato individuano lo stato del pendolo. Nel punto evidenziato l’inclinazione è massima per questa oscillazione e il momento si annulla.`,
-    it`In assenza di attrito l’energia si conserva. Dopo un’oscillazione completa il punto torna ai valori iniziali dell’angolo e del momento, chiudendo la traiettoria.`,
+    it`Ogni punto del piano individua lo stato del pendolo mediante l’angolo e il momento coniugato. Nel punto evidenziato il pendolo raggiunge l’inclinazione massima dell’oscillazione e il momento si annulla.`,
+    it`In assenza di attrito il pendolo conserva la propria energia. La traiettoria si chiude dopo un’oscillazione completa, quando l’angolo e il momento riprendono i valori iniziali.`,
     it`La seconda traiettoria chiusa corrisponde a un’energia maggiore. Le due curve non si intersecano perché a ogni coppia di valori dell’angolo e del momento corrisponde una sola energia.`,
     it`Per energie superiori a quella della separatrice tratteggiata, il momento conserva il proprio segno e il pendolo compie rotazioni complete.`,
   ];
@@ -76,9 +76,9 @@ export function forecast() {
   const stops = [0, 4, 8, 10];
   const steps = [
     it`I due numeri coincidono nelle prime dieci cifre binarie dopo la virgola. A ogni passo si raddoppia ciascun numero e si conserva la sola parte frazionaria.`,
-    it`A ogni raddoppiamento la prima cifra dopo la virgola scompare e una nuova cifra entra da destra. Dopo quattro passi restano sei delle dieci cifre iniziali.`,
-    it`Dopo otto passi restano soltanto due cifre del prefisso comune. I due numeri distano ora circa ${number(after(8).apart, 2)}.`,
-    it`Dopo dieci passi tutte le cifre visibili provengono dalla parte inizialmente esclusa dal confronto. Le prime dieci cifre, da sole, non consentivano quindi di prevedere lo stato attuale.`,
+    it`A ogni raddoppiamento le cifre binarie scorrono di un posto verso sinistra. La prima dopo la virgola scompare e a destra diventa visibile una cifra nuova, per cui dopo quattro passi restano sei delle dieci cifre iniziali.`,
+    it`Dopo otto passi, quando del prefisso comune rimangono soltanto due cifre, la distanza fra i due numeri è circa ${number(after(8).apart, 2)}.`,
+    it`Al decimo passo compaiono soltanto cifre che all’inizio si trovavano oltre la decima posizione. La conoscenza del solo prefisso comune era quindi insufficiente per prevedere i due valori attuali.`,
   ];
   function show(k, t) {
     const seen = after(stops[t < 0.5 && k ? k - 1 : k]);

@@ -51,10 +51,10 @@ export function figure() {
     ],
   );
   const steps = [
-    it`Si supponga di poter stabilire per ogni casella se la macchina della riga termina (T) o continua indefinitamente (C) quando riceve la descrizione della macchina della colonna.`,
-    it`Sulla diagonale gli indici di riga e di colonna coincidono. Le cinque caselle in blu indicano quindi come si comporta ciascuna macchina sulla propria descrizione.`,
-    it`Ricevuta la descrizione di una macchina, D consulterebbe la relativa casella diagonale. Se vi trovasse T continuerebbe indefinitamente, mentre se vi trovasse C si arresterebbe.`,
-    it`Nella prima colonna la riga di D differisce da quella di M1, nella seconda da quella di M2. La stessa costruzione esclude la coincidenza con qualunque riga, anche oltre le cinque qui rappresentate.`,
+    it`A ciascuna riga corrisponde una macchina, a ciascuna colonna la descrizione di una macchina da usare come ingresso. Si supponga di poter stabilire per ogni casella se il calcolo termina (T) o prosegue indefinitamente (C).`,
+    it`Le cinque caselle in blu appartengono alla diagonale, dove gli indici di riga e di colonna coincidono. Ciascuna riporta quindi il comportamento di una macchina quando riceve la propria descrizione.`,
+    it`Ricevuta la descrizione di una macchina, D consulterebbe la casella corrispondente sulla diagonale e proseguirebbe indefinitamente se vi leggesse T, mentre si arresterebbe se vi leggesse C.`,
+    it`La riga di D differisce da quella di M1 nella prima colonna e da quella di M2 nella seconda. La stessa costruzione vale per ogni riga della tabella, anche oltre le cinque qui rappresentate.`,
     it`Se esistesse il procedimento ipotizzato, anche D figurerebbe nella tabella. Applicata alla propria descrizione, D dovrebbe allora arrestarsi se e soltanto se continuasse indefinitamente.`,
   ];
   function show(k, t) {

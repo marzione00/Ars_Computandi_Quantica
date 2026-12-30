@@ -50,7 +50,7 @@ export const add = ([a, b]) => ({ sum: GATES.xor.run(a, b), carry: GATES.and.run
 
 export function figure() {
   const scene = new Scene(
-    it`Semisommatore con due ingressi e due uscite, una per la cifra delle unità e una per il riporto`,
+    it`Semisommatore a due ingressi con uscite distinte per la cifra delle unità e per il riporto`,
   );
   scene.board([430, 280]);
   const lines = Object.fromEntries(Object.entries(WIRES).map(([name, points]) => [name, scene.wire(points)]));
@@ -82,7 +82,7 @@ export function figure() {
 
   const steps = PAIRS.map(pair => {
     const { sum, carry } = add(pair);
-    return it`Per a = ${pair[0]} e b = ${pair[1]}, la porta XOR restituisce ${sum} come cifra delle unità e la porta AND produce il riporto ${carry}. Scrivendo il riporto a sinistra delle unità si ottiene ${carry}${sum}.`;
+    return it`Con a = ${pair[0]} e b = ${pair[1]} la porta XOR restituisce ${sum} come cifra delle unità e la porta AND dà il riporto ${carry}. Scrivendo il riporto a sinistra delle unità si ottiene la somma binaria ${carry}${sum}.`;
   });
   function show(k, t) {
     const pair = PAIRS[k];

@@ -32,9 +32,9 @@ export function photoelectric() {
     ],
   );
   const steps = [
-    it`Per il sodio la soglia di emissione è circa ${number(SODIUM / H, 2)} × 10¹⁵ Hz. Al di sotto di questa frequenza l’energia di un fotone è inferiore al lavoro di estrazione.`,
+    it`Per il sodio l’emissione comincia a una frequenza di circa ${number(SODIUM / H, 2)} × 10¹⁵ Hz, al di sotto della quale l’energia del fotone è inferiore al lavoro di estrazione.`,
     it`Oltre la soglia, l’energia cinetica massima dei fotoelettroni cresce linearmente con la frequenza. A frequenza costante, un aumento dell’intensità fa crescere il numero di elettroni emessi.`,
-    it`Per estrarre un elettrone dallo zinco occorre più energia che dal sodio. La retta dello zinco incontra perciò l’asse a una frequenza maggiore, con la stessa pendenza h.`,
+    it`Poiché il lavoro di estrazione dello zinco è maggiore di quello del sodio, la retta dello zinco incontra l’asse delle frequenze più a destra. La pendenza h è la stessa per i due metalli.`,
   ];
   function show(k, t) {
     flat.reveal(k ? 1 : t);
@@ -77,14 +77,16 @@ export function levels() {
   const say = n =>
     it`Nella transizione dal livello ${n} al livello 2 l’atomo emette un fotone di lunghezza d’onda pari a circa ${number(emitted(n, 2), 0)} nm.`;
   const steps = [
-    it`I piani rappresentano i livelli di energia dell’idrogeno da 2 a 6. La distanza fra livelli consecutivi si riduce al crescere di n. Il livello fondamentale si trova al di sotto della porzione rappresentata.`,
+    it`I cinque piani rappresentano i livelli di energia dell’idrogeno da n = 2 a n = 6, sempre più vicini al crescere di n. Il livello fondamentale si trova più in basso, fuori dalla figura.`,
     say(3) +
       ' ' +
-      it`Alla freccia più corta corrisponde la riga rossa, di lunghezza d’onda maggiore fra le tre.`,
+      it`La freccia più corta indica la minore differenza di energia fra i livelli. Alla riga rossa corrisponde quindi la lunghezza d’onda maggiore fra le tre.`,
     say(4) +
       ' ' +
-      it`Rispetto alla riga rossa, questa riga azzurra corrisponde a un fotone di energia maggiore.`,
-    say(5) + ' ' + it`La riga violetta completa il gruppo delle prime tre righe della serie di Balmer.`,
+      it`Il fotone emesso ha energia maggiore di quello della riga rossa e lunghezza d’onda minore, nella regione azzurra dello spettro.`,
+    say(5) +
+      ' ' +
+      it`La riga violetta, terza della serie di Balmer, ha la lunghezza d’onda più breve fra quelle rappresentate.`,
   ];
   function show(k, t) {
     falls.forEach((fall, i) => fall.fade(arrived(i + 1, k, t)));
@@ -117,9 +119,9 @@ export function collision() {
   const angles = [Math.PI / 6, Math.PI / 2, Math.PI];
   const say = angle => number(longer(angle), 2);
   const steps = [
-    it`Dopo l’urto con un elettrone inizialmente a riposo, il fotone emerge a 30° rispetto alla direzione incidente. La lunghezza d’onda aumenta di ${say(angles[0])} picometri.`,
+    it`Nell’urto con un elettrone inizialmente a riposo il fotone devia di 30° rispetto alla direzione incidente e la sua lunghezza d’onda aumenta di ${say(angles[0])} picometri.`,
     it`Per una deviazione di 90° l’aumento è di ${say(angles[1])} picometri, indipendentemente dalla lunghezza d’onda del fotone incidente.`,
-    it`A 180° il fotone si propaga in verso opposto a quello iniziale. L’aumento della lunghezza d’onda raggiunge il massimo di ${say(angles[2])} picometri, il doppio del valore a 90°.`,
+    it`A 180° il fotone torna nella direzione da cui proveniva e l’aumento della lunghezza d’onda raggiunge il massimo di ${say(angles[2])} picometri, il doppio del valore a 90°.`,
   ];
   function show(k, t) {
     const angle = between(angles, k, t);

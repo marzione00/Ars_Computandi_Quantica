@@ -27,8 +27,8 @@ export function halves() {
   const [few, many] = [shares(10), shares(100)];
   const near = many.slice(4, 7).reduce((a, b) => a + b, 0);
   const steps = [
-    it`Con dieci molecole, ${whole(ways(10, 5))} delle ${whole(1024)} configurazioni equiprobabili ne collocano cinque a sinistra. Una sola configurazione le colloca tutte a sinistra.`,
-    it`Con cento molecole le tre colonne del 40%, 50% e 60% comprendono i casi in cui a sinistra si trovano da 35 a 64 molecole. La loro probabilità complessiva è circa il ${percent(near, 1)}.`,
+    it`In ${whole(ways(10, 5))} delle ${whole(1024)} configurazioni equiprobabili le dieci molecole si distribuiscono in parti uguali fra le due metà del recipiente. In una sola si trovano tutte a sinistra.`,
+    it`Con cento molecole le tre colonne centrate sul 40%, sul 50% e sul 60% riuniscono i casi in cui la metà sinistra del recipiente contiene da 35 a 64 molecole, con una probabilità complessiva di circa il ${percent(near, 1)}.`,
   ];
   function show(k, t) {
     names.forEach((_, i) => {
@@ -72,9 +72,9 @@ export function forgetting() {
   const half = counts.findIndex(count => count <= BALLS / 2);
   const steps = [
     it`Inizialmente l’urna di sinistra contiene tutte le 40 palline. A ogni estrazione si sceglie a caso un numero da 1 a 40 e si trasferisce la pallina corrispondente nell’altra urna.`,
-    it`In questa sequenza, dopo ${number(half, 0)} estrazioni le due urne contengono per la prima volta lo stesso numero di palline, 20 ciascuna.`,
+    it`Dopo ${number(half, 0)} estrazioni si osserva per la prima volta in questa sequenza una ripartizione uniforme, con 20 palline in ciascuna urna.`,
     it`Il numero di palline a sinistra oscilla intorno a 20. Il tempo medio di ritorno alla configurazione con tutte le palline a sinistra è di 2⁴⁰ estrazioni.`,
-    it`Ripercorrendo in ordine inverso la sequenza dei numeri estratti, ogni pallina torna nell’urna da cui proveniva. Il tratto rosso riproduce così a ritroso tutte le variazioni del tratto blu.`,
+    it`Se si ripetono le estrazioni in ordine inverso, a ogni trasferimento la pallina torna nell’urna di provenienza. Il tratto rosso del grafico riproduce così a ritroso le variazioni del tratto blu.`,
   ];
   const stops = [0, half, MOVES, 2 * MOVES];
   function show(k, t) {

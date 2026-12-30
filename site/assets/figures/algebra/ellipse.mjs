@@ -48,8 +48,8 @@ export function figure() {
   const angles = [0, TURN / 8, (3 * TURN) / 8];
   const first = image(0);
   const steps = [
-    it`L’immagine del primo vettore della base canonica ha lunghezza ${number(first.length, 2)} e forma un angolo di ${degrees(first.angle)} con il vettore iniziale. La trasformazione ne modifica quindi anche la direzione.`,
-    it`A 45° il vettore unitario è un autovettore. La sua immagine ha lo stesso verso e lunghezza ${number(image(angles[1]).length, 0)}, pari al semiasse maggiore dell’ellisse.`,
+    it`La trasformazione modifica sia la lunghezza sia la direzione del primo vettore della base canonica. La sua immagine ha lunghezza ${number(first.length, 2)} e forma un angolo di ${degrees(first.angle)} con il vettore di partenza.`,
+    it`Il vettore unitario inclinato di 45° è un autovettore la cui immagine conserva il verso e ha lunghezza ${number(image(angles[1]).length, 0)}, pari al semiasse maggiore dell’ellisse.`,
     it`Il vettore unitario a 135° è ortogonale al precedente ed è anch’esso un autovettore. La sua immagine ha lunghezza ${number(image(angles[2]).length, 1)}, pari al semiasse minore.`,
   ];
   function show(k, t) {

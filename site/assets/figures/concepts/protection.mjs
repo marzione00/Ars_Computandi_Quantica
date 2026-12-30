@@ -18,10 +18,10 @@ export function copy() {
   const plus = [S, S];
   const moments = [copied([1, 0]), copied([0, 1]), copied(plus), twice(plus)];
   const steps = [
-    it`Con il bersaglio inizialmente in |0⟩, la CNOT riproduce sul bersaglio il valore del controllo nella base di calcolo. Se il controllo è in |0⟩, la coppia rimane in |00⟩.`,
+    it`Con il bersaglio inizialmente in |0⟩, la CNOT riproduce sul bersaglio il valore di un controllo preparato nella base di calcolo. Per il controllo in |0⟩ lo stato dei due qubit rimane |00⟩.`,
     it`Se il controllo è in |1⟩, la CNOT inverte il bersaglio e trasforma |10⟩ in |11⟩.`,
     it`Se il controllo è in |+⟩, la CNOT produce uno stato di Bell in cui soltanto |00⟩ e |11⟩ hanno ampiezza diversa da zero.`,
-    it`Con due copie di |+⟩ le quattro ampiezze sarebbero tutte pari a 1/2. La fedeltà fra questo stato e lo stato di Bell è del ${percent(fidelity(copied(plus), twice(plus)), 0)} e si calcola come quadrato del modulo del loro prodotto scalare.`,
+    it`Nel prodotto di due copie di |+⟩ le quattro ampiezze varrebbero tutte 1/2. La fedeltà fra questo stato e lo stato di Bell prodotto dalla CNOT è del ${percent(fidelity(copied(plus), twice(plus)), 0)}. Per calcolarla si eleva al quadrato il modulo del prodotto scalare fra i due vettori di stato.`,
   ];
   function show(k, t) {
     const [before, now] = [moments[Math.max(0, k - 1)], moments[k]];
@@ -63,9 +63,9 @@ export function quartet() {
   );
   scene.room([92, 20, 40]);
   const steps = [
-    it`Applicando H al primo qubit di |00⟩ e poi la CNOT con quel qubit come controllo si ottiene Φ⁺. Nella base di calcolo i soli esiti possibili sono 00 e 11, equiprobabili.`,
-    it`La porta Z sul primo qubit di Φ⁺ cambia il segno dell’ampiezza di |11⟩. Lo stato Φ⁻ è ortogonale a Φ⁺, benché le probabilità nella base di calcolo rimangano invariate.`,
-    it`La porta X sul primo qubit di Φ⁺ trasforma |00⟩ in |10⟩ e |11⟩ in |01⟩. Nello stato Ψ⁺ le misure nella base di calcolo danno sempre due cifre diverse.`,
+    it`A partire da |00⟩ si ottiene Φ⁺ applicando H al primo qubit e poi la CNOT con il primo qubit come controllo. Una misura nella base di calcolo dà 00 oppure 11 con uguale probabilità.`,
+    it`La porta Z applicata al primo qubit di Φ⁺ cambia il segno dell’ampiezza di |11⟩. Si ottiene così Φ⁻, ortogonale a Φ⁺ e con le stesse probabilità per gli esiti della misura nella base di calcolo.`,
+    it`La porta X applicata al primo qubit di Φ⁺ trasforma |00⟩ in |10⟩ e |11⟩ in |01⟩. Per lo stato Ψ⁺ così ottenuto una misura nella base di calcolo dà sempre due cifre diverse.`,
     it`Applicando Z al primo qubit di Ψ⁺ si ottiene Ψ⁻. I quattro stati sono a due a due ortogonali, perciò una misura congiunta nella base di Bell li distingue con certezza.`,
   ];
   function show(k, t) {
@@ -117,9 +117,9 @@ export function surface() {
   );
   const wrongs = [null, 4, 2];
   const steps = [
-    it`Ai nove qubit disposti sui vertici della griglia si affiancano otto qubit ausiliari. Ciascuno misura un controllo su quattro vicini all’interno della griglia o su due lungo il bordo.`,
+    it`Ai nove qubit di dati sui vertici della griglia si affiancano otto qubit ausiliari. Ciascun ausiliario serve a misurare un controllo che coinvolge quattro qubit di dati all’interno della griglia o due lungo il bordo.`,
     it`Un errore X sul qubit centrale cambia l’esito dei due controlli di tipo Z che coinvolgono quel qubit.`,
-    it`Lo stesso errore su un angolo cambia l’esito di un solo controllo. Dalla distribuzione dei controlli violati il decodificatore stima quale errore si sia verificato.`,
+    it`Se l’errore X interessa un qubit d’angolo, cambia l’esito di un solo controllo. Il decodificatore si serve della disposizione dei controlli violati per stimare quale errore si sia verificato.`,
   ];
   function show(k, t) {
     const wrong = wrongs[k];
@@ -146,7 +146,7 @@ export function threshold() {
   const moments = [list(below), list(over)];
   const steps = [
     it`Nel modello il tasso di errore fisico è pari a due terzi della soglia. Tra le distanze ${DISTANCES[0]} e ${DISTANCES.at(-1)}, ogni incremento di due unità riduce l’errore logico a due terzi del valore precedente.`,
-    it`Se il tasso di errore fisico supera la soglia del 25%, le barre crescono del 25% ogni due unità di distanza. Le altezze sono valori relativi del modello e possono superare l’unità.`,
+    it`Se il tasso di errore fisico è pari a 1,25 volte il valore di soglia, a ogni aumento di due unità della distanza l’altezza delle barre cresce del 25%. Le altezze possono superare l’unità perché esprimono valori relativi del modello.`,
   ];
   function show(k, t) {
     const [before, now] = [moments[Math.max(0, k - 1)], moments[k]];
@@ -178,8 +178,8 @@ export function keys() {
   const packet = scene.packet('green');
   scene.room([69, 95, 120], [491, 95, 120]);
   const steps = [
-    it`Bob genera una coppia di chiavi e conserva presso di sé la chiave privata.`,
-    it`Bob rende disponibile la chiave pubblica. Chiunque abbia accesso al canale può leggerla.`,
+    it`Bob genera una coppia di chiavi e mantiene segreta la chiave privata.`,
+    it`Bob rende disponibile la chiave pubblica a chiunque abbia accesso al canale.`,
     it`Alice cifra il messaggio con la chiave pubblica di Bob. Sul canale di comunicazione transitano la chiave pubblica e il testo cifrato.`,
     it`Con la chiave privata corrispondente Bob decifra il testo ricevuto e recupera il messaggio di Alice.`,
   ];

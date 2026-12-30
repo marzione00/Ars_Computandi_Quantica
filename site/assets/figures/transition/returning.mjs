@@ -45,9 +45,9 @@ export function limit() {
     ],
   );
   const steps = [
-    it`La densità classica aumenta verso i punti di inversione, dove l’oscillatore rallenta. La densità quantistica del primo stato eccitato presenta due massimi e si annulla al centro.`,
-    it`Al livello n = 6 la densità quantistica oscilla più rapidamente. Per confrontarla con la curva classica si può calcolarne la media su intervalli che comprendono più oscillazioni.`,
-    it`Al livello n = 40 le oscillazioni sono ancora visibili, ma la densità media su intervalli che ne comprendono parecchie si avvicina alla distribuzione classica.`,
+    it`Nella descrizione classica l’oscillatore trascorre più tempo in prossimità dei punti di inversione, dove la densità di probabilità è maggiore. Per il primo stato eccitato la densità quantistica presenta due massimi e si annulla al centro.`,
+    it`Al livello n = 6 la densità quantistica oscilla più rapidamente. Per confrontarla con la densità classica si considera la media su intervalli che comprendono più oscillazioni.`,
+    it`Al livello n = 40 le singole oscillazioni restano visibili, ma la densità media calcolata su un intervallo che ne comprende molte è prossima alla densità classica.`,
   ];
   function show(k, t) {
     lines.forEach((line, i) => {

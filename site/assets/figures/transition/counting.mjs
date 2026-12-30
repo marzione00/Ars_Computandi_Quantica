@@ -20,7 +20,7 @@ const CHOICES = [
 ];
 export function figure() {
   const scene = new Scene(
-    it`Ripartizioni di una stessa energia totale fra tre risonatori con elementi di energia di due diverse grandezze`,
+    it`Ripartizioni dell’energia E fra tre risonatori quando si suddivide E in tre o in sei elementi uguali`,
   );
   scene.board([400, 200]);
   const left = i => 40 + 120 * i;
@@ -52,8 +52,8 @@ export function figure() {
   const steps = [
     it`Dei tre elementi uguali in cui è divisa l’energia E, il primo risonatore ne riceve due, il secondo uno e il terzo nessuno. Planck chiama «complessione» una ripartizione di questo tipo.`,
     it`I tre elementi sono ora assegnati al secondo risonatore. Poiché gli elementi sono indistinguibili, scambiarli fra loro lascia invariata la complessione.`,
-    it`Nella stringa 10101 ogni 1 indica un elemento e ogni 0 separa due risonatori consecutivi. Scegliendo le tre posizioni degli 1 fra le cinque disponibili si ottengono ${few} complessioni.`,
-    it`Dimezzando l’energia di ciascun elemento, per rappresentare la stessa energia totale occorrono sei elementi. Le posizioni possibili per i due separatori in una stringa di otto cifre danno ${many} complessioni.`,
+    it`Nella stringa 10101 ogni 1 indica un elemento e ogni 0 separa due risonatori consecutivi. I ${few} modi di scegliere tre posizioni su cinque per gli elementi corrispondono ad altrettante complessioni.`,
+    it`Se si dimezza l’energia di ciascun elemento, ne occorrono sei per ottenere la stessa energia totale. Ai sei elementi si aggiungono due separatori, che si possono disporre nelle otto posizioni della stringa in ${many} modi diversi.`,
   ];
   function show(k, t) {
     const now = t < 0.5 && k ? k - 1 : k;

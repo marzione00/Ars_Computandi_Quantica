@@ -40,9 +40,9 @@ export function order() {
   );
   const sizes = [4, 6, 8];
   const steps = [
-    it`Con quattro livelli, i primi tre elementi diagonali di qp − pq valgono 1 in unità di iħ e il quarto vale ${number(commutator(4)[3])}. La somma si annulla, come richiede la traccia di un commutatore di matrici finite.`,
-    it`Portando il numero di livelli a sei, anche la quarta e la quinta colonna raggiungono il valore 1. La sesta le compensa tutte con un valore di ${number(commutator(6)[5])}.`,
-    it`Con otto livelli si hanno sette valori uguali a 1 e un ultimo valore pari a −7. Qualunque sia la dimensione finita delle matrici, il vincolo sulla traccia impedisce che tutti i valori siano 1.`,
+    it`Con quattro livelli, i primi tre elementi diagonali di qp − pq valgono 1 in unità di iħ e il quarto vale ${number(commutator(4)[3])}. La loro somma è nulla perché il commutatore di due matrici di dimensione finita ha traccia nulla.`,
+    it`Con sei livelli anche il quarto e il quinto elemento diagonale valgono 1. Perché la traccia rimanga nulla, il sesto deve valere ${number(commutator(6)[5])}.`,
+    it`Con otto livelli l’ultimo elemento diagonale vale −7 e compensa i sette precedenti, tutti uguali a 1. Finché la dimensione delle matrici è finita, la traccia nulla impedisce che tutti gli elementi diagonali valgano 1.`,
   ];
   function show(k, t) {
     const [was, is] = [sizes[Math.max(0, k - 1)], sizes[k]].map(commutator);
@@ -90,7 +90,7 @@ export function box() {
     ],
   );
   const steps = [
-    it`La funzione d’onda si annulla sulle due pareti della buca. Nello stato fondamentale fra le pareti è compresa una semionda, priva di nodi interni.`,
+    it`Nello stato fondamentale la funzione d’onda descrive una sola semionda fra le pareti della buca e si annulla soltanto alle due estremità.`,
     it`Al secondo livello le due semionde si raccordano in un nodo al centro della buca. Il numero d’onda raddoppia e l’energia, proporzionale al suo quadrato, quadruplica.`,
     it`Al terzo livello l’energia è nove volte quella dello stato fondamentale. La curva color ambra rappresenta la densità di probabilità, pari al quadrato del modulo della funzione d’onda in blu.`,
   ];

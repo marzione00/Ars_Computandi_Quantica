@@ -17,7 +17,7 @@ export function figure() {
   const moments = [RATIOS.map(() => 1), RATIOS.map(mean), RATIOS.map(q => mean(q / 2))];
   const steps = [
     it`Le cifre alla base indicano i valori iniziali di hν/kT. Secondo l’equipartizione classica l’energia media di ciascun risonatore è kT, perciò le cinque colonne hanno uguale altezza.`,
-    it`Secondo la legge di Planck l’energia media diminuisce al crescere della frequenza. Passa dal ${percent(mean(1), 0)} di kT per hν = kT allo ${percent(mean(8), 1)} di kT per hν = 8kT.`,
+    it`Secondo la legge di Planck l’energia media diminuisce al crescere della frequenza, passando dal ${percent(mean(1), 0)} di kT per hν = kT allo ${percent(mean(8), 1)} di kT per hν = 8kT.`,
     it`Al raddoppiare della temperatura i rapporti hν/kT si dimezzano. Per l’ultimo risonatore il rapporto passa da 8 a 4 e l’energia media raggiunge circa il 7,5% del nuovo valore di kT.`,
   ];
   function show(k, t) {

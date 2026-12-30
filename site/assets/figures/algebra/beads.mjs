@@ -42,10 +42,10 @@ export function figure() {
   const ends = [position(PLUCKED, LAST), ...MODES.map(({ shape }) => shape.map(v => v * Math.SQRT2))];
   const told = MODES.map(({ square }) => number(Math.sqrt(square)));
   const steps = [
-    it`Se si sposta soltanto la prima perlina e la si lascia libera, il moto che ne segue è la sovrapposizione dei tre modi normali. Poiché le frequenze sono diverse, la forma del filo varia nel tempo.`,
-    it`Nel primo modo le tre perline si muovono nello stesso verso e quella centrale ha l’ampiezza maggiore. La pulsazione è la più bassa delle tre, pari a ${told[0]} ω₀.`,
+    it`Lo spostamento iniziale della sola prima perlina eccita tutti e tre i modi normali. Una volta lasciata libera la perlina, la forma del filo varia nel tempo perché i tre modi oscillano con frequenze diverse.`,
+    it`Nel primo modo, quello di pulsazione minima (${told[0]} ω₀), le tre perline si muovono nello stesso verso e la perlina centrale oscilla con l’ampiezza maggiore.`,
     it`Nel secondo modo, di pulsazione ${told[1]} ω₀, la perlina centrale rimane ferma e quelle esterne oscillano in opposizione di fase.`,
-    it`Nel terzo modo la perlina centrale si muove in verso opposto alle due esterne. La pulsazione raggiunge il valore più alto, ${told[2]} ω₀.`,
+    it`Nel terzo modo la perlina centrale si muove in verso opposto alle due esterne e la pulsazione è la più alta delle tre, pari a ${told[2]} ω₀.`,
   ];
   function show(k, t) {
     const moving = k ? ends[k].map(v => v * Math.cos(2 * Math.PI * t)) : position(PLUCKED, LAST * t);

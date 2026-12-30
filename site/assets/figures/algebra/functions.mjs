@@ -31,9 +31,9 @@ export function list() {
   scene.room([24, 34, 150], [24 + wide, 34, 150]);
   scene.engrave([24 + wide / 2, 100, 0], it`posizione`, { size: 17, name: 'quiet' });
   const steps = [
-    it`Gli otto intervalli corrispondono agli otto stati di base di tre qubit. L’area di ogni colonna è la probabilità di trovare la particella nell’intervallo corrispondente.`,
-    it`Con 16 intervalli la larghezza di ciascuna colonna si dimezza. La sua altezza, ottenuta dividendo la probabilità per la larghezza, rappresenta la densità media sul nuovo intervallo.`,
-    it`Con sei qubit si distinguono 64 intervalli. I gradini più stretti riproducono con maggiore precisione il profilo della densità continua.`,
+    it`Agli otto stati di base di tre qubit si associano altrettanti intervalli. L’area di ciascuna colonna dà la probabilità di trovare la particella nell’intervallo corrispondente.`,
+    it`Passando da 8 a 16 intervalli si dimezza la larghezza di ciascuna colonna. Il rapporto fra la probabilità e la nuova larghezza dà l’altezza della colonna, ossia la densità media sull’intervallo.`,
+    it`I sei qubit permettono di distinguere 64 intervalli, abbastanza stretti perché il profilo a gradini segua più fedelmente quello della densità continua.`,
   ];
   function show(k, t) {
     sets.forEach((parts, i) => {
@@ -52,7 +52,7 @@ const probe = x => 0.5 + 4 * (x - 0.5) ** 2 - 0.4 * (x - 0.5);
 export const smeared = spread => sum(x => bell(x, spread) * probe(x), -1, 2, 3000);
 export function spike() {
   const scene = new Scene(
-    it`Tre gaussiane di area unitaria e medie di una funzione calcolate usando ciascuna gaussiana come peso`,
+    it`Medie di una funzione rispetto a tre gaussiane di area unitaria e diversa larghezza`,
   );
   const { at, points, title } = wall(scene, { to: 1, top: 8, wide: 420, tall: 200 });
   const curves = SPREADS.map(spread =>
@@ -70,9 +70,9 @@ export function spike() {
   scene.room(at(0.5, 8.4));
   const told = SPREADS.map(spread => number(smeared(spread), 3));
   const steps = [
-    it`Con la gaussiana di deviazione standard 0,2 contribuiscono alla media anche valori della funzione lontani dal centro. La media pesata vale circa ${told[0]}.`,
-    it`Riducendo la deviazione standard a 0,1 si raddoppia l’altezza del picco senza modificarne l’area. La media pesata scende a circa ${told[1]}.`,
-    it`Con una deviazione standard di 0,05 la media vale circa ${told[2]}. Al tendere a zero della larghezza, la media converge a 0,5, il valore della funzione nel centro comune delle gaussiane.`,
+    it`Con una deviazione standard di 0,2 la gaussiana attribuisce un peso apprezzabile anche ai valori della funzione lontani dal centro. La media è circa ${told[0]}.`,
+    it`Quando la deviazione standard si dimezza a 0,1, il picco raddoppia in altezza e l’area sotto la gaussiana resta unitaria. La media scende a circa ${told[1]}.`,
+    it`Per una deviazione standard di 0,05 la media è circa ${told[2]}. Al tendere a zero della deviazione standard, la media converge al valore della funzione nel centro comune delle tre gaussiane, pari a 0,5.`,
   ];
   function show(k, t) {
     curves.forEach((curve, i) =>
@@ -106,9 +106,9 @@ export function interval() {
     'curve teal',
   );
   const steps = [
-    it`Sulla curva della funzione d’onda le linee tratteggiate delimitano la regione controllata dal rivelatore, fra le ascisse 0,1 e 0,4.`,
+    it`Le linee tratteggiate alle ascisse 0,1 e 0,4 delimitano sul grafico della funzione d’onda l’intervallo in cui il rivelatore può segnalare la presenza della particella.`,
     it`La curva color ambra rappresenta il quadrato del modulo della funzione d’onda. L’area sottesa fra le due linee è la probabilità di rivelazione, pari al ${percent(inside)}.`,
-    it`Dopo la rivelazione la funzione d’onda si annulla fuori dall’intervallo. Moltiplicando la parte rimasta per ${number(scale, 2)} si riporta a 1 l’integrale del quadrato del modulo.`,
+    it`Dopo la rivelazione la funzione d’onda si annulla fuori dall’intervallo. Per normalizzarla si moltiplicano i valori al suo interno per ${number(scale, 2)}, così che l’integrale del quadrato del modulo torni a valere 1.`,
   ];
   function show(k, t) {
     const second = k === 1 ? t : k === 2 ? 1 - t : 0;

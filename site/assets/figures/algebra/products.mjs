@@ -42,7 +42,7 @@ const SECOND = [
   [0.6, 0.8],
 ];
 export function blocks() {
-  const scene = new Scene(it`Le matrici di due operatori e quella del loro prodotto tensoriale, a blocchi`);
+  const scene = new Scene(it`Matrici di due operatori e struttura a blocchi del loro prodotto tensoriale`);
   scene.board([480, 300]);
   const [a, b] = [30, 170].map(y => table(scene, [30, y], 2, { tall: 56 }));
   const whole = table(scene, [230, 50], 4, { gap: 48, split: 14, tall: 72 });
@@ -57,10 +57,10 @@ export function blocks() {
   ];
   const wholes = pairs.map(pair => tensor(...pair));
   const steps = [
-    it`Se su ciascun qubit agisce l’identità, il prodotto tensoriale è l’identità di ordine quattro. Solo i quattro elementi diagonali valgono 1.`,
+    it`Il prodotto tensoriale delle due identità sui singoli qubit è la matrice identità di ordine quattro, con 1 sulla diagonale e 0 in tutte le altre posizioni.`,
     it`Con la porta H sul primo qubit e l’identità sul secondo, ciascun blocco è la matrice identità moltiplicata per l’elemento corrispondente di H, circa 0,71 o −0,71.`,
-    it`Se si ruota soltanto il secondo qubit, la matrice di rotazione compare nei due blocchi diagonali. Gli altri due blocchi sono nulli.`,
-    it`Quando agiscono entrambe le porte, ogni blocco è la matrice di rotazione moltiplicata per un elemento di H. Il segno negativo in basso a destra inverte i segni dell’intero blocco.`,
+    it`Se la rotazione agisce soltanto sul secondo qubit, la sua matrice occupa i due blocchi diagonali e i due blocchi fuori diagonale sono nulli.`,
+    it`Quando agiscono entrambe le porte, ogni blocco si ottiene moltiplicando la matrice di rotazione per il corrispondente elemento di H. L’unico coefficiente negativo cambia il segno di tutti gli elementi del blocco in basso a destra.`,
   ];
   function show(k, t) {
     const last = Math.max(0, k - 1);
@@ -106,9 +106,9 @@ export function schmidt() {
   const told = list => list.flat().map(value => number(value, 2));
   const [, half, full] = lists.map(told);
   const steps = [
-    it`Nelle basi iniziali le ampiezze di 00, 01 e 10 valgono circa ${number(THIRD, 2)} ciascuna. L’ampiezza di 11 è nulla.`,
+    it`Nelle basi iniziali le ampiezze di 00, 01 e 10 valgono ciascuna circa ${number(THIRD, 2)}, mentre quella di 11 è nulla.`,
     it`Dopo una rotazione di 15,9° di entrambe le basi, le due ampiezze fuori diagonale scendono a circa ${half[1]} e quella in alto a sinistra sale a circa ${half[0]}.`,
-    it`A 31,7° si annullano le ampiezze fuori diagonale. I due elementi diagonali valgono circa ${full[0]} e ${full[3]}. I loro valori assoluti sono i coefficienti di Schmidt.`,
+    it`A 31,7° si annullano le ampiezze fuori diagonale e rimangono soltanto i due elementi diagonali, pari a circa ${full[0]} e ${full[3]}. I loro valori assoluti danno i coefficienti di Schmidt.`,
   ];
   function show(k, t) {
     const angle = between(angles, k, t);
@@ -146,10 +146,10 @@ export function chain() {
   scene.room([4 * GAP, 50, tall(16) + 50]);
   const costs = ROWS.map(ranks => number(cost(ranks), 0));
   const steps = [
-    it`In uno stato prodotto il rango di Schmidt è 1 per ogni taglio. Per gli otto qubit bastano quindi ${costs[0]} ampiezze, due per qubit.`,
-    it`Per la sovrapposizione delle due stringhe di tutti 0 e di tutti 1, ciascun taglio ha rango 2. Le matrici associate agli otto qubit contengono in totale ${costs[1]} elementi.`,
-    it`Con i ranghi indicati, il numero di elementi sale a ${costs[2]}. Un qubit inserito fra due tagli di rango 4 richiede due matrici di ordine quattro, ossia altri 32 elementi.`,
-    it`Per uno stato generico il rango raddoppia a ogni taglio fino a raggiungere 16 al centro. La rappresentazione matriciale richiede allora ${costs[3]} elementi, più delle 256 ampiezze dello stato.`,
+    it`Per uno stato prodotto il rango di Schmidt vale 1 in corrispondenza di ogni taglio, per cui bastano ${costs[0]} ampiezze per descrivere gli otto qubit, due per ciascuno.`,
+    it`Nella sovrapposizione delle stringhe 00000000 e 11111111 il rango di Schmidt vale 2 per ogni taglio. Le matrici degli otto qubit contengono complessivamente ${costs[1]} elementi.`,
+    it`Con i ranghi indicati il totale sale a ${costs[2]} elementi. Ciascuno dei quattro qubit centrali si trova fra due tagli di rango 4 e richiede due matrici di ordine quattro, ossia 32 dei 128 elementi riservati a questi qubit.`,
+    it`Per uno stato generico il rango raddoppia a ogni taglio procedendo da ciascuna estremità fino al centro, dove raggiunge 16. In questo caso le matrici contengono ${costs[3]} elementi, più delle 256 ampiezze dello stato.`,
   ];
   function show(k, t) {
     links.forEach((link, i) => {

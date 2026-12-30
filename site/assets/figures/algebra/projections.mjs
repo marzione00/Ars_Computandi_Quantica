@@ -22,8 +22,8 @@ export function nearest() {
   const places = [1.2, 4.2, 3];
   const told = places.map(x => number(Math.hypot(VECTOR[0] - x, VECTOR[1]), 2));
   const steps = [
-    it`Quando il vettore color ambra termina all’ascissa 1,2, il segmento tratteggiato che ne congiunge l’estremo al punto (3, 2) ha lunghezza circa ${told[0]}.`,
-    it`Portando l’ascissa a 4,2 si supera il piede della perpendicolare. La distanza dal punto (3, 2) è ora circa ${told[1]}.`,
+    it`Il segmento tratteggiato congiunge il punto (3, 2) all’estremo del vettore color ambra sull’asse orizzontale. Per l’ascissa 1,2 la sua lunghezza è circa ${told[0]}.`,
+    it`All’ascissa 4,2 l’estremo del vettore ha oltrepassato il piede della perpendicolare e si trova a distanza circa ${told[1]} dal punto (3, 2).`,
     it`All’ascissa 3 il segmento tratteggiato è perpendicolare all’asse e la distanza raggiunge il minimo, pari a ${told[2]}. Il vettore color ambra è la proiezione ortogonale del vettore iniziale.`,
   ];
   function show(k, t) {
@@ -69,9 +69,9 @@ export function gram() {
   const steps = [
     it`I due vettori iniziali sono linearmente indipendenti. Poiché formano un angolo acuto, il secondo ha una componente positiva lungo il primo.`,
     it`Dividendo il primo vettore per la sua norma si ottiene un vettore unitario con la stessa direzione e lo stesso verso.`,
-    it`La proiezione del secondo vettore sul primo ha lunghezza circa ${number(part, 2)}. È la componente da sottrarre per ottenere un vettore ortogonale al primo.`,
-    it`Sottratta la proiezione, il residuo è ortogonale al primo vettore. L’indipendenza dei due vettori iniziali garantisce che il residuo sia diverso da zero.`,
-    it`La norma del residuo vale circa ${number(Math.hypot(...rest), 2)}. Dividendo il residuo per questa norma si ottiene il secondo vettore della base ortonormale.`,
+    it`La proiezione del secondo vettore sul primo, di lunghezza circa ${number(part, 2)}, rappresenta la componente parallela al primo vettore.`,
+    it`Sottraendo questa proiezione dal secondo vettore si ottiene un residuo ortogonale al primo e diverso da zero, perché i due vettori iniziali sono linearmente indipendenti.`,
+    it`Per ottenere il secondo vettore della base ortonormale si divide il residuo per la sua norma, che vale circa ${number(Math.hypot(...rest), 2)}.`,
   ];
   function show(k, t) {
     one.aim(origin, at(k ? (k === 1 ? mixPoint(B1, first, t) : first) : B1));
@@ -105,8 +105,8 @@ export function line() {
   const told = lines.map(([a, b]) => number(squares(a, b), 2));
   const steps = [
     it`La retta orizzontale ha per ordinata la media delle quattro misure. La somma dei quadrati degli scarti, rappresentati dai segmenti color ambra, vale ${told[0]}.`,
-    it`La retta y = 1 + x passa per tre dei quattro punti. La somma dei quadrati si riduce a ${told[1]}, il quadrato dello scarto dell’unico punto esterno alla retta.`,
-    it`Per la retta y = 0,9 + 0,9x tutti gli scarti sono diversi da zero. La somma dei loro quadrati raggiunge tuttavia il minimo di ${told[2]}.`,
+    it`Poiché la retta y = 1 + x passa per tre dei quattro punti, alla somma dei quadrati contribuisce soltanto lo scarto del quarto punto. Il suo quadrato vale ${told[1]}.`,
+    it`Per la retta y = 0,9 + 0,9x la somma dei quadrati degli scarti raggiunge il minimo di ${told[2]}, benché nessuno dei quattro punti giaccia sulla retta.`,
   ];
   function show(k, t) {
     const [a, b] = lines[k].map((v, i) => mix(lines[Math.max(0, k - 1)][i], v, t));

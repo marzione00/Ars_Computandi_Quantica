@@ -19,7 +19,7 @@ const PATH = [
 
 export function figure() {
   const scene = new Scene(
-    it`Assorbimento di un raggio dopo tre riflessioni in una cavità e radiazione termica uscente dal foro`,
+    it`Assorbimento progressivo di un raggio in una cavità e radiazione termica emessa attraverso il foro`,
   );
   scene.board([480, 280]);
   const walls = [
@@ -38,9 +38,9 @@ export function figure() {
   scene.plate([200, 47, HIGH], [30, -34], it`Parete a temperatura uniforme`);
   const packet = scene.packet('blue');
   const steps = [
-    it`Le pareti della cavità sono mantenute a temperatura uniforme. Il foro è l’unica apertura verso l’esterno, poiché il coperchio è stato omesso solo nel disegno.`,
-    it`Alla prima riflessione la parete assorbe l’80% dell’energia del raggio entrato dal foro. Prosegue nella cavità il restante ${percent(remaining(1), 0)}.`,
-    it`La seconda parete assorbe l’80% dell’energia che le arriva. Dopo due riflessioni rimane quindi il ${percent(remaining(2), 0)} dell’energia iniziale.`,
+    it`Per rendere visibile l’interno della cavità si è omesso dal disegno il coperchio. Le pareti sono mantenute a temperatura uniforme e il foro costituisce l’unica apertura verso l’esterno.`,
+    it`Alla prima riflessione la parete assorbe l’80% dell’energia del raggio entrato dal foro e ne riflette il restante ${percent(remaining(1), 0)}.`,
+    it`La seconda parete assorbe a sua volta l’80% dell’energia che riceve, per cui al raggio riflesso rimane il ${percent(remaining(2), 0)} dell’energia iniziale.`,
     it`Dopo tre riflessioni rimane lo ${percent(remaining(3), 1)} dell’energia iniziale. Poiché solo una minima parte può uscire di nuovo dal foro, l’apertura si comporta con buona approssimazione come un corpo nero.`,
     it`Le frecce uscenti dal foro rappresentano la radiazione termica delle pareti. All’equilibrio la sua distribuzione spettrale dipende soltanto dalla temperatura della cavità.`,
   ];

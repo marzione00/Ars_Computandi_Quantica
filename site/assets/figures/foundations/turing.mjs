@@ -36,13 +36,13 @@ export function run(tape) {
 
 const sentence = ({ rule, state, head }) => {
   if (!rule)
-    return it`Sul nastro è scritto 1011 in base due. A partire dalla prima cifra, la testina cerca l’estremità destra del numero per avviare l’addizione di 1.`;
+    return it`Per aggiungere 1 al numero binario 1011, la testina percorre il nastro dalla prima cifra fino alla cella vuota che segue l’ultima.`;
   if (state === 'F')
     return it`La testina sostituisce ${rule.read} con ${rule.write} e si ferma nello stato F. Sul nastro si legge 1100, il successore binario di 1011.`;
   if (rule.state === 'B')
-    return it`Per propagare il riporto, la testina sostituisce 1 con 0 nella cella ${head + 1} e si sposta a sinistra. La macchina rimane nello stato B.`;
+    return it`Nella cella ${head + 1} la testina sostituisce 1 con 0 e si sposta a sinistra per propagare il riporto. La macchina resta nello stato B.`;
   if (state === 'B')
-    return it`Il simbolo · indica la prima cella vuota dopo il numero. La macchina passa allo stato B e la testina torna sull’ultima cifra per aggiungere 1.`;
+    return it`Quando la testina incontra il simbolo · nella prima cella vuota dopo il numero, la macchina passa allo stato B e la testina torna sull’ultima cifra per aggiungere 1.`;
   return it`Nello stato A la testina lascia invariata la cifra ${rule.read} della cella ${head - 1} e avanza di una posizione verso destra.`;
 };
 

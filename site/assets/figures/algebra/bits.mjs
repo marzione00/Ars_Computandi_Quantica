@@ -43,9 +43,9 @@ export function elimination() {
   scene.room([24, 20, TALL + 10]);
   const stages = eliminated(SYSTEM, 4);
   const steps = [
-    it`Ogni colonna in rilievo indica un 1 nella matrice completa. Nella prima colonna gli 1 occupano le righe 1, 2 e 4, che corrispondono alle equazioni in cui compare la prima incognita.`,
-    it`Sommando la prima riga alla seconda e alla quarta, modulo 2, si elimina da entrambe la prima incognita. La terza e la quarta riga ora coincidono.`,
-    it`La somma della seconda riga con ciascuna delle altre elimina la seconda incognita da tutte e tre. Nelle ultime due righe rimane soltanto x₄.`,
+    it`I rilievi della figura corrispondono agli elementi della matrice completa che valgono 1. Nella prima colonna si trovano sulle righe 1, 2 e 4, perché la prima incognita compare in queste tre equazioni.`,
+    it`Sommando modulo 2 la prima riga alla seconda e alla quarta si elimina da entrambe la prima incognita. Dopo l’operazione la quarta riga coincide con la terza.`,
+    it`La seconda riga si somma alla prima, alla terza e alla quarta per eliminare la seconda incognita dalle rispettive equazioni. Nelle ultime due rimane soltanto x₄.`,
     it`Sommando la terza riga alla prima e alla quarta si ottengono x₁ + x₃ = 1, x₂ + x₃ = 1 e x₄ = 1. La quarta riga si annulla e x₃ rimane libera.`,
   ];
   function show(k, t) {
@@ -94,9 +94,9 @@ export function subspaces() {
     { first: [0], second: orthogonal([0], 3) },
   ];
   const steps = [
-    it`I soli multipli di 110 nel campo di due elementi sono 000 e 110. I due vertici evidenziati formano quindi un sottospazio di dimensione 1.`,
-    it`Per essere ortogonale a 110 una stringa deve avere le prime due cifre uguali. Fra le quattro stringhe che soddisfano la condizione compare 110, che è dunque ortogonale a sé stessa.`,
-    it`Il complemento ortogonale del sottospazio generato da 111 comprende le stringhe con un numero pari di 1. L’unico vertice comune ai due sottospazi è ora 000.`,
+    it`Sul campo di due elementi i soli multipli di 110 sono 000 e 110. I due vertici evidenziati rappresentano il sottospazio di dimensione 1 generato da 110.`,
+    it`Una stringa è ortogonale a 110 se e solo se le prime due cifre sono uguali. Fra le quattro stringhe che soddisfano la condizione figura 110, che risulta quindi ortogonale a sé stessa.`,
+    it`Le stringhe con un numero pari di 1 formano il complemento ortogonale del sottospazio generato da 111. L’unico vertice che i due sottospazi hanno in comune è ora 000.`,
     it`Il complemento ortogonale del sottospazio nullo comprende tutti gli otto vertici. Come nei casi precedenti, moltiplicando le cardinalità dei due sottospazi si ottiene 8.`,
   ];
   function show(k) {
@@ -121,7 +121,7 @@ export function neighbours() {
   const steps = [
     it`I vertici opposti 000 e 111 rappresentano le due parole del codice. Poiché differiscono in tutte e tre le posizioni, la loro distanza di Hamming è 3.`,
     it`I tre spigoli che partono da 000 conducono alle stringhe 100, 010 e 001, ciascuna delle quali differisce da 000 in una sola posizione.`,
-    it`I tre vertici adiacenti a 111 sono 011, 101 e 110. I due gruppi di quattro vertici sono disgiunti, perciò in presenza di un solo errore la parola più vicina è quella trasmessa.`,
+    it`Intorno a 111 si trovano i vertici 011, 101 e 110. Poiché i due gruppi di quattro vertici sono disgiunti, da ogni stringa ricevuta si risale a un’unica parola del codice se si ammette al più un errore.`,
   ];
   function show(k, t) {
     balls.forEach(ball => ball.colour(''));

@@ -43,8 +43,8 @@ export function square() {
   const steps = [
     it`Ogni casella rappresenta un’osservabile con esiti +1 e −1. Per esempio, XI indica X sul primo qubit e ZZ il prodotto delle due Z. Le tre osservabili di una stessa riga o colonna sono compatibili.`,
     it`I segni a destra indicano che, qualunque sia lo stato dei due qubit, il prodotto dei tre esiti di ogni riga vale +1.`,
-    it`Nelle prime due colonne il prodotto vale ancora +1. Nell’ultima, indicata dal segno rosso, le tre osservabili hanno prodotto −I e i loro esiti danno −1.`,
-    it`Assegnando +1 a ogni casella si viola l’ultimo vincolo. Nessuna assegnazione indipendente dal contesto soddisfa tutti e sei i vincoli, poiché il prodotto dei nove valori dovrebbe dare +1 per righe e −1 per colonne.`,
+    it`Nelle prime due colonne il prodotto degli esiti vale ancora +1. Il segno rosso indica l’ultima colonna, dove il prodotto delle tre osservabili è −I e quello degli esiti è −1.`,
+    it`Assegnando +1 a ogni casella si viola l’ultimo vincolo. Più in generale, se i valori fossero indipendenti dal contesto, il prodotto degli stessi nove numeri dovrebbe valere +1 calcolandolo per righe e −1 calcolandolo per colonne.`,
   ];
   function show(k, t) {
     rows.forEach(one => one.fade(arrived(1, k, t)));
@@ -96,8 +96,8 @@ export function plans() {
   scene.room([4, 65, level(2) + 18]);
   scene.engrave([280, 122, 0], it`Risposte locali`, { size: 18 });
   const steps = [
-    it`Per ciascuno dei due osservatori si fissano due risposte, una per ogni direzione di misura. Le quattro risposte, ciascuna pari a +1 o −1, ammettono sedici assegnazioni e danno sempre S = 2 oppure S = −2.`,
-    it`Scegliendo a caso fra le sedici assegnazioni si ottiene una media ponderata dei valori di S. Quali che siano i pesi, la media rimane fra le due linee tratteggiate, a −2 e a 2.`,
+    it`A ciascuno dei due osservatori si assegnano due risposte, una per direzione di misura. Poiché ogni risposta può valere +1 o −1, si hanno sedici assegnazioni, ciascuna delle quali dà S = 2 oppure S = −2.`,
+    it`Se si sceglie a caso fra le sedici assegnazioni, il valore medio di S dipende dalle probabilità attribuite a ciascuna. Qualunque sia la distribuzione di probabilità, la media è compresa fra −2 e 2, i valori indicati dalle due linee tratteggiate.`,
     it`Per una coppia di Bell e le direzioni di misura scelte, la meccanica quantistica prevede S ≈ ${number(2 * Math.SQRT2, 2)}. L’altezza della colonna di destra supera dunque il limite di 2 imposto dai modelli locali.`,
   ];
   function show(k, t) {

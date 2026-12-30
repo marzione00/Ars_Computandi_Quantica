@@ -36,9 +36,9 @@ export function waves() {
   scene.room([40, 46, 110]);
   const phases = [0, TURN / 4, TURN / 2];
   const steps = [
-    it`Quando le due onde sono in fase, l’ampiezza risultante è doppia. Poiché l’intensità è proporzionale al quadrato dell’ampiezza, diventa quattro volte quella di una singola onda.`,
-    it`Una differenza di fase di un quarto di periodo porta l’intensità risultante a ${number(intensity(phases[1]), 0)} volte quella di una singola onda. In questo caso le due intensità si sommano.`,
-    it`In opposizione di fase, al massimo dell’una corrisponde il minimo dell’altra. Le ampiezze si cancellano in ogni punto e l’intensità risultante è nulla.`,
+    it`La somma di due onde in fase ha ampiezza doppia rispetto a ciascuna delle due onde. L’intensità, proporzionale al quadrato dell’ampiezza, è quindi quattro volte quella di una singola onda.`,
+    it`Se un’onda è in ritardo di un quarto di periodo sull’altra, le due intensità si sommano e l’intensità risultante è ${number(intensity(phases[1]), 0)} volte quella di una singola onda.`,
+    it`Quando le onde sono in opposizione di fase, al massimo dell’una corrisponde il minimo dell’altra. Poiché in ogni punto i due contributi sono uguali in modulo e opposti in segno, l’intensità risultante è nulla.`,
   ];
   function show(k, t) {
     const phase = between(phases, k, t);
@@ -76,9 +76,9 @@ export function radiation() {
   );
   scene.room([20, y, z + size + 10], [480, y + size, z]);
   const steps = [
-    it`Le frecce blu e quelle color ambra rappresentano il campo elettrico e il campo magnetico. Le due direzioni di oscillazione sono ortogonali fra loro e alla direzione di propagazione.`,
+    it`Le frecce blu indicano il campo elettrico e quelle color ambra il campo magnetico. I due campi oscillano lungo direzioni ortogonali fra loro ed entrambe perpendicolari alla direzione di propagazione.`,
     it`Durante la propagazione, i massimi dei due campi avanzano insieme. In ogni punto dell’asse il campo elettrico e quello magnetico si annullano nello stesso istante.`,
-    it`Nel vuoto la velocità di propagazione che si ricava dalle equazioni di Maxwell dipende dalla permittività e dalla permeabilità del vuoto e coincide con la velocità della luce.`,
+    it`La velocità di propagazione dell’onda, che le equazioni di Maxwell esprimono in funzione della permittività e della permeabilità del vuoto, coincide con la velocità della luce nel vuoto.`,
   ];
   function show(k, t) {
     const moved = between([0, 0.5, 1], k, t);
@@ -105,8 +105,8 @@ export function modes() {
   const { set } = row(scene, SIZES.map(String), { gap: 72, side: 42, tall: 150, size: 22 });
   const most = 2 ** SIZES.at(-1);
   const steps = [
-    it`Per ogni onda classica si specificano le ampiezze delle due componenti. Con n onde occorrono quindi 2n ampiezze, ossia 12 per le sei onde dell’ultima colonna.`,
-    it`Lo sviluppo di uno stato puro di n qubit nella base computazionale ha un’ampiezza per ciascuna delle 2ⁿ stringhe binarie. Per sei qubit le ampiezze sono ${whole(most)}.`,
+    it`Per descrivere n onde classiche occorrono 2n ampiezze, una per ciascuna delle due componenti di ogni onda. Alle sei onde dell’ultima colonna corrispondono dunque 12 ampiezze.`,
+    it`Nella base computazionale lo stato puro di n qubit si esprime associando un’ampiezza a ciascuna delle 2ⁿ stringhe binarie di lunghezza n. Per sei qubit si hanno quindi ${whole(most)} ampiezze.`,
   ];
   function show(k, t) {
     SIZES.forEach((n, i) => {

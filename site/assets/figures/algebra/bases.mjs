@@ -12,7 +12,7 @@ const FIRST = [
 ];
 export function span() {
   const scene = new Scene(
-    it`Una retta, un piano e lo spazio tridimensionale generati aggiungendo un vettore indipendente a ogni passo`,
+    it`Una retta, un piano e lo spazio tridimensionale generati da uno, due e tre vettori linearmente indipendenti`,
   );
   scene.board([420, 320]);
   const origin = [130, 100, 0];
@@ -43,8 +43,8 @@ export function span() {
   const targets = [[1.5], [0.8, 0.7], [1, 0.3, 0.6]];
   const foot = scene.wire([point([1, 0.3]), point([1, 0.3, 0.6])], 'track dashed');
   const steps = [
-    it`I multipli del vettore azzurro, che è diverso da zero, formano una retta. Il vettore color ambra ha lo stesso verso e lunghezza pari a una volta e mezzo quella del primo.`,
-    it`I due vettori azzurri formano una base del piano che generano. Il vettore color ambra ha in questa base un’unica coppia di coordinate, 0,8 e 0,7.`,
+    it`I multipli del vettore azzurro, diverso da zero, formano una retta. Il vettore color ambra si ottiene moltiplicando quello azzurro per 1,5 e ne conserva quindi il verso.`,
+    it`I due vettori azzurri formano una base del piano che generano. Il vettore color ambra è la loro combinazione lineare con coefficienti 0,8 e 0,7, le sue coordinate in questa base.`,
     it`Con il terzo vettore, esterno al piano, si ottiene una base dello spazio tridimensionale. Le coordinate del vettore color ambra sono ora 1, 0,3 e 0,6.`,
   ];
   function show(k, t) {
@@ -110,7 +110,7 @@ export function grids() {
     ],
   );
   const steps = [
-    it`Nella base canonica le coordinate 4 e 5 del vettore color ambra si leggono lungo gli assi della griglia, a partire dall’origine.`,
+    it`La griglia della base canonica permette di leggere le coordinate del vettore color ambra contando, a partire dall’origine, 4 unità lungo il primo asse e 5 lungo il secondo.`,
     it`Sommando al vettore (2, 1) il doppio di (1, 2) si ottiene ancora (4, 5). Nella base obliqua lo stesso vettore ha dunque coordinate 1 e 2.`,
   ];
   function show(k, t) {
@@ -152,9 +152,9 @@ export function values() {
   const steps = [
     ...PLACES.map(
       (x, j) =>
-        it`Il polinomio evidenziato assume il valore ${told[j]} per x = ${x} e si annulla nelle altre due ascisse assegnate. Il suo contributo modifica quindi una sola delle tre ordinate.`,
+        it`Il polinomio evidenziato vale ${told[j]} per x = ${x} e si annulla nelle altre due ascisse assegnate, per cui contribuisce a una sola delle tre ordinate.`,
     ),
-    it`La parabola color ambra è il grafico della somma dei tre polinomi. Nella base di Lagrange le sue coordinate coincidono con le ordinate assegnate, ${told[0]}, ${told[1]} e ${told[2]}.`,
+    it`La curva color ambra rappresenta il polinomio interpolante, somma dei tre polinomi. Le sue coordinate nella base di Lagrange coincidono con le ordinate dei punti assegnati, ${told[0]}, ${told[1]} e ${told[2]}.`,
   ];
   function show(k, t) {
     parts.forEach((part, j) => part.fade(k === 3 ? 0.45 : j === k ? (k ? t : 1) : j < k ? 0.45 : 0));

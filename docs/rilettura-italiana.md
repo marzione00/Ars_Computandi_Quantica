@@ -66,6 +66,7 @@ Le sigle O, A e M indicano rispettivamente le sezioni [Origini](../site/content/
 | 46 | Seconda lettura del glossario, voci 102–141 | Modello a interrogazioni, trasformata di Fourier, ricerca, protocolli, correzione degli errori e impiego delle chiavi | Parziale |
 | 47 | Seconda lettura della guida e delle pagine introduttive | Lettura dei risultati, schede del laboratorio, presentazioni e rinvii nelle cinque pagine | Parziale |
 | 48 | Seconda lettura delle note bibliografiche | Contributo degli autori, attribuzioni storiche e corrispondenza con le lezioni | Parziale |
+| 49 | Seconda lettura delle animazioni di Fondamenti, Origini, Algebra e glossario | Spiegazioni dei singoli fotogrammi, descrizioni accessibili e corrispondenza fra testo e disegno | Parziale |
 
 ## Verifica e registro
 
@@ -805,3 +806,15 @@ La [nota sull’esperimento di Bologna](../site/bibliografia.html#merli-1976) pr
 Il confronto con la versione 1.9.22 conferma che i 77 riferimenti bibliografici e i 67 DOI sono rimasti invariati, come i 250 collegamenti e gli undici riferimenti agli stili e alle altre risorse nell’intestazione. Le 75 righe di rinvii alle lezioni coincidono con le precedenti. Sono invariati anche il disegno cronologico e il testo della pagina inglese.
 
 Per i manuali di Nielsen e Chuang e di Arora e Barak, un controllo richiede che sia esplicita l’assenza di citazioni dirette nelle lezioni. Dopo il ripristino della dicitura prevista dal controllo sono riuscite le 152 prove unitarie e le verifiche di stile e integrità. In Chromium si sono controllate le note a 320, 360, 390 e 1366 pixel di larghezza, l’accessibilità con axe-core a 360 e 1366 pixel e la posizione dei rinvii per cinque opere.
+
+### Tappa 49 · Seconda lettura delle animazioni di Fondamenti, Origini, Algebra e glossario
+
+Delle 105 figure nelle cartelle `foundations`, `transition`, `algebra` e `concepts` se ne sono riprese in esame 100. Come nella [tappa 27](#tappa-27--testi-delle-animazioni-dei-moduli-0-o-e-a-e-del-glossario), restano escluse dalla revisione le figure `potenze`, `orologio`, `accorcia`, `margine` e `matrici` e i due fotogrammi del 1994 e del 2005 nella storia del calcolo.
+
+Nell’[automa dei multipli di tre](../site/assets/figures/foundations/automaton.mjs) il prefisso 1001 rappresenta il numero 9, per cui l’automa si trova già nello stato 0 prima di leggere l’ultima cifra. La spiegazione conclusiva riferisce l’accettazione della parola 10010 allo stato in cui termina la lettura. Per le [righe della serie di Balmer](../site/assets/figures/transition/atoms.mjs) si confrontano le differenze di energia rappresentate dalle frecce con le lunghezze d’onda dei fotoni emessi.
+
+Nell’[interpolazione di Lagrange](../site/assets/figures/algebra/bases.mjs) si precisa che le ordinate dei tre punti sono le coordinate del polinomio interpolante nella base scelta. Nella [rappresentazione matriciale di otto qubit](../site/assets/figures/algebra/products.mjs) si distinguono i 32 elementi necessari per ciascun qubit centrale dai 128 richiesti per i quattro qubit centrali e dai 168 dell’intero registro. Nel [grafico dell’errore logico](../site/assets/figures/concepts/protection.mjs) il secondo valore del tasso di errore fisico è espresso come multiplo della soglia, così da distinguere il rapporto fra i due tassi dall’aumento percentuale delle barre.
+
+Nei 44 moduli modificati si sono riscritti 233 testi, alcuni dei quali ricorrono con valori diversi in più fotogrammi. Il confronto con la tappa 48 rileva modifiche in 96 figure, nelle spiegazioni di 240 fotogrammi e in nove descrizioni accessibili. Restano invariati i calcoli, le scritte nei disegni e le 1.590 traduzioni inglesi.
+
+In Chromium si sono percorsi nei due sensi i 365 fotogrammi delle 100 figure, in italiano e in inglese, a 320, 360, 390 e 1366 pixel di larghezza. Si sono controllati anche i comandi di riproduzione, le date della cronologia di Origini e i determinanti indicati nella lezione A.5. Sono riuscite le 152 prove unitarie e le verifiche di stile e integrità.

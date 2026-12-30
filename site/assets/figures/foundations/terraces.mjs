@@ -30,7 +30,7 @@ function terraces(label, intro, list) {
 export const languages = () =>
   terraces(
     it`I quattro livelli della gerarchia di Chomsky`,
-    it`Nella gerarchia di Chomsky ogni ripiano comprende tutti i linguaggi dei ripiani superiori e ne contiene altri che i modelli precedenti non riconoscono.`,
+    it`Nella gerarchia di Chomsky la classe rappresentata su ciascun ripiano contiene propriamente tutte le classi dei ripiani superiori.`,
     [
       {
         name: it`Regolari`,
@@ -40,7 +40,7 @@ export const languages = () =>
       {
         name: it`Liberi dal contesto`,
         plate: it`Automa a pila`,
-        text: it`Gli automi a pila non deterministici riconoscono i linguaggi liberi dal contesto. Nel caso delle parentesi bilanciate, la pila conserva le parentesi aperte in attesa di chiusura.`,
+        text: it`Gli automi a pila non deterministici riconoscono i linguaggi liberi dal contesto. Nel riconoscimento delle parentesi bilanciate, la pila conserva le parentesi aperte finché non si incontra la chiusura corrispondente.`,
       },
       {
         name: it`Dipendenti dal contesto`,
@@ -58,7 +58,7 @@ export const languages = () =>
 export const classes = () =>
   terraces(
     it`Le classi di complessità P, NP, PSPACE ed EXP`,
-    it`Ogni ripiano contiene la classe che lo sovrasta. Poiché P è strettamente contenuta in EXP, almeno una delle tre inclusioni è propria, anche se non si sa quale.`,
+    it`Dall’alto verso il basso ogni classe è contenuta nella successiva. Poiché P è strettamente contenuta in EXP, almeno una delle tre inclusioni dev’essere propria, ma si ignora quale.`,
     [
       {
         name: 'P',
@@ -68,17 +68,17 @@ export const classes = () =>
       {
         name: 'NP',
         plate: it`Soluzioni verificabili`,
-        text: it`Per un problema in NP ogni risposta affermativa ammette un certificato verificabile in tempo polinomiale. Per la soddisfacibilità basta esibire un’assegnazione che renda vera la formula.`,
+        text: it`Nei problemi di NP ogni risposta affermativa ammette un certificato verificabile in tempo polinomiale. Nel caso della soddisfacibilità, il certificato è un’assegnazione che rende vera la formula.`,
       },
       {
         name: 'PSPACE',
         plate: it`Memoria polinomiale`,
-        text: it`Un algoritmo che decide un problema in spazio polinomiale può riutilizzare più volte le stesse celle di memoria. Il tempo impiegato può quindi superare un limite polinomiale.`,
+        text: it`Un algoritmo può riutilizzare le stesse celle di memoria a ogni passo. Anche quando il numero di celle è limitato da un polinomio, il tempo di calcolo può superare ogni limite polinomiale.`,
       },
       {
         name: 'EXP',
         plate: it`Tempo esponenziale`,
-        text: it`Una macchina deterministica che usa spazio polinomiale ha al più un numero esponenziale di configurazioni. Se termina, non ne ripete alcuna, da cui segue l’inclusione di PSPACE in EXP.`,
+        text: it`Una macchina deterministica che decide un problema in spazio polinomiale ha al più un numero esponenziale di configurazioni. Poiché deve terminare, non può ripetere una configurazione e impiega quindi al più un tempo esponenziale. Ne segue che PSPACE è contenuta in EXP.`,
       },
     ],
   );
@@ -86,12 +86,12 @@ export const classes = () =>
 export const quantum = () =>
   terraces(
     it`Le classi P, BPP, BQP e PSPACE`,
-    it`Le inclusioni fra P, BPP, BQP e PSPACE si leggono dall’alto verso il basso. Per ciascuna coppia di classi consecutive resta aperta la possibilità che le due classi coincidano.`,
+    it`Dall’alto verso il basso, ciascuna delle classi P, BPP e BQP è contenuta nella classe successiva. Per nessuna delle tre inclusioni si sa se le due classi coincidano.`,
     [
       {
         name: 'P',
         plate: it`Deterministico`,
-        text: it`Per i problemi di P una macchina deterministica decide la risposta in un tempo limitato da un polinomio nella lunghezza dell’ingresso.`,
+        text: it`Un problema di decisione appartiene a P se una macchina deterministica lo risolve in un tempo limitato da un polinomio nella lunghezza dell’ingresso.`,
       },
       {
         name: 'BPP',
