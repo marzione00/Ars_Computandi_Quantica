@@ -54,6 +54,7 @@ Le sigle O, A e M indicano rispettivamente le sezioni [Origini](../site/content/
 | 34 | Seconda lettura di Algebra | Ipotesi e passaggi delle dimostrazioni, interpretazione delle figure e dei risultati dei circuiti nelle lezioni A.1–A.12 e nei tre esempi | Parziale |
 | 35 | Seconda lettura di Meccanica | Ipotesi delle dimostrazioni, passaggio dai modelli classici a quelli quantistici e interpretazione dei risultati nelle lezioni M.1–M.10 e nei tre esempi | Completata |
 | 36 | Seconda lettura di Fenomeni | Fase relativa, basi di misura e contrasto delle frange nelle lezioni 1.1–1.4 e nei due esempi | Completata |
+| 37 | Seconda lettura di Matematica | Basi di misura, unitarietà, osservabili, dispersione degli esiti e correlazioni nelle lezioni 2.1–2.5 e nei due esempi | Completata |
 
 ## Verifica e registro
 
@@ -607,3 +608,17 @@ Rispetto alla tappa 35 restano invariati i 23 identificatori, le 80 espressioni 
 In Chromium, a 320 e 1366 pixel di larghezza, si sono controllati i 25 fotogrammi delle cinque figure, i quattro esercizi con i sei suggerimenti e le probabilità dei nove programmi. Nell’esperimento delle due fenditure si sono simulati 10 000 arrivi per ciascuna delle tre regolazioni a 0°, 45° e 90°. I valori del contrasto indicati dal simulatore sono rispettivamente 1, 0,71 e 0.
 
 Le tappe 34–36 sono raccolte nella [versione 1.9.18](cronologia.md#1918).
+
+### Tappa 37 · Seconda lettura di Matematica
+
+Si sono rilette le cinque lezioni e i [due esempi di Matematica](../site/content/it/examples/2.md), comprese le didascalie, i commenti ai programmi e le soluzioni degli esercizi. Dei 105 passi modificati, nove sono titoli di sezioni o di esempi.
+
+In [2.1](../site/content/it/lessons/2/01-vettori.md) si riprende lo stato di ampiezze 3/5 e 4/5 preparato in 1.2. Una misura lungo i cammini dell’interferometro dà probabilità 9/25 e 16/25. Per calcolare le probabilità alle uscite, 49/50 e 1/50, si esprime lo stesso vettore nella base di Hadamard. In [2.2](../site/content/it/lessons/2/02-porte.md) si dimostra la necessità della condizione di unitarietà imponendo la conservazione della norma per due sovrapposizioni di uguale peso. Con la prima scelta della fase relativa si annulla la somma degli elementi fuori diagonale, con la seconda la loro differenza.
+
+In [2.3](../site/content/it/lessons/2/03-osservabili.md) si confrontano la selezione di un solo fascio a ogni magnete e la registrazione di entrambi gli esiti intermedi nel circuito. Sostituendo alla misura intermedia di X una misura di Z si è ottenuto 000 con certezza. In [2.4](../site/content/it/lessons/2/04-misura.md) la didascalia della figura sulle medie spiega perché al centesimo risultato la curva esca dalla fascia di un errore standard. Nelle prime cento prove della simulazione si contano 24 esiti positivi e 76 negativi, con media −0,52 e scarto assoluto 0,24 dal valore atteso.
+
+In [2.5](../site/content/it/lessons/2/05-tensore.md) si ricostruiscono i due fattori di uno stato prodotto a partire da una riga non nulla della matrice delle ampiezze. Per la coppia di Bell si sono eseguite le quattro combinazioni di misure della disuguaglianza CHSH. Le prime tre correlazioni valgono circa 0,707, la quarta circa −0,707. Per ciascuna coppia di ingressi la probabilità di vittoria è circa 0,854. Fra le 16 strategie classiche deterministiche, otto vincono per tre coppie di ingressi e otto per una sola.
+
+Nel primo esempio si è aggiunta una porta H su ciascun qubit dopo le quattro rotazioni. Si sono ottenute soltanto le stringhe 00 e 10, entrambe con probabilità 1/2. La stessa distribuzione compare nel secondo esempio, in cui si misura X su un qubit di una coppia di Bell e su un qubit indipendente nello stato più. Preparando entrambi i qubit misurati nello stato più, si è ottenuto 00 con certezza.
+
+Rispetto alla versione 1.9.18 restano invariati i 30 identificatori, le 154 espressioni matematiche in linea, le 24 formule isolate, la tabella, le fonti, i programmi e i risultati attesi. Gli indici analitici italiano e inglese conservano le stesse destinazioni. Sono state superate 152 prove unitarie e le verifiche di stile e integrità. In Chromium, a 320 e 1366 pixel di larghezza, si sono controllati i 22 fotogrammi delle cinque figure, gli undici programmi, i cinque suggerimenti e i cinque esercizi. Il correttore ha accettato le soluzioni e respinto i programmi iniziali e le sei risposte errate.
