@@ -5,17 +5,17 @@ simbolo: circuito
 slide: 3
 fonti: R. P. Feynman, Quantum Mechanical Computers, 1985 | D. Deutsch, Quantum Computational Networks, 1989 | A. C.-C. Yao, Quantum Circuit Complexity, 1993 | A. Barenco e altri, Elementary Gates for Quantum Computation, 1995 | Mermin, §§1.7, 6.1
 ---
-Per preparare la coppia di Bell della lezione 2.5 occorre specificare a quale qubit applicare la porta di Hadamard e quale dei due debba controllare la successiva porta CNOT. In un circuito, la posizione dei simboli sulle linee individua i qubit interessati da ciascuna operazione e l’ordine in cui le porte agiscono su uno stesso qubit. Si può così descrivere il calcolo senza scrivere la matrice che rappresenta l’intera trasformazione.
+Nella preparazione della coppia di Bell di 2.5, la porta di Hadamard agisce sul qubit che farà da controllo alla CNOT. Invertendo l’ordine delle due porte, la CNOT lascerebbe invariato lo stato iniziale 00 e la successiva H preparerebbe il primo qubit nello stato più, lasciando il secondo nello stato zero. Nel disegno del circuito si leggono sia l’ordine delle operazioni sia il ruolo di ciascun qubit, senza dover calcolare la matrice dell’intera trasformazione.
 
-Nel 1985 Richard Feynman adottò una rappresentazione di questo tipo per studiare la realizzazione fisica di un calcolo reversibile. David Deutsch, che nello stesso anno aveva proposto una macchina di Turing quantistica, sviluppò nel 1989 la teoria delle reti quantistiche. Nel 1993 Andrew Yao dimostrò che un calcolo eseguito in tempo polinomiale da una macchina di Turing quantistica si può simulare nel **modello a circuiti** con un numero polinomiale di porte.
+Nel 1985 Richard Feynman si servì di circuiti per studiare la realizzazione fisica di un calcolo reversibile. David Deutsch, che nello stesso anno aveva proposto una macchina di Turing quantistica, sviluppò nel 1989 la teoria delle reti quantistiche. Nel 1993 Andrew Yao dimostrò che un calcolo eseguito in tempo polinomiale da una macchina di Turing quantistica si può simulare nel **modello a circuiti** con un numero polinomiale di porte.
 
-Una stessa macchina di Turing accetta ingressi di lunghezza arbitraria, mentre il numero di linee di un circuito è fissato. Per confrontare i due modelli si considera perciò una famiglia di circuiti, uno per ciascuna lunghezza dell’ingresso. La famiglia è *uniforme* in tempo polinomiale se un unico algoritmo classico, data la lunghezza dell’ingresso, costruisce in tempo polinomiale rispetto a essa la descrizione del circuito corrispondente.
+Una stessa macchina di Turing può elaborare stringhe di lunghezza arbitraria, mentre il numero di linee di un circuito è fissato. Per confrontare i due modelli si considera perciò una famiglia di circuiti, uno per ciascuna lunghezza dell’ingresso. La famiglia è *uniforme* in tempo polinomiale se un unico algoritmo classico, data la lunghezza dell’ingresso, costruisce la descrizione del circuito corrispondente in un tempo limitato da un polinomio in tale lunghezza.
 
-## Linee, simboli e istruzioni OpenQASM {#lettura}
+## Lettura di un circuito e trascrizione in OpenQASM {#lettura}
 
-Un circuito si legge da sinistra a destra, seguendo su ciascuna linea orizzontale lo stesso qubit in istanti successivi. Un tratto verticale fra due simboli indica che i qubit partecipano alla stessa operazione. In particolare, per la CNOT il punto pieno identifica il controllo e il cerchio con la croce il bersaglio, indipendentemente da quale dei due occupi la linea superiore.
+Ogni linea orizzontale rappresenta un qubit, del quale si segue l’evoluzione procedendo da sinistra a destra. I simboli collegati da un tratto verticale appartengono alla stessa operazione. Nel caso della CNOT, il punto pieno indica il controllo e il cerchio con la croce il bersaglio, qualunque sia l’ordine delle due linee nel disegno.
 
-In un circuito booleano il segnale in uscita da una porta può alimentare più ingressi. Per diramare nello stesso modo una linea quantistica bisognerebbe poter produrre due copie di uno stato arbitrario, operazione esclusa dal teorema di non clonazione richiamato nella lezione 1.3.
+In un circuito booleano si può diramare il segnale in uscita da una porta verso più ingressi. Per diramare nello stesso modo una linea quantistica bisognerebbe poter duplicare uno stato arbitrario, operazione esclusa dal teorema di non clonazione richiamato in 1.3. Si può invece usare lo stesso qubit come controllo di più porte successive.
 
 | Simbolo nel circuito | Istruzione | Effetto nella base di calcolo |
 |---|---|---|
@@ -25,18 +25,18 @@ In un circuito booleano il segnale in uscita da una porta può alimentare più i
 | due croci | `swap a, b;` | scambia i valori dei due qubit in ciascun termine |
 | quadrante | `c = measure q;` | misura il qubit nella base di calcolo e registra l’esito nel bit classico |
 
-I programmi del laboratorio impiegano un sottoinsieme del linguaggio **OpenQASM 3**. Le dichiarazioni indicano i qubit, che il simulatore inizializza nello stato $\ket{0}$, e i bit classici destinati a raccogliere gli esiti delle misure. Le istruzioni successive descrivono le operazioni nell’ordine di esecuzione.
+Nei programmi del laboratorio, scritti in un sottoinsieme del linguaggio **OpenQASM 3**, si dichiarano i qubit, che il simulatore inizializza nello stato $\ket{0}$, e i bit classici destinati a registrare gli esiti delle misure. A ciascuna operazione della tabella corrisponde un’istruzione in cui i nomi degli operandi identificano le linee del circuito.
 
 ## Preparazione e misura di una coppia di Bell {#coppia}
 
-Nel primo programma la linea superiore rappresenta il qubit a e quella inferiore il qubit b. Scrivendo le cifre da sinistra a destra nello stesso ordine, si ottiene a partire da $\ket{00}$ la successione
+Nel primo programma il qubit `a` occupa la linea superiore e `b` quella inferiore. Se si scrive a sinistra la cifra di `a` e a destra quella di `b`, le istruzioni `h a;` e `cx a, b;` trasformano lo stato iniziale $\ket{00}$ secondo la successione
 
 $$\ket{00} \mapsto \frac{\ket{00} + \ket{10}}{\sqrt{2}} \mapsto \frac{\ket{00} + \ket{11}}{\sqrt{2}},$$
 
-dove la porta H sul primo qubit produce due termini di uguale ampiezza. Usando il primo qubit come controllo, la CNOT lascia invariato il termine 00 e trasforma 10 in 11. La misura del primo qubit seleziona con uguale probabilità uno dei due termini, in ciascuno dei quali la seconda cifra coincide con la prima.
+in cui la prima freccia indica l’azione di H e la seconda quella della CNOT. Dei due termini di uguale ampiezza prodotti da H, soltanto 10 ha il controllo a uno. La CNOT lo trasforma perciò in 11 e lascia invariato 00. Poiché in entrambi i termini le due cifre coincidono, noto l’esito della prima lettura si può prevedere con certezza quello della seconda.
 
 ```figura nome=coppia
-L’altezza delle colonne rappresenta l’ampiezza di ciascuno stato di base. Nell’ultimo fotogramma la misura del primo qubit ha dato 1 e l’ampiezza di 11 è diventata unitaria.
+Le colonne rappresentano le ampiezze nella base di calcolo. Nell’ultimo fotogramma, relativo a una prova in cui la prima misura ha dato 1, rimane la sola colonna di 11, di altezza uno.
 ```
 
 ```esempio vista=amplitudes
@@ -62,31 +62,37 @@ c[0] = measure b;
 11 1/2
 ```
 
-Con **Esegui** si ottiene la distribuzione delle probabilità, mentre con **Passo** si segue una singola esecuzione. Dopo la prima misura si può selezionare il ramo alternativo e verificare che anche in quel caso il secondo esito concordi con il primo. Nella tabella degli esiti la cifra di sinistra corrisponde al bit di indice 1, al quale il programma assegna il risultato della prima misura. Quella di destra corrisponde al bit di indice 0 e riporta il risultato della seconda.
+Con **Esegui** si ottiene la distribuzione degli esiti. La cifra di sinistra corrisponde a `c[1]`, dove si registra il risultato della lettura di `a`, e quella di destra a `c[0]`, dove si registra quello di `b`.
 
-## Universalità, dimensione e profondità di un circuito {#universalita}
+Per seguire una singola esecuzione si torni all’inizio con «Da capo» e si avanzi con **Passo** fino alla misura di `a`. Si scelga l’altro esito e si misuri `b`, verificando che la seconda cifra concordi con la prima anche nel ramo così selezionato.
 
-La porta NAND è universale per il calcolo booleano perché ogni funzione booleana si può esprimere mediante sole NAND, come si è visto nella lezione 0.3. Per un circuito quantistico l’universalità riguarda le trasformazioni unitarie. Un insieme di porte è **universale** in senso esatto se permette di realizzare ogni trasformazione unitaria con un circuito finito. Nel 1995 Adriano Barenco e collaboratori dimostrarono che per una trasformazione arbitraria su $n$ qubit bastano le porte su un qubit e la CNOT.
+## Universalità delle porte e costo della sintesi di un circuito {#universalita}
 
-La costruzione di Barenco ammette tutte le rotazioni di un qubit. Se si dispone soltanto di un insieme finito di porte, le successioni finite sono numerabili, mentre gli angoli di rotazione formano un continuo. Si richiede allora che ogni trasformazione si possa approssimare con precisione arbitraria, a meno di una fase globale.
+Nel calcolo booleano la porta NAND è universale perché, come si è visto in 0.3, ogni funzione booleana si può esprimere mediante sole NAND. Nel calcolo quantistico un insieme di porte è **universale** in senso esatto se ogni trasformazione unitaria si può realizzare con una successione finita di porte dell’insieme. Nel 1995 Adriano Barenco e collaboratori dimostrarono che per una trasformazione arbitraria su $n$ qubit bastano le porte su un qubit e la CNOT.
 
-Le porte H e T consentono di approssimare le rotazioni di un qubit e, insieme alla CNOT, costituiscono un insieme universale in questo senso. Il teorema di Solovay–Kitaev fornisce un limite superiore al costo dell’approssimazione. Fissata una tolleranza $\varepsilon$ in norma di operatore, per una singola rotazione basta una successione di H e T di lunghezza al più dell’ordine di
+La costruzione di Barenco ammette tutte le rotazioni di un qubit. Già per un asse fissato, gli angoli fra zero e mezzo giro formano un continuo, mentre le successioni finite di porte scelte da un insieme finito sono numerabili. Per un insieme finito di porte si richiede allora che ogni trasformazione si possa approssimare con precisione arbitraria, a meno di una fase globale.
+
+Le porte H e T consentono di approssimare le rotazioni di un qubit e, insieme alla CNOT, costituiscono un insieme universale in questo secondo senso. Per il teorema di Solovay–Kitaev, fissata una tolleranza $\varepsilon$ in norma di operatore, per approssimare una singola rotazione basta una successione di H e T di lunghezza al più dell’ordine di
 
 $$\log^c \frac{1}{\varepsilon},$$
 
-dove $c$ è una costante indipendente dalla precisione richiesta. Se si dimezza la tolleranza, l’argomento della potenza aumenta soltanto del logaritmo di due.
+dove l’esponente $c$ è indipendente dalla precisione richiesta. Dimezzando la tolleranza si raddoppia l’argomento del logaritmo, per cui la base della potenza aumenta del logaritmo di due.
 
-La **dimensione** di un circuito è il numero delle sue porte. Per definirne la **profondità** si dispongono nello stesso strato le operazioni che si possono eseguire in parallelo su qubit disgiunti. La profondità è il minimo numero di strati che rispetta le dipendenze fra le operazioni. Nella preparazione di due coppie di Bell indipendenti, ad esempio, le due H possono agire nel primo strato e le due CNOT nel secondo. Il circuito ha quindi dimensione quattro e profondità due. Per risalire al tempo di esecuzione occorre conoscere anche la durata fisica delle operazioni.
+La **dimensione** di un circuito è il numero delle sue porte. Per calcolarne la **profondità** si raggruppano in uno stesso strato le operazioni eseguibili in parallelo su qubit disgiunti e si cerca il minimo numero di strati compatibile con le dipendenze fra le porte.
 
-Per valutare il costo della sintesi esatta si possono contare i parametri della trasformazione. Una matrice unitaria su $n$ qubit ha un numero di parametri reali indipendenti pari al quadrato del numero di righe, ossia quattro elevato a $n$. Per ogni disposizione fissata delle porte, ciascuna porta su un qubit introduce al più quattro parametri reali e la CNOT nessuno. La sintesi esatta di quasi tutte le matrici unitarie richiede pertanto un numero di porte che cresce esponenzialmente con il numero dei qubit.
+Per preparare due coppie di Bell indipendenti occorrono quattro porte, ma bastano due strati, perché le due H possono agire in parallelo e così pure le due CNOT. La profondità è esattamente due perché, per ciascuna coppia, la CNOT deve seguire la H. Per risalire al tempo di esecuzione occorre conoscere anche la durata fisica delle operazioni.
 
-## Ritorno di fase dalla CNOT al qubit di controllo {#versi}
+Per stimare il costo della sintesi esatta si confronti il numero dei parametri liberi del circuito con quello della trasformazione da realizzare. Per una matrice unitaria su $n$ qubit il numero di parametri reali indipendenti è il quadrato del numero di righe, ossia quattro elevato a $n$. A parità di disposizione delle porte, ciascuna operazione su un qubit introduce al più quattro parametri reali e la CNOT nessuno. La sintesi esatta di quasi tutte le trasformazioni unitarie richiede quindi un numero di porte che cresce esponenzialmente con il numero dei qubit.
 
-Su ciascuno stato della base di calcolo la CNOT conserva il valore del controllo. Per studiarne l’effetto sulle ampiezze di una sovrapposizione, si prepari il bersaglio nello stato $\ket{-}$, autovettore di X con autovalore $-1$. Invertendo il bersaglio nella sola componente in cui il controllo vale uno si ottiene
+## Ritorno di fase sul qubit di controllo {#versi}
+
+Nella base di calcolo la CNOT lascia invariata la cifra di controllo. Se però il controllo è in una sovrapposizione, l’inversione del bersaglio può modificare la fase relativa delle due ampiezze. Si prepari il bersaglio nello stato $\ket{-}$, autovettore di X con autovalore $-1$. Poiché X agisce soltanto nel termine in cui il controllo vale uno, si ottiene
 
 $$(\alpha\ket{0} + \beta\ket{1})\ket{-} \mapsto (\alpha\ket{0} - \beta\ket{1})\ket{-}.$$
 
-Poiché il bersaglio compare come fattore comune nei due termini, il suo stato rimane invariato. Il cambiamento di segno equivale a una porta Z sul controllo e prende il nome di **ritorno di fase**. Nel programma il controllo, preparato nello stato più, passa quindi allo stato meno. L’ultima porta H rende osservabile il cambiamento di fase con una lettura nella base di calcolo.
+Lo stato del bersaglio si raccoglie a fattor comune e il segno meno compare nella seconda ampiezza del controllo. L’effetto sul controllo equivale quindi all’azione di Z e prende il nome di **ritorno di fase**.
+
+Nel programma il controllo passa dallo stato più allo stato meno. Poiché i due stati danno le stesse probabilità nella base di calcolo, per distinguerli si applica H prima della lettura. Si ottiene così uno con certezza.
 
 ```esempio vista=spheres
 // Il circuito rileva sul controllo la fase introdotta dalla CNOT.
@@ -116,13 +122,15 @@ c = measure a;
 
 ## Simulazione classica delle permutazioni e dei circuiti di Clifford {#classico}
 
-Se il registro parte da uno stato della base di calcolo e ogni porta permuta i vettori della base, a ogni passo è occupata una sola delle $2^n$ configurazioni possibili. Per simulare il circuito basta aggiornare gli $n$ bit che individuano la configurazione corrente. La lezione successiva mostra come ricondurre a questo caso il calcolo di una funzione booleana su un ingresso assegnato.
+Se il registro parte da uno stato della base di calcolo e ogni porta permuta i vettori della base, a ciascun passo una sola delle $2^n$ configurazioni possibili ha ampiezza non nulla. Per simulare il circuito basta quindi aggiornare gli $n$ bit che individuano la configurazione corrente. In 3.2 si mostrerà come ricondurre a questo caso il calcolo di una funzione booleana su un ingresso assegnato.
 
-Una simulazione classica efficiente è possibile anche per i circuiti di Clifford, generati dalle porte H, S e CNOT, con ingressi nella base di calcolo e misure nella stessa base. Per il teorema di Daniel Gottesman ed Emanuel Knill, in questo caso il costo della simulazione è polinomiale nel numero dei qubit e delle porte. Fra gli stati che questi circuiti preparano a partire da qubit inizialmente a zero vi sono le coppie di Bell e lo stato GHZ a tre qubit della raccolta di esempi. La presenza di entanglement da sola non garantisce dunque un vantaggio computazionale. La lezione A.9 ne discute il ruolo nella simulazione dei circuiti su stati puri. L’aggiunta della porta T permette di uscire dalla classe di Clifford e rende universale l’insieme delle porte.
+Le porte H, S e CNOT generano i circuiti di Clifford. Per il teorema di Daniel Gottesman ed Emanuel Knill, se la preparazione e le misure avvengono nella base di calcolo, il costo della simulazione classica di questi circuiti è polinomiale nel numero dei qubit e delle porte.
+
+Fra gli stati che si possono preparare in questo modo a partire da qubit inizialmente a zero figurano la coppia di Bell e lo stato GHZ a tre qubit della raccolta di esempi. La presenza di entanglement è dunque compatibile con una simulazione classica efficiente, come si è discusso in A.9 per gli stati puri. Aggiungendo la porta T alle porte di Clifford si ottiene un insieme universale nel senso dell’approssimazione.
 
 ## Esercizio: Scambio di due qubit mediante tre CNOT {#scambio}
 
-Si scambino gli stati dei due qubit impiegando esattamente tre porte `cx`. Poiché le CNOT agiscono per linearità, basta che la stessa successione scambi le due cifre in ciascuno dei quattro stati di base.
+Si realizzi lo scambio degli stati di due qubit impiegando esattamente tre porte `cx`. Per linearità è sufficiente verificare che la successione scelta scambi le due cifre in ciascuno dei quattro stati di base.
 
 ```inizio
 qubit a;
@@ -159,7 +167,7 @@ cx a, b;
 Lo scambio deve impiegare esattamente tre porte cx.
 ```
 ```suggerimento
-Se si calcola lo XOR di due bit e si ripete l’operazione con uno dei due, si ritrova il valore dell’altro.
+Si consideri lo XOR delle due cifre iniziali. Sommandovi di nuovo la prima cifra modulo due si ritrova la seconda, perché il contributo della prima si annulla.
 ```
 ```suggerimento
 Si alternino i ruoli di controllo e bersaglio nelle tre applicazioni della CNOT.

@@ -54,6 +54,10 @@ Le sigle O, A e M indicano rispettivamente le sezioni [Origini](../site/content/
 | 34 | Seconda lettura di Algebra | Ipotesi e passaggi delle dimostrazioni, interpretazione delle figure e dei risultati dei circuiti nelle lezioni A.1–A.12 e nei tre esempi | Parziale |
 | 35 | Seconda lettura di Meccanica | Ipotesi delle dimostrazioni, passaggio dai modelli classici a quelli quantistici e interpretazione dei risultati nelle lezioni M.1–M.10 e nei tre esempi | Completata |
 | 36 | Seconda lettura di Fenomeni | Fase relativa, basi di misura e contrasto delle frange nelle lezioni 1.1–1.4 e nei due esempi | Completata |
+| 37 | Seconda lettura di Matematica | Basi di misura, unitarietà, osservabili, dispersione degli esiti e correlazioni nelle lezioni 2.1–2.5 e nei due esempi | Completata |
+| 38 | Seconda lettura di Circuiti | Ordine delle porte, ripristino degli ausiliari e numero di interrogazioni nelle lezioni 3.1–3.3 e nei tre esempi | Completata |
+| 39 | Seconda lettura di Stringhe nascoste | Costo delle interrogazioni, segni delle ampiezze e rango del sistema nelle lezioni 4.1–4.3 e nei due esempi | Parziale |
+| 40 | Seconda lettura della trasformata di Fourier e della stima della fase | Lezione 5.1, sezione di 5.3 sull’algoritmo di Euclide e primo esempio del modulo 5 | Parziale |
 
 ## Verifica e registro
 
@@ -607,3 +611,63 @@ Rispetto alla tappa 35 restano invariati i 23 identificatori, le 80 espressioni 
 In Chromium, a 320 e 1366 pixel di larghezza, si sono controllati i 25 fotogrammi delle cinque figure, i quattro esercizi con i sei suggerimenti e le probabilità dei nove programmi. Nell’esperimento delle due fenditure si sono simulati 10 000 arrivi per ciascuna delle tre regolazioni a 0°, 45° e 90°. I valori del contrasto indicati dal simulatore sono rispettivamente 1, 0,71 e 0.
 
 Le tappe 34–36 sono raccolte nella [versione 1.9.18](cronologia.md#1918).
+
+### Tappa 37 · Seconda lettura di Matematica
+
+Si sono rilette le cinque lezioni e i [due esempi di Matematica](../site/content/it/examples/2.md), comprese le didascalie, i commenti ai programmi e le soluzioni degli esercizi. Dei 105 passi modificati, nove sono titoli di sezioni o di esempi.
+
+In [2.1](../site/content/it/lessons/2/01-vettori.md) si riprende lo stato di ampiezze 3/5 e 4/5 preparato in 1.2. Una misura lungo i cammini dell’interferometro dà probabilità 9/25 e 16/25. Per calcolare le probabilità alle uscite, 49/50 e 1/50, si esprime lo stesso vettore nella base di Hadamard. In [2.2](../site/content/it/lessons/2/02-porte.md) si dimostra la necessità della condizione di unitarietà imponendo la conservazione della norma per due sovrapposizioni di uguale peso. Con la prima scelta della fase relativa si annulla la somma degli elementi fuori diagonale, con la seconda la loro differenza.
+
+In [2.3](../site/content/it/lessons/2/03-osservabili.md) si confrontano la selezione di un solo fascio a ogni magnete e la registrazione di entrambi gli esiti intermedi nel circuito. Sostituendo alla misura intermedia di X una misura di Z si è ottenuto 000 con certezza. In [2.4](../site/content/it/lessons/2/04-misura.md) la didascalia della figura sulle medie spiega perché al centesimo risultato la curva esca dalla fascia di un errore standard. Nelle prime cento prove della simulazione si contano 24 esiti positivi e 76 negativi, con media −0,52 e scarto assoluto 0,24 dal valore atteso.
+
+In [2.5](../site/content/it/lessons/2/05-tensore.md) si ricostruiscono i due fattori di uno stato prodotto a partire da una riga non nulla della matrice delle ampiezze. Per la coppia di Bell si sono eseguite le quattro combinazioni di misure della disuguaglianza CHSH. Le prime tre correlazioni valgono circa 0,707, la quarta circa −0,707. Per ciascuna coppia di ingressi la probabilità di vittoria è circa 0,854. Fra le 16 strategie classiche deterministiche, otto vincono per tre coppie di ingressi e otto per una sola.
+
+Nel primo esempio si è aggiunta una porta H su ciascun qubit dopo le quattro rotazioni. Si sono ottenute soltanto le stringhe 00 e 10, entrambe con probabilità 1/2. La stessa distribuzione compare nel secondo esempio, in cui si misura X su un qubit di una coppia di Bell e su un qubit indipendente nello stato più. Preparando entrambi i qubit misurati nello stato più, si è ottenuto 00 con certezza.
+
+Rispetto alla versione 1.9.18 restano invariati i 30 identificatori, le 154 espressioni matematiche in linea, le 24 formule isolate, la tabella, le fonti, i programmi e i risultati attesi. Gli indici analitici italiano e inglese conservano le stesse destinazioni. Sono state superate 152 prove unitarie e le verifiche di stile e integrità. In Chromium, a 320 e 1366 pixel di larghezza, si sono controllati i 22 fotogrammi delle cinque figure, gli undici programmi, i cinque suggerimenti e i cinque esercizi. Il correttore ha accettato le soluzioni e respinto i programmi iniziali e le sei risposte errate.
+
+### Tappa 38 · Seconda lettura di Circuiti
+
+La seconda lettura ha interessato le tre lezioni e i [tre esempi di Circuiti](../site/content/it/examples/3.md), comprese le didascalie, i commenti ai programmi e le soluzioni degli esercizi. Fra gli 87 passi modificati figurano dodici titoli di sezioni o di esempi.
+
+In [3.1](../site/content/it/lessons/3/01-leggere.md) si confrontano i due ordini in cui si possono applicare H e CNOT a partire dallo stato 00. Se si applica prima H al controllo, si prepara una coppia di Bell e si leggono 00 e 11 con uguale probabilità. Se si applica prima la CNOT, il bersaglio rimane nello stato zero e si leggono 00 e 10, ancora con uguale probabilità.
+
+In [3.2](../site/content/it/lessons/3/02-reversibile.md) si segue il qubit ausiliario durante il calcolo di una congiunzione. Al termine del circuito l’entropia nulla indica che il qubit è separato dal resto del registro. Per verificare che sia tornato allo stato zero si legge la quarta cifra di ciascuna delle otto righe della tabella.
+
+In [3.3](../site/content/it/lessons/3/03-deutsch.md) si ricava l’ampiezza della stringa nulla dalla prima riga della matrice di Hadamard. Nell’esempio a tre bit di Deutsch–Jozsa si spiega come passare dalle otto righe della scheda Ampiezze ai quattro possibili esiti della misura. Le righe 1000 e 1001, per esempio, differiscono soltanto per il valore del bersaglio. Ciascuna contribuisce per 1/8 alla probabilità di leggere 100, che vale dunque 1/4.
+
+Per gli esempi si sono verificati l’informazione mutua di ciascuna coppia di qubit dello stato GHZ, i quattro risultati del semisommatore e tutti i 64 elementi della matrice ottenuta scomponendo la porta di Toffoli.
+
+Rispetto alla tappa 37 restano invariati i 20 identificatori, le 57 espressioni matematiche in linea, le 11 formule isolate, la tabella, le fonti, i programmi e i risultati attesi. Gli indici analitici italiano e inglese conservano le stesse destinazioni. Sono state superate 152 prove unitarie e le verifiche di stile e integrità. In Chromium, a 320 e 1366 pixel di larghezza, si sono controllati i 12 fotogrammi delle tre figure, i nove programmi, i cinque suggerimenti e i tre esercizi. Il correttore ha accettato le soluzioni e respinto i programmi iniziali e le quattro risposte errate.
+
+### Tappa 39 · Seconda lettura di Stringhe nascoste
+
+Nelle tre lezioni e nei [due esempi di Stringhe nascoste](../site/content/it/examples/4.md) si sono rivisti 106 passi, fra cui tredici titoli. La tappa rimane parziale per gli stessi brani indicati nella tappa 18. Conservano la formulazione precedente il capoverso di 4.2 su Goldreich e Levin e, in 4.3, la tabella dei gruppi e i due capoversi successivi.
+
+In [4.1](../site/content/it/lessons/4/01-oracoli.md) si riprende il circuito a dieci porte di 3.3 per distinguere la dimensione del circuito dal numero di chiamate all’oracolo. Nella dimostrazione dell’inclusione di BQP in PSPACE si spiega perché basti confrontare con 1/2 una stima della probabilità di accettazione con errore assoluto inferiore a 1/6.
+
+In [4.2](../site/content/it/lessons/4/02-bernstein.md) si esplicita il passaggio dal limite sulla probabilità media di successo alla garanzia richiesta per ciascuna stringa. La didascalia della figura per 101 tiene conto dell’ordine in cui si applicano le ultime tre porte H. Dopo le prime due, nel registro d’ingresso hanno ampiezza non nulla 100 e 101 nella figura, 001 e 101 nel simulatore. Si sono eseguiti entrambi i circuiti e in entrambi i casi la terza porta lascia soltanto 101.
+
+In [4.3](../site/content/it/lessons/4/03-simon.md) si distingue il tempo medio di attesa per raggiungere il rango richiesto dalla probabilità di non raggiungerlo in un numero prefissato di prove. Nel caso a tre bit, tre dei quattro esiti possibili aumentano il rango da zero a uno e soltanto due lo aumentano da uno a due. Le attese medie sono quindi 4/3 e 2 esecuzioni, per un totale di 10/3.
+
+Nel primo esempio si è sostituito l’indice 1 con 0 nel ciclo delle CNOT, ottenendo 110001 in luogo di 110010. Nello SWAP test la probabilità di leggere zero è 3/4 per gli stati zero e più, uno per due stati più e 1/2 per gli stati zero e uno.
+
+Rispetto alla tappa 38 restano invariati i 19 identificatori, le 166 espressioni matematiche in linea, le 17 formule isolate, le tabelle, le fonti, i programmi e i risultati attesi. Gli indici analitici italiano e inglese conservano le stesse destinazioni. Sono state superate 152 prove unitarie e le verifiche di stile e integrità.
+
+In Chromium, a 320 e 1366 pixel di larghezza, si sono controllati i 23 fotogrammi delle cinque figure, i sei programmi, i quattro suggerimenti e i tre esercizi. Il correttore ha accettato le tre soluzioni e respinto i programmi iniziali e le quattro risposte errate. Si sono provate anche due varianti per ciascuno degli esercizi di 4.2 e 4.3. In entrambi i casi il correttore ha accettato la soluzione equivalente e respinto quella che riproduceva la distribuzione degli esiti senza rispettare i vincoli sull’oracolo.
+
+### Tappa 40 · Seconda lettura della trasformata di Fourier e della stima della fase
+
+Si sono rivisti 43 passi, fra cui sette titoli, negli stessi testi della tappa 19. La revisione del modulo rimane parziale. Le lezioni 5.2 e 5.4, le altre sezioni di 5.3 e il secondo esempio conservano la formulazione precedente.
+
+In [5.1](../site/content/it/lessons/5/01-fourier.md) si riprende la convenzione di segno di A.4 e si spiega perché, nella trasformata rapida, il calcolo dei contributi degli indici pari e dispari serva per due coefficienti. Per il circuito a due qubit si sono confrontate con la (2) le quattro colonne della matrice. Con ingresso 01 le quattro ampiezze hanno modulo 1/2 e fasi di 0°, 90°, 180° e 270°. La lezione si conclude con l’onda di A.6 da cui prende avvio. Nel calcolo dell’ampiezza di 011 gli otto contributi valgono ciascuno 1/8 e la lettura è certa.
+
+Nel [primo esempio](../site/content/it/examples/5.md#fase_intermedia) si confrontano le stime di una fase di 0,3 giri con tre e quattro qubit. Per uno scarto massimo di un sedicesimo di giro, con tre qubit è ammissibile la sola lettura 010, di probabilità circa 0,578. Con quattro qubit sono ammissibili 0101 e 0100. La probabilità di leggere il punto più vicino è circa 0,876 e quella di rientrare nella tolleranza è circa 0,931. Si sono confrontate le distribuzioni del laboratorio con quelle ricavate dalla somma delle ampiezze.
+
+Nella [sezione di 5.3 sull’algoritmo di Euclide](../site/content/it/lessons/5/03-frazioni.md#euclide) si distingue la parte intera di 11/16, pari a zero, dai quozienti 1, 2 e 5 delle tre divisioni. Si sono controllati i resti, il numero di quadrati di ciascun lato nella figura e i quattro convergenti 0/1, 1/1, 2/3 e 11/16.
+
+Nei passi rivisti restano invariati rispetto alla tappa 39 i sette identificatori, le 48 espressioni matematiche in linea, le cinque formule isolate, le fonti, i programmi e i risultati attesi. Gli indici analitici italiano e inglese conservano le stesse destinazioni.
+
+Sono state superate 152 prove unitarie e le verifiche di stile e integrità. In Chromium, a 320 e 1366 pixel di larghezza, si sono controllati gli otto fotogrammi delle due figure, le direzioni delle quattro frecce nella scheda Ampiezze, i tre programmi e la variante a tre qubit. Nell’esercizio di 5.1 il correttore ha accettato sia le due H sia le due rotazioni di un quarto di giro attorno all’asse y. Ha respinto il programma iniziale, la risposta con una sola H, quella con uno scambio superfluo e quella con le rotazioni attorno all’asse x, che producono le stesse probabilità con fasi diverse.
+
+Le tappe 37–40 sono raccolte nella [versione 1.9.19](cronologia.md#1919).
