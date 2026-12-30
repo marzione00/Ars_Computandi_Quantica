@@ -64,6 +64,7 @@ Le sigle O, A e M indicano rispettivamente le sezioni [Origini](../site/content/
 | 44 | Seconda lettura del glossario, voci 1–49 | Dai fondamenti classici all’algebra, con particolare attenzione alle ipotesi e agli esempi numerici | Completata |
 | 45 | Seconda lettura del glossario, voci 50–101 | Dall’hamiltoniana all’algoritmo di Deutsch–Jozsa, con le didascalie delle figure e dei circuiti | Completata |
 | 46 | Seconda lettura del glossario, voci 102–141 | Modello a interrogazioni, trasformata di Fourier, ricerca, protocolli, correzione degli errori e impiego delle chiavi | Parziale |
+| 47 | Seconda lettura della guida e delle pagine introduttive | Lettura dei risultati, schede del laboratorio, presentazioni e rinvii nelle cinque pagine | Parziale |
 
 ## Verifica e registro
 
@@ -779,3 +780,15 @@ Nelle 32 voci restano invariati i titoli, gli identificatori, le 42 espressioni 
 Sono state superate le 152 prove unitarie e le verifiche di stile e integrità.
 
 Le tappe 44, 45 e 46 sono raccolte nella [versione 1.9.22](cronologia.md#1922).
+
+### Tappa 47 · Seconda lettura della guida e delle pagine introduttive
+
+Nella [guida del laboratorio](../site/content/it/guida.md) si sono distinte le operazioni che riguardano il circuito nel suo insieme da quelle che permettono di seguire una singola esecuzione. Il salvataggio dei programmi ha ora una sezione propria. La guida comprende sei sezioni. Conserva le due formule, il programma di campionamento, le 13 righe della tabella di OpenQASM 3 e i nomi dei comandi.
+
+Nel primo esempio la barra indica la probabilità di leggere 1, pari al 50%. Fra un campione di cento misure e il successivo il tratto verticale si sposta dal 47% al 51%. Il testo ora specifica anche quando la tabella lascia posto a un grafico. In Chromium si sono controllate in entrambe le lingue le posizioni dei due indicatori, il passaggio da 16 a 32 esiti, gli otto valori riportati nella didascalia del grafico e l’ordine dei qubit negli stati 001 e 10.
+
+Nelle cinque pagine si sono rivisti 46 testi, comprese le descrizioni per i motori di ricerca e i testi alternativi delle quattro figure della [pagina iniziale](../site/index.html). Le undici presentazioni dei moduli e delle parti introduttive sono riportate anche nel laboratorio. Il collegamento agli esperimenti apre la simulazione delle due fenditure, ora descritta prima degli esempi sulla barriera e sullo spin. Nella [bibliografia](../site/bibliografia.html) si sono riviste l’introduzione, la didascalia della scala cronologica e dodici presentazioni. Restano invariate la presentazione del modulo 5 e quella della sezione bibliografica corrispondente. Nei [crediti](../site/crediti.html) le condizioni di licenza, le attribuzioni e il modello di citazione conservano la formulazione precedente.
+
+Per mantenere la corrispondenza fra le edizioni si sono aggiornate le chiavi dei dizionari di traduzione. Gli interventi sul testo inglese riguardano la suddivisione della guida, la rappresentazione delle distribuzioni con più di 16 esiti, la presentazione del modulo 4 e il collegamento all’esperimento con le due fenditure.
+
+Tre prove unitarie confrontano le quantità effettive con le espressioni che accompagnano i conteggi nella pagina iniziale. Si sono ripristinate le locuzioni previste dalle prove per le 68 lezioni, le 141 voci e le 77 opere. Sono quindi riuscite tutte le 152 prove, oltre alle verifiche di stile e integrità. Per le cinque pagine di entrambe le edizioni si sono controllate la disposizione del testo a 320, 360, 390 e 1366 pixel di larghezza e l’accessibilità con axe-core a 360 e 1366 pixel. La pagina iniziale italiana è stata ricontrollata dopo il ripristino delle tre locuzioni.
