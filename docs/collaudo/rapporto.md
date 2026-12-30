@@ -1,6 +1,6 @@
-# 1.9.21 · Stato delle verifiche
+# 1.9.22 · Stato delle verifiche
 
-Il collaudo del 30 dicembre 2026 si è svolto su Linux con Node.js 24.24, Python 3.12, Playwright 1.62 e Chromium 131. Le prove hanno riguardato la versione 1.9.21 con la tappa 43 della rilettura italiana. I sette gruppi di prove nel browser sono stati eseguiti in più sessioni sullo stesso insieme di file.
+Il collaudo del 30 dicembre 2026 si è svolto su Linux con Node.js 24.24, Python 3.12, Playwright 1.62 e Chromium 131. Le prove hanno riguardato la versione 1.9.22 con le tappe 44, 45 e 46 della rilettura italiana. I sette gruppi di prove nel browser sono stati eseguiti in più sessioni sullo stesso insieme di file.
 
 ## Verifiche
 
@@ -10,14 +10,24 @@ Il collaudo del 30 dicembre 2026 si è svolto su Linux con Node.js 24.24, Python
 | Prove unitarie | Le 152 prove sono state superate. Riguardano il linguaggio, il simulatore, gli esperimenti, le figure, i contenuti delle due edizioni, i rimandi, le traduzioni e le dipendenze fra moduli. |
 | Lezioni ed esempi | Per ciascuna lingua si sono verificati 103 programmi e 35 esercizi. Dove il testo riporta gli esiti, i valori coincidono con quelli calcolati. Per tre esempi con numerosi esiti si è controllata la sola esecuzione. Il correttore ha accettato le soluzioni e respinto i programmi iniziali e le risposte errate sottoposte alla prova. |
 | Laboratorio | In `laboratory.py` si sono aperte le 68 lezioni e si sono eseguiti i programmi dalle pagine. La prova comprende le cinque viste del circuito, l’editor, i file, i collegamenti, gli esercizi, 30 domande con risposta, 66 problemi con svolgimento e i comandi dei 19 esperimenti. |
-| Figure | Per ciascuna lingua `figures.py` ha verificato che i 559 fotogrammi delle 142 figure rientrassero nelle rispettive cornici. Si sono provati anche l’avvio, la pausa e la ripresa delle animazioni. |
+| Figure | In ciascuna lingua i 559 fotogrammi delle 142 figure rientrano nelle rispettive cornici. Si sono provati anche l’avvio, la pausa e la ripresa delle animazioni. |
 | Glossario | In ciascuna lingua si sono controllate le 141 voci, comprese le 121 figure con 471 fotogrammi e i 20 circuiti. Si sono provati la ricerca, i filtri per modulo, i due indici, i rinvii fra le voci e le lezioni e la lettura su schermi stretti. |
 | Inglese | La prova `english.py` non ha rilevato parole italiane nelle pagine, nelle lezioni, nelle viste del laboratorio, negli esercizi, nella guida e negli esperimenti. |
 | Accessibilità | In `accessibility.py` axe-core 4.14.1 ha esaminato 44 schermate con due temi e a due larghezze, senza rilevare violazioni. Con la tastiera si sono provati il passaggio fra le schede, l’avanzamento nel circuito e l’uscita dall’editor. |
 | Sicurezza | La prova `attacks.py` ha verificato il trattamento di testi non attendibili e di 11 valori in cinque posizioni dell’indirizzo, oltre al rifiuto di uno script alterato. Fra le pagine esterne provate, soltanto il sito personale di Marzio De Corato ha potuto incorporare il laboratorio. |
 | Uso senza rete | Su un server HTTPS locale `offline.py` ha verificato la disponibilità dei 393 file memorizzati alla prima visita, il ripristino delle copie alterate o mancanti e il passaggio a una nuova versione. |
-| Sito pubblicato | Dopo la pubblicazione si confrontano con la versione locale le pagine iniziali, i crediti e le lezioni nelle due lingue. |
+| Sito pubblicato | Dopo la pubblicazione si confrontano con la versione locale le pagine iniziali, i crediti, il glossario e un campione di lezioni nelle due lingue. |
 | Integrità | Sono state verificate le impronte SHA-256 di 394 file e gli attributi di integrità di 98 risorse locali. |
+
+## Glossario italiano nella 1.9.22
+
+Il confronto con la versione 1.9.21 riguarda le 132 definizioni e le 132 didascalie riviste nelle [tappe 44, 45 e 46](../rilettura-italiana.md#tappa-44--seconda-lettura-del-glossario-dai-fondamenti-classici-allalgebra). In queste voci sono rimasti invariati i titoli, gli identificatori, le 189 espressioni matematiche, i 299 rinvii alle lezioni, i 350 collegamenti fra voci e i 20 programmi. Le altre nove voci conservano per intero il testo precedente. L’indice analitico, l’indice dei nomi e il glossario inglese coincidono con quelli della 1.9.21.
+
+Per la prova di aggiornamento si sono aperti i crediti italiani e inglesi della versione 1.9.21 in due schede. Durante l’attesa dell’attivazione della nuova versione si è verificata la presenza di due copie di 393 file ciascuna. Chiuse entrambe le schede, si sono riaperti i crediti senza rete e si è controllato che nel browser fosse rimasta la sola versione 1.9.22. Il testo integrale del glossario italiano coincide con quello preparato per la pubblicazione. A 320 pixel di larghezza si sono inoltre verificati l’apertura diretta di otto voci, la posizione del focus da tastiera, la visibilità delle figure e il testo delle didascalie.
+
+Le prove di sicurezza e di funzionamento senza rete hanno usato il server previsto dal progetto. Per le altre prove si sono serviti i file della stessa versione su connessioni HTTP persistenti con memorizzazione locale. Per le figure delle lezioni e del glossario si sono eseguiti direttamente nella pagina l’avanzamento e il ritorno fra fotogrammi, il controllo dei contatori e la verifica geometrica delle cornici con la funzione di `figures.py`. Nel glossario si è atteso fino a 60 secondi per la comparsa di ciascun disegno.
+
+Nella prima esecuzione del laboratorio, dopo l’apertura delle 68 lezioni, Chromium ha segnalato una richiesta non riuscita. Il messaggio non ne indicava l’indirizzo. Si è ripetuto l’intero gruppo di prove registrando le richieste interrotte e attendendo il caricamento dei caratteri e due fotogrammi prima di interagire con la pagina. L’errore non si è ripresentato. Non è stato necessario modificare il sito.
 
 ## Calcolabilità e costo della simulazione nella 1.9.21
 

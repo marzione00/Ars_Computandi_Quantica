@@ -61,6 +61,9 @@ Le sigle O, A e M indicano rispettivamente le sezioni [Origini](../site/content/
 | 41 | Seconda lettura di Grover | Costo della ricerca, scelta del numero di iterazioni e amplificazione di ampiezza nelle lezioni 6.1–6.3 e nei due esempi | Completata |
 | 42 | Seconda lettura di Protocolli | Sezioni di 7.1 sulla non clonazione, la trasmissione ideale e le ipotesi di sicurezza, lezioni 7.2–7.5 e tre esempi | Parziale |
 | 43 | Seconda lettura del modulo 8 | Tempi di migrazione in 8.1, dati trasmessi con ML-KEM in 8.3, calcolabilità e costo della simulazione in 8.4 | Parziale |
+| 44 | Seconda lettura del glossario, voci 1–49 | Dai fondamenti classici all’algebra, con particolare attenzione alle ipotesi e agli esempi numerici | Completata |
+| 45 | Seconda lettura del glossario, voci 50–101 | Dall’hamiltoniana all’algoritmo di Deutsch–Jozsa, con le didascalie delle figure e dei circuiti | Completata |
+| 46 | Seconda lettura del glossario, voci 102–141 | Modello a interrogazioni, trasformata di Fourier, ricerca, protocolli, correzione degli errori e impiego delle chiavi | Parziale |
 
 ## Verifica e registro
 
@@ -730,3 +733,49 @@ Rispetto alla versione 1.9.20 restano invariati i 17 identificatori di sezione, 
 Sono state superate 152 prove unitarie e le verifiche di stile e integrità. In Chromium, a 320 e 1366 pixel di larghezza, si sono verificati i collegamenti a nove sezioni, le quattro tabelle, gli undici fotogrammi delle due figure, il programma di campionamento e la variante senza le ultime quattro porte H. Per l’esercizio si sono controllati il suggerimento e la soluzione. Il correttore ha accettato anche una seconda disposizione delle porte e respinto il programma iniziale, le due risposte errate della lezione e una variante di profondità quattro.
 
 La tappa 43 è inclusa nella [versione 1.9.21](cronologia.md#1921).
+
+### Tappa 44 · Seconda lettura del glossario dai fondamenti classici all’algebra
+
+Si sono rilette le prime 49 voci, da [Macchina di Turing](../site/content/it/glossario.md#macchina-di-turing) a [Codice lineare](../site/content/it/glossario.md#codice-lineare). Si sono riviste 48 definizioni con le rispettive didascalie. La voce Funzione unidirezionale conserva la formulazione precedente.
+
+Nella voce sul problema dell’arresto si precisa perché si sottopongono all’algoritmo ipotetico due copie della stessa descrizione. La prima identifica la macchina e la seconda ne costituisce l’ingresso. La voce Riduzione esplicita il verso dell’implicazione che permette di trasferire un risultato di indecidibilità. Nella didascalia del calcolo reversibile si riportano gli stati del registro prima e dopo ciascuna porta di Toffoli. Preparando i due controlli a uno si passa da 110 a 111 e poi di nuovo a 110.
+
+Nella figura di meccanica statistica il 50% indica la classe che raggruppa le configurazioni con un numero di molecole a sinistra compreso fra 45 e 54 su cento. La probabilità della classe, data dalla somma delle dieci probabilità binomiali, è circa il 68%. Nelle voci dedicate alla misura si seguono le ipotesi rappresentate dai tre riquadri della figura e si precisa come mutino nelle diverse interpretazioni.
+
+Nella voce Delta di Dirac si confrontano le medie della stessa funzione calcolate con pesi gaussiani di area unitaria. Dimezzando due volte la deviazione standard, da 0,2 a 0,1 e poi a 0,05, si ottengono rispettivamente 0,66, 0,54 e 0,51. Nello stato a prodotto di matrici si ricavano dai ranghi dei sette tagli le dimensioni delle matrici. Il conteggio dà 128 elementi per i quattro qubit centrali e 40 per i restanti quattro.
+
+Il confronto con la versione 1.9.21 conferma che nelle prime 49 voci sono invariati i titoli, gli identificatori, le 70 espressioni matematiche, i 96 rinvii alle lezioni, i 125 collegamenti fra voci e il programma. In Chromium si sono verificati i titoli, i testi delle didascalie e le destinazioni dei collegamenti a 320, 360, 390 e 1366 pixel di larghezza. Si sono controllati i 185 fotogrammi delle 48 figure e, nel laboratorio, il programma originale e la variante con i controlli a uno.
+
+Sono state superate le 152 prove unitarie e le verifiche di stile e integrità.
+
+### Tappa 45 · Seconda lettura del glossario dalla meccanica agli algoritmi
+
+Si sono riviste le 52 definizioni da [Hamiltoniana](../site/content/it/glossario.md#hamiltoniana) ad [Algoritmo di Deutsch–Jozsa](../site/content/it/glossario.md#deutsch-jozsa) e le didascalie di 41 figure e undici circuiti.
+
+Nella voce sul principio di Fermat la condizione di stazionarietà del tempo di percorrenza precede il caso particolare del passaggio dall’aria all’acqua. Nella figura il tratto in acqua si accorcia e il tempo di percorrenza scende da 9,729 a 9,674 nanosecondi. Nella voce sulla corrente di probabilità si spiega come, all’istante iniziale, la particella possa avere maggiore probabilità di trovarsi a sinistra anche se la corrente è nulla in ogni punto della buca.
+
+Nella voce Sovrapposizione il confronto con una miscela a pesi uguali riguarda due basi di misura. Per verificare la didascalia si sono aggiunte due letture alla fine del circuito. Conservando anche il bit della misura intermedia si ottengono quattro stringhe equiprobabili, nelle quali il qubit q dà sempre zero.
+
+Nel circuito della voce Porta CNOT l’ingresso 00 da solo non consente di riconoscere quale qubit agisca da controllo. Si sono provati anche gli ingressi 01 e 10, che danno rispettivamente 11 e 10. Per le matrici di Pauli e le porte di fase si sono controllate le fasi relative completando i circuiti con altre porte prima della misura.
+
+Sono rimasti invariati i titoli, gli identificatori, le 77 espressioni matematiche, i 132 rinvii alle lezioni, i 139 collegamenti fra voci e gli undici programmi. In Chromium, a 320, 360, 390 e 1366 pixel di larghezza, si sono controllati la disposizione del testo, le formule, le didascalie e i collegamenti. Si sono esaminati i 155 fotogrammi delle figure e si sono confrontati gli esiti degli undici programmi e delle cinque varianti con le rispettive previsioni.
+
+Nella prima esecuzione in parallelo uno dei casi della prova sull’interruzione dei programmi di lunghezza eccessiva ha superato il limite di 1,5 secondi. Alla ripetizione in serie la prova è riuscita con lo stesso limite.
+
+Sono state superate le 152 prove unitarie e le verifiche di stile e integrità.
+
+### Tappa 46 · Seconda lettura del glossario dagli oracoli a ML-KEM
+
+Fra [Oracolo e interrogazioni](../site/content/it/glossario.md#oracolo) e [ML-KEM](../site/content/it/glossario.md#ml-kem) si sono riviste 32 definizioni e le didascalie di 24 figure e otto circuiti. Come nella tappa 25, la revisione è parziale. Le voci 112–115, 135 e 138–140 mantengono il testo precedente.
+
+Nella voce Equazioni binarie si precisa quali soluzioni si contano nel problema di Simon. L’equazione ottenuta dalla lettura 010 ammette quattro soluzioni, tre delle quali non nulle. Nella voce sul diffusore si riconduce la regola per le singole ampiezze alla riflessione rispetto alla direzione della sovrapposizione uniforme. Con una soluzione fra otto elementi, dopo la prima iterazione l’ampiezza della soluzione è circa 0,884 e il suo quadrato vale circa 0,781.
+
+Per la codifica superdensa e il teletrasporto si indica quali qubit possiedano Alice e Bob prima e dopo la comunicazione. Nella voce Sindrome si spiega perché la scelta della correzione dipenda dalle ipotesi sul rumore. Per la voce sulla soglia si distingue il fattore di riduzione dell’errore misurato nell’esperimento da quello assunto nel modello della figura.
+
+Si sono eseguiti gli otto programmi e sei varianti. Per lo scambio di entanglement si è invertito il circuito di preparazione della coppia di Bell sui due qubit esterni. Dopo le correzioni si legge 00 per ciascuno dei quattro esiti della misura sui due qubit interni. Nello SWAP test la probabilità di leggere zero passa da 3/4 per la coppia proposta a 1 per due stati uguali e a 1/2 per due stati ortogonali.
+
+Nelle 32 voci restano invariati i titoli, gli identificatori, le 42 espressioni matematiche, i 73 rinvii alle lezioni, gli 89 collegamenti fra voci e gli otto programmi. In Chromium si sono verificati i 100 fotogrammi delle figure. Le prove a 320, 360, 390 e 1366 pixel di larghezza hanno riguardato la disposizione del testo, le formule, le didascalie e le destinazioni dei collegamenti.
+
+Sono state superate le 152 prove unitarie e le verifiche di stile e integrità.
+
+Le tappe 44, 45 e 46 sono raccolte nella [versione 1.9.22](cronologia.md#1922).
