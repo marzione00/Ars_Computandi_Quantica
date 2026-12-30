@@ -65,6 +65,7 @@ Le sigle O, A e M indicano rispettivamente le sezioni [Origini](../site/content/
 | 45 | Seconda lettura del glossario, voci 50–101 | Dall’hamiltoniana all’algoritmo di Deutsch–Jozsa, con le didascalie delle figure e dei circuiti | Completata |
 | 46 | Seconda lettura del glossario, voci 102–141 | Modello a interrogazioni, trasformata di Fourier, ricerca, protocolli, correzione degli errori e impiego delle chiavi | Parziale |
 | 47 | Seconda lettura della guida e delle pagine introduttive | Lettura dei risultati, schede del laboratorio, presentazioni e rinvii nelle cinque pagine | Parziale |
+| 48 | Seconda lettura delle note bibliografiche | Contributo degli autori, attribuzioni storiche e corrispondenza con le lezioni | Parziale |
 
 ## Verifica e registro
 
@@ -792,3 +793,15 @@ Nelle cinque pagine si sono rivisti 46 testi, comprese le descrizioni per i moto
 Per mantenere la corrispondenza fra le edizioni si sono aggiornate le chiavi dei dizionari di traduzione. Gli interventi sul testo inglese riguardano la suddivisione della guida, la rappresentazione delle distribuzioni con più di 16 esiti, la presentazione del modulo 4 e il collegamento all’esperimento con le due fenditure.
 
 Tre prove unitarie confrontano le quantità effettive con le espressioni che accompagnano i conteggi nella pagina iniziale. Si sono ripristinate le locuzioni previste dalle prove per le 68 lezioni, le 141 voci e le 77 opere. Sono quindi riuscite tutte le 152 prove, oltre alle verifiche di stile e integrità. Per le cinque pagine di entrambe le edizioni si sono controllate la disposizione del testo a 320, 360, 390 e 1366 pixel di larghezza e l’accessibilità con axe-core a 360 e 1366 pixel. La pagina iniziale italiana è stata ricontrollata dopo il ripristino delle tre locuzioni.
+
+### Tappa 48 · Seconda lettura delle note bibliografiche
+
+Delle 77 note della [bibliografia ragionata](../site/bibliografia.html) se ne sono rilette 67 e riscritte 56. La revisione resta parziale. Le dieci note escluse sono le stesse indicate nel [registro della tappa 26](#tappa-26--guida-del-laboratorio-pagine-del-sito-e-bibliografia-ragionata). Si è conservata la formulazione delle undici note su Howard, Dirac (1939), Moler e Van Loan, Merzbacher, Gleason, Feynman e collaboratori (1957), Robertson, Heideman e collaboratori, Zalka, Wiesner e il rapporto del NIST del 2026.
+
+Nella [nota su Turing](../site/bibliografia.html#turing-1936) il rinvio al § 9 suggerisce di confrontare le operazioni ammesse dal modello formale con quelle del calcolo eseguito a mano. Nelle note su Kuhn e Darrigol si attribuisce a Kuhn l’interpretazione della suddivisione dell’energia proposta da Planck e si precisa il carattere controverso di tale lettura. Per i lavori di Schrödinger si distingue la prima comunicazione sui livelli energetici dell’idrogeno dalla seconda, in cui si sviluppa l’analogia con l’ottica.
+
+La [nota sull’esperimento di Bologna](../site/bibliografia.html#merli-1976) precisa che Merli, Missiroli e Pozzi impiegarono un biprisma elettronico. Nella simulazione della lezione 1.1 gli elettroni attraversano un apparato a due fenditure. Per gli articoli su Deutsch–Jozsa e Simon si esplicita quale differenza rimanga fra i costi dei due modelli quando si ammette una probabilità di errore limitata.
+
+Il confronto con la versione 1.9.22 conferma che i 77 riferimenti bibliografici e i 67 DOI sono rimasti invariati, come i 250 collegamenti e gli undici riferimenti agli stili e alle altre risorse nell’intestazione. Le 75 righe di rinvii alle lezioni coincidono con le precedenti. Sono invariati anche il disegno cronologico e il testo della pagina inglese.
+
+Per i manuali di Nielsen e Chuang e di Arora e Barak, un controllo richiede che sia esplicita l’assenza di citazioni dirette nelle lezioni. Dopo il ripristino della dicitura prevista dal controllo sono riuscite le 152 prove unitarie e le verifiche di stile e integrità. In Chromium si sono controllate le note a 320, 360, 390 e 1366 pixel di larghezza, l’accessibilità con axe-core a 360 e 1366 pixel e la posizione dei rinvii per cinque opere.
