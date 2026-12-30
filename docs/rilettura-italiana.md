@@ -60,6 +60,7 @@ Le sigle O, A e M indicano rispettivamente le sezioni [Origini](../site/content/
 | 40 | Seconda lettura della trasformata di Fourier e della stima della fase | Lezione 5.1, sezione di 5.3 sull’algoritmo di Euclide e primo esempio del modulo 5 | Parziale |
 | 41 | Seconda lettura di Grover | Costo della ricerca, scelta del numero di iterazioni e amplificazione di ampiezza nelle lezioni 6.1–6.3 e nei due esempi | Completata |
 | 42 | Seconda lettura di Protocolli | Sezioni di 7.1 sulla non clonazione, la trasmissione ideale e le ipotesi di sicurezza, lezioni 7.2–7.5 e tre esempi | Parziale |
+| 43 | Seconda lettura del modulo 8 | Tempi di migrazione in 8.1, dati trasmessi con ML-KEM in 8.3, calcolabilità e costo della simulazione in 8.4 | Parziale |
 
 ## Verifica e registro
 
@@ -709,3 +710,21 @@ Rispetto alla tappa 41 sono invariati i 31 identificatori di sezione, le 77 espr
 Sono state superate 152 prove unitarie e le verifiche di stile e integrità. In Chromium, a 320 e 1366 pixel di larghezza, si sono controllati i 19 fotogrammi delle quattro figure riviste, dieci programmi, dieci varianti e i cinque suggerimenti. Il correttore ha accettato le cinque soluzioni e le varianti equivalenti. Ha respinto i programmi iniziali, le sette risposte errate presenti nelle lezioni e cinque varianti che davano le probabilità attese senza rispettare i vincoli dell’esercizio o le fasi relative.
 
 Le tappe 41 e 42 sono raccolte nella [versione 1.9.20](cronologia.md#1920).
+
+### Tappa 43 · Seconda lettura del modulo 8
+
+Si sono rivisti 47 passi, fra cui nove titoli e due didascalie. La tappa rimane parziale. In 8.1 restano esclusi l’apertura, la prima sezione e l’esercizio. In 8.3 si sono rivisti soltanto i quattro capoversi che accompagnano la tabella di ML-KEM. Conservano il testo precedente anche la lezione 8.2, la riga della tabella di 8.4 relativa a Shor e la raccolta di esempi del modulo.
+
+In [8.1](../site/content/it/lessons/8/01-minaccia.md#prima) l’esempio dell’ultimo documento trasmesso prima della fine della migrazione introduce la disuguaglianza di Mosca. La didascalia mette in relazione i due casi della figura con i quindici anni di protezione previsti. Se alla migrazione di sei anni seguono cinque anni di riservatezza, restano quattro anni di margine. Se ne seguono dieci, manca un anno. Per le firme digitali si considera anche la durata di servizio degli apparecchi che verificano gli aggiornamenti. Il calendario del rapporto IR 8547 e il successivo annuncio del NIST sulla revisione delle scadenze sono riferiti alle rispettive date.
+
+In [8.3](../site/content/it/lessons/8/03-equazioni.md#mlkem) si segue il percorso della chiave pubblica da Bob ad Alice e quello del cifrato in senso inverso. A partire dalle dimensioni riportate nella [tabella 3 del FIPS 203](https://doi.org/10.6028/NIST.FIPS.203) si ricavano i due totali per ML-KEM-768. Si trasmettono 2272 byte se lo scambio comprende la chiave pubblica e 1088 se Alice ne possiede già una copia autenticata. I 32 byte del segreto condiviso restano presso gli interlocutori.
+
+In [8.4](../site/content/it/lessons/8/04-conclusione.md#tesi) si esplicita perché un errore assoluto inferiore a 1/6 nell’approssimazione della probabilità di accettazione permetta di decidere un problema di BQP. La successiva discussione della tesi estesa precisa sotto quali ipotesi la simulazione sarebbe efficiente. Per il problema di Deutsch–Jozsa si confrontano il numero di interrogazioni necessario per avere la certezza della risposta e la probabilità di errore quando si estraggono gli ingressi con reinserimento.
+
+Nel [passo su Sycamore](../site/content/it/lessons/8/04-conclusione.md#esperimento) si distingue la misura del tempo di esecuzione dalla stima del costo della simulazione classica pubblicata nel 2019. Nel laboratorio si confrontano invece i conteggi di due esiti equiprobabili in tre campioni di cento misure. Un calcolo indipendente ha confermato le sedici probabilità del programma e la distribuzione uniforme che si ottiene eliminando l’ultimo strato di porte H.
+
+Per l’[esercizio sullo stato GHZ](../site/content/it/lessons/8/04-conclusione.md#ghz) si sono esaminate tutte le 27.648 sequenze di una H e tre CNOT su quattro qubit. Fra quelle che preparano lo stato richiesto, il correttore ha accettato le 48 di profondità tre e respinto le 96 di profondità quattro. Il suggerimento ora guida la dimostrazione della profondità minima contando le cifre in cui differiscono i due termini della sovrapposizione.
+
+Rispetto alla versione 1.9.20 restano invariati i 17 identificatori di sezione, le 44 espressioni matematiche in linea, le cinque formule isolate, le tabelle, le fonti nelle intestazioni, i programmi e i risultati attesi. Gli indici analitici italiano e inglese conservano le stesse destinazioni.
+
+Sono state superate 152 prove unitarie e le verifiche di stile e integrità. In Chromium, a 320 e 1366 pixel di larghezza, si sono verificati i collegamenti a nove sezioni, le quattro tabelle, gli undici fotogrammi delle due figure, il programma di campionamento e la variante senza le ultime quattro porte H. Per l’esercizio si sono controllati il suggerimento e la soluzione. Il correttore ha accettato anche una seconda disposizione delle porte e respinto il programma iniziale, le due risposte errate della lezione e una variante di profondità quattro.
