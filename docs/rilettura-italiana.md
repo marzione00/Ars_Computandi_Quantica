@@ -59,6 +59,7 @@ Le sigle O, A e M indicano rispettivamente le sezioni [Origini](../site/content/
 | 39 | Seconda lettura di Stringhe nascoste | Costo delle interrogazioni, segni delle ampiezze e rango del sistema nelle lezioni 4.1–4.3 e nei due esempi | Parziale |
 | 40 | Seconda lettura della trasformata di Fourier e della stima della fase | Lezione 5.1, sezione di 5.3 sull’algoritmo di Euclide e primo esempio del modulo 5 | Parziale |
 | 41 | Seconda lettura di Grover | Costo della ricerca, scelta del numero di iterazioni e amplificazione di ampiezza nelle lezioni 6.1–6.3 e nei due esempi | Completata |
+| 42 | Seconda lettura di Protocolli | Sezioni di 7.1 sulla non clonazione, la trasmissione ideale e le ipotesi di sicurezza, lezioni 7.2–7.5 e tre esempi | Parziale |
 
 ## Verifica e registro
 
@@ -688,3 +689,21 @@ Nel primo esempio si è variato il numero di iterazioni da due a tre, quattro e 
 Rispetto alla versione 1.9.19 restano invariati i 19 identificatori di sezione, le 117 espressioni matematiche in linea, le 13 formule isolate, la tabella, le fonti, i programmi e i risultati attesi. Gli indici analitici italiano e inglese conservano le stesse destinazioni.
 
 Sono state superate 152 prove unitarie e le verifiche di stile e integrità. In Chromium, a 320 e 1366 pixel di larghezza, si sono controllati i 14 fotogrammi delle tre figure, i sei programmi, sei varianti e i tre suggerimenti. Per ciascun esercizio il correttore ha accettato la soluzione e una variante equivalente. Ha respinto il programma iniziale, la risposta errata fornita con l’esercizio e una variante che introduce una porta Z prima della misura pur conservando le probabilità degli esiti.
+
+### Tappa 42 · Seconda lettura di Protocolli
+
+Si sono rivisti 144 passi, fra cui 29 titoli, nelle lezioni del modulo 7 e nei [tre esempi](../site/content/it/examples/7.md). In [7.1](../site/content/it/lessons/7/01-bb84.md) la rilettura comprende l’introduzione, la dimostrazione del teorema di non clonazione, la trasmissione ideale, le ipotesi della prova di sicurezza e l’esercizio. Restano invariati la figura sui fotoni con la didascalia e la sezione sull’intercettazione, inclusi il secondo programma e l’esperimento. La tappa rimane parziale.
+
+In 7.1 si è precisato a quali ipotesi si riferisce la soglia dell’11% nella [dimostrazione di Shor e Preskill](https://arxiv.org/abs/quant-ph/0003004). Si sono distinti il ruolo dell’autenticazione, i requisiti degli apparati e le [indicazioni del National Cyber Security Centre](https://www.ncsc.gov.uk/paper/quantum-security-technologies) sull’impiego dei diversi sistemi.
+
+In [7.2](../site/content/it/lessons/7/02-superdensa.md) si segue la decodifica di 11 attraverso la parità e il segno relativo. Per la coppia con entanglement parziale si sono confrontate le probabilità degli esiti con gli autovalori delle matrici ridotte. L’entropia di ciascun qubit è circa 0,455 bit e la capacità è circa 1,45 bit per qubit inviato.
+
+In [7.3](../site/content/it/lessons/7/03-teletrasporto.md) si confrontano nella scheda Sfere il qubit di Alice al passo 1 e quello di Bob al passo 9, prima della verifica finale. Per ogni esito di Alice si è controllato il trasferimento sia con le ampiezze reali del programma sia introducendo uno sfasamento di un quarto di giro. Nel primo esempio, al passo 10, l’informazione mutua fra i qubit agli estremi della linea è di due bit.
+
+In [7.4](../site/content/it/lessons/7/04-sindrome.md) si distinguono i tre bit del dato dai due della sindrome nelle etichette della scheda Ampiezze. Con un’inversione centrale le etichette 01011 e 10111 diventano 00011 e 11111, conservando i moduli e la fase relativa. Nel secondo esempio si è spostato l’errore di fase su ciascuna delle tre posizioni. Nel terzo, omettendo il ripristino dell’ausiliario, si ottiene 11 in luogo di 10.
+
+In [7.5](../site/content/it/lessons/7/05-codici.md) si esplicita l’ipotesi di ortogonalità nel conteggio delle sindromi e si esamina il caso degenere del codice di Shor. Nel codice di Steane il passaggio dallo zero all’uno logico trasforma i pesi zero e quattro rispettivamente in sette e tre. Per il codice di superficie a distanza sette si distinguono i 97 qubit della griglia dai quattro aggiunti nell’[esperimento di Google Quantum AI](https://arxiv.org/abs/2408.13687).
+
+Rispetto alla tappa 41 sono invariati i 31 identificatori di sezione, le 77 espressioni matematiche in linea, le 12 formule isolate, le tabelle, le fonti nelle intestazioni, i programmi e i risultati attesi. Gli indici analitici italiano e inglese conservano le stesse destinazioni.
+
+Sono state superate 152 prove unitarie e le verifiche di stile e integrità. In Chromium, a 320 e 1366 pixel di larghezza, si sono controllati i 19 fotogrammi delle quattro figure riviste, dieci programmi, dieci varianti e i cinque suggerimenti. Il correttore ha accettato le cinque soluzioni e le varianti equivalenti. Ha respinto i programmi iniziali, le sette risposte errate presenti nelle lezioni e cinque varianti che davano le probabilità attese senza rispettare i vincoli dell’esercizio o le fasi relative.

@@ -5,48 +5,48 @@ simbolo: codici
 slide: 76
 fonti: P. W. Shor, Scheme for Reducing Decoherence in Quantum Computer Memory, 1995 | A. M. Steane, Error Correcting Codes in Quantum Theory, 1996 | R. Laflamme, C. Miquel, J. P. Paz, W. H. Zurek, Perfect Quantum Error Correcting Code, 1996 | D. Gottesman, Stabilizer Codes and Quantum Error Correction, 1997 | Google Quantum AI, Quantum Error Correction below the Surface Code Threshold, 2024 | Mermin, §§5.5–5.7, app. N
 ---
-Nel codice a tre qubit un’inversione della cifra centrale produce la sindrome 11, mentre un cambiamento del segno relativo delle due ampiezze lascia entrambe le parità invariate. Per proteggere il dato da un errore arbitrario su un qubit occorrono controlli sensibili anche alla fase e compatibili con le misure di parità.
+Nel codice a tre qubit della lezione 7.4 le due parità valgono entrambe uno se si inverte la cifra centrale. Se cambia il segno relativo delle due ampiezze, la sindrome rimane 00 come in assenza di errori. Per correggere un errore arbitrario su un qubit occorre affiancare ai controlli di parità altri controlli, compatibili con i primi e sensibili alle variazioni di fase.
 
-Nel 1995 Peter Shor propose un codice a nove qubit che soddisfa entrambe le condizioni. Seguirono il codice a sette qubit di Andrew Steane e quello a cinque, ottenuto indipendentemente dal gruppo di Raymond Laflamme e da quello di Charles Bennett. Il formalismo degli stabilizzatori, sviluppato da Daniel Gottesman, permette di descrivere con la stessa notazione i controlli dei tre codici.
+Nel 1995 Peter Shor propose un codice a nove qubit con queste proprietà. Seguirono il codice a sette qubit di Andrew Steane e quello a cinque qubit, ottenuto indipendentemente dal gruppo di Raymond Laflamme e da quello di Charles Bennett. Il formalismo degli stabilizzatori, sviluppato da Daniel Gottesman, permette di confrontare i tre codici a partire dalle misure che determinano la sindrome.
 
-## Scomposizione di un errore nella base di Pauli {#errori}
+## Espansione di un errore nella base di Pauli {#errori}
 
-La matrice identità e le tre matrici di Pauli formano una base dello spazio delle matrici complesse di ordine due. L’azione di un operatore su un qubit si può quindi esprimere come combinazione lineare dell’identità, dell’inversione X, del cambiamento di segno Z e dell’operazione $Y = iXZ$.
+L’identità e le tre matrici di Pauli costituiscono una base dello spazio delle matrici complesse di ordine due. Ogni operatore su un qubit si può dunque scrivere come combinazione lineare di quattro operatori, l’identità, l’inversione X, il cambiamento di segno Z e il prodotto $Y = iXZ$.
 
-Quando il qubit interagisce con un ambiente, a ciascuno dei quattro termini si può associare un vettore dell’ambiente. Nel caso della rotazione studiata in 7.4 comparivano soltanto i termini relativi all’identità e a X. Lo stesso argomento si estende alle quattro componenti se la misura della sindrome separa quelle che richiedono correzioni diverse e la correzione conserva le ampiezze logiche. È in questo senso che la correzione degli errori di Pauli su ciascuna posizione protegge da un errore arbitrario su un singolo qubit.
+Nella rotazione della lezione 7.4 comparivano soltanto l’identità e X. Per effetto dell’interazione di un qubit con l’ambiente possono comparire tutti e quattro i termini, ciascuno associato a un vettore dell’ambiente. La misura della sindrome deve distinguere le componenti che richiedono correzioni diverse. Se per ogni esito la correzione ripristina le ampiezze logiche e ne conserva la fase relativa, la linearità estende il risultato dai singoli errori di Pauli a un errore arbitrario su un qubit.
 
-## Stabilizzatori e numero di sindromi disponibili {#controlli}
+## Stabilizzatori, sindromi e dimensione dello spazio del codice {#controlli}
 
-Per uno stato della base di calcolo, il numero $(-1)^{x_2 \oplus x_1}$ è l’autovalore dell’osservabile $Z_2 Z_1$. Misurare questa osservabile equivale quindi a determinare la parità delle due cifre, con autovalore positivo per cifre uguali e negativo per cifre diverse.
+Su un vettore della base di calcolo, $(-1)^{x_2 \oplus x_1}$ è l’autovalore dell’osservabile $Z_2 Z_1$. La sua misura determina la parità delle due cifre, poiché dà +1 quando le cifre coincidono e −1 quando differiscono.
 
-In un codice a stabilizzatori si scelgono come controlli prodotti di matrici di Pauli che commutano fra loro. Lo spazio del codice è il sottospazio comune nel quale tutti i controlli hanno autovalore $+1$. Due prodotti di Pauli commutano oppure **anticommutano**, nel qual caso lo scambio dei fattori cambia il segno del prodotto. Se un errore $E$ anticommuta con un controllo $M$, per ogni stato del codice si ha
+In un codice a stabilizzatori i controlli sono prodotti di matrici di Pauli che commutano fra loro. Lo spazio del codice è il sottospazio comune in cui tutti i controlli hanno autovalore $+1$. Due prodotti di Pauli commutano se il risultato è indipendente dall’ordine dei fattori e **anticommutano** se l’inversione dell’ordine cambia il segno. Se un errore $E$ anticommuta con un controllo $M$, per ogni stato del codice si ha
 
 $$M E \ket{\psi} = -E M \ket{\psi} = -E \ket{\psi},$$
 
-per cui la misura di $M$ dà −1 anziché +1. Un controllo costituito da fattori Z rileva un errore X su una delle posizioni controllate e, scambiando i ruoli di X e Z, si ottiene un controllo sensibile ai cambiamenti di fase. Un errore Y può modificare entrambi i gruppi di risultati.
+per cui la misura di $M$ dà −1. Un controllo formato da fattori Z rileva così un errore X su una delle posizioni controllate. Scambiando X e Z si ottiene un controllo sensibile agli errori di fase. Poiché Y anticommuta sia con X sia con Z, un errore Y può modificare i risultati di entrambi i gruppi di controlli.
 
-Su $n$ qubit fisici vi sono $3n$ errori di Pauli che agiscono su una sola posizione. Per codificare un qubit logico occorre un sottospazio di dimensione due. Se ciascun errore porta questo sottospazio in uno spazio ortogonale a tutti gli altri e a quello di partenza, il conteggio delle dimensioni impone la condizione
+Su $n$ qubit fisici si possono verificare $3n$ errori di Pauli su una sola posizione, tre per ciascun qubit. Lo spazio che codifica un qubit logico ha dimensione due e altrettanto vale per la sua immagine sotto ciascuno di questi errori. Se lo spazio del codice e tutte le sue immagini sono a due a due ortogonali, la somma delle loro dimensioni non può superare quella dello spazio dei qubit fisici. Si ottiene dunque la condizione
 
 $$2\,(1 + 3n) \leq 2^n.$$
 
-Il primo intero che soddisfa la (2) è $n = 5$, per il quale si ha $32 = 32$. Nel codice a cinque qubit i quattro controlli indipendenti distinguono sedici sindromi, una per l’assenza di errore e quindici per i possibili errori singoli. Nell’esperimento si può verificare quale correzione venga scelta quando a produrre la stessa sindrome sono due errori.
+Il primo intero che soddisfa la (2) è $n = 5$ e in questo caso vale l’uguaglianza $32 = 32$. Nel codice a cinque qubit i quattro controlli indipendenti forniscono esattamente le sedici sindromi necessarie per distinguere l’assenza di errore dai quindici errori singoli. Nell’esperimento si esamini la correzione che il circuito applica quando due errori simultanei producono la sindrome di un errore singolo.
 
 ```esperimento nome=codici
 ```
 
-## Controlli del codice di Steane e preparazione dello zero logico {#steane}
+## Compatibilità dei controlli e zero logico nel codice di Steane {#steane}
 
-Il codice classico di Hamming a sette bit usa tre controlli di parità per proteggere quattro bit di informazione. Il codice di Steane utilizza due volte gli stessi insiemi di quattro posizioni, una volta con prodotti di Z e una con prodotti di X.
+Il codice di Hamming a sette bit protegge quattro bit di informazione con tre controlli di parità, ciascuno dei quali interessa quattro posizioni. Il codice di Steane riprende i tre insiemi di posizioni del codice classico e su ciascuno esegue due controlli, un prodotto di Z e un prodotto di X.
 
-Per verificare che le misure siano compatibili basta contare le posizioni comuni a un controllo di tipo X e a uno di tipo Z. I controlli hanno due posizioni in comune quando le regioni della figura sono distinte e quattro quando le regioni coincidono. Ogni posizione comune introduce un segno negativo quando si scambia l’ordine dei controlli. Poiché il numero di tali posizioni è pari, il segno complessivo è positivo.
+La compatibilità delle misure dipende dal numero di posizioni comuni a un controllo di tipo X e a uno di tipo Z. Invertendo l’ordine dei due controlli, ogni posizione comune introduce un fattore −1. Le posizioni comuni sono due per regioni distinte della figura e quattro per regioni coincidenti. In entrambi i casi i fattori negativi sono in numero pari e i controlli commutano.
 
 ```figura nome=steane
-Le tre cifre della sindrome si leggono nell’ordine M2, M1, M0. Il qubit 6, al centro, appartiene a tutte le regioni e dà 111. Il qubit 4 appartiene alle regioni di M2 e M0 e dà 101, mentre il qubit 0, al vertice inferiore sinistro, dà 001.
+Le tre cifre della sindrome indicano, nell’ordine, l’appartenenza alle regioni M2, M1 e M0. Al qubit 6, comune alle tre regioni, corrisponde 111. Il qubit 4 appartiene a M2 e M0 e dà 101, mentre il qubit 0, al vertice inferiore sinistro, appartiene soltanto a M0 e dà 001.
 ```
 
-Nel circuito che prepara lo stato logico $\ket{0}$ il qubit `q[3]` contiene il dato e gli altri sei partono da zero. Le tre porte H sulle posizioni 0, 1 e 2 preparano otto termini di uguale ampiezza. In ogni termine il valore uno su una di queste posizioni seleziona la regione corrispondente e le CNOT invertono le altre tre cifre della regione.
+Nel circuito che prepara lo stato logico $\ket{0}$, il dato entra da `q[3]` e gli altri sei qubit partono da zero. Le tre H sulle posizioni 0, 1 e 2 producono otto termini di uguale ampiezza. In ciascun termine, il valore uno in una di queste posizioni seleziona la regione corrispondente. Le CNOT invertono le altre tre cifre della regione, per cui due inversioni sulla stessa posizione si annullano.
 
-Se, per esempio, fra i tre qubit iniziali soltanto `q[0]` vale uno, le cifre nelle posizioni 0, 4, 5 e 6 valgono uno all’uscita. Leggendo da `q[6]` a `q[0]` si trova 1110001, l’ultima riga della tabella.
+Se fra i primi tre qubit soltanto `q[0]` vale uno, si seleziona la regione M0 e all’uscita valgono uno le cifre nelle posizioni 0, 4, 5 e 6. Leggendo da `q[6]` a `q[0]` si ottiene 1110001, l’ultima parola della tabella.
 
 ```esempio vista=amplitudes
 // Il circuito prepara lo zero logico del codice di Steane.
@@ -93,17 +93,19 @@ cx q[0], q[6];
 1110001 1/8
 ```
 
-Ogni parola della tabella contiene un numero pari di cifre uguali a uno. Invertendo tutte e sette le cifre si ottengono otto parole di peso dispari, i cui termini, con le stesse ampiezze, formano lo stato logico $\ket{1}$.
+Il numero di cifre uguali a uno, detto peso della parola, è zero nella prima riga della tabella e quattro nelle altre sette. Invertendo tutte le cifre, i due pesi passano rispettivamente a sette e a tre. La sovrapposizione di queste otto parole di peso dispari, con le ampiezze originarie, è lo stato logico $\ket{1}$.
 
-Nel codice di Steane le porte logiche X, Z e H si possono eseguire applicando la stessa porta a ciascun qubit fisico. Per una CNOT fra due blocchi si accoppiano le posizioni corrispondenti. Poiché ciascuna porta fisica agisce su una sola posizione per blocco, un guasto a quella porta può danneggiare al più un qubit di ciascun blocco. Le operazioni logiche eseguite in questo modo si dicono **trasversali**.
+Nel codice di Steane si eseguono le porte logiche X, Z e H applicando la stessa porta a ciascun qubit fisico. Per realizzare una CNOT fra due blocchi si applica una CNOT a ogni coppia di qubit che occupano posizioni corrispondenti. Queste operazioni si dicono **trasversali**. Poiché ogni porta fisica coinvolge una sola posizione per blocco, un guasto a quella porta può danneggiare al più un qubit di ciascun blocco.
 
-Nel 2009 Bryan Eastin ed Emanuel Knill dimostrarono che un codice quantistico capace di rilevare errori arbitrari su una singola posizione non può ammettere un insieme universale di porte trasversali. Per completare l’insieme delle porte si possono impiegare, per esempio, gli stati ausiliari e le misure descritti in 7.3.
+Nel 2009 Bryan Eastin ed Emanuel Knill dimostrarono che un codice quantistico in grado di rilevare errori arbitrari su una singola posizione non ammette un insieme universale di porte trasversali. Per ottenere le operazioni mancanti si può ricorrere, per esempio, alla preparazione di stati ausiliari e alle misure della lezione 7.3.
 
-## Degenerazione degli errori di fase nel codice di Shor {#shor}
+## Sindromi comuni a più errori di fase nel codice di Shor {#shor}
 
-Il codice di Shor distribuisce il dato su tre blocchi di tre qubit. Le parità interne a un blocco individuano una singola inversione, mentre due ulteriori controlli confrontano a coppie i segni relativi delle sovrapposizioni di 000 e 111 nei tre blocchi.
+Nel codice di Shor il dato è distribuito su tre blocchi di tre qubit. Due misure di parità per blocco localizzano una singola inversione. Ai sei controlli interni si aggiungono due controlli che confrontano a coppie i segni relativi delle sovrapposizioni di 000 e 111 nei tre blocchi.
 
-Una porta Z applicata a una qualunque delle tre posizioni di un blocco lascia invariato il termine 000 e cambia il segno di 111. Le tre posizioni danno quindi la stessa sindrome e per correggere l’errore basta applicare Z a una qualsiasi di esse. Si parla di **codice degenere** quando errori fisicamente distinti fra quelli correggibili hanno lo stesso effetto sugli stati codificati, a meno di una fase globale. In questo caso viene meno l’ipotesi di ortogonalità usata per ricavare la (2).
+Qualunque sia la posizione scelta in un blocco, la porta Z lascia invariato il termine 000 e cambia il segno di 111. La sindrome identifica perciò il blocco e basta applicare Z a uno qualsiasi dei suoi qubit per correggere l’errore.
+
+Si parla di **codice degenere** quando errori fisicamente distinti fra quelli correggibili hanno lo stesso effetto sugli stati codificati, a meno di una fase globale. Nel caso appena esaminato, le tre immagini dello spazio del codice coincidono e viene meno l’ipotesi di ortogonalità usata nella (2).
 
 | Qubit fisici | Controlli | Errori corretti |
 |---|---|---|
@@ -112,25 +114,25 @@ Una porta Z applicata a una qualunque delle tre posizioni di un blocco lascia in
 | 7 | 6 | un errore arbitrario |
 | 9 | 8 | un errore arbitrario |
 
-## Distanza e tasso di errore logico nel codice di superficie {#superficie}
+## Distanza del codice di superficie ed errore logico per ciclo {#superficie}
 
-Il **codice di superficie**, derivato dai lavori di Alexei Kitaev, dispone i qubit su una griglia. Nella variante planare ruotata ciascun controllo agisce su quattro qubit del registro dei dati all’interno della griglia e su due lungo il bordo. La distanza $d$ è il numero minimo di qubit su cui può agire un operatore di Pauli che alteri il dato logico senza modificare la sindrome.
+Il **codice di superficie**, derivato dai lavori di Alexei Kitaev, dispone i qubit su una griglia. Nella variante planare ruotata, un controllo coinvolge quattro qubit di dati all’interno della griglia e due lungo il bordo. La distanza $d$ è il numero minimo di qubit su cui deve agire un operatore di Pauli per alterare il dato logico lasciando invariata la sindrome.
 
-Per distanza dispari, con misure ideali della sindrome, si possono correggere fino a $(d-1)/2$ errori su posizioni distinte. Contando un ausiliario per ogni controllo, una griglia quadrata di questa variante richiede $2d^2 - 1$ qubit fisici per codificare un qubit logico.
+Se la distanza è dispari e le misure della sindrome sono ideali, il codice corregge fino a $(d-1)/2$ errori su posizioni distinte. Per codificare un qubit logico nella griglia quadrata di questa variante occorrono $2d^2 - 1$ qubit fisici, contando un ausiliario per ciascun controllo.
 
-A distanza sette il conteggio dà 49 qubit per i dati e 48 di misura. Nell’esperimento su qubit superconduttori descritto da Google Quantum AI nel 2024, ai 97 qubit della griglia se ne aggiungevano quattro per riportare nel sottospazio di calcolo i sistemi che avevano occupato livelli energetici superiori.
+A distanza sette il codice corregge fino a tre errori nelle condizioni appena descritte. I 49 qubit di dati e i 48 qubit di misura occupano in tutto 97 posizioni. Nell’esperimento su qubit superconduttori descritto da Google Quantum AI nel 2024 si impiegarono in tutto 101 qubit. I quattro aggiuntivi servivano a riportare nel sottospazio di calcolo i sistemi che avevano occupato livelli energetici superiori.
 
-Il gruppo misurò una probabilità di errore logico per ciclo di circa 0,143% a distanza sette. Il fattore di riduzione stimato per ogni aumento di due unità della distanza era 2,14. La diminuzione dell’errore riguarda la conservazione di un singolo qubit logico per più cicli di misura e correzione.
+Per la memoria a distanza sette il gruppo misurò una probabilità di errore logico di circa lo 0,143% per ciclo. Per ogni incremento di due unità della distanza il fattore di riduzione stimato era 2,14. Il risultato riguarda la conservazione di un singolo qubit logico durante una successione di cicli di controllo e correzione.
 
-## Ridondanza e controlli di parità nelle memorie classiche {#classico}
+## Protezione di una parola di 64 bit mediante controlli di parità {#classico}
 
-Nelle memorie statiche i transistor di ciascuna cella mantengono uno dei due stati che rappresentano le cifre binarie. Per correggere l’inversione accidentale di una cifra si può proteggere una parola di 64 bit aggiungendo otto bit di controllo. Sette controlli di Hamming bastano a distinguere la posizione di un singolo errore fra le 71 cifre della parola estesa, poiché sette bit di sindrome ammettono 128 valori. L’ottavo bit controlla la parità complessiva e permette di distinguere un errore doppio da uno singolo.
+In una memoria statica i transistor di ciascuna cella mantengono uno dei due stati che rappresentano le cifre binarie. Per proteggere una parola di 64 bit si possono aggiungere sette bit di controllo di Hamming. Le 128 sindromi disponibili bastano a distinguere l’assenza di errore da un’inversione in una qualsiasi delle 71 posizioni della parola estesa. Un ottavo bit controlla la parità complessiva della parola di 72 bit e permette di distinguere un errore doppio da uno singolo.
 
-Nel dispositivo quantistico occorre rilevare anche gli errori di fase e ripetere i controlli senza misurare il dato. Al numero di qubit occupati dalla memoria si aggiunge perciò il lavoro del decodificatore classico, che interpreta la successione delle sindromi raccolte nei diversi cicli.
+Una memoria quantistica richiede anche controlli sensibili agli errori di fase, che si devono poter ripetere senza misurare il dato logico. Per valutare il costo della protezione occorre quindi considerare, oltre ai qubit fisici, il lavoro del decodificatore classico che interpreta le sindromi raccolte nei diversi cicli.
 
-## Esercizio: Dallo zero logico all’uno logico nel codice di Steane {#uno_logico}
+## Esercizio: Preparazione dell’uno logico nel codice di Steane {#uno_logico}
 
-Si trasformi lo stato logico $\ket{0}$ nello stato logico $\ket{1}$ del codice di Steane. Si conservi il circuito di preparazione e si aggiungano le porte necessarie soltanto alla fine. Si verifichino sia le otto parole che compaiono nella sovrapposizione sia le fasi relative delle ampiezze.
+Si trasformi lo stato logico $\ket{0}$ nello stato logico $\ket{1}$ del codice di Steane aggiungendo le porte necessarie in coda al circuito di preparazione. Si verifichino le otto parole presenti nella sovrapposizione finale e le fasi relative delle loro ampiezze.
 
 ```inizio
 qubit[7] q;
@@ -189,8 +191,8 @@ cx q[0], q[6];
 x q[3];
 ```
 ```regola dopo=14 confronta=stato
-Si conservi il circuito che prepara lo zero logico e si aggiungano le porte dopo l’ultima CNOT.
+Si mantenga inalterata la preparazione dello zero logico fino all’ultima CNOT compresa e si aggiungano le porte dopo di essa.
 ```
 ```suggerimento
-Si confrontino le posizioni in cui una parola e il suo complemento hanno cifre diverse. Si applichi poi la stessa trasformazione a tutti gli otto termini.
+Si individui l’operazione che sostituisce ogni cifra binaria con il suo complemento e se ne consideri l’effetto sulle otto parole della tabella.
 ```
