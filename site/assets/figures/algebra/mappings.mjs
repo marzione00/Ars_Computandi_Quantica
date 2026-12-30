@@ -44,9 +44,9 @@ export function orders() {
   scene.plate(planes[0]([0, 2.4]), [-30, -30], it`Prima la rotazione`, 'blue');
   scene.plate(planes[1]([0, 2.4]), [30, -40], it`Prima la dilatazione`, 'amber');
   const steps = [
-    it`I due triangoli iniziali hanno entrambi base 1 e altezza 0,7. Le trasformazioni sono le stesse nei due casi, ma cambia l’ordine di applicazione.`,
+    it`Ai due triangoli di base 1 e altezza 0,7 si applicano le stesse trasformazioni in ordine inverso.`,
     it`A sinistra si applica una rotazione di 90°, a destra una dilatazione orizzontale di fattore ${number(WIDER, 1)}.`,
-    it`Dopo la seconda operazione il triangolo a sinistra ha larghezza ${number(0.7 * WIDER, 2)} e altezza 1, quello a destra ha altezza ${number(WIDER, 1)} e larghezza 0,7. Le aree coincidono, le forme sono diverse.`,
+    it`Dopo la seconda operazione il triangolo a sinistra ha larghezza ${number(0.7 * WIDER, 2)} e altezza 1, quello a destra larghezza 0,7 e altezza ${number(WIDER, 1)}. Invertendo l’ordine delle trasformazioni si ottengono quindi triangoli di forma diversa e di uguale area.`,
   ];
   function show(k, t) {
     const [one, two] = [k === 1 ? t : k ? 1 : 0, k === 2 ? t : 0];
@@ -100,7 +100,7 @@ export function areas() {
   );
   const told = MAPS.map(map => number(determinant(map), 2));
   const steps = [
-    it`Le due colonne della prima matrice determinano i lati del parallelogramma. Il determinante è positivo e coincide con l’area, pari a ${told[0]}.`,
+    it`Le colonne della prima matrice rappresentano i due lati del parallelogramma uscenti dall’origine. Poiché il determinante è positivo, il suo valore coincide con l’area, pari a ${told[0]}.`,
     it`La seconda matrice ha determinante ${told[1]}. Il segno negativo indica che la trasformazione inverte l’orientamento, mentre il valore assoluto dà l’area del parallelogramma.`,
     it`Poiché le colonne della terza matrice sono parallele, l’immagine del quadrato si riduce a un segmento. Il determinante si annulla e la trasformazione non è invertibile.`,
   ];
@@ -147,7 +147,7 @@ export function mirrors() {
   const degrees = angle => number((angle * 360) / TURN, 0) + '°';
   const steps = [
     it`In entrambe le immagini il vettore iniziale forma un angolo di 50° con l’orizzontale. Le rette tratteggiate sono gli assi di riflessione.`,
-    it`La riflessione rispetto all’asse orizzontale porta il vettore di sinistra a ${degrees(plans[0].angles[1])}. A destra si riflette rispetto all’asse inclinato e si ottiene l’angolo ${degrees(plans[1].angles[1])}.`,
+    it`A sinistra la riflessione rispetto all’asse orizzontale porta l’angolo del vettore a ${degrees(plans[0].angles[1])}, mentre a destra la riflessione rispetto all’asse inclinato lo porta a ${degrees(plans[1].angles[1])}.`,
     it`Dopo la seconda riflessione il vettore forma con l’orizzontale un angolo di ${degrees(plans[0].angles[2])} a sinistra e di ${degrees(plans[1].angles[2])} a destra. Invertendo l’ordine delle riflessioni si inverte il verso della rotazione di 45°.`,
   ];
   function show(k, t) {

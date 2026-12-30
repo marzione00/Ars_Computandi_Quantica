@@ -10,7 +10,7 @@ import { table } from './products.mjs';
 
 export function coherences() {
   const scene = new Scene(
-    it`La matrice densità di un qubit e la probabilità dell’esito + quando le coerenze si riducono`,
+    it`Matrice densità di un qubit e probabilità dell’esito + al diminuire delle coerenze`,
   );
   scene.board([460, 210]);
   const cells = table(scene, [40, 34], 2, { side: 58, gap: 74, tall: 180 });
@@ -20,7 +20,7 @@ export function coherences() {
   const steps = [
     it`Per lo stato + tutti e quattro gli elementi della matrice densità valgono 1/2. Una misura nella base degli stati + e − dà quindi l’esito + con certezza.`,
     it`Quando gli elementi fuori diagonale si riducono a 1/4, la probabilità di ottenere + scende al ${percent(0.75)}. Le probabilità di 0 e 1, date dagli elementi diagonali, restano entrambe pari a 1/2.`,
-    it`Quando le coerenze si annullano, la matrice descrive una miscela in parti uguali degli stati 0 e 1. La probabilità di ottenere + è del ${percent(0.5)} e in ogni base ortonormale i due esiti sono equiprobabili.`,
+    it`Quando le coerenze si annullano, la matrice descrive una miscela in parti uguali degli stati 0 e 1. La probabilità di ottenere + scende al ${percent(0.5)} perché in questa miscela i due esiti sono equiprobabili in ogni base ortonormale.`,
   ];
   function show(k, t) {
     const share = between(kept, k, t);
@@ -66,9 +66,9 @@ export function ball() {
   hand('blue').aim(INSIDE);
   const told = chords.map(({ weights }) => weights.map(value => percent(value, 1)));
   const steps = [
-    it`Il vettore di Bloch ha lunghezza 1/2. Il suo estremo cade all’interno della sfera e rappresenta dunque uno stato misto.`,
+    it`La lunghezza del vettore di Bloch è 1/2, per cui il suo estremo si trova all’interno della sfera e rappresenta uno stato misto.`,
     it`Gli estremi del diametro parallelo al vettore rappresentano i due autostati della matrice densità. Nella miscela i loro pesi sono rispettivamente il ${told[0][0]} e il ${told[0][1]}.`,
-    it`Il vettore termina nel punto medio della corda perpendicolare. Una miscela in parti uguali degli stati ai due estremi dà quindi la stessa matrice densità.`,
+    it`La corda perpendicolare al vettore di Bloch ha il punto medio nell’estremo del vettore. Mescolando in parti uguali i due stati rappresentati dagli estremi della corda si ottiene quindi la stessa matrice densità.`,
     it`Sulla corda verticale i pesi sono il ${told[2][0]} e il ${told[2][1]}. Le tre preparazioni danno la stessa matrice densità e quindi le stesse probabilità per ogni misura sul qubit.`,
   ];
   function show(k, t) {
@@ -82,7 +82,7 @@ export const reduced = rho => [0, 1].map(i => [0, 1].map(j => rho[2 * i][2 * j] 
 export const WHOLE = [0, 1, 2, 3].map(i => [0, 1, 2, 3].map(j => (i < 3 && j < 3 ? 1 / 3 : 0)));
 export function trace() {
   const scene = new Scene(
-    it`Traccia parziale sui blocchi della matrice densità di due qubit per ricavare lo stato del primo`,
+    it`Costruzione della matrice densità del primo qubit mediante la traccia parziale sul secondo`,
   );
   scene.board([480, 240]);
   const whole = table(scene, [30, 26], 4, { split: 18, tall: 150 });
@@ -95,8 +95,8 @@ export function trace() {
   ];
   const fractions = ['2/3', '1/3', '1/3', '1/3'];
   const steps = [
-    it`Le sole ampiezze non nulle sono quelle di 00, 01 e 10, tutte uguali. I loro prodotti danno i nove elementi della matrice densità di valore 1/3.`,
-    it`La riga e la colonna di ciascun blocco fissano i due indici del primo qubit. Sulla diagonale interna al blocco coincidono gli indici del secondo, sui quali si esegue la somma.`,
+    it`Nello stato considerato solo le ampiezze di 00, 01 e 10 sono diverse da zero e hanno tutte lo stesso valore. Dai loro prodotti si ottengono i nove elementi non nulli della matrice densità, ciascuno pari a 1/3.`,
+    it`La posizione del blocco fissa gli indici di riga e di colonna del primo qubit. Per eseguire la traccia parziale si sommano gli elementi della diagonale interna al blocco, dove i due indici del secondo qubit coincidono.`,
     it`Le tracce dei blocchi danno 2/3 in alto a sinistra e 1/3 nelle altre tre posizioni della matrice ridotta. In uno stato puro con la stessa diagonale il modulo delle coerenze sarebbe circa ${number(Math.SQRT2 / 3, 2)}.`,
   ];
   function show(k, t) {

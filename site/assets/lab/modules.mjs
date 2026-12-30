@@ -18,7 +18,7 @@ export const MODULES = [
     name: it`Fondamenti`,
     title: it`Teoria classica della computazione`,
     use: it`Macchine, linguaggi, complessità, informazione.`,
-    about: it`Il modello di Turing delimita la classe dei problemi decidibili. Per ciascun algoritmo che risolve uno di questi problemi si possono stimare il tempo e la memoria necessari in funzione della lunghezza dell’ingresso. Il modulo affronta inoltre il costo fisico della cancellazione di un bit e la misura dell’informazione proposta da Shannon.`,
+    about: it`Una macchina di Turing decide un problema se, per ogni ingresso, termina il calcolo con la risposta corretta. Per valutare il costo di un algoritmo si studia come varino il tempo di esecuzione e la memoria richiesta al crescere della lunghezza dell’ingresso. Le lezioni sull’informazione trattano la misura proposta da Shannon e il costo fisico della cancellazione di un bit.`,
     pdf: null,
   },
   {
@@ -29,7 +29,7 @@ export const MODULES = [
     name: it`Origini`,
     title: it`Origini della meccanica quantistica`,
     use: it`Stato, campo, probabilità, quanti, interpretazioni.`,
-    about: it`Nello studio della radiazione in equilibrio termico, Planck introdusse gli elementi di energia. Le fonti dell’epoca documentano il dibattito sulla natura della luce e sulle diverse interpretazioni della teoria quantistica.`,
+    about: it`Per descrivere lo spettro della radiazione in equilibrio termico, Planck introdusse nel calcolo gli elementi di energia. Gli scritti dei fisici dell’epoca permettono di seguire il dibattito sulla natura della luce e, più tardi, sull’interpretazione della meccanica quantistica.`,
     pdf: null,
   },
   {
@@ -40,7 +40,7 @@ export const MODULES = [
     name: it`Algebra`,
     title: it`Algebra lineare e teoria dei gruppi`,
     use: it`Numeri complessi, operatori, prodotto tensoriale, gruppi.`,
-    about: it`Negli spazi vettoriali complessi il teorema spettrale lega i possibili esiti di una misura agli autovalori di un operatore. Per un sistema composto da due parti, la decomposizione di Schmidt stabilisce quando lo stato puro del sistema si possa scrivere come prodotto di due stati.`,
+    about: it`La decomposizione spettrale di un operatore autoaggiunto associa a ciascun autovalore un sottospazio. Nella descrizione di una misura proiettiva, la proiezione dello stato su quel sottospazio permette di calcolare la probabilità dell’esito corrispondente. Per i sistemi composti da due parti, la decomposizione di Schmidt consente di stabilire se uno stato puro sia un prodotto o presenti entanglement.`,
     pdf: null,
   },
   {
@@ -51,7 +51,7 @@ export const MODULES = [
     name: it`Meccanica`,
     title: it`Dinamica e quantizzazione dei sistemi fisici`,
     use: it`Equazione di Schrödinger, barriere, livelli, spin.`,
-    about: it`Le condizioni al contorno selezionano i modi di vibrazione di una corda e, nell’equazione di Schrödinger per una buca di potenziale, determinano i livelli di energia degli stati legati. Le due componenti dello stato di spin di un elettrone forniscono un primo esempio fisico di qubit.`,
+    about: it`Le condizioni imposte agli estremi di una corda ne selezionano i modi di vibrazione. Un problema analogo si presenta nello studio degli stati legati in una buca di potenziale, dove le condizioni al contorno dell’equazione di Schrödinger determinano i livelli di energia. Lo spin dell’elettrone offre un esempio di sistema a due livelli con cui si può rappresentare un qubit.`,
     pdf: null,
   },
   {
@@ -61,7 +61,7 @@ export const MODULES = [
     name: it`Fenomeni`,
     title: it`Il qubit e i fenomeni di interferenza`,
     use: it`Onde, cammini e ambiente.`,
-    about: it`Quando i due cammini di un interferometro si ricongiungono, le probabilità di rivelazione dipendono dalla fase relativa delle ampiezze. Se l’ambiente conserva informazioni sul cammino percorso, il contrasto delle frange si attenua.`,
+    about: it`Alle uscite di un interferometro si sommano le ampiezze associate ai due cammini. Al variare della fase relativa cambiano le probabilità di rivelazione. Il contrasto diminuisce quando l’interazione con l’ambiente rende distinguibili i cammini.`,
     pdf: PDF + 'M01_fondamenti-fisici-e-simulazione.pdf',
   },
   {
@@ -71,7 +71,7 @@ export const MODULES = [
     name: it`Matematica`,
     title: it`Stati, operatori e misure`,
     use: it`Vettori, matrici, prodotto tensoriale.`,
-    about: it`Moltiplicando le matrici delle porte nell’ordine prescritto dal circuito si ricavano le ampiezze finali. Le probabilità che se ne deducono si possono confrontare con le frequenze osservate in una serie di misure simulate, anche su registri di più qubit.`,
+    about: it`Per calcolare lo stato finale di un registro si applicano al vettore iniziale le matrici delle porte nell’ordine in cui agiscono sui qubit. Dai quadrati dei moduli delle ampiezze si ricavano le probabilità degli esiti nella base di calcolo, da confrontare con le frequenze osservate nelle misure simulate.`,
     pdf: PDF + 'M02_fondamenti-matematici.pdf',
   },
   {
@@ -81,7 +81,7 @@ export const MODULES = [
     name: it`Circuiti`,
     title: it`Circuiti quantistici e calcolo reversibile`,
     use: it`Circuiti, reversibilità, Deutsch–Jozsa.`,
-    about: it`Una rete di porte reversibili può valutare una funzione su una sovrapposizione di ingressi. Negli algoritmi di Deutsch e di Deutsch–Jozsa una sola interrogazione basta a distinguere, fra le funzioni ammesse, quelle costanti da quelle bilanciate.`,
+    about: it`Un circuito reversibile permette di calcolare i valori di una funzione su una sovrapposizione di ingressi. Negli algoritmi di Deutsch e di Deutsch–Jozsa, se si sa che la funzione è costante oppure bilanciata, basta una sola interrogazione per stabilire quale dei due casi si presenti.`,
     pdf: PDF + 'M03_circuiti-quantistici-deutsch-jozsa.pdf',
   },
   {
@@ -91,7 +91,7 @@ export const MODULES = [
     name: it`Stringhe nascoste`,
     title: it`Complessità degli algoritmi a oracolo`,
     use: it`Bernstein–Vazirani e Simon.`,
-    about: it`Nei problemi di Bernstein e Vazirani e di Simon il confronto fra algoritmi classici e quantistici si fonda sul numero di interrogazioni rivolte allo stesso oracolo. Nei due casi il divario cresce in modo diverso con la lunghezza dell’ingresso.`,
+    about: it`Nel problema di Bernstein–Vazirani ogni interrogazione classica può fornire un bit della stringa cercata, mentre all’algoritmo quantistico basta una sola interrogazione per determinarla per intero. Il problema di Simon offre un secondo esempio in cui si confrontano i costi dei due modelli al crescere della lunghezza dell’ingresso.`,
     pdf: PDF + 'M04_algoritmi-bernstein-vazirani-simon.pdf',
   },
   {
@@ -111,7 +111,7 @@ export const MODULES = [
     name: 'Grover',
     title: it`La ricerca quantistica`,
     use: it`Ricerca e amplificazione di ampiezza.`,
-    about: it`Ogni iterazione dell’algoritmo di Grover ruota il vettore di stato in un piano. L’angolo di rotazione determina dopo quante iterazioni convenga misurare il registro. La stessa costruzione geometrica si applica all’amplificazione della probabilità di successo di altri algoritmi.`,
+    about: it`Nell’algoritmo di Grover il vettore di stato descrive una rotazione in un piano. Poiché a ogni iterazione l’angolo aumenta di una quantità costante, si può calcolare dopo quante iterazioni convenga misurare il registro. La generalizzazione di questo procedimento permette di aumentare la probabilità di successo di altri algoritmi.`,
     pdf: PDF + 'M06_grover-amplificazione-ampiezza.pdf',
   },
   {
@@ -121,7 +121,7 @@ export const MODULES = [
     name: it`Protocolli`,
     title: it`Comunicazione quantistica e correzione degli errori`,
     use: it`BB84, codifica superdensa, teletrasporto, codici.`,
-    about: it`Nel teletrasporto quantistico il destinatario sceglie la correzione da applicare al proprio qubit in base a due bit ricevuti dal mittente. Nei codici quantistici la misura della sindrome fornisce l’informazione necessaria per la correzione senza rivelare lo stato protetto.`,
+    about: it`Nel teletrasporto quantistico il destinatario ricava dai due bit ricevuti dal mittente quale correzione applicare al proprio qubit. Nei codici quantistici la scelta della correzione dipende dagli esiti di un insieme di misure di controllo. Questi esiti costituiscono la sindrome e non rivelano lo stato codificato.`,
     pdf: PDF + 'M07_protocolli-qkd-codifica-errori.pdf',
   },
   {
@@ -131,7 +131,7 @@ export const MODULES = [
     name: 'Post-quantum',
     title: it`Crittografia post-quantistica`,
     use: it`Cifrari esposti, reticoli, equazioni con errori.`,
-    about: it`La transizione agli standard post-quantistici richiede di distinguere lo scambio delle chiavi dalla firma digitale. Il modulo introduce le costruzioni basate sui reticoli e riprende la tesi di Church–Turing alla luce del confronto fra simulazione classica e calcolo quantistico.`,
+    about: it`La transizione agli standard post-quantistici pone esigenze diverse per lo scambio delle chiavi e per la firma digitale. Alle lezioni sulle costruzioni basate sui reticoli segue un confronto fra il calcolo quantistico e la sua simulazione su un calcolatore classico, da cui prende avvio la discussione conclusiva della tesi di Church–Turing.`,
     pdf: null,
   },
 ];

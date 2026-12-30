@@ -35,10 +35,10 @@ export function series() {
   title(it`Posizione fra 0 e L`);
   const told = TERMS.map(terms => percent(missing(terms)));
   const steps = [
-    it`Con la sola armonica fondamentale, la media del quadrato dello scarto dalla costante 1 è pari al ${told[0]}.`,
+    it`Se si approssima la funzione costante 1 con la sola armonica fondamentale, l’errore quadratico medio è del ${told[0]}.`,
     it`Poiché i coefficienti delle armoniche pari si annullano, il secondo termine della somma è la terza armonica. L’errore quadratico medio scende al ${told[1]}.`,
-    it`Aggiungendo la quinta armonica si ottiene la somma di tre termini. La curva oscilla intorno a 1 con un errore quadratico medio del ${told[2]}.`,
-    it`Con dieci termini l’errore quadratico medio scende al ${told[3]}. Vicino agli estremi il massimo supera ancora 1 di circa il 18%, ma la regione in cui si osserva questo eccesso si restringe.`,
+    it`Con la quinta armonica la somma comprende tre termini e oscilla intorno a 1 con un errore quadratico medio del ${told[2]}.`,
+    it`Con dieci termini l’errore quadratico medio scende al ${told[3]}. In prossimità degli estremi il massimo supera ancora di circa il 18% il valore della funzione, ma l’eccesso si concentra in una regione più stretta.`,
   ];
   function show(k, t) {
     curves.forEach((curve, i) => curve.fade(i === k ? (k ? t : 1) : i === k - 1 ? 1 - t : 0));
@@ -86,8 +86,8 @@ export function shift() {
   const parts = transform(SEQUENCE);
   const steps = [
     it`Le prime tre colonne azzurre rappresentano i valori 1, 2 e 1 della successione, seguiti da cinque zeri. Le colonne color ambra indicano i moduli dei coefficienti di Fourier.`,
-    it`La traslazione di un posto verso destra lascia invariati i moduli. Per ciascun coefficiente non nullo la fase varia di un angolo proporzionale all’indice della frequenza.`,
-    it`Al secondo spostamento ciascuna lancetta ruota dello stesso angolo del passo precedente. Dai soli moduli dei coefficienti non si può distinguere la successione traslata da quella iniziale.`,
+    it`Traslando la successione di un posto verso destra si conservano i moduli dei coefficienti di Fourier. Per ogni coefficiente non nullo la fase varia di un angolo proporzionale all’indice della frequenza.`,
+    it`Una seconda traslazione di un posto fa ruotare ciascuna lancetta dello stesso angolo della prima. I moduli dei coefficienti rimangono identici per tutte e tre le successioni.`,
   ];
   function show(k, t) {
     const moved = between(SHIFTS, k, t);
@@ -136,8 +136,8 @@ export function widths() {
     const [a, b] = [number(spread, 1), number(1 / (2 * spread), 2)];
     return [
       it`Le deviazioni standard delle due distribuzioni sono Δx = ${a} e Δk = ${b}. Ciascun segmento si estende per una deviazione standard da ogni lato del centro.`,
-      it`Dimezzando la dispersione delle posizioni fino a Δx = ${a}, raddoppia quella dei numeri d’onda, che raggiunge Δk = ${b}.`,
-      it`Alla distribuzione più larga in posizione, con Δx = ${a}, corrisponde la più stretta in numero d’onda, con Δk = ${b}. In tutti e tre i casi il prodotto vale 1/2.`,
+      it`Quando la deviazione standard delle posizioni si dimezza fino a Δx = ${a}, quella dei numeri d’onda raddoppia fino a Δk = ${b}.`,
+      it`Alla massima dispersione in posizione, Δx = ${a}, corrisponde la minima dispersione in numero d’onda, Δk = ${b}. Il prodotto Δx Δk vale 1/2 per tutte e tre le coppie di distribuzioni.`,
     ][i];
   });
   function show(k, t) {
@@ -175,8 +175,8 @@ export function samples() {
     scene.ball(lift([at(i / SAMPLES, twins[0](i / SAMPLES))])[0], 6, 'teal'),
   );
   const steps = [
-    it`I punti suddividono l’intervallo in dieci parti uguali. La sinusoide azzurra li attraversa tutti nel corso di un’oscillazione completa.`,
-    it`La sinusoide color ambra compie nove oscillazioni e parte con pendenza opposta. Poiché i valori campionati coincidono, per distinguere le due onde occorrono altre informazioni sulle frequenze presenti.`,
+    it`Gli undici punti di campionamento dividono l’intervallo in dieci parti uguali e giacciono tutti su un periodo della sinusoide azzurra.`,
+    it`La sinusoide color ambra compie nove oscillazioni e parte con una pendenza di segno opposto a quella della sinusoide azzurra. Poiché i valori coincidono in tutti gli undici punti di campionamento, per distinguere le due onde occorrono altre informazioni sulle frequenze presenti.`,
   ];
   function show(k, t) {
     slow.reveal(k ? 1 : t || 1);

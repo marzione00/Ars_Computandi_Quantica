@@ -1,8 +1,12 @@
-## Running a circuit and reading the results
+## Probabilities and measured frequencies
 
 **Run** calculates the outcome distribution for the entire circuit and simulates a series of measurements. In the **Results** table, the length of the bar represents the calculated probability, the vertical mark indicates the relative frequency in the sample and the rightmost column gives the number of occurrences.
 
 To compare these quantities, run `qubit q; bit c; h q; c = measure q;` with **Repetitions** set to 100. The probability of reading 1 is 1/2. With the simulator’s initial settings, the outcome 1 occurs 47 times in the first sample and 51 times in the second, obtained by selecting **Draw again**.
+
+For up to 16 outcomes, the results appear in a table. For larger distributions, a chart shows all the outcomes and its caption lists the eight most probable ones. If the program records no measurements, the probabilities refer to measuring all qubits at the end of the calculation.
+
+## How the state changes during a run
 
 To follow a single run, advance one operation at a time with **Step**, start automatic playback with **Slow motion** or select a gate in the diagram. The other five tabs all refer to the selected step.
 
@@ -14,11 +18,13 @@ To follow a single run, advance one operation at a time with **Step**, start aut
 
 At each measurement the simulator draws an outcome according to the probabilities at that step. If both outcomes are possible and the simulator has drawn 0, select **Follow outcome 1** to continue from the state corresponding to 1. If it has drawn 1, you can follow the branch corresponding to 0 in the same way.
 
-## Lessons, exercises and saving programs
+## Lessons and exercises
 
 **Reading mode** expands the lesson to fill the page. You can play an animated figure or advance one frame at a time. Opening an example in the laboratory places a copy in the editor, where you can modify the circuit and compare it with the original in the lesson.
 
 Depending on the task, **Check exercise** checks the final state, the outcome distribution or the full transformation performed by the circuit. Two circuits with the same outcome probabilities can produce amplitudes with different phases. Agreement on probabilities alone may therefore be insufficient when an exercise specifies a particular state. Equivalent solutions must also meet any constraints on the gates, the part to complete and the number of layers.
+
+## Saving and sharing programs
 
 Your program stays in the editor when you change lessons. Before opening another example, switching languages or closing the page, save your changes with **Download .qasm** or **Copy link**. The laboratory runs your program in the browser. The link contains the full program, which anyone who receives the address can read.
 

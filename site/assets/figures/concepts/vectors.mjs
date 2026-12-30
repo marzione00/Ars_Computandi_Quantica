@@ -28,8 +28,8 @@ export function product() {
   const steps = [
     it`Nella base scelta le ampiezze 3/5 e 4i/5 formano la colonna che rappresenta il ket |ψ⟩.`,
     it`Per ottenere il bra ⟨ψ| si traspone la colonna e si coniuga ciascuna ampiezza. Il coefficiente reale 3/5 rimane invariato, mentre 4i/5 diventa −4i/5.`,
-    it`Moltiplicando ciascuna ampiezza per la sua complessa coniugata si ottengono 9/25 e 16/25. Nel secondo prodotto il fattore (−i)i vale 1.`,
-    it`La somma 9/25 + 16/25 = 1 esprime la normalizzazione di |ψ⟩. I due addendi sono le probabilità dei possibili esiti di una misura nella base scelta.`,
+    it`I prodotti delle due ampiezze per i rispettivi complessi coniugati valgono 9/25 e 16/25. Nel secondo prodotto il fattore (−i)i vale 1.`,
+    it`I due addendi rappresentano le probabilità degli esiti della misura nella base scelta. La loro somma, 9/25 + 16/25 = 1, conferma che il vettore |ψ⟩ è normalizzato.`,
   ];
   function show(k, t) {
     const seen = moment => (k > moment ? 1 : k === moment ? t : 0);
@@ -67,7 +67,7 @@ export function bases() {
   const told = turned.map(basis => inBasis(SLOPE, basis).map(p => percent(p, 0)));
   const steps = [
     it`Nella base di calcolo il vettore ha componenti 3/5 e 4/5. I quadrati dei loro moduli danno le probabilità di leggere 0 e 1, rispettivamente ${told[0][0]} e ${told[0][1]}.`,
-    it`Proiettando lo stesso vettore sugli assi della base di Hadamard si ottengono probabilità del ${told[1][0]} per |+⟩ e del ${told[1][1]} per |−⟩.`,
+    it`Nella base di Hadamard cambiano le componenti dello stesso vettore. I quadrati dei loro moduli danno ora una probabilità del ${told[1][0]} per l’esito |+⟩ e del ${told[1][1]} per l’esito |−⟩.`,
   ];
   function show(k, t) {
     axes.forEach((pair, b) => pair.forEach(axis => axis.fade(b === k ? 1 : 0.15)));
@@ -102,8 +102,8 @@ export function overlap() {
   ];
   const angles = [TURN / 4, TURN / 8, TURN / 36];
   const steps = [
-    it`Si prepara con uguale probabilità uno dei due stati. Quando i vettori sono ortogonali, il prodotto scalare si annulla e una misura nella base che formano identifica lo stato con certezza.`,
-    it`Per un angolo di 45° il prodotto scalare vale circa ${number(Math.cos(TURN / 8), 3)}. La misura ottimale identifica lo stato preparato con una probabilità di successo dell’${percent(told(TURN / 8), 0)}.`,
+    it`I due stati hanno la stessa probabilità di essere preparati. Se i loro vettori sono ortogonali, il prodotto scalare è nullo e una misura nella base formata dai due vettori identifica con certezza lo stato preparato.`,
+    it`Quando l’angolo fra i vettori è di 45°, il prodotto scalare vale circa ${number(Math.cos(TURN / 8), 3)} e la misura ottimale identifica lo stato preparato con una probabilità di circa l’${percent(told(TURN / 8), 0)}.`,
     it`Quando l’angolo si riduce a 10° il prodotto scalare sale a circa ${number(Math.cos(TURN / 36), 3)} e la probabilità di successo scende al ${percent(told(TURN / 36), 0)}, poco al di sopra del 50% di una scelta casuale.`,
   ];
   function show(k, t) {
@@ -134,9 +134,9 @@ export function eigenvectors() {
   const angles = [0, TURN / 18, TURN / 8, -TURN / 8];
   const steps = [
     it`La porta X scambia le componenti del vettore. Poiché manda |0⟩ nel vettore ortogonale |1⟩, lo stato |0⟩ non è un autovettore di X.`,
-    it`Scambiare le componenti equivale a riflettere il vettore rispetto alla bisettrice a 45°. Il vettore che formava un angolo di 20° con l’asse orizzontale ne forma ora uno di 70°.`,
-    it`Le componenti di |+⟩, inclinato di 45°, sono uguali. Il loro scambio lascia invariato il vettore, che è quindi un autovettore di X con autovalore +1.`,
-    it`Le componenti di |−⟩ sono opposte. Scambiandole si ottiene il vettore di verso contrario, perciò |−⟩ è un autovettore di X con autovalore −1.`,
+    it`Nel piano delle ampiezze reali lo scambio delle componenti equivale a una riflessione rispetto alla bisettrice a 45°. L’angolo del vettore con l’asse orizzontale passa così da 20° a 70°.`,
+    it`La porta X lascia invariato il vettore |+⟩ perché sulla bisettrice a 45° le due componenti coincidono. Il vettore è dunque un autovettore di X con autovalore +1.`,
+    it`Scambiando le due componenti di |−⟩, uguali in modulo e opposte in segno, si ottiene il vettore opposto. L’autovalore di X associato a |−⟩ è quindi −1.`,
   ];
   function show(k, t) {
     const angle = between(angles, k, t);
@@ -167,7 +167,7 @@ export function inequality() {
   scene.room([336, 24, 175]);
   const steps = [
     it`Se A, A′, B e B′ valgono tutti 1, i quattro contributi sono 1, 1, 1 e −1. La somma S = 2 raggiunge il massimo consentito da un modello locale a variabili nascoste.`,
-    it`Per la coppia di Bell e le direzioni di misura scelte, tenuto conto del segno meno davanti alla quarta correlazione, ogni termine contribuisce per circa ${number(ANGLE, 3)}. La somma S vale quindi circa ${number(total(TERMS.quantum), 2)}.`,
+    it`Per la coppia di Bell e le direzioni di misura scelte, ciascuno dei quattro termini contribuisce alla somma per circa ${number(ANGLE, 3)}. Nel quarto termine il segno meno compensa il segno negativo della correlazione, per cui S vale circa ${number(total(TERMS.quantum), 2)}.`,
   ];
   function show(k, t) {
     const lists = [TERMS.classical, TERMS.quantum];
@@ -198,8 +198,8 @@ export function mixed() {
   const lengths = [1, 0.6, 0];
   const steps = [
     it`Il vettore di lunghezza 1 termina sulla superficie della sfera di Bloch e rappresenta uno stato puro, la cui entropia è nulla.`,
-    it`Al vettore di lunghezza 0,6 corrisponde uno stato misto con autovalori 0,8 e 0,2. Da questi si ricava un’entropia di circa ${number(uncertainty(0.6), 2)} bit.`,
-    it`Al centro della sfera si trova lo stato massimamente misto, di entropia 1 bit. È lo stato di ciascun qubit di una coppia di Bell preso separatamente e dà esiti equiprobabili in ogni base.`,
+    it`Per il vettore di Bloch di lunghezza 0,6 la matrice densità ha autovalori 0,8 e 0,2, dai quali si ricava un’entropia di circa ${number(uncertainty(0.6), 2)} bit.`,
+    it`Al centro della sfera lo stato massimamente misto ha entropia di 1 bit e dà esiti equiprobabili in ogni base. È lo stato che si ottiene considerando separatamente ciascuno dei due qubit di una coppia di Bell.`,
   ];
   function show(k, t) {
     const length = between(lengths, k, t);

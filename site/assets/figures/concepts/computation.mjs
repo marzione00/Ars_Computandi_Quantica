@@ -41,9 +41,9 @@ export function paths() {
   scene.room([330, 60, 150]);
   const kinds = ['choice', 'chance', 'quantum'];
   const steps = [
-    it`Nel modello non deterministico un esito è possibile se almeno un cammino lo raggiunge. Qui due cammini conducono a 0 e due a 1.`,
-    it`Nel modello probabilistico i quattro cammini sono equiprobabili. Sommando le probabilità dei due cammini che conducono allo stesso esito si ottiene il ${percent(ends.chance[0], 0)} per ciascun esito.`,
-    it`Nel calcolo quantistico si sommano le ampiezze. Per l’esito 1 l’ampiezza negativa, in rosso, annulla quella positiva, per cui la misura dà 0 con certezza.`,
+    it`Nel modello non deterministico basta che un solo cammino conduca a un esito perché questo sia possibile. Nella figura sono possibili entrambi gli esiti, ciascuno raggiungibile per due cammini.`,
+    it`Nel modello probabilistico i quattro cammini hanno lo stesso peso. Per ciascun esito la somma delle probabilità dei due cammini che vi conducono è quindi pari al ${percent(ends.chance[0], 0)}.`,
+    it`Nel calcolo quantistico l’ampiezza di ciascun esito è la somma delle ampiezze dei cammini che vi conducono. Per l’esito 1 il contributo negativo, in rosso, annulla quello positivo e la misura dà quindi 0 con certezza.`,
   ];
   function show(k, t) {
     wires.forEach((wire, i) => wire.colour(k === 2 && i === 3 ? 'red' : k === 2 ? 'blue' : ''));
@@ -75,9 +75,9 @@ export function reduction() {
   const stops = [60, 270, 480];
   const tags = [it`istanza di A`, it`istanza di B`, it`risposta`];
   const steps = [
-    it`Per decidere se un’istanza di A ammetta risposta affermativa si dispone di un algoritmo che risolve B.`,
-    it`Il traduttore costruisce un’istanza di B che ammette risposta affermativa se e solo se la ammette l’istanza di A.`,
-    it`La risposta del solutore di B vale anche per l’istanza di A. Se entrambe le operazioni richiedono tempo polinomiale, la loro composizione risolve A in tempo polinomiale.`,
+    it`Il problema da risolvere è A, mentre l’algoritmo disponibile decide se una data istanza di B ammette risposta affermativa.`,
+    it`Il traduttore associa all’istanza di A un’istanza di B che ammette risposta affermativa se e solo se la ammette quella di partenza.`,
+    it`La risposta del solutore di B vale quindi anche per l’istanza iniziale di A. Se il traduttore e il solutore operano entrambi in tempo polinomiale, la loro composizione risolve A in tempo polinomiale.`,
   ];
   function show(k, t) {
     const at = mix(stops[Math.max(0, k - 1)], stops[k], t);
@@ -104,8 +104,8 @@ export function majority() {
   const shown = [1, 2, TRIALS.length];
   const steps = [
     it`In una singola prova l’algoritmo dà una risposta errata con probabilità 1/3, pari a circa il ${percent(errors[0])}.`,
-    it`Su tre prove indipendenti la maggioranza sbaglia se almeno due risposte sono errate. La probabilità di errore scende così al ${percent(errors[1])}.`,
-    it`Su 41 prove occorrono almeno 21 risposte errate perché la maggioranza sbagli. La probabilità di questo evento è circa l’${percent(errors.at(-1))} e decresce esponenzialmente al crescere del numero di prove.`,
+    it`Su tre prove indipendenti il voto di maggioranza dà una risposta errata soltanto se l’algoritmo sbaglia due o tre volte. Sommando le probabilità dei due casi si ottiene il ${percent(errors[1])}.`,
+    it`Su 41 prove indipendenti la probabilità di ottenere almeno 21 risposte errate è circa l’${percent(errors.at(-1))}. Con una probabilità di errore di 1/3 per singola prova, l’errore del voto di maggioranza decresce esponenzialmente al crescere del numero di prove.`,
   ];
   function show(k, t) {
     errors.forEach((error, i) => {

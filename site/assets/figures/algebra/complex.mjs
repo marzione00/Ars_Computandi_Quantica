@@ -28,9 +28,9 @@ export function product() {
   const length = ONE.length * TWO.length;
   const angle = ONE.angle + TWO.angle;
   const steps = [
-    it`A partire dal semiasse reale positivo, gli argomenti dei due fattori misurano 35° e 70° in senso antiorario. I moduli sono rispettivamente 0,9 e 1,2.`,
-    it`Per ottenere l’argomento del prodotto si ruota di 35° il secondo vettore. Sommando i due angoli si ottiene ${number(angle, 0)}°.`,
-    it`La rotazione ha conservato la lunghezza 1,2 del secondo vettore. Moltiplicandola per 0,9 si ottiene il modulo del prodotto, pari a ${number(length, 2)}.`,
+    it`Misurati in senso antiorario a partire dal semiasse reale positivo, gli argomenti dei due fattori sono 35° e 70°. I rispettivi moduli sono 0,9 e 1,2.`,
+    it`Ruotando il secondo vettore di 35° in senso antiorario si sommano gli argomenti dei due fattori e si ottiene l’argomento del prodotto, pari a ${number(angle, 0)}°.`,
+    it`La rotazione lascia invariato il modulo del secondo fattore, 1,2. Moltiplicandolo per il modulo del primo, 0,9, si ottiene il modulo del prodotto, ${number(length, 2)}.`,
   ];
   function show(k, t) {
     made.fade(k ? 1 : 0);
@@ -63,10 +63,10 @@ export function shadow() {
   scene.plate(place(1, 2), [30, -30], it`Parte reale`, 'amber');
   const ends = [0, 0.25, 1, 2];
   const steps = [
-    it`All’istante iniziale il vettore è diretto lungo il semiasse reale positivo. La parte reale coincide quindi con il modulo.`,
-    it`Dopo un quarto di periodo il vettore giace sull’asse immaginario. La sua proiezione sull’asse reale si annulla.`,
+    it`All’istante iniziale la parte reale del numero complesso coincide con il modulo perché il vettore è diretto lungo il semiasse reale positivo.`,
+    it`Dopo un quarto di periodo il vettore giace sull’asse immaginario e la sua proiezione sull’asse reale si annulla.`,
     it`Al termine del primo giro la parte reale ha compiuto un’oscillazione completa ed è tornata al valore massimo.`,
-    it`Durante il secondo giro la curva color ambra ripete il profilo del primo. Il periodo dell’oscillazione coincide con il tempo che il vettore impiega a compiere una rotazione completa.`,
+    it`Durante il secondo giro la curva color ambra ripete il profilo del primo, poiché a ogni rotazione completa del vettore corrisponde un periodo dell’oscillazione.`,
   ];
   function show(k, t) {
     const turns = mix(ends[Math.max(0, k - 1)], ends[k], t);
@@ -107,10 +107,10 @@ export function roots() {
   scene.engrave([400, 246, 0], it`somma`, { size: 17, name: 'quiet' });
   const powers = [1, 2, 3, 0];
   const steps = [
-    it`Disponendo in successione i vettori delle otto radici si ottiene un ottagono regolare. L’ultimo vertice coincide con il punto di partenza, quindi la somma è nulla.`,
+    it`Disposti l’uno di seguito all’altro, i vettori che rappresentano le otto radici formano i lati di un ottagono regolare. Poiché l’estremo dell’ultimo vettore coincide con l’origine del primo, la somma è nulla.`,
     it`Elevando al quadrato le otto radici si ottengono due volte le quattro radici quarte dell’unità. La spezzata percorre due volte il contorno del quadrato e la somma rimane nulla.`,
-    it`L’elevamento al cubo permuta le otto radici. Il nuovo ordine produce una spezzata a stella che si chiude ancora nel punto di partenza.`,
-    it`Per l’esponente 0 gli otto vettori sono tutti uguali a 1 e la somma vale 8. Si avrebbe lo stesso risultato scegliendo come esponente un multiplo di 8.`,
+    it`Elevando al cubo le otto radici si ottengono le stesse radici in un ordine diverso. La spezzata assume la forma di una stella e si chiude di nuovo nel punto di partenza.`,
+    it`Per l’esponente 0 ciascuna delle otto potenze vale 1 e la somma è 8, come per ogni altro esponente multiplo di 8.`,
   ];
   // The arrows have a length for each moment, so that the sum is as large as the board allows.
   const scales = [1, 1.6, 2, 0.5];

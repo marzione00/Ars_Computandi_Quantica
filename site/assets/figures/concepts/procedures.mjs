@@ -70,9 +70,9 @@ export function amplified() {
   const degrees = k => number((angle(k) * 360) / TURN, 1) + '°';
   const said = k => percent(Math.sin(angle(k)) ** 2, 1);
   const steps = [
-    it`Alla probabilità iniziale di successo del ${said(0)} corrisponde un angolo di ${degrees(0)} fra il vettore di stato e la direzione |A⟩ degli insuccessi.`,
-    it`Dopo la prima iterazione l’angolo è il triplo di quello iniziale e misura ${degrees(1)}. Il quadrato del suo seno dà la nuova probabilità di successo, pari al ${said(1)}.`,
-    it`Alla seconda iterazione l’angolo raggiunge ${degrees(2)}. Il vettore di stato ha appena superato la direzione |B⟩ dei successi e la probabilità di successo è del ${said(2)}.`,
+    it`La probabilità iniziale di successo è del ${said(0)}. Nel piano della figura il vettore di stato forma un angolo di ${degrees(0)} con la direzione |A⟩ associata agli insuccessi.`,
+    it`La prima iterazione triplica l’angolo iniziale, portandolo a ${degrees(1)}. Il quadrato del seno di questo angolo dà la nuova probabilità di successo, pari al ${said(1)}.`,
+    it`Alla seconda iterazione l’angolo raggiunge ${degrees(2)} e il vettore di stato supera di poco la direzione |B⟩. La probabilità di successo è ora del ${said(2)}.`,
   ];
   function show(k, t) {
     const now = mix(angle(Math.max(0, k - 1)), angle(k), t);
@@ -108,9 +108,9 @@ export function advantage() {
   SIZES.forEach((n, i) => scene.engrave([50 + 78 * i, 206, 0], String(n), { size: 18, name: 'quiet' }));
   scene.room([28 + 78 * 4, 24, 190]);
   const steps = [
-    it`Le curve descrivono gli ordini di crescita a meno di fattori costanti. Per n = 4 le due funzioni di confronto, 2^(n/2) e n, valgono entrambe 4.`,
+    it`Le due curve rappresentano la crescita del numero di interrogazioni a meno di fattori costanti. Per n = 4 le funzioni di confronto 2^(n/2) e n assumono entrambe il valore 4.`,
     it`Per stringhe di 8 bit l’ordinata della curva classica è ${queries(8).classical}, quella della curva quantistica è ${queries(8).quantum}.`,
-    it`A 12 bit le ordinate sono rispettivamente ${queries(12).classical} e ${queries(12).quantum}. A ogni aumento di due bit il valore sulla curva classica raddoppia, mentre quello sulla curva quantistica aumenta di due.`,
+    it`Per stringhe di 12 bit le ordinate delle due curve sono rispettivamente ${queries(12).classical} e ${queries(12).quantum}. Quando la lunghezza della stringa aumenta di due bit, l’ordinata della curva classica raddoppia e quella della curva quantistica aumenta di due unità.`,
   ];
   const seen = [1, 3, 5];
   function show(k, t) {

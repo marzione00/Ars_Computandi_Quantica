@@ -33,8 +33,8 @@ export function figure() {
   const rows = [row(it`Messaggio`, 24, 'blue'), row(it`Chiave`, 94, 'teal'), row(it`Cifrato`, 164, 'amber')];
   scene.room([128 + CELL * 4, 24, 90]);
   const steps = [
-    it`La prima riga contiene il messaggio 10110010. A ciascuna delle otto cifre corrisponde una colonna.`,
-    it`Nella seconda riga compare la chiave, scelta con probabilità uniforme fra le stringhe di otto bit, indipendentemente dal messaggio, e utilizzata una sola volta.`,
+    it`Nella prima riga ogni colonna contiene una delle otto cifre del messaggio 10110010.`,
+    it`Nella seconda riga figura la chiave, che si usa una sola volta e si sceglie indipendentemente dal messaggio, con la stessa probabilità per ciascuna stringa di otto bit.`,
     it`Nella terza riga lo XOR produce 1 nelle colonne in cui le cifre superiori sono diverse. Applicando di nuovo lo XOR con la stessa chiave, il destinatario recupera il messaggio.`,
     it`Le prime due righe sono cambiate, mentre il cifrato è rimasto invariato. Con una chiave uniforme usata una sola volta, osservare il cifrato lascia inalterata la probabilità di ciascun messaggio.`,
   ];

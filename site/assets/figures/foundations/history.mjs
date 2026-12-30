@@ -73,12 +73,12 @@ const PASSAGE = [
   {
     year: 1687,
     colour: 'teal',
-    text: it`Nella meccanica di Newton, note le forze e assegnate le posizioni e le velocità iniziali dei corpi, le equazioni del moto ne determinano l’evoluzione.`,
+    text: it`Nella meccanica di Newton le equazioni del moto determinano l’evoluzione di un sistema di corpi una volta note le forze e assegnate le posizioni e le velocità iniziali.`,
   },
   {
     year: 1865,
     colour: 'teal',
-    text: it`Dalle equazioni del campo elettromagnetico Maxwell ricava una velocità di propagazione delle onde vicina a quella misurata per la luce e ne deduce la natura elettromagnetica.`,
+    text: it`Dalle equazioni del campo Maxwell ricava per le onde elettromagnetiche una velocità di propagazione vicina a quella misurata per la luce. Su questa concordanza si fonda la sua ipotesi sulla natura elettromagnetica della luce.`,
   },
   {
     year: 1900,
@@ -88,7 +88,7 @@ const PASSAGE = [
   {
     year: 1913,
     colour: 'amber',
-    text: it`Nel modello di Bohr l’atomo emette o assorbe radiazione nel passaggio fra due stati stazionari. La frequenza dipende dalla differenza fra le energie dei due stati.`,
+    text: it`Nel modello di Bohr il passaggio fra due stati stazionari comporta l’emissione o l’assorbimento di radiazione di frequenza proporzionale alla differenza di energia fra i due stati.`,
   },
   {
     year: 1925,
@@ -103,7 +103,7 @@ const PASSAGE = [
   {
     year: 1964,
     colour: 'blue',
-    text: it`Bell ricava un limite alle correlazioni previste dalle teorie locali a variabili nascoste. Poiché alcune previsioni quantistiche superano tale limite, il confronto ammette una verifica sperimentale.`,
+    text: it`Bell ricava un limite alle correlazioni previste dalle teorie locali a variabili nascoste. Nei casi in cui la meccanica quantistica prevede correlazioni superiori a quel limite, una misura permette di distinguere le due previsioni.`,
   },
   {
     year: 1985,

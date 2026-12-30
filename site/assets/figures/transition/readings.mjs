@@ -26,10 +26,10 @@ export function trilemma() {
     return base;
   });
   const steps = [
-    it`Se il vettore di stato descrive interamente il sistema e la sua evoluzione è sempre lineare, una misura su una sovrapposizione di autostati con esiti diversi pone un problema per l’unicità dell’esito.`,
-    it`Nella teoria di de Broglie e Bohm una descrizione completa del sistema richiede, oltre alla funzione d’onda, le posizioni delle particelle. Si attenua quindi il primo riquadro.`,
-    it`Nelle teorie del collasso spontaneo, le localizzazioni casuali interrompono l’evoluzione lineare di Schrödinger. Il secondo riquadro indica l’ipotesi che si modifica.`,
-    it`Nell’interpretazione di Everett l’unicità dell’esito vale per l’osservatore in ciascun ramo. Lo stato complessivo contiene termini associati a registrazioni diverse.`,
+    it`Per linearità, la misura di una sovrapposizione di autostati con esiti distinti conduce a una sovrapposizione di registrazioni diverse. Se il vettore di stato descrive interamente il sistema, resta da spiegare l’unicità dell’esito.`,
+    it`Il primo riquadro si attenua perché nella teoria di de Broglie e Bohm la descrizione completa del sistema richiede, oltre alla funzione d’onda, le posizioni delle particelle.`,
+    it`Nelle teorie del collasso spontaneo le localizzazioni casuali interrompono l’evoluzione di Schrödinger. Il secondo riquadro si attenua perché la linearità dell’evoluzione perde così validità universale.`,
+    it`Nell’interpretazione di Everett lo stato complessivo contiene termini associati a registrazioni diverse, benché in ciascun ramo l’osservatore registri un solo esito.`,
   ];
   function show(k, t) {
     blocks.forEach((block, i) => {
@@ -69,9 +69,9 @@ export function tree() {
   );
   scene.plate([40, 140, 108], [-20, -40], it`Prima della misura`);
   const steps = [
-    it`Prima della misura, al solo stato iniziale dell’osservatore corrisponde la colonna di peso 1. Le ampiezze dei due esiti per il primo qubit sono 3/5 e 4/5.`,
-    it`Dopo la prima misura ciascun ramo contiene una diversa registrazione dell’esito. I quadrati delle ampiezze, 9/25 e 16/25, danno i pesi del 36% e del 64%.`,
-    it`La seconda misura divide ciascun ramo nelle stesse proporzioni. I due rami con esiti diversi hanno entrambi peso 0,36 × 0,64, circa il 23% del totale.`,
+    it`Prima della misura l’unica colonna, di peso 1, rappresenta lo stato iniziale dell’osservatore. Ai due possibili esiti della misura sul primo qubit corrispondono le ampiezze 3/5 e 4/5.`,
+    it`Dopo la prima misura i due rami si distinguono per l’esito registrato. Elevando al quadrato le rispettive ampiezze si ottengono i pesi 9/25 e 16/25, ossia il 36% e il 64%.`,
+    it`La seconda misura suddivide il peso di ciascun ramo nelle stesse proporzioni della prima. Le due sequenze in cui il secondo esito differisce dal primo hanno quindi lo stesso peso, 0,36 × 0,64, pari a circa il 23% del totale.`,
   ];
   function show(k, t) {
     wires.forEach((list, i) =>
@@ -151,9 +151,9 @@ export function guided() {
   );
   starts.first(2 * STARTS.length);
   const steps = [
-    it`I punti presso le fenditure rappresentano possibili posizioni iniziali, distribuite secondo la regola di Born. Nella teoria di de Broglie e Bohm ogni particella ha una posizione determinata.`,
+    it`Nella teoria di de Broglie e Bohm ogni particella ha una posizione determinata. I punti presso le fenditure rappresentano la distribuzione delle posizioni iniziali secondo la regola di Born.`,
     it`La particella attraversa una sola fenditura, mentre l’onda che ne determina la velocità passa per entrambe. In corrispondenza delle frange chiare le traiettorie si addensano.`,
-    it`Nella figura, simmetrica rispetto all’asse tratteggiato, le traiettorie rimangono dalla parte della fenditura di provenienza. La distribuzione degli arrivi segue la regola di Born.`,
+    it`In questa configurazione simmetrica nessuna traiettoria attraversa l’asse tratteggiato che separa le due fenditure. La distribuzione dei punti di arrivo segue la regola di Born.`,
   ];
   function show(k, t) {
     for (const path of paths) path.reveal(arrived(1, k, t)).fade(k ? 1 : 0);

@@ -2,6 +2,14 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 1.9.23
+
+Le [tappe 47, 48 e 49 della rilettura italiana](rilettura-italiana.md#tappa-47--seconda-lettura-della-guida-e-delle-pagine-introduttive) riguardano la guida del laboratorio, le pagine introduttive, le note bibliografiche e le animazioni di Fondamenti, Origini, Algebra e glossario. Il registro indica le parti che conservano la formulazione precedente.
+
+Nell’esempio di apertura della guida si distinguono la probabilità di leggere 1 e le frequenze osservate in due campioni di cento misure. Il salvataggio dei programmi ha una sezione propria in entrambe le lingue. Le 56 note bibliografiche riscritte precisano il contributo degli autori e il rapporto fra il lavoro citato e l’esempio svolto nella lezione.
+
+Nelle animazioni cambiano le spiegazioni di 240 fotogrammi e nove descrizioni accessibili. Per l’automa che riconosce i multipli di tre si segue il resto della divisione dopo la lettura di ciascuna cifra. Nella serie di Balmer le lunghezze d’onda delle prime tre righe si confrontano con le differenze di energia indicate dalle frecce.
+
 ## 1.9.22
 
 Le [tappe 44, 45 e 46 della rilettura italiana](rilettura-italiana.md#tappa-44--seconda-lettura-del-glossario-dai-fondamenti-classici-allalgebra) riguardano 132 definizioni del glossario e le didascalie delle rispettive figure e dei circuiti. Le altre nove voci conservano la formulazione precedente. Restano invariati i titoli, le formule, i programmi e i rinvii nelle due direzioni fra glossario e lezioni.

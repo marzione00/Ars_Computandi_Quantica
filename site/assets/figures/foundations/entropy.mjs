@@ -33,10 +33,10 @@ export function figure() {
 
   const steps = POINTS.map((p, k) =>
     k === 0
-      ? it`Per una moneta equilibrata i due esiti hanno probabilità 1/2. Al vertice della curva l’entropia raggiunge il massimo di un bit per lancio.`
+      ? it`Quando testa e croce hanno entrambe probabilità 1/2, l’entropia raggiunge il massimo di un bit per lancio, indicato dal punto più alto della curva.`
       : p === 1
-        ? it`All’estremo destro della curva la probabilità di ottenere testa è 1. L’esito è certo e l’entropia si annulla.`
-        : it`Quando la probabilità di ottenere testa sale a ${number(p, 2)}, l’entropia scende a circa ${number(entropy(p), 3)} bit per lancio. La colonna ha la stessa altezza del punto sulla curva.`,
+        ? it`All’estremo destro della curva si ottiene testa con probabilità 1 e l’entropia si annulla perché l’esito è certo.`
+        : it`Per una probabilità di testa pari a ${number(p, 2)}, l’altezza della colonna indica il valore dell’entropia sulla curva, circa ${number(entropy(p), 3)} bit per lancio.`,
   );
   function show(k, t) {
     const p = mix(k ? POINTS[k - 1] : POINTS[0], POINTS[k], t);

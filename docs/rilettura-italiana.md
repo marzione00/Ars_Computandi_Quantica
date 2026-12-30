@@ -64,6 +64,9 @@ Le sigle O, A e M indicano rispettivamente le sezioni [Origini](../site/content/
 | 44 | Seconda lettura del glossario, voci 1–49 | Dai fondamenti classici all’algebra, con particolare attenzione alle ipotesi e agli esempi numerici | Completata |
 | 45 | Seconda lettura del glossario, voci 50–101 | Dall’hamiltoniana all’algoritmo di Deutsch–Jozsa, con le didascalie delle figure e dei circuiti | Completata |
 | 46 | Seconda lettura del glossario, voci 102–141 | Modello a interrogazioni, trasformata di Fourier, ricerca, protocolli, correzione degli errori e impiego delle chiavi | Parziale |
+| 47 | Seconda lettura della guida e delle pagine introduttive | Lettura dei risultati, schede del laboratorio, presentazioni e rinvii nelle cinque pagine | Parziale |
+| 48 | Seconda lettura delle note bibliografiche | Contributo degli autori, attribuzioni storiche e corrispondenza con le lezioni | Parziale |
+| 49 | Seconda lettura delle animazioni di Fondamenti, Origini, Algebra e glossario | Spiegazioni dei singoli fotogrammi, descrizioni accessibili e corrispondenza fra testo e disegno | Parziale |
 
 ## Verifica e registro
 
@@ -779,3 +782,41 @@ Nelle 32 voci restano invariati i titoli, gli identificatori, le 42 espressioni 
 Sono state superate le 152 prove unitarie e le verifiche di stile e integrità.
 
 Le tappe 44, 45 e 46 sono raccolte nella [versione 1.9.22](cronologia.md#1922).
+
+### Tappa 47 · Seconda lettura della guida e delle pagine introduttive
+
+Nella [guida del laboratorio](../site/content/it/guida.md) si sono distinte le operazioni che riguardano il circuito nel suo insieme da quelle che permettono di seguire una singola esecuzione. Il salvataggio dei programmi ha ora una sezione propria. La guida comprende sei sezioni. Conserva le due formule, il programma di campionamento, le 13 righe della tabella di OpenQASM 3 e i nomi dei comandi.
+
+Nel primo esempio la barra indica la probabilità di leggere 1, pari al 50%. Fra un campione di cento misure e il successivo il tratto verticale si sposta dal 47% al 51%. Il testo ora specifica anche quando la tabella lascia posto a un grafico. In Chromium si sono controllate in entrambe le lingue le posizioni dei due indicatori, il passaggio da 16 a 32 esiti, gli otto valori riportati nella didascalia del grafico e l’ordine dei qubit negli stati 001 e 10.
+
+Nelle cinque pagine si sono rivisti 46 testi, comprese le descrizioni per i motori di ricerca e i testi alternativi delle quattro figure della [pagina iniziale](../site/index.html). Le undici presentazioni dei moduli e delle parti introduttive sono riportate anche nel laboratorio. Il collegamento agli esperimenti apre la simulazione delle due fenditure, ora descritta prima degli esempi sulla barriera e sullo spin. Nella [bibliografia](../site/bibliografia.html) si sono riviste l’introduzione, la didascalia della scala cronologica e dodici presentazioni. Restano invariate la presentazione del modulo 5 e quella della sezione bibliografica corrispondente. Nei [crediti](../site/crediti.html) le condizioni di licenza, le attribuzioni e il modello di citazione conservano la formulazione precedente.
+
+Per mantenere la corrispondenza fra le edizioni si sono aggiornate le chiavi dei dizionari di traduzione. Gli interventi sul testo inglese riguardano la suddivisione della guida, la rappresentazione delle distribuzioni con più di 16 esiti, la presentazione del modulo 4 e il collegamento all’esperimento con le due fenditure.
+
+Tre prove unitarie confrontano le quantità effettive con le espressioni che accompagnano i conteggi nella pagina iniziale. Si sono ripristinate le locuzioni previste dalle prove per le 68 lezioni, le 141 voci e le 77 opere. Sono quindi riuscite tutte le 152 prove, oltre alle verifiche di stile e integrità. Per le cinque pagine di entrambe le edizioni si sono controllate la disposizione del testo a 320, 360, 390 e 1366 pixel di larghezza e l’accessibilità con axe-core a 360 e 1366 pixel. La pagina iniziale italiana è stata ricontrollata dopo il ripristino delle tre locuzioni.
+
+### Tappa 48 · Seconda lettura delle note bibliografiche
+
+Delle 77 note della [bibliografia ragionata](../site/bibliografia.html) se ne sono rilette 67 e riscritte 56. La revisione resta parziale. Le dieci note escluse sono le stesse indicate nel [registro della tappa 26](#tappa-26--guida-del-laboratorio-pagine-del-sito-e-bibliografia-ragionata). Si è conservata la formulazione delle undici note su Howard, Dirac (1939), Moler e Van Loan, Merzbacher, Gleason, Feynman e collaboratori (1957), Robertson, Heideman e collaboratori, Zalka, Wiesner e il rapporto del NIST del 2026.
+
+Nella [nota su Turing](../site/bibliografia.html#turing-1936) il rinvio al § 9 suggerisce di confrontare le operazioni ammesse dal modello formale con quelle del calcolo eseguito a mano. Nelle note su Kuhn e Darrigol si attribuisce a Kuhn l’interpretazione della suddivisione dell’energia proposta da Planck e si precisa il carattere controverso di tale lettura. Per i lavori di Schrödinger si distingue la prima comunicazione sui livelli energetici dell’idrogeno dalla seconda, in cui si sviluppa l’analogia con l’ottica.
+
+La [nota sull’esperimento di Bologna](../site/bibliografia.html#merli-1976) precisa che Merli, Missiroli e Pozzi impiegarono un biprisma elettronico. Nella simulazione della lezione 1.1 gli elettroni attraversano un apparato a due fenditure. Per gli articoli su Deutsch–Jozsa e Simon si esplicita quale differenza rimanga fra i costi dei due modelli quando si ammette una probabilità di errore limitata.
+
+Il confronto con la versione 1.9.22 conferma che i 77 riferimenti bibliografici e i 67 DOI sono rimasti invariati, come i 250 collegamenti e gli undici riferimenti agli stili e alle altre risorse nell’intestazione. Le 75 righe di rinvii alle lezioni coincidono con le precedenti. Sono invariati anche il disegno cronologico e il testo della pagina inglese.
+
+Per i manuali di Nielsen e Chuang e di Arora e Barak, un controllo richiede che sia esplicita l’assenza di citazioni dirette nelle lezioni. Dopo il ripristino della dicitura prevista dal controllo sono riuscite le 152 prove unitarie e le verifiche di stile e integrità. In Chromium si sono controllate le note a 320, 360, 390 e 1366 pixel di larghezza, l’accessibilità con axe-core a 360 e 1366 pixel e la posizione dei rinvii per cinque opere.
+
+### Tappa 49 · Seconda lettura delle animazioni di Fondamenti, Origini, Algebra e glossario
+
+Delle 105 figure nelle cartelle `foundations`, `transition`, `algebra` e `concepts` se ne sono riprese in esame 100. Come nella [tappa 27](#tappa-27--testi-delle-animazioni-dei-moduli-0-o-e-a-e-del-glossario), restano escluse dalla revisione le figure `potenze`, `orologio`, `accorcia`, `margine` e `matrici` e i due fotogrammi del 1994 e del 2005 nella storia del calcolo.
+
+Nell’[automa dei multipli di tre](../site/assets/figures/foundations/automaton.mjs) il prefisso 1001 rappresenta il numero 9, per cui l’automa si trova già nello stato 0 prima di leggere l’ultima cifra. La spiegazione conclusiva riferisce l’accettazione della parola 10010 allo stato in cui termina la lettura. Per le [righe della serie di Balmer](../site/assets/figures/transition/atoms.mjs) si confrontano le differenze di energia rappresentate dalle frecce con le lunghezze d’onda dei fotoni emessi.
+
+Nell’[interpolazione di Lagrange](../site/assets/figures/algebra/bases.mjs) si precisa che le ordinate dei tre punti sono le coordinate del polinomio interpolante nella base scelta. Nella [rappresentazione matriciale di otto qubit](../site/assets/figures/algebra/products.mjs) si distinguono i 32 elementi necessari per ciascun qubit centrale dai 128 richiesti per i quattro qubit centrali e dai 168 dell’intero registro. Nel [grafico dell’errore logico](../site/assets/figures/concepts/protection.mjs) il secondo valore del tasso di errore fisico è espresso come multiplo della soglia, così da distinguere il rapporto fra i due tassi dall’aumento percentuale delle barre.
+
+Nei 44 moduli modificati si sono riscritti 233 testi, alcuni dei quali ricorrono con valori diversi in più fotogrammi. Il confronto con la tappa 48 rileva modifiche in 96 figure, nelle spiegazioni di 240 fotogrammi e in nove descrizioni accessibili. Restano invariati i calcoli, le scritte nei disegni e le 1.590 traduzioni inglesi.
+
+In Chromium si sono percorsi nei due sensi i 365 fotogrammi delle 100 figure, in italiano e in inglese, a 320, 360, 390 e 1366 pixel di larghezza. Si sono controllati anche i comandi di riproduzione, le date della cronologia di Origini e i determinanti indicati nella lezione A.5. Sono riuscite le 152 prove unitarie e le verifiche di stile e integrità.
+
+Le tappe 47, 48 e 49 sono raccolte nella [versione 1.9.23](cronologia.md#1923).

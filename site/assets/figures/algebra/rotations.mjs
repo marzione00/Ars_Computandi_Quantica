@@ -43,9 +43,9 @@ export function winding() {
   const hands = COLOURS.map(arrow);
   const times = [0, 0.6, 2 * Math.PI, 4 * Math.PI];
   const steps = [
-    it`Al tempo iniziale i tre fattori di fase valgono 1. Le frecce si sovrappongono e l’operatore di evoluzione coincide con l’identità.`,
+    it`All’istante iniziale le tre frecce coincidono perché tutti i fattori di fase valgono 1. L’operatore di evoluzione è dunque l’identità.`,
     it`Al tempo 0,6 le frecce hanno percorso in senso orario angoli proporzionali alle rispettive energie. La lunghezza di ciascuna è rimasta unitaria.`,
-    it`Al tempo 2π le prime due frecce hanno compiuto uno e due giri rispettivamente. La terza, dopo tre giri e mezzo, punta in verso opposto.`,
+    it`Al tempo 2π la prima freccia ha compiuto un giro e la seconda due. La terza ha compiuto tre giri e mezzo e punta quindi in verso opposto alle altre.`,
     it`Al tempo 4π le tre frecce hanno compiuto rispettivamente due, quattro e sette giri. Tutti i fattori di fase valgono di nuovo 1 e l’operatore di evoluzione torna a essere l’identità.`,
   ];
   function show(k, t) {
@@ -66,9 +66,9 @@ export function cone() {
   const angles = [0, 90, 180, 360].map(degrees => (degrees * Math.PI) / 180);
   const steps = [
     it`Il vettore di Bloch dello stato 0 punta lungo l’asse z e forma un angolo di 45° con l’asse di rotazione, indicato in verde.`,
-    it`Dopo un quarto di giro il vettore forma ancora un angolo di 45° con l’asse verde. Durante la rotazione il suo estremo descrive una circonferenza.`,
+    it`L’estremo del vettore descrive una circonferenza attorno all’asse verde. Dopo un quarto di giro l’angolo con l’asse misura ancora 45°, come in ogni punto della rotazione.`,
     it`Dopo mezzo giro il vettore punta lungo l’asse x e rappresenta lo stato +. Sullo stato iniziale la porta H produce lo stesso risultato a meno di una fase globale.`,
-    it`Dopo un giro completo la matrice di evoluzione è −I. Il vettore di stato cambia segno, mentre il vettore di Bloch torna nella posizione iniziale.`,
+    it`Dopo un giro completo la matrice di evoluzione è −I, per cui il vettore di stato cambia segno e il vettore di Bloch torna nella posizione iniziale.`,
   ];
   function show(k, t) {
     const angle = between(angles, k, t);
@@ -115,9 +115,9 @@ export function stairs() {
   const told = COUNTS.map(count => percent((1 + stepped(count).at(-1)[2]) / 2, 1));
   const steps = [
     it`Con un solo passo, la rotazione attorno a z lascia invariato il vettore iniziale. Dopo la rotazione attorno a x la probabilità di leggere 0 è del ${told[0]}, a fronte del 50% previsto dal calcolo esatto.`,
-    it`Con due passi si dimezza l’angolo di ciascuna rotazione attorno a z e a x. La probabilità finale di leggere 0 sale al ${told[1]}.`,
-    it`Con quattro passi gli archi color ambra seguono più da vicino la circonferenza verde. La probabilità di leggere 0 raggiunge il ${told[2]}.`,
-    it`Con otto passi la probabilità di leggere 0 è il ${told[3]}. Lo scarto dal valore esatto del 50% è ormai di circa mezzo punto percentuale.`,
+    it`Passando da uno a due passi si dimezza l’angolo di ogni rotazione attorno agli assi z e x e la probabilità finale di leggere 0 sale al ${told[1]}.`,
+    it`Con quattro passi gli archi color ambra si avvicinano alla circonferenza verde e la probabilità di leggere 0 raggiunge il ${told[2]}.`,
+    it`Con otto passi la probabilità di leggere 0 raggiunge il ${told[3]}, con uno scarto di circa mezzo punto percentuale dal valore esatto del 50%.`,
   ];
   const paths = COUNTS.map(count => stepped(count, X, Math.max(3, 24 / count)));
   function show(k, t) {

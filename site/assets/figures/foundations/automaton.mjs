@@ -55,12 +55,12 @@ export function figure() {
 
   const steps = states.map((state, k) => {
     if (!k)
-      return it`Dallo stato iniziale 0 l’automa legge da sinistra a destra le cifre di 10010. A ogni passo lo stato indica il resto della divisione per 3 del numero letto fino a quel punto.`;
+      return it`A partire dallo stato 0 l’automa legge le cifre di 10010 da sinistra a destra. Dopo ogni lettura lo stato indica il resto della divisione per 3 del numero rappresentato dalle cifre già lette.`;
     const read = INPUT.slice(0, k);
-    const text = it`Il prefisso binario ${read} rappresenta il numero ${parseInt(read, 2)}. Lo stato evidenziato indica il resto della divisione per 3, pari a ${state}.`;
+    const text = it`Il prefisso binario ${read} rappresenta il numero ${parseInt(read, 2)}. Dividendo questo numero per 3 si ottiene il resto ${state}, indicato dallo stato evidenziato.`;
     return k < states.length - 1
       ? text
-      : text + it` Il ritorno allo stato 0 alla fine della lettura indica che l’automa accetta la parola.`;
+      : text + it` L’automa accetta dunque la parola 10010, che rappresenta un multiplo di 3.`;
   });
   function show(k, t) {
     const moving = k > 0 && t < 1;

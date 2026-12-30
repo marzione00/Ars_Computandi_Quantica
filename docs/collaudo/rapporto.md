@@ -1,6 +1,6 @@
-# 1.9.22 · Stato delle verifiche
+# 1.9.23 · Stato delle verifiche
 
-Il collaudo del 30 dicembre 2026 si è svolto su Linux con Node.js 24.24, Python 3.12, Playwright 1.62 e Chromium 131. Le prove hanno riguardato la versione 1.9.22 con le tappe 44, 45 e 46 della rilettura italiana. I sette gruppi di prove nel browser sono stati eseguiti in più sessioni sullo stesso insieme di file.
+Il collaudo del 30 dicembre 2026 si è svolto su Linux con Node.js 24.24, Python 3.12, Playwright 1.62 e Chromium 131. Le prove hanno riguardato la versione 1.9.23 con le tappe 47, 48 e 49 della rilettura italiana. I sette gruppi di prove nel browser sono stati eseguiti in più sessioni sullo stesso insieme di file.
 
 ## Verifiche
 
@@ -18,6 +18,14 @@ Il collaudo del 30 dicembre 2026 si è svolto su Linux con Node.js 24.24, Python
 | Uso senza rete | Su un server HTTPS locale `offline.py` ha verificato la disponibilità dei 393 file memorizzati alla prima visita, il ripristino delle copie alterate o mancanti e il passaggio a una nuova versione. |
 | Sito pubblicato | Dopo la pubblicazione si confrontano con la versione locale le pagine iniziali, i crediti, il glossario e un campione di lezioni nelle due lingue. |
 | Integrità | Sono state verificate le impronte SHA-256 di 394 file e gli attributi di integrità di 98 risorse locali. |
+
+## Guida, bibliografia e animazioni nella 1.9.23
+
+Rispetto alla 1.9.22 sono cambiati 57 file del sito su 395. Restano invariati i testi delle lezioni e delle voci di glossario nelle due lingue. La [guida](../../site/content/it/guida.md) distingue la probabilità di leggere 1 dopo la porta di Hadamard, pari al 50%, dalle frequenze relative osservate in due campioni di cento misure. In entrambe le lingue il programma ha riprodotto i due valori indicati nella guida, 47% e 51%. Il [registro della rilettura](../rilettura-italiana.md#tappa-47--seconda-lettura-della-guida-e-delle-pagine-introduttive) descrive i confronti fra le note bibliografiche, i passi delle lezioni e le animazioni.
+
+Per provare l’aggiornamento si sono aperti i crediti della 1.9.22 in due schede, una per lingua. Durante il primo tentativo si sono contati i file della nuova copia prima che il trasferimento fosse terminato. Ripetendo la prova dopo aver atteso la conclusione del trasferimento, si sono trovate due copie di 393 file ciascuna e nelle schede aperte risultava ancora attiva la 1.9.22. Alla riapertura senza rete rimaneva la sola 1.9.23. Le impronte dei 393 file coincidevano con quelle dei file locali. Si sono consultati nelle due lingue i crediti e la bibliografia e si è seguita fino all’ultima cifra la lettura di 10010 nell’automa della lezione 0.2.
+
+Alla prima esecuzione delle prove unitarie mancava la voce della 1.9.23 nella cronologia. Inserita la voce, sono riuscite tutte le 152 prove. Per le verifiche di sicurezza e di uso senza rete si è impiegato il server del progetto. Per le altre prove in Chromium si sono usate connessioni HTTP persistenti con memorizzazione locale, attendendo il caricamento dei caratteri prima di interagire con le lezioni. Per le figure si sono eseguiti nella pagina i comandi di avanzamento e ritorno, verificando i contatori, i testi e la disposizione degli elementi nella cornice con la funzione di `figures.py`.
 
 ## Glossario italiano nella 1.9.22
 

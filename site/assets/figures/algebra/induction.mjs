@@ -52,9 +52,9 @@ export function figure() {
     ],
   );
   const steps = [
-    it`L’immagine color ambra del primo autovettore è allineata con il vettore azzurro. Il rapporto fra le lunghezze è qui pari all’autovalore positivo, circa ${number(VALUES[0], 2)}.`,
-    it`Per la simmetria della matrice, l’immagine di ogni vettore ortogonale al primo autovettore rimane ortogonale a esso. Il vettore verde e la sua immagine giacciono perciò nello stesso piano.`,
-    it`Restringendo la trasformazione al piano si trovano due autovettori ortogonali, di autovalori ${number(VALUES[1], 0)} e circa ${number(VALUES[2], 2)}. Insieme al primo formano una base ortogonale dello spazio.`,
+    it`Il primo autovettore, in azzurro, e la sua immagine, in ambra, hanno la stessa direzione e lo stesso verso. Dividendo la lunghezza dell’immagine per quella dell’autovettore si ottiene l’autovalore positivo, circa ${number(VALUES[0], 2)}.`,
+    it`La simmetria della matrice garantisce che il piano ortogonale al primo autovettore sia invariante per la trasformazione. Il piano contiene quindi sia il vettore verde sia la sua immagine.`,
+    it`Nel piano si possono scegliere altri due autovettori ortogonali fra loro, con autovalori rispettivamente pari a ${number(VALUES[1], 0)} e a circa ${number(VALUES[2], 2)}. Insieme al primo costituiscono una base ortogonale dello spazio.`,
   ];
   function show(k, t) {
     plane.fade(0.2 + 0.35 * arrived(1, k, t));

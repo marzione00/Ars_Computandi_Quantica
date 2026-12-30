@@ -34,9 +34,9 @@ export function packet() {
   const widths = [1, 0.4, 2];
   const say = width => [number(width, 1), number(least(width), 2)];
   const steps = [
-    it`Gli scarti quadratici medi della posizione e della quantità di moto valgono rispettivamente ${say(1)[0]} e ${say(1)[1]}. Nelle unità scelte il loro prodotto raggiunge il minimo consentito, pari a 0,5.`,
-    it`Quando lo scarto quadratico medio della posizione si riduce a ${say(0.4)[0]}, quello della quantità di moto sale a ${say(0.4)[1]}. La prima gaussiana si restringe e la seconda si allarga.`,
-    it`Allargando la distribuzione della posizione fino a uno scarto quadratico medio di ${say(2)[0]}, si riduce a ${say(2)[1]} quello della quantità di moto. Il prodotto dei due scarti vale ancora 0,5.`,
+    it`Gli scarti quadratici medi della posizione e della quantità di moto valgono rispettivamente ${say(1)[0]} e ${say(1)[1]}. Il loro prodotto è 0,5, il minimo consentito nelle unità adottate.`,
+    it`Il restringimento della gaussiana della posizione si accompagna all’allargamento di quella della quantità di moto. Lo scarto quadratico medio della prima scende a ${say(0.4)[0]} e quello della seconda sale a ${say(0.4)[1]}.`,
+    it`Se lo scarto quadratico medio della posizione aumenta fino a ${say(2)[0]}, quello della quantità di moto si riduce a ${say(2)[1]} e il prodotto dei due scarti rimane pari a 0,5.`,
   ];
   function show(k, t) {
     const width = Math.exp(between(widths.map(Math.log), k, t));
@@ -82,9 +82,9 @@ export function duality() {
   const angles = [0, Math.PI / 5, Math.PI / 2];
   const middle = pair(angles[1]);
   const steps = [
-    it`Quando i due cammini equiprobabili sono indistinguibili, la visibilità delle frange è massima. La probabilità di indovinare il cammino è 1/2.`,
-    it`Nel punto intermedio dell’arco la distinguibilità dei cammini è circa il ${percent(middle.path, 0)} e la visibilità delle frange circa l’${percent(middle.fringes, 0)}. Prima dell’arrotondamento, la somma dei quadrati delle due grandezze vale 1.`,
-    it`All’estremo superiore dell’arco la distinguibilità raggiunge il 100%. Si può identificare con certezza il cammino e il contrasto delle frange si annulla.`,
+    it`Per due cammini equiprobabili e indistinguibili la probabilità di individuare il cammino percorso è 1/2 e le frange hanno la massima visibilità.`,
+    it`Nel punto intermedio dell’arco la distinguibilità dei cammini è circa il ${percent(middle.path, 0)} e la visibilità delle frange circa l’${percent(middle.fringes, 0)}. La somma dei quadrati vale esattamente 1 se si usano i valori prima dell’arrotondamento.`,
+    it`All’estremo superiore dell’arco la distinguibilità raggiunge il 100%, per cui il cammino si identifica con certezza e il contrasto delle frange si annulla.`,
   ];
   function show(k, t) {
     const angle = between(angles, k, t);

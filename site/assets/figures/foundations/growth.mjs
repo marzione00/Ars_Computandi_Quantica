@@ -31,13 +31,13 @@ export function figure() {
   scene.plate([440, 180, 0], [30, 30], it`Dimensione dell’ingresso`);
 
   const sentence = n =>
-    it`Per un ingresso di lunghezza ${n} il costo lineare è di ${n} operazioni, quello quadratico di ${n ** 2} e quello esponenziale di ${2 ** n}. Le tre file di colonne hanno la stessa scala.`;
+    it`Le tre file di colonne indicano sulla stessa scala il numero di operazioni per un ingresso di lunghezza ${n}. Il calcolo lineare richiede ${n} operazioni, quello quadratico ${n ** 2} e quello esponenziale ${2 ** n}.`;
   const steps = [
     sentence(2),
     sentence(4),
     sentence(6),
     sentence(8),
-    it`Estendendo il confronto da 8 a 100 cifre, a un miliardo di operazioni al secondo il calcolo richiederebbe 10 microsecondi per n² operazioni e circa quarantamila miliardi di anni per 2ⁿ operazioni.`,
+    it`Per un ingresso di 100 cifre il calcolo richiede 10⁴ operazioni nel caso quadratico e 2¹⁰⁰ nel caso esponenziale. Al ritmo di un miliardo di operazioni al secondo occorrono rispettivamente 10 microsecondi e circa quarantamila miliardi di anni.`,
   ];
   const seen = [2, 4, 6, 8, 8];
   function show(k, t) {

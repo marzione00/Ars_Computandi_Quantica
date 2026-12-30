@@ -19,11 +19,11 @@ export function figure() {
   const lists = COUNTS.map(after);
   const told = lists.map(([zero]) => percent(zero, 1));
   const steps = [
-    it`Il bit ha inizialmente valore 0 con probabilità 1. Per questo motivo la sola colonna in rilievo è quella di sinistra.`,
-    it`Dopo un passo la probabilità che il bit valga ancora 0 è del ${told[1]}. Lo scarto rispetto alla probabilità di equilibrio di 2/3 si riduce al 70% di quello iniziale.`,
-    it`A ogni passo lo scarto si moltiplica per 0,7. Dopo tre passi la probabilità di osservare 0 è del ${told[2]}.`,
-    it`Dopo dieci passi la probabilità di ottenere 0 scende al ${told[3]}. Lo scarto da 2/3 è ormai inferiore al 3% di quello iniziale.`,
-    it`Dopo trenta passi la probabilità di 0 è circa il ${told[4]}. Alla precisione indicata, le due colonne coincidono con le componenti dell’autovettore stazionario (2/3, 1/3).`,
+    it`Inizialmente si vede soltanto la colonna di sinistra perché il bit vale 0 con probabilità 1.`,
+    it`Dopo un passo la probabilità che il bit valga ancora 0 è del ${told[1]} e lo scarto dal valore di equilibrio, 2/3, si riduce al 70% dello scarto iniziale.`,
+    it`Poiché a ogni passo lo scarto dal valore di equilibrio si riduce del 30%, dopo tre passi la probabilità di osservare 0 è del ${told[2]}.`,
+    it`Dopo dieci passi la probabilità di ottenere 0 scende al ${told[3]} e lo scarto da 2/3 è inferiore al 3% di quello iniziale.`,
+    it`Dopo trenta passi la probabilità di ottenere 0 è circa il ${told[4]}. Entro i limiti dell’arrotondamento, le altezze delle due colonne coincidono con le componenti dell’autovettore stazionario (2/3, 1/3).`,
   ];
   function show(k, t) {
     const [was, is] = [lists[Math.max(0, k - 1)], lists[k]];

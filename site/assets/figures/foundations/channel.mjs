@@ -45,10 +45,10 @@ export function figure() {
   const packets = [0, 1, 2].map(() => scene.packet('blue'));
   scene.room([68, Y, 120]);
   const steps = [
-    it`Il bit prodotto dalla sorgente vale 1. Il suo valore deve giungere a destinazione anche se il canale altera una cifra durante la trasmissione.`,
-    it`Per rappresentare il bit 1, il codificatore trasmette la sequenza 111. Ogni bit della sorgente richiede quindi tre usi del canale.`,
-    it`Nel canale la seconda cifra passa da 1 a 0. Al decodificatore giunge la sequenza 101, senza alcuna indicazione della posizione dell’errore.`,
-    it`Poiché in 101 il valore 1 compare due volte, il decodificatore sceglie 1. La stessa regola corregge un errore in qualunque posizione della terna.`,
+    it`La sorgente emette il bit 1, che il destinatario deve poter riconoscere anche se il canale altera una delle cifre trasmesse.`,
+    it`Il codificatore rappresenta il bit 1 con la terna 111, impiegando tre volte il canale per trasmettere un solo bit d’informazione.`,
+    it`La seconda cifra passa da 1 a 0 durante la trasmissione. Il decodificatore riceve 101 senza alcuna indicazione sulla posizione dell’errore.`,
+    it`Il decodificatore restituisce 1 perché due delle tre cifre di 101 valgono 1. La regola di maggioranza corregge un singolo errore in qualunque posizione, poiché le altre due cifre conservano il valore originario.`,
     it`La destinazione riceve il bit 1 prodotto dalla sorgente. Il rapporto fra bit d’informazione e bit trasmessi, detto tasso del codice, è 1/3.`,
   ];
   function show(k, t) {

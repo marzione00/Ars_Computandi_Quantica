@@ -26,7 +26,7 @@ export function amplitude() {
   const angles = [0, TURN / 3, TURN / 3];
   const steps = [
     it`La freccia rappresenta un’ampiezza di modulo ${number(lengths[0])} e fase ${degrees(angles[0])}. Elevando al quadrato il modulo si ottiene la probabilità dell’esito corrispondente, pari al ${percent(lengths[0] ** 2, 0)}.`,
-    it`Quando la fase passa da ${degrees(angles[0])} a ${degrees(angles[1])}, la freccia ruota conservando la propria lunghezza. La probabilità dell’esito rimane quindi invariata.`,
+    it`Nel passaggio da ${degrees(angles[0])} a ${degrees(angles[1])} la variazione della fase fa ruotare la freccia senza modificarne la lunghezza. La probabilità dell’esito resta quindi la stessa.`,
     it`A parità di fase, se il modulo diminuisce fino a ${number(lengths[2])}, la probabilità scende al ${percent(lengths[2] ** 2, 0)}.`,
   ];
   function show(k, t) {
@@ -54,7 +54,7 @@ export function bit() {
   const steps = [
     it`Ai valori 0 e 1 del bit corrispondono i due stati ortogonali |0⟩ e |1⟩ della base di calcolo. Inizialmente il bit vale 0 e il qubit si trova in |0⟩.`,
     it`Mentre il bit passa a 1, il vettore di stato ruota di un quarto di giro nel piano delle ampiezze e raggiunge |1⟩.`,
-    it`La direzione intermedia rappresenta la sovrapposizione con ampiezze 3/5 e 4/5. Per ottenere la probabilità di leggere 1, pari al ${percent(0.64, 0)}, si eleva al quadrato la seconda ampiezza.`,
+    it`Il vettore in posizione intermedia rappresenta la sovrapposizione con ampiezze 3/5 e 4/5. Il quadrato della seconda ampiezza dà la probabilità di leggere 1, pari al ${percent(0.64, 0)}.`,
   ];
   function show(k, t) {
     slide.shift([between(places, k, t) * 74, 0]);
@@ -81,9 +81,9 @@ export function phases() {
     [0, TURN / 4, (3 * TURN) / 4],
   ];
   const steps = [
-    it`Le due ampiezze hanno lo stesso modulo e la stessa fase. La porta H ne somma i contributi all’esito 0, che si ottiene con certezza.`,
-    it`La rotazione di entrambe le frecce di 90° aggiunge una fase globale. Poiché la differenza di fase rimane nulla, dopo H si legge ancora 0 con certezza.`,
-    it`Ruotando la seconda freccia di altri 180° si ottengono due ampiezze opposte. La loro somma è nulla, perciò dopo H si legge sempre 1.`,
+    it`Quando le due ampiezze hanno lo stesso modulo e la stessa fase, i loro contributi all’esito 0 si sommano e dopo la porta H si legge 0 con certezza.`,
+    it`La rotazione simultanea delle due frecce di 90° modifica soltanto la fase globale. La differenza di fase resta nulla e dopo H si legge ancora 0 con certezza.`,
+    it`Se la seconda freccia ruota di altri 180°, le due ampiezze diventano opposte e la loro somma si annulla. Dopo H si legge quindi 1 con certezza.`,
   ];
   function show(k, t) {
     const [a, b] = [between(first, k, t), between(second, k, t)];
@@ -109,7 +109,7 @@ export function reading() {
   const angles = [SLOPE, TURN / 4, TURN / 4];
   const steps = [
     it`Per lo stato con ampiezze 3/5 e 4/5, i quadrati dei moduli danno le probabilità dei due esiti nella base di calcolo, ${percent(0.36, 0)} per 0 e ${percent(0.64, 0)} per 1.`,
-    it`In questa prova la misura ha dato 1 e ha proiettato il qubit sullo stato |1⟩. Il solo esito della misura non consente di ricostruire le ampiezze iniziali.`,
+    it`In questa prova la misura dà 1 e proietta il qubit nello stato |1⟩. Lo stesso esito è possibile per stati iniziali diversi, perciò da questa sola misura non si possono ricostruire le ampiezze di partenza.`,
     it`Poiché il qubit si trova già in |1⟩, una seconda misura immediata nella stessa base dà 1 con certezza.`,
   ];
   function show(k, t) {
@@ -161,9 +161,9 @@ export function times() {
   scene.plate([30 + (60 / most) * WIDE, 60, left(60, T2) * TALL], [-70, 96], it`Contrasto, T₂`, 'amber');
   const seen = [0, T2, T1, most];
   const said = time =>
-    it`Dopo ${time} microsecondi la probabilità di trovare il primo qubit in |1⟩ è del ${percent(left(time, T1), 0)}. Per il secondo qubit il contrasto d’interferenza si è ridotto al ${percent(left(time, T2), 0)} del valore iniziale.`;
+    it`Dopo ${time} microsecondi la probabilità di trovare il primo qubit in |1⟩ è scesa al ${percent(left(time, T1), 0)}, mentre il contrasto d’interferenza del secondo qubit si è ridotto al ${percent(left(time, T2), 0)} del valore iniziale.`;
   const steps = [
-    it`Si prepara un qubit in |1⟩ e un secondo qubit in sovrapposizione. Per il primo si segue il rilassamento con tempo T₁ = ${T1} μs, per il secondo la perdita di coerenza con tempo T₂ = ${T2} μs.`,
+    it`Del primo qubit, preparato in |1⟩, si segue il rilassamento con tempo caratteristico T₁ = ${T1} μs. Per il secondo, preparato in sovrapposizione, si osserva la perdita di coerenza con tempo caratteristico T₂ = ${T2} μs.`,
     said(T2),
     said(T1),
     said(most),
@@ -192,7 +192,7 @@ export function pulse() {
   scene.room([30, 60, TALL + 44]);
   const angles = [0, TURN / 4, TURN / 2, TURN];
   const steps = [
-    it`All’inizio dell’impulso il qubit si trova nel livello inferiore |0⟩. Lungo l’asse orizzontale si legge l’area Ωt dell’impulso.`,
+    it`All’inizio dell’impulso il qubit si trova nel livello inferiore |0⟩. L’ascissa Ωt indica l’area dell’impulso fino all’istante t.`,
     it`Per Ωt = π/2 i due livelli hanno ampiezze di uguale modulo, quindi la probabilità di trovare il qubit in |1⟩ è del ${percent(excited(TURN / 4), 0)}.`,
     it`Quando l’area dell’impulso raggiunge π, il qubit passa interamente al livello eccitato |1⟩.`,
     it`Per Ωt = 2π si completa un’oscillazione e la probabilità di ritrovare il qubit nel livello iniziale torna al 100%.`,
@@ -223,8 +223,8 @@ export function ions() {
   scene.plate([70 + 72 * 4, 95, 130], [50, -10], it`Laser`, 'amber');
   const steps = [
     it`Per effetto del confinamento elettrico e della repulsione reciproca, gli ioni si dispongono in fila. In ciascuno ione due livelli interni rappresentano gli stati |0⟩ e |1⟩.`,
-    it`Un impulso laser diretto su un singolo ione realizza una porta a un qubit mediante una rotazione del suo stato.`,
-    it`I due impulsi laser agiscono su ioni distinti. Una vibrazione collettiva della catena permette di accoppiarne gli stati interni e di realizzare una porta a due qubit.`,
+    it`Un impulso laser diretto su un singolo ione fa ruotare lo stato del qubit e realizza così una porta a un qubit.`,
+    it`Quando i due impulsi laser agiscono su ioni distinti, una vibrazione collettiva della catena permette di accoppiare gli stati interni dei due ioni e di realizzare una porta a due qubit.`,
   ];
   function show(k, t) {
     beams[0].fade(k === 1 ? t : k ? 1 : 0);

@@ -39,7 +39,7 @@ export function figure() {
   const steps = [
     it`Nelle unità del grafico la curva di Planck ha la stessa forma a ogni temperatura. Il massimo si ha per hν ≈ ${number(2.82, 2)} kT, quindi la frequenza del massimo cresce in proporzione alla temperatura assoluta.`,
     it`Alle alte frequenze la curva di Wien si avvicina a quella di Planck. Per hν = 6kT il rapporto fra i due valori è circa il ${share(6)}, mentre per hν = kT/2 scende al ${share(0.5)}.`,
-    it`Alle basse frequenze l’equipartizione classica approssima la legge di Planck. Prolungando la curva classica a tutte le frequenze si otterrebbe un’energia totale infinita.`,
+    it`Alle basse frequenze l’equipartizione classica fornisce una buona approssimazione della legge di Planck. L’integrale della curva classica esteso a tutte le frequenze darebbe però un’energia totale infinita.`,
   ];
   function show(k, t) {
     planck.reveal(k ? 1 : t);
