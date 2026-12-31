@@ -899,3 +899,5 @@ La [guida](../site/content/it/guida.md) distingue il numero di occorrenze di un 
 Nella [lezione 3.1](../site/content/it/lessons/3/01-leggere.md#coppia) si è corretta l’indicazione per ripercorrere l’esecuzione dopo aver ottenuto i risultati. Nella scheda **Risultati** il comando **Da capo** è disabilitato e **Passo** esegue la prima porta. Scegliendo l’esito alternativo della prima misura si è verificato che anche in questo ramo la seconda lettura restituisce la stessa cifra.
 
 In Chromium si sono controllate le quattordici lezioni, le cinque raccolte, il glossario e la guida a 320, 360, 390 e 1366 pixel di larghezza, aprendo anche le risposte e gli svolgimenti delle cinque lezioni in cui sono stati rivisti. Il confronto con la tappa 53 conferma che le formule, le istruzioni eseguibili, gli esiti attesi, gli identificatori di sezione, i rinvii degli indici e le fonti sono invariati. Sono riuscite le 155 prove unitarie e le verifiche di stile e integrità.
+
+Le tappe 52–54 sono raccolte nella [versione 1.9.25](cronologia.md#1925).

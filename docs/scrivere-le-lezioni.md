@@ -42,7 +42,9 @@ Ogni blocco si apre con tre accenti gravi seguiti, sulla stessa riga, dal nome d
 | `figura nome=macchina` | Carica la figura indicata nell’[elenco delle figure](../site/assets/figures/index.mjs) e usa il testo del blocco come didascalia. |
 | `esperimento nome=pendoli` | Mostra il comando **Apri l’esperimento** per l’attività indicata nell’[elenco degli esperimenti](../site/assets/lab/experiments/index.mjs). |
 
-Nel blocco `uscita` si riportano le [probabilità calcolate dal simulatore](laboratorio/calcoli.md#distribuzione-degli-esiti-e-singola-esecuzione) nell’ordine della tabella dei risultati. Le frequenze relative di un campione possono variare a ogni ripetizione del campionamento e perciò non si prestano a questo confronto. Quando il numero degli esiti renderebbe poco leggibile la tabella, si può omettere il blocco. In tal caso la prova automatica si limita a verificare che il programma venga eseguito.
+Nel blocco `uscita` si riportano le [probabilità calcolate dal simulatore](laboratorio/calcoli.md#distribuzione-degli-esiti-e-singola-esecuzione) nell’ordine della tabella dei risultati. Le frequenze relative ricavate da un campione possono variare a ogni ripetizione della misura e perciò non si prestano a questo confronto.
+
+Quando la tabella completa interromperebbe l’esposizione, si può omettere il blocco `uscita` e discutere nel testo solo gli esiti di interesse. In questo caso, nella [prova sulle lezioni](../tests/unit/lessons.test.mjs) si associa alla sezione dell’esempio una funzione che calcola la probabilità di ciascun esito indipendentemente dal simulatore. Per esempio, la voce `examples/5.md#fase_intermedia` di `distributions` vale per entrambe le lingue e permette di verificare tutte e sedici le probabilità.
 
 ## Commenti ai programmi
 
@@ -191,6 +193,6 @@ A ciascuna voce dell’indice corrispondono al massimo otto lezioni, con un solo
 
 ## Verifica delle modifiche
 
-Dalla cartella principale eseguire `npm run refresh` per aggiornare gli indici e le impronte dei file. Il comando `npm test` controlla poi la corrispondenza fra le edizioni, esegue i programmi, confronta i risultati dichiarati e verifica che il correttore accetti le soluzioni e respinga i programmi iniziali e le risposte errate. Le [prove sul glossario](../tests/unit/glossary.test.mjs) controllano anche la lunghezza delle voci, i rinvii, i circuiti e gli indici.
+Dalla cartella principale eseguire `npm run refresh` per aggiornare gli indici e le impronte dei file. Il comando `npm test` controlla poi la corrispondenza fra le edizioni, esegue i programmi, ne confronta i risultati con le tabelle o con i valori ricavati per via analitica e verifica che il correttore accetti le soluzioni e respinga i programmi iniziali e le risposte errate. Le [prove sul glossario](../tests/unit/glossary.test.mjs) controllano anche la lunghezza delle voci, i rinvii, i circuiti e gli indici.
 
 Prima della pubblicazione, aprire la lezione nelle due lingue e leggere nell’ordine in cui compaiono anche i commenti, le risposte e gli svolgimenti. Per il collaudo completo si rimanda alla [guida allo sviluppo](sviluppo.md#prove).
