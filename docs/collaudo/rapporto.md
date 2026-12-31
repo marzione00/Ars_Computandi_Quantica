@@ -1,23 +1,35 @@
-# 1.9.24 · Stato delle verifiche
+# 1.9.25 · Stato delle verifiche
 
-Il collaudo del 30 dicembre 2026 si è svolto su Linux con Node.js 24.24, Python 3.12, Playwright 1.62 e Chromium 131. Le prove hanno riguardato la versione 1.9.24 con le tappe 50 e 51 della rilettura italiana. I sette gruppi di prove nel browser sono stati eseguiti in più sessioni sullo stesso insieme di file.
+Il collaudo locale del 31 dicembre 2026 ha riguardato la versione 1.9.25, che comprende le tappe 52–54 della rilettura italiana. Le prove si sono svolte su Linux con Node.js 24.24.0, Python 3.12.16, Playwright 1.62 e Chromium 131.0.6778.0.
+
+I sette gruppi di prove nel browser hanno utilizzato gli stessi file in sessioni distinte. Per il controllo dell’accessibilità si sono mantenute aperte le connessioni HTTP fra richieste successive e si è consentito al browser di conservare le risorse per quindici minuti. In questa sessione il tempo massimo di attesa per le verifiche di Playwright è stato di 18 secondi.
 
 ## Verifiche
 
 | Verifica | Esito e perimetro |
 |---|---|
 | Forma del codice | Prettier, ESLint e Ruff non hanno rilevato errori. |
-| Prove unitarie | Le 154 prove sono state superate. Riguardano il linguaggio, il simulatore, gli esperimenti, le figure, i contenuti delle due edizioni, i rimandi, le traduzioni e le dipendenze fra moduli. |
-| Lezioni ed esempi | Per ciascuna lingua si sono verificati 103 programmi e 35 esercizi. Dove il testo riporta gli esiti, i valori coincidono con quelli calcolati. Per tre esempi con numerosi esiti si è controllata la sola esecuzione. Il correttore ha accettato le soluzioni e respinto i programmi iniziali e le risposte errate sottoposte alla prova. |
-| Laboratorio | In `laboratory.py` si sono aperte le 68 lezioni e si sono eseguiti i programmi dalle pagine. La prova comprende le cinque viste del circuito, l’editor, i file, i collegamenti, gli esercizi, 30 domande con risposta, 66 problemi con svolgimento e i comandi dei 19 esperimenti. |
+| Prove unitarie | Le 155 prove hanno dato esito positivo. Coprono il linguaggio, il simulatore, gli esperimenti, le figure, i contenuti delle due edizioni, i rimandi, le traduzioni e le dipendenze fra moduli. |
+| Lezioni ed esempi | Per ciascuna lingua si sono confrontati i risultati di 100 programmi con le tabelle del testo e quelli dei tre programmi privi di tabella con un calcolo indipendente. Per i 35 esercizi il correttore ha accettato le soluzioni e respinto i programmi iniziali e le risposte errate sottoposte alla prova. |
+| Laboratorio | Dalle pagine del laboratorio si sono eseguiti i 74 programmi delle 68 lezioni e i 29 delle raccolte di esempi. La prova ha riguardato anche le cinque viste del circuito, l’editor, i file, i collegamenti, gli esercizi, 30 domande con risposta, 66 problemi con svolgimento e i comandi dei 19 esperimenti. |
 | Figure | In ciascuna lingua i 559 fotogrammi delle 142 figure rientrano nelle rispettive cornici. Si sono provati anche l’avvio, la pausa e la ripresa delle animazioni. |
 | Glossario | In ciascuna lingua si sono controllate le 141 voci, comprese le 121 figure con 471 fotogrammi e i 20 circuiti. Si sono provati la ricerca, i filtri per modulo, i due indici, i rinvii fra le voci e le lezioni e la lettura su schermi stretti. |
 | Inglese | La prova `english.py` non ha rilevato parole italiane nelle pagine, nelle lezioni, nelle viste del laboratorio, negli esercizi, nella guida e negli esperimenti. |
 | Accessibilità | In `accessibility.py` axe-core 4.14.1 ha esaminato 44 schermate con due temi e a due larghezze, senza rilevare violazioni. Con la tastiera si sono provati il passaggio fra le schede, l’avanzamento nel circuito e l’uscita dall’editor. |
 | Sicurezza | La prova `attacks.py` ha verificato il trattamento di testi non attendibili e di 11 valori in cinque posizioni dell’indirizzo, oltre al rifiuto di uno script alterato. Fra le pagine esterne provate, soltanto il sito personale di Marzio De Corato ha potuto incorporare il laboratorio. |
 | Uso senza rete | Su un server HTTPS locale `offline.py` ha verificato la disponibilità dei 393 file memorizzati alla prima visita, il ripristino delle copie alterate o mancanti e il passaggio a una nuova versione. |
-| Sito pubblicato | Dopo la pubblicazione si confrontano con la versione locale le pagine iniziali, i crediti, il glossario e un campione di lezioni nelle due lingue. |
+| Sito pubblicato | Dopo il merge in `main` resta da verificare su GitHub Pages la pubblicazione della 1.9.25, confrontando con la copia locale le pagine iniziali, i crediti, il glossario e un campione di lezioni nelle due lingue. |
 | Integrità | Sono state verificate le impronte SHA-256 di 394 file e gli attributi di integrità di 98 risorse locali. |
+
+## Documentazione, raccordi e terminologia nella 1.9.25
+
+Fra la 1.9.24 e la 1.9.25 sono cambiati 71 dei 395 file del sito. Il confronto ha riguardato 54 lezioni italiane, cinque raccolte di esempi, il glossario e le guide delle due edizioni. Le formule, le tabelle e i riferimenti bibliografici coincidono con quelli della versione precedente, così come gli identificatori di sezione, le istruzioni eseguibili e gli esiti attesi. In entrambi gli indici analitici la voce «Dimensione e profondità» rimanda ora anche alla sezione conclusiva di 8.4. Il [registro della rilettura](../rilettura-italiana.md#tappa-52--seconda-lettura-del-readme-e-della-documentazione-del-progetto) distingue i testi rivisti dai brani che conservano la formulazione precedente.
+
+La [prova sulle lezioni](../../tests/unit/lessons.test.mjs) confronta con un calcolo indipendente le probabilità dei sedici esiti di ciascuno dei tre programmi privi di tabella. In entrambe le edizioni lo scarto assoluto è risultato inferiore a 10⁻¹² per ogni esito. Per accertare che la prova segnalasse eventuali errori, si è introdotta una modifica in una copia temporanea di ciascun programma. Nel primo si è variata la [fase da stimare](../../site/content/it/examples/5.md), nel secondo si è ridotto il [numero di iterazioni](../../site/content/it/examples/6.md) e nel terzo si è eliminata una porta CZ dal [circuito di campionamento](../../site/content/it/lessons/8/04-conclusione.md). La prova ha rilevato tutte e tre le modifiche in ciascuna lingua.
+
+Nell’esempio della guida la probabilità di leggere 1 è pari a 1/2. Eseguendo il programma in entrambe le lingue si sono riprodotti i conteggi indicati nel testo, con 47 occorrenze di 1 nel primo campione di cento misure e 51 nel secondo. Nella lezione 3.1, a partire dalla scheda **Risultati**, il comando **Passo** ha permesso di ripercorrere la preparazione e la misura della coppia di Bell. Anche scegliendo l’esito alternativo della prima misura, la seconda ha restituito con certezza la stessa cifra.
+
+Per la prova di aggiornamento si sono resi disponibili su un server HTTPS locale, nel percorso `/Ars_Computandi_Quantica/`, prima i file della [versione 1.9.24](https://github.com/marzione00/Ars_Computandi_Quantica/tree/1c7aec1f9bbab6cd6a3512e1ef006efc80c12449/site) e poi quelli della 1.9.25. Le due schede dei crediti, una per lingua, hanno continuato a mostrare la 1.9.24 anche dopo il trasferimento della nuova versione. Ciascuna delle due copie conteneva 393 risorse, tutte con impronte SHA-256 corrispondenti agli originali. Alla riapertura del sito senza rete, dopo la chiusura di entrambe le schede, rimaneva la sola 1.9.25. In entrambe le lingue si sono aperti i crediti e si è eseguito il primo esempio di 3.1, ottenendo 00 e 11 con probabilità 1/2 ciascuno.
 
 ## Animazioni e laboratorio nella 1.9.24
 

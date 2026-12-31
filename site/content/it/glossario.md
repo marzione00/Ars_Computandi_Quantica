@@ -12,17 +12,17 @@ Nello stato A la testina scorre verso destra fino alla prima cella vuota dopo 10
 rinvii: 0/01-decisione#arresto
 vedi: macchina-di-turing | riduzione
 
-Il problema dell’arresto consiste nello stabilire se una macchina di Turing termini il calcolo su un ingresso assegnato. Supponiamo di disporre di un algoritmo che lo decida per ogni coppia di macchina e ingresso. Una macchina D potrebbe allora chiamare questo algoritmo con due copie della descrizione di una macchina M, la prima per identificare M e la seconda come ingresso. Programmiamo D perché si arresti esattamente quando l’algoritmo prevede che M continui indefinitamente. Sulla propria descrizione D si arresterebbe se e soltanto se non si arrestasse. Da questa contraddizione segue che il problema è indecidibile.
+Il problema dell’arresto consiste nello stabilire se una macchina di Turing termini il calcolo su un ingresso assegnato. Se un algoritmo lo decidesse per ogni macchina e ogni ingresso, si potrebbe costruire una macchina D che, ricevuta la descrizione di una macchina M, consulti l’algoritmo per sapere se M si arresti sulla propria descrizione. In caso di risposta affermativa D continuerebbe indefinitamente, altrimenti si arresterebbe. Scegliendo come M la stessa D si giunge a una contraddizione, poiché D si arresterebbe sulla propria descrizione se e soltanto se non si arrestasse. Il problema è dunque indecidibile.
 
 ```figura nome=diagonale momento=4
-Sulla diagonale si legge per ciascuna macchina se, ricevuta la propria descrizione, termina il calcolo (T) o continua indefinitamente (C). Scambiando T e C si ottiene la riga di D, che nella prima colonna differisce dalla prima riga, nella seconda dalla seconda e così via.
+Ogni elemento della diagonale indica se la macchina della riga corrispondente, ricevuta la propria descrizione, termina il calcolo (T) o continua indefinitamente (C). Scambiando T e C lungo la diagonale si ottiene la riga di D, che differisce dalla prima riga nella prima colonna, dalla seconda nella seconda e così via.
 ```
 
 ## Tesi di Church–Turing {#church-turing}
 rinvii: 0/01-decisione#tesi | 4/01-oracoli#fisica | 8/04-conclusione#tesi
 vedi: macchina-di-turing | bqp
 
-Secondo la tesi di Church–Turing, ogni funzione calcolabile mediante un procedimento effettivo è calcolabile da una macchina di Turing. Dalle definizioni dei modelli di Church e di Turing si può dimostrare che entrambi individuano la stessa classe di funzioni. La tesi identifica questa classe con quella descritta dalla nozione intuitiva di procedimento effettivo. Nella formulazione estesa interviene anche il costo del calcolo, poiché si richiede che una macchina di Turing probabilistica possa simulare ogni calcolo fisicamente realizzabile con un aumento al più polinomiale del tempo di esecuzione.
+Secondo la tesi di Church–Turing, ogni funzione calcolabile mediante un procedimento effettivo è calcolabile da una macchina di Turing. L’equivalenza fra i modelli di Church e di Turing si dimostra a partire dalle rispettive definizioni. La tesi riguarda il rapporto fra la classe di funzioni individuata dai due modelli e la nozione intuitiva di procedimento effettivo. Nella formulazione estesa si richiede inoltre che una macchina di Turing probabilistica possa simulare ogni calcolo fisicamente realizzabile con un aumento al più polinomiale del tempo di esecuzione.
 
 ```figura nome=storia momento=4
 La cronologia accosta i due modelli di calcolabilità proposti da Church e da Turing nel 1936 alla macchina quantistica universale descritta da Deutsch nel 1985.
@@ -325,7 +325,7 @@ A ogni misura i due esiti hanno pesi 0,36 e 0,64. Poiché le misure sono indipen
 rinvii: fisica/09-interpretazioni#collasso | fisica/09-interpretazioni#wigner
 vedi: problema-misura | misura | born
 
-Una volta noto l’esito di una misura proiettiva ideale, si proietta il vettore di stato iniziale sul sottospazio associato a quell’esito. La proiezione, divisa per la propria norma, è il vettore con cui si calcolano le probabilità delle misure successive. Questa regola prende il nome di riduzione dello stato. Nelle teorie del collasso spontaneo la localizzazione è un processo fisico che può avvenire anche in assenza di misure. Nel modello proposto nel 1986 da Ghirardi, Rimini e Weber, un evento di localizzazione è raro per una singola particella, mentre in un corpo macroscopico le localizzazioni si susseguono con frequenza elevata.
+La riduzione dello stato dopo una misura proiettiva ideale permette di calcolare le probabilità delle misure successive. Per uno stato puro si proietta il vettore iniziale sul sottospazio associato all’esito osservato e si divide la proiezione per la sua norma. Nelle teorie del collasso spontaneo la localizzazione è un processo fisico che può avvenire anche in assenza di misure. Nel modello proposto nel 1986 da Ghirardi, Rimini e Weber, un evento di localizzazione è raro per una singola particella, mentre in un corpo macroscopico le localizzazioni si susseguono con frequenza elevata.
 
 ```figura nome=trilemma momento=3
 Nel modello del collasso spontaneo le localizzazioni casuali interrompono l’evoluzione di Schrödinger. Il secondo riquadro si attenua perché l’ipotesi modificata è quella che attribuisce validità universale all’evoluzione lineare.
@@ -655,7 +655,7 @@ Durante la precessione il vettore forma un angolo costante di 60° con il campo.
 rinvii: 1/01-cammini#regola | 1/02-qubit#ampiezze | 2/01-vettori#born
 vedi: born | interferenza | fase
 
-Nello sviluppo di uno stato puro in una base ortonormale, ciascun coefficiente complesso è l’ampiezza di probabilità dell’esito corrispondente. Il quadrato del suo modulo dà la probabilità di osservare quell’esito. Se più cammini conducono allo stesso esito e nessun grado di libertà consente di distinguerli, si sommano le loro ampiezze prima di calcolare il quadrato del modulo. Poiché il risultato dipende dalle fasi relative dei contributi, gli esperimenti di interferenza permettono di ricavare informazioni su queste fasi.
+Nello sviluppo di uno stato puro in una base ortonormale, ciascun coefficiente complesso è l’ampiezza di probabilità dell’esito corrispondente. Il quadrato del modulo del coefficiente dà la probabilità di osservare quell’esito. Se più cammini indistinguibili vi contribuiscono, si sommano le loro ampiezze prima di calcolare il quadrato del modulo. Gli esperimenti di interferenza permettono così di ricavare informazioni sulle fasi relative dei contributi.
 
 ```figura nome=ampiezza momento=2
 La rotazione di 120° cambia la fase dell’ampiezza e conserva la lunghezza della freccia. Il modulo resta quindi pari a 0,8 e il suo quadrato, che dà la probabilità dell’esito, vale 0,64.
@@ -665,7 +665,7 @@ La rotazione di 120° cambia la fase dell’ampiezza e conserva la lunghezza del
 rinvii: 1/01-cammini#interferometro | 1/01-cammini#regola | 5/01-fourier#frequenza
 vedi: ampiezza | fenditure | decoerenza
 
-Quando più cammini indistinguibili conducono allo stesso esito, le fasi relative delle ampiezze influiscono sulla probabilità di osservarlo. Per valutare l’interferenza si confronta questa probabilità con la somma delle probabilità dei cammini presi separatamente. L’interferenza è costruttiva se la probabilità supera tale somma e distruttiva se le è inferiore. In un interferometro a due cammini la cancellazione è completa per contributi di uguale modulo e fase opposta. Se ai due cammini corrispondono stati ortogonali dell’ambiente, l’interferenza scompare dalle statistiche alle uscite.
+Quando più cammini indistinguibili conducono allo stesso esito, la probabilità di osservarlo dipende dalle fasi relative delle ampiezze. L’interferenza è costruttiva se questa probabilità supera la somma delle probabilità dei cammini presi separatamente e distruttiva se è inferiore a tale somma. In un interferometro a due cammini, due contributi di uguale modulo e fase opposta si cancellano completamente. Se invece ai due cammini corrispondono stati ortogonali dell’ambiente, nelle statistiche alle uscite scompare ogni dipendenza dalla fase relativa.
 
 ```figura nome=interferometro momento=2
 In assenza di sfasamento, le due ampiezze che contribuiscono all’uscita 1 hanno segno opposto e si cancellano. Tutte le particelle raggiungono quindi l’uscita 0.
@@ -724,7 +724,7 @@ Il bit k conserva l’esito della misura intermedia di m. Se si leggono anche i 
 rinvii: 1/02-qubit#sfera | 2/04-misura#atteso | 1/04-ambiente#traccia
 vedi: qubit | fase | misto
 
-Sulla superficie della sfera di Bloch ogni punto rappresenta uno stato puro di un qubit. Vettori di stato che differiscono soltanto per una fase globale corrispondono allo stesso punto. I poli rappresentano $\ket{0}$ e $\ket{1}$. La quota rispetto al piano equatoriale determina le probabilità dei due esiti nella base di calcolo e, fuori dai poli, la longitudine dà la fase relativa delle ampiezze. Una trasformazione unitaria del qubit induce una rotazione della sfera. Gli stati misti corrispondono ai punti interni e lo stato massimamente misto al centro.
+Ogni punto sulla superficie della sfera di Bloch rappresenta uno stato puro di un qubit. Due vettori di stato che differiscono soltanto per una fase globale individuano lo stesso punto. Ai poli corrispondono gli stati $\ket{0}$ e $\ket{1}$. La quota rispetto al piano equatoriale determina le probabilità dei due esiti nella base di calcolo e, fuori dai poli, la longitudine dà la fase relativa delle ampiezze. I punti interni alla sfera rappresentano gli stati misti, con lo stato massimamente misto al centro. Una trasformazione unitaria del qubit fa ruotare il vettore di Bloch conservandone la lunghezza.
 
 ```figura nome=sfera momento=2
 Per effetto della porta H il vettore di Bloch compie mezzo giro attorno a un asse obliquo. Il suo estremo passa dal polo nord all’equatore, dove la probabilità di ciascun esito nella base di calcolo è 1/2.
@@ -744,10 +744,10 @@ Le due frecce hanno la stessa lunghezza e versi opposti. Dopo la porta H l’amp
 rinvii: 1/02-qubit#ampiezze | 2/03-osservabili#successione | 2/01-vettori#born
 vedi: born | osservabile | valore-atteso
 
-Una misura quantistica produce un esito classico, la cui probabilità dipende dallo stato del sistema secondo la regola di Born. In una misura proiettiva ideale, una volta noto l’esito si ottiene lo stato successivo proiettando il vettore di stato iniziale sul sottospazio corrispondente e normalizzando la proiezione. Poiché il nuovo vettore appartiene a quel sottospazio, una ripetizione immediata della misura dà lo stesso esito. Nei circuiti si può scegliere la base di misura applicando ai qubit un’opportuna trasformazione unitaria prima della lettura nella base di calcolo.
+Una misura quantistica produce un esito classico, la cui probabilità dipende dallo stato del sistema secondo la regola di Born. Se lo stato iniziale è puro, dopo una misura proiettiva ideale si ottiene il nuovo vettore di stato proiettando quello iniziale sul sottospazio associato all’esito osservato e normalizzando la proiezione. Poiché il nuovo vettore appartiene a quel sottospazio, una ripetizione immediata della misura dà lo stesso esito. In un circuito si può scegliere la base di misura applicando ai qubit un’opportuna trasformazione unitaria prima della lettura nella base di calcolo.
 
 ```figura nome=lettura momento=2
-Se la prima lettura dà 1, il qubit si trova nel secondo stato della base di calcolo. Se si ripete subito la lettura nella stessa base, si ottiene di nuovo 1 con certezza.
+Una prima lettura con esito 1 lascia il qubit nel secondo stato della base di calcolo, per cui una lettura immediatamente successiva nella stessa base dà di nuovo 1 con certezza.
 ```
 
 ## Decoerenza {#decoerenza}
@@ -983,7 +983,7 @@ La quarta correlazione è negativa e compare nella somma con segno meno. I quatt
 rinvii: 7/02-superdensa#entropia | 1/04-ambiente#traccia | 2/05-tensore#criterio | algebra/10-densita#incerte | algebra/10-densita#entropia
 vedi: bloch | entropia | entanglement
 
-Uno stato è misto se il suo operatore densità ha più di un autovalore non nullo. Se si sceglie a caso fra più preparazioni pure distinte, chi ignora quale sia stata eseguita descrive il sistema con uno stato misto. Anche il singolo qubit di una coppia di Bell si trova in uno stato misto. Per calcolare l’entropia di von Neumann si applica agli autovalori dell’operatore densità la formula dell’entropia di Shannon. La coppia di Bell nel suo insieme è in uno stato puro e ha entropia nulla, mentre ciascun qubit preso separatamente ha entropia pari a un bit.
+Uno stato è misto se il suo operatore densità ha più di un autovalore non nullo. Si ottiene uno stato misto sia scegliendo a caso fra preparazioni pure distinte senza registrare la scelta, sia considerando un solo qubit di una coppia di Bell. L’entropia di von Neumann si calcola applicando agli autovalori dell’operatore densità la formula dell’entropia di Shannon. La coppia di Bell nel suo insieme è in uno stato puro e ha entropia nulla, mentre ciascun qubit preso separatamente è nello stato massimamente misto e ha entropia pari a un bit.
 
 ```figura nome=misto momento=2
 Se il vettore di Bloch ha lunghezza 0,6, gli autovalori dell’operatore densità sono 0,8 e 0,2. Con questi due valori si ottiene per il qubit un’entropia di circa 0,72 bit.
@@ -1153,7 +1153,7 @@ Poiché la funzione vale 1 per entrambi gli ingressi, le due ampiezze cambiano s
 rinvii: 3/02-reversibile#ausiliari | 3/02-reversibile#pulire
 vedi: reversibile | decoerenza | oracolo
 
-Un qubit ausiliario, spesso preparato nello stato $\ket{0}$, serve a conservare un risultato intermedio. Se alla fine del calcolo il suo stato permette di distinguere gli ingressi di una sovrapposizione, l’interferenza fra i termini corrispondenti può ridursi. Per ripristinare gli ausiliari, il procedimento di Bennett prevede che si sommi il valore della funzione, bit per bit modulo due, a un registro separato inizialmente a zero. Si ripercorre quindi il calcolo a ritroso applicando l’inversa di ogni porta, senza agire sul registro che conserva il risultato.
+Un qubit ausiliario, spesso preparato nello stato $\ket{0}$, serve a conservare un risultato intermedio. Se al termine del calcolo il suo stato permette di distinguere gli ingressi di una sovrapposizione, l’interferenza fra i termini corrispondenti può ridursi. Nel procedimento di Bennett si somma il valore della funzione, bit per bit modulo due, al contenuto di un registro separato inizialmente a zero. Si applica poi l’inversa di ogni porta del calcolo, dall’ultima alla prima. Gli ausiliari tornano così allo stato iniziale e il registro separato conserva il risultato.
 
 ```figura nome=pulizia momento=4
 L’operazione XOR scrive il risultato in un registro separato. Il blocco inverso riporta gli ausiliari a zero e lascia invariati sia l’ingresso sia il risultato.
@@ -1534,7 +1534,7 @@ Ciascuno dei quattro esiti della misura sui qubit 2 e 1 ha probabilità 1/4. Le 
 rinvii: 7/01-bb84#clonazione | 2/01-vettori#distinguibilita
 vedi: prodotto-scalare | ausiliario
 
-Lo SWAP test consente di stimare quanto si sovrappongano due stati puri. Si prepara un qubit ausiliario in sovrapposizione uniforme e lo si usa come controllo per scambiare i due registri. Applicata una porta di Hadamard all’ausiliario, la probabilità di leggervi zero è $(1 + |\braket{\phi}{\psi}|^2)/2$. La frequenza degli zeri in prove ripetute su coppie di stati preparate allo stesso modo permette quindi di stimare il quadrato del modulo del prodotto scalare. Quando gli stati coincidono si legge sempre zero, mentre per stati ortogonali i due esiti hanno la stessa probabilità.
+Lo SWAP test permette di stimare il quadrato del modulo del prodotto scalare fra due stati puri. Un qubit ausiliario preparato in sovrapposizione uniforme controlla lo scambio dei due registri. Dopo l’applicazione di una porta di Hadamard all’ausiliario, la probabilità di leggervi zero è $(1 + |\braket{\phi}{\psi}|^2)/2$. Raddoppiando la frequenza relativa degli zeri in prove ripetute su coppie preparate nelle stesse condizioni e sottraendo uno, si ottiene la stima cercata. Se gli stati coincidono si legge sempre zero, mentre per stati ortogonali i due esiti hanno la stessa probabilità.
 
 ```circuito
 // Esegue lo SWAP test sugli stati |0⟩ e |+⟩.

@@ -2,21 +2,21 @@
 
 **Run** calculates the outcome distribution for the entire circuit and simulates a series of measurements. In the **Results** table, the length of the bar represents the calculated probability, the vertical mark indicates the relative frequency in the sample and the rightmost column gives the number of occurrences.
 
-To compare these quantities, run `qubit q; bit c; h q; c = measure q;` with **Repetitions** set to 100. The probability of reading 1 is 1/2. With the simulator’s initial settings, the outcome 1 occurs 47 times in the first sample and 51 times in the second, obtained by selecting **Draw again**.
+To compare these quantities, run `qubit q; bit c; h q; c = measure q;` with **Repetitions** set to 100. The probability of reading 1 is 1/2. With the other settings unchanged, the outcome 1 occurs 47 times in the first sample and 51 times in the second, obtained by selecting **Draw again**.
 
-For up to 16 outcomes, the results appear in a table. For larger distributions, a chart shows all the outcomes and its caption lists the eight most probable ones. If the program records no measurements, the probabilities refer to measuring all qubits at the end of the calculation.
+For up to 16 outcomes, the results appear in a table. When more than one outcome is possible, the table uses bounds for percentages that would round to 0% or 100% at two decimal places. It displays less than 0.01% or greater than 99.99%, respectively. For larger distributions, a chart shows all the outcomes and its caption lists the eight most probable ones. If the program records no measurements, the probabilities refer to measuring all qubits at the end of the calculation.
 
 ## How the state changes during a run
 
 To follow a single run, advance one operation at a time with **Step**, start automatic playback with **Slow motion** or select a gate in the diagram. The other five tabs all refer to the selected step.
 
-- In **Amplitudes**, the length of each arrow represents the magnitude of the amplitude and its direction indicates the phase. For registers of more than five qubits, the display treats probabilities of one billionth or less as zero. If more than 128 basis states exceed this threshold at the end of the step, the tab shows the 128 most probable states and reports the total probability of the others.
+- In **Amplitudes**, the radius of each disc represents the magnitude of the amplitude. The direction of the arrow and the colour indicate its phase. For registers of more than five qubits, the display treats probabilities of one billionth or less as zero. If more than 128 basis states exceed this threshold at the end of the step, the tab shows the 128 most probable states and reports the total probability of the others.
 - In **Interference**, arrows represent the contributions that add up to an output amplitude. The tab shows up to 16 basis states, giving priority to those that receive two contributions.
 - In **Spheres**, each Bloch vector describes the state of one qubit considered separately from the rest of the register.
 - For gates acting on up to three qubits, including controls, **Matrix** displays the full gate matrix. Each column corresponds to an input basis state and each row to an output basis state.
 - For registers of up to eight qubits, **Bonds** displays the entropy of each qubit and the mutual information of each pair.
 
-At each measurement the simulator draws an outcome according to the probabilities at that step. If both outcomes are possible and the simulator has drawn 0, select **Follow outcome 1** to continue from the state corresponding to 1. If it has drawn 1, you can follow the branch corresponding to 0 in the same way.
+At each measurement the simulator draws an outcome according to the probabilities at that step. If each outcome has a probability of at least one in a billion, you can also follow the other branch. After a result of 0, select **Follow outcome 1** to continue from the state corresponding to 1. After a result of 1, the button reads **Follow outcome 0**.
 
 ## Lessons and exercises
 

@@ -1,28 +1,28 @@
 # Guida di stile
 
-Le lezioni di *Ars Computandi Quantica* formano un manuale universitario. Il laboratorio consente di riprodurre i calcoli e di esaminare le ipotesi da cui dipendono i risultati. Il modulo 4 offre un esempio dell’impianto adottato per le lezioni sugli algoritmi. Le [istruzioni di redazione](scrivere-le-lezioni.md) descrivono il formato dei file.
+Le lezioni di *Ars Computandi Quantica* hanno il registro di un manuale universitario. Alla trattazione teorica si affiancano esempi che il lettore può riprodurre nel laboratorio per esaminare come il risultato dipenda dalle ipotesi adottate. Il modulo 4 illustra l’impianto adottato per le lezioni sugli algoritmi. Le [istruzioni di redazione](scrivere-le-lezioni.md) descrivono il formato dei file.
 
 ## Registro
 
-Nella prosa accademica del volume si privilegia la forma impersonale. Quando si attribuiscono a un autore un risultato o un’interpretazione, il nome di chi li ha proposti permette di distinguere il contributo originale dalle ricostruzioni successive.
+Per esporre una derivazione si ricorre di preferenza alla forma impersonale. Nella ricostruzione storica conviene invece nominare chi ha formulato un’ipotesi o proposto un’interpretazione, soprattutto quando il significato attribuito a un risultato è mutato nel tempo.
 
-Alla prima occorrenza di un termine tecnico si dà la definizione o si rinvia alla lezione che la contiene. Nelle lezioni successive si conserva il significato stabilito, anche a distanza di più capitoli. In particolare, la probabilità assegnata a un esito, la frequenza relativa osservata in un campione e il numero di occorrenze dell’esito designano tre grandezze distinte.
+Un termine tecnico si definisce alla prima occorrenza o si accompagna con un rinvio alla lezione che ne dà la definizione. La distinzione fra termini affini si conserva anche a distanza di più capitoli. Se, per esempio, in cento misure l’esito 1 compare 47 volte, il numero di occorrenze è 47 e la frequenza relativa è il 47%. Per stabilire la probabilità che la teoria assegna a quell’esito occorre conoscere lo stato preparato e la misura eseguita.
 
-Per ogni affermazione si precisa su quale argomento si fondi. Di un risultato generale si dà la dimostrazione oppure, se la si omette, si indica dove reperirla. Un esempio numerico illustra le conseguenze del risultato entro le ipotesi del caso esaminato. Quando la conclusione dipende dai dati di un esperimento, si riportano le condizioni in cui sono stati ottenuti e la fonte.
+Di un risultato generale si dà la dimostrazione o si indica dove reperirla. Nel passaggio all’esempio numerico si esplicitano le ipotesi che permettono di applicare il risultato al caso particolare. Quando la conclusione dipende dai dati di un esperimento, si citano la fonte e le condizioni in cui si sono raccolti i dati.
 
-Si evitano le domande retoriche, le personificazioni e le antitesi di maniera che lasciano implicito il nesso fra due affermazioni. Se due procedimenti differiscono nel costo, il confronto specifica quale risorsa si misura e come varia al crescere della dimensione dell’ingresso. Quando si ricorre a un’analogia, si esplicitano le corrispondenze fra i due modelli e il limite entro cui valgono. Si rinuncia alle enumerazioni costruite per il solo effetto ritmico, alle frasi nominali isolate, ai puntini di sospensione e alle chiuse sentenziose.
+Se due procedimenti differiscono nel costo, il confronto specifica quale risorsa si misuri e come il suo consumo vari al crescere della dimensione dell’ingresso. Quando si ricorre a un’analogia, si precisano le corrispondenze fra i due modelli e le condizioni entro cui valgono. In entrambi i casi si elimina la domanda retorica o l’antitesi che lascia al lettore il compito di ricostruire il nesso fra le affermazioni. Si evitano le personificazioni, le enumerazioni costruite per il solo effetto ritmico, le frasi nominali isolate, i puntini di sospensione e le chiuse sentenziose.
 
-Di norma una lezione dei moduli comprende da 700 a 1400 parole, escluse le formule, i programmi e gli esercizi. Nelle parti Origini, Algebra e Meccanica l’estensione indicativa è di 1500–2000 parole. Una media di circa trenta parole per periodo è un riferimento per la rilettura. La lunghezza del singolo periodo dipende dall’articolazione dell’argomento.
+Escludendo dal computo le formule, i programmi e gli esercizi, l’estensione indicativa di una lezione è di 700–1.400 parole nei moduli numerati e di 1.500–2.000 nelle parti Origini, Algebra e Meccanica. La media indicativa di trenta parole per periodo serve in fase di rilettura a individuare i passi in cui la frammentazione o l’accumulo di subordinate potrebbero ostacolare la comprensione.
 
 ## Titoli e continuità del discorso
 
 Il titolo identifica il concetto, il risultato o l’esperimento trattato. Per valutarne la precisione lo si legge nell’indice, dove manca il contesto dei capoversi precedenti. «Controlli di parità nei codici di Hamming» permette di ritrovare sia il procedimento sia la famiglia di codici alla quale si applica. Anche il titolo di un esercizio ne indica l’argomento, mentre la consegna specifica quale calcolo, dimostrazione o discussione si richieda.
 
-All’inizio della lezione si richiama il risultato precedente da cui prende avvio il nuovo argomento. Nello sviluppo di ciascun capoverso conviene esplicitare il rapporto fra le premesse e la conclusione. Nel caso della porta Z, per esempio, la possibilità di osservarne l’effetto dipende dalla scelta della base di misura.
+In apertura si richiama il risultato sul quale si fonda la nuova argomentazione. All’interno del capoverso, l’ordine delle proposizioni e la scelta dei connettivi rendono esplicito il passaggio dalle premesse alla conclusione. Nell’esempio seguente il lettore deve poter riconoscere perché l’effetto della porta Z dipenda dalla base in cui si misura il qubit.
 
 > La porta Z cambia il segno dell’ampiezza associata a $\ket{1}$. Poiché il modulo di ciascuna ampiezza rimane invariato, una misura nella base di calcolo dà le stesse probabilità di prima. Se però si applica H prima di misurare, le due componenti interferiscono e la variazione della fase relativa può modificare la distribuzione degli esiti.
 
-Quando cambia un’ipotesi o si passa dalla derivazione di un risultato alla sua interpretazione, un nuovo periodo aiuta a distinguere i due passaggi. Nella rilettura si controllano gli antecedenti dei pronomi e si verifica che ciascun connettivo esprima il rapporto logico effettivo fra le proposizioni. Una formula va letta insieme alle parole che la precedono e la seguono, così da controllare la reggenza del verbo e la punteggiatura dell’intera frase.
+Nella rilettura si accostano le proposizioni che esprimono una condizione e la sua conseguenza, anche quando nella prima stesura occupano due periodi distinti. Un cambiamento d’ipotesi o il passaggio dalla derivazione di un risultato alla sua interpretazione possono invece richiedere un nuovo periodo. Si verifica che il referente di ciascun pronome sia univoco. Le formule si leggono insieme alle parole che le precedono e le seguono, controllando la reggenza dei verbi e la punteggiatura della frase intera.
 
 ## Impianto di una lezione
 
@@ -54,9 +54,9 @@ Per i concetti classici richiamati nella discussione, fra cui la macchina di Tur
 
 ## Figure
 
-La figura segue il passo in cui si introduce la struttura o il fenomeno che rappresenta. La didascalia identifica le grandezze, specifica le unità di misura e spiega le convenzioni adottate per gli assi, i colori e le scale. Se l’animazione confronta più casi, occorre indicare quale parametro varia e quali condizioni rimangono fisse.
+La figura si colloca subito dopo il passo che introduce la struttura o il fenomeno rappresentato. Oltre a identificare le grandezze e le unità di misura, la didascalia specifica le convenzioni adottate per gli assi, i colori e le scale. Se l’animazione confronta più casi, occorre indicare quale parametro varia e quali condizioni rimangono fisse.
 
-Il testo di ciascun fotogramma formula un’osservazione comprensibile anche senza il disegno. I valori riportati derivano dal calcolo e il disegno ne rispetta le proporzioni. Se per ragioni di leggibilità una dimensione è convenzionale, la didascalia lo dichiara. Il significato dei colori rimane costante nell’intera figura e si accompagna a un altro elemento riconoscibile, come un’etichetta o un diverso tratteggio.
+Il testo di ciascun fotogramma deve permettere di ricostruire l’osservazione anche senza il disegno. I valori riportati derivano dal calcolo e il disegno ne rispetta le proporzioni, salvo le dimensioni convenzionali che la didascalia dichiara espressamente. Una differenza di colore si accompagna sempre a un altro elemento riconoscibile, come un’etichetta o un diverso tratteggio. Il significato di ciascun colore si conserva da un fotogramma all’altro.
 
 ## Notazione
 

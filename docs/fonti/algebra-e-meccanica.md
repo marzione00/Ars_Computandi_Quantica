@@ -1,6 +1,6 @@
 # Manuali di riferimento per Algebra e Meccanica
 
-Le tabelle associano a ciascuna lezione i paragrafi dei manuali usati per controllare le definizioni, le dimostrazioni, i valori numerici e la successione degli argomenti. La numerazione delle pagine è quella delle edizioni a stampa. Le lezioni, gli esempi, gli esercizi e le figure sono originali. Il repository contiene i riferimenti bibliografici e rinvia ai volumi per la consultazione dei testi.
+Per ciascuna lezione le tabelle indicano i paragrafi dei manuali consultati per controllare le definizioni, le dimostrazioni, i valori numerici e l’ordine degli argomenti. I numeri di pagina si riferiscono alle edizioni a stampa. Le lezioni, gli esempi, gli esercizi e le figure sono originali. Per la consultazione dei manuali il repository rinvia alle edizioni indicate nei riferimenti bibliografici.
 
 - **Lay**: D. C. Lay, S. R. Lay, J. J. McDonald, *Linear Algebra and Its Applications*, 5ª ed., 2016.
 - **Zee**: A. Zee, *Group Theory in a Nutshell for Physicists*, 2016.
@@ -9,7 +9,7 @@ Le tabelle associano a ciascuna lezione i paragrafi dei manuali usati per contro
 
 ## Algebra
 
-I numeri nella colonna dedicata a Lay indicano i paragrafi del manuale. Il [prospetto analitico](lay.md) ne riporta anche le pagine e distingue gli argomenti trattati nel volume dalle integrazioni delle lezioni. Per esempio, nella lezione A.3 il passaggio dal prodotto scalare reale a quello complesso richiede di precisare quale dei due fattori venga coniugato.
+La colonna dedicata a Lay riporta i numeri dei paragrafi. Il [prospetto analitico](lay.md) ne indica anche le pagine e permette di individuare i passaggi in cui la lezione estende la trattazione del manuale. Nella lezione A.3, per esempio, passando dal prodotto scalare reale a quello complesso occorre precisare a quale fattore si applichi la coniugazione.
 
 | Lezione | Lay | Zee | Altri |
 |---|---|---|---|
@@ -28,7 +28,7 @@ I numeri nella colonna dedicata a Lay indicano i paragrafi del manuale. Il [pros
 
 ## Meccanica
 
-Per ogni argomento si distingue la trattazione di Halliday, Resnick e Walker dai contributi degli altri manuali. L’ultima colonna indica quali passaggi richiedono uno sviluppo ulteriore nella lezione.
+Per ogni argomento si indicano i paragrafi di Halliday, Resnick e Walker e i riferimenti agli altri manuali. L’ultima colonna precisa quali passaggi si sviluppano nella lezione a integrazione delle fonti citate.
 
 | Lezione | Halliday | Altri | Integrazioni necessarie |
 |---|---|---|---|
@@ -49,7 +49,7 @@ La formulazione del principio di corrispondenza in Halliday, p. 1265, esprime l�
 
 Per interpretare il limite di indeterminazione è essenziale precisare come si misurano le dispersioni. Halliday, § 38.7, identifica le incertezze con le deviazioni standard e indica il limite come $\hbar$. Con le deviazioni standard di posizione e quantità di moto la disuguaglianza dimostrata nella lezione M.5 ha invece per limite inferiore $\hbar/2$.
 
-Per la barriera e la buca finita, i §§ 38.9 e 39.3 di Halliday enunciano i risultati senza ricavarli. Le lezioni M.6 e M.7 ne sviluppano la derivazione. Anche nel caso del teorema spettrale occorre integrare il riferimento a Lay, che a p. 398 omette la dimostrazione. Nella prefazione Zee precisa quale grado di rigore ritenga adeguato alla trattazione fisica. Per completare le dimostrazioni occorre esaminare separatamente i casi degeneri.
+Le lezioni M.6 e M.7 ricavano i risultati relativi alla barriera e alla buca finita che Halliday enuncia nei `` 38.9 e 39.3. Per il teorema spettrale occorre integrare il riferimento a Lay, che a p. 398 omette la dimostrazione. Nella prefazione Zee precisa quale grado di rigore ritenga adeguato alla trattazione fisica. Per completare le dimostrazioni occorre esaminare separatamente i casi degeneri.
 
 ## Notizie corrette nella versione 1.9.4
 
@@ -60,4 +60,4 @@ Per la barriera e la buca finita, i §§ 38.9 e 39.3 di Halliday enunciano i ris
 
 ## Confronto dei livelli energetici della buca finita
 
-Per una buca larga 100 picometri e profonda 450 elettronvolt, Halliday, § 39.3, riporta quattro livelli di energia pari a 27, 106, 233 e 393 elettronvolt. Le equazioni della lezione M.7 danno, nello stesso ordine, 26,7, 105,8, 232,9 e 392,8 elettronvolt. Arrotondando questi ultimi valori all’elettronvolt si ottengono i quattro risultati del manuale.
+Per una buca larga 100 picometri e profonda 450 elettronvolt, Halliday, ` 39.3, riporta quattro livelli di energia pari a 27, 106, 233 e 393 elettronvolt. Dalle equazioni della lezione M.7 si ottengono, nello stesso ordine, 26,7, 105,8, 232,9 e 392,8 elettronvolt, valori che arrotondati all’elettronvolt coincidono con quelli del manuale.

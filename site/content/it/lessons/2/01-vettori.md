@@ -5,7 +5,7 @@ simbolo: vettori
 slide: 319
 fonti: W. Heisenberg, Über quantentheoretische Umdeutung, 1925 | E. Schrödinger, Quantisierung als Eigenwertproblem, 1926 | P. A. M. Dirac, The Principles of Quantum Mechanics, 1930 | P. A. M. Dirac, A New Notation for Quantum Mechanics, 1939 | J. von Neumann, Mathematische Grundlagen der Quantenmechanik, 1932 | Mermin, app. A
 ---
-Nell’interferometro di 1.1 si può rivelare la particella lungo uno dei due cammini oppure lasciare che i fasci si ricombinino e osservare da quale uscita emerga. In entrambi i casi si possono prevedere le probabilità degli esiti a partire dallo stato immediatamente precedente alla ricombinazione. Le ampiezze che intervengono nei due calcoli sono le coordinate di uno stesso vettore rispetto a due diverse basi ortonormali.
+Nell’interferometro della lezione 1.1 si può rivelare la particella lungo uno dei due cammini oppure osservare da quale uscita emerga dopo la ricombinazione dei fasci. Per prevedere le probabilità degli esiti delle due misure si parte dallo stesso stato, quello immediatamente precedente alla ricombinazione. Le ampiezze che intervengono nei due calcoli sono le coordinate di un unico vettore rispetto a due diverse basi ortonormali.
 
 La meccanica delle matrici, elaborata nel 1925 da Werner Heisenberg, Max Born e Pascual Jordan, e la meccanica ondulatoria, introdotta da Schrödinger nel 1926, trovarono una formulazione comune nell’opera di Dirac del 1930. In questa formulazione, di cui von Neumann precisò i fondamenti matematici nel 1932, gli stati puri sono rappresentati da vettori e le grandezze fisiche da operatori lineari.
 
@@ -91,7 +91,7 @@ In una matrice stocastica per colonne ogni colonna descrive la distribuzione deg
 
 Si supponga che anche l’inversa della matrice sia stocastica. Se l’immagine di un vertice fosse interna a un segmento che unisce due distribuzioni distinte, applicando l’inversa si otterrebbe un segmento del simplesso con il vertice di partenza al suo interno, in contraddizione con la definizione di vertice. La trasformazione manda dunque vertici in vertici e, poiché è invertibile, li permuta.
 
-Le rotazioni impiegate per preparare il qubit in 1.2 offrono un esempio di trasformazioni reversibili che conservano la norma del vettore di stato e dipendono con continuità da un angolo. Nella lezione seguente si ricaverà dalla conservazione della norma la condizione di unitarietà della matrice di una porta.
+Nel caso del qubit, le rotazioni usate nella lezione 1.2 per preparare lo stato sono reversibili e dipendono con continuità da un angolo. Al variare dell’angolo le ampiezze possono cambiare, mentre la norma del vettore di stato rimane costante. Da questa proprietà, richiesta per ogni stato iniziale, si ricava la condizione di unitarietà della matrice di una porta.
 
 ## Esercizio: Preparazione dello stato ortogonale {#ortogonale}
 

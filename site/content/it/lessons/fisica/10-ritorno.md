@@ -4,9 +4,9 @@ obiettivo: Precisare in quali condizioni le previsioni quantistiche si approssim
 simbolo: crescita
 fonti: P. Ehrenfest, Bemerkung über die angenäherte Gültigkeit der klassischen Mechanik innerhalb der Quantenmechanik, 1927 | G. Bachelard, La philosophie du non, 1940 | T. S. Kuhn, The Structure of Scientific Revolutions, 1962 | H. D. Zeh, On the Interpretation of Measurement in Quantum Theory, 1970 | H. R. Post, Correspondence, Invariance and Heuristics, 1971 | R. P. Feynman, Simulating Physics with Computers, 1982 | W. K. Wootters, W. H. Zurek, A Single Quantum Cannot Be Cloned, 1982 | S. Wiesner, Conjugate Coding, 1983 | D. Deutsch, Quantum Theory, the Church-Turing Principle and the Universal Quantum Computer, 1985 | W. H. Zurek, Decoherence and the Transition from Quantum to Classical, 1991 | N. P. Landsman, Between Classical and Quantum, 2007 | D. Kaiser, How the Hippies Saved Physics, 2011
 ---
-Nella lezione O.9 l’indice di uno strumento può trovarsi, dopo l’interazione con il sistema osservato, in una sovrapposizione di stati localizzati in posizioni diverse. Nella meccanica classica, invece, le forze applicate all’indice ne determinano la traiettoria una volta assegnate la posizione e la velocità iniziali.
+Nel modello della misura discusso nella lezione O.9, l’interazione con il sistema osservato può lasciare l’indice dello strumento in una sovrapposizione di stati localizzati in posizioni diverse. Per la meccanica classica, una volta assegnate la posizione e la velocità iniziali, le forze applicate all’indice ne determinano la traiettoria.
 
-Per stabilire entro quali limiti si possa descrivere il moto dell’indice mediante una traiettoria occorre esaminare il moto del centro di ciascun pacchetto d’onda. Una questione distinta riguarda la possibilità di osservare l’interferenza fra pacchetti localizzati in posizioni diverse.
+Il confronto con la traiettoria classica riguarda anzitutto il moto del centro di ciascun pacchetto d’onda. Anche quando il centro segue con buona approssimazione la traiettoria prevista, resta da stabilire in quali condizioni si possa osservare l’interferenza fra pacchetti localizzati in posizioni diverse.
 
 ## Il teorema di Ehrenfest e il moto di un pacchetto d’onda {#limite}
 
@@ -93,7 +93,7 @@ Nell’analisi di Turing una persona che calcola su carta riconosce simboli dist
 
 Si supponga che un algoritmo generi il circuito per ogni dimensione dell’ingresso e che la probabilità della risposta corretta superi un mezzo di un margine fisso. Basta allora calcolare le probabilità con un errore inferiore a tale margine per riconoscere la risposta corretta. In queste condizioni la simulazione conserva la calcolabilità, anche quando il tempo richiesto cresce esponenzialmente. Per dimostrare un vantaggio quantistico occorre confrontare il circuito anche con i procedimenti classici che risolvono lo stesso problema senza simularne l’evoluzione.
 
-Quando più cammini indistinguibili conducono allo stesso esito, per calcolarne la probabilità occorre sommare le rispettive ampiezze complesse e prendere il quadrato del modulo della somma. La parte di Algebra introduce la rappresentazione geometrica dei numeri complessi che permette di interpretare questa somma. In Meccanica la stessa operazione interviene nella descrizione degli stati e delle misure, che il modulo 1 riprende nell’esperimento di interferenza con singole particelle.
+Quando più cammini indistinguibili conducono allo stesso esito, la probabilità dell’esito è il quadrato del modulo della somma delle rispettive ampiezze complesse. La rappresentazione geometrica dei numeri complessi, introdotta in Algebra, permette di interpretare il caso in cui due contributi si annullano a vicenda. La somma delle ampiezze ricorre in Meccanica nello studio degli stati e delle misure e nel modulo 1 nel calcolo delle frange di interferenza prodotte da singole particelle.
 
 ## Domanda: Il limite classico dell’oscillatore armonico {#riduzione}
 

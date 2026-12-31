@@ -5,7 +5,7 @@ simbolo: nascosta
 slide: 3
 fonti: E. Bernstein, U. Vazirani, Quantum Complexity Theory, 1997 | O. Goldreich, L. Levin, A Hard-Core Predicate for All One-Way Functions, 1989 | J. L. Walsh, A Closed Set of Normal Orthogonal Functions, 1923 | Mermin, §2.4
 ---
-Nell’esempio a tre bit di 3.3 qualunque esito diverso da 000 permetteva di concludere che la funzione era bilanciata. Se la funzione è lineare, la stringa che si legge nello stesso circuito ne dà, cifra per cifra, tutti i coefficienti. Ethan Bernstein e Umesh Vazirani studiarono questo problema nel lavoro presentato nel 1993 e pubblicato in forma estesa nel 1997.
+Nel circuito a tre bit della lezione 3.3 ogni esito diverso da 000 permetteva di concludere che la funzione era bilanciata. Se la funzione è lineare, dalla stessa misura si ricava un’informazione più precisa, poiché le cifre della stringa letta sono i coefficienti della funzione. Ethan Bernstein e Umesh Vazirani studiarono questo problema nel lavoro presentato nel 1993 e pubblicato in forma estesa nel 1997.
 
 ## Ricostruzione classica dei coefficienti di una funzione lineare {#problema}
 

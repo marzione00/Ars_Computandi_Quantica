@@ -4,7 +4,7 @@ obiettivo: Descrivere un calcolo mediante porte logiche e valutarne il costo fis
 simbolo: reversibile
 fonti: H. M. Sheffer, A Set of Five Independent Postulates for Boolean Algebras, 1913 | C. E. Shannon, A Symbolic Analysis of Relay and Switching Circuits, 1938 | R. Landauer, Irreversibility and Heat Generation in the Computing Process, 1961 | C. H. Bennett, Logical Reversibility of Computation, 1973 | T. Toffoli, Reversible Computing, 1980
 ---
-A ogni cifra letta, l’automa per la parità della lezione 0.2 aggiorna il suo unico bit di memoria calcolando lo XOR fra il valore precedente e la nuova cifra. Fissata la lunghezza della parola, si può assegnare una porta XOR a ciascun passo dell’automa. Per una parola di tre cifre si ottiene un circuito di tre porte in cui l’uscita di ciascuna delle prime due fornisce uno degli ingressi della successiva.
+Il bit di memoria dell’automa della lezione 0.2 indica se il numero di uni letti fino a quel momento è pari o dispari. L’automa aggiorna la parità calcolando lo XOR fra il bit di memoria e la nuova cifra. Per una parola di tre cifre si possono affidare i tre aggiornamenti ad altrettante porte XOR disposte in successione, collegando l’uscita di ciascuna delle prime due a un ingresso della successiva.
 
 Nella tesi presentata nel 1937 e pubblicata l’anno successivo, Claude Shannon applicò alle reti di interruttori l’algebra della logica elaborata da George Boole a metà dell’Ottocento. La corrispondenza fra i due stati di un interruttore e i valori di verità di una proposizione gli consentì di esprimere con una formula le condizioni in cui la rete conduce corrente. Semplificando l’espressione si ottiene, in molti casi, una rete equivalente con un minor numero di componenti.
 

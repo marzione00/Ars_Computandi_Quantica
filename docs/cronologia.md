@@ -2,6 +2,16 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 1.9.25
+
+Le [tappe 52–54 della rilettura italiana](rilettura-italiana.md#tappa-52--seconda-lettura-del-readme-e-della-documentazione-del-progetto) riguardano la documentazione, i passaggi fra le lezioni e la terminologia comune alle dimostrazioni, al glossario e agli esempi. Il registro indica i brani che conservano la formulazione precedente.
+
+La guida distingue il numero di occorrenze di un esito dalla sua frequenza relativa nel campione. Quando l’arrotondamento farebbe apparire impossibile o certo un esito di probabilità compresa fra zero e uno, la scheda **Risultati** e il commento alla misura indicano un limite. Il calcolo delle probabilità e i criteri per selezionare un esito alternativo rimangono invariati.
+
+Nella lezione 3.1 si precisa come ripercorrere dalla scheda **Risultati** la preparazione e la misura di una coppia di Bell. Nell’indice analitico delle due edizioni la voce «Dimensione e profondità» rimanda anche alla sezione conclusiva di 8.4 sul costo della simulazione.
+
+Per i tre esempi privi di tabella, le [prove sulle lezioni](../tests/unit/lessons.test.mjs) confrontano le probabilità restituite dal simulatore con quelle calcolate per via analitica. Il confronto comprende così tutti i 103 programmi di ciascuna edizione.
+
 ## 1.9.24
 
 Le [tappe 50 e 51 della rilettura italiana](rilettura-italiana.md#tappa-50--seconda-lettura-delle-animazioni-di-meccanica-e-dei-moduli-da-1-a-8) riguardano le animazioni di Meccanica e dei moduli successivi, i messaggi del laboratorio e le istruzioni di 14 esperimenti. Il registro elenca le figure e gli esperimenti che conservano la formulazione precedente.

@@ -4,7 +4,7 @@ obiettivo: Interpretare il prodotto di numeri complessi nel piano e ricavare le 
 simbolo: rotazione
 fonti: R. Bombelli, L’Algebra, 1572 | L. Euler, Introductio in analysin infinitorum, 1748 | C. Wessel, Om Directionens analytiske Betegning, 1799 | J.-R. Argand, Essai sur une manière de représenter les quantités imaginaires dans les constructions géométriques, 1806 | W. R. Hamilton, Theory of Conjugate Functions, or Algebraic Couples, 1837 | C. P. Steinmetz, Complex Quantities and Their Use in Electrical Engineering, 1893 | E. Bernstein, U. Vazirani, Quantum Complexity Theory, 1997 | D. Aharonov, A Simple Proof that Toffoli and Hadamard are Quantum Universal, 2003 | M.-O. Renou e altri, Quantum Theory Based on Real Numbers Can Be Experimentally Falsified, 2021 | M.-C. Chen e altri, Ruling Out Real-Valued Standard Formalism of Quantum Theory, 2022 | Lay, app. B, §5.5
 ---
-In un esperimento a due fenditure si osservi sullo schermo il centro di una frangia scura. Chiudendo ora l’una ora l’altra fenditura, si vede che ciascuna da sola illumina quel punto. Quando entrambe sono aperte, le onde che vi giungono hanno uguale ampiezza e fasi opposte. Nel piano complesso alle due onde corrispondono vettori di uguale lunghezza e verso opposto, la cui somma è nulla.
+Nell’esperimento a due fenditure, il centro di una frangia buia si illumina sia che si chiuda la prima fenditura sia che si chiuda la seconda. Con entrambe le fenditure aperte giungono infatti in quel punto due onde di uguale ampiezza e in opposizione di fase. Nel piano complesso alle due onde corrispondono vettori di uguale lunghezza e verso opposto, la cui somma è nulla.
 
 La rappresentazione di un’oscillazione mediante un vettore rotante si fonda sulla legge di moltiplicazione dei numeri complessi. Nel 1572 Rafael Bombelli si servì di questa legge in un problema di algebra, per ricavare una soluzione reale di un’equazione di terzo grado da un’espressione contenente radici quadrate di numeri negativi.
 
@@ -159,7 +159,7 @@ Nel 1960 Anatolij Karacuba ricondusse la moltiplicazione di due interi di $n$ ci
 
 Nella simulazione di una rotazione, le componenti del fattore $e^{i\theta}$ sono in genere arrotondate. Il modulo del fattore memorizzato può quindi differire da 1 e, ripetendo il prodotto, lo scarto può accumularsi. Per questo nei simulatori quantistici si controlla che la somma delle probabilità resti uguale a 1 entro una tolleranza assegnata.
 
-In un dispositivo fisico l’angolo di rotazione può discostarsi dal valore previsto se il campo esterno agisce per un tempo diverso da quello prescritto. Nel modulo 7 si vedrà come, per un errore continuo di questo tipo, una misura di controllo con un numero finito di esiti possa indicare quale correzione applicare, purché l’errore rientri fra quelli correggibili dal codice.
+In un dispositivo fisico, se il campo esterno agisce per un tempo diverso da quello prescritto, l’angolo di rotazione si discosta dal valore previsto. Nei codici del modulo 7, anche per un errore continuo di questo tipo, una misura di controllo con un numero finito di esiti può indicare quale correzione applicare, purché l’errore rientri fra quelli correggibili dal codice.
 
 ## Problema: Le tre soluzioni dell’equazione di Bombelli {#tre_soluzioni}
 

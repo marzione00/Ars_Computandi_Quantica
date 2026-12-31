@@ -130,7 +130,7 @@ L’altezza di ciascuna colonna indica il tempo minimo per raggiungere la casell
 
 Infittendo la griglia della figura senza aumentare le otto direzioni ammesse si può conservare un errore nell’angolo di rifrazione. I metodi proposti da John Tsitsiklis nel 1995 e da James Sethian nel 1996 approssimano l’equazione dell’iconale per il tempo di primo arrivo, che si ottiene dalla (8) dividendo la fase per la pulsazione. L’aggiornamento basato su più punti vicini permette di rappresentare anche direzioni intermedie. Su griglie a connettività limitata l’impiego di una coda di priorità mantiene il costo computazionale dello stesso ordine di quello dell’algoritmo di Dijkstra.
 
-Nel calcolo del primo arrivo si conserva il minore dei tempi per ciascun nodo. Nella (4) si sommano invece contributi complessi che possono rafforzarsi o compensarsi a seconda della fase relativa. Anche in un circuito quantistico i contributi associati a uno stesso esito interferiscono, poiché la probabilità è il modulo quadrato della somma delle ampiezze.
+Nel calcolo del primo arrivo, fra tutti i tempi di percorrenza fino a un dato nodo si conserva il più breve. Nella (4) allo stesso punto giungono contributi complessi che si sommano e, a seconda della fase relativa, possono rafforzarsi o compensarsi. Anche in un circuito quantistico i cammini che conducono allo stesso esito interferiscono, poiché la probabilità dell’esito è il quadrato del modulo della somma delle ampiezze.
 
 ## Problema: Punto di rifrazione e tempo di percorrenza fra aria e acqua {#raggio}
 

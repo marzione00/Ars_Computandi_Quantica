@@ -1,8 +1,10 @@
-# Ars Computandi Quantica 1.9.24
+# Ars Computandi Quantica 1.9.25
 
-**Sito: <https://marzione00.github.io/Ars_Computandi_Quantica/>** · **In English: <https://marzione00.github.io/Ars_Computandi_Quantica/en/>**
+**[Edizione italiana](https://marzione00.github.io/Ars_Computandi_Quantica/)** · **[English edition](https://marzione00.github.io/Ars_Computandi_Quantica/en/)**
 
-*Ars Computandi Quantica* è un manuale di calcolo quantistico e crittografia post-quantistica con un laboratorio interattivo. Dalle lezioni si possono aprire i circuiti nell’editor ed eseguirli un’operazione alla volta, seguendo l’evoluzione delle ampiezze e delle correlazioni fra qubit. Il laboratorio interpreta un [sottoinsieme di OpenQASM 3](docs/laboratorio/linguaggio.md) ed esegue le simulazioni nel browser, anche su tablet e telefono. Il volume e il laboratorio sono disponibili in italiano e in inglese, senza registrazione né installazione.
+*Ars Computandi Quantica* è un manuale di calcolo quantistico e crittografia post-quantistica. I circuiti delle lezioni si aprono nel laboratorio che accompagna il volume, dove il lettore può modificare il programma e seguire, operazione per operazione, l’evoluzione delle ampiezze e delle correlazioni fra i qubit.
+
+Il laboratorio interpreta un [sottoinsieme di OpenQASM 3](docs/laboratorio/linguaggio.md) ed esegue i calcoli nel browser. Entrambe le edizioni si possono consultare anche su tablet e telefono, senza registrazione né installazione.
 
 *Ars Computandi Quantica is a textbook on quantum computing and post-quantum cryptography with an interactive laboratory. The book and laboratory are available in Italian and English. Project documentation is in Italian.*
 
@@ -23,13 +25,15 @@
 | 7. Comunicazione quantistica e correzione degli errori | BB84, codifica superdensa, teletrasporto, codici di correzione |
 | 8. Crittografia post-quantistica | effetto di Shor e di Grover sui cifrari, reticoli, equazioni con errori, tesi di Church–Turing |
 
-Il volume comprende 68 lezioni in nove moduli e tre parti introduttive, con 35 esercizi e 29 esempi, ai quali si aggiungono 66 esercizi teorici con svolgimento completo. Il glossario raccoglie 141 voci illustrate ed è affiancato dall’indice analitico e dall’indice dei nomi.
+Il volume comprende 68 lezioni in nove moduli e tre parti introduttive. I moduli da 1 a 7 seguono le dispense del corso «Quantum e post-quantum computing» di Marzio De Corato e Danilo Bruschi, Università degli Studi di Milano. Il volume integra il programma del corso con i moduli 0 e 8, le parti dedicate alle origini della teoria, all’algebra e alla meccanica e la lezione sul teletrasporto.
 
-Nelle figure animate si può seguire, per esempio, la successione dei simboli sul nastro di una macchina di Turing. Nei 19 esperimenti interattivi si possono variare i parametri del modello e osservare come cambiano i risultati. Nell’esperimento delle due fenditure, al variare della distanza fra le aperture cambia la spaziatura delle frange, mentre la possibilità di distinguere i cammini ne modifica il contrasto.
+Alle lezioni si affiancano 29 esempi raccolti per argomento, 35 esercizi di programmazione, 30 domande con risposta commentata e 66 problemi teorici corredati di svolgimento. Il [glossario](https://marzione00.github.io/Ars_Computandi_Quantica/glossario.html) riunisce 141 voci illustrate. L’indice analitico e l’indice dei nomi rimandano ai paragrafi in cui si discutono i singoli argomenti e i contributi degli autori.
 
-Nel laboratorio **Esegui** calcola la distribuzione degli esiti. Con **Passo** si esamina una singola operazione e con **Al rallentatore** si segue l’intera sequenza. Quando entrambi gli esiti di una misura hanno probabilità positiva, si può scegliere il ramo alternativo e confrontare gli stati che ne risultano.
+## Il laboratorio
 
-I moduli da 1 a 7 seguono le dispense del corso «Quantum e post-quantum computing» di Marzio De Corato e Danilo Bruschi, Università degli Studi di Milano. Il volume integra il programma del corso con i moduli 0 e 8, le parti dedicate alle origini della teoria, all’algebra e alla meccanica e la lezione sul teletrasporto.
+Con **Esegui** si calcola la distribuzione degli esiti di misura del circuito. Per seguire una singola esecuzione si può avanzare di un’operazione alla volta con **Passo** oppure avviare la sequenza con **Al rallentatore**. Quando una misura con due esiti equiprobabili dà 0, il comando **Segui l’esito 1** permette di riprendere il calcolo dallo stato che si sarebbe ottenuto leggendo 1. La [guida del laboratorio](https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=2&sezione=guida) illustra il procedimento.
+
+Le figure animate consentono di ricostruire un procedimento nelle sue fasi successive, come avviene per la lettura e la scrittura dei simboli sul nastro di una macchina di Turing. Nei 19 esperimenti interattivi si studia la dipendenza dei risultati dai parametri del modello. Nell’esperimento delle due fenditure, a parità di lunghezza d’onda e di distanza dallo schermo, la separazione fra le aperture determina la spaziatura delle frange, mentre la possibilità di distinguere i cammini ne modifica il contrasto.
 
 ## Struttura
 
@@ -44,17 +48,17 @@ I moduli da 1 a 7 seguono le dispense del corso «Quantum e post-quantum computi
 
 ## Consultazione locale
 
-Dalla cartella principale del progetto si può avviare un server locale con Python.
+Per consultare una copia del volume sul proprio computer, eseguire il comando seguente dalla cartella principale del progetto e aprire <http://127.0.0.1:8000/> nel browser.
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1 --directory site
 ```
 
-Aprire <http://127.0.0.1:8000/> nel browser. Per provare la copia senza rete occorre una connessione HTTPS, come quella del sito pubblicato.
+Il server locale usa HTTP. Per provare la consultazione senza rete, aprire il sito pubblicato su HTTPS e attendere la conferma che il browser abbia completato la copia.
 
 ## Dati e sicurezza
 
-Il laboratorio esegue i programmi nel browser. Il comando **Copia collegamento** inserisce il testo del programma nell’indirizzo, rendendolo leggibile a chi riceve il collegamento. I [crediti](https://marzione00.github.io/Ars_Computandi_Quantica/crediti.html#dati) e la [nota sui dati](docs/privacy.md) distinguono le informazioni conservate sul dispositivo dai dati registrati da GitHub Pages.
+Con **Copia collegamento** il testo del programma viene incluso nella parte dell’indirizzo che segue il segno `#`. Chi riceve il collegamento può quindi leggere l’intero programma. I [crediti](https://marzione00.github.io/Ars_Computandi_Quantica/crediti.html#dati) e la [nota sui dati](docs/privacy.md) distinguono le informazioni conservate sul dispositivo dai dati registrati da GitHub Pages.
 
 [Protezioni del sito](docs/sicurezza/protezioni.md) · [Modello delle minacce](docs/sicurezza/minacce.md) · [Configurazione](docs/sicurezza/configurazione.md) · [Segnalare una vulnerabilità](.github/SECURITY.md)
 

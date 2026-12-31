@@ -126,6 +126,23 @@ test('la spiegazione di un passo distingue una fase globale da una fase relativa
   assert.match(last('x q;'), /numero di ampiezze non nulle rimane pari a 1/);
 });
 
+test('un esito raro rimane possibile anche se la percentuale arrotondata è zero', async () => {
+  const { outcomes, record } = await import('../../site/assets/circuit/run.mjs');
+  const { story } = await import('../../site/assets/lab/page/story.mjs');
+  const program = compile('qubit q; bit c; ry(0.00002) q; c = measure q;');
+  const { table } = outcomes(program);
+  assert.equal(table.length, 2);
+  assert.ok(Math.abs(table[1][1] - 1e-10) < 1e-18);
+  for (const result of [0, 1]) {
+    const choices = new Map([[1, result]]);
+    const step = record(program, { choices }).steps.at(-1);
+    assert.equal(step.outcome, result);
+    assert.match(story(step, program), /probabilità di ottenere 1 non superava lo 0,05%/);
+  }
+  const certain = compile('qubit q; x q; measure q;');
+  assert.match(story(record(certain).steps.at(-1), certain), /dà 1 con certezza/);
+});
+
 test('il messaggio di const elenca i tipi che il compilatore accetta', () => {
   const types = ['int', 'uint', 'float', 'angle'];
   for (const type of types) assert.deepEqual(names(`const ${type} a = 1; qubit q; rx(a) q;`), ['rx']);

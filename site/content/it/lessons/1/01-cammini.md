@@ -5,7 +5,7 @@ simbolo: fenditure
 slide: 96
 fonti: M. Planck, Zur Theorie des Gesetzes der Energieverteilung im Normalspectrum, 1900 | M. Born, Zur Quantenmechanik der Stoßvorgänge, 1926 | C. Davisson, L. H. Germer, Diffraction of Electrons by a Crystal of Nickel, 1927 | P. G. Merli, G. F. Missiroli, G. Pozzi, On the Statistical Aspect of Electron Interference Phenomena, 1976 | Mermin, §1.6 | Haroche, Raimond, §2.2
 ---
-Quando si inviano elettroni uno alla volta verso due fenditure, ogni arrivo lascia sullo schermo una traccia localizzata. Con l’accumularsi delle tracce si distinguono fasce in cui gli arrivi sono frequenti e fasce in cui sono rari. La posizione dei massimi dipende dalla differenza di fase fra i contributi delle due fenditure, come per le onde luminose studiate in A.1. Per confrontare la previsione teorica con la frazione di tracce che cade in una data regione dello schermo, occorre calcolare la probabilità che vi giunga un singolo elettrone.
+Quando si inviano elettroni uno alla volta verso due fenditure, ciascun elettrone lascia sullo schermo una traccia localizzata. Via via che le tracce si accumulano, si distinguono fasce di diversa densità. Come per le onde luminose della lezione A.1, la posizione dei massimi dipende dalla differenza di fase fra i contributi delle due fenditure. La probabilità che la teoria assegna all’arrivo di un singolo elettrone in una data regione dello schermo si può confrontare con la frazione di tracce osservate in quella regione.
 
 ## Quanti di energia, onde di materia e interpretazione di Born {#storia}
 

@@ -1,6 +1,6 @@
 # Provenienza e licenze dei componenti
 
-Il linguaggio del laboratorio, il simulatore, le viste e gli esperimenti sono stati sviluppati per *Ars Computandi Quantica*. Durante la consultazione il sito non carica librerie esterne. Alcuni elementi dell’interfaccia e degli strumenti di sviluppo derivano da due progetti precedenti degli autori.
+Il linguaggio del laboratorio, il simulatore, le viste e gli esperimenti sono stati sviluppati per *Ars Computandi Quantica*. Per alcuni elementi dell’interfaccia e per gli strumenti di sviluppo gli autori hanno adattato componenti di due loro progetti precedenti. Il sito distribuisce con le pagine tutte le risorse necessarie alla consultazione.
 
 ## Ars Programmandi
 
@@ -19,7 +19,7 @@ I file indicati nella tabella derivano dalla versione 5.0.1 di [*Ars Programmand
 
 Lo sfondo a esagoni, definito in `site/assets/common/background.js`, proviene da [*SistemiLab*](https://github.com/marzione00/Archittetura_PUB_) di Marzio De Corato e Danilo Bruschi, 2026, distribuito con licenza [CC BY-NC-SA 4.0](../LICENSE).
 
-Lo script `tools/symbols.py` disegna i simboli originali di `site/assets/images/symbols.svg` secondo le convenzioni grafiche di *SistemiLab*. Sono originali anche il marchio `mark.svg` e le icone che ne derivano.
+I simboli di `site/assets/images/symbols.svg` sono disegni originali che lo script `tools/symbols.py` genera secondo le convenzioni grafiche di *SistemiLab*. Al progetto appartengono anche il marchio originale `mark.svg` e le icone che ne derivano.
 
 ## Caratteri
 
@@ -27,7 +27,7 @@ Chakra Petch, IBM Plex Sans e IBM Plex Mono sono distribuiti con licenza SIL Ope
 
 ## Strumenti di sviluppo
 
-I pacchetti elencati in [package.json](../package.json) e in [tests/requirements.txt](../tests/requirements.txt) servono allo sviluppo e al collaudo. Sono esclusi sia dal repository sia dal sito pubblicato. Le prove di accessibilità utilizzano axe-core, distribuito con licenza MPL 2.0.
+Chi modifica il progetto installa i pacchetti elencati in [package.json](../package.json) e in [tests/requirements.txt](../tests/requirements.txt) per lo sviluppo e il collaudo. Il repository e il sito pubblicato non includono i pacchetti installati. Fra gli strumenti di verifica, axe-core è impiegato nelle prove di accessibilità ed è distribuito con licenza MPL 2.0.
 
 ## Marchi
 

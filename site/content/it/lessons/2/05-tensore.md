@@ -5,7 +5,7 @@ simbolo: legami
 slide: 449
 fonti: A. Einstein, B. Podolsky, N. Rosen, Can Quantum-Mechanical Description of Physical Reality Be Considered Complete?, 1935 | E. Schrödinger, Discussion of Probability Relations between Separated Systems, 1935 | J. S. Bell, On the Einstein Podolsky Rosen Paradox, 1964 | A. Aspect, J. Dalibard, G. Roger, Experimental Test of Bell’s Inequalities Using Time-Varying Analyzers, 1982 | Mermin, §1.5 | Haroche, Raimond, §2.4 | Wilde, §3.6
 ---
-In 2.4, per due qubit preparati indipendentemente, la probabilità di ciascuna coppia di esiti era il prodotto delle probabilità individuali. Si supponga ora che, misurando Z su entrambi, si ottengano soltanto 00 e 11 con uguale probabilità. Benché i due esiti della singola misura siano equiprobabili, la lettura del primo qubit permette di prevedere con certezza quella del secondo.
+Per i due qubit preparati indipendentemente nella lezione 2.4, la probabilità di ogni coppia di esiti era il prodotto delle probabilità individuali. Si supponga ora che la misura di Z su entrambi dia soltanto 00 e 11 con uguale probabilità. Su ciascun qubit preso separatamente i due esiti sono equiprobabili, mentre la lettura del primo permette di prevedere con certezza quella del secondo.
 
 Nel 1935 Einstein, Podolsky e Rosen considerarono due sistemi che avevano interagito e si trovavano ormai lontani l’uno dall’altro. Scegliendo quale grandezza misurare sul primo, si poteva prevedere con certezza il valore dell’una o dell’altra di due grandezze incompatibili del secondo.
 

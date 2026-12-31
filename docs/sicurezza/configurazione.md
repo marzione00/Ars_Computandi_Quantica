@@ -1,12 +1,12 @@
 # Configurazione del repository
 
-La pubblicazione tramite GitHub Actions è attiva dal 26 dicembre 2026. Le altre impostazioni elencate di seguito si gestiscono su GitHub e le caselle vuote indicano che il loro stato resta da verificare.
+Dal 26 dicembre 2026 la pubblicazione avviene tramite GitHub Actions. Per le altre impostazioni, gestite su GitHub, una casella vuota indica che lo stato della voce resta da verificare.
 
 ## Pubblicazione su GitHub Pages
 
 - [x] In **Settings → Pages**, alla voce **Source**, è selezionato **GitHub Actions**.
 
-Quando si aggiorna `main`, il flusso [pubblica.yml](../../.github/workflows/pubblica.yml) esegue i controlli anche se Pages è disattivato. In tal caso la pubblicazione viene omessa. Se si avvia il flusso manualmente, al superamento dei controlli segue comunque un tentativo di pubblicazione.
+A ogni aggiornamento di `main` il flusso [pubblica.yml](../../.github/workflows/pubblica.yml) esegue i controlli previsti. Se Pages è disattivato, il flusso automatico si conclude con i controlli. Nell’avvio manuale, invece, al superamento delle verifiche segue comunque un tentativo di pubblicazione.
 
 ## Impostazioni consigliate
 
@@ -19,7 +19,7 @@ Quando si aggiorna `main`, il flusso [pubblica.yml](../../.github/workflows/pubb
 
 ## Modifiche al sito
 
-Ogni nuova pagina adotta la stessa politica di sicurezza delle altre, carica `site/assets/common/guard.js` prima di ogni altro script e riporta autore e licenza. Per includerla nei controlli occorre aggiungerla all’elenco `PAGES` in [pages.test.mjs](../../tests/unit/pages.test.mjs).
+Per ogni nuova pagina si adotta la politica di sicurezza comune al sito, si carica `site/assets/common/guard.js` prima degli altri script e si riportano l’autore e la licenza. Le prove automatiche comprendono la nuova pagina una volta inserito il suo nome nell’elenco `PAGES` di [pages.test.mjs](../../tests/unit/pages.test.mjs).
 
 Se la politica impedisce di caricare una risorsa, occorre adeguare la risorsa ai vincoli della pagina, evitando di introdurre `'unsafe-inline'`, `'unsafe-eval'` o autorizzazioni per altre origini. Dopo ogni modifica a `site/` si esegue `npm run refresh`.
 

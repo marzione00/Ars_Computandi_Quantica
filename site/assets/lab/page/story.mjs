@@ -51,9 +51,13 @@ export function story(step, program) {
   if (op.kind === 'measure') {
     const p = step.chances[step.outcome];
     const qubit = program.qubits[op.wire];
-    return p > 1 - 1e-9
-      ? it`La misura di ${qubit} dà ${step.outcome} con certezza e lascia invariato lo stato.`
-      : it`La misura di ${qubit} ha dato ${step.outcome}, esito che aveva probabilità ${percent(p)} subito prima della misura. Lo stato successivo si ottiene conservando le sole componenti compatibili con l’esito e normalizzando il vettore risultante.`;
+    if (step.chances[1 - step.outcome] <= 0)
+      return it`La misura di ${qubit} dà ${step.outcome} con certezza e lascia invariato lo stato.`;
+    // At one decimal place a nonzero probability can round to 0% or its complement to 100%.
+    const rare = p < 0.5 ? step.outcome : 1 - step.outcome;
+    if (step.chances[rare] <= 0.0005)
+      return it`La misura di ${qubit} ha dato ${step.outcome}. Prima della misura la probabilità di ottenere ${rare} non superava lo 0,05%.`;
+    return it`La misura di ${qubit} ha dato ${step.outcome}, esito che aveva probabilità ${percent(p)} subito prima della misura. Lo stato successivo si ottiene conservando le sole componenti compatibili con l’esito e normalizzando il vettore risultante.`;
   }
   if (op.kind === 'reset') return it`Il reset riporta il qubit ${program.qubits[op.wire]} nello stato |0⟩.`;
   return it`L’istruzione ${name} ${GATES[op.name].does}. ${change(step, program)}`;

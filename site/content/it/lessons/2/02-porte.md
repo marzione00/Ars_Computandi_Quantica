@@ -5,7 +5,7 @@ simbolo: matrice
 slide: 354
 fonti: A. Cayley, A Memoir on the Theory of Matrices, 1858 | M. H. Stone, Linear Transformations in Hilbert Space, 1930 | M. H. Stone, On One-Parameter Unitary Groups in Hilbert Space, 1932 | J. von Neumann, Mathematische Grundlagen der Quantenmechanik, 1932 | Mermin, §§1.3, 1.6
 ---
-Nell’esempio di 2.1, dopo l’applicazione della porta H alle ampiezze 3/5 e 4/5, le probabilità cambiano ma la loro somma rimane uguale a uno. Poiché la norma deve conservarsi per ogni stato in ingresso, si possono ricavare vincoli sulla matrice di una porta ideale studiandone l’azione sui vettori di base e sulle loro combinazioni lineari.
+Applicando la porta H allo stato di ampiezze 3/5 e 4/5 della lezione 2.1 si modificano le probabilità dei due esiti senza alterarne la somma, che rimane uguale a uno. Per stabilire quali matrici conservino la norma di ogni vettore si può esaminarne l’azione prima sui vettori di base e poi sulle loro combinazioni lineari.
 
 ## Linearità e matrice di una porta {#linearita}
 

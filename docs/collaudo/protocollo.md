@@ -1,16 +1,16 @@
 # Collaudo manuale
 
-Le prove automatiche verificano il sito in Chromium. Prima di usare il laboratorio in aula conviene ripetere il collaudo con i dispositivi e i browser a disposizione degli studenti. Per ciascuna prova annotare la data, la versione del sito, il dispositivo, il sistema operativo, il browser e l’esito. Indicare esplicitamente le prove che non si sono potute eseguire.
+Le prove automatiche si svolgono in Chromium. Prima di una lezione in aula conviene ripeterne alcune con i browser e i dispositivi che gli studenti useranno durante il corso. Per ogni prova annotare la data, la versione del sito, il dispositivo, il sistema operativo, il browser e l’esito, distinguendo le prove non eseguite da quelle che hanno dato un risultato inatteso.
 
 ## Sul sito pubblicato
 
-1. Aprire la pagina iniziale ed entrare in un modulo. Controllare che la console del browser non segnali errori o violazioni della politica di sicurezza dei contenuti.
-2. Scegliere una lezione con un esempio e un esercizio di programmazione. Eseguire l’esempio e confrontare le probabilità nella scheda **Risultati** con quelle della lezione. Usare **Da capo** e **Al rallentatore** per seguire le operazioni nelle schede **Ampiezze**, **Interferenza**, **Sfere**, **Matrice** e **Legami**.
-3. Aprire l’esercizio con **Comincia**. Controllare che **Verifica esercizio** respinga il programma iniziale e accetti la soluzione proposta nella lezione.
-4. Selezionare **Copia collegamento**, aprire l’indirizzo su un altro dispositivo e confrontare il testo dell’editor con il programma di partenza.
-5. Con **Scarica .qasm** salvare un esempio compatibile con il lettore OpenQASM 3 di Qiskit. Confrontare le probabilità calcolate nei due ambienti dopo aver disposto i bit nello stesso ordine.
+1. Dalla pagina iniziale entrare in un modulo e verificare che la console del browser non segnali errori o violazioni della politica di sicurezza dei contenuti.
+2. Scegliere una lezione che comprenda un esempio e un esercizio di programmazione. Eseguire l’esempio e confrontare le probabilità indicate nella scheda **Risultati** con quelle della lezione. Con **Passo** raggiungere la prima operazione e confrontarne la rappresentazione nelle schede **Ampiezze**, **Interferenza**, **Sfere**, **Matrice** e **Legami**. Selezionare **Da capo** e poi **Al rallentatore** per ripercorrere l’intero circuito.
+3. Nell’esercizio selezionare **Comincia** e poi **Verifica esercizio**. Il correttore deve respingere il programma iniziale. Con **Mostra la soluzione** aprire lo svolgimento, copiarne il programma nell’editor e verificare che il correttore lo accetti.
+4. Selezionare **Copia collegamento** e aprire l’indirizzo su un altro dispositivo. Il programma nell’editor deve coincidere con quello di partenza.
+5. Con **Scarica .qasm** salvare un esempio compatibile con il lettore OpenQASM 3 di Qiskit. Prima di confrontare le probabilità calcolate nei due ambienti, disporre i bit nello [stesso ordine](../laboratorio/linguaggio.md#ordine-delle-cifre).
 6. Tornare alla pagina iniziale e attendere la conferma che il libro e il laboratorio siano pronti per l’uso senza rete. Disattivare la connessione, riaprire il sito ed eseguire un esempio.
-7. Riattivare la connessione e aprire una lezione. Passare all’inglese con **EN** e tornare all’italiano con **IT**. Verificare che in entrambi i passaggi si apra la lezione corrispondente.
+7. Riattivare la connessione e aprire una lezione. Passare all’inglese con **EN** e tornare all’italiano con **IT**, controllando a ogni passaggio il numero e il titolo della lezione.
 
 ## Dispositivi
 

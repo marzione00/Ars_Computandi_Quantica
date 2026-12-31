@@ -5,6 +5,12 @@ import { percent, whole } from '../../common/numbers.mjs';
 import { sample } from '../../circuit/run.mjs';
 
 const ROWS = 16;
+// In a distribution with several outcomes, rounding must not suggest impossibility or certainty.
+function probability(p) {
+  if (p < 0.00005) return '<' + percent(0.0001, 2);
+  if (p >= 0.99995) return '>' + percent(0.9999, 2);
+  return percent(p, 2);
+}
 export function outcomeView({ measured, names, table }, { shots, seed, change }) {
   const counts = sample(table, shots, seed);
   const width = names.length;
@@ -43,7 +49,7 @@ export function outcomeView({ measured, names, table }, { shots, seed, change })
                 'tr',
                 {},
                 el('th', { scope: 'row' }, text(label)),
-                el('td', { class: 'number' }, percent(p, 2)),
+                el('td', { class: 'number' }, table.length === 1 ? percent(p, 2) : probability(p)),
                 el(
                   'td',
                   { class: 'bar' },
@@ -114,7 +120,7 @@ function many(table, counts, width, top, shots, text) {
         return svg(
           'g',
           {},
-          svg('title', {}, `${text(label)} = ${parseInt(label, 2)}: ${percent(p, 2)}`),
+          svg('title', {}, `${text(label)} = ${parseInt(label, 2)}: ${probability(p)}`),
           svg('rect', { class: 'exact', x, y: H - h, width: Math.max(1, step * 0.8), height: h }),
           svg('rect', {
             class: 'seen',
@@ -132,7 +138,7 @@ function many(table, counts, width, top, shots, text) {
       'figcaption',
       {},
       it`L’asse orizzontale riporta il valore intero di ciascuna sequenza binaria. Gli esiti più probabili sono ` +
-        peaks.map(([label, p]) => `${text(label)} (${parseInt(label, 2)}) ${percent(p)}`).join(', ') +
+        peaks.map(([label, p]) => `${text(label)} (${parseInt(label, 2)}) ${probability(p)}`).join(', ') +
         '.',
     ),
   );

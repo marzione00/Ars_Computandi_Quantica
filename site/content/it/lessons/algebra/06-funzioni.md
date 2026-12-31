@@ -4,7 +4,7 @@ obiettivo: Interpretare una serie di funzioni come limite in norma e stabilire s
 simbolo: spettro
 fonti: F. Riesz, Sur les systèmes orthogonaux de fonctions, 1907 | E. Fischer, Sur la convergence en moyenne, 1907 | E. Schmidt, Über die Auflösung linearer Gleichungen mit unendlich vielen Unbekannten, 1908 | P. A. M. Dirac, The Physical Interpretation of the Quantum Dynamics, 1927 | J. von Neumann, Mathematische Begründung der Quantenmechanik, 1927 | J. von Neumann, Mathematische Grundlagen der Quantenmechanik, 1932 | L. Schwartz, Théorie des distributions, 1950 | R. Bellman, Dynamic Programming, 1957 | F. Kronz, T. Lupher, Quantum Theory and Mathematical Rigor, Stanford Encyclopedia of Philosophy | Lay, §§4.1, 6.7
 ---
-Nella lezione A.4 ogni somma parziale della serie di Fourier era la proiezione della funzione assegnata su un sottospazio di dimensione finita. Per estendere il procedimento a una funzione d’onda sulla retta occorre precisare a quali condizioni le somme parziali convergano e in quale senso il loro limite rappresenti la funzione iniziale.
+Nella lezione A.4 le somme parziali della serie di Fourier si ottenevano proiettando la funzione assegnata su sottospazi di dimensione finita via via maggiore. L’estensione di questo procedimento alle funzioni d’onda sulla retta richiede di precisare le condizioni di convergenza delle somme parziali e il senso in cui il limite rappresenta la funzione di partenza.
 
 All’inizio del Novecento David Hilbert si servì delle successioni a quadrato sommabile nello studio delle equazioni integrali. Nel 1907 Frigyes Riesz ed Ernst Fischer dimostrarono indipendentemente che i termini di ciascuna di queste successioni sono i coefficienti di Fourier di una funzione a quadrato integrabile. L’anno seguente Erhard Schmidt introdusse nello spazio delle successioni le nozioni di lunghezza e di angolo.
 
@@ -64,7 +64,7 @@ La forma dell’operatore $P$ è suggerita dalla relazione di de Broglie, poich�
 
 $$\braket{\phi}{P\psi} - \braket{P\phi}{\psi} = -i\hbar\left[\phi^*\psi\right]_{x_1}^{x_2},$$
 
-dove il secondo membro dipende soltanto dai valori al bordo. Se questo termine è nullo per ogni coppia di funzioni del dominio, l’operatore è **simmetrico**. Perché sia anche **autoaggiunto**, il dominio deve coincidere con quello dell’aggiunto, come si vedrà nel secondo problema.
+dove il secondo membro dipende soltanto dai valori al bordo. Se questo termine è nullo per ogni coppia di funzioni del dominio, l’operatore è **simmetrico**. La condizione ulteriore perché sia **autoaggiunto** è che il suo dominio coincida con quello dell’aggiunto. Il secondo problema illustra la distinzione.
 
 Sulla retta, il dominio naturale della posizione è formato dalle funzioni a quadrato integrabile che restano tali dopo la moltiplicazione per la variabile. Per la quantità di moto si richiede che la funzione ammetta un rappresentante assolutamente continuo su ogni intervallo limitato e abbia derivata a quadrato integrabile. Per tali funzioni il termine al bordo si annulla all’infinito.
 
@@ -162,7 +162,7 @@ Nel metodo pubblicato nel 1915 da Boris Galërkin, preceduto da un procedimento 
 
 Per una griglia con cento intervalli lungo ciascun asse occorrono cento valori in una dimensione, un milione in tre dimensioni e mille miliardi in sei. Richard Bellman chiamò *maledizione della dimensione* la crescita esponenziale del numero di valori al crescere del numero di variabili.
 
-Per un sistema di $m$ elettroni, la parte spaziale della funzione d’onda dipende da $3m$ coordinate. Un registro quantistico riserva $3mn$ qubit alle posizioni se si scelgono $2^n$ intervalli per coordinata. Il numero di qubit cresce quindi linearmente con $m$ a risoluzione fissata. Per valutare il costo della simulazione occorre considerare anche la preparazione dello stato e il numero di misure necessarie per stimare la grandezza cercata.
+La parte spaziale della funzione d’onda di $m$ elettroni dipende da $3m$ coordinate. Per rappresentare le posizioni in un registro quantistico bastano $3mn$ qubit se si suddivide ciascun asse in $2^n$ intervalli. A risoluzione fissata il numero di qubit cresce quindi linearmente con $m$. Al costo della simulazione contribuiscono anche la preparazione dello stato e le misure necessarie per stimare la grandezza cercata.
 
 ## Problema: Integrabilità delle potenze e dominio della posizione {#potenze}
 
@@ -215,7 +215,7 @@ Per calcolare il prodotto scalare con ciascun elemento della base si integra per
 
 $$c_n = \sqrt{2}\int_0^1 x\,\sin n\pi x\,dx = \sqrt{2}\left(-\frac{\cos n\pi}{n\pi} + \int_0^1 \frac{\cos n\pi x}{n\pi}\,dx\right) = \frac{\sqrt{2}\,(-1)^{n+1}}{n\pi}.$$
 
-Nell’ultimo passaggio si è usato il fatto che l’integrale del coseno è nullo perché la sua primitiva, proporzionale al seno, si annulla a entrambi gli estremi.
+Nell’ultimo passaggio l’integrale del coseno si annulla, poiché una sua primitiva, proporzionale al seno, vale zero a entrambi gli estremi.
 
 Il quadrato della norma di $f$ è l’integrale di $x^2$ fra 0 e 1 e vale $1/3$. Uguagliandolo alla somma dei quadrati dei moduli dei coefficienti si ricava
 

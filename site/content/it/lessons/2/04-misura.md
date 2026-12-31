@@ -4,9 +4,9 @@ obiettivo: Calcolare il valore atteso e la varianza di un’osservabile e valuta
 simbolo: misura
 fonti: M. Born, Zur Quantenmechanik der Stoßvorgänge, 1926 | W. Heisenberg, Über den anschaulichen Inhalt der quantentheoretischen Kinematik und Mechanik, 1927 | H. P. Robertson, The Uncertainty Principle, 1929 | N. Metropolis, S. Ulam, The Monte Carlo Method, 1949 | Haroche, Raimond, §2.1
 ---
-Per lo stato di 2.1, una misura nella base di calcolo dà zero con probabilità 9/25 e uno con probabilità 16/25. Poiché ai due bit corrispondono rispettivamente gli autovalori +1 e −1 di Z, la media prevista per Z è la differenza fra le due probabilità, pari a −7/25.
+Per lo stato della lezione 2.1, una misura nella base di calcolo dà zero con probabilità 9/25 e uno con probabilità 16/25. Ai due bit corrispondono rispettivamente gli autovalori +1 e −1 di Z, per cui il valore medio di Z si ottiene sottraendo la seconda probabilità dalla prima e vale −7/25.
 
-Per stimare questa media in laboratorio occorre ripetere la preparazione prima di ogni misura. Come si è visto in 2.3, se si misurasse di nuovo Z sullo stesso qubit subito dopo la prima lettura, si otterrebbe con certezza il valore appena osservato.
+La stima sperimentale di questa media richiede una nuova preparazione del qubit prima di ogni misura. Una seconda lettura di Z sullo stesso qubit, eseguita subito dopo la prima, darebbe con certezza il valore appena osservato, come nella lezione 2.3.
 
 ## Valore atteso di un’osservabile e coordinate di Bloch {#atteso}
 
@@ -55,14 +55,14 @@ La **varianza** è il valore atteso del quadrato dello scarto di un singolo risu
 
 $$(\Delta A)^2 = 1 - \langle A \rangle^2.$$
 
-Si stimi il valore atteso mediante la media aritmetica di $N$ risultati indipendenti ottenuti nelle stesse condizioni. Per l’indipendenza, le varianze si sommano e la varianza della somma è $N$ volte quella del singolo risultato. Per passare dalla somma alla media si divide per il numero di prove, perciò la varianza si divide per il quadrato di tale numero. Estraendo la radice quadrata si ottiene la deviazione standard della media campionaria, detta *errore standard*,
+Il valore atteso si può stimare con la media aritmetica di $N$ risultati ottenuti nelle stesse condizioni. Se le prove sono indipendenti, la varianza della loro somma è $N$ volte quella di un singolo risultato. Nel passaggio alla media si divide la somma per il numero di prove e la varianza per il quadrato di tale numero. La deviazione standard della media campionaria, detta *errore standard*, vale quindi
 
 $$\sigma_N = \frac{\Delta A}{\sqrt{N}}.$$
 
-Per la misura di Z, sostituendo nella (3) il valore atteso −7/25 si trova che la deviazione standard del singolo risultato è 24/25, ossia 0,96. L’errore standard della media scende da 0,096 a 0,0096 passando da 100 a 10 000 preparazioni. Occorre dunque centuplicare il numero di prove per ridurre di un fattore dieci l’errore standard.
+Per la misura di Z, sostituendo nella (3) il valore atteso −7/25 si ottiene una deviazione standard di 24/25, ossia 0,96, per il singolo risultato. Per ridurre di un fattore dieci l’errore standard della media, da 0,096 a 0,0096, occorre passare da 100 a 10 000 preparazioni.
 
 ```figura nome=medie
-La curva irregolare rappresenta la media delle misure simulate di Z in funzione del numero di prove, riportato in scala logaritmica. Dopo 100 prove la media vale −0,52 e dista 0,24 dal valore atteso −0,28. In quel punto la curva si trova quindi al di fuori della fascia che si estende per un errore standard, pari a 0,096, da ciascun lato del valore atteso.
+La curva irregolare rappresenta la media delle misure simulate di Z al crescere del numero di prove, riportato in scala logaritmica. La fascia si estende per un errore standard da ciascun lato del valore atteso. Dopo 100 prove la media vale −0,52 e dista 0,24 dal valore atteso −0,28. In quel punto la curva si trova sotto la fascia, poiché lo scarto supera l’errore standard di 0,096.
 ```
 
 Nella stima dell’energia di una molecola si misurano spesso su campioni diversi i termini che compongono l’hamiltoniana. Poiché ogni preparazione richiede una nuova esecuzione del circuito, conviene ripartire le esecuzioni tenendo conto del contributo di ciascun termine all’incertezza sull’energia complessiva.

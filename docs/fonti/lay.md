@@ -2,11 +2,11 @@
 
 D. C. Lay, S. R. Lay, J. J. McDonald, *Linear Algebra and Its Applications*, quinta edizione, Pearson, 2016.
 
-I riferimenti seguono la numerazione dell’edizione a stampa. Il manuale è stato utilizzato per verificare le definizioni, le dimostrazioni e la successione degli argomenti. I testi delle lezioni, gli esempi, gli esercizi e le figure sono originali. Il file del manuale è escluso dal repository.
+I rinvii ai paragrafi e alle pagine seguono la numerazione dell’edizione a stampa. Il confronto con il manuale ha riguardato le definizioni, le dimostrazioni e la successione degli argomenti. I testi delle lezioni, gli esempi, gli esercizi e le figure sono originali. Il repository non contiene una copia del manuale.
 
 ## Corrispondenza fra lezioni e paragrafi del manuale
 
-Le ultime due colonne distinguono i concetti per i quali si è consultato il manuale dalle integrazioni necessarie alla trattazione quantistica. Per esempio, in A.9 la decomposizione di Schmidt si ricava dalla decomposizione in valori singolari dopo aver introdotto il prodotto tensoriale.
+Le ultime due colonne permettono di risalire, per ciascuna lezione, ai concetti ripresi dal manuale e agli sviluppi richiesti dalle applicazioni quantistiche. Nella lezione A.9, per esempio, la decomposizione in valori singolari fornisce il punto di partenza per ricavare, una volta introdotto il prodotto tensoriale, la decomposizione di Schmidt.
 
 | Lezione | Paragrafi | Pagine | Concetti utilizzati | Argomenti integrativi |
 |---|---|---|---|---|
@@ -34,4 +34,4 @@ Le ultime due colonne distinguono i concetti per i quali si è consultato il man
 
 ## Limiti della consultazione
 
-Il piano delle lezioni lascia fuori i paragrafi 1.6, 1.10, 2.6, 2.7, 6.5 e 6.6 e il capitolo 8. I capitoli 9 e 10, distribuiti soltanto in rete, sono assenti dalla copia consultata. Il richiamo alle catene di Markov nel modulo 0 si riferisce al paragrafo 4.9, presente nel volume. Il capitolo 10 è dedicato allo stesso argomento.
+Il programma delle lezioni esclude i paragrafi 1.6, 1.10, 2.6, 2.7, 6.5 e 6.6 e il capitolo 8. I capitoli 9 e 10, distribuiti soltanto in rete, mancano nella copia consultata. Sebbene il capitolo 10 sia dedicato alle catene di Markov, il rinvio del modulo 0 riguarda la trattazione dello stesso argomento nel paragrafo 4.9 dell’edizione a stampa.

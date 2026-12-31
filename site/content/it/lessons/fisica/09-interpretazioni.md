@@ -4,7 +4,7 @@ obiettivo: Ricavare dalla linearità dell’evoluzione il problema della misura 
 simbolo: bivio
 fonti: E. Schrödinger, Die gegenwärtige Situation in der Quantenmechanik, 1935 | D. Bohm, A Suggested Interpretation of the Quantum Theory in Terms of “Hidden” Variables, 1952 | H. Everett, “Relative State” Formulation of Quantum Mechanics, 1957 | E. P. Wigner, Remarks on the Mind-Body Question, 1961 | G. C. Ghirardi, A. Rimini, T. Weber, Unified Dynamics for Microscopic and Macroscopic Systems, 1986 | T. Maudlin, Three Measurement Problems, 1995 | C. Rovelli, Relational Quantum Mechanics, 1996 | D. Deutsch, The Fabric of Reality, 1997 | C. M. Caves, C. A. Fuchs, R. Schack, Quantum Probabilities as Bayesian Probabilities, 2002 | A. M. Steane, A Quantum Computer Only Needs One Universe, 2003 | M. F. Pusey, J. Barrett, T. Rudolph, On the Reality of the Quantum State, 2012 | D. Frauchiger, R. Renner, Quantum Theory Cannot Consistently Describe the Use of Itself, 2018
 ---
-Nel programma della lezione O.8 le stesse leggi di evoluzione descrivono i due qubit in esame e i tre qubit ausiliari che registrano le parità della terza colonna del quadrato di Mermin e Peres. Si può estendere la descrizione quantistica anche allo strumento con cui si legge il registro. Occorre allora spiegare come l’interazione fra registro e strumento dia luogo alla singola indicazione che lo sperimentatore annota al termine di ciascuna prova.
+Nel programma della lezione O.8 i due qubit in esame e i tre qubit ausiliari che registrano le parità della terza colonna del quadrato di Mermin e Peres obbediscono alle stesse leggi di evoluzione. Se si include nella descrizione quantistica anche lo strumento di lettura, occorre spiegare come dalla sua interazione con il registro si giunga alla singola indicazione che lo sperimentatore annota al termine di ciascuna prova.
 
 ## La linearità dell’evoluzione e il problema della misura {#misura}
 
@@ -123,7 +123,7 @@ La semantica operazionale di un linguaggio descrive i passi di esecuzione di un 
 
 Deutsch ha interpretato l’evoluzione delle componenti di una sovrapposizione nel corso di un algoritmo quantistico come un calcolo distribuito fra i mondi di Everett. Nel 2003 Andrew Steane ha contestato l’identificazione di ciascuna componente con un calcolo autonomo, richiamando l’attenzione sulle operazioni che combinano le ampiezze prima della lettura.
 
-Il numero dei coefficienti, da solo, non consente di stabilire quanti processi fisici abbiano luogo. Anche per elencare le probabilità di tutte le configurazioni di $n$ bit classici si scrivono $2^n$ numeri. Nel circuito quantistico le fasi relative fra le ampiezze influiscono sulle probabilità finali attraverso l’interferenza. È su queste probabilità che si può verificare l’accordo fra le diverse descrizioni del calcolo.
+Dal numero dei coefficienti che descrivono lo stato di un registro non si può dedurre quanti processi fisici abbiano luogo. Anche per elencare le probabilità di tutte le configurazioni di $n$ bit classici si scrivono $2^n$ numeri. Nel circuito quantistico l’interferenza fa sì che le probabilità finali dipendano dalle fasi relative fra le ampiezze. Confrontando le probabilità previste per ciascun esito si può verificare in quale misura le diverse descrizioni del calcolo concordino.
 
 ## Domanda: Sovrapposizione e valori di una misura {#riconoscere}
 

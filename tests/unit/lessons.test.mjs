@@ -1,4 +1,4 @@
-// Lessons and examples, in both languages: every program is run and compared with the results written in the text; the
+// Lessons and examples, in both languages: compare each program with the printed table or the analytical result. The
 // solution of every exercise is accepted, the starting text and the wrong answers are refused.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -22,19 +22,72 @@ const files = folder =>
     .sort();
 const every = blocks => blocks.flatMap(block => [block, ...(block.blocks ?? [])]);
 
+// Three examples give selected probabilities in the prose instead of a sixteen-row table.
+// Evaluate the distributions independently of the gate simulator.
+const distributions = new Map([
+  [
+    'examples/5.md#fase_intermedia',
+    k => {
+      // Squared modulus of the mean of sixteen phasors in a geometric progression.
+      const angle = Math.PI * (0.3 - k / 16);
+      return (Math.sin(16 * angle) / (16 * Math.sin(angle))) ** 2;
+    },
+  ],
+  [
+    'examples/6.md#sedici',
+    k => {
+      // Three iterations rotate the initial vector through six more times the initial angle.
+      const success = Math.sin(7 * Math.asin(1 / 4)) ** 2;
+      return k === 0b1011 ? success : (1 - success) / 15;
+    },
+  ],
+  [
+    'lessons/8/04-conclusione.md#esperimento',
+    k => {
+      // Sum the sixteen contributions to output k. Each final H supplies a sign.
+      let real = 0;
+      let imaginary = 0;
+      for (let x = 0; x < 16; x++) {
+        const [a, b, c, d] = x.toString(2).padStart(4, '0').split('').map(Number);
+        const phase = Math.PI * ((a + c) / 4 + (a * b + c * d) / 2 + b * c);
+        let sign = 1;
+        for (let bit = 1; bit < 16; bit *= 2) if (x & k & bit) sign = -sign;
+        real += sign * Math.cos(phase);
+        imaginary += sign * Math.sin(phase);
+      }
+      return (real ** 2 + imaginary ** 2) / 16 ** 2;
+    },
+  ],
+]);
+
 for (const language of ['it', 'en'])
   test(`${language}: programmi, risultati ed esercizi`, () => {
     let programs = 0;
     let exercises = 0;
-    for (const file of [...files(`content/${language}/lessons/`), ...files(`content/${language}/examples/`)])
+    const root = `content/${language}/`;
+    const pending = new Map(distributions);
+    for (const file of [...files(root + 'lessons/'), ...files(root + 'examples/')]) {
+      let section;
       for (const block of every(readLesson(read(file)).blocks)) {
+        if (block.kind === 'title') section = file.slice(root.length) + '#' + block.id;
         if (block.kind === 'experiment') assert.ok(Object.hasOwn(EXPERIMENTS, block.name), file);
         if (block.kind === 'example') {
           programs++;
           const { table } = outcomes(compile(block.text));
           const where = `${file}: ${block.text.split('\n')[0]}`;
           assert.ok(block.view === null || VIEWS.has(block.view), where);
-          if (!block.expected) continue; // the result is too long to be written
+          if (!block.expected) {
+            const probability = pending.get(section);
+            assert.ok(probability, `${where}: mancano gli esiti attesi`);
+            pending.delete(section);
+            assert.equal(table.length, 16, where);
+            table.forEach(([label, p], k) => {
+              assert.equal(label, k.toString(2).padStart(4, '0'), where);
+              const expected = probability(k);
+              assert.ok(Math.abs(p - expected) < 1e-12, `${where} ${label}: ${p} invece di ${expected}`);
+            });
+            continue;
+          }
           assert.deepEqual(
             block.expected.map(([label]) => label),
             table.map(([label]) => label),
@@ -54,6 +107,8 @@ for (const language of ['it', 'en'])
             assert.equal(check(wrong, block).passed, false, `${where}: risposta sbagliata accettata`);
         }
       }
+    }
+    assert.deepEqual([...pending.keys()], [], 'distribuzioni non verificate');
     assert.ok(programs >= 52 && exercises >= 20, `${programs} programmi, ${exercises} esercizi`);
   });
 

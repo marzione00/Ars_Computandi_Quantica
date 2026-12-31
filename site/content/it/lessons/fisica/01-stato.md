@@ -4,7 +4,7 @@ obiettivo: Definire lo stato di un sistema classico e distinguere l’unicità d
 simbolo: moto
 fonti: I. Newton, Philosophiae Naturalis Principia Mathematica, 1687 | J.-L. Lagrange, Méchanique analitique, 1788 | P.-S. Laplace, Essai philosophique sur les probabilités, 1814 | W. R. Hamilton, On a General Method in Dynamics, 1834 | H. Poincaré, Science et méthode, 1908 | K. R. Popper, The Open Universe, 1982 | J. Earman, A Primer on Determinism, 1986 | J. D. Norton, Causation as Folk Science, 2003 | C. Hoefer, Causal Determinism, Stanford Encyclopedia of Philosophy
 ---
-In un’oscillazione completa il pendolo passa due volte per la verticale. Per prevedere da quale parte risalirà occorre conoscere il verso della velocità al passaggio, mentre l’altezza che raggiungerà dipende dal modulo della velocità. In generale, la legge del moto indica quali dati determinino la traiettoria. La precisione con cui li si misura contribuisce a stabilire per quanto tempo la previsione rimanga attendibile.
+In un’oscillazione completa il pendolo passa due volte per la verticale. A ogni passaggio il verso della velocità indica da quale parte risalirà e il suo modulo determina l’altezza che raggiungerà. In generale, dalla legge del moto si ricava quali dati occorrano per determinare la traiettoria, mentre la precisione con cui li si misura contribuisce a stabilire per quanto tempo la previsione rimanga attendibile.
 
 ## Le equazioni di Newton e le condizioni iniziali {#leggi}
 

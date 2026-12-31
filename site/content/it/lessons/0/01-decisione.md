@@ -94,7 +94,7 @@ Nell’appendice al suo articolo Turing dimostrò l’equivalenza fra il proprio
 
 La **tesi di Church–Turing** afferma che ogni funzione calcolabile mediante un procedimento effettivo è calcolabile da una macchina di Turing. Poiché l’espressione «procedimento effettivo» conserva qui il suo significato intuitivo, la tesi non si presta a una dimostrazione di equivalenza fra due modelli formali. A suo favore depongono la concordanza fra formalizzazioni indipendenti e l’assenza di controesempi.
 
-La classe dei problemi decidibili rimane invariata anche nei modelli di calcolo quantistico qui considerati. Una macchina di Turing può infatti simulare un circuito su $n$ qubit conservando i $2^n$ numeri complessi che ne descrivono lo stato e aggiornandoli, porta dopo porta, con la precisione desiderata. A parità di precisione, ogni qubit aggiunto raddoppia la memoria occupata da questi numeri. Per confrontare l’efficienza dei due modelli occorrerà quindi esaminare come variano il tempo di calcolo e la memoria richiesta al crescere della dimensione dell’ingresso.
+I modelli quantistici considerati in questo volume lasciano invariata la classe dei problemi decidibili. Una macchina di Turing può infatti simulare un circuito su $n$ qubit aggiornando, porta dopo porta e con la precisione desiderata, i $2^n$ numeri complessi che ne descrivono lo stato. A parità di precisione, ogni qubit in più raddoppia la memoria occupata da questi numeri. Per confrontare l’efficienza dei due modelli occorre quindi stabilire come varino il tempo di calcolo e la memoria richiesta al crescere della dimensione dell’ingresso.
 
 ## Esercizio: Il predecessore modulo 8 {#predecessore}
 

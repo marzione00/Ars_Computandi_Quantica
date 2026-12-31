@@ -5,7 +5,7 @@ simbolo: codici
 slide: 76
 fonti: P. W. Shor, Scheme for Reducing Decoherence in Quantum Computer Memory, 1995 | A. M. Steane, Error Correcting Codes in Quantum Theory, 1996 | R. Laflamme, C. Miquel, J. P. Paz, W. H. Zurek, Perfect Quantum Error Correcting Code, 1996 | D. Gottesman, Stabilizer Codes and Quantum Error Correction, 1997 | Google Quantum AI, Quantum Error Correction below the Surface Code Threshold, 2024 | Mermin, §§5.5–5.7, app. N
 ---
-Nel codice a tre qubit della lezione 7.4 le due parità valgono entrambe uno se si inverte la cifra centrale. Se cambia il segno relativo delle due ampiezze, la sindrome rimane 00 come in assenza di errori. Per correggere un errore arbitrario su un qubit occorre affiancare ai controlli di parità altri controlli, compatibili con i primi e sensibili alle variazioni di fase.
+Nel codice a tre qubit della lezione 7.4, l’inversione della cifra centrale porta a uno entrambe le parità. Un cambiamento del segno relativo delle due ampiezze lascia invece la sindrome a 00, come in assenza di errori. La correzione di un errore arbitrario su un qubit richiede quindi ulteriori controlli, sensibili alle variazioni di fase e compatibili con i controlli di parità già introdotti.
 
 Nel 1995 Peter Shor propose un codice a nove qubit con queste proprietà. Seguirono il codice a sette qubit di Andrew Steane e quello a cinque qubit, ottenuto indipendentemente dal gruppo di Raymond Laflamme e da quello di Charles Bennett. Il formalismo degli stabilizzatori, sviluppato da Daniel Gottesman, permette di confrontare i tre codici a partire dalle misure che determinano la sindrome.
 

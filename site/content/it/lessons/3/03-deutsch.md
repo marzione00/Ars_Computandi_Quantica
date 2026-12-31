@@ -23,7 +23,7 @@ Si usi l’oracolo reversibile definito dalla (1) di 3.2 con il bersaglio nello 
 
 $$U_f \ket{x}\ket{-} = (-1)^{f(x)}\ket{x}\ket{-}.$$
 
-Se il qubit d’ingresso è preparato nello stato $\ket{+}$, applicando la (1) a ciascun termine della sovrapposizione si trova che dopo una sola interrogazione il suo stato è $((-1)^{f(0)}\ket{0} + (-1)^{f(1)}\ket{1})/\sqrt{2}$. Il bersaglio rimane nello stato meno. Sul solo qubit d’ingresso si applica quindi H, ottenendo
+Se il qubit d’ingresso è preparato nello stato $\ket{+}$, applicando la (1) a ciascun termine della sovrapposizione si trova che dopo una sola interrogazione il suo stato è $((-1)^{f(0)}\ket{0} + (-1)^{f(1)}\ket{1})/\sqrt{2}$. Il bersaglio rimane nello stato meno, mentre per confrontare i due segni si applica H al solo qubit d’ingresso, ottenendo
 
 $$\frac{(-1)^{f(0)} + (-1)^{f(1)}}{2}\ket{0} + \frac{(-1)^{f(0)} - (-1)^{f(1)}}{2}\ket{1}.$$
 
@@ -130,7 +130,7 @@ indipendente da $n$. Per esempio, con undici interrogazioni la probabilità di e
 
 La crescita esponenziale del numero di interrogazioni classiche nel caso peggiore dipende dunque dalla richiesta di una risposta certa. Se si ammette una probabilità di errore piccola ma costante, anche nel caso classico il numero di interrogazioni si può limitare indipendentemente dalla lunghezza dell’ingresso.
 
-Il circuito quantistico dà una risposta certa con una sola interrogazione. Nel programma a tre bit le due porte che la realizzano sono precedute da cinque porte di preparazione e seguite da tre porte H. La distinzione fra il numero di interrogazioni e il numero complessivo di porte sarà ripresa in 4.1.
+Nel circuito quantistico una sola interrogazione basta a dare una risposta certa. Per esprimere il costo del calcolo in porte elementari occorre contare sia le porte che realizzano l’oracolo sia quelle che precedono e seguono l’interrogazione. Il circuito a tre bit permette di confrontare le due misure del costo nella lezione 4.1.
 
 ## Esercizio: Oracolo della funzione costante uno {#costante}
 

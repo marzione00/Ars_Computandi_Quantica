@@ -5,13 +5,13 @@ simbolo: ago
 slide: 61
 fonti: L. K. Grover, A Fast Quantum Mechanical Algorithm for Database Search, 1996 | L. K. Grover, Quantum Mechanics Helps in Searching for a Needle in a Haystack, 1997 | Mermin, §§4.2, 4.5
 ---
-Fra quattro elementi uno solo soddisfa una condizione assegnata. Se la verifica fallisce per i primi due, la terza prova è decisiva, poiché un ulteriore esito negativo identifica per esclusione il quarto elemento. Un circuito quantistico permette di individuare con certezza la soluzione con una sola interrogazione, qualunque sia la sua posizione.
+Si cerchi, fra quattro elementi, l’unico che soddisfa una condizione assegnata. Se la verifica fallisce per i primi due, la terza prova è decisiva, poiché un ulteriore esito negativo identifica per esclusione il quarto elemento. In questo caso un circuito quantistico permette di individuare con certezza la soluzione con una sola interrogazione, qualunque sia la sua posizione.
 
 Nella **ricerca senza struttura** un esito negativo esclude l’elemento esaminato senza fornire indicazioni sull’ordine in cui convenga esaminare gli altri. Nel 1996 Lov Grover, allora ai Bell Laboratories, mostrò che, se la soluzione è unica, la si può trovare con alta probabilità impiegando un numero di interrogazioni proporzionale alla radice quadrata della cardinalità dell’insieme.
 
 ## Costo medio e probabilità di successo nella ricerca classica {#problema}
 
-Come nella lezione 4.1, si accede a una funzione $f$ mediante un oracolo che associa un bit a ciascuno degli $N$ elementi dell’insieme. Si chiamano **soluzioni** gli elementi per i quali il bit vale uno. Supponiamo per ora che la soluzione sia unica e che tutte le posizioni siano equiprobabili.
+Come nella lezione 4.1, si accede a una funzione $f$ mediante un oracolo che restituisce un bit per ciascuno degli $N$ elementi dell’insieme. Si chiamano **soluzioni** gli elementi per i quali il bit vale uno. Si consideri dapprima il caso di un’unica soluzione, con uguale probabilità per ciascuna posizione.
 
 La probabilità di trovare la soluzione fra i primi $k$ elementi esaminati è $k/N$, qualunque sia l’ordine delle prove, perché a ogni esito negativo le posizioni ancora da esaminare restano equiprobabili. Se si prosegue fino alla prima risposta positiva, il numero medio di interrogazioni è la media $(N+1)/2$ degli indici di posizione.
 
