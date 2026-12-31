@@ -72,9 +72,9 @@ Applicando lo stesso teorema alla radiazione in una cavità si incontra la diffi
 
 ## Il demone di Maxwell e il costo dell’informazione {#diavoletto}
 
-In una lettera del 1867 e poi in un libro del 1871, Maxwell immaginò due recipienti contenenti gas alla stessa temperatura e comunicanti attraverso uno sportello. Un osservatore capace di distinguere le velocità delle singole molecole potrebbe aprire lo sportello in modo da lasciare passare le più veloci in un verso e le più lente nel verso opposto. Si produrrebbe così una differenza di temperatura fra i due recipienti senza che, in apparenza, si sia compiuto lavoro.
+In una lettera del 1867 e poi in un libro del 1871, Maxwell immaginò due recipienti contenenti gas alla stessa temperatura e comunicanti attraverso uno sportello. Un osservatore capace di distinguere le velocità delle singole molecole potrebbe aprire lo sportello in modo da lasciare passare le più veloci in un verso e le più lente nel verso opposto. La selezione delle molecole produrrebbe una differenza di temperatura fra i due recipienti anche se il lavoro necessario per azionare lo sportello fosse trascurabile.
 
-Con questo esperimento mentale Maxwell intendeva chiarire il carattere statistico del secondo principio e il ruolo che vi ha l’impossibilità pratica di controllare il moto di ogni singola molecola. L’osservatore ideale è noto come demone o diavoletto di Maxwell.
+L’osservatore ideale, noto come demone o diavoletto di Maxwell, può esercitare sulle singole molecole un controllo che nella pratica è irrealizzabile. Con questo esperimento mentale Maxwell intendeva illustrare il carattere statistico del secondo principio.
 
 Nel 1929 Leo Szilard esaminò il caso di un gas costituito da una sola molecola in un recipiente a contatto con un bagno termico. Inserendo un divisorio a metà del recipiente si confina la molecola in una delle due parti. Sapendo da quale lato si trovi, si può disporre un pistone in modo che il gas, espandendosi reversibilmente a temperatura costante fino a occupare l’intero recipiente, compia un lavoro
 
@@ -111,11 +111,11 @@ Nell’interpretazione epistemica che Edwin Jaynes ha proposto di questo esempio
 Un filmato mostra una goccia d’inchiostro che si forma spontaneamente in un bicchiere d’acqua dal colore inizialmente uniforme. Si esamini la compatibilità della sequenza con le leggi microscopiche e si spieghi perché sia ragionevole interpretarla come la proiezione a ritroso di un processo di diffusione.
 
 ```risposta
-Si consideri il moto delle molecole dell’acqua e dell’inchiostro durante la diffusione di una goccia. Invertendo simultaneamente tutte le velocità alla fine del processo si ottiene, per le leggi microscopiche considerate, una soluzione che percorre a ritroso la sequenza delle configurazioni.
+Si consideri il moto delle molecole dell’acqua e dell’inchiostro durante la diffusione di una goccia. Se al termine della diffusione si invertissero simultaneamente tutte le velocità, le stesse leggi microscopiche darebbero una soluzione in cui le configurazioni si susseguono nell’ordine inverso.
 
-Fra i microstati compatibili con una colorazione uniforme, quelli che nel tempo del filmato condurrebbero alla formazione di una goccia costituiscono una frazione estremamente piccola. La proiezione a ritroso di una normale diffusione è quindi una spiegazione ben più plausibile della sequenza osservata.
+Fra i microstati compatibili con una colorazione uniforme, solo una frazione estremamente piccola porterebbe alla formazione di una goccia nel tempo del filmato. È quindi plausibile che la ripresa mostri una goccia che si diffonde nell’acqua e che la sequenza sia stata proiettata a ritroso.
 
-Per valutare la probabilità del processo si è supposto di poter scegliere il microstato iniziale fra quelli compatibili con le condizioni macroscopiche di preparazione, senza imporre un vincolo analogo sullo stato finale. Questa differenza fra le condizioni poste ai due estremi dell’intervallo di tempo introduce nell’argomento l’asimmetria fra passato e futuro.
+La stima si basa sulla scelta del microstato iniziale fra quelli compatibili con le condizioni macroscopiche di preparazione. L’asimmetria fra passato e futuro deriva dall’aver imposto un vincolo sullo stato iniziale lasciando libero quello finale.
 ```
 
 ## Domanda: Miscela statistica e sovrapposizione coerente {#mescolanza}

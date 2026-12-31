@@ -6,7 +6,7 @@ fonti: G. Brassard, P. Høyer, An Exact Quantum Polynomial-Time Algorithm for Si
 ---
 Nel circuito della lezione 0.4 le otto assegnazioni hanno la stessa probabilità e tre soddisfano la formula booleana. La misura del qubit di verifica dà quindi uno con probabilità 3/8, senza indicare quale delle tre soluzioni si otterrebbe leggendo il registro delle variabili. Rinviando la misura si può usare lo stesso circuito di verifica per modificare le ampiezze e accrescere la probabilità di leggere una soluzione.
 
-Il procedimento, detto **amplificazione di ampiezza**, si estende alle preparazioni che già favoriscono alcune assegnazioni, come nel caso discusso alla fine della lezione 6.2. Nella costruzione geometrica di quella lezione, la seconda riflessione ha allora per asse la retta generata dallo stato preparato dal circuito.
+Il procedimento, detto **amplificazione di ampiezza**, si applica anche quando lo stato iniziale assegna probabilità diverse alle singole stringhe. Nella costruzione geometrica della lezione 6.2 si prende allora come asse della seconda riflessione la retta generata dallo stato preparato dal circuito.
 
 ## Decomposizione dello stato e circuito di riflessione {#generale}
 

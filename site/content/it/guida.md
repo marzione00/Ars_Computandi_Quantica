@@ -1,16 +1,16 @@
 ## Probabilità e frequenze di misura
 
-Il comando **Esegui** calcola la distribuzione di probabilità degli esiti del circuito e, a partire da questa distribuzione, simula una serie di misure. Nella scheda **Risultati** si possono confrontare la probabilità di ciascun esito e la frequenza relativa con cui si presenta nel campione.
+Con **Esegui** il simulatore calcola la distribuzione di probabilità degli esiti del circuito e la usa per simulare una serie di misure. Nella scheda **Risultati** si può confrontare la probabilità di ciascun esito con la sua frequenza relativa nel campione, ossia il rapporto fra il numero di occorrenze dell’esito e il numero di misure.
 
-Si consideri il programma `qubit q; bit c; h q; c = measure q;`. La porta di Hadamard prepara uno stato in cui la misura dà 0 e 1 con uguale probabilità. Impostando **Ripetizioni** su 100 e conservando le altre impostazioni iniziali, nella riga dell’esito 1 si legge a destra il numero di occorrenze, 47. La barra si estende fino al 50%, che è la probabilità calcolata, e il tratto verticale indica la frequenza relativa osservata, pari al 47%.
+Nel programma `qubit q; bit c; h q; c = measure q;` la porta di Hadamard prepara uno stato in cui la misura dà 0 e 1 con uguale probabilità. Se si imposta **Ripetizioni** su 100 e si lasciano invariate le altre impostazioni iniziali, nella riga dell’esito 1 si legge a destra il numero delle occorrenze, 47. La barra indica la probabilità calcolata del 50% e il tratto verticale la frequenza relativa del 47%.
 
-Con **Ripeti il campione** si ottiene una seconda serie di cento misure, nella quale l’esito 1 compare 51 volte. Il tratto verticale si sposta al 51%, mentre la lunghezza della barra rimane invariata perché la probabilità dipende dallo stato preparato dal circuito.
+Con **Ripeti il campione** si ottiene una seconda serie di cento misure in cui l’esito 1 compare 51 volte. Il tratto verticale si sposta al 51%, mentre la barra conserva la stessa lunghezza perché lo stato preparato e la misura sono rimasti gli stessi.
 
-Fino a 16 esiti i risultati sono raccolti in una tabella. Nelle distribuzioni con più esiti, per le percentuali che si arrotonderebbero a 0% o a 100% la tabella indica rispettivamente un valore inferiore allo 0,01% o superiore al 99,99%. Oltre i 16 esiti, un grafico ne rappresenta la distribuzione e la didascalia elenca gli otto più probabili. Se il programma non registra esiti di misura, le probabilità si riferiscono a una misura di tutti i qubit al termine del calcolo.
+La scheda presenta in tabella fino a 16 esiti. Quando le righe sono almeno due, per le percentuali che si arrotonderebbero a 0% o a 100% la tabella indica rispettivamente un valore inferiore allo 0,01% o superiore al 99,99%. Se gli esiti sono più di 16, un grafico ne rappresenta la distribuzione e la didascalia elenca gli otto più probabili. Se il programma non registra esiti di misura, le probabilità si riferiscono a una misura di tutti i qubit al termine del calcolo.
 
 ## Evoluzione dello stato lungo il circuito
 
-Per seguire una singola esecuzione si può avanzare di un’operazione alla volta con **Passo** oppure avviare la successione dei passi con **Al rallentatore**. Selezionando una porta nel disegno si passa direttamente all’operazione corrispondente, che si può esaminare nelle cinque schede seguenti.
+Dalla scheda «Risultati» si può ripercorrere il programma fin dalla prima operazione, avanzando di un passo alla volta con **Passo** o avviando l’esecuzione automatica con **Al rallentatore**. Selezionando una porta nel disegno si passa direttamente all’operazione corrispondente, che si può esaminare nelle cinque schede seguenti.
 
 - In **Ampiezze** il raggio di ciascun disco rappresenta il modulo dell’ampiezza e la direzione della freccia ne indica la fase. Per registri di più di cinque qubit, ai soli fini della rappresentazione, si considerano nulle le probabilità non superiori a un miliardesimo. Se alla fine del passo più di 128 stati della base superano questa soglia, la scheda mostra i 128 più probabili e indica la probabilità complessiva di quelli esclusi.
 - In **Interferenza** si ricostruisce ciascuna ampiezza in uscita sommando le frecce che ne rappresentano i singoli contributi. La scheda mostra fino a 16 stati della base, dando precedenza a quelli che ricevono due contributi.
@@ -18,7 +18,7 @@ Per seguire una singola esecuzione si può avanzare di un’operazione alla volt
 - Per una porta che agisce su un massimo di tre qubit, inclusi quelli di controllo, la scheda **Matrice** riporta la matrice completa. Scelta la colonna dello stato in ingresso, lungo le righe si leggono le ampiezze dei singoli stati della base in uscita.
 - Per registri fino a otto qubit, la scheda **Legami** riporta l’entropia di ciascun qubit e l’informazione mutua per ogni coppia di qubit.
 
-A ogni misura il simulatore estrae un esito secondo le probabilità determinate dallo stato immediatamente precedente. Se ciascuno dei due esiti ha probabilità almeno pari a un miliardesimo, si può seguire il calcolo anche nell’altro ramo. Per esempio, dopo aver ottenuto 0, con **Segui l’esito 1** si riprende il calcolo dallo stato che si sarebbe ottenuto leggendo 1. Dopo l’esito 1 è disponibile il comando **Segui l’esito 0**.
+A ogni misura il simulatore estrae un esito secondo le probabilità determinate dallo stato immediatamente precedente. Quando entrambi gli esiti hanno probabilità almeno pari a un miliardesimo, si può esaminare anche l’altro ramo del calcolo. Se la misura ha dato 0, con **Segui l’esito 1** si riprende l’esecuzione dallo stato che si sarebbe ottenuto leggendo 1. Se ha dato 1, è disponibile il comando **Segui l’esito 0**.
 
 ## Lezioni ed esercizi
 

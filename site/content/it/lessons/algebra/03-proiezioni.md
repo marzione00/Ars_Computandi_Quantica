@@ -71,7 +71,7 @@ $$\ket{r_k} = \ket{b_k} - \sum_{j=1}^{k-1} \ket{e_j}\braket{e_j}{b_k}, \quad \ke
 Per ciascuna delle direzioni già costruite, la (8) sottrae esattamente la componente del nuovo vettore lungo quella direzione. Il residuo è quindi ortogonale ai vettori precedenti e ha norma positiva, altrimenti $\ket{b_k}$ sarebbe una combinazione dei vettori precedenti. Aggiungendo al residuo le componenti sottratte si ricostruisce il vettore di partenza. I primi $k$ vettori delle due basi generano dunque lo stesso sottospazio.
 
 ```figura nome=ortogonali
-Il primo vettore, in azzurro, viene normalizzato. Dal secondo, in ambra, si sottrae la proiezione sulla prima direzione. Normalizzando il residuo si ottiene il secondo vettore della base ortonormale.
+Normalizzando il vettore azzurro si ottiene il primo vettore della base ortonormale. Per costruire il secondo si sottrae al vettore color ambra la sua proiezione sulla prima direzione e si normalizza il residuo.
 ```
 
 ## Proiezione su un sottospazio e retta dei minimi quadrati {#vicino}

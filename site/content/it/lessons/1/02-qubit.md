@@ -102,7 +102,7 @@ Nel programma la cifra di sinistra registra la misura del qubit `a`, preparato n
 
 Un bit classico che assuma i valori zero e uno con probabilità $p$ e $1 - p$ si può rappresentare sulla sfera di Bloch mediante la corrispondente miscela dei due stati di base. Le miscele così ottenute occupano il diametro verticale della sfera, i cui estremi corrispondono ai due esiti certi.
 
-In generale, il vettore di Bloch di una miscela di stati puri è la media dei rispettivi vettori, ponderata con le probabilità di preparazione. Per esempio, una miscela in parti uguali degli stati dei due poli si rappresenta con il centro della sfera. Nella base di calcolo dà gli stessi esiti equiprobabili dello stato +. Nella base della (4), invece, i due esiti rimangono equiprobabili per la miscela, mentre per lo stato + il primo esito è certo.
+Il vettore di Bloch di una miscela di stati puri è la media dei rispettivi vettori, ponderata con le probabilità di preparazione. Se i due stati ai poli sono preparati con uguale probabilità, i loro vettori si compensano e si ottiene lo stato massimamente misto, rappresentato dal centro della sfera. Nella base di calcolo la miscela e lo stato + danno entrambi esiti equiprobabili. Nella base della (4) le probabilità rimangono uguali per la miscela, mentre per lo stato + il primo esito è certo.
 
 Ai punti interni alla sfera corrispondono stati misti. Nell’interferometro della lezione 1.4, per esempio, il qubit che rappresenta il cammino può trovarsi in uno stato misto anche quando lo stato della coppia formata da quel qubit e dal rivelatore è puro.
 

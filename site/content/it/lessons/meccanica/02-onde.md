@@ -173,7 +173,7 @@ Se $\omega = Ck^2$, la velocità di fase vale $Ck$ e quella di gruppo $2Ck$. In 
 Una corda tesa fra due estremi fissi viene sollevata nel punto medio di un’altezza $h$ piccola rispetto alla lunghezza $L$ e rilasciata da ferma. Si calcoli l’energia iniziale a partire dall’allungamento della corda e la si confronti con la somma delle energie dei modi. Si determini infine la frazione di energia che spetta al modo fondamentale.
 
 ```svolgimento
-All’istante del rilascio l’energia cinetica è nulla. Il profilo triangolare ha pendenza $2h/L$ nella prima metà della corda e $-2h/L$ nella seconda. L’energia potenziale vale dunque
+All’istante del rilascio l’energia della corda è interamente potenziale, poiché la velocità è nulla in ogni punto. Dalle pendenze del profilo triangolare, $2h/L$ nella prima metà della corda e $-2h/L$ nella seconda, si ricava
 
 $$E = \frac{\tau}{2}\int_0^L\left(\frac{\partial u}{\partial x}\right)^2dx = \frac{\tau}{2}\,\frac{4h^2}{L^2}\,L = \frac{2\tau h^2}{L}.$$
 

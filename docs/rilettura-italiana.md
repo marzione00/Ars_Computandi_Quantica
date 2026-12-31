@@ -71,6 +71,7 @@ Le sigle O, A e M indicano rispettivamente le sezioni [Origini](../site/content/
 | 51 | Seconda lettura dei messaggi del laboratorio e delle istruzioni degli esperimenti | Diagnosi degli errori, interpretazione dei risultati e confronto fra grafici e valori numerici | Parziale |
 | 52 | Seconda lettura del README e della documentazione del progetto | Esempi e istruzioni, soglie numeriche, provenienza delle fonti e corrispondenza con i comandi del laboratorio | Parziale |
 | 53 | Seconda lettura dei raccordi fra le lezioni | Continuità degli esempi, ripetizioni fra capitoli e rinvii alle applicazioni | Parziale |
+| 54 | Uniformità della prosa nelle lezioni e nel laboratorio | Dimostrazioni e svolgimenti, terminologia del glossario e riscontro degli esempi nel simulatore | Parziale |
 
 ## Verifica e registro
 
@@ -884,3 +885,17 @@ Nel passaggio da [3.3](../site/content/it/lessons/3/03-deutsch.md) a [4.1](../si
 Il confronto con la tappa 52 conferma che nelle 54 lezioni sono rimasti invariati i titoli, i 407 identificatori di sezione, le 444 formule isolate, le espressioni in linea, le fonti, i programmi e gli esercizi. L’indice analitico conserva i rinvii precedenti e aggiunge quello da «Dimensione e profondità» alla sezione di 8.4 sulla precisione e sulle risorse. A 320 e 1366 pixel di larghezza si è verificato nelle due lingue che questo rinvio e quello da «Discretizzazione degli errori» portino rispettivamente alla conclusione di 8.4 e alla sezione di A.1 che tratta l’errore angolare.
 
 In Chromium si sono controllati il testo e l’impaginazione delle 54 lezioni a 320, 360, 390 e 1366 pixel di larghezza. Per 40 coppie di lezioni consecutive si è verificato il passaggio in entrambe le direzioni con i comandi **Successiva** e **Precedente**. Sono riuscite le 155 prove unitarie e le verifiche di stile e integrità.
+
+### Tappa 54 · Uniformità della prosa nelle lezioni e nel laboratorio
+
+Si sono rivisti 66 capoversi, di cui 27 in quattordici lezioni, 21 in cinque raccolte di esempi, dodici in dieci voci del glossario e sei nella guida. Il confronto ha riguardato il registro delle dimostrazioni, i termini che ricorrono nelle diverse parti del volume e la corrispondenza fra le istruzioni e i comandi del laboratorio. La tappa rimane parziale per i brani esclusi dalle letture precedenti. Il controllo formale delle 755 intestazioni italiane di lezioni, sezioni, esempi, glossario e guida non ha segnalato titoli in forma interrogativa.
+
+Nella voce sul [problema dell’arresto](../site/content/it/glossario.md#arresto) la dimostrazione distingue la macchina di cui si vuole prevedere l’arresto da quella che agisce in base alla previsione. Nello svolgimento di [M.1](../site/content/it/lessons/meccanica/01-stato.md#periodo) si esplicita che per l’oscillatore armonico lo scarto fra i livelli ricavati dalla regola di Bohr e Sommerfeld e quelli della meccanica quantistica è indipendente dall’indice del livello. Nel problema sulla [serie esponenziale](../site/content/it/lessons/algebra/08-esponenziale.md#serie_inganna) si è ripetuto il calcolo in doppia precisione. Sommando i termini fino all’indice 120 nell’ordine indicato, il risultato è circa 2,98 volte il valore cercato.
+
+Nell’[esempio sulle misure di X](../site/content/it/examples/2.md#misto) il titolo, l’obiettivo, il testo e il commento al programma adottano la denominazione «stato massimamente misto» usata nella scheda **Sfere**. Dopo la preparazione della coppia di Bell la scheda riporta questa indicazione per ciascuno dei due qubit. Per il terzo, preparato indipendentemente nello stato più, indica uno stato puro. Le stringhe 00 e 10 hanno entrambe probabilità 1/2.
+
+La [guida](../site/content/it/guida.md) distingue il numero di occorrenze di un esito dalla sua frequenza relativa nel campione. Si sono riprodotte nelle due lingue le 47 e le 51 occorrenze dell’esito 1 in due campioni di cento misure, a parità di probabilità teorica. Nell’[esempio sull’interferometro](../site/content/it/examples/1.md#frange) la tabella assegna probabilità 1/16 a ciascuna delle stringhe 0100 e 0101. La probabilità dell’uscita 0, condizionata alla scelta dell’indice 010, è quindi 1/2.
+
+Nella [lezione 3.1](../site/content/it/lessons/3/01-leggere.md#coppia) si è corretta l’indicazione per ripercorrere l’esecuzione dopo aver ottenuto i risultati. Nella scheda **Risultati** il comando **Da capo** è disabilitato e **Passo** esegue la prima porta. Scegliendo l’esito alternativo della prima misura si è verificato che anche in questo ramo la seconda lettura restituisce la stessa cifra.
+
+In Chromium si sono controllate le quattordici lezioni, le cinque raccolte, il glossario e la guida a 320, 360, 390 e 1366 pixel di larghezza, aprendo anche le risposte e gli svolgimenti delle cinque lezioni in cui sono stati rivisti. Il confronto con la tappa 53 conferma che le formule, le istruzioni eseguibili, gli esiti attesi, gli identificatori di sezione, i rinvii degli indici e le fonti sono invariati. Sono riuscite le 155 prove unitarie e le verifiche di stile e integrità.

@@ -118,7 +118,7 @@ $$2 \sum_{t=1}^{T} \alpha_{y,t},$$
 
 poiché i due oracoli coincidono fuori dal sottospazio di ingresso $y$ e, su tale sottospazio, ciascuno conserva la norma della proiezione. La distanza fra le due immagini è quindi al più il doppio di questa norma.
 
-Supponiamo che il circuito distingua i due casi con probabilità di successo almeno pari a 2/3 in ciascuno di essi. La probabilità che segnali l’esistenza di una soluzione è al più 1/3 nella prima esecuzione e almeno 2/3 nella seconda. La differenza fra le probabilità di uno stesso evento non supera la distanza in norma fra i vettori di stato. Tale distanza è dunque almeno 1/3 per ogni scelta di $y$.
+Se il circuito distingue i due casi con probabilità di successo almeno pari a 2/3 in ciascuno, la probabilità che segnali l’esistenza di una soluzione è al più 1/3 nell’esecuzione di riferimento e almeno 2/3 nella seconda. La differenza fra le probabilità di uno stesso evento non supera la distanza in norma fra i vettori di stato. Per ogni scelta di $y$ la distanza fra i due stati finali è quindi almeno 1/3.
 
 Un circuito che individua l’unica soluzione con probabilità almeno 2/3 permette anche di decidere se una soluzione esista. Basta verificare con un’ulteriore interrogazione il candidato proposto, poiché in assenza di soluzioni la verifica dà sempre esito negativo.
 

@@ -10,7 +10,7 @@ Charles Bennett, Gilles Brassard, Claude Crépeau, Richard Jozsa, Asher Peres e 
 
 ## Stato di Bob condizionato all’esito della misura di Bell {#protocollo}
 
-Sia $\ket{\psi} = \alpha\ket{0} + \beta\ket{1}$ lo stato da trasferire, inizialmente sul qubit `m` di Alice. Alice dispone anche di `a`, mentre l’altro membro della coppia di Bell, `b`, si trova presso Bob. Indichiamo con $\ket{B_{ij}}$ lo stato che nella tabella della lezione 7.2 corrisponde al messaggio di cifre i e j. Sviluppando lo stato iniziale nella base di Bell dei due qubit `m` e `a` di Alice si ottiene
+Sia $\ket{\psi} = \alpha\ket{0} + \beta\ket{1}$ lo stato da trasferire, inizialmente sul qubit `m` di Alice. I due qubit della coppia di Bell sono `a`, in possesso di Alice, e `b`, in possesso di Bob. Si indichi con $\ket{B_{ij}}$ lo stato che nella tabella della lezione 7.2 corrisponde al messaggio di cifre i e j. Sviluppando lo stato iniziale nella base di Bell dei due qubit `m` e `a` di Alice si ottiene
 
 $$\ket{\psi}_m \ket{B_{00}}_{ab} = \frac{1}{2} \sum_{i,j} \ket{B_{ij}}_{ma} \otimes X^j Z^i \ket{\psi}_b.$$
 

@@ -149,15 +149,15 @@ $$\mathcal{A} = \pi\sqrt{\frac{2E}{m\omega^2}}\,\sqrt{2mE} = \frac{2\pi E}{\omeg
 
 la cui derivata rispetto all’energia restituisce il periodo $2\pi/\omega$, indipendente dall’ampiezza.
 
-Per la palla che rimbalza, scegliendo come origine delle altezze il pavimento, si ha $V = mgx$ con $x \geq 0$. Al punto di inversione superiore, di quota $\ell = E/mg$, la quantità di moto si annulla. All’urto con il pavimento cambia invece segno senza annullarsi. Anche in questo caso il contributo dell’estremo inferiore alla derivata è nullo, poiché la quota del pavimento è indipendente dall’energia. Si ricavano così
+Per la palla che rimbalza, se si prende il pavimento come origine delle altezze, si ha $V = mgx$ con $x \geq 0$. La quantità di moto si annulla nel punto più alto della traiettoria, di quota $\ell = E/mg$, mentre nell’urto con il pavimento cambia segno senza annullarsi. La quota del pavimento è indipendente dall’energia, per cui anche in questo caso il contributo dell’estremo inferiore alla derivata è nullo. Per l’area e il periodo si ottiene
 
 $$\mathcal{A} = 2\int_0^{\ell}\sqrt{2m(E - mgx)}\,dx = \frac{4\sqrt{2m}}{3mg}\,E^{3/2}, \quad T = \frac{2\sqrt{2mE}}{mg} = 2\sqrt{\frac{2\ell}{g}},$$
 
-in accordo con il fatto che fra due urti successivi trascorre il doppio del tempo di caduta dall’altezza $\ell$.
+dove il periodo fra due urti successivi è il doppio del tempo di caduta dall’altezza $\ell$.
 
 Se fra due livelli consecutivi l’area aumenta di $h$ e il periodo varia poco nell’intervallo corrispondente, come avviene nei due esempi per $n$ grande, dalla (14) si ricava $\Delta E \approx h/(d\mathcal{A}/dE) = h/T$. La radiazione emessa nella transizione al livello inferiore ha quindi frequenza $\Delta E/h$, prossima alla frequenza $1/T$ del moto classico.
 
-Per l’oscillatore la dipendenza dell’area dall’energia è lineare e la regola di quantizzazione di Bohr e Sommerfeld dà esattamente $E = n\hbar\omega$. Come si vedrà nella lezione M.8, i livelli quantistici sono tutti più alti di $\hbar\omega/2$, per cui la differenza di energia fra livelli consecutivi rimane la stessa.
+Per l’oscillatore l’area dipende linearmente dall’energia e la regola di quantizzazione di Bohr e Sommerfeld dà esattamente $E = n\hbar\omega$. I livelli quantistici ricavati nella lezione M.8 sono traslati verso l’alto di $\hbar\omega/2$ rispetto a questi valori, per cui la differenza di energia fra livelli consecutivi rimane invariata.
 ```
 
 ## Problema: Energia dell’oscillatore nei metodi di Eulero esplicito e simplettico {#programmi}
@@ -175,11 +175,11 @@ Nel metodo simplettico la posizione finale dipende dalla quantità di moto già 
 
 $$\pmatrix{x' \\ p'} = \pmatrix{1 - h^2 & h \\ -h & 1}\pmatrix{x \\ p},$$
 
-il cui determinante vale $(1 - h^2) + h^2 = 1$. La conservazione delle aree, da sola, non basta a stabilire come vari l’energia. Per stimarne l’errore si consideri la forma quadratica
+il cui determinante vale $(1 - h^2) + h^2 = 1$. Il metodo conserva dunque le aree. Per valutare come vari l’energia a ogni passo si consideri la forma quadratica
 
 $$Q(x, p) = x^2 + p^2 - hxp.$$
 
-Sostituendo $p = p' + hx$ nella (19) si ricava $Q(x, p) = x^2 + p'^2 + hxp'$. D’altra parte, sostituendo $x' = x + hp'$ nella stessa forma quadratica calcolata alla fine del passo si trova $Q(x', p') = x^2 + p'^2 + hxp'$. Il metodo conserva dunque esattamente questa forma quadratica.
+Sostituendo $p = p' + hx$ nella (19) si ricava $Q(x, p) = x^2 + p'^2 + hxp'$. Se nella stessa forma quadratica, calcolata alla fine del passo, si sostituisce $x' = x + hp'$, si trova $Q(x', p') = x^2 + p'^2 + hxp'$. L’uguaglianza delle due espressioni mostra che il metodo conserva esattamente la forma quadratica.
 
 Dalla disuguaglianza $|xp| \leq (x^2 + p^2)/2$ segue che, per passi positivi minori di due, la somma $x^2 + p^2$ rimane compresa fra $Q/(1 + h/2)$ e $Q/(1 - h/2)$. Con il passo assegnato, l’energia si discosta dalla metà del valore invariante al massimo del 5,27%. In aritmetica esatta la stima vale per qualunque numero di passi. I due metodi richiedono lo stesso numero di operazioni e differiscono soltanto per il valore della quantità di moto usato per aggiornare la posizione.
 ```
@@ -207,5 +207,5 @@ $$\frac{dL_x}{dt} = \Omega\{L_x, L_z\} = -\Omega L_y, \quad \frac{dL_y}{dt} = \O
 
 La componente lungo il terzo asse rimane costante, mentre la proiezione del momento angolare sul piano perpendicolare ruota con velocità angolare $\Omega$. In questo moto di *precessione* il vettore conserva la propria lunghezza e, se la componente trasversale è diversa da zero, la sua punta descrive una circonferenza intorno all’asse $z$.
 
-Nel calcolo delle equazioni del moto sono intervenute soltanto le tre parentesi fra le componenti del momento angolare. Le relazioni corrispondenti fra commutatori valgono anche per lo spin dell’elettrone, un momento angolare intrinseco che si distingue da quello orbitale. Nella lezione M.10 si vedrà come, in un campo magnetico uniforme e costante, la precessione dello spin si rappresenti mediante il moto del vettore di Bloch.
+Per ricavare le equazioni del moto sono bastate le tre parentesi fra le componenti del momento angolare. Le relazioni corrispondenti fra commutatori valgono anche per lo spin dell’elettrone, un momento angolare intrinseco distinto da quello orbitale. Nella lezione M.10 il moto del vettore di Bloch descrive la precessione dello spin in un campo magnetico uniforme e costante.
 ```

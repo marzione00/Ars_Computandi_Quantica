@@ -215,7 +215,7 @@ Per calcolare il prodotto scalare con ciascun elemento della base si integra per
 
 $$c_n = \sqrt{2}\int_0^1 x\,\sin n\pi x\,dx = \sqrt{2}\left(-\frac{\cos n\pi}{n\pi} + \int_0^1 \frac{\cos n\pi x}{n\pi}\,dx\right) = \frac{\sqrt{2}\,(-1)^{n+1}}{n\pi}.$$
 
-Nell’ultimo passaggio si è usato il fatto che l’integrale del coseno è nullo perché la sua primitiva, proporzionale al seno, si annulla a entrambi gli estremi.
+Nell’ultimo passaggio l’integrale del coseno si annulla, poiché una sua primitiva, proporzionale al seno, vale zero a entrambi gli estremi.
 
 Il quadrato della norma di $f$ è l’integrale di $x^2$ fra 0 e 1 e vale $1/3$. Uguagliandolo alla somma dei quadrati dei moduli dei coefficienti si ricava
 

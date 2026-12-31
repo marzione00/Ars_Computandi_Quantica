@@ -11,7 +11,7 @@ Nella **ricerca senza struttura** un esito negativo esclude l’elemento esamina
 
 ## Costo medio e probabilità di successo nella ricerca classica {#problema}
 
-Come nella lezione 4.1, si accede a una funzione $f$ mediante un oracolo che associa un bit a ciascuno degli $N$ elementi dell’insieme. Si chiamano **soluzioni** gli elementi per i quali il bit vale uno. Supponiamo per ora che la soluzione sia unica e che tutte le posizioni siano equiprobabili.
+Come nella lezione 4.1, si accede a una funzione $f$ mediante un oracolo che restituisce un bit per ciascuno degli $N$ elementi dell’insieme. Si chiamano **soluzioni** gli elementi per i quali il bit vale uno. Si consideri dapprima il caso di un’unica soluzione, con uguale probabilità per ciascuna posizione.
 
 La probabilità di trovare la soluzione fra i primi $k$ elementi esaminati è $k/N$, qualunque sia l’ordine delle prove, perché a ogni esito negativo le posizioni ancora da esaminare restano equiprobabili. Se si prosegue fino alla prima risposta positiva, il numero medio di interrogazioni è la media $(N+1)/2$ degli indici di posizione.
 

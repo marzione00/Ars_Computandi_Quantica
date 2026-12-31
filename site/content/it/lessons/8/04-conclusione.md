@@ -26,7 +26,7 @@ A parità di precisione, ogni qubit aggiunto raddoppia la memoria occupata dalle
 
 Secondo la **tesi di Church–Turing estesa**, nella formulazione della lezione 4.1, una macchina di Turing probabilistica può simulare ogni calcolo fisicamente realizzabile con un aumento al più polinomiale del tempo di esecuzione.
 
-Supponiamo che le famiglie di circuiti che definiscono BQP siano fisicamente realizzabili con un costo polinomiale. La simulazione prevista dalla tesi estesa permetterebbe allora di decidere in tempo polinomiale e con errore limitato ogni problema di BQP. Si avrebbe quindi l’inclusione di BQP in BPP e, per l’inclusione inversa dimostrata nella lezione 4.1, le due classi coinciderebbero.
+Si supponga di poter realizzare fisicamente, con un costo polinomiale, le famiglie di circuiti che definiscono BQP. La simulazione prevista dalla tesi estesa permetterebbe allora di decidere in tempo polinomiale e con errore limitato ogni problema di BQP. Ne seguirebbe l’inclusione di BQP in BPP e, per l’inclusione inversa dimostrata nella lezione 4.1, l’uguaglianza delle due classi.
 
 Nel 1982 Richard Feynman esaminò il costo della simulazione dei sistemi quantistici e propose di affidarla a un sistema soggetto alle stesse leggi fisiche. Tre anni dopo David Deutsch descrisse una macchina quantistica universale e formulò come principio fisico la possibilità di simulare ogni sistema realizzabile con mezzi finiti. Per valutare l’efficienza della simulazione occorre stabilire come cresca il tempo di calcolo al variare delle dimensioni del sistema e della precisione richiesta.
 
