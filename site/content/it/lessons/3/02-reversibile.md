@@ -5,7 +5,7 @@ simbolo: reversibile
 slide: 59
 fonti: C. H. Bennett, Logical Reversibility of Computation, 1973 | E. Fredkin, T. Toffoli, Conservative Logic, 1982 | C. H. Bennett, Time/Space Trade-Offs for Reversible Computation, 1989 | Mermin, §§2.1, 2.3
 ---
-La congiunzione di due bit vale zero per ciascuno degli ingressi 00, 01 e 10. Se si conservasse soltanto il risultato, i tre ingressi diventerebbero indistinguibili. In un circuito quantistico, invece, l’unitarietà delle porte impone che i tre vettori ortogonali che rappresentano gli ingressi rimangano ortogonali anche dopo la trasformazione.
+Gli ingressi 00, 01 e 10 danno tutti zero come risultato della congiunzione e diventerebbero indistinguibili se si conservasse soltanto quel bit. In un circuito quantistico l’unitarietà delle porte impone che i tre vettori ortogonali che rappresentano gli ingressi rimangano ortogonali anche dopo la trasformazione.
 
 Una possibilità consiste nel conservare l’ingresso e scrivere il risultato in un registro separato. Per estendere questa costruzione a un’intera rete di porte booleane occorre stabilire come impiegare i risultati intermedi e come riportare allo stato iniziale i qubit che li contengono.
 
@@ -113,13 +113,13 @@ a condizione che l’inversa di ogni porta sia disponibile come operazione eleme
 
 Per ridurre lo spazio di lavoro si possono conservare soltanto le configurazioni raggiunte in alcuni punti del calcolo, a costo di ripetere parte delle operazioni quando occorre ricostruire un risultato intermedio. Nel 1989 Bennett dimostrò che, per una macchina di Turing a più nastri che impiega tempo $T$ e spazio $S$, è possibile una simulazione reversibile con spazio al più dell’ordine di $S \log T$ e tempo al più dell’ordine di $T^{1 + \varepsilon}$, per ogni $\varepsilon$ positivo fissato.
 
-Per un calcolo deterministico di durata polinomiale, anche il tempo della simulazione reversibile è dunque polinomiale. Poiché le porte reversibili permutano i vettori della base di calcolo, un circuito quantistico può eseguire la stessa simulazione e restituire con certezza la risposta corretta. Ne segue che ogni problema di decisione della classe P appartiene alla classe BQP, per la quale, come si vedrà in 4.1, è ammessa una probabilità di errore limitata.
+Per un calcolo deterministico di durata polinomiale, anche il tempo della simulazione reversibile è dunque polinomiale. Poiché le porte reversibili permutano i vettori della base di calcolo, un circuito quantistico può eseguire la stessa simulazione e restituire con certezza la risposta corretta. Ogni problema di decisione della classe P appartiene quindi alla classe BQP, la cui definizione nella lezione 4.1 ammette una probabilità di errore limitata.
 
 ## Sovrascrittura e ripristino della memoria {#classico}
 
 In un programma classico si può riutilizzare una cella di memoria sovrascrivendone il contenuto quando il dato che vi si conserva non serve più. Se i due valori del bit da cancellare sono equiprobabili e non se ne conserva traccia nei dati disponibili, la cancellazione comporta il costo termodinamico discusso in 0.3.
 
-Nel circuito della (2) l’ingresso determina tutti i valori ausiliari. La possibilità di risalire a questi valori a partire dai dati conservati permette di riportare il registro di lavoro a zero mediante operazioni reversibili. Se invece si trasferissero i risultati intermedi all’ambiente, gli stati ambientali associati a ingressi diversi potrebbero rimanere ortogonali e impedire l’interferenza anche dopo l’azzeramento dei qubit.
+Nel circuito della (2) l’ingresso determina tutti i risultati intermedi, che si possono quindi ricalcolare a partire dai dati conservati per riportare a zero il registro di lavoro con operazioni reversibili. Se si trasferissero questi risultati all’ambiente, a ingressi diversi potrebbero corrispondere stati ambientali ortogonali. Come nell’interferometro della lezione 1.4, finché l’ambiente conserva questa informazione l’azzeramento dei soli qubit di lavoro non ripristina l’interferenza.
 
 ## Esercizio: Disgiunzione di due bit con conservazione dell’ingresso {#or}
 

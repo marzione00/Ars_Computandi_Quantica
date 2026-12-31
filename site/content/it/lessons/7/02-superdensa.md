@@ -5,7 +5,7 @@ simbolo: busta
 slide: 46
 fonti: C. H. Bennett, S. J. Wiesner, Communication via One- and Two-Particle Operators on Einstein–Podolsky–Rosen States, 1992 | K. Mattle e altri, Dense Coding in Experimental Quantum Communication, 1996 | Mermin, §6.4 | Wilde, §§6.2, 11.4
 ---
-Nel caso discusso nella lezione 1.2, Bob dispone soltanto del qubit che Alice gli invia e il teorema di Holevo limita a un bit l’informazione che può ricavarne. Se Alice e Bob condividono una coppia di Bell prima della scelta del messaggio, Bob ha a disposizione per la misura anche il proprio qubit della coppia.
+Quando Bob dispone soltanto del qubit inviatogli da Alice, il teorema di Holevo della lezione 1.2 limita a un bit l’informazione che può ricavarne. Se i due condividono una coppia di Bell prima che Alice scelga il messaggio, Bob dispone per la misura anche del qubit della coppia che ha conservato.
 
 Nel 1992 Charles Bennett e Stephen Wiesner dimostrarono che, misurando congiuntamente i due qubit, Bob può leggere un messaggio di due bit benché Alice gli abbia inviato un solo qubit. La **codifica superdensa** permette così di distinguere quattro messaggi nel caso ideale. Nell’esperimento con fotoni pubblicato nel 1996, Klaus Mattle e i suoi collaboratori riuscirono a distinguerne tre.
 
@@ -109,7 +109,7 @@ Poiché ai due valori di `a` corrispondono stati ortogonali di `b`, nella matric
 
 Si consideri un canale classico e si supponga che Alice e Bob conoscano entrambi il valore di un bit casuale, estratto prima della scelta del messaggio e indipendente da esso. Il bit condiviso può determinare quale regola di codifica usare. Per ogni regola fissata, tuttavia, un bit trasmesso ammette due soli valori e Bob può distinguere al più due messaggi.
 
-Nella codifica superdensa Bob distingue quattro messaggi misurando la coppia. Il costo di un qubit trasmesso si riferisce alla sola comunicazione successiva alla scelta del messaggio. Per valutare il costo complessivo occorre includere anche la preparazione e la distribuzione di una nuova coppia di Bell per ogni uso del protocollo.
+Per distinguere quattro messaggi con la codifica superdensa, Bob misura entrambi i qubit della coppia. Alice ne trasmette uno solo dopo aver scelto il messaggio. Al costo di questa trasmissione si aggiunge, per ogni uso del protocollo, quello della preparazione e della distribuzione di una nuova coppia di Bell.
 
 ## Esercizio: Codifica del messaggio 10 sul qubit di Alice {#messaggio_10}
 

@@ -4,7 +4,7 @@ obiettivo: Ricostruire il passaggio dalla teoria ondulatoria della luce all’el
 simbolo: campo
 fonti: C. Huygens, Traité de la lumière, 1690 | I. Newton, Opticks, 1704 | T. Young, On the Theory of Light and Colours, 1802 | A. Fresnel, Mémoire sur la diffraction de la lumière, 1819 | L. Foucault, Méthode générale pour mesurer la vitesse de la lumière dans l’air et les milieux transparents, 1850 | J. C. Maxwell, A Dynamical Theory of the Electromagnetic Field, 1865 | A. A. Michelson, E. W. Morley, On the Relative Motion of the Earth and the Luminiferous Ether, 1887 | A. Einstein, Zur Elektrodynamik bewegter Körper, 1905 | P. Duhem, La théorie physique, son objet et sa structure, 1906 | J. Worrall, Structural Realism: The Best of Both Worlds?, 1989
 ---
-Per assegnare lo stato del pendolo a un dato istante bastano l’angolo del filo con la verticale e la velocità angolare. Nel caso di un’onda luminosa occorre specificare, allo stesso istante, i valori del campo elettrico e del campo magnetico in ogni punto dello spazio. Questa descrizione della luce risale alla seconda metà dell’Ottocento, quasi due secoli dopo che Huygens ne aveva ricondotto la propagazione al moto di un mezzo materiale.
+Due numeri, l’angolo del filo con la verticale e la velocità angolare, descrivono lo stato del pendolo in un dato istante. Per un’onda luminosa occorre conoscere, in quello stesso istante, il campo elettrico e il campo magnetico in ogni punto dello spazio. Questa descrizione della luce risale alla seconda metà dell’Ottocento, quasi due secoli dopo che Huygens ne aveva ricondotto la propagazione al moto di un mezzo materiale.
 
 ## Le teorie della luce e il principio di interferenza {#controversia}
 
@@ -30,7 +30,7 @@ Nel marzo del 1817 l’Accademia delle Scienze di Parigi scelse per il premio di
 
 Siméon-Denis Poisson, membro della commissione e sostenitore della teoria corpuscolare, esaminò il caso di un’onda piana che incide perpendicolarmente su un disco opaco. Tutti i punti del bordo oscillano in fase e sono equidistanti dal centro dell’ombra sullo schermo. Anche all’arrivo in quel punto le onde secondarie provenienti dal bordo sono quindi in fase.
 
-Dalle formule di Fresnel, Poisson dedusse che al centro dell’ombra si sarebbe dovuta osservare una macchia luminosa di intensità pari a quella che si sarebbe misurata in assenza del disco. François Arago eseguì la prova e osservò la macchia. Nel 1819 l’Accademia assegnò il premio a Fresnel.
+Dalle formule di Fresnel, Poisson dedusse che al centro dell’ombra si sarebbe dovuta osservare una macchia luminosa di intensità pari a quella che si sarebbe misurata in assenza del disco. François Arago confermò sperimentalmente la presenza della macchia e nel 1819 l’Accademia assegnò il premio a Fresnel.
 
 Nella relazione letta all’Accademia nel marzo del 1819 Arago dedicò alla macchia poche righe. Nel motivare il giudizio della commissione insistette sulla precisione delle misure e sul loro accordo con la formula di Fresnel, lasciando aperta la questione della natura della luce. Nel decennio successivo il consenso a favore della teoria ondulatoria si consolidò soprattutto grazie agli studi sulla polarizzazione, che la teoria corpuscolare riusciva a spiegare soltanto con ipotesi supplementari.
 

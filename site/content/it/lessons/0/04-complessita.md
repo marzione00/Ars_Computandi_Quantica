@@ -4,7 +4,7 @@ obiettivo: Confrontare il costo della ricerca di una soluzione con quello della 
 simbolo: crescita
 fonti: J. Hartmanis, R. E. Stearns, On the Computational Complexity of Algorithms, 1965 | J. Edmonds, Paths, Trees, and Flowers, 1965 | S. A. Cook, The Complexity of Theorem-Proving Procedures, 1971 | R. M. Karp, Reducibility Among Combinatorial Problems, 1972 | J. Gill, Computational Complexity of Probabilistic Turing Machines, 1977
 ---
-Nel circuito per la parità della lezione 0.3 il numero di porte cresce linearmente con la lunghezza dell’ingresso, poiché a ogni cifra della parola corrisponde una porta XOR. Anche il tempo di esecuzione di un algoritmo su una macchina di Turing si esprime in funzione della lunghezza dell’ingresso, contando i passi che la macchina compie prima di arrestarsi.
+Nel circuito per la parità della lezione 0.3 si impiega una porta XOR per cifra, per cui al raddoppiare della lunghezza della parola raddoppia il numero di porte. Anche sulla macchina di Turing si può esprimere il costo del calcolo in funzione della lunghezza dell’ingresso, contando i passi che la macchina compie prima di arrestarsi.
 
 In una lettera del 1956 a John von Neumann, Kurt Gödel considerò il tempo necessario per stabilire se una formula ammetta una dimostrazione di lunghezza non superiore a un limite assegnato. Per ogni limite fissato le sequenze di simboli da esaminare sono in numero finito. La possibilità pratica di affidare a una macchina questa parte del lavoro del matematico dipende però dalla rapidità con cui aumenta il tempo di ricerca al crescere del limite. La lettera rimase sconosciuta per decenni e la teoria della complessità computazionale si sviluppò per via indipendente negli anni Sessanta.
 
@@ -97,7 +97,7 @@ La formula è vera quando l’ultima variabile vale 0 e almeno una delle prime d
 
 Nel procedimento classico, se la verifica ha esito favorevole, l’assegnazione estratta è già una soluzione. Nel circuito, dopo aver letto 1 sul qubit di verifica, per conoscere una delle tre soluzioni occorrerebbe misurare anche il registro delle variabili.
 
-Se la frazione di assegnazioni favorevoli è $M/N$ e vi è almeno una soluzione, il numero medio di estrazioni indipendenti necessarie per trovarne una è $N/M$. Nel modulo 6 si vedrà come, utilizzando lo stesso circuito di verifica, l’algoritmo di Grover riduca il numero di applicazioni del circuito a un multiplo di $\sqrt{N/M}$.
+Se almeno un’assegnazione soddisfa la formula e la frazione di assegnazioni favorevoli è $M/N$, per trovarne una occorrono in media $N/M$ estrazioni indipendenti. Con l’algoritmo di Grover del modulo 6 il numero di volte in cui si deve applicare lo stesso circuito di verifica è dell’ordine di $\sqrt{N/M}$.
 
 ## Esercizio: Una formula con una sola soluzione {#formula}
 

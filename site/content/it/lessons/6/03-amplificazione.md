@@ -4,9 +4,9 @@ obiettivo: Costruire la riflessione rispetto allo stato preparato da un circuito
 simbolo: crescita
 fonti: G. Brassard, P. Høyer, An Exact Quantum Polynomial-Time Algorithm for Simon’s Problem, 1997 | G. Brassard, P. Høyer, M. Mosca, A. Tapp, Quantum Amplitude Amplification and Estimation, 2002 | S. A. Cook, The Complexity of Theorem-Proving Procedures, 1971 | Mermin, §4.4
 ---
-Nel circuito della lezione 0.4, tre delle otto assegnazioni equiprobabili soddisfano la formula booleana. La misura del qubit che contiene il valore della formula dà dunque uno con probabilità 3/8, senza indicare quale delle tre assegnazioni abbia reso vera la formula. Se si rimanda la misura, il circuito di verifica può servire a modificare le ampiezze delle assegnazioni e ad accrescere la probabilità di leggere una soluzione.
+Nel circuito della lezione 0.4 le otto assegnazioni hanno la stessa probabilità e tre soddisfano la formula booleana. La misura del qubit di verifica dà quindi uno con probabilità 3/8, senza indicare quale delle tre soluzioni si otterrebbe leggendo il registro delle variabili. Rinviando la misura si può usare lo stesso circuito di verifica per modificare le ampiezze e accrescere la probabilità di leggere una soluzione.
 
-Questo procedimento, detto **amplificazione di ampiezza**, si applica anche a una preparazione che assegni probabilità diverse alle singole stringhe. Nella costruzione geometrica della lezione 6.2 la seconda riflessione ha allora per asse la retta generata dallo stato preparato dal circuito.
+Il procedimento, detto **amplificazione di ampiezza**, si estende alle preparazioni che già favoriscono alcune assegnazioni, come nel caso discusso alla fine della lezione 6.2. Nella costruzione geometrica di quella lezione, la seconda riflessione ha allora per asse la retta generata dallo stato preparato dal circuito.
 
 ## Decomposizione dello stato e circuito di riflessione {#generale}
 
@@ -122,7 +122,7 @@ Con una preparazione uniforme la probabilità di successo coincide con la frazio
 
 Un procedimento che riesce con probabilità $p$ e il cui esito sia verificabile richiede in media $1/p$ esecuzioni indipendenti per ottenere il primo successo. Se la probabilità è piccola e la preparazione è reversibile, con l’amplificazione il numero di applicazioni del circuito e del suo inverso è dell’ordine di $1/\sqrt{p}$. Il confronto dei tempi dipende anche dalla possibilità di eseguire le prove indipendenti in parallelo su più macchine. In un singolo circuito di amplificazione, infatti, ogni iterazione richiede lo stato prodotto dalla precedente.
 
-Se una formula di n variabili ammette una sola assegnazione che la soddisfa, un’estrazione uniforme ha probabilità di successo $2^{-n}$. Un metodo Monte Carlo che sfrutti la struttura delle clausole può assegnare alla soluzione una probabilità maggiore. Per valutare il costo dell’amplificazione a partire da questa distribuzione occorre includere in ogni iterazione la preparazione reversibile, la sua inversa e la verifica della formula.
+Per una formula di n variabili che ammette una sola soluzione, la probabilità di trovarla con un’estrazione uniforme è $2^{-n}$. Un metodo Monte Carlo che sfrutti la struttura delle clausole può assegnare alla soluzione una probabilità maggiore già prima dell’amplificazione. Nel confronto dei costi occorre allora includere, per ciascuna iterazione, la preparazione reversibile dello stato, la trasformazione inversa e la verifica della formula.
 
 ## Esercizio: Oracolo di fase per una condizione sui due bit esterni {#altra_formula}
 

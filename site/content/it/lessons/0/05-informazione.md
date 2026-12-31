@@ -4,7 +4,7 @@ obiettivo: Quantificare l’informazione di una sorgente e distinguere i requisi
 simbolo: chiave
 fonti: C. E. Shannon, A Mathematical Theory of Communication, 1948 | C. E. Shannon, Communication Theory of Secrecy Systems, 1949 | W. Diffie, M. E. Hellman, New Directions in Cryptography, 1976 | Wilde, §§2.1, 2.2, 10.1
 ---
-La regola di maggioranza impiegata nella lezione 0.4 per ridurre la probabilità di errore di un algoritmo si applica anche alla trasmissione di un bit su un canale rumoroso. Se si inviano tre copie del bit, il destinatario può ricostruirne il valore anche quando il canale altera una delle copie. A parità di durata di ciascun invio, questa protezione triplica il tempo di trasmissione del messaggio.
+La regola di maggioranza usata nella lezione 0.4 per ridurre la probabilità di errore di un algoritmo permette anche di correggere un errore di trasmissione. Se su un canale rumoroso si inviano tre copie successive di un bit e una sola subisce un’alterazione, le altre due concordano sul valore originario. A parità di durata di ciascun invio, il tempo di trasmissione del messaggio triplica.
 
 Nella teoria matematica della comunicazione pubblicata nel 1948, Claude Shannon studiò la relazione fra la velocità con cui si trasmette l’informazione e la probabilità di errore. Per misurare la quantità di informazione fornita da una sorgente, Shannon considerò l’insieme dei messaggi che la sorgente può emettere e la probabilità di ciascuno, prescindendo dal loro significato.
 

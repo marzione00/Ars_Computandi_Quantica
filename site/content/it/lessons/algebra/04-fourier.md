@@ -8,7 +8,7 @@ Una corda tesa fra due punti fissi, sollevata in un punto intermedio, assume una
 
 Nel 1807, in una memoria sulla propagazione del calore presentata all’Istituto di Francia, Joseph Fourier espresse la distribuzione iniziale della temperatura mediante una serie trigonometrica. Joseph-Louis Lagrange sollevò obiezioni sulla generalità del procedimento, che Fourier espose poi nella *Théorie analytique de la chaleur* del 1822.
 
-Nel caso della corda la difficoltà si può formulare distinguendo il calcolo dei coefficienti dalla convergenza della serie. La proiezione ortogonale studiata nella lezione A.3 determina il contributo di ciascuna armonica. Resta da stabilire in quale senso, sommando un numero crescente di armoniche, si ritrovi il profilo assegnato, anche nel punto in cui cambia bruscamente la pendenza.
+Nel caso della corda la proiezione ortogonale studiata nella lezione A.3 determina il coefficiente di ciascuna armonica. Per stabilire se la somma di un numero crescente di armoniche riproduca il profilo assegnato anche nel punto in cui cambia bruscamente la pendenza, occorre precisare in quale senso si intenda la convergenza della serie.
 
 ## Ortogonalità dei seni e convergenza delle somme parziali {#base}
 

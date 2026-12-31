@@ -4,7 +4,7 @@ obiettivo: Dimostrare che tutte le basi di uno spazio vettoriale di dimensione f
 simbolo: vettori
 fonti: H. Grassmann, Die lineale Ausdehnungslehre, 1844 | G. Peano, Calcolo geometrico secondo l’Ausdehnungslehre di H. Grassmann, 1888 | P. A. M. Dirac, A New Notation for Quantum Mechanics, 1939 | I. S. Reed, G. Solomon, Polynomial Codes over Certain Finite Fields, 1960 | A. Shamir, How to Share a Secret, 1979 | J.-L. Dorier, A General Outline of the Genesis of Vector Space Theory, 1995 | Lay, §§1.3, 1.7, 4.1, 4.3–4.7 | Zee, pp. 29–31 | Mermin, app. A
 ---
-Le formule di Eulero permettono di scrivere un’oscillazione sinusoidale sia come combinazione di un seno e di un coseno sia come somma di due esponenziali complessi moltiplicati per opportuni coefficienti. Il passaggio da una rappresentazione all’altra è un esempio di cambiamento di base nello spazio delle soluzioni dell’equazione del moto.
+Per le formule di Eulero, la stessa oscillazione sinusoidale si può esprimere come combinazione lineare di un seno e di un coseno oppure di due esponenziali complessi. Nello spazio delle soluzioni dell’equazione del moto, il passaggio da una coppia di funzioni all’altra è un cambiamento di base.
 
 La somma di due soluzioni e il prodotto di una soluzione per una costante sono ancora soluzioni sia per l’equazione delle piccole oscillazioni di una corda sia per l’equazione di Schrödinger a hamiltoniana fissata. In tutti questi casi le soluzioni formano uno spazio vettoriale. Nel 1844 Hermann Grassmann introdusse un calcolo con grandezze geometriche in dimensione arbitraria. Riprendendo quel lavoro, nel 1888 Giuseppe Peano formulò gli assiomi degli spazi vettoriali in una forma prossima a quella attuale.
 
@@ -16,7 +16,7 @@ $$\frac{d^2u}{dt^2} = -\omega^2 u.$$
 
 Se $u$ e $w$ soddisfano la (1), anche $u + w$ è una soluzione, poiché la derivata seconda della somma è la somma delle derivate seconde. Analogamente, moltiplicando una soluzione per una costante si ottiene ancora una soluzione $cu$. La proprietà di sovrapposizione vale per tutte le equazioni **lineari e omogenee**, nelle quali si uguaglia a zero un’espressione lineare nella funzione incognita e nelle sue derivate.
 
-Nel caso della (1), tutte le soluzioni si ottengono sommando opportuni multipli delle due funzioni $\cos\omega t$ e $\sin\omega t$. Per dimostrarlo si userà il fatto che la posizione e la velocità iniziali determinano univocamente il moto.
+Per ottenere tutte le soluzioni della (1) basta sommare opportuni multipli delle due funzioni $\cos\omega t$ e $\sin\omega t$. La dimostrazione si fonda sull’unicità del moto una volta assegnate la posizione e la velocità iniziali.
 
 La presenza di un termine proporzionale a $u^2$ impedisce in generale di applicare lo stesso ragionamento, perché nello sviluppo di $(u + w)^2$ compare un termine misto assente in $u^2 + w^2$. Per molti sistemi meccanici l’equazione lineare si ottiene per approssimazione, limitandosi a piccoli spostamenti da una posizione di equilibrio stabile. Nell’equazione di Schrödinger, a parità di hamiltoniana, la linearità rispetto alla funzione d’onda appartiene alla formulazione stessa della legge di evoluzione.
 
@@ -138,7 +138,7 @@ Nel 1960 Irving Reed e Gustave Solomon proposero di usare i simboli di un messag
 
 Nel 1979 Adi Shamir applicò l’interpolazione alla condivisione di un segreto fra $n$ persone. Si pone il segreto uguale al termine noto del polinomio e si scelgono ascisse distinte e diverse da zero. Ogni persona riceve una quota formata da una delle ascisse e dal valore del polinomio in quel punto. Per fissare a $k$ il numero minimo di quote necessarie alla ricostruzione si scelgono i $k - 1$ coefficienti delle potenze positive in modo indipendente e uniforme nel campo. L’ultimo problema illustra perché le quote di un numero di persone inferiore alla soglia lascino inalterate le probabilità assegnate inizialmente ai possibili segreti.
 
-Anche per un registro di bit il numero delle coordinate dipende dallo spazio nel quale si rappresentano i dati. Per descrivere la distribuzione di $n$ bit indipendenti bastano $n$ probabilità, una per bit. Se invece $n$ bit possono avere correlazioni arbitrarie, per assegnare la probabilità di ogni stringa occorrono $2^n - 1$ parametri reali indipendenti, tenuto conto della normalizzazione. Nel registro quantistico lo spazio ha dimensione complessa $2^n$. In una nuova base le coordinate sono somme di ampiezze che, a seconda delle fasi, possono anche annullarsi.
+Per descrivere la distribuzione di $n$ bit indipendenti bastano $n$ probabilità, una per bit. Se si ammettono correlazioni arbitrarie fra $n$ bit, la sola condizione di normalizzazione lascia $2^n - 1$ parametri reali indipendenti per assegnare le probabilità delle singole stringhe. Gli stati del corrispondente registro quantistico si rappresentano in uno spazio di dimensione complessa $2^n$. A ogni cambiamento di base le nuove coordinate si ottengono sommando contributi che, a seconda delle fasi, possono anche annullarsi.
 
 ## Problema: L’indipendenza lineare sui reali e sul campo di due elementi {#tre_vettori}
 

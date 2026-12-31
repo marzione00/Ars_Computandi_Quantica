@@ -5,7 +5,7 @@ simbolo: circuito
 slide: 3
 fonti: R. P. Feynman, Quantum Mechanical Computers, 1985 | D. Deutsch, Quantum Computational Networks, 1989 | A. C.-C. Yao, Quantum Circuit Complexity, 1993 | A. Barenco e altri, Elementary Gates for Quantum Computation, 1995 | Mermin, §§1.7, 6.1
 ---
-Nella preparazione della coppia di Bell di 2.5, la porta di Hadamard agisce sul qubit che farà da controllo alla CNOT. Invertendo l’ordine delle due porte, la CNOT lascerebbe invariato lo stato iniziale 00 e la successiva H preparerebbe il primo qubit nello stato più, lasciando il secondo nello stato zero. Nel disegno del circuito si leggono sia l’ordine delle operazioni sia il ruolo di ciascun qubit, senza dover calcolare la matrice dell’intera trasformazione.
+Nel circuito della lezione 2.5 la porta di Hadamard prepara il qubit di controllo della CNOT e le due porte producono insieme una coppia di Bell. Invertendone l’ordine, la CNOT lascerebbe invariato lo stato iniziale 00 e la successiva H porterebbe il primo qubit nello stato più, lasciando il secondo nello stato zero. Il disegno del circuito consente di seguire l’ordine delle operazioni e di riconoscere il ruolo di ciascun qubit senza calcolare la matrice dell’intera trasformazione.
 
 Nel 1985 Richard Feynman si servì di circuiti per studiare la realizzazione fisica di un calcolo reversibile. David Deutsch, che nello stesso anno aveva proposto una macchina di Turing quantistica, sviluppò nel 1989 la teoria delle reti quantistiche. Nel 1993 Andrew Yao dimostrò che un calcolo eseguito in tempo polinomiale da una macchina di Turing quantistica si può simulare nel **modello a circuiti** con un numero polinomiale di porte.
 

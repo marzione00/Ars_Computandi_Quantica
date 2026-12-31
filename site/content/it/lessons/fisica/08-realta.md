@@ -123,7 +123,7 @@ I dati raccolti in queste prove risultano statisticamente incompatibili con i mo
 
 La meccanica quantistica ammette correlazioni che violano la (3) pur lasciando inalterata la distribuzione degli esiti locali al variare della misura lontana. Per riconoscere la correlazione occorre confrontare le registrazioni dei due laboratori, il che impedisce di servirsene per trasmettere segnali istantanei. Nel **superdeterminismo** si rinuncia invece all’indipendenza delle scelte, ammettendo cause comuni alla preparazione della coppia e alla selezione delle misure.
 
-L’espressione «metafisica sperimentale», usata da Shimony, si riferisce alla possibilità di sottoporre a verifica le conseguenze di ipotesi sulla realtà fisica. L’interpretazione del singolo esito di una misura rimane oggetto di discussione, come si vedrà nella lezione successiva a proposito di Everett.
+Con l’espressione «metafisica sperimentale» Shimony indicava la possibilità di sottoporre a verifica le conseguenze di ipotesi sulla realtà fisica. Rimane controverso il significato da attribuire al singolo esito di una misura, al centro della discussione sull’interpretazione di Everett nella lezione O.9.
 
 ## Le condizioni di parità e il gioco del quadrato {#classico}
 

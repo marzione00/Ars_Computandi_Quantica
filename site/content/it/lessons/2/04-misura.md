@@ -4,7 +4,7 @@ obiettivo: Calcolare il valore atteso e la varianza di un’osservabile e valuta
 simbolo: misura
 fonti: M. Born, Zur Quantenmechanik der Stoßvorgänge, 1926 | W. Heisenberg, Über den anschaulichen Inhalt der quantentheoretischen Kinematik und Mechanik, 1927 | H. P. Robertson, The Uncertainty Principle, 1929 | N. Metropolis, S. Ulam, The Monte Carlo Method, 1949 | Haroche, Raimond, §2.1
 ---
-Per lo stato di 2.1, una misura nella base di calcolo dà zero con probabilità 9/25 e uno con probabilità 16/25. Poiché ai due bit corrispondono rispettivamente gli autovalori +1 e −1 di Z, la media prevista per Z è la differenza fra le due probabilità, pari a −7/25.
+Per lo stato della lezione 2.1, una misura nella base di calcolo dà zero con probabilità 9/25 e uno con probabilità 16/25. Ai due bit corrispondono rispettivamente gli autovalori +1 e −1 di Z, per cui il valore medio di Z si ottiene sottraendo la seconda probabilità dalla prima e vale −7/25.
 
 Per stimare questa media in laboratorio occorre ripetere la preparazione prima di ogni misura. Come si è visto in 2.3, se si misurasse di nuovo Z sullo stesso qubit subito dopo la prima lettura, si otterrebbe con certezza il valore appena osservato.
 

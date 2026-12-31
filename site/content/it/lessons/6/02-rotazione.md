@@ -5,7 +5,7 @@ simbolo: rotazione
 slide: 123
 fonti: M. Boyer, G. Brassard, P. Høyer, A. Tapp, Tight Bounds on Quantum Searching, 1998 | C. H. Bennett, E. Bernstein, G. Brassard, U. Vazirani, Strengths and Weaknesses of Quantum Computing, 1997 | C. Zalka, Grover’s Quantum Searching Algorithm Is Optimal, 1999 | Mermin, §§4.2, 4.4
 ---
-Nella ricerca di 101 fra le otto stringhe della lezione 6.1, la probabilità di successo sale dal 78,1% della prima iterazione al 94,5% della seconda e scende al 33,0% alla terza. Per determinare a quale iterazione convenga arrestare la ricerca si può descrivere l’intera evoluzione come una rotazione in un piano, qualunque sia il numero di qubit del registro.
+Nella ricerca della stringa 101 fra le otto della lezione 6.1, la probabilità di successo sale dal 78,1% dopo la prima iterazione al 94,5% dopo la seconda, per poi scendere al 33,0% dopo la terza. Rappresentando ciascuna iterazione come una rotazione in un piano si può determinare quando convenga arrestare la ricerca, qualunque sia il numero di qubit del registro.
 
 La relazione fra la probabilità di successo e il numero di iterazioni fu ricavata nel 1996 da Michel Boyer, Gilles Brassard, Peter Høyer e Alain Tapp. Nel lavoro pubblicato nel 1998 gli autori trattano anche il caso in cui si ignori il numero delle soluzioni.
 
@@ -136,7 +136,7 @@ Per la definizione di NP della lezione 0.4, un certificato permette di verificar
 
 Bennett e i suoi collaboratori dimostrarono inoltre che esiste un oracolo rispetto al quale NP non è contenuta in BQP. La portata di questo risultato dipende, come nella lezione 4.1, dalle informazioni accessibili all’algoritmo. Un algoritmo che riceva una formula booleana può esaminare la disposizione delle variabili e dei connettivi, mentre l’oracolo di verifica restituisce soltanto il valore di verità della formula sull’assegnazione proposta.
 
-Dalla struttura della formula un algoritmo classico può talvolta dedurre che intere famiglie di assegnazioni siano da escludere. Per valutare il vantaggio della ricerca quantistica occorre allora confrontarne il costo con quello del procedimento classico che sfrutta queste deduzioni. La lezione 6.3 esamina come incorporare nel circuito una preparazione che già favorisca le soluzioni.
+La struttura della formula permette talvolta a un algoritmo classico di escludere intere famiglie di assegnazioni. Per valutare il vantaggio della ricerca quantistica occorre tenere conto della conseguente riduzione del costo della ricerca classica. Anche il circuito quantistico può sfruttare la struttura della formula, assegnando alle soluzioni una probabilità iniziale più alta di quella uniforme. La lezione 6.3 estende a questo caso il procedimento di amplificazione.
 
 ## Esercizio: Diffusore a tre qubit per due soluzioni fra otto {#due_su_otto}
 

@@ -61,7 +61,7 @@ In un circuito lineare costituito da un induttore e da un condensatore la quanti
 
 Nel 1984 e nel 1985 John Clarke, Michel Devoret e John Martinis osservarono in circuiti di questo tipo l’effetto tunnel macroscopico e la quantizzazione dei livelli di energia, risultati per i quali ricevettero il premio Nobel per la fisica nel 2025. Nel 1999 Yasunobu Nakamura e collaboratori controllarono con brevi impulsi di tensione l’evoluzione coerente fra due stati di carica di un elettrodo superconduttore.
 
-Per comprendere le condizioni termiche in cui opera il circuito si consideri un modo del campo elettromagnetico di frequenza $\nu$ in risonanza con il qubit. All’equilibrio termico, la legge di Planck dà per il numero medio di fotoni in quel modo
+Nel circuito superconduttore la temperatura di esercizio influisce sul numero di fotoni presenti in un modo del campo elettromagnetico di frequenza $\nu$ in risonanza con il qubit. All’equilibrio termico, la legge di Planck dà per il numero medio di fotoni in quel modo
 
 $$\bar{n} = \frac{1}{e^{h\nu / kT} - 1},$$
 

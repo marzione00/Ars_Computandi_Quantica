@@ -4,7 +4,7 @@ obiettivo: Distinguere il tempo e lo spazio richiesti da un calcolo dal numero d
 simbolo: oracolo
 fonti: A. M. Turing, On Computable Numbers, 1936 | A. M. Turing, Systems of Logic Based on Ordinals, 1939 | T. Baker, J. Gill, R. Solovay, Relativizations of the P =? NP Question, 1975 | D. Deutsch, Quantum Theory, the Church–Turing Principle and the Universal Quantum Computer, 1985 | E. Bernstein, U. Vazirani, Quantum Complexity Theory, 1997 | R. P. Feynman, Simulating Physics with Computers, 1982 | Mermin, §2.1
 ---
-Il circuito a tre bit d’ingresso di 3.3 richiede dieci porte prima della misura. Cinque preparano i registri, una CNOT e una Toffoli realizzano l’oracolo e le ultime tre porte H fanno interferire le ampiezze. Se si contano le chiamate all’oracolo, le due porte che calcolano il valore della funzione corrispondono insieme a una sola interrogazione.
+Nel circuito a tre bit d’ingresso della lezione 3.3 una CNOT e una Toffoli realizzano insieme l’unica interrogazione dell’oracolo. Alle due porte dell’oracolo si aggiungono le cinque che preparano i registri e le tre porte H finali che fanno interferire le ampiezze, per un totale di dieci porte prima della misura.
 
 Il costo di un algoritmo dipende dunque dalla risorsa che si misura. In 4.2 e 4.3 si confronteranno i procedimenti classici e quantistici in base al numero di interrogazioni necessarie per ricostruire i coefficienti di una funzione lineare o per determinare il periodo di una funzione.
 

@@ -5,7 +5,7 @@ simbolo: scudo
 slide: 57
 fonti: R. W. Hamming, Error Detecting and Error Correcting Codes, 1950 | A. Peres, Reversible Logic and Quantum Computers, 1985 | P. W. Shor, Scheme for Reducing Decoherence in Quantum Computer Memory, 1995 | Mermin, §5.2
 ---
-In una memoria classica si può proteggere un bit da una singola inversione registrandolo tre volte e scegliendo in lettura il valore che compare almeno due volte. Applicare la stessa procedura a un qubit richiederebbe di produrre tre copie di uno stato ignoto e di leggerle separatamente, due operazioni incompatibili con la conservazione di una sovrapposizione arbitraria.
+La regola di maggioranza della lezione 0.5 protegge anche un bit conservato in memoria. Se lo si registra tre volte e una delle copie subisce un’inversione, le altre due permettono di recuperarne il valore. Applicare lo stesso procedimento a un qubit richiederebbe di produrre tre copie di uno stato ignoto e di leggerle separatamente, operazioni incompatibili con la conservazione di una sovrapposizione arbitraria.
 
 Nel 1995 Peter Shor mostrò come proteggere uno stato quantistico anche da alterazioni che variano con continuità. Il codice a tre qubit, già considerato da Asher Peres nel 1985, permette di esaminare in un caso semplice quale informazione si possa ricavare sull’errore senza misurare il dato.
 
@@ -131,7 +131,7 @@ if (c == 3) x q[1];
 
 ## Inversioni multiple ed errori di fase {#limiti}
 
-Si supponga che ciascun qubit si inverta con probabilità $p$, indipendentemente dagli altri, e che la codifica e il recupero siano ideali. Se si invertono due qubit, la sindrome induce il circuito a invertire il terzo. Se si invertono tutti e tre, la sindrome è 00 e il circuito non applica alcuna correzione. In entrambi i casi 000 e 111 si scambiano. La probabilità di questa inversione logica è
+Si supponga che ciascun qubit si inverta con probabilità $p$, indipendentemente dagli altri, e che la codifica e il recupero siano ideali. Se si invertono due qubit, la sindrome induce il circuito a invertire il terzo. Se si invertono tutti e tre, la sindrome è 00 e il circuito lascia invariati i qubit. In entrambi i casi 000 e 111 si scambiano, per cui la probabilità di un’inversione logica è
 
 $$3p^2(1-p) + p^3,$$
 

@@ -4,7 +4,7 @@ obiettivo: Confrontare le classi di linguaggi che un automa riconosce al variare
 simbolo: automa
 fonti: S. C. Kleene, Representation of Events in Nerve Nets and Finite Automata, 1956 | N. Chomsky, Three Models for the Description of Language, 1956 | M. O. Rabin, D. Scott, Finite Automata and Their Decision Problems, 1959
 ---
-Per stabilire se un numero binario sia divisibile per 3 basta leggerne le cifre da sinistra a destra conservando, a ogni passo, il resto della divisione per 3 del numero letto fino a quel punto. Qualunque sia la lunghezza del numero, il resto può valere soltanto 0, 1 o 2. Per riconoscere in una sola lettura una sequenza di zeri seguiti da altrettanti uni occorre invece tenere un conteggio che può crescere senza limite.
+Per stabilire se un numero binario sia divisibile per 3 basta leggerne le cifre da sinistra a destra e aggiornare a ogni passo il resto della divisione per 3. Qualunque sia la lunghezza del numero, il resto può valere soltanto 0, 1 o 2. Riconoscere in una sola lettura una sequenza di zeri seguiti da altrettanti uni richiede invece un conteggio che può crescere senza limite.
 
 Il rapporto fra la memoria disponibile e i linguaggi che una macchina può riconoscere fu oggetto, negli anni Cinquanta, di due ricerche indipendenti. Noam Chomsky studiò le proprietà matematiche delle grammatiche, mentre Stephen Kleene sviluppò la teoria degli automi a partire dal modello di neurone proposto nel 1943 da Warren McCulloch e Walter Pitts.
 

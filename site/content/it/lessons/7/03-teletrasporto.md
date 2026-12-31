@@ -4,7 +4,7 @@ obiettivo: Ricavare dalle misure di Alice le correzioni di Bob e distinguere lo 
 simbolo: teletrasporto
 fonti: C. H. Bennett e altri, Teleporting an Unknown Quantum State via Dual Classical and Einstein–Podolsky–Rosen Channels, 1993 | D. Bouwmeester e altri, Experimental Quantum Teleportation, 1997 | D. Boschi e altri, Experimental Realization of Teleporting an Unknown Pure Quantum State, 1998 | Mermin, §6.5 | Wilde, §6.2
 ---
-Nella codifica superdensa Alice invia il proprio qubit della coppia di Bell e Bob, misurando la coppia, legge due bit. Nel **teletrasporto** la misura congiunta spetta ad Alice, che la esegue sul proprio qubit della coppia e sul qubit di cui vuole trasferire lo stato. Conosciuti i due bit che Alice gli comunica, Bob può riprodurre lo stato sul proprio qubit, anche se nessuno dei due interlocutori ne conosce le ampiezze.
+Nella codifica superdensa Bob misura insieme i due qubit della coppia di Bell per leggere il messaggio di Alice. Nel **teletrasporto** è Alice a eseguire una misura congiunta sul proprio qubit della coppia e su quello di cui vuole trasferire lo stato. I due bit con cui Alice gli comunica l’esito consentono a Bob di riprodurre lo stato sul proprio qubit senza che nessuno dei due debba conoscerne le ampiezze.
 
 Charles Bennett, Gilles Brassard, Claude Crépeau, Richard Jozsa, Asher Peres e William Wootters descrissero il protocollo nel 1993. Fra le prime realizzazioni con fotoni figurano quelle pubblicate nel 1997 dal gruppo di Anton Zeilinger a Innsbruck e nel 1998 dal gruppo di Francesco De Martini a Roma.
 
@@ -73,7 +73,7 @@ r = measure b;
 
 Nella tabella le prime due cifre riportano l’esito comunicato da Alice e la terza il risultato `r` della verifica. La riga 100, per esempio, riunisce in un’unica stringa l’esito 10 della figura e lo zero ottenuto dopo la rotazione inversa.
 
-Nella scheda **Sfere** si confronti la direzione del vettore di `m` subito dopo la preparazione con quella del vettore di `b` fra le correzioni e la verifica. Al passo 9 il vettore di `b` ha la direzione che quello di `m` aveva al passo 1. A questo punto la misura di Alice ha già lasciato `m` in uno stato della base di calcolo.
+Nella scheda **Sfere** si confronti la direzione del vettore di `m` subito dopo la preparazione con quella del vettore di `b` fra le correzioni e la verifica. Al passo 9 il vettore di `b` ha la direzione che quello di `m` aveva al passo 1, mentre il qubit `m`, dopo la misura di Alice, si trova in uno stato della base di calcolo.
 
 ## Matrice densità di Bob prima della comunicazione classica {#due_bit}
 

@@ -4,7 +4,7 @@ obiettivo: Ricavare dal prodotto scalare la proiezione ortogonale, applicarla al
 simbolo: misura
 fonti: A.-M. Legendre, Nouvelles méthodes pour la détermination des orbites des comètes, 1805 | C. F. Gauss, Theoria motus corporum coelestium, 1809 | A.-L. Cauchy, Cours d’analyse, 1821 | V. Bunjakovskij, Sur quelques inégalités concernant les intégrales, 1859 | E. Schmidt, Zur Theorie der linearen und nichtlinearen Integralgleichungen, 1907 | Å. Björck, Solving Linear Least Squares Problems by Gram-Schmidt Orthogonalization, 1967 | G. Salton, A. Wong, C. S. Yang, A Vector Space Model for Automatic Indexing, 1975 | S. M. Stigler, Gauss and the Invention of Least Squares, 1981 | S. J. Leon, Å. Björck, W. Gander, Gram-Schmidt Orthogonalization: 100 Years and More, 2013 | Lay, §§6.1–6.4, 6.7 | Zee, pp. 22–23
 ---
-Le osservazioni di una cometa raccolte nel corso di molte notti forniscono in genere più dati di quanti siano i parametri dell’orbita. Per effetto degli errori di misura, le posizioni calcolate a partire da una singola orbita difficilmente coincidono con tutte quelle osservate. Nel 1805 Adrien-Marie Legendre propose di scegliere i parametri che rendono minima la somma dei quadrati degli scarti. Quando nel 1809 Carl Friedrich Gauss pubblicò lo stesso metodo, dichiarò di servirsene fin dal 1795, dando origine a una controversia sulla priorità.
+Quando si osserva una cometa per molte notti, il numero dei dati raccolti supera in genere quello dei parametri dell’orbita. Per effetto degli errori di misura, difficilmente le posizioni calcolate per una singola orbita coincidono con tutte quelle osservate. Nel 1805 Adrien-Marie Legendre propose di scegliere i parametri che rendono minima la somma dei quadrati degli scarti. Quando nel 1809 Carl Friedrich Gauss pubblicò lo stesso metodo, dichiarò di servirsene fin dal 1795, dando origine a una controversia sulla priorità.
 
 Quando il modello dipende linearmente dai parametri, il problema dei minimi quadrati ammette una formulazione geometrica. I vettori delle previsioni formano un sottospazio dello spazio dei dati e la somma dei quadrati degli scarti è il quadrato della distanza fra il vettore delle osservazioni e quello delle previsioni. La ricerca dei parametri si riduce così al calcolo della proiezione ortogonale del vettore delle osservazioni su quel sottospazio.
 
@@ -28,7 +28,7 @@ Due vettori si dicono **ortogonali** quando il loro prodotto scalare è nullo. I
 
 $$\Vert \phi + \psi\Vert ^2 = \Vert \phi\Vert ^2 + \Vert \psi\Vert ^2.$$
 
-Per due funzioni continue su un intervallo chiuso e limitato si può definire il prodotto scalare sostituendo la somma della (1) con l’integrale di $f(x)^*g(x)$ sull’intervallo. Quando si passa alle funzioni a quadrato integrabile occorre identificare le funzioni che differiscono solo su un insieme di misura nulla, come si vedrà nella lezione A.6.
+Per due funzioni continue su un intervallo chiuso e limitato si può definire il prodotto scalare sostituendo la somma della (1) con l’integrale di $f(x)^*g(x)$ sull’intervallo. L’estensione alle funzioni a quadrato integrabile, trattata nella lezione A.6, richiede di identificare tra loro le funzioni che differiscono solo su un insieme di misura nulla.
 
 ## La proiezione ortogonale su una retta {#proiezione}
 
@@ -62,7 +62,7 @@ Una base si dice **ortonormale** se i suoi vettori hanno norma 1 e sono a due a 
 
 $$c_j = \braket{e_j}{\psi}, \quad \sum_{k=1}^{n} \ket{e_k}\bra{e_k} = I, \quad \Vert \psi\Vert ^2 = \sum_{k=1}^{n} |c_k|^2.$$
 
-Sostituendo la prima uguaglianza nello sviluppo del vettore si ricava la seconda, detta **relazione di completezza**. Essa esprime il fatto che le proiezioni sulle direzioni della base, sommate fra loro, restituiscono il vettore iniziale. La terza uguaglianza segue applicando il teorema di Pitagora alle $n$ proiezioni ortogonali. Per le serie di Fourier la corrispondente identità prende il nome da Marc-Antoine Parseval.
+Sostituendo la prima uguaglianza nello sviluppo del vettore si ricava la seconda, detta **relazione di completezza**, secondo la quale la somma delle proiezioni sulle direzioni della base restituisce il vettore iniziale. La terza uguaglianza segue applicando il teorema di Pitagora alle $n$ proiezioni ortogonali. Per le serie di Fourier la corrispondente identità prende il nome da Marc-Antoine Parseval.
 
 Per costruire una base ortonormale a partire da una base qualsiasi si usa il procedimento che prende il nome da Jørgen Pedersen Gram ed Erhard Schmidt. Una variante, ripresa alla fine della lezione, compare già nei calcoli di Pierre-Simon Laplace sui minimi quadrati. Dopo aver diviso il primo vettore per la sua norma, si sottrae al secondo la proiezione sulla direzione del primo e si normalizza il residuo. In generale, una volta costruiti i vettori ortonormali $\ket{e_1}, \ldots, \ket{e_{k-1}}$, si calcola
 
@@ -104,7 +104,7 @@ $$p_k = |\braket{e_k}{\psi}|^2,$$
 
 ossia il quadrato della norma della proiezione sulla direzione corrispondente. Attribuire a questo numero il significato di probabilità è il contenuto fisico della regola di Born. La normalizzazione segue dalla terza identità della (7). Qualunque sia la base ortonormale scelta per la misura, la somma delle probabilità coincide con il quadrato della norma dello stato iniziale e vale quindi 1.
 
-Nel piano delle ampiezze reali, il programma prepara uno stato inclinato di 60° rispetto a $\ket{0}$ e calcola le probabilità per una base il cui primo vettore è inclinato di 15° rispetto allo stesso asse. La porta di rotazione attorno all’asse y richiede come parametro il doppio dell’angolo di rotazione nel piano delle ampiezze, come si vedrà nella lezione A.8.
+Nel piano delle ampiezze reali il programma prepara uno stato inclinato di 60° rispetto a $\ket{0}$ e calcola le probabilità per una base il cui primo vettore è inclinato di 15° rispetto allo stesso asse. Dalla rappresentazione delle rotazioni della lezione A.8 si ricava che il parametro della porta di rotazione attorno all’asse y è il doppio dell’angolo nel piano delle ampiezze.
 
 ```esempio vista=results
 // Il circuito calcola le probabilità di una misura in una base ruotata di 15°.
@@ -133,7 +133,7 @@ Per due vettori reali di cui si conoscano tutte le componenti, il calcolo dirett
 
 Anche se la singola misura richiedesse un numero di operazioni molto inferiore a $n$, il confronto dei costi dovrebbe includere le ripetizioni necessarie per raggiungere la precisione voluta, la preparazione dello stato e la realizzazione della misura.
 
-La precisione interviene anche nella costruzione della base con la (8). Se un vettore è quasi contenuto nel sottospazio già generato, il residuo si ottiene sottraendo vettori molto vicini e gli errori di arrotondamento possono comprometterne l’ortogonalità. Nel 1967 Åke Björck studiò la variante modificata del procedimento di Gram e Schmidt, nella quale ogni nuova proiezione si calcola sul residuo aggiornato dopo la sottrazione precedente. Le due versioni sono equivalenti in aritmetica esatta, mentre in virgola mobile la variante modificata conserva in genere meglio l’ortogonalità.
+Nella costruzione della base mediante la (8) l’errore ha un’altra origine. Quando un vettore è quasi contenuto nel sottospazio già generato, per calcolare il residuo si sottraggono due vettori molto vicini e gli arrotondamenti possono comprometterne l’ortogonalità. Nel 1967 Åke Björck studiò la variante modificata del procedimento di Gram e Schmidt, in cui ogni proiezione si calcola sul residuo aggiornato dopo la sottrazione precedente. I due procedimenti sono equivalenti in aritmetica esatta, mentre in virgola mobile la variante modificata conserva in genere meglio l’ortogonalità.
 
 ## Problema: Proiezione su un piano nello spazio complesso {#base_complessa}
 

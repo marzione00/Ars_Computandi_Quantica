@@ -70,6 +70,7 @@ Le sigle O, A e M indicano rispettivamente le sezioni [Origini](../site/content/
 | 50 | Seconda lettura delle animazioni di Meccanica e dei moduli da 1 a 8 | Relazione fra grandezze fisiche e disegni, probabilità condizionate e arrotondamenti | Parziale |
 | 51 | Seconda lettura dei messaggi del laboratorio e delle istruzioni degli esperimenti | Diagnosi degli errori, interpretazione dei risultati e confronto fra grafici e valori numerici | Parziale |
 | 52 | Seconda lettura del README e della documentazione del progetto | Esempi e istruzioni, soglie numeriche, provenienza delle fonti e corrispondenza con i comandi del laboratorio | Parziale |
+| 53 | Seconda lettura dei raccordi fra le lezioni | Continuità degli esempi, ripetizioni fra capitoli e rinvii alle applicazioni | Parziale |
 
 ## Verifica e registro
 
@@ -869,3 +870,17 @@ Nel confronto fra i testi della guida e il laboratorio si è osservato che, dopo
 Le istruzioni per la consultazione, lo sviluppo e la pubblicazione distinguono i sorgenti dai file generati e indicano come controllare la versione che il browser conserva per l’uso senza rete. Le note sui dati e sulla sicurezza precisano come si salva e si riapre un programma condiviso. La nota sui componenti distingue le risorse distribuite con il sito dagli strumenti installati per lo sviluppo. Nelle note bibliografiche si distingue l’identificazione di un’opera dalla verifica di una singola affermazione nel testo. Le 90 righe delle tabelle sulle fonti, i riferimenti bibliografici e gli esiti delle verifiche precedenti rimangono invariati.
 
 Le verifiche hanno riguardato 93 collegamenti interni ai documenti, otto dei quali rimandano a singole sezioni. Le formule e i blocchi di esempio coincidono con quelli della versione 1.9.24. In Chromium si sono provate nelle due lingue la guida, la tabella e la rappresentazione grafica di 32 esiti a 320, 360, 390 e 1366 pixel di larghezza. Si sono controllati anche il passaggio al ramo alternativo, la misura con esito certo e i due campioni di cento misure della guida. Sono riuscite le 155 prove unitarie e le verifiche di stile e integrità.
+
+### Tappa 53 · Seconda lettura dei raccordi fra le lezioni
+
+Si sono rivisti 91 capoversi in 54 lezioni, fra cui 46 aperture. Si sono confrontati i passi in cui uno stesso esempio ricorre a distanza di più capitoli e i rinvii che collegano una dimostrazione alle sue applicazioni. La tappa rimane parziale, con le esclusioni indicate nelle tappe 32, 34, 39, 40, 42 e 43. Conservano per intero il testo precedente A.11, A.12, M.6, M.8, 2.3, 4.3, le quattro lezioni del modulo 5, 7.1 e le lezioni 8.1–8.3.
+
+Nell’esercizio di [0.2](../site/content/it/lessons/0/02-automi.md#parita) basta un bit per tenere conto della parità durante la lettura di una parola. La lezione [0.3](../site/content/it/lessons/0/03-circuiti.md) fa corrispondere a ciascun aggiornamento del bit una porta XOR. In [0.4](../site/content/it/lessons/0/04-complessita.md) la stessa costruzione permette di esprimere il numero di porte in funzione della lunghezza della parola.
+
+Il passaggio da [O.10](../site/content/it/lessons/fisica/10-ritorno.md) ad [A.1](../site/content/it/lessons/algebra/01-complessi.md) introduce la somma di due ampiezze opposte. Ciascuna fenditura aperta da sola illumina il centro di una frangia che appare buia quando sono aperte entrambe, perché in quel punto i due contributi si annullano. In [1.1](../site/content/it/lessons/1/01-cammini.md) il confronto con l’esperimento riguarda la frazione di elettroni che raggiunge una data regione dello schermo. In [1.2](../site/content/it/lessons/1/02-qubit.md) due preparazioni con le stesse probabilità per i cammini si distinguono all’uscita dell’interferometro.
+
+Nel passaggio da [3.3](../site/content/it/lessons/3/03-deutsch.md) a [4.1](../site/content/it/lessons/4/01-oracoli.md) si è riunito all’inizio della seconda lezione il conteggio delle dieci porte necessarie prima della misura. Due di esse realizzano l’unica interrogazione dell’oracolo. La conclusione di [8.4](../site/content/it/lessons/8/04-conclusione.md#aperto) riprende la distinzione fra numero di porte e profondità del circuito prima dell’esercizio sulla preparazione dello stato GHZ.
+
+Il confronto con la tappa 52 conferma che nelle 54 lezioni sono rimasti invariati i titoli, i 407 identificatori di sezione, le 444 formule isolate, le espressioni in linea, le fonti, i programmi e gli esercizi. L’indice analitico conserva i rinvii precedenti e aggiunge quello da «Dimensione e profondità» alla sezione di 8.4 sulla precisione e sulle risorse. A 320 e 1366 pixel di larghezza si è verificato nelle due lingue che questo rinvio e quello da «Discretizzazione degli errori» portino rispettivamente alla conclusione di 8.4 e alla sezione di A.1 che tratta l’errore angolare.
+
+In Chromium si sono controllati il testo e l’impaginazione delle 54 lezioni a 320, 360, 390 e 1366 pixel di larghezza. Per 40 coppie di lezioni consecutive si è verificato il passaggio in entrambe le direzioni con i comandi **Successiva** e **Precedente**. Sono riuscite le 155 prove unitarie e le verifiche di stile e integrità.

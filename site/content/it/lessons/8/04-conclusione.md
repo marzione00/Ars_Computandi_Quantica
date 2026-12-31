@@ -4,9 +4,9 @@ obiettivo: Confrontare le due formulazioni della tesi di Church–Turing e disti
 simbolo: nastro
 fonti: A. M. Turing, On Computable Numbers, 1936 | R. P. Feynman, Simulating Physics with Computers, 1982 | D. Deutsch, Quantum Theory, the Church–Turing Principle and the Universal Quantum Computer, 1985 | F. Arute e altri, Quantum Supremacy Using a Programmable Superconducting Processor, 2019 | R. Raz, A. Tal, Oracle Separation of BQP and PH, 2019
 ---
-Per eseguire un nuovo programma sulla macchina universale di Turing della lezione 0.1 basta cambiare le istruzioni scritte sul nastro. In modo analogo, il simulatore del laboratorio legge la descrizione di un circuito, ne esegue le istruzioni e calcola le probabilità degli esiti delle misure.
+La macchina universale di Turing della lezione 0.1 esegue programmi diversi a seconda delle istruzioni scritte sul nastro. Nel laboratorio la descrizione del circuito svolge una funzione analoga per il simulatore, che ne esegue le istruzioni e calcola le probabilità degli esiti delle misure.
 
-Il simulatore rappresenta lo stato dei quattro qubit dell’ultimo circuito di questa lezione con sedici ampiezze complesse. Per quaranta qubit, lo stesso procedimento richiederebbe oltre mille miliardi di ampiezze. La tesi di Church–Turing della lezione 0.1 riguarda la possibilità di eseguire il calcolo, mentre la formulazione estesa della lezione 4.1 pone un vincolo anche sulle risorse necessarie alla simulazione.
+Per rappresentare lo stato dei quattro qubit dell’ultimo circuito di questa lezione il simulatore conserva sedici ampiezze complesse. Con ogni qubit in più il loro numero raddoppia, fino a superare i mille miliardi per quaranta qubit. La tesi di Church–Turing della lezione 0.1 riguarda la possibilità di eseguire il calcolo, mentre la formulazione estesa della lezione 4.1 pone un vincolo anche sulle risorse necessarie alla simulazione.
 
 ```figura nome=storia
 Nella cronologia il 1936 e il 1985 corrispondono a due formulazioni dell’universalità. La macchina universale di Turing può eseguire il programma di qualunque macchina di Turing descritta sul nastro, mentre nel modello di Deutsch la simulazione si estende ai sistemi quantistici.
@@ -92,9 +92,9 @@ Per isolare l’effetto dell’ultimo strato di porte H si elimini soltanto la s
 
 Dalle inclusioni fra P, BPP, BQP e PSPACE dimostrate nella lezione 4.1 segue che, se P e PSPACE coincidessero, anche le due classi intermedie coinciderebbero. Basterebbe quindi esibire un problema di decisione che appartenga a BQP e dimostrare che è estraneo a BPP per separare anche P e PSPACE. Resta da stabilire se un tale problema esista.
 
-Per valutare il vantaggio di un metodo di simulazione nel caso fisico discusso da Feynman occorre fissare la grandezza da stimare e l’errore ammesso. Se si cerca, per esempio, l’energia di una molecola, la precisione della stima dipende anche dal numero di misure. Il confronto dei costi deve quindi comprendere, oltre alle porte che simulano l’evoluzione, la preparazione dello stato e le ripetizioni necessarie per raggiungere la precisione assegnata.
+Nel caso fisico discusso da Feynman il confronto fra due metodi di simulazione presuppone che si fissino la grandezza da stimare e l’errore ammesso. La precisione con cui si stima l’energia di una molecola, per esempio, dipende anche dal numero di misure. Al costo delle porte che simulano l’evoluzione si aggiunge quindi quello di preparare lo stato e ripetere l’esperimento fino a raggiungere la precisione assegnata.
 
-Il passaggio dal circuito al dispositivo introduce altri costi. Nella memoria della lezione 7.5, per esempio, il numero di qubit fisici necessari per proteggere un qubit logico cresce con la distanza del codice. Anche nel modello ideale, a parità di stato finale e di numero di porte, il tempo di preparazione può variare con il numero di strati necessari, poiché le porte che agiscono su insiemi disgiunti di qubit possono essere eseguite in parallelo.
+Sul dispositivo fisico incide inoltre il costo della protezione dagli errori. Nella memoria della lezione 7.5, per esempio, il numero di qubit fisici per qubit logico cresce con la distanza del codice. Anche nel modello ideale due circuiti che preparano lo stesso stato con lo stesso numero di porte possono richiedere tempi diversi. Poiché le porte che agiscono su insiemi disgiunti di qubit si possono eseguire in parallelo, per stimare il tempo di preparazione occorre conoscere anche la profondità del circuito.
 
 ## Esercizio: Profondità minima di un circuito per lo stato GHZ a quattro qubit {#ghz}
 
